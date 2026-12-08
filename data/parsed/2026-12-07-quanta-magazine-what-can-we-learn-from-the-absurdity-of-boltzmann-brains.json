@@ -1,0 +1,438 @@
+{
+  "id": "2026-12-07-quanta-magazine-what-can-we-learn-from-the-absurdity-of-boltzmann-brains",
+  "url_hash": "b4001ca2e19ee7423a9e9174eea0b7a3367b6b5f7d21730c2e7c1601692c5c39",
+  "title": "What Can We Learn From the Absurdity of Boltzmann Brains?",
+  "editorial_note": "",
+  "source": "Quanta Magazine",
+  "source_id": "quanta",
+  "author": "Stephen Ornes",
+  "published_at": "2026-12-07",
+  "original_url": "https://www.quantamagazine.org/what-can-we-learn-from-the-absurdity-of-boltzmann-brains-20261207",
+  "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Qualia_BoltzmannBrains-crOlgaKhaletskaya-Social.jpg",
+  "tags": [
+    "Science & Health",
+    "Long Read"
+  ],
+  "primary_category": "science",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2614,
+  "read_time_min": 14,
+  "score": 9.2,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-08T10:27:07+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "I’m troubled by a nightmare that follows from the second law of thermodynamics, which is like the One Ring of physics, the law to which all others bend. It suggests that when the universe is inconceivably ancient, every…",
+    "takeaways": [
+      "I’m troubled by a nightmare that follows from the second law of thermodynamics, which is like the One Ring of physics,…",
+      "The name was meant to be memorable. “It is my fault,” Albrecht told me. As a graduate student in the 1980s he’d been st…",
+      "![Illustration of a person looking at a surreal apple that is a combination of red and green, with an image of a regula…"
+    ],
+    "background": "来自 Quanta Magazine，发布于 2026-12-07。",
+    "structure": "全文 34 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "I’m troubled by a nightmare that follows from the second law of thermodynamics, which is like the One Ring of physics, the law to which all others bend. It suggests that when the universe is inconceivably ancient, everything will have run down, spread out, and gone dark and quiet. No more usable energy, no sign of structure. Time will have lost all meaning. But that’s not the nightmare. The nightmare comes after that and arises from what cosmology says about the state and fate of the universe.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "This state of maximum entropy is known as heat death, and it would be natural to consider it the end of everything. But there’s something else in the darkness. Our understanding of the second law is based on statistics and probability, so it leaves open the possibility of a random quantum fluctuation. It’s pretty unlikely, but if you wait long enough nearly anything can happen. A little pop of something, like a particle. A whisper in the darkness. Wait longer, and you can get something more complicated, maybe a bunch of particles. Keep waiting, and by the rules of probability, extremely unlikely things may manifest as fluctuations: a blue whale, or the Eiffel Tower, or a disembodied brain.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Not just any brain: Yours. Or at least one with a neural architecture identical to yours, with the same memories, desires, and quirks. And then, after a few attoseconds, it’s gone. In some leading cosmological models — which otherwise account for big questions about the origin and fate of everything — there’s a much higher probability that you, right now, are one of these brains, rather than an observant person living somewhere in an evolving, expanding universe.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "This is the nightmare — that it’s overwhelmingly likely that reality is a fleeting quantum hiccup at the end of time. It’s referred to as the Boltzmann’s brain paradox. “I’m not a Boltzmann brain,” you say. I hear you. No one is saying you are, not even the cosmologists whose models make it a virtual inevitability. “Frankly, I don’t think we are, but that’s kind of instinct, rather than logic,” the cosmologist Alan Guth of the Massachusetts Institute of Technology told me cheerfully. But belief isn’t evidence, and that’s the problem. There is not yet a convincing, universally accepted way around these disembodied brains. “We don’t really have any solid way of knowing if we’re Boltzmann brains or not,” he said.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "That’s why they can be hard to completely ignore, outlandish as they are. If you accept the supremacy of the second law — the tendency toward increased entropy or disorder — and the assumptions of leading cosmological models, you arrive at this conclusion. That combination of absurdity and irrefutability makes the idea deeply divisive. It vexes empiricists, irritates philosophers of science, and inspires science fiction authors. But in practical terms, many cosmologists see it as a valuable touchstone for testing ideas about what the universe is, where it came from, and how it’s evolving.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "The cosmological thought gremlin that is the Boltzmann brain started bouncing around my office shed, and my head, as I finished writing a book on how everything, from cells to bodies to planets, is always falling apart, and why that’s OK. The second law ran through my research and led me to Boltzmann brains, but I didn’t make peace with them. Does anyone really believe that we’re fluctuations, or are they a cautionary tale about good theories and absurd consequences? They do keep showing up in papers, though. Are they something more than a trivial, psychedelic, downstream fever dream?",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/01/QUALIA-Separator-2.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Boltzmann brains didn’t start out as a menace; they didn’t even start out as brains. In the late 19th century, the Austrian physicist Ludwig Boltzmann was one of the first scientists to wrestle seriously with an unavoidable but obvious mismatch in physics. According to Newton’s laws, motion is deterministic, which means that if we know where something is and where it’s headed, we can run the film backward and see where it came from. But the film of reality is irreversible; it doesn’t run backward. If the motion of every particle reversed, spectacular impossibilities would emerge, Lord Kelvin argued in 1874. Living creatures, he wrote, would become “unborn.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "From the 1870s onward, sharpening his ideas against the criticisms of colleagues, Boltzmann developed a way to connect deterministic rules with increasing disorder. He appealed to probability. Imagine you have a divided box with red marbles on one side and white marbles on the other, and you remove the divider and rattle the box. The marbles mix. What we observe as increasing entropy is a system moving toward the most probable kind of arrangement.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "However, if you shake long enough, it’s not impossible that the red and white marbles could return to their respective sides. A proof by the French mathematician Henri Poincaré even shows that with infinite time, it is likely to return to that state, or close to it.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "At the end of a short paper published in Nature in 1895, Boltzmann observed, almost as an aside, that if the universe is infinite and ageless, as he and most people assumed at the time, then it has probably already reached thermal equilibrium. In that case, our existence may be the tail end of a probabilistic fluctuation, a nonequilibrium blip in a sea of seemingly uniform noise. He later noted in a lecture that the universe may produce many nonequilibrium pockets, and we just happen to live in one. Dumb luck, I guess.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "But he didn’t go deeper into how to make sense of those fluctuations. “His answers were still pretty wishy-washy,” the Johns Hopkins University cosmologist Sean Carroll, who still wrestles with Boltzmann brains, told me. However, one of Boltzmann’s ideas was to assume that the universe had a beginning, a state of low entropy, which is a foundational idea in every serious cosmological model today. Ever since, the universe has been bending toward disorder. He anticipated the idea that time’s arrow and increasing entropy go in the same direction, but struggled to take the idea further.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "“Because we’re talking about 1895,” Carroll said. “We didn’t know about quantum mechanics; we didn’t know about general relativity. People weren’t thinking about cosmology.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "But cosmology — the study of the beginning, evolution, and end of the universe — is where you land when you follow the second law and pick up ideas from quantum mechanics on the way. In 1931, not long after the Big Bang was first proposed as the origin of the universe, Arthur Eddington pointed out that small fluctuations would be much more probable than complex, universe-size ones. Even a fluctuation the size and shape of a mathematical physicist makes more sense than one the size of a world. By observing the sea of stars and galaxies in distant space, we can see that we’re not in the most likely nonequilibrium state. Decades later, Richard Feynman expanded on Eddington’s argument. “If our order were due to a fluctuation, we would not expect order anywhere but where we have just noticed it,” he said. “We therefore conclude that the universe is not a fluctuation.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "By the early 1980s, scientists knew that the universe is expanding and some thought the expansion could be slowing due to gravity; perhaps one day it would stop, or even collapse in on itself in a “big crunch.” But in 1998, studies of distant supernovas revealed that the expansion was actually speeding up. Scientists coined the term “dark energy” to describe the impetus of this expansion. Today’s standard model of cosmology assumes that dark energy has the same value everywhere, called the cosmological constant. A constant acceleration predicts that the universe expands forever (though this idea has become more complicated lately).",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "This reignited the fluctuations problem. In a 2002 paper ominously titled “Disturbing Implications of a Cosmological Constant,” a trio of physicists led by Leonard Susskind of Stanford University examined whether a period of rapid expansion, called inflation, immediately followed the Big Bang. They churned through equations and found that in infinite time, quantum fluctuations complex enough to convincingly mimic us are much more likely than evolved observers who believe they live in a universe that formed over the past 14 billion years or so. The problem is that with infinite time, an infinite number of fluctuations will just keep producing the same configurations over and over. Since there are only a finite number of ordinary observers like you and me — one of each — we’re way outnumbered. Like the mixed-up marbles, brainlike fluctuations are far more probable than any one of us.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "For a 2004 paper, the cosmologists Andreas Albrecht of the University of California, Davis and Lorenzo Sorbo of the University of Massachusetts, Amherst worked through various ideas related to inflation and needed a name for those pesky fluctuations. The “Boltzmann’s brain paradox” was born (even though it’s not a paradox, exactly — less a self-contradicting statement than a reductio ad absurdum argument, which follows logic to an absurd conclusion).",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "The name was meant to be memorable. “It is my fault,” Albrecht told me. As a graduate student in the 1980s he’d been struck by how the phrase “missing matter,” which we now call “dark matter,” had stuck around for so long, even though it was clunky and misleading. “People are captivated by things that alliterate. And so I made a mental note that if I was ever naming something, I’d make it alliterate.” And so “Boltzmann’s brain” has persisted for more than two decades, not because anyone believes it, but as a catchy way to question cosmological models.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "The deeper I dug, the more difficult it became to follow all the trajectories of the idea through the scientific literature. In a 2007 paper, Andrei Linde of Stanford described ideas that get around the problem; the following year, the University of Alberta cosmologist Don Page critiqued those ideas in “Return of the Boltzmann Brains.” Carroll has returned to the topic numerous times, exploring the issue in a 2015 paper exposing a brain-avoiding loophole and in a July 2026 episode of his Mindscape podcast. In a 2017 paper, he argued that any theory that leads to Boltzmann brains is “cognitively unstable.” Any scientist who concludes that they’re a Boltzmann brain can’t trust their own conclusion, since all the measurements and data used to arrive at that conclusion would have been a hallucination anyway. In “Why I Am Not a Boltzmann Brain,” the philosophers Sinan Dogramaci and Miriam Schoenfield of the University of Texas, Austin critiqued Carroll’s logic and instead appealed to Bayesian reasoning to dismantle the problem.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "In a paper published in 2026, Guth and his collaborators laid out an argument similar to Carroll’s. “If we are Boltzmann brains, science is just simply not possible,” he told me. “So we should only scientifically pursue theories which do not predict that we should be overwhelmingly likely to be Boltzmann brains.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Guth said the thought experiment is more interesting for what it says about “the problem of how to define probabilities when everything happens an infinite number of times.” By changing how they model an expanding universe — making it finite but really big, for example — cosmologists can fine-tune their assumptions and approaches.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "There aren’t many cosmologists seriously working on the problem, Carroll told me. The first paper on the subject that he and a graduate student wrote was rejected. “Not because of anything we said in the paper, but because the referee thought that the Boltzmann brain problem was a waste of time,” he said. Maybe that cute name — looking at you, professor Albrecht — is part of the problem.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "“The vivid picture you have of atoms coming together to form a brain is irresistible,” Carroll said. During an episode of Star Trek: Strange New Worlds, a Boltzmann brain pops into existence and holds the crew hostage. In “The Improbably Complex High-Energy State,” a short story by the speculative fiction writer Alan Moore that unfolds over the first femtosecond of the universe’s existence, a Boltzmann brain becomes a cruel despot whose minions stage a disgustingly violent revolt.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "John Norton, a philosopher of science at the University of Pittsburgh, told me he doesn’t think scientists should take them seriously. “If you’re doing empirical science, and that’s what responsible physics is, then I don’t see that Boltzmann brains have a place there,” he said. He also told me that this essay is part of the problem. “My fear is that you’re making the situation worse,” he said. “You are encouraging this kind of mania for every physicist ... to produce some extraordinary, wild new result.” By writing about Boltzmann brains, am I detracting from the work of researchers making real, empirical, measurable strides forward?",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Carroll, on the other hand, thinks there’s a Boltzmann brain–shaped reckoning coming because physicists haven’t really dealt with questions about quantum mechanics at the end of the universe. “I think that people are just getting away with ignoring the problem, and eventually it will catch up to them,” he said. At the time of our conversation, he was preparing a lecture that he hoped would jump-start those efforts. “I’m basically going to be haranguing people,” he said. “We really should understand this better.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "As a writer, I found Boltzmann brains to be a gateway drug to the deepest, most unanswerable questions. They connect lukewarm coffee to the multiverse; they inspire speculative realities and diligent skepticism. Most vividly, they sharply illuminate a kind of cultural challenge that cosmologists face.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Serious physicists, as Norton suggested, interpret and understand natural phenomena in serious, rigorous, technical ways. For particle physicists and astrophysicists, who have the benefit of data, this task is appealing and rewarding. Cosmologists get less satisfaction from it. “Cosmology really throws us for a loop,” Albrecht told me. They chase the biggest, most unanswerable questions of all, and the quest to understand the universe from beginning to end is opaque.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Here’s how I’ve begun thinking of cosmology, as an outsider looking in: It’s as though we’ve awakened on a train barreling through strange terrain. We see things stream by outside, and as our journey continues, we develop tools to identify what’s close and what’s far away. We learn to measure how fast we’re moving and gather hints about whether we’re speeding up or slowing down. We build sophisticated, ultraprecise machines that provide reams of empirical information. But we can never determine with certainty where we started or where we’re headed. If that’s not frustrating enough, everyone who’s ever been alive has only ever been on this train. Life emerged long after it left the station and will be extinguished long before the end, so the only option is to look out the window for clues, collect more data, devise stories to make sense of that data, and argue a lot.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "To make peace with the problem, I found myself returning to Boltzmann himself. Toward the end of his life, he wrote essays about how theory works to push science forward, and the inevitable overturning of ideas. Will people ever be convinced that they’ve arrived at something “true”? Will cosmologists ever be satisfied that they’ve put big problems to rest?",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "“Interesting questions indeed!” he said during a talk in September 1899. “One almost regrets having to die long before they are decided. How immoderate we mortals are! Delight in watching the fluctuations of the contest is our true lot.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/whale-spot-1.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/11/UltralightDarkMatter-crCelsiusPictor-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/11/DES-cr.CTIO-NOIRLab-NSF-AURA-T.-Matsopoulos-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "![Illustration of a person looking at a surreal apple that is a combination of red and green, with an image of a regular, red apple in their mind.](https://www.quantamagazine.org/wp-content/uploads/2026/11/Death-of-Reality-cr.Samuel-Velasco-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "thermodynamics",
+      "surface": "thermodynamics",
+      "context_en": "I’m troubled by a nightmare that follows from the second law of thermodynamics, which is like the One Ring of physics, the law to which all others bend.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "inconceivably",
+      "surface": "inconceivably",
+      "context_en": "It suggests that when the universe is inconceivably ancient, everything will have run down, spread out, and gone dark and quiet.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "everything",
+      "surface": "everything",
+      "context_en": "It suggests that when the universe is inconceivably ancient, everything will have run down, spread out, and gone dark and quiet.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "understanding",
+      "surface": "understanding",
+      "context_en": "Our understanding of the second law is based on statistics and probability, so it leaves open the possibility of a random quantum fluctuation.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "statistics",
+      "surface": "statistics",
+      "context_en": "Our understanding of the second law is based on statistics and probability, so it leaves open the possibility of a random quantum fluctuation.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "probability",
+      "surface": "probability",
+      "context_en": "Our understanding of the second law is based on statistics and probability, so it leaves open the possibility of a random quantum fluctuation.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "考研"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "possibility",
+      "surface": "possibility",
+      "context_en": "Our understanding of the second law is based on statistics and probability, so it leaves open the possibility of a random quantum fluctuation.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "fluctuation",
+      "surface": "fluctuation",
+      "context_en": "Our understanding of the second law is based on statistics and probability, so it leaves open the possibility of a random quantum fluctuation.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "architecture",
+      "surface": "architecture",
+      "context_en": "Or at least one with a neural architecture identical to yours, with the same memories, desires, and quirks.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "attoseconds",
+      "surface": "attoseconds",
+      "context_en": "And then, after a few attoseconds, it’s gone.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "cosmological",
+      "surface": "cosmological",
+      "context_en": "In some leading cosmological models — which otherwise account for big questions about the origin and fate of everything — there’s a much higher probability that you, right now, are one of these brains, rather than an observant person living somewhere in an evolving, expanding universe.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "overwhelmingly",
+      "surface": "overwhelmingly",
+      "context_en": "This is the nightmare — that it’s overwhelmingly likely that reality is a fleeting quantum hiccup at the end of time.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "I’m troubled by a nightmare that follows from the second law of thermodynamics, which is like the One Ring of physics, the law to which all others bend.",
+      "structure": "共 28 词 · 3 个逗号分句（规则模式未做语法拆解）",
+      "zh": ""
+    },
+    {
+      "id": "s2",
+      "para_index": 1,
+      "en": "Keep waiting, and by the rules of probability, extremely unlikely things may manifest as fluctuations: a blue whale, or the Eiffel Tower, or a disembodied brain.",
+      "structure": "共 26 词 · 5 个逗号分句（规则模式未做语法拆解）",
+      "zh": ""
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "In some leading cosmological models — which otherwise account for big questions about the origin and fate of everything — there’s a much higher probability that you, right now, are one of these brains, rather than an observant person living somewhere in an evolving, expanding universe.",
+      "structure": "共 44 词 · 5 个逗号分句（规则模式未做语法拆解）",
+      "zh": ""
+    },
+    {
+      "id": "s4",
+      "para_index": 3,
+      "en": "“Frankly, I don’t think we are, but that’s kind of instinct, rather than logic,” the cosmologist Alan Guth of the Massachusetts Institute of Technology told me cheerfully.",
+      "structure": "共 27 词 · 5 个逗号分句（规则模式未做语法拆解）",
+      "zh": ""
+    }
+  ]
+}
