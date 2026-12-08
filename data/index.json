@@ -1,7 +1,55 @@
 {
-  "generated_at": "2026-12-08T08:36:28+00:00",
-  "count": 6,
+  "generated_at": "2026-12-08T10:28:28+00:00",
+  "count": 8,
   "articles": [
+    {
+      "id": "2026-12-07-quanta-magazine-what-can-we-learn-from-the-absurdity-of-boltzmann-brains",
+      "url_hash": "b4001ca2e19ee7423a9e9174eea0b7a3367b6b5f7d21730c2e7c1601692c5c39",
+      "canonical_url": "https://www.quantamagazine.org/what-can-we-learn-from-the-absurdity-of-boltzmann-brains-20261207",
+      "title": "What Can We Learn From the Absurdity of Boltzmann Brains?",
+      "editorial_note": "",
+      "source": "Quanta Magazine",
+      "source_id": "quanta",
+      "published_at": "2026-12-07",
+      "updated_at": "2026-12-08T10:27:46+00:00",
+      "score": 9.2,
+      "difficulty": "B1",
+      "word_count": 2614,
+      "read_time_min": 14,
+      "tags": [
+        "Science & Health",
+        "Long Read"
+      ],
+      "primary_category": "science",
+      "content_type": "deep-dive",
+      "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Qualia_BoltzmannBrains-crOlgaKhaletskaya-Social.jpg",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-07-mit-technology-review-openais-chief-scientist-we-must-establish-a-stopping-poin",
+      "url_hash": "89f391908513374ad248b1e210fc3aab6111cfc51e8d78884c984cbc5886fd13",
+      "canonical_url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point",
+      "title": "OpenAI’s chief scientist: “We must establish a stopping point”",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-07",
+      "updated_at": "2026-12-08T10:28:28+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 2445,
+      "read_time_min": 13,
+      "tags": [
+        "Science & Health",
+        "Long Read"
+      ],
+      "primary_category": "science",
+      "content_type": "deep-dive",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/perplexity-threshold3.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
     {
       "id": "2026-11-23-the-conversation-how-did-the-cop31-climate-agreement-fall-apart-and-what-happ",
       "url_hash": "427309178e0ec409a559e8e9e25f505c55e7b74e093b4332108d9de0713b13dd",
