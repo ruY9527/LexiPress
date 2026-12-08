@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import sqlite3
 from contextlib import contextmanager
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable, Iterator, Sequence
 
@@ -95,10 +95,25 @@ CREATE TABLE IF NOT EXISTS articles (
     updated_at TEXT
 );
 
+CREATE TABLE IF NOT EXISTS llm_usage (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT NOT NULL,
+    task_type TEXT NOT NULL,
+    article_id TEXT DEFAULT '',
+    model TEXT DEFAULT '',
+    prompt_tokens INTEGER DEFAULT 0,
+    completion_tokens INTEGER DEFAULT 0,
+    latency_ms INTEGER DEFAULT 0,
+    estimated_cost REAL DEFAULT 0.0,
+    ok INTEGER DEFAULT 1,
+    error_message TEXT DEFAULT ''
+);
+
 CREATE INDEX IF NOT EXISTS idx_articles_status ON articles(status);
 CREATE INDEX IF NOT EXISTS idx_articles_source ON articles(source_id);
 CREATE INDEX IF NOT EXISTS idx_articles_score ON articles(score DESC);
 CREATE INDEX IF NOT EXISTS idx_articles_published ON articles(published_at DESC);
+CREATE INDEX IF NOT EXISTS idx_llm_usage_created ON llm_usage(created_at DESC);
 """
 
 
@@ -141,6 +156,9 @@ class Storage:
     def init_db(self) -> None:
         with self.connect() as conn:
             conn.executescript(SCHEMA)
+            columns = {row["name"] for row in conn.execute("PRAGMA table_info(articles)")}
+            if "editorial_note" not in columns:
+                conn.execute("ALTER TABLE articles ADD COLUMN editorial_note TEXT DEFAULT ''")
 
     # ------------------------------------------------------------------
     # 源（sources）
@@ -419,6 +437,8 @@ class Storage:
                         now,
                     ),
                 )
+        with self.connect() as conn:
+            conn.execute("UPDATE articles SET editorial_note = ? WHERE id = ?", (article.editorial_note, article_id))
         article.id = article_id
         return article_id
 
@@ -532,6 +552,117 @@ class Storage:
             ).fetchone()
         return int(row["c"]) if row else 0
 
+    # ------------------------------------------------------------------
+    # LLM 调用账本（v2.2 TokenCostLedger）
+    # ------------------------------------------------------------------
+
+    def record_llm_usage(
+        self,
+        *,
+        task_type: str,
+        article_id: str = "",
+        model: str = "",
+        prompt_tokens: int = 0,
+        completion_tokens: int = 0,
+        latency_ms: int = 0,
+        ok: bool = True,
+        error_message: str = "",
+    ) -> int:
+        """写入一条 LLM 调用记录，返回自增主键。
+
+        成本按 `config/settings.yaml` 里 `llm.price_*_per_1m` 估算；单价缺失
+        或为 0 时成本记为 0.0，不会隐式猜测价格。
+        """
+
+        llm = load_settings().llm
+        cost = llm.estimate_cost(int(prompt_tokens or 0), int(completion_tokens or 0))
+        with self.connect() as conn:
+            cur = conn.execute(
+                """
+                INSERT INTO llm_usage
+                    (created_at, task_type, article_id, model, prompt_tokens,
+                     completion_tokens, latency_ms, estimated_cost, ok, error_message)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    iso_now(),
+                    str(task_type or "unknown"),
+                    str(article_id or ""),
+                    str(model or ""),
+                    int(prompt_tokens or 0),
+                    int(completion_tokens or 0),
+                    int(latency_ms or 0),
+                    float(cost),
+                    1 if ok else 0,
+                    str(error_message or "")[:500],
+                ),
+            )
+            return int(cur.lastrowid or 0)
+
+    def get_llm_usage_summary(self, days: int = 30) -> dict[str, Any]:
+        """返回近 `days` 天的调用数、成功率、token 与成本汇总。"""
+
+        llm = load_settings().llm
+        window = max(1, int(days or 30))
+        today = date.today().isoformat()
+        since = (date.today() - timedelta(days=window - 1)).isoformat()
+        with self.connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT created_at, task_type, article_id, model, prompt_tokens,
+                       completion_tokens, latency_ms, estimated_cost, ok, error_message
+                FROM llm_usage
+                WHERE substr(created_at,1,10) >= ?
+                ORDER BY created_at DESC, id DESC
+                """,
+                (since,),
+            ).fetchall()
+            total_row = conn.execute("SELECT COUNT(*) AS c FROM llm_usage").fetchone()
+
+        records = [dict(row) for row in rows]
+
+        def _bucket(items: list[dict[str, Any]]) -> dict[str, Any]:
+            calls = len(items)
+            failures = sum(1 for i in items if not int(i.get("ok") or 0))
+            prompt = sum(int(i.get("prompt_tokens") or 0) for i in items)
+            completion = sum(int(i.get("completion_tokens") or 0) for i in items)
+            cost = round(sum(float(i.get("estimated_cost") or 0.0) for i in items), 6)
+            return {
+                "calls": calls,
+                "failures": failures,
+                "success_rate": round((calls - failures) / calls, 4) if calls else 0.0,
+                "prompt_tokens": prompt,
+                "completion_tokens": completion,
+                "total_tokens": prompt + completion,
+                "estimated_cost": cost,
+            }
+
+        by_task: dict[str, dict[str, Any]] = {}
+        for item in records:
+            key = str(item.get("task_type") or "unknown")
+            by_task.setdefault(key, []).append(item)
+
+        return {
+            "days": window,
+            "currency": llm.currency,
+            "currency_symbol": llm.currency_symbol,
+            "price_input_per_1m": llm.price_input_per_1m,
+            "price_output_per_1m": llm.price_output_per_1m,
+            "all_time_calls": int(total_row["c"]) if total_row else 0,
+            "today": _bucket([r for r in records if str(r.get("created_at") or "")[:10] == today]),
+            "last_7d": _bucket(
+                [
+                    r
+                    for r in records
+                    if str(r.get("created_at") or "")[:10]
+                    >= (date.today() - timedelta(days=6)).isoformat()
+                ]
+            ),
+            "window": _bucket(records),
+            "by_task_type": {k: _bucket(v) for k, v in sorted(by_task.items())},
+            "recent": records[:15],
+        }
+
     def dashboard_stats(self) -> dict[str, Any]:
         status_counts = self.count_by_status()
         health = self.list_source_health()
@@ -602,7 +733,7 @@ class Storage:
     def parsed_path_for(self, article_id: str) -> Path:
         return self.parsed_dir / f"{article_id}.json"
 
-    def export_parsed_article(self, article: ParsedArticle) -> Path:
+    def export_parsed_article(self, article: ParsedArticle, *, publish: bool = True) -> Path:
         """原子写入 `data/parsed/<id>.json` 并更新 `data/index.json`。"""
 
         payload = article.model_dump(mode="json")
@@ -614,6 +745,7 @@ class Storage:
             url_hash=article.url_hash,
             canonical_url=article.original_url,
             title=article.title,
+            editorial_note=article.editorial_note,
             source=article.source,
             source_id=article.source_id,
             published_at=article.published_at,
@@ -627,7 +759,10 @@ class Storage:
             vocab_count=len(article.vocab),
             parser_mode=article.parser_mode,
         )
-        self.upsert_index_entry(entry)
+        if publish:
+            self.upsert_index_entry(entry)
+        with self.connect() as conn:
+            conn.execute("UPDATE articles SET title = ?, editorial_note = ?, updated_at = ? WHERE id = ?", (article.title, article.editorial_note, iso_now(), article.id))
         return path
 
     def load_parsed(self, article_id: str) -> dict[str, Any] | None:
@@ -833,6 +968,12 @@ class Storage:
                     ),
                 )
 
+        notes = {e["id"]: e.get("editorial_note", "") for e in index_entries if e.get("id")}
+        for aid, parsed in parsed_map.items():
+            notes[aid] = parsed.get("editorial_note") or notes.get(aid, "")
+        with self.connect() as conn:
+            for aid, note in notes.items():
+                conn.execute("UPDATE articles SET editorial_note = ? WHERE id = ?", (note, aid))
         return stats
 
     def sync_db_to_index(self) -> dict[str, int]:

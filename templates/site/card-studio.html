@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}精读卡工作室 · {{ site.title }}{% endblock %}
+{% block description %}把所选原文、词汇和精读解释编成可恢复的系列长图。{% endblock %}
+{% block body_class %}page-card-studio{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="{{ base_url }}/static/css/card-studio.css">{% endblock %}
+{% block content %}
+<main class="studio-shell" data-role="card-studio">
+  <header class="studio-head">
+    <div><span class="eyebrow">STUDY CARD STUDIO</span><h1>精读卡工作室</h1><p>内容快照独立于文章和词库；导出不会发布或修改学习进度。</p></div>
+    <div class="studio-head__actions"><a class="btn-ghost" href="{{ base_url }}/">返回文章</a><button class="btn-ghost" type="button" data-card-action="duplicate">另存副本</button></div>
+  </header>
+  <section class="studio-modes" aria-label="卡片模式">
+    <button type="button" data-card-mode="recap" class="is-active" aria-pressed="true">单篇回顾</button>
+    <button type="button" data-card-mode="fulltext" aria-pressed="false">单篇全文</button>
+    <button type="button" data-card-mode="collection" aria-pressed="false">多篇专题</button>
+    <span data-role="draft-status" role="status">正在准备草稿…</span>
+  </section>
+  <div class="studio-mobile-tabs" role="tablist" aria-label="编辑区"><button role="tab" data-studio-tab="content" class="is-active">内容</button><button role="tab" data-studio-tab="preview">预览</button><button role="tab" data-studio-tab="style">样式</button></div>
+  <div class="studio-grid">
+    <aside class="studio-content is-active" data-studio-panel="content" aria-label="卡片内容">
+      <label>卡片标题<input data-role="card-title" maxlength="160" required value="我的精读卡"></label>
+      <label>副标题 / 专题导语<textarea data-role="card-subtitle" rows="3" maxlength="1000" placeholder="个人整理（可选）"></textarea></label>
+      <section data-role="article-picker"><h2>来源文章</h2><div data-role="selected-articles"></div><select data-role="article-select" aria-label="从已发布文章添加"><option value="">加载文章索引…</option></select><button class="btn-ghost" type="button" data-card-action="add-article">添加文章</button><p class="hint">回顾 / 全文限 1 篇；专题需 2～5 篇。</p></section>
+      <div class="studio-content__tools"><button class="btn-ghost" type="button" data-card-action="suggestions">使用建议内容</button><button class="btn-ghost" type="button" data-card-action="add-reflection">添加个人心得</button></div>
+      <h2>模块顺序与内容</h2><ol class="studio-blocks" data-role="block-list"></ol>
+      <details class="draft-transfer"><summary>草稿备份与恢复</summary><button class="btn-ghost" type="button" data-card-action="export-json">导出草稿 JSON</button><button class="btn-ghost" type="button" data-card-action="export-markdown">导出 Markdown</button><label class="btn-ghost">导入草稿 JSON<input type="file" data-role="import-json" accept="application/json,.json" hidden></label><div data-role="import-preview"></div></details>
+    </aside>
+    <section class="studio-preview" data-studio-panel="preview" aria-label="真实 Canvas 预览">
+      <div class="preview-toolbar"><span data-role="layout-summary">尚未排版</span><button class="btn-primary" type="button" data-card-action="render">生成预览</button></div>
+      <div class="preview-canvases" data-role="preview-canvases"></div>
+      <details class="accessible-card"><summary>卡片文本内容（辅助阅读）</summary><div data-role="card-text"></div></details>
+      <div data-role="png-pages" class="png-pages"></div>
+    </section>
+    <aside class="studio-style" data-studio-panel="style" aria-label="卡片样式">
+      <label>模板<select data-role="card-template"><option value="editorial-paper">晨纸精读</option><option value="vocab-notes">词汇札记</option></select></label>
+      <label>语言<select data-role="card-language"><option value="bilingual">中英双语</option><option value="en">纯英文</option></select></label>
+      <label>字号<select data-role="card-font"><option value="s">紧凑</option><option value="m" selected>标准</option><option value="l">舒展</option></select></label>
+      <label>PNG 宽度<select data-role="card-width"><option value="720">720 px</option><option value="1080" selected>1080 px</option></select></label>
+      <label>单张高度策略<select data-role="card-height"><option value="3072">标准分图（3072 px）</option><option value="6000">长图（能力检测后最高 6000 px）</option></select></label>
+      <label class="check-row"><input type="checkbox" data-role="include-reflection"> 分享图包含个人心得</label>
+      <label class="check-row"><input type="checkbox" data-role="show-phonetic" checked> 显示音标</label>
+      <label class="check-row"><input type="checkbox" data-role="show-context" checked> 显示原文例句</label>
+      <label class="check-row"><input type="checkbox" data-role="qr-enabled"> 添加真实来源二维码</label>
+      <label data-role="qr-source-row">二维码来源<select data-role="qr-source"><option value="original">原刊网址</option><option value="site">本站公开文章地址</option></select></label>
+      <p class="hint">本站二维码需要 HTTPS public_origin；本地预览地址不会作为公开链接。</p>
+      <button class="btn-primary" type="button" data-card-action="export-png">生成 PNG 系列</button>
+      <p data-role="export-status" role="status"></p>
+    </aside>
+  </div>
+</main>
+{% endblock %}
+{% block scripts %}
+<script src="{{ base_url }}/static/js/card-layout.js" defer></script>
+<script src="{{ base_url }}/static/js/vendor/qrcode.js" defer></script>
+<script src="{{ base_url }}/static/js/card-renderer.js" defer></script>
+<script src="{{ base_url }}/static/js/card-studio.js" defer></script>
+{% endblock %}

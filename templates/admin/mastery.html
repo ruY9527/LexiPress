@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}熟词表管理 · LexiPress Admin{% endblock %}
+{% block page_title %}熟词表管理{% endblock %}
+{% block page_sub %}Adaptive Mastery Filter{% endblock %}
+
+{% block content %}
+<section class="card" style="margin-bottom:16px;">
+  <div class="card__head">
+    <h2 class="card__title">已掌握熟词表（i+1 过滤）</h2>
+    <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">
+      共 <strong data-role="mastery-count">{{ word_count }}</strong> 词 ·
+      {{ '已写入 ' if known_words_exists else '尚未创建 ' }}<code>{{ known_words_path }}</code>
+    </span>
+  </div>
+  <div class="card__body">
+    <p style="font-size:0.82rem;line-height:1.7;color:var(--text-secondary);margin:0 0 14px;">
+      LLM 精读时会先读这张表：表内已掌握的词不再选入生词区，prompt 里只会注入本文实际出现的熟词（最多 40 个）。
+      规则解析器也会跳过这些词，保证 i+1 选词。可从 VocabAtlas 备份 JSON 自动提取 srs_level ≥ 阈值 的词。
+    </p>
+
+    <div class="row row--tight" style="margin-bottom:12px;">
+      <button class="btn btn--sm" data-action="mastery-reload">刷新</button>
+      <button class="btn btn--sm btn--ghost" data-action="mastery-download">下载 .txt</button>
+      <select class="select" data-role="mastery-min-srs" style="max-width:200px;">
+        <option value="3">VocabAtlas 阈值：srs ≥ 3</option>
+        <option value="4" selected>VocabAtlas 阈值：srs ≥ 4（默认）</option>
+        <option value="5">VocabAtlas 阈值：srs ≥ 5</option>
+        <option value="6">VocabAtlas 阈值：srs ≥ 6</option>
+      </select>
+      <select class="select" data-role="mastery-mode" style="max-width:180px;">
+        <option value="merge" selected>合并进既有表</option>
+        <option value="replace">覆盖整张表</option>
+      </select>
+    </div>
+
+    <label class="mono" style="display:block;font-size:0.72rem;color:var(--text-muted);margin-bottom:6px;">① 粘贴词表（换行 / 空格 / 逗号分隔均可）</label>
+    <textarea class="input" data-role="mastery-text" rows="5" style="width:100%;font-family:var(--mono);font-size:0.78rem;resize:vertical;" placeholder="attention&#10;infrastructure&#10;deliberate"></textarea>
+
+    <label class="mono" style="display:block;font-size:0.72rem;color:var(--text-muted);margin:14px 0 6px;">② 或上传 VocabAtlas 备份 JSON</label>
+    <div class="row row--tight">
+      <input class="input input--grow" type="file" accept=".json,application/json" data-role="mastery-file">
+      <button class="btn btn--primary" data-action="mastery-save">保存到熟词表</button>
+    </div>
+    <div class="mono" data-role="mastery-status" style="margin-top:12px;font-size:0.75rem;color:var(--text-muted);"></div>
+  </div>
+</section>
+
+<section class="card">
+  <div class="card__head">
+    <h2 class="card__title">当前词表</h2>
+    <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">按字母序 · 仅小写词元</span>
+  </div>
+  <div class="card__body">
+    <div class="row row--tight" style="flex-wrap:wrap;gap:6px;" data-role="mastery-words">
+      {% for word in words %}
+      <span class="badge">{{ word }}</span>
+      {% endfor %}
+      {% if not words %}
+      <div class="empty" style="padding:18px 0;">熟词表还是空的。可以先在前台抽屉里点「导出已掌握熟词表」，或在这里粘贴词表。</div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/admin-static/mastery.js" defer></script>
+{% endblock %}

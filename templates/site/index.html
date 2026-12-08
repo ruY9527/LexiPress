@@ -34,7 +34,8 @@
       <h1 class="hero__title" id="featured-title">
         <a href="{{ base_url }}/articles/{{ featured.id }}/">{{ featured.title }}</a>
       </h1>
-      <p class="hero__excerpt">{{ featured.excerpt }}</p>
+      {% if featured.editorial_note %}<p class="editorial-note">✦ 主编按：{{ featured.editorial_note }}</p>{% endif %}
+        <p class="hero__excerpt">{{ featured.excerpt }}</p>
       <div class="hero__actions">
         <a class="btn-primary" href="{{ base_url }}/articles/{{ featured.id }}/">
           开始精读
@@ -99,10 +100,11 @@
   </section>
 
   {# ---------------- Bento 网格 ---------------- #}
-  <section class="grid" data-role="grid" aria-label="精选刊物">
+  <section class="grid" data-role="grid" data-page-size="{{ page_size }}" aria-label="精选刊物">
     {% for a in articles %}
-    <article class="card"
+    <article class="card{% if loop.index0 >= page_size %} is-deferred{% endif %}"
              data-article-id="{{ a.id }}"
+             data-card-index="{{ loop.index0 }}"
              data-source="{{ a.source_id or a.source }}"
              data-level="{{ a.difficulty }}"
              data-read="0">
@@ -128,6 +130,15 @@
       <p><button class="btn-ghost" type="button" data-action="reset-filters" style="max-width:200px;margin:0 auto;">重置筛选</button></p>
     </div>
   </section>
+
+  {% if articles|length > page_size %}
+  <div class="load-more" data-role="load-more-bar">
+    <button class="btn-ghost" type="button" data-action="load-more" data-role="load-more">
+      加载更多 <span data-role="load-more-count">{{ articles|length - page_size }}</span> 篇
+    </button>
+    <p class="load-more__hint" data-role="load-more-hint">每页 {{ page_size }} 篇 · 筛选对未展开的卡片同样生效</p>
+  </div>
+  {% endif %}
   {% else %}
   <section class="blank-slate">
     <h2>第一期正在排版中</h2>

@@ -12,10 +12,18 @@ from __future__ import annotations
 import json
 import math
 import re
+import time
 from dataclasses import dataclass
 from typing import Any, Callable, Iterable
 
 from .config import load_settings
+from .mastery import (
+    build_known_words_prompt_block,
+    filter_known_vocab,
+    in_article_known_words,
+    load_known_words,
+    _normalize as _normalize_word,
+)
 from .models import (
     ArticleOverview,
     Difficulty,
@@ -141,7 +149,8 @@ STUDY_USER_TEMPLATE = """请对下面这篇英文外刊文章做精读提炼，�
   }},
   "vocab": [
     {{
-      "term": "原文中真实出现的词或短语（原形或原文形态均可，必须能在正文中按词边界找到）",
+      "term": "词典原形或短语",
+      "surface": "正文中逐字出现的实际词形",
       "phonetic": "/IPA/",
       "pos": "n. / v. / adj. / adv. / phrase / idiom",
       "meaning_zh": "贴合当前语境的中文释义",
@@ -187,8 +196,9 @@ class LLMCallStats:
 class RuleOnlyParser:
     """无 LLM 时的规则降级解析器：产出合法、可发布的 ParsedArticle。"""
 
-    def __init__(self, settings=None):
+    def __init__(self, settings=None, known_words: set[str] | None = None):
         self.settings = settings or load_settings()
+        self.known_words = known_words if known_words is not None else load_known_words()
 
     def parse(self, raw: RawArticle, *, vocab_limit: int = 12, sentence_limit: int = 4) -> ParsedArticle:
         paragraphs = [ParagraphPair(index=i, en=p, zh="") for i, p in enumerate(raw.paragraphs)]
@@ -199,6 +209,8 @@ class RuleOnlyParser:
 
         vocab = self._build_vocab(raw.paragraphs, vocab_limit)
         sentences = self._build_sentences(raw.paragraphs, sentence_limit)
+        _populate_vocab_context(vocab, raw.paragraphs)
+        _locate_sentences(sentences, raw.paragraphs)
         overview = self._build_overview(raw, word_count, difficulty)
 
         return ParsedArticle(
@@ -216,6 +228,7 @@ class RuleOnlyParser:
             word_count=word_count,
             read_time_min=raw.read_time_min or read_time_minutes(word_count),
             score=raw.score,
+            editorial_note=raw.editorial_note,
             audio_url="",
             parsed_at=iso_now(),
             parser_mode="rule",
@@ -235,6 +248,9 @@ class RuleOnlyParser:
                 break
             for term in advanced_candidates(para, limit=6):
                 if term in used or len(items) >= limit:
+                    continue
+                # i+1 过滤：熟词不进入生词表，但继续补位到 limit
+                if _normalize_word(term) in self.known_words:
                     continue
                 used.add(term)
                 items.append(
@@ -301,12 +317,25 @@ class RuleOnlyParser:
 class StudyParser:
     """LLM 精读解析器，带自动降级。"""
 
-    def __init__(self, settings=None, client: Any | None = None):
+    def __init__(self, settings=None, client: Any | None = None, storage: Any | None = None):
         self.settings = settings or load_settings()
-        self.rule_parser = RuleOnlyParser(self.settings)
+        self.storage = storage
+        self.known_words = self._load_known_words()
+        self.rule_parser = RuleOnlyParser(self.settings, known_words=self.known_words)
         self.stats = LLMCallStats()
         self._client = client
         self._client_ready = client is not None
+        self._current_article_id = ""
+
+    def _load_known_words(self) -> set[str]:
+        return load_known_words()
+
+    def reload_known_words(self) -> set[str]:
+        """后台更新熟词表后调用，令下一次解析立刻生效。"""
+
+        self.known_words = self._load_known_words()
+        self.rule_parser.known_words = self.known_words
+        return self.known_words
 
     # ------------------------------------------------------------------
     # 对外入口
@@ -319,6 +348,7 @@ class StudyParser:
     async def parse_article(self, raw: RawArticle, force_rule_only: bool = False) -> ParsedArticle:
         """解析单篇；任何异常都回落到规则模式，绝不抛给调用方。"""
 
+        self._current_article_id = raw.id
         if force_rule_only or not self.llm_available:
             return self.rule_parser.parse(raw)
 
@@ -350,13 +380,27 @@ class StudyParser:
         self._client_ready = True
         return self._client
 
-    async def _chat_json(self, system: str, user: str, *, max_retries: int | None = None) -> Any:
-        """调用 OpenAI 兼容接口并返回解析后的 JSON，带重试。"""
+    async def _chat_json(
+        self,
+        system: str,
+        user: str,
+        *,
+        max_retries: int | None = None,
+        task_type: str = "parse_study",
+        article_id: str = "",
+    ) -> Any:
+        """调用 OpenAI 兼容接口并返回解析后的 JSON，带重试。
+
+        每次真实调用都会写入 `llm_usage` 账本（v2.2 TokenCostLedger），
+        失败调用也记一笔 `ok=0`，便于后台看到失败率。
+        """
 
         retries = self.settings.llm.max_retries if max_retries is None else max_retries
         client = self._get_client()
         last_error: Exception | None = None
+        target_article = article_id or self._current_article_id
         for attempt in range(retries + 1):
+            started = time.perf_counter()
             try:
                 self.stats.calls += 1
                 resp = await client.chat.completions.create(
@@ -370,18 +414,64 @@ class StudyParser:
                 )
                 content = resp.choices[0].message.content or ""
                 usage = getattr(resp, "usage", None)
-                if usage is not None:
-                    self.stats.prompt_tokens += int(getattr(usage, "prompt_tokens", 0) or 0)
-                    self.stats.completion_tokens += int(getattr(usage, "completion_tokens", 0) or 0)
+                prompt_tokens = int(getattr(usage, "prompt_tokens", 0) or 0) if usage is not None else 0
+                completion_tokens = int(getattr(usage, "completion_tokens", 0) or 0) if usage is not None else 0
+                self.stats.prompt_tokens += prompt_tokens
+                self.stats.completion_tokens += completion_tokens
+                self._record_usage(
+                    task_type=task_type,
+                    article_id=target_article,
+                    prompt_tokens=prompt_tokens,
+                    completion_tokens=completion_tokens,
+                    latency_ms=int((time.perf_counter() - started) * 1000),
+                    ok=True,
+                )
                 return safe_json_loads(content)
             except Exception as exc:  # noqa: BLE001
                 last_error = exc
+                self._record_usage(
+                    task_type=task_type,
+                    article_id=target_article,
+                    latency_ms=int((time.perf_counter() - started) * 1000),
+                    ok=False,
+                    error_message=str(exc),
+                )
                 if attempt < retries:
                     import asyncio
 
                     await asyncio.sleep(1.2 * (2**attempt))
                     continue
         raise RuntimeError(f"LLM 调用失败：{last_error}")
+
+    def _record_usage(
+        self,
+        *,
+        task_type: str,
+        article_id: str,
+        prompt_tokens: int = 0,
+        completion_tokens: int = 0,
+        latency_ms: int = 0,
+        ok: bool = True,
+        error_message: str = "",
+    ) -> None:
+        """把一次调用写进成本账本；没有 storage 时静默跳过（纯解析场景）。"""
+
+        storage = self.storage
+        if storage is None:
+            return
+        try:
+            storage.record_llm_usage(
+                task_type=task_type,
+                article_id=article_id,
+                model=self.settings.llm.model,
+                prompt_tokens=prompt_tokens,
+                completion_tokens=completion_tokens,
+                latency_ms=latency_ms,
+                ok=ok,
+                error_message=error_message,
+            )
+        except Exception:  # noqa: BLE001 - 记账失败绝不影响解析主流程
+            return
 
     async def _translate_paragraphs(self, paragraphs: Iterable[str]) -> list[str]:
         """阶段 A：分批逐段翻译，按 index 回填。"""
@@ -398,7 +488,7 @@ class StudyParser:
             )
             user = TRANSLATE_USER_TEMPLATE.format(count=len(batch), payload=payload)
             try:
-                data = await self._chat_json(TRANSLATE_SYSTEM, user)
+                data = await self._chat_json(TRANSLATE_SYSTEM, user, task_type="parse_translate")
                 translations = data.get("translations") if isinstance(data, dict) else None
                 if not isinstance(translations, list):
                     continue
@@ -432,7 +522,10 @@ class StudyParser:
             sent_min=llm.sentence_min,
             sent_max=llm.sentence_max,
         )
-        data = await self._chat_json(STUDY_SYSTEM, user)
+        # i+1：只把本文真实出现的熟词注入 Prompt，最多 40 个
+        known_hits = in_article_known_words(self.known_words, raw.paragraphs)
+        user += build_known_words_prompt_block(known_hits)
+        data = await self._chat_json(STUDY_SYSTEM, user, task_type="parse_study")
         if not isinstance(data, dict):
             raise ValueError("阶段 B 返回结构不是 JSON 对象")
 
@@ -461,6 +554,7 @@ class StudyParser:
                 VocabItem(
                     id=f"v{len(vocab) + 1}",
                     term=term,
+                    surface=str(entry.get("surface") or "").strip(),
                     phonetic=str(entry.get("phonetic") or "").strip(),
                     pos=str(entry.get("pos") or "").strip(),
                     meaning_zh=str(entry.get("meaning_zh") or "").strip(),
@@ -501,7 +595,13 @@ class StudyParser:
         # 校正 para_index：确保 term 真的在该段出现
         vocab = self._fix_para_index(vocab, raw.paragraphs)
         # 过滤掉正文里找不到的 term（避免高亮算法空转）
-        vocab = [v for v in vocab if _term_exists(v.term, body)] or vocab
+        vocab = [v for v in vocab if _term_exists(v.term, body, v.surface)] or vocab
+        # i+1 确定性兜底：模型即便被提示仍挑了熟词，这里也一律剔除
+        vocab = filter_known_vocab(vocab, self.known_words)
+        for idx, item in enumerate(vocab, start=1):
+            item.id = f"v{idx}"
+        _populate_vocab_context(vocab, raw.paragraphs)
+        _locate_sentences(sentences, raw.paragraphs)
 
         paragraphs = [
             ParagraphPair(index=i, en=text, zh=translations[i] if i < len(translations) else "")
@@ -523,6 +623,7 @@ class StudyParser:
             word_count=word_count,
             read_time_min=raw.read_time_min or read_time_minutes(word_count),
             score=raw.score,
+            editorial_note=raw.editorial_note,
             audio_url="",
             parsed_at=iso_now(),
             parser_mode="llm",
@@ -553,7 +654,7 @@ class StudyParser:
             term = item.term.strip()
             if not term:
                 continue
-            pattern = re.compile(r"(?<![A-Za-z])" + re.escape(term) + r"(?![A-Za-z])", re.IGNORECASE)
+            pattern = vocab_regex(term, item.surface)
             if 0 <= item.para_index < len(paragraphs) and pattern.search(paragraphs[item.para_index]):
                 continue
             for idx, para in enumerate(paragraphs):
@@ -604,10 +705,51 @@ def _guess_pos(term: str) -> str:
     return ""
 
 
-def _term_exists(term: str, body: str) -> bool:
+def _build_inflection_regex(word: str) -> str:
+    """Conservative bounded forms; phrases and short words remain literal."""
+    word = word.strip()
+    base = re.escape(word)
+    if len(word) < 4 or not re.fullmatch(r"[A-Za-z]+", word):
+        return base
+    forms = [base + r"(?:s|es|ed|d|ing|er|est|ly|ity|tion|ment)?"]
+    if word.lower().endswith("e"):
+        forms.append(re.escape(word[:-1]) + r"(?:ing|ed|ity)")
+    if word.lower().endswith("y"):
+        forms.append(re.escape(word[:-1]) + r"(?:ies|ied|ily)")
+    if re.search(r"[aeiou][b-df-hj-np-tv-z]$", word, re.I):
+        forms.append(base + re.escape(word[-1]) + r"(?:ed|ing|er|est)")
+    return "(?:" + "|".join(forms) + ")"
+
+
+def vocab_regex(term: str, surface: str = "") -> re.Pattern[str]:
+    forms = ([re.escape(surface)] if surface else []) + [_build_inflection_regex(term)]
+    return re.compile(r"(?<![A-Za-z])(?:" + "|".join(forms) + r")(?![A-Za-z])", re.I)
+
+
+def _populate_vocab_context(vocab: list[VocabItem], paragraphs: list[str]) -> None:
+    StudyParser._fix_para_index(vocab, paragraphs)
+    for item in vocab:
+        if not 0 <= item.para_index < len(paragraphs):
+            item.context_en = ""
+            continue
+        pattern = vocab_regex(item.term, item.surface)
+        para = paragraphs[item.para_index]
+        match = pattern.search(para)
+        if match:
+            item.surface = match.group(0)
+        item.context_en = next((s for s in split_sentences(para) if pattern.search(s)), "")
+
+
+def _locate_sentences(sentences: list[SentenceAnalysis], paragraphs: list[str]) -> None:
+    for i, sentence in enumerate(sentences):
+        sentence.id = f"s{i + 1}"
+        sentence.para_index = next((j for j, p in enumerate(paragraphs) if clean_text(sentence.en) in clean_text(p)), 0)
+
+
+def _term_exists(term: str, body: str, surface: str = "") -> bool:
     if not term or not body:
         return False
-    pattern = re.compile(r"(?<![A-Za-z])" + re.escape(term.strip()) + r"(?![A-Za-z])", re.IGNORECASE)
+    pattern = vocab_regex(term, surface)
     return bool(pattern.search(body))
 
 
@@ -622,7 +764,7 @@ class ParseService:
     def __init__(self, storage, parser: StudyParser | None = None, settings=None):
         self.storage = storage
         self.settings = settings or load_settings()
-        self.parser = parser or StudyParser(self.settings)
+        self.parser = parser or StudyParser(self.settings, storage=storage)
 
     async def parse_by_id(self, article_id: str, force_rule_only: bool = False, publish: bool = False) -> dict[str, Any]:
         row = self.storage.get_article(article_id)
@@ -635,6 +777,7 @@ class ParseService:
             source_id=row.get("source_id") or "",
             source_name=row.get("source_name") or "",
             title=row["title"],
+            editorial_note=row.get("editorial_note") or "",
             author=row.get("author") or "",
             published_at=row.get("published_at") or "",
             fetched_at=row.get("fetched_at") or "",

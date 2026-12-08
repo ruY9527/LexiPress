@@ -331,3 +331,382 @@ def test_offline_article_is_not_built(tmp_path):
     assert summary.article_count == 1
     assert not (out / "articles" / drop.id).exists()
     assert (out / "articles" / keep.id).exists()
+
+
+# ---------------------------------------------------------------------------
+# v2.2 · ArchiveAndTopicHub（归档 / 专题 / RSS）
+# ---------------------------------------------------------------------------
+
+
+def test_archive_page_groups_by_month(built):
+    out, _ = built
+    page = out / "archive" / "index.html"
+    assert page.exists()
+    html = page.read_text(encoding="utf-8")
+    assert "timeline-jump" in html
+    assert "THE ARCHIVE" in html
+    # 三篇文章分别是 2026-11-21 / 22 / 23，应只剩一个月份分组
+    assert html.count('class="timeline__group"') == 1
+    assert "2026 · NOVEMBER" in html
+    assert 'href="/LexiPress/articles/2026-11-21-test-article-1/"' in html
+
+
+def test_month_groups_sort_and_metadata():
+    builder = SiteBuilder()
+    articles = [
+        {"id": "a3", "published_at": "2026-12-03", "title": "C", "word_count": 100, "difficulty": "C1", "score": 7.0},
+        {"id": "a1", "published_at": "2026-11-21", "title": "A", "word_count": 200, "difficulty": "B2", "score": 8.0},
+        {"id": "a2", "published_at": "2026-12-01", "title": "B", "word_count": 300, "difficulty": "B1", "score": 9.0},
+    ]
+    groups = builder.month_groups(articles)
+    assert [g["key"] for g in groups] == ["2026-12", "2026-11"]
+    assert groups[0]["count"] == 2 and groups[0]["word_total"] == 400
+    assert groups[0]["difficulties"] == ["B1", "C1"]
+    assert [a["id"] for a in groups[0]["articles"]] == ["a3", "a2"]  # 日期倒序
+    assert groups[1]["anchor"] == "m-2026-11"
+
+
+def test_topics_hub_pages_render(built):
+    out, _ = built
+    overview = out / "topics" / "index.html"
+    assert overview.exists()
+    html = overview.read_text(encoding="utf-8")
+    assert "TOPICS" in html
+    assert 'href="/LexiPress/topics/testing/"' in html
+    assert 'href="/LexiPress/topics/media/"' in html
+    # 单专题页
+    topic_page = out / "topics" / "testing" / "index.html"
+    assert topic_page.exists()
+    topic_html = topic_page.read_text(encoding="utf-8")
+    assert 'data-role="topic-articles"' in topic_html
+    assert 'data-topic="testing"' in topic_html
+    assert "/LexiPress/articles/2026-11-21-test-article-1/" in topic_html
+
+
+def test_topic_hubs_aggregate_case_insensitively():
+    builder = SiteBuilder()
+    articles = [
+        {"id": "a1", "title": "A", "tags": ["Testing", "Media"], "published_at": "2026-11-21", "word_count": 100, "vocab_count": 5, "difficulty": "B2", "score": 8.0},
+        {"id": "a2", "title": "B", "tags": ["testing", "testing"], "published_at": "2026-11-22", "word_count": 200, "vocab_count": 3, "difficulty": "C1", "score": 9.0},
+    ]
+    topics = builder.topic_hubs(articles)
+    by_slug = {t["slug"]: t for t in topics}
+    assert by_slug["testing"]["count"] == 2
+    assert by_slug["testing"]["word_total"] == 300
+    assert by_slug["testing"]["vocab_total"] == 8
+    assert by_slug["testing"]["representative_title"] == "B"
+    assert by_slug["media"]["count"] == 1
+    assert topics[0]["slug"] == "testing"  # 排序按 count
+
+
+def test_rss_feed_is_valid_rss2(built):
+    out, _ = built
+    feed = out / "feed.xml"
+    assert feed.exists()
+    xml = feed.read_text(encoding="utf-8")
+    assert xml.startswith('<?xml version="1.0" encoding="UTF-8"?>')
+    assert '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">' in xml
+    assert xml.count("<item>") == 3
+    assert "<title>Test Article Number 3</title>" in xml
+    assert "<guid isPermaLink=\"true\">/LexiPress/articles/2026-11-23-test-article-3/</guid>" in xml
+    assert "<pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>" in xml
+    assert '<atom:link href="/LexiPress/feed.xml" rel="self"' in xml
+    # XML 必须可解析
+    import xml.etree.ElementTree as ET
+
+    root = ET.fromstring(xml)
+    assert root.tag == "rss"
+    assert len(root.findall("./channel/item")) == 3
+
+
+def test_rss_escapes_xml_special_characters():
+    builder = SiteBuilder()
+    xml = builder.render_feed_xml(
+        [
+            {
+                "id": "a&b",
+                "title": 'A & B <draft> "quoted"',
+                "excerpt": "x & y",
+                "editorial_note": "note & more",
+                "source": "S & T",
+                "published_at": "2026-11-21",
+            }
+        ]
+    )
+    assert "A &amp; B &lt;draft&gt;" in xml
+    assert "S &amp; T" in xml
+    assert "<draft>" not in xml
+    import xml.etree.ElementTree as ET
+
+    assert ET.fromstring(xml).find("./channel/item/title").text == 'A & B <draft> "quoted"'
+
+
+def test_rss_uses_public_origin_when_configured(tmp_path):
+    from src.config import Settings, SiteConfig
+
+    storage = Storage(db_path=tmp_path / "t.db", index_path=tmp_path / "index.json", parsed_dir=tmp_path / "parsed")
+    storage.export_parsed_article(_make_article(1))
+    settings = Settings(site=SiteConfig(base_url="/LexiPress", public_origin="https://reader.example.com"))
+    out = tmp_path / "dist"
+    SiteBuilder(storage=storage, settings=settings).build(out)
+    xml = (out / "feed.xml").read_text(encoding="utf-8")
+    assert "https://reader.example.com/LexiPress/articles/2026-11-21-test-article-1/" in xml
+    assert '<atom:link href="https://reader.example.com/LexiPress/feed.xml"' in xml
+
+
+def test_rss_item_limit_is_capped(tmp_path):
+    builder = SiteBuilder()
+    articles = [
+        {"id": f"a{i}", "title": f"T{i}", "published_at": "2026-11-21", "excerpt": "", "source": "S"}
+        for i in range(40)
+    ]
+    xml = builder.render_feed_xml(articles)
+    assert xml.count("<item>") == 30
+
+
+# ---------------------------------------------------------------------------
+# v2.2 · 首页渐进加载
+# ---------------------------------------------------------------------------
+
+
+def test_home_defers_cards_beyond_page_size(tmp_path):
+    from src.config import Settings, SiteConfig
+
+    storage = Storage(db_path=tmp_path / "t.db", index_path=tmp_path / "index.json", parsed_dir=tmp_path / "parsed")
+    for i in range(1, 6):
+        storage.export_parsed_article(_make_article(i))
+    settings = Settings(site=SiteConfig(base_url="/LexiPress", articles_per_page=2))
+    out = tmp_path / "dist"
+    SiteBuilder(storage=storage, settings=settings).build(out)
+    html = (out / "index.html").read_text(encoding="utf-8")
+
+    assert 'data-page-size="2"' in html
+    # hero 占掉最新一篇，网格剩 4 篇；page_size=2 → 后 2 篇延后加载
+    assert html.count("is-deferred") == 2
+    assert 'data-action="load-more"' in html
+    assert 'data-role="load-more-count">2<' in html
+
+
+def test_home_and_topics_pages_use_base_url(tmp_path):
+    from src.config import Settings, SiteConfig
+
+    storage = Storage(db_path=tmp_path / "t.db", index_path=tmp_path / "index.json", parsed_dir=tmp_path / "parsed")
+    storage.export_parsed_article(_make_article(1))
+    for base_url in ("/LexiPress", "", "/nested/reading"):
+        settings = Settings(site=SiteConfig(base_url=base_url))
+        out = tmp_path / f"dist{base_url.replace('/', '_') or '_root'}"
+        SiteBuilder(storage=storage, settings=settings).build(out)
+
+        for page in (out / "index.html", out / "archive" / "index.html", out / "topics" / "index.html"):
+            html = page.read_text(encoding="utf-8")
+            for match in re.finditer(r'(?:href|src)="(/[^"]*)"', html):
+                url = match.group(1)
+                if base_url:
+                    assert url.startswith(base_url), f"{page} 出现未带前缀的根路径：{url}"
+            assert f'"{base_url}/manifest.webmanifest"' in html or base_url
+            assert f'{base_url}/feed.xml' in html
+
+        manifest = json.loads((out / "manifest.webmanifest").read_text(encoding="utf-8"))
+        assert manifest["start_url"] == f"{base_url}/"
+        assert manifest["scope"] == f"{base_url}/"
+        assert manifest["icons"][0]["src"] == f"{base_url}/static/icons/icon-192.svg"
+
+        sw = (out / "sw.js").read_text(encoding="utf-8")
+        assert f'BASE_URL = "{base_url}"' in sw
+        assert f'{base_url}/static/js/app.js' in sw
+
+
+# ---------------------------------------------------------------------------
+# v2.2 · OfflinePWAEngine
+# ---------------------------------------------------------------------------
+
+
+def test_manifest_is_valid_and_installed(built):
+    out, _ = built
+    manifest = json.loads((out / "manifest.webmanifest").read_text(encoding="utf-8"))
+    assert manifest["name"] == "LexiPress · 外刊精读工坊"
+    assert manifest["short_name"] == "LexiPress"
+    assert manifest["display"] == "standalone"
+    assert manifest["lang"] == "zh-CN"
+    assert manifest["theme_color"] == "#FAF8F5"
+    assert [i["sizes"] for i in manifest["icons"]] == ["192x192", "512x512"]
+    assert manifest["icons"][1]["purpose"] == "any maskable"
+    assert (out / "static" / "icons" / "icon-192.svg").exists()
+    assert (out / "static" / "icons" / "icon-512.svg").exists()
+
+
+def test_service_worker_precaches_and_guards(built):
+    out, _ = built
+    sw = (out / "sw.js").read_text(encoding="utf-8")
+    assert sw.startswith("/* LexiPress Service Worker")
+    assert "lexipress-v2.2-" in sw
+    assert '"/LexiPress/static/css/tokens.css"' in sw
+    assert '"/LexiPress/search-index.json"' in sw
+    # 跳过 /api/ 与跨域
+    assert '"/api/"' in sw or "'/api/'" in sw
+    assert "origin !== self.location.origin" in sw or "location.origin" in sw
+    assert "SKIP_WAITING" in sw and "CACHE_ARTICLE" in sw
+    assert "lexipress-offline-articles" in sw
+
+
+def test_service_worker_offline_fallback_reads_both_caches(built):
+    """BUG-02 回归：跨版本重建后 OFFLINE_CACHE 仍须命中，SWR 不得 resolve(null)。"""
+
+    sw = (built[0] / "sw.js").read_text(encoding="utf-8")
+    assert "const offlineCache = await caches.open(OFFLINE_CACHE);" in sw
+    assert "offlineCache.match(request)" in sw
+    assert "await cache.match(request);" in sw
+    assert "cached || network || fetch(request)" not in sw
+    assert "const response = await network;" in sw
+    assert "return response || Response.error();" in sw
+
+
+def test_cache_version_changes_with_content(tmp_path):
+    from src.config import Settings, SiteConfig
+
+    out_a = tmp_path / "a"
+    out_b = tmp_path / "b"
+    storage_a = Storage(db_path=tmp_path / "a.db", index_path=tmp_path / "ai.json", parsed_dir=tmp_path / "ap")
+    storage_b = Storage(db_path=tmp_path / "b.db", index_path=tmp_path / "bi.json", parsed_dir=tmp_path / "bp")
+    storage_a.export_parsed_article(_make_article(1))
+    storage_b.export_parsed_article(_make_article(1))
+    changed = _make_article(1)
+    changed.paragraphs[0].en += " Extra sentence shifted the revision."
+    storage_b.export_parsed_article(changed)
+
+    settings = Settings(site=SiteConfig(base_url="/LexiPress"))
+    SiteBuilder(storage=storage_a, settings=settings).build(out_a)
+    SiteBuilder(storage=storage_b, settings=settings).build(out_b)
+
+    hash_a = re.search(r'CACHE_VERSION = "lexipress-v2\.2-(\w+)"', (out_a / "sw.js").read_text(encoding="utf-8")).group(1)
+    hash_b = re.search(r'CACHE_VERSION = "lexipress-v2\.2-(\w+)"', (out_b / "sw.js").read_text(encoding="utf-8")).group(1)
+    assert hash_a != hash_b
+
+
+def test_base_header_links_manifest_feed_and_nav(built):
+    out, _ = built
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert '<link rel="manifest" href="/LexiPress/manifest.webmanifest">' in html
+    assert '<link rel="alternate" type="application/rss+xml"' in html
+    assert 'href="/LexiPress/feed.xml"' in html
+    assert 'href="/LexiPress/static/icons/icon-192.svg"' in html
+    for slug in ("issues", "archive", "topics", "cards", "about"):
+        assert f'data-nav="{slug}"' in html
+    # 顶栏 About 沿用既有 `.brand__about` 选择器（存量 E2E 与脚本都依赖它）
+    assert 'class="brand__about"' in html
+    assert 'href="/LexiPress/archive/"' in html
+    assert 'href="/LexiPress/topics/"' in html
+    assert 'href="/LexiPress/studio/cards/"' in html
+    assert 'data-role="offline-bar"' in html
+    assert 'data-role="sw-update-toast"' in html
+    assert "export-known-words" in html
+
+
+# ---------------------------------------------------------------------------
+# v2.2 · NeuralPodcastTTS 装配
+# ---------------------------------------------------------------------------
+
+
+def test_article_page_renders_podcast_bar_with_segments(tmp_path):
+    from src.config import Settings, SiteConfig
+    from src.models import AudioSegment
+
+    storage = Storage(db_path=tmp_path / "t.db", index_path=tmp_path / "index.json", parsed_dir=tmp_path / "parsed")
+    article = _make_article(1)
+    article.audio_url = "data/audio/2026-11-21-test-article-1.mp3"
+    article.audio_voice = "en-US-AndrewMultilingualNeural"
+    article.audio_duration_sec = 7.5
+    article.audio_segments = [
+        AudioSegment(para_index=0, start_sec=0.0, end_sec=3.5),
+        AudioSegment(para_index=1, start_sec=3.95, end_sec=7.5),
+    ]
+    storage.export_parsed_article(article)
+    audio_dir = tmp_path / "audio"
+    out = tmp_path / "dist"
+
+    import src.builder as builder_module
+
+    original = builder_module.AUDIO_DIR
+    builder_module.AUDIO_DIR = audio_dir
+    try:
+        audio_dir.mkdir(parents=True, exist_ok=True)
+        (audio_dir / f"{article.id}.mp3").write_bytes(b"ID3" + b"\x00" * 100)
+        SiteBuilder(storage=storage, settings=Settings(site=SiteConfig(base_url="/LexiPress"))).build(out)
+    finally:
+        builder_module.AUDIO_DIR = original
+
+    assert (out / "audio" / f"{article.id}.mp3").exists()
+    html = (out / "articles" / article.id / "index.html").read_text(encoding="utf-8")
+    assert 'data-role="podcast-bar"' in html
+    assert 'data-audio-src="/LexiPress/audio/' in html
+    assert 'data-action="offline-cache"' in html
+    assert '"audio_segments": [{"para_index": 0' in html or '"para_index": 0' in html
+    assert '"audio_duration_sec": 7.5' in html
+    assert '"audio_voice": "en-US-AndrewMultilingualNeural"' in html
+
+
+def test_article_without_audio_still_has_offline_button(built):
+    out, _ = built
+    html = (out / "articles" / "2026-11-21-test-article-1" / "index.html").read_text(encoding="utf-8")
+    assert 'data-action="offline-cache"' in html
+    assert 'podcast-bar--empty' in html
+    assert 'data-role="podcast-audio"' not in html
+
+
+def test_resolve_audio_src_handles_all_modes():
+    builder = SiteBuilder()
+    assert builder.resolve_audio_src("") == ""
+    assert builder.resolve_audio_src("https://cdn.example.com/a.mp3") == "https://cdn.example.com/a.mp3"
+    assert builder.resolve_audio_src("data/audio/x.mp3") == "/LexiPress/audio/x.mp3"
+    assert builder.resolve_audio_src("./audio/x.mp3") == "/LexiPress/audio/x.mp3"
+    assert builder.resolve_audio_src("x.mp3") == "/LexiPress/audio/x.mp3"
+
+
+# ---------------------------------------------------------------------------
+# v2.2 · BUG-08 回归：告警去重 / 孤儿清理 / 音频文件名清洗
+# ---------------------------------------------------------------------------
+
+
+def test_bundle_warning_is_reported_once(tmp_path, storage):
+    article = _make_article(1)
+    article.tutor_seeds = [{"id": "bad-seed"}]
+    storage.export_parsed_article(article)
+    summary = SiteBuilder(storage=storage).build(tmp_path / "dist")
+    matches = [w for w in summary.warnings if "bad-seed" in w]
+    assert len(matches) == 1, summary.warnings
+
+
+def test_rebuild_cleans_orphan_topics_and_audio(tmp_path, storage, monkeypatch):
+    article = _make_article(1)
+    article.id = "2026.11.21.dot.article"
+    storage.export_parsed_article(article)
+
+    audio_dir = tmp_path / "audio"
+    audio_dir.mkdir()
+    (audio_dir / "20261121dotarticle.mp3").write_bytes(b"mp3")
+    import src.builder as builder_module
+
+    monkeypatch.setattr(builder_module, "AUDIO_DIR", audio_dir)
+    out = tmp_path / "dist"
+    builder = SiteBuilder(storage=storage)
+    builder.build(out)
+
+    assert (out / "topics" / "testing" / "index.html").exists()
+    assert (out / "audio" / "20261121dotarticle.mp3").exists()
+    assert not (out / "audio" / f"{article.id}.mp3").exists()
+
+    # 模拟标签下线 + 注入孤儿产物，重建后必须消失。
+    (out / "topics" / "legacy-topic").mkdir()
+    (out / "topics" / "legacy-topic" / "index.html").write_text("old", encoding="utf-8")
+    (out / "audio" / "legacy.mp3").write_bytes(b"old")
+    changed = _make_article(1)
+    changed.id = article.id
+    changed.tags = ["Retired"]
+    storage.export_parsed_article(changed)
+
+    builder.build(out)
+
+    assert (out / "topics" / "retired" / "index.html").exists()
+    assert not (out / "topics" / "legacy-topic").exists()
+    assert not (out / "audio" / "legacy.mp3").exists()
+    assert (out / "audio" / "20261121dotarticle.mp3").exists()

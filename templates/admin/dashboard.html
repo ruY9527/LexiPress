@@ -5,6 +5,7 @@
 {% block page_sub %}Dashboard{% endblock %}
 
 {% block content %}
+{% include "clipper.html" %}
 <div class="run-banner" data-role="run-banner" hidden>
   <span class="dot dot--running"></span>
   <span data-role="run-banner-text">任务运行中…</span>
@@ -136,4 +137,125 @@
     </div>
   </section>
 </div>
+
+{# ---------------- v2.2 · 成本账本 ---------------- #}
+<section class="card" style="margin-top:16px;" data-role="cost-card">
+  <div class="card__head">
+    <h2 class="card__title">LLM 调用与成本账本</h2>
+    <span class="mono" style="font-size:0.7rem;color:var(--text-muted);">
+      {{ usage.currency }} · 输入 ¥{{ '%.2f'|format(usage.price_input_per_1m) }}/M · 输出 ¥{{ '%.2f'|format(usage.price_output_per_1m) }}/M
+    </span>
+  </div>
+  <div class="card__body">
+    <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-bottom:16px;">
+      <div class="kpi">
+        <div class="kpi__label">今日调用</div>
+        <div class="kpi__value" data-cost="today-calls">{{ usage.today.calls }}</div>
+        <div class="kpi__hint">{{ usage.today.total_tokens }} tokens · {{ usage.currency_symbol }}{{ '%.4f'|format(usage.today.estimated_cost) }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">近 7 天</div>
+        <div class="kpi__value" data-cost="week-calls">{{ usage.last_7d.calls }}</div>
+        <div class="kpi__hint">{{ usage.last_7d.total_tokens }} tokens · {{ usage.currency_symbol }}{{ '%.4f'|format(usage.last_7d.estimated_cost) }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">近 {{ usage.days }} 天</div>
+        <div class="kpi__value" data-cost="window-calls">{{ usage.window.calls }}</div>
+        <div class="kpi__hint">{{ usage.window.total_tokens }} tokens · {{ usage.currency_symbol }}{{ '%.4f'|format(usage.window.estimated_cost) }}</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__label">成功率</div>
+        <div class="kpi__value">{{ '%.0f'|format(usage.window.success_rate * 100) }}%</div>
+        <div class="kpi__hint">失败 {{ usage.window.failures }} 次</div>
+      </div>
+    </div>
+
+    {% if usage.by_task_type %}
+    <div class="row row--tight" style="flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+      {% for name, bucket in usage.by_task_type.items() %}
+      <span class="badge" title="{{ bucket.total_tokens }} tokens">
+        {{ name }} · {{ bucket.calls }} 次 · {{ usage.currency_symbol }}{{ '%.4f'|format(bucket.estimated_cost) }}
+      </span>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty" style="padding:18px 0;">还没有 LLM 调用记录。配置 <code>.env</code> 的 <code>LLM_API_KEY</code> 后运行一次全量流水线即可开始计量。</div>
+    {% endif %}
+
+    {% if usage.recent %}
+    <div class="table-wrap">
+      <table class="table table--compact">
+        <thead>
+          <tr><th>时间</th><th>类型</th><th>模型</th><th>tokens</th><th>耗时</th><th>成本</th><th>结果</th></tr>
+        </thead>
+        <tbody>
+          {% for row in usage.recent[:5] %}
+          <tr>
+            <td class="mono" style="font-size:0.7rem;">{{ row.created_at[5:16] if row.created_at else '—' }}</td>
+            <td><span class="badge">{{ row.task_type }}</span></td>
+            <td class="mono" style="font-size:0.7rem;">{{ row.model or '—' }}</td>
+            <td>{{ row.prompt_tokens }} + {{ row.completion_tokens }}</td>
+            <td class="mono" style="font-size:0.7rem;">{{ row.latency_ms }}ms</td>
+            <td>{{ usage.currency_symbol }}{{ '%.5f'|format(row.estimated_cost) }}</td>
+            <td>
+              {% if row.ok %}<span class="badge badge--published">ok</span>
+              {% else %}<span class="badge badge--failed" title="{{ row.error_message }}">fail</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{# ---------------- v2.2 · 体检状态 ---------------- #}
+<section class="card" style="margin-top:16px;" data-role="doctor-card">
+  <div class="card__head">
+    <h2 class="card__title">发布体检 · Release Hygiene</h2>
+    <div class="row row--tight" style="margin-left:auto;">
+      <button class="btn btn--sm" data-action="doctor-refresh">重新体检</button>
+      <button class="btn btn--sm btn--ghost" data-action="doctor-feeds">联通外刊源</button>
+    </div>
+  </div>
+  <div class="card__body">
+    <div class="row row--tight" style="gap:10px;margin-bottom:14px;">
+      {% set st = doctor.status %}
+      <span class="badge {{ 'badge--published' if st == 'pass' else ('badge--failed' if st == 'fail' else 'badge--fetched') }}">
+        {{ '整体通过' if st == 'pass' else ('存在阻断项' if st == 'fail' else '有待改进') }}
+      </span>
+      <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">
+        ✓ {{ doctor.counts.pass }} · ⚠ {{ doctor.counts.warn }} · ✗ {{ doctor.counts.fail }}
+        {% if doctor.generated_at %} · {{ doctor.generated_at[11:19] }}{% endif %}
+      </span>
+    </div>
+
+    <ul class="health-list" data-role="doctor-list">
+      {% set ns = namespace(shown=0) %}
+      {% for item in doctor['items'] %}
+      {% if item.status != 'pass' %}
+      {% set ns.shown = ns.shown + 1 %}
+      <li class="health-item">
+        <span class="dot {{ 'dot--error' if item.status == 'fail' else 'dot--warn' }}"></span>
+        <span class="health-item__main">
+          <span class="health-item__name">{{ item.group }} · {{ item.title }}</span>
+          <span class="health-item__meta">{{ item.detail }}{% if item.hint %} — {{ item.hint }}{% endif %}</span>
+        </span>
+        <span class="health-item__count">{{ '✗' if item.status == 'fail' else '⚠' }}</span>
+      </li>
+      {% endif %}
+      {% endfor %}
+      {% if ns.shown == 0 %}
+      <li class="health-item">
+        <span class="dot dot--ok"></span>
+        <span class="health-item__main">
+          <span class="health-item__name">全部检查项通过</span>
+          <span class="health-item__meta">配置、产物、构建纯净性与 Git 状态均正常</span>
+        </span>
+      </li>
+      {% endif %}
+    </ul>
+  </div>
+</section>
 {% endblock %}

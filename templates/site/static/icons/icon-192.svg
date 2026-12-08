@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192" role="img" aria-label="LexiPress">
+  <rect width="192" height="192" rx="34" fill="#FAF8F5"/>
+  <rect x="10.5" y="10.5" width="171" height="171" rx="26" fill="none" stroke="#1B1A17" stroke-opacity="0.18" stroke-width="1.5"/>
+  <rect x="34" y="34" width="124" height="124" fill="none" stroke="#1B1A17" stroke-opacity="0.1" stroke-width="1"/>
+  <path d="M54 132V62h11v58h28" fill="none" stroke="#1B1A17" stroke-width="11" stroke-linecap="square"/>
+  <path d="M112 62h26v11h-15v19h13v11h-13v19h15v11h-26z" fill="#9A3B24"/>
+  <circle cx="96" cy="160" r="2.6" fill="#9A3B24"/>
+</svg>

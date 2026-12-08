@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ topic.label }} · Topics · {{ site.title }}{% endblock %}
+{% block description %}{{ site.title }} 专题「{{ topic.label }}」下的 {{ topic.count }} 篇外刊精读{% endblock %}
+{% block og_title %}{{ topic.label }} · {{ site.title }}{% endblock %}
+{% block body_class %}page-topic{% endblock %}
+
+{% block content %}
+<main class="shell" id="main">
+
+  <header class="collection-hero">
+    <span class="collection-hero__kicker">TOPIC</span>
+    <h1 class="collection-hero__title">{{ topic.label }}</h1>
+    <p class="collection-hero__note">
+      {{ topic.count }} 篇
+      {%- if topic.difficulties %} · {{ topic.difficulties|join(' / ') }}{% endif %}
+      · {{ "{:,}".format(topic.word_total) }} words
+    </p>
+    <p class="collection-hero__back">
+      <a class="link-underline" href="{{ base_url }}/topics/">← 全部专题</a>
+    </p>
+  </header>
+
+  <section class="grid" data-role="topic-articles" data-topic="{{ topic.slug }}">
+    {% for a in topic.articles %}
+    <article class="card"
+             data-article-id="{{ a.id }}"
+             data-source="{{ a.source_id or a.source }}"
+             data-level="{{ a.difficulty }}"
+             data-read="0">
+      <div class="card__top">
+        <span class="card__source">{{ a.source }}</span>
+        <span>{{ a.published_display }}</span>
+        <span class="card__read-dot" data-role="read-dot" aria-hidden="true"></span>
+      </div>
+      <h2 class="card__title"><a href="{{ base_url }}/articles/{{ a.id }}/">{{ a.title }}</a></h2>
+      <p class="card__excerpt">{{ a.excerpt }}</p>
+      <div class="card__bottom">
+        <span class="badge-level">{{ a.difficulty }}</span>
+        <span>{{ a.word_count }} words</span>
+        <span>{{ a.read_time_min }} min</span>
+        {% if a.vocab_count %}<span>{{ a.vocab_count }} vocab</span>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+
+</main>
+{% endblock %}

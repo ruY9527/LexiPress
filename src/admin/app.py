@@ -14,6 +14,19 @@ from pathlib import Path
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.cors import CORSMiddleware
+
+
+class ClipperCORS:
+    """Only the clip endpoint accepts cross-origin writes."""
+
+    def __init__(self, app):
+        self.app = app
+        self.clip = CORSMiddleware(app, allow_origins=["*"], allow_methods=["POST", "OPTIONS"], allow_headers=["Content-Type"])
+
+    async def __call__(self, scope, receive, send):
+        handler = self.clip if scope.get("path") == "/api/articles/clip" else self.app
+        await handler(scope, receive, send)
 
 from ..config import DIST_DIR, ROOT_DIR, ensure_dirs, load_settings
 from ..harvester.base import LOG_BUS
@@ -144,16 +157,23 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title="LexiPress Admin",
         description="外刊精读工坊 · 本地可视化管理后台",
-        version="1.0.0",
+        version="2.0.0",
         docs_url="/api/docs",
         redoc_url=None,
         lifespan=lifespan,
     )
 
+    app.add_middleware(ClipperCORS)
+
     from .routes_api import router as api_router
     from .routes_pages import router as pages_router
+    from .routes_tutor import router as tutor_router
+    from ..storage import Storage
+    from ..tutor import TutorService
 
+    app.state.tutor_service = TutorService(settings=settings, storage=Storage())
     app.include_router(api_router)
+    app.include_router(tutor_router)
     app.include_router(pages_router)
 
     # 后台静态资源

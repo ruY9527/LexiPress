@@ -260,6 +260,11 @@
 
   async function openPreview(id) {
     pageState.current = id;
+    document.querySelector('[data-role="asset-editor"]').hidden = true;
+    document.querySelector('[data-role="drawer-body"]').hidden = false;
+    document.querySelector('[data-role="drawer-foot"]').hidden = false;
+    document.querySelectorAll('[data-inspector-tab]').forEach(function (b) { b.classList.toggle('is-active', b.dataset.inspectorTab === 'raw'); });
+    document.querySelector('[data-inspector-tab="parsed"]').disabled = true;
     openDrawer();
     var titleEl = document.querySelector('[data-role="drawer-title"]');
     var metaEl = document.querySelector('[data-role="drawer-meta"]');
@@ -273,7 +278,9 @@
     try {
       var res = await api('/api/articles/' + encodeURIComponent(id));
       var row = res.data || {};
+      if (pageState.current !== id) return;
       renderPreview(row);
+      document.querySelector('[data-inspector-tab="parsed"]').disabled = !row.has_parsed;
     } catch (e) {
       if (bodyEl) bodyEl.innerHTML = '<p class="alert alert--error">读取失败：' + A.escapeHtml(e.message) + '</p>';
     }
@@ -491,4 +498,83 @@
   }
 
   load();
+  var asset = null;
+  var assetEditor = document.querySelector('[data-role="asset-editor"]');
+  function field(label, value, multiline, onInput) {
+    var wrapper = document.createElement('label'); wrapper.className = 'asset-field';
+    var caption = document.createElement('span'); caption.textContent = label;
+    var input = document.createElement(multiline ? 'textarea' : 'input'); input.className = 'input'; input.value = value || '';
+    if (multiline) input.rows = 3;
+    input.addEventListener('input', function () { onInput(input.value); if (multiline) { input.style.height = 'auto'; input.style.height = input.scrollHeight + 'px'; } });
+    wrapper.append(caption, input); return wrapper;
+  }
+  function renderAssetEditor() {
+    assetEditor.replaceChildren();
+    assetEditor.appendChild(field('标题', asset.title, false, function (v) { asset.title = v; }));
+    assetEditor.appendChild(field('主编推荐语', asset.editorial_note, true, function (v) { asset.editorial_note = v; }));
+    assetEditor.appendChild(field('导读摘要', asset.overview.summary_zh, true, function (v) { asset.overview.summary_zh = v; }));
+    assetEditor.appendChild(field('要点列表（每行一条）', (asset.overview.takeaways || []).join('\n'), true, function (v) { asset.overview.takeaways = v.split('\n').filter(function (line) { return line.trim(); }); }));
+    var paraTitle = document.createElement('h3'); paraTitle.textContent = '分段双语对照'; assetEditor.appendChild(paraTitle);
+    asset.paragraphs.forEach(function (p) {
+      var section = document.createElement('section'); section.className = 'asset-paragraph';
+      var en = document.createElement('p'); en.textContent = (p.index + 1) + '. ' + p.en;
+      var zh = field('译文', p.zh, true, function (v) { p.zh = v; });
+      var retranslate = document.createElement('button'); retranslate.type = 'button'; retranslate.className = 'btn btn--sm'; retranslate.textContent = '↻ 仅重译本段';
+      retranslate.addEventListener('click', async function () {
+        retranslate.disabled = true;
+        try {
+          var res = await api('/api/articles/' + encodeURIComponent(asset.id) + '/retranslate-para', { method: 'POST', body: { para_index: p.index } });
+          p.zh = res.data.zh; zh.querySelector('textarea').value = p.zh; toast('本段已重译并保存', 'ok');
+        } catch (e) { toast(e.message, 'error'); }
+        finally { retranslate.disabled = false; }
+      });
+      section.append(en, zh, retranslate); assetEditor.appendChild(section);
+    });
+    var vocabTitle = document.createElement('h3'); vocabTitle.textContent = '核心生词'; assetEditor.appendChild(vocabTitle);
+    asset.vocab.forEach(function (v, index) {
+      var row = document.createElement('section'); row.className = 'asset-vocab';
+      [['词典原形', 'term'], ['原文词形', 'surface'], ['音标', 'phonetic'], ['词性', 'pos'], ['中文释义', 'meaning_zh'], ['用法笔记', 'note']].forEach(function (pair) {
+        row.appendChild(field(pair[0], v[pair[1]], false, function (value) { v[pair[1]] = value; }));
+      });
+      var remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn btn--sm'; remove.textContent = '删除生词';
+      remove.addEventListener('click', function () { asset.vocab.splice(index, 1); renderAssetEditor(); });
+      row.appendChild(remove); assetEditor.appendChild(row);
+    });
+    var add = document.createElement('button'); add.type = 'button'; add.className = 'btn'; add.textContent = '+ 手动新增生词';
+    add.addEventListener('click', function () { asset.vocab.push({ term: '', surface: '', meaning_zh: '', para_index: 0 }); renderAssetEditor(); assetEditor.querySelector('.asset-vocab:last-of-type input')?.focus(); });
+    var save = document.createElement('button'); save.type = 'button'; save.className = 'btn btn--primary'; save.textContent = '💾 保存精读修改'; save.dataset.action = 'save-parsed';
+    save.addEventListener('click', async function () {
+      save.disabled = true;
+      try {
+        var payload = {}; ['title', 'difficulty', 'tags', 'editorial_note', 'overview', 'paragraphs', 'vocab', 'sentences'].forEach(function (k) { payload[k] = asset[k]; });
+        var res = await api('/api/articles/' + encodeURIComponent(asset.id) + '/parsed', { method: 'PUT', body: payload });
+        asset = res.data; renderAssetEditor(); toast(res.message, 'ok'); load();
+      } catch (e) { toast(e.message, 'error'); }
+      finally { save.disabled = false; }
+    });
+    var build = document.createElement('button'); build.type = 'button'; build.className = 'btn'; build.textContent = '重新构建静态站';
+    build.addEventListener('click', async function () { build.disabled = true; try { var r = await api('/api/site/build', { method: 'POST', body: {} }); toast(r.message, 'ok'); } catch (e) { toast(e.message, 'error'); } finally { build.disabled = false; } });
+    var actions = document.createElement('div'); actions.className = 'asset-actions'; actions.append(add, save, build); assetEditor.appendChild(actions);
+  }
+  document.querySelectorAll('[data-inspector-tab]').forEach(function (button) {
+    button.addEventListener('click', async function () {
+      var parsed = button.dataset.inspectorTab === 'parsed';
+      document.querySelectorAll('[data-inspector-tab]').forEach(function (b) { b.classList.toggle('is-active', b === button); });
+      document.querySelector('[data-role="drawer-body"]').hidden = parsed;
+      document.querySelector('[data-role="drawer-foot"]').hidden = parsed;
+      assetEditor.hidden = !parsed;
+      if (!parsed) return;
+      var id = pageState.current; assetEditor.textContent = '正在加载精读资产…';
+      try {
+        var res = await api('/api/articles/' + encodeURIComponent(id) + '/parsed');
+        if (pageState.current !== id) return;
+        asset = res.data; renderAssetEditor();
+      } catch (e) { assetEditor.textContent = e.message; }
+    });
+  });
+  document.querySelector('[data-action="editorial-triage"]').addEventListener('click', async function (e) {
+    var button = e.currentTarget; button.disabled = true;
+    try { var res = await api('/api/articles/triage', { method: 'POST', body: { limit: 3 } }); toast(res.message + ' · 入选 ' + res.data.items.length + ' 篇', 'ok'); load(); }
+    catch (error) { toast(error.message, 'error'); } finally { button.disabled = false; }
+  });
 })();

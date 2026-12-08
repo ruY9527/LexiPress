@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "artifactKey": "p0-baseline",
+  "type": "command",
+  "source": "pytest + Node + build-only + e2e_check --in-process",
+  "summary": "174 Python、9 Node、105/105 浏览器检查通过；3 篇文章、6 个 HTML 页面构建成功。",
+  "verifier": "local conda base and Chromium",
+  "sliceId": "P0",
+  "evidenceStatus": "evidence-finalized",
+  "updatedAt": "2026-11-25"
+}

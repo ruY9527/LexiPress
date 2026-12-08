@@ -34,6 +34,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="{{ base_url }}/static/css/tokens.css">
   <link rel="stylesheet" href="{{ base_url }}/static/css/site.css">
+  <link rel="stylesheet" href="{{ base_url }}/static/css/learning.css">
+  <link rel="manifest" href="{{ base_url }}/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="{{ base_url }}/static/icons/icon-192.svg">
+  <link rel="apple-touch-icon" href="{{ base_url }}/static/icons/icon-192.svg">
+  <meta name="theme-color" content="#FAF8F5">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }} · Feed" href="{{ base_url }}/feed.xml">
   {% block head_extra %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
@@ -43,7 +49,13 @@
     <div class="brand">
       <a class="brand__mark" href="{{ base_url }}/">{{ site.title }}</a>
       <span class="brand__tagline">Curated English Reading</span>
-      <a class="brand__about" href="{{ base_url }}/about/" title="关于 LexiPress">About</a>
+      <nav class="brand__nav" aria-label="站点导航">
+        <a href="{{ base_url }}/" data-nav="issues">Issues</a>
+        <a href="{{ base_url }}/archive/" data-nav="archive">Archive</a>
+        <a href="{{ base_url }}/topics/" data-nav="topics">Topics</a>
+        <a href="{{ base_url }}/studio/cards/" data-nav="cards">Cards</a>
+        <a href="{{ base_url }}/about/" class="brand__about" data-nav="about">About</a>
+      </nav>
     </div>
     <div class="header-actions">
       <button class="search-trigger" type="button" data-action="open-search" aria-label="搜索文章（快捷键 Command K）">
@@ -61,6 +73,10 @@
     </div>
   </div>
 </header>
+
+<div class="offline-bar" data-role="offline-bar" hidden>
+  <span>⚡ 离线模式 · 正在读取本地缓存</span>
+</div>
 
 {% block content %}{% endblock %}
 
@@ -101,15 +117,36 @@
       <div class="stat-cell"><span class="stat-cell__value" data-role="stat-read">0</span><span class="stat-cell__label">Read</span></div>
       <div class="stat-cell"><span class="stat-cell__value" data-role="stat-vocab">0</span><span class="stat-cell__label">Words</span></div>
     </div>
+    <details class="cloud-sync"><summary>☁️ GitHub Gist 跨设备云同步</summary>
+      <label>GitHub Token（gist 权限）<input type="password" data-role="sync-token" autocomplete="off" placeholder="GitHub Token"></label>
+      <label>Gist ID<input data-role="sync-gist" placeholder="留空则首次上传自动创建"></label>
+      <div class="sync-actions"><button class="btn-ghost" type="button" data-sync="both">⇅ 立即双向同步</button><button class="btn-ghost" type="button" data-sync="upload">↑ 仅上传</button><button class="btn-ghost" type="button" data-sync="download">↓ 仅拉取</button></div>
+      <label class="check-row"><input type="checkbox" data-role="sync-tutor"> 同步私人问答</label><label class="check-row"><input type="checkbox" data-role="sync-drafts"> 同步卡片草稿</label>
+      <div class="sync-actions"><button class="btn-ghost" type="button" data-action="backup-export">完整备份</button><label class="btn-ghost">恢复备份<input type="file" data-role="backup-import" accept="application/json,.json" hidden></label><button class="btn-ghost" type="button" data-action="sync-archive">归档到新 Gist</button></div><div data-role="backup-preview"></div>
+      <p data-role="sync-status" role="status"></p>
+    </details>
+    <div class="workbench-tabs"><button class="btn-ghost is-active" type="button" data-workbench="list">📚 兼容列表</button><button class="btn-ghost" type="button" data-workbench="atlas">🧭 VocabAtlas</button><button class="btn-ghost" type="button" data-workbench="deck">⚡ 闪卡复习（<span data-role="srs-due">0</span>）</button></div>
+    <section data-role="atlas-view" hidden><div data-role="atlas-status" role="status">正在打开学习库…</div><input class="drawer__search" type="search" data-role="atlas-filter" placeholder="搜索词条、释义、文章或笔记…" aria-label="搜索多语境词库"><div data-role="atlas-list"></div><div data-role="atlas-detail" hidden></div></section>
+    <section data-role="srs-deck" hidden><div class="flashcard" data-role="flashcard" tabindex="0" role="button" aria-label="翻面查看释义"></div><div class="srs-grades" hidden><button class="btn-ghost" type="button" data-grade="again">忘记</button><button class="btn-ghost" type="button" data-grade="hard">模糊</button><button class="btn-ghost" type="button" data-grade="good">掌握</button></div><button class="btn-ghost" type="button" data-action="srs-random">随机抽查全部生词</button></section>
+    <section data-role="vocab-list-view">
     <input class="drawer__search" type="text" data-role="vocab-filter" placeholder="过滤生词…" aria-label="过滤生词">
     <ul class="vocab-list" data-role="vocab-list"></ul>
     <p class="empty-hint" data-role="vocab-empty">还没有收藏生词。阅读时点击带虚线下划线的词，即可一键加入生词本。</p>
+    </section>
   </div>
   <div class="drawer__foot">
     <button class="btn-ghost" type="button" data-action="export-anki">导出 Anki CSV</button>
     <button class="btn-ghost" type="button" data-action="export-markdown">导出 Markdown</button>
+    <button class="btn-ghost" type="button" data-action="export-obsidian">导出 Obsidian 双链笔记</button>
+    <button class="btn-ghost" type="button" data-action="export-known-words">导出已掌握熟词表（.txt）</button>
   </div>
 </aside>
+
+<div class="offline-toast" data-role="sw-update-toast" hidden>
+  <span>有新版本可用</span>
+  <button class="btn-ghost" type="button" data-action="sw-update">立即更新</button>
+  <button class="btn-ghost" type="button" data-action="sw-dismiss">稍后</button>
+</div>
 
 <div class="toast" data-role="toast" role="status" aria-live="polite"></div>
 
@@ -117,10 +154,22 @@
   window.LEXIPRESS = {
     baseUrl: {{ base_url|tojson }},
     defaultTheme: {{ (site.default_theme or 'paper')|tojson }},
-    page: {{ page|default('home')|tojson }}
+    publicOrigin: {{ site.public_origin|tojson }},
+    tutorTransport: {{ site.tutor_transport|tojson }},
+    tutorPublic: {{ {"max_question_chars": tutor.max_question_chars, "max_articles": tutor.max_articles}|tojson }},
+    adminPort: {{ admin.port|tojson }},
+    page: {{ page|default('home')|tojson }},
+    versionHash: {{ version_hash|default('')|tojson }}
   };
 </script>
+<script src="{{ base_url }}/static/js/source-refs.js" defer></script>
+<script src="{{ base_url }}/static/js/learning-core.js" defer></script>
+<script src="{{ base_url }}/static/js/learning-store.js" defer></script>
 <script src="{{ base_url }}/static/js/app.js" defer></script>
+<script src="{{ base_url }}/static/js/gist-sync.js" defer></script>
+<script src="{{ base_url }}/static/js/vocab-atlas.js" defer></script>
+<script src="{{ base_url }}/static/js/reading-collection.js" defer></script>
+<script src="{{ base_url }}/static/js/evidence-tutor.js" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

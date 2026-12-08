@@ -615,7 +615,21 @@ def main() -> int:
         ),
     ]
 
-    for article in articles:
+    from src.parser import _populate_vocab_context, _locate_sentences
+    from src.learning_refs import make_anchor
+    # 人工编辑示范，不是模型实时运行记录；构建时会再次核验原句与版本。
+    demo_anchor = make_anchor(articles[0].id, [p.en for p in articles[0].paragraphs], 2, 0, len("What the metaphor obscures is the extent to which attention is built rather than held."))
+    articles[0].tutor_seeds = [{
+        "id": "editorial-attention-built", "question": "作者如何理解注意力的形成？", "status": "answered",
+        "claims": [{"id": "c1", "kind": "text_fact", "text": "原句把注意力描述为被建造出来的，而不只是被个人持有的。", "evidence_ids": ["e1"]}],
+        "evidence": [{"id": "e1", **demo_anchor.model_dump(mode="json"), "verification": "source_matched"}],
+        "limitations": ["这是人工编辑示范，只解释所引原句。"], "origin": "editorial", "prompt_version": "tutor-v1",
+    }]
+    notes = ["从空间设计理解注意力，重审分心时代的公共生活。", "从贝尔不等式理解量子纠缠如何走出哲学争论。", "从电网与基础设施看懂人工智能扩张的新瓶颈。"]
+    for article, note in zip(articles, notes):
+        article.editorial_note = note
+        _populate_vocab_context(article.vocab, [p.en for p in article.paragraphs])
+        _locate_sentences(article.sentences, [p.en for p in article.paragraphs])
         path = storage.export_parsed_article(article)
         storage.set_parsed_path(article.id, str(path), status="published")
         print(f"  ✓ {article.id}  ({article.word_count} words, {len(article.vocab)} vocab, {len(article.sentences)} sentences)")

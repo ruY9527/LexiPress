@@ -6,6 +6,7 @@ __pycache__/
 venv/
 env/
 .pytest_cache/
+.pytest_basetemp/
 .mypy_cache/
 .ruff_cache/
 *.egg-info/
@@ -27,7 +28,8 @@ dist/
 .env.local
 *.pem
 
-# ---- 系统 / 编辑器 ----
+# ---- 系统 / 编辑器 / 工具目录 ----
+.workbuddy/
 .DS_Store
 Thumbs.db
 .idea/

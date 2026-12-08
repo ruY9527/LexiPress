@@ -1360,3 +1360,16 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+[hidden] { display:none !important; }
+.asset-tabs { padding: 8px 20px; }
+.asset-field { display:block; margin: 12px 0; }
+.asset-field > span { display:block; color:var(--text-muted); font-size:.75rem; margin-bottom:5px; }
+.asset-field .input { width:100%; min-width:0; }
+.asset-field textarea { resize:vertical; min-height:80px; line-height:1.8; }
+.asset-paragraph,.asset-vocab { border-top:1px solid var(--border-subtle); padding:16px 0; }
+.asset-paragraph > p { font-family:var(--font-serif); line-height:1.8; }
+.asset-vocab { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.asset-actions { display:flex; flex-wrap:wrap; gap:8px; padding:20px 0; }
+.publish-log { max-height:260px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; font:.75rem/1.8 var(--font-mono); }
+@media(max-width:500px) { .asset-vocab { grid-template-columns:1fr; } }

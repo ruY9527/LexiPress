@@ -15,6 +15,11 @@
   var phoneticEl = popover.querySelector('[data-role="pop-phonetic"]');
   var meaningEl = popover.querySelector('[data-role="pop-meaning"]');
   var noteEl = popover.querySelector('[data-role="pop-note"]');
+  var customMeaning = popover.querySelector('[data-role="pop-custom-meaning"]');
+  var contextEl = popover.querySelector('[data-role="pop-context"]');
+  var selectionPill = document.querySelector('[data-role="selection-pill"]');
+  var selectionState = null;
+  var lookupController = null;
   var saveBtn = popover.querySelector('[data-role="pop-save"]');
 
   var vocabMap = {};
@@ -78,6 +83,10 @@
     currentEntry = entry ? Object.assign({}, entry) : { term: String(term).trim() };
     if (!currentEntry.term) currentEntry.term = String(anchor.textContent || '').trim();
     currentAnchor = anchor;
+    customMeaning.value = currentEntry.meaning_zh || '';
+    var para = anchor.closest('.para-block');
+    if (!currentEntry.context_en && para) currentEntry.context_en = para.querySelector('.para-en').textContent.replace(/§\d+/g, '').trim();
+    contextEl.textContent = currentEntry.context_en || '';
 
     termEl.textContent = currentEntry.term;
     if (currentEntry.pos) {
@@ -132,20 +141,30 @@
   /* ----------------------------------------------------------------------
      保存
      ---------------------------------------------------------------------- */
-  saveBtn.addEventListener('click', function () {
-    if (!currentEntry) return;
+  saveBtn.addEventListener('click', async function () {
+    if (!currentEntry || saveBtn.disabled) return;
+    var editedMeaning = customMeaning.value.trim();
+    var meaningChanged = editedMeaning !== (currentEntry.meaning_zh || '');
+    currentEntry.meaning_zh = editedMeaning;
     var saved = typeof LP.isSaved === 'function' && LP.isSaved(currentEntry.term);
-    if (saved) {
+    if (saved && !meaningChanged) {
+      if (LP.learningStore && LP.learningStore.ready) { LP.toast('已收藏，可在 VocabAtlas 管理具体语境'); return; }
       LP.removeVocab(currentEntry.term);
       LP.toast('已移除 · ' + currentEntry.term);
     } else {
       var payload = Object.assign({}, currentEntry, {
-        articleId: articleMeta.id || '',
-        source: articleMeta.title || '',
-        articleTitle: articleMeta.title || ''
+        articleId: articleMeta.id || '', source: articleMeta.title || '', articleTitle: articleMeta.title || ''
       });
-      LP.saveVocab(payload);
-      LP.toast('已加入生词本 · ' + currentEntry.term);
+      saveBtn.disabled = true; saveBtn.textContent = '保存中…';
+      try {
+        if (LP.vocabAtlas && LP.learningStore && LP.learningStore.ready) await LP.vocabAtlas.saveEntry(payload, currentAnchor);
+        else {
+          var result = LP.saveVocab(payload); if (!result.ok) throw new Error('学习库尚未就绪，请稍后重试');
+          if (result.committed) await result.committed;
+          LP.toast('已加入生词本 · ' + currentEntry.term);
+        }
+      } catch (error) { LP.toast(error.message || '保存失败，输入已保留，请重试'); }
+      finally { saveBtn.disabled = false; }
     }
     syncSaveButton();
     syncAsideCards();
@@ -292,24 +311,20 @@
 
       var saveBtnCard = card.querySelector('[data-action="save-vocab"]');
       if (saveBtnCard) {
-        saveBtnCard.addEventListener('click', function (event) {
-          event.stopPropagation();
-          var saved = LP.isSaved(term);
-          if (saved) {
-            LP.removeVocab(term);
-            LP.toast('已移除 · ' + term);
-          } else {
-            var entry = vocabMap[term.toLowerCase()] || { term: term };
-            LP.saveVocab(
-              Object.assign({}, entry, {
-                articleId: articleMeta.id || '',
-                source: articleMeta.title || ''
-              })
-            );
-            LP.toast('已加入生词本 · ' + term);
-          }
-          syncAsideCards();
-          syncSaveButton();
+        saveBtnCard.addEventListener('click', async function (event) {
+          event.stopPropagation(); if (saveBtnCard.disabled) return;
+          var saved = LP.isSaved(term), entry = vocabMap[term.toLowerCase()] || { term: term };
+          saveBtnCard.disabled = true;
+          try {
+            if (LP.vocabAtlas && LP.learningStore && LP.learningStore.ready) {
+              if (saved) { LP.toast('已收藏，可在 VocabAtlas 管理具体语境'); return; }
+              await LP.vocabAtlas.saveEntry(Object.assign({}, entry, { articleId: articleMeta.id || '', source: articleMeta.title || '' }), findFirstMark(term));
+            } else {
+              if (saved) { LP.removeVocab(term); LP.toast('已移除 · ' + term); }
+              else { var result=LP.saveVocab(Object.assign({},entry,{articleId:articleMeta.id||'',source:articleMeta.title||''})); if(result.committed)await result.committed; LP.toast('已加入生词本 · '+term); }
+            }
+          } catch(error) { LP.toast(error.message || '保存失败，请重试'); }
+          finally { saveBtnCard.disabled=false; syncAsideCards(); syncSaveButton(); }
         });
       }
     });
@@ -318,7 +333,7 @@
   document.addEventListener('click', function (event) {
     if (!popover.classList.contains('is-open')) return;
     if (popover.contains(event.target)) return;
-    if (event.target.closest('.vocab-term')) return;
+    if (event.target.closest('.vocab-term, .selection-pill')) return;
     close();
   });
 
@@ -358,6 +373,78 @@
     document.addEventListener('DOMContentLoaded', boot);
   } else {
     boot();
+  }
+
+
+  function inspectSelection() {
+    var sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) { selectionPill.hidden = true; return; }
+    var range = sel.getRangeAt(0);
+    var start = range.startContainer.parentElement;
+    var end = range.endContainer.parentElement;
+    if (!start || !end || !start.closest('.para-en') || !end.closest('.para-en') || start.closest('.para-block') !== end.closest('.para-block')) { selectionPill.hidden = true; return; }
+    if (start.closest('.vocab-term') && start.closest('.vocab-term') === end.closest('.vocab-term')) { selectionPill.hidden = true; return; }
+    var word = sel.toString().trim().replace(/\s+/g, ' ');
+    if (!/^[A-Za-z][A-Za-z'’\-\s]{1,44}$/.test(word) || word.split(/\s+/).length > 4) { selectionPill.hidden = true; return; }
+    var para = start.closest('.para-en');
+    var sentences = para.textContent.replace(/§\d+/g, '').match(/[^.!?]+[.!?]*/g) || [];
+    var context = sentences.find(function (sentence) { return sentence.toLowerCase().indexOf(word.toLowerCase()) >= 0; }) || para.textContent;
+    selectionState = { term: word, context_en: context.trim(), rect: range.getBoundingClientRect(), range: range.cloneRange() };
+    selectionPill.hidden = false;
+    selectionPill.style.left = Math.max(8, Math.min(innerWidth - selectionPill.offsetWidth - 8, selectionState.rect.left)) + 'px';
+    selectionPill.style.top = Math.max(8, selectionState.rect.top - selectionPill.offsetHeight - 8) + 'px';
+  }
+  async function lookupSelection() {
+    if (!selectionState) return;
+    if (lookupController) lookupController.abort();
+    var state = selectionState;
+    var anchor = document.createElement('span');
+    anchor._sourceRange = state.range;
+    anchor.setAttribute('data-term', state.term);
+    anchor.getBoundingClientRect = function () { return state.range.getBoundingClientRect(); };
+    openFor(anchor);
+    var entry = currentEntry;
+    entry.context_en = state.context_en;
+    contextEl.textContent = state.context_en;
+    selectionPill.hidden = true;
+    meaningEl.textContent = '可直接填写中文释义后保存。';
+    phoneticEl.hidden = false;
+    phoneticEl.textContent = '音标暂缺';
+    if (/\s/.test(state.term)) return;
+    var controller = new AbortController();
+    lookupController = controller;
+    var timer = setTimeout(function () { controller.abort(); }, 4500);
+    try {
+      var response = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(state.term), { signal: controller.signal });
+      if (!response.ok) return;
+      var rows = await response.json();
+      if (currentEntry !== entry || !Array.isArray(rows) || !rows[0]) return;
+      var data = rows[0];
+      var meaning = (data.meanings || [])[0] || {};
+      entry.phonetic = data.phonetic || ((data.phonetics || []).find(function (p) { return p.text; }) || {}).text || '';
+      entry.pos = meaning.partOfSpeech || '';
+      entry.note = ((meaning.definitions || [])[0] || {}).definition || '';
+      phoneticEl.textContent = entry.phonetic || '音标暂缺';
+      posEl.textContent = entry.pos;
+      posEl.hidden = !entry.pos;
+      meaningEl.textContent = entry.note || '请填写你的语境释义。';
+      positionFor(anchor);
+    } catch (e) {
+      if (currentEntry === entry) meaningEl.textContent = '词典暂不可用，仍可填写释义并保存。';
+    } finally { clearTimeout(timer); }
+  }
+  if (selectionPill) {
+    var articleBody = document.querySelector('.article-body');
+    articleBody.addEventListener('mouseup', function () { setTimeout(inspectSelection, 0); });
+    articleBody.addEventListener('keyup', inspectSelection);
+    document.addEventListener('selectionchange', function () { setTimeout(inspectSelection, 100); });
+    selectionPill.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    selectionPill.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-selection]');
+      if (!btn || !selectionState) return;
+      if (btn.dataset.selection === 'speak') LP.speak(selectionState.term);
+      else { lookupSelection(); if (btn.dataset.selection === 'save') customMeaning.focus(); }
+    });
   }
 
   LP.vocab = { openFor: openFor, close: close, jumpToTerm: jumpToTerm };

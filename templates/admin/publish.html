@@ -44,6 +44,7 @@
       <h2 class="card__title">Git 同步状态</h2>
       <button class="btn btn--sm btn--ghost" data-action="refresh-git">刷新</button>
     </div>
+    <div class="card__body"><label for="commit-message">提交说明</label><input id="commit-message" class="input" data-role="commit-message" value="chore(content): update curated issues"><div class="row" style="margin-top:12px"><button class="btn btn--primary" type="button" data-action="git-publish" data-push="true">🚀 一键构建并 Commit &amp; Push 上线</button><button class="btn" type="button" data-action="git-publish" data-push="false">📦 仅本地构建 &amp; Commit</button></div><pre class="publish-log" data-role="publish-log" aria-live="polite"></pre><div data-role="publish-result" role="status"></div></div>
     <div class="card__body" data-role="git-panel">
       <p class="empty">读取中…</p>
     </div>
@@ -56,7 +57,21 @@
     <h2 class="card__title">已写入 <code>data/parsed/</code> 的文章（{{ total }}）</h2>
     <div class="row row--tight">
       <input class="input" type="search" data-role="publish-search" placeholder="过滤标题…" style="width:180px;">
+      <select class="select" data-role="tts-voice" style="max-width:230px;" title="神经语音音色（edge-tts）">
+        <option value="">默认音色</option>
+        {% for v in tts_voices %}
+        <option value="{{ v.id }}" {{ 'selected' if v.id == tts_default_voice }}>{{ v.label }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn--sm" data-action="tts-batch" title="为已上线文章批量生成神经语音">🎙️ 批量生成语音</button>
     </div>
+  </div>
+  <div class="card__body" style="padding:12px 18px 0;">
+    <p style="margin:0 0 10px;font-size:0.76rem;line-height:1.7;color:var(--text-muted);">
+      神经语音会按段落逐段合成 MP3，写回 <code>data/audio/&lt;id&gt;.mp3</code> 并记录段落时间轴；
+      构建时自动复制到 <code>dist/audio/</code>，前台阅读页即出现播客级音频条。
+      {% if not tts_installed %}<strong style="color:var(--error);">当前环境未安装 edge-tts。</strong>{% endif %}
+    </p>
   </div>
   <div class="card__body card__body--flush">
     <div class="table-wrap">
@@ -91,6 +106,7 @@
               <div class="table__actions">
                 <a class="btn btn--xs" href="/LexiPress/articles/{{ r.id }}/" target="_blank" rel="noopener">预览</a>
                 <button class="btn btn--xs" data-action="reparse">重新解析</button>
+                <button class="btn btn--xs" data-action="tts-one" title="为该文生成神经语音">🎙️</button>
               </div>
             </td>
           </tr>

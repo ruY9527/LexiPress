@@ -35,6 +35,29 @@
   }
   A.api = api;
 
+  var bookmark = document.querySelector('[data-role="clipper-bookmark"]');
+  if (bookmark) {
+    var clipFunction = function () {
+      var target = document.querySelector('article') || document.querySelector('main') || document.body;
+      var message = document.createElement('div');
+      message.style.cssText = 'position:fixed;right:20px;top:20px;z-index:2147483647;padding:18px;background:#FAF8F5;color:#1C1B19;border:1px solid #aaa;border-radius:8px;font:14px/1.6 sans-serif;max-width:360px;box-shadow:0 4px 20px #0002';
+      message.textContent = '正在剪藏至 LexiPress…'; document.body.appendChild(message);
+      var controller = new AbortController(); var timer = setTimeout(function () { controller.abort(); }, 15000);
+      fetch('http://127.0.0.1:8088/api/articles/clip', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
+        body: JSON.stringify({ url: location.href, title: document.title, html: target.outerHTML, text: target.innerText, source_name: location.hostname })
+      }).then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error(d.detail || d.message || '剪藏失败'); return d; }); }).then(function (d) {
+        message.textContent = '✓ 已剪藏至 LexiPress（' + d.data.word_count + ' 词）';
+      }).catch(function (e) { message.textContent = '剪藏失败：' + e.message + '。请确认后台已启动并允许访问本地网络。'; }).finally(function () { clearTimeout(timer); setTimeout(function () { message.remove(); }, 9000); });
+    };
+    var script = 'javascript:(' + clipFunction.toString() + ')()';
+    bookmark.href = script;
+    document.querySelector('[data-action="copy-clipper"]').addEventListener('click', async function () {
+      try { await navigator.clipboard.writeText(script); toast('已复制，请粘贴为书签网址'); }
+      catch (e) { var input = document.querySelector('[data-role="clipper-script"]'); input.hidden = false; input.value = script; input.select(); toast('请复制下方书签脚本'); }
+    });
+  }
+
+
   /* ----------------------------------------------------------------------
      Toast
      ---------------------------------------------------------------------- */
@@ -88,7 +111,7 @@
   /* ----------------------------------------------------------------------
      任务状态轮询（全局）
      ---------------------------------------------------------------------- */
-  var TASK_LABELS = { crawl: '采集', parse: '解析', build: '构建' };
+  var TASK_LABELS = { publish: '发布', crawl: '采集', parse: '解析', build: '构建' };
 
   function updateTaskBadges(states) {
     var running = [];
@@ -238,11 +261,29 @@
         });
       return;
     }
+    if (action === 'doctor-refresh' || action === 'doctor-feeds') {
+      event.preventDefault();
+      var checkFeeds = action === 'doctor-feeds';
+      var original = target.textContent;
+      target.disabled = true;
+      target.textContent = checkFeeds ? '正在联通…' : '正在体检…';
+      var url = '/api/system/doctor' + (checkFeeds ? '?check_feeds=true' : '');
+      fetch(url)
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.message || '体检失败');
+          var counts = res.data.counts || {};
+          toast('体检完成：✓' + (counts.pass || 0) + ' ⚠' + (counts.warn || 0) + ' ✗' + (counts.fail || 0), counts.fail ? 'error' : 'ok');
+          setTimeout(function () { window.location.reload(); }, 900);
+        })
+        .catch(function (e) { toast('体检失败：' + e.message, 'error'); })
+        .finally(function () {
+          target.disabled = false;
+          target.textContent = original;
+        });
+      return;
+    }
   });
-
-  /* ----------------------------------------------------------------------
-     启动
-     ---------------------------------------------------------------------- */
   function boot() {
     startTaskPolling();
   }

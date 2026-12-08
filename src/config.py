@@ -12,7 +12,8 @@ import os
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
+from urllib.parse import urlsplit
 
 import yaml
 from dotenv import load_dotenv
@@ -34,6 +35,9 @@ STATIC_SRC_DIR = TEMPLATES_DIR / "site" / "static"
 DIST_DIR = ROOT_DIR / "dist"
 LOG_DIR = ROOT_DIR / "logs"
 
+AUDIO_DIR = DATA_DIR / "audio"
+KNOWN_WORDS_FILE = DATA_DIR / "known_words.txt"
+
 SETTINGS_FILE = CONFIG_DIR / "settings.yaml"
 FEEDS_FILE = CONFIG_DIR / "feeds.yaml"
 INDEX_FILE = DATA_DIR / "index.json"
@@ -43,7 +47,7 @@ DB_FILE = DATA_DIR / "lexipress.db"
 def ensure_dirs() -> None:
     """确保运行所需目录存在。"""
 
-    for d in (DATA_DIR, PARSED_DIR, DIST_DIR, LOG_DIR):
+    for d in (DATA_DIR, PARSED_DIR, DIST_DIR, LOG_DIR, AUDIO_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
 
@@ -61,6 +65,8 @@ class SiteConfig:
     articles_per_page: int = 24
     default_theme: str = "paper"
     author: str = "LexiPress Studio"
+    public_origin: str = ""
+    tutor_transport: Literal["disabled", "local_preview", "same_origin"] = "local_preview"
 
     @property
     def normalized_base_url(self) -> str:
@@ -117,6 +123,24 @@ class LLMConfig:
     sentence_min: int = 3
     sentence_max: int = 5
     api_key: str = ""
+    currency: str = "CNY"
+    price_input_per_1m: float = 1.0
+    price_output_per_1m: float = 2.0
+
+    @property
+    def currency_symbol(self) -> str:
+        """把货币代码映射成展示符号（未知代码原样返回）。"""
+
+        return {"CNY": "¥", "RMB": "¥", "USD": "$", "EUR": "€", "GBP": "£", "JPY": "¥"}.get(
+            (self.currency or "").upper(), (self.currency or "").upper()
+        )
+
+    def estimate_cost(self, prompt_tokens: int, completion_tokens: int) -> float:
+        """按百万 token 单价估算成本，保留 6 位小数避免浮点尾巴。"""
+
+        cost = (prompt_tokens or 0) / 1_000_000 * (self.price_input_per_1m or 0.0)
+        cost += (completion_tokens or 0) / 1_000_000 * (self.price_output_per_1m or 0.0)
+        return round(cost, 6)
 
     @property
     def usable(self) -> bool:
@@ -126,9 +150,45 @@ class LLMConfig:
 
 
 @dataclass
+class TutorConfig:
+    enabled: bool = True
+    max_question_chars: int = 1200
+    max_articles: int = 5
+    max_input_chars: int = 24000
+    max_output_tokens: int = 1800
+    timeout_sec: int = 45
+    max_concurrency: int = 2
+    max_retries: int = 1
+
+
+@dataclass
 class AdminConfig:
     host: str = "127.0.0.1"
     port: int = 8088
+
+
+@dataclass
+class TTSConfig:
+    """神经语音播客配置（v2.2 NeuralPodcastTTS）。"""
+
+    enabled: bool = True
+    voice: str = "en-US-AndrewMultilingualNeural"
+    rate: str = "+0%"
+    output_subdir: str = "audio"
+    public_audio_base_url: str = ""
+    paragraph_pause_sec: float = 0.45
+
+    def voice_options(self) -> list[dict[str, str]]:
+        """后台音色下拉候选（多语言神经音色，覆盖男/女声）。"""
+
+        return [
+            {"id": "en-US-AndrewMultilingualNeural", "label": "Andrew · 沉稳男声（多语言）"},
+            {"id": "en-US-AvaMultilingualNeural", "label": "Ava · 清亮女声（多语言）"},
+            {"id": "en-US-EmmaMultilingualNeural", "label": "Emma · 温和女声（多语言）"},
+            {"id": "en-US-BrianMultilingualNeural", "label": "Brian · 播客男声（多语言）"},
+            {"id": "en-GB-RyanNeural", "label": "Ryan · 英式男声"},
+            {"id": "en-GB-SoniaNeural", "label": "Sonia · 英式女声"},
+        ]
 
 
 @dataclass
@@ -136,7 +196,9 @@ class Settings:
     site: SiteConfig = field(default_factory=SiteConfig)
     harvester: HarvesterConfig = field(default_factory=HarvesterConfig)
     llm: LLMConfig = field(default_factory=LLMConfig)
+    tutor: TutorConfig = field(default_factory=TutorConfig)
     admin: AdminConfig = field(default_factory=AdminConfig)
+    tts: TTSConfig = field(default_factory=TTSConfig)
 
     @property
     def base_url(self) -> str:
@@ -180,7 +242,9 @@ def load_settings(reload: bool = False) -> Settings:
     site_raw = raw.get("site") or {}
     harv_raw = raw.get("harvester") or {}
     llm_raw = raw.get("llm") or {}
+    tutor_raw = raw.get("tutor") or {}
     admin_raw = raw.get("admin") or {}
+    tts_raw = raw.get("tts") or {}
 
     site = SiteConfig(
         title=str(site_raw.get("title", "LexiPress")),
@@ -190,7 +254,15 @@ def load_settings(reload: bool = False) -> Settings:
         articles_per_page=_as_int(site_raw.get("articles_per_page"), 24),
         default_theme=str(site_raw.get("default_theme", "paper")),
         author=str(site_raw.get("author", "LexiPress Studio")),
+        public_origin=str(site_raw.get("public_origin", "") or "").rstrip("/"),
+        tutor_transport=str(site_raw.get("tutor_transport", "local_preview")),
     )
+    if site.tutor_transport not in ("disabled", "local_preview", "same_origin"):
+        raise ValueError("site.tutor_transport 必须为 disabled/local_preview/same_origin")
+    if site.public_origin:
+        origin = urlsplit(site.public_origin)
+        if origin.scheme not in ("http", "https") or not origin.netloc or origin.username or origin.password or origin.path or origin.query or origin.fragment:
+            raise ValueError("site.public_origin 必须为不含凭据、路径、查询和片段的 HTTP(S) origin")
 
     ideal = harv_raw.get("ideal_word_range") or [800, 2800]
     try:
@@ -241,14 +313,43 @@ def load_settings(reload: bool = False) -> Settings:
         sentence_min=smin,
         sentence_max=smax,
         api_key=(os.getenv("LLM_API_KEY") or "").strip(),
+        currency=str(llm_raw.get("currency", "CNY") or "CNY"),
+        price_input_per_1m=_as_float(llm_raw.get("price_input_per_1m"), 1.0),
+        price_output_per_1m=_as_float(llm_raw.get("price_output_per_1m"), 2.0),
     )
+
+    tutor = TutorConfig(
+        enabled=bool(tutor_raw.get("enabled", True)),
+        max_question_chars=_as_int(tutor_raw.get("max_question_chars"), 1200),
+        max_articles=_as_int(tutor_raw.get("max_articles"), 5),
+        max_input_chars=_as_int(tutor_raw.get("max_input_chars"), 24000),
+        max_output_tokens=_as_int(tutor_raw.get("max_output_tokens"), 1800),
+        timeout_sec=_as_int(tutor_raw.get("timeout_sec"), 45),
+        max_concurrency=_as_int(tutor_raw.get("max_concurrency"), 2),
+        max_retries=_as_int(tutor_raw.get("max_retries"), 1),
+    )
+    if not (1 <= tutor.max_articles <= 5 and tutor.max_question_chars > 0 and tutor.max_input_chars > 0 and tutor.max_output_tokens > 0 and tutor.timeout_sec > 0 and tutor.max_concurrency > 0 and 0 <= tutor.max_retries <= 1):
+        raise ValueError("tutor 限制配置无效")
 
     admin = AdminConfig(
         host=os.getenv("ADMIN_HOST") or str(admin_raw.get("host", "127.0.0.1")),
         port=_as_int(os.getenv("ADMIN_PORT"), _as_int(admin_raw.get("port"), 8088)),
     )
 
-    return Settings(site=site, harvester=harvester, llm=llm, admin=admin)
+    tts = TTSConfig(
+        enabled=bool(tts_raw.get("enabled", True)),
+        voice=str(tts_raw.get("voice", "en-US-AndrewMultilingualNeural") or "en-US-AndrewMultilingualNeural"),
+        rate=str(tts_raw.get("rate", "+0%") or "+0%"),
+        output_subdir=str(tts_raw.get("output_subdir", "audio") or "audio").strip("/\\") or "audio",
+        public_audio_base_url=str(tts_raw.get("public_audio_base_url", "") or "").rstrip("/"),
+        paragraph_pause_sec=_as_float(tts_raw.get("paragraph_pause_sec"), 0.45),
+    )
+    if tts.public_audio_base_url:
+        origin = urlsplit(tts.public_audio_base_url)
+        if origin.scheme not in ("http", "https") or not origin.netloc or origin.username or origin.password:
+            raise ValueError("tts.public_audio_base_url 必须为不含凭据的 HTTP(S) 地址")
+
+    return Settings(site=site, harvester=harvester, llm=llm, tutor=tutor, admin=admin, tts=tts)
 
 
 # ---------------------------------------------------------------------------

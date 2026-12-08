@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "taskId": "2026-11-25-lexipress-v21",
+  "currentTodo": "P1 SourceRefs 与 study-data",
+  "completedTodos": [
+    "P0 基线与调用链审计：174 Python、9 Node、105 浏览器检查通过"
+  ],
+  "activeSlice": "P1",
+  "evidenceRefs": [
+    "10-intent.md#BaselineUsageDraft"
+  ],
+  "blockedOn": null,
+  "nextStep": "实现 Python/JS 共享规范化、版本、锚点与构建数据包并补测试",
+  "updatedAt": "2026-11-25"
+}

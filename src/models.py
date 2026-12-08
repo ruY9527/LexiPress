@@ -165,6 +165,7 @@ class RawArticle(BaseModel):
     source_id: str
     source_name: str
     title: str
+    editorial_note: str = ""
     author: str = ""
     published_at: str = ""
     fetched_at: str = ""
@@ -194,6 +195,7 @@ class ParagraphPair(BaseModel):
     index: int = Field(ge=0)
     en: str = ""
     zh: str = ""
+    para_uid: str = ""
 
 
 class VocabItem(BaseModel):
@@ -201,6 +203,8 @@ class VocabItem(BaseModel):
 
     id: str = ""
     term: str = Field(min_length=1)
+    surface: str = ""
+    context_en: str = ""
     phonetic: str = ""
     pos: str = ""
     meaning_zh: str = ""
@@ -219,6 +223,8 @@ class VocabItem(BaseModel):
 class SentenceAnalysis(BaseModel):
     """长难句拆解。"""
 
+    id: str = ""
+    para_index: int = Field(default=0, ge=0)
     en: str = Field(min_length=1)
     structure: str = ""
     zh: str = ""
@@ -244,6 +250,24 @@ class ReadingMetrics(BaseModel):
     avg_sentence_len: float = 0.0
 
 
+class AudioSegment(BaseModel):
+    """神经语音播客中的一段（一个英文段落对应的时间轴区间）。
+
+    `start_sec` / `end_sec` 为相对整条 MP3 的绝对秒数，供前台
+    `timeupdate` 驱动段落 `.is-speaking` 高亮与点段跳播使用。
+    """
+
+    model_config = ConfigDict(extra="allow")
+
+    para_index: int = 0
+    start_sec: float = 0.0
+    end_sec: float = 0.0
+
+    @property
+    def duration_sec(self) -> float:
+        return max(0.0, round(self.end_sec - self.start_sec, 3))
+
+
 class ParsedArticle(BaseModel):
     """写入 `data/parsed/<id>.json` 的完整精读资产。"""
 
@@ -252,6 +276,7 @@ class ParsedArticle(BaseModel):
     id: str = Field(min_length=1)
     url_hash: str = ""
     title: str
+    editorial_note: str = ""
     source: str = ""
     source_id: str = ""
     author: str = ""
@@ -264,8 +289,14 @@ class ParsedArticle(BaseModel):
     read_time_min: int = 0
     score: float = 0.0
     audio_url: str = ""
+    audio_voice: str = ""
+    audio_duration_sec: float = 0.0
+    audio_segments: list[AudioSegment] = Field(default_factory=list)
     parsed_at: str = ""
     parser_mode: Literal["llm", "rule"] = "rule"
+    article_revision: str = ""
+    asset_revision: str = ""
+    tutor_seeds: list[dict[str, Any]] = Field(default_factory=list)
     overview: ArticleOverview = Field(default_factory=ArticleOverview)
     paragraphs: list[ParagraphPair] = Field(default_factory=list)
     vocab: list[VocabItem] = Field(default_factory=list)
@@ -282,6 +313,12 @@ class ParsedArticle(BaseModel):
                 if sent.strip():
                     return sent.strip()
         return ""
+
+    @property
+    def has_audio(self) -> bool:
+        """是否已有可播放的神经语音（MP3 链接 + 时间轴）。"""
+
+        return bool(self.audio_url and self.audio_segments)
 
     @property
     def has_vocab(self) -> bool:
@@ -305,6 +342,7 @@ class ArticleIndexEntry(BaseModel):
     url_hash: str = ""
     canonical_url: str = ""
     title: str
+    editorial_note: str = ""
     source: str = ""
     source_id: str = ""
     published_at: str = ""
@@ -358,6 +396,7 @@ class BuildSummary(BaseModel):
     output_dir: str = ""
     article_count: int = 0
     page_count: int = 0
+    asset_count: int = 0
     duration_sec: float = 0.0
     base_url: str = ""
     generated_at: str = ""

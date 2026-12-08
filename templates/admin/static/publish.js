@@ -138,6 +138,41 @@
      文章清单操作
      ---------------------------------------------------------------------- */
   var rowsEl = document.querySelector('[data-role="publish-rows"]');
+
+  var ttsBatch = document.querySelector('[data-action="tts-batch"]');
+  if (ttsBatch) {
+    ttsBatch.addEventListener('click', async function () {
+      var voiceSel = document.querySelector('[data-role="tts-voice"]');
+      var voice = voiceSel ? voiceSel.value : '';
+      var online = Array.prototype.slice.call(document.querySelectorAll('tr[data-article-id]'))
+        .filter(function (tr) { return tr.querySelector('[data-action="toggle-online"]') && tr.querySelector('[data-action="toggle-online"]').classList.contains('is-on'); })
+        .map(function (tr) { return tr.getAttribute('data-article-id'); });
+      if (!online.length) {
+        toast('没有已上线文章可生成语音', 'error');
+        return;
+      }
+      ttsBatch.disabled = true;
+      var done = 0;
+      var failed = 0;
+      for (var i = 0; i < online.length; i++) {
+        try {
+          toast('合成中 ' + (i + 1) + '/' + online.length + '：' + online[i]);
+          var res = await api('/api/articles/' + encodeURIComponent(online[i]) + '/tts', {
+            method: 'POST',
+            body: { voice: voice }
+          });
+          if (res.ok) done++;
+          else failed++;
+        } catch (e) {
+          failed++;
+        }
+      }
+      ttsBatch.disabled = false;
+      toast('语音合成结束：成功 ' + done + ' 篇' + (failed ? '，失败 ' + failed + ' 篇' : ''), failed ? 'error' : 'ok');
+      if (done) setTimeout(function () { window.location.reload(); }, 1200);
+    });
+  }
+
   if (rowsEl) {
     rowsEl.querySelectorAll('tr[data-article-id]').forEach(function (tr) {
       var id = tr.getAttribute('data-article-id');
@@ -187,6 +222,31 @@
           window.open('/LexiPress/articles/' + encodeURIComponent(id) + '/', '_blank', 'noopener');
         });
       }
+
+      var ttsBtn = tr.querySelector('[data-action="tts-one"]');
+      if (ttsBtn) {
+        ttsBtn.addEventListener('click', async function () {
+          var voiceSel = document.querySelector('[data-role="tts-voice"]');
+          var voice = voiceSel ? voiceSel.value : '';
+          ttsBtn.disabled = true;
+          var original = ttsBtn.textContent;
+          ttsBtn.textContent = '…';
+          try {
+            var res = await api('/api/articles/' + encodeURIComponent(id) + '/tts', {
+              method: 'POST',
+              body: { voice: voice }
+            });
+            if (!res.ok) throw new Error(res.message || '语音生成失败');
+            toast('语音已生成：' + (res.data.segment_count || 0) + ' 段 / ' + (res.data.duration_sec || 0) + 's', 'ok');
+            ttsBtn.textContent = '✓';
+          } catch (e) {
+            toast('语音生成失败：' + e.message, 'error');
+            ttsBtn.textContent = original;
+          } finally {
+            ttsBtn.disabled = false;
+          }
+        });
+      }
     });
 
     var search = document.querySelector('[data-role="publish-search"]');
@@ -206,4 +266,29 @@
      ---------------------------------------------------------------------- */
   loadSiteStatus();
   loadGit();
+  document.querySelectorAll('[data-action="git-publish"]').forEach(function (button) {
+    button.addEventListener('click', async function () {
+      var buttons = document.querySelectorAll('[data-action="git-publish"]');
+      buttons.forEach(function (b) { b.disabled = true; });
+      var output = document.querySelector('[data-role="publish-log"]');
+      var result = document.querySelector('[data-role="publish-result"]');
+      output.textContent = '正在启动发布…\n'; result.textContent = '';
+      var events = new EventSource('/api/logs/stream');
+      events.addEventListener('log', function (e) {
+        var entry = JSON.parse(e.data);
+        if (entry.scope === 'publish' || entry.scope === 'build') { output.textContent += entry.message + '\n'; output.scrollTop = output.scrollHeight; }
+      });
+      try {
+        var res = await api('/api/git/publish', { method: 'POST', body: {
+          commit_message: document.querySelector('[data-role="commit-message"]').value,
+          push: button.dataset.push === 'true', build_first: true
+        } });
+        var d = res.data;
+        result.textContent = res.message + (d.commit ? ' · Commit ' + d.commit.slice(0, 12) + ' · ' + d.branch : '') + ' · ' + (d.pushed ? '已推送' : '未推送') + ' · 总耗时 ' + d.duration_sec + 's' + (d.push_duration_sec != null ? ' · 推送耗时 ' + d.push_duration_sec + 's' : '');
+        toast(d.push_error ? '提交已保存，推送失败，请查看结果' : res.message, d.push_error ? 'error' : 'ok');
+        await loadSiteStatus(); await loadGit();
+      } catch (e) { result.textContent = e.message; toast(e.message, 'error'); }
+      finally { events.close(); buttons.forEach(function (b) { b.disabled = false; }); }
+    });
+  });
 })();

@@ -12,6 +12,7 @@ import subprocess
 import time
 from pathlib import Path
 from typing import Any
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from fastapi import APIRouter, Body, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
@@ -22,6 +23,12 @@ from ..harvester.base import LOG_BUS, log
 from ..harvester.pipeline import HarvesterPipeline
 from ..models import ArticleStatus, SourceConfig, SourceType
 from ..parser import ParseService
+from ..harvester.extractor import html_to_paragraphs, text_to_paragraphs
+from ..harvester.pipeline import compute_score
+from ..models import RawArticle
+from ..models import ParsedArticle
+from ..parser import StudyParser, _populate_vocab_context, _locate_sentences
+from ..utils import normalize_url, url_hash, count_words, read_time_minutes, iso_now
 from ..storage import STATUS_LABELS, Storage
 from .tasks import TASKS, TaskConflict
 
@@ -43,6 +50,40 @@ def fail(message: str) -> dict[str, Any]:
 
 def get_storage() -> Storage:
     return Storage()
+
+
+_ASSET_LOCKS: dict[str, asyncio.Lock] = {}
+
+
+def _asset_lock(article_id: str) -> asyncio.Lock:
+    return _ASSET_LOCKS.setdefault(article_id, asyncio.Lock())
+
+
+def _load_asset(storage: Storage, article_id: str) -> ParsedArticle:
+    import re
+    if not re.fullmatch(r"[\w-]+", article_id, re.ASCII):
+        raise HTTPException(422, "文章 ID 格式无效")
+    data = storage.load_parsed(article_id)
+    if not data:
+        raise HTTPException(404, "文章尚未生成精读资产")
+    return ParsedArticle.model_validate(data)
+
+
+def _save_asset(storage: Storage, asset: ParsedArticle) -> None:
+    published = any(e.get("id") == asset.id for e in storage.load_index())
+    storage.export_parsed_article(asset, publish=published)
+
+
+class RetranslateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    para_index: int = Field(ge=0, strict=True)
+
+
+class GitPublishRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    commit_message: str = Field(default="chore(content): update curated issues", min_length=1, max_length=300)
+    push: bool = True
+    build_first: bool = True
 
 
 # ---------------------------------------------------------------------------
@@ -240,6 +281,105 @@ async def get_article(article_id: str) -> dict[str, Any]:
     return ok(row)
 
 
+@router.post("/articles/clip")
+async def clip_article(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    from urllib.parse import urlparse
+
+    url = normalize_url(str(payload.get("url") or ""))
+    parsed_url = urlparse(url)
+    if parsed_url.scheme not in {"http", "https"} or not parsed_url.hostname:
+        raise HTTPException(422, "请提供有效的 HTTP(S) 原文 URL")
+    html_text = str(payload.get("html") or "")
+    text = str(payload.get("text") or "")
+    if len(html_text) + len(text) > 8_000_000:
+        raise HTTPException(413, "剪藏正文过大")
+    paragraphs = await asyncio.to_thread(html_to_paragraphs, html_text) if html_text else []
+    if count_words(" ".join(paragraphs)) < 50 and text:
+        paragraphs = text_to_paragraphs(text)
+    words = count_words(" ".join(paragraphs))
+    if not words:
+        raise HTTPException(422, "未找到可剪藏的英文正文")
+    storage = get_storage()
+    existing = storage.get_article_by_hash(url_hash(url))
+    if existing:
+        return ok({"id": existing["id"], "word_count": existing["word_count"], "title": existing["title"], "duplicate": True}, "文章已在库中")
+    article = RawArticle(url_hash=url_hash(url), canonical_url=url, source_id="clipper",
+        source_name=str(payload.get("source_name") or parsed_url.hostname),
+        title=str(payload.get("title") or parsed_url.hostname).strip() or parsed_url.hostname,
+        author=str(payload.get("author") or ""), published_at=iso_now()[:10], fetched_at=iso_now(),
+        paragraphs=paragraphs, word_count=words, read_time_min=read_time_minutes(words),
+        score=compute_score(0.85, iso_now(), words))
+    storage.upsert_source(SourceConfig(id="clipper", name="Browser Clipper", type=SourceType.MANUAL_URL))
+    storage.upsert_article(article)
+    LOG_BUS.emit("INFO", f"浏览器剪藏：{article.title} · {words} 词", scope="clipper")
+    return ok({"id": article.id, "word_count": words, "title": article.title}, "剪藏成功")
+
+
+@router.get("/articles/{article_id}/parsed")
+async def get_parsed_asset(article_id: str) -> dict[str, Any]:
+    return ok(_load_asset(get_storage(), article_id).model_dump(mode="json"))
+
+
+@router.put("/articles/{article_id}/parsed")
+async def edit_parsed_asset(article_id: str, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    allowed = {"title", "difficulty", "tags", "editorial_note", "overview", "paragraphs", "vocab", "sentences"}
+    if set(payload) - allowed:
+        raise HTTPException(422, "包含不可编辑字段")
+    async with _asset_lock(article_id):
+        storage = get_storage()
+        current = _load_asset(storage, article_id)
+        merged = current.model_dump(mode="json")
+        if isinstance(payload.get("overview"), dict):
+            payload = {**payload, "overview": {**merged["overview"], **payload["overview"]}}
+        merged.update(payload)
+        try:
+            updated = ParsedArticle.model_validate(merged)
+            indices = [p.index for p in updated.paragraphs]
+            if indices != list(range(len(indices))):
+                raise ValueError("段落 index 必须从 0 连续递增且不可重复")
+            _populate_vocab_context(updated.vocab, [p.en for p in updated.paragraphs])
+            _locate_sentences(updated.sentences, [p.en for p in updated.paragraphs])
+            for i, vocab in enumerate(updated.vocab):
+                vocab.id = f"v{i + 1}"
+                if not vocab.context_en:
+                    raise ValueError(f"生词 {vocab.term} 在正文中没有匹配词形，请填写正确的 surface")
+        except (ValidationError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+        _save_asset(storage, updated)
+    LOG_BUS.emit("INFO", f"已保存精读资产：{article_id}", scope="editor")
+    return ok(updated.model_dump(mode="json"), "已保存精读修改，重新构建静态站后生效")
+
+
+@router.post("/articles/{article_id}/retranslate-para")
+async def retranslate_paragraph(article_id: str, payload: RetranslateRequest) -> dict[str, Any]:
+    async with _asset_lock(article_id):
+        storage = get_storage()
+        asset = _load_asset(storage, article_id)
+        if payload.para_index >= len(asset.paragraphs):
+            raise HTTPException(422, "段落序号超出范围")
+        parser = StudyParser(load_settings())
+        if not parser.llm_available:
+            raise HTTPException(400, "请先配置 LLM_API_KEY 并启用 LLM，单段重译需要模型服务")
+        translations = await parser._translate_paragraphs([asset.paragraphs[payload.para_index].en])
+        if not translations or not translations[0].strip():
+            raise HTTPException(502, "本段翻译失败，原译文已保留，请重试")
+        asset.paragraphs[payload.para_index].zh = translations[0]
+        _save_asset(storage, asset)
+    return ok({"para_index": payload.para_index, "zh": translations[0]}, "本段已重译并保存")
+
+
+@router.post("/articles/triage")
+async def triage_articles(payload: dict[str, Any] = Body(default={})) -> dict[str, Any]:
+    settings = load_settings()
+    pipeline = HarvesterPipeline(storage=get_storage(), settings=settings)
+    async def factory():
+        return {"items": await pipeline.triage_candidates_with_llm(limit=max(1, min(20, int(payload.get("limit") or 3))))}
+    if TASKS.is_running("parse"):
+        raise HTTPException(409, "解析或预审任务正在运行")
+    result = await TASKS.run("parse", factory, task_label="主编预审")
+    return ok(result, "主编预审完成" if settings.llm.usable else "未配置模型，已使用规则排序")
+
+
 @router.post("/articles/manual")
 async def manual_url(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
     url = str(payload.get("url") or "").strip()
@@ -403,7 +543,7 @@ async def delete_article(article_id: str) -> dict[str, Any]:
 
 @router.post("/site/build")
 async def build_site(payload: dict[str, Any] = Body(default={})) -> dict[str, Any]:
-    if TASKS.is_running("build"):
+    if TASKS.is_running("build") or TASKS.is_running("publish"):
         raise HTTPException(status_code=409, detail="构建任务正在运行中")
 
     settings = load_settings()
@@ -456,12 +596,93 @@ def _fmt_ts(ts: float) -> str:
 # ---------------------------------------------------------------------------
 
 
+async def _git_command(*args: str, check: bool = True, timeout: int = 45):
+    """Run argv directly, with a repository-scoped ownership exception."""
+    command = ["git", "-c", f"safe.directory={ROOT_DIR.as_posix()}", *args]
+    LOG_BUS.emit("INFO", "git " + " ".join(args), scope="publish")
+    try:
+        proc = await asyncio.to_thread(subprocess.run, command, cwd=str(ROOT_DIR), capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise RuntimeError(f"Git 执行失败：{exc}") from exc
+    output = (proc.stdout or "").strip()
+    error = (proc.stderr or "").strip()
+    if output:
+        LOG_BUS.emit("INFO", output, scope="publish")
+    if error:
+        LOG_BUS.emit("WARN" if proc.returncode else "INFO", error, scope="publish")
+    if check and proc.returncode:
+        raise RuntimeError(error or output or f"Git 退出码 {proc.returncode}")
+    return proc
+
+
+@router.post("/git/publish")
+async def git_publish(payload: GitPublishRequest) -> dict[str, Any]:
+    if TASKS.is_running("publish") or TASKS.is_running("build"):
+        raise HTTPException(409, "构建或发布任务正在运行")
+    if not payload.commit_message.strip():
+        raise HTTPException(422, "提交说明不能为空")
+
+    async def factory():
+        started = time.monotonic()
+        storage = get_storage()
+        if payload.build_first:
+            async def build_factory():
+                return await asyncio.to_thread(SiteBuilder(storage=storage, settings=load_settings()).build, DIST_DIR)
+            await TASKS.run("build", build_factory, task_label="发布前构建")
+            required = ["index.html", "404.html", "search-index.json", ".nojekyll"]
+            if any(not (DIST_DIR / path).exists() for path in required):
+                raise RuntimeError("构建产物缺失，已停止发布")
+        repo = await _git_command("rev-parse", "--is-inside-work-tree", check=False)
+        if repo.returncode or repo.stdout.strip() != "true":
+            raise RuntimeError("当前目录不是 Git 仓库，请先 git init 并配置 origin")
+        allowed = ["data/index.json", "data/parsed/", "config/feeds.yaml", "config/settings.yaml"]
+        staged = await _git_command("diff", "--cached", "--name-only")
+        unrelated = [p for p in staged.stdout.splitlines() if p not in allowed and not p.startswith("data/parsed/")]
+        if unrelated:
+            raise RuntimeError("暂存区包含其他改动，请先提交或取消暂存后重试：" + ", ".join(unrelated))
+        paths = [p for p in allowed if (ROOT_DIR / p).exists()]
+        if paths:
+            await _git_command("add", "--", *paths)
+        diff = await _git_command("diff", "--cached", "--quiet", check=False)
+        if diff.returncode == 0:
+            return {"committed": False, "pushed": False, "duration_sec": round(time.monotonic() - started, 2), "message": "静态站已重建，数据文件无新增变更无需提交"}
+        if diff.returncode != 1:
+            raise RuntimeError("无法检查 Git 暂存区")
+        await _git_command("commit", "-m", payload.commit_message.strip())
+        commit = (await _git_command("rev-parse", "HEAD")).stdout.strip()
+        branch = (await _git_command("rev-parse", "--abbrev-ref", "HEAD")).stdout.strip()
+        result = {"committed": True, "pushed": False, "commit": commit, "branch": branch, "push_duration_sec": 0.0}
+        if payload.push:
+            remote = await _git_command("remote", "get-url", "origin", check=False)
+            if remote.returncode:
+                result["message"] = "本地提交已完成。未配置 origin，请运行 git remote add origin <仓库地址> 后推送。"
+            else:
+                push_start = time.monotonic()
+                try:
+                    await _git_command("push", "-u", "origin", branch, timeout=45)
+                    result["pushed"] = True
+                except RuntimeError as exc:
+                    result["message"] = "本地提交已保存，推送失败：" + str(exc)
+                    result["push_error"] = str(exc)
+                result["push_duration_sec"] = round(time.monotonic() - push_start, 2)
+        result["duration_sec"] = round(time.monotonic() - started, 2)
+        return result
+
+    try:
+        result = await TASKS.run("publish", factory, task_label="一键 Git 发布")
+    except TaskConflict as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return ok(result, result.get("message") or ("构建、提交与推送完成" if result["pushed"] else "本地发布任务完成"))
+
+
 @router.get("/git/status")
 async def git_status() -> dict[str, Any]:
     def _run(args: list[str]) -> tuple[bool, str]:
         try:
             proc = subprocess.run(
-                args,
+                [args[0], "-c", f"safe.directory={ROOT_DIR.as_posix()}", *args[1:]],
                 cwd=str(ROOT_DIR),
                 capture_output=True,
                 text=True,
@@ -559,3 +780,163 @@ async def log_stream(request: Request, level: str = "ALL") -> StreamingResponse:
             "X-Accel-Buffering": "no",
         },
     )
+
+# ---------------------------------------------------------------------------
+# v2.2 · ReleaseHygieneGuard 体检
+# ---------------------------------------------------------------------------
+
+
+@router.get("/system/doctor")
+async def system_doctor(check_feeds: bool = False, ping_llm: bool = False) -> dict[str, Any]:
+    """返回 ReleaseHygieneGuard 的结构化体检报告（默认不做网络探测）。"""
+    from scripts.doctor import run_doctor
+
+    try:
+        report = await asyncio.to_thread(run_doctor, check_feeds=check_feeds, ping_llm=ping_llm)
+    except Exception as exc:  # noqa: BLE001
+        return fail(f"体检执行失败：{exc}")
+    return ok(report, f"体检完成：{report.get('status')}")
+
+
+# ---------------------------------------------------------------------------
+# v2.2 · TokenCostLedger 用量与成本
+# ---------------------------------------------------------------------------
+
+
+@router.get("/llm/usage")
+async def llm_usage(days: int = 30) -> dict[str, Any]:
+    storage = get_storage()
+    window = max(1, min(int(days), 365))
+    return ok(storage.get_llm_usage_summary(days=window))
+
+
+# ---------------------------------------------------------------------------
+# v2.2 · AdaptiveMasteryFilter 熟词表
+# ---------------------------------------------------------------------------
+
+
+class KnownWordsRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    words: list[str] = Field(default_factory=list)
+    text: str = ""
+    backup: Any = None
+    min_srs_level: int = 4
+    mode: str = "merge"
+
+
+@router.get("/mastery/known-words")
+async def get_known_words() -> dict[str, Any]:
+    from ..mastery import default_known_words_path, load_known_words
+
+    path = default_known_words_path()
+    words = sorted(load_known_words(path))
+    return ok(
+        {
+            "words": words,
+            "count": len(words),
+            "path": str(path),
+            "exists": path.exists(),
+        }
+    )
+
+
+@router.post("/mastery/known-words")
+async def post_known_words(payload: KnownWordsRequest) -> dict[str, Any]:
+    from ..mastery import (
+        default_known_words_path,
+        import_from_vocab_backup,
+        load_known_words,
+        merge_known_words,
+        parse_word_lines,
+        save_known_words,
+    )
+
+    mode = (payload.mode or "merge").strip().lower()
+    if mode not in ("merge", "replace"):
+        raise HTTPException(status_code=422, detail="mode 只能是 merge 或 replace")
+
+    collected: set[str] = set(parse_word_lines(payload.text or ""))
+    for word in payload.words or []:
+        collected.update(parse_word_lines(str(word)))
+    if payload.backup is not None:
+        try:
+            collected |= import_from_vocab_backup(payload.backup, min_srs_level=max(1, min(int(payload.min_srs_level or 4), 9)))
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(status_code=422, detail=f"备份解析失败：{exc}") from exc
+
+    path = default_known_words_path()
+    if mode == "replace":
+        count = save_known_words(collected, path=path)
+    else:
+        # merge_known_words 返回 set[str]；API 的 count 必须是词汇数量整数。
+        count = len(merge_known_words(collected, path=path))
+    words = sorted(load_known_words(path))
+    return ok(
+        {"count": count, "total": len(words), "mode": mode, "words": words[:200]},
+        f"已{'覆盖' if mode == 'replace' else '合并'}熟词表，共计 {len(words)} 词",
+    )
+
+
+# ---------------------------------------------------------------------------
+# v2.2 · NeuralPodcastTTS 神经语音
+# ---------------------------------------------------------------------------
+
+
+@router.get("/tts/capability")
+async def tts_capability() -> dict[str, Any]:
+    from ..tts import PodcastTTSService
+
+    return ok(PodcastTTSService().capability())
+
+
+@router.post("/articles/{article_id}/tts")
+async def synthesize_article_tts(article_id: str, payload: dict[str, Any] = Body(default={})) -> dict[str, Any]:
+    """逐段合成神经语音并写回 parsed JSON（受 TASKS 锁保护）。"""
+    import re as _re
+
+    from ..config import PARSED_DIR
+    from ..models import ParsedArticle
+    from ..tts import PodcastTTSService, TTSError
+
+    if not _re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,199}", article_id or ""):
+        raise HTTPException(status_code=422, detail="文章 ID 格式无效")
+
+    storage = get_storage()
+    parsed_path = storage.parsed_path_for(article_id)
+    if not parsed_path or not parsed_path.exists():
+        raise HTTPException(status_code=404, detail=f"未找到已解析文章 {article_id}")
+
+    voice = str(payload.get("voice") or "").strip()
+    rate = str(payload.get("rate") or "").strip()
+
+    if TASKS.is_running("tts"):
+        raise HTTPException(status_code=409, detail="已有语音合成任务在运行，请稍候")
+
+    settings = load_settings()
+
+    async def factory():
+        article = ParsedArticle.model_validate_json(parsed_path.read_text(encoding="utf-8"))
+        service = PodcastTTSService(settings=settings, audio_dir=PARSED_DIR.parent / "audio")
+        updated, result = await service.synthesize_article(article, voice=voice, rate=rate, write_back=True)
+        # 原子写回：tmp → replace，避免半写坏掉既有 JSON
+        tmp = parsed_path.with_suffix(".json.tmp")
+        tmp.write_text(updated.model_dump_json(indent=2), encoding="utf-8")
+        tmp.replace(parsed_path)
+        return {
+            "article_id": result.article_id,
+            "audio_url": result.audio_url,
+            "voice": result.voice,
+            "duration_sec": result.duration_sec,
+            "segment_count": len(result.segments),
+            "bytes": result.bytes_total,
+            "remaining": 1,
+        }
+
+    try:
+        result = await TASKS.run("tts", factory, task_label=f"语音合成 {article_id}")
+    except TaskConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except TTSError as exc:
+        return fail(str(exc))
+
+    return ok(result, f"语音已生成：{result.get('segment_count')} 段 / {result.get('duration_sec')}s")

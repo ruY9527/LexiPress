@@ -9,6 +9,7 @@
 {% endblock %}
 
 {% block content %}
+{% include "clipper.html" %}
 <div class="alert alert--info" style="margin-bottom:16px;">
   源配置保存在 <code>config/feeds.yaml</code>，任何改动都会同步写入本地 SQLite <code>sources</code> 表。
   「单源测试」只试抽前 3 篇，不会污染正式候选池。

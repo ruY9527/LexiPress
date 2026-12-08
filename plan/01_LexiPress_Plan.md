@@ -5,6 +5,13 @@
 > 2. [02_UI_UX_Design_Spec.md](./02_UI_UX_Design_Spec.md) — 高端杂志风前台 UI / UX 视觉、交互与数据契约规范
 > 3. [03_Harvester_And_Admin_Spec.md](./03_Harvester_And_Admin_Spec.md) — 多源外刊采集器、双层存储与 FastAPI 本地可视化后台规范
 > 4. [04_Technical_Architecture_And_Closure_Spec.md](./04_Technical_Architecture_And_Closure_Spec.md) — 全链路闭环审计、代码级关键算法、配置/CLI 契约与 Workflow 防坑蓝图
+> 5. [05_Feature_Expansion_Spec.md](./05_Feature_Expansion_Spec.md) — v2.0 三大优先级功能扩展规范（Reading Studio 2.0 / OmniClip & CloudSRS / Editorial Studio 2.0）
+> 6. [06_Vocab_Tutor_StudyCard_Design.md](./06_Vocab_Tutor_StudyCard_Design.md) / [07_Vocab_Tutor_StudyCard_Implementation_Spec.md](./07_Vocab_Tutor_StudyCard_Implementation_Spec.md) — v2.1 多语境词库（VocabAtlas）、证据链问答（EvidenceTutor）与精读卡工作室（StudyCardStudio）设计及实施规范
+> 7. [09_V2_1_Delivery_Report.md](./09_V2_1_Delivery_Report.md) — v2.1 真实交付与验收报告
+> 8. [10_V2_2_Production_And_Scale_Spec.md](./10_V2_2_Production_And_Scale_Spec.md) — v2.2 生产化收口、移动端离线 PWA、播客级神经语音、个性化 `i+1` 过滤与百篇规模化归档规范
+> 9. [11_V2_2_Delivery_Report.md](./11_V2_2_Delivery_Report.md) — v2.2 交付与验收报告
+> 10. [12_2026-12-08_V2_2_Bugfix_Audit.md](./12_2026-12-08_V2_2_Bugfix_Audit.md) — 2026-12-08 v2.2 深度 Bug 审计与修复规范（8 项 P0~P2 缺陷清单）
+> 11. [13_2026-12-08_Startup_Scripts_Spec.md](./13_2026-12-08_Startup_Scripts_Spec.md) — 2026-12-08 Windows 一键启停、前后台双模托管与交互式运维脚本规范
 
 ## 1. 项目概述
 

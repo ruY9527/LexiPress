@@ -188,24 +188,22 @@
     });
 
     scope.querySelectorAll('[data-action="save-vocab"]').forEach(function (btn) {
-      btn.addEventListener('click', function (event) {
-        event.stopPropagation();
-        var term = btn.getAttribute('data-term') || '';
-        if (!term) return;
-        if (LP.isSaved(term)) {
-          LP.removeVocab(term);
-          LP.toast('已移除 · ' + term);
-        } else {
-          LP.saveVocab({
-            term: term,
-            phonetic: btn.getAttribute('data-phonetic') || '',
-            meaning_zh: btn.getAttribute('data-meaning') || '',
-            articleId: btn.getAttribute('data-article-id') || '',
-            source: btn.getAttribute('data-source') || ''
-          });
-          LP.toast('已加入生词本 · ' + term);
-        }
-        syncCloneButtons(scope);
+      btn.addEventListener('click', async function (event) {
+        event.stopPropagation(); if (btn.disabled) return;
+        var term = btn.getAttribute('data-term') || ''; if (!term) return;
+        var articleData = JSON.parse(document.querySelector('[data-role="article-data"]').textContent);
+        var entry = (articleData.vocab || []).find(function (v) { return v.term.toLowerCase() === term.toLowerCase(); }) || {};
+        entry = Object.assign({}, entry, { term: term, phonetic: btn.getAttribute('data-phonetic') || '', meaning_zh: btn.getAttribute('data-meaning') || '', articleId: btn.getAttribute('data-article-id') || '', source: btn.getAttribute('data-source') || '' });
+        btn.disabled = true;
+        try {
+          if (LP.vocabAtlas && LP.learningStore && LP.learningStore.ready) {
+            if (LP.isSaved(term)) { LP.toast('已收藏，可在 VocabAtlas 管理具体语境'); return; }
+            var mark = Array.from(document.querySelectorAll('.vocab-term')).find(function(m){return (m.dataset.term||'').toLowerCase()===term.toLowerCase();});
+            await LP.vocabAtlas.saveEntry(entry, mark);
+          } else if (LP.isSaved(term)) { LP.removeVocab(term); LP.toast('已移除 · ' + term); }
+          else { var result=LP.saveVocab(entry); if(result.committed)await result.committed; LP.toast('已加入生词本 · ' + term); }
+        } catch(error) { LP.toast(error.message || '保存失败，请重试'); }
+        finally { btn.disabled=false; syncCloneButtons(scope); }
       });
     });
 
@@ -334,20 +332,213 @@
   }
 
   /* ----------------------------------------------------------------------
-     音频倍速（Phase 3 预留）
+     播客级神经语音播放器（v2.2 NeuralPodcastTTS）
+     - 真实 MP3：±10s / 倍速 / 拖动进度 / timeupdate 驱动段落高亮 / 点段跳播 / MediaSession
+     - 无 MP3：无缝回退 ReadAlongController（Web Speech API 逐段伴读）
      ---------------------------------------------------------------------- */
-  function bindAudio() {
-    var audio = document.querySelector('.audio-bar audio');
-    var btn = document.querySelector('[data-action="cycle-speed"]');
-    if (!audio || !btn) return;
-    var speeds = [1.0, 1.25, 1.5, 0.8];
-    var idx = 0;
-    btn.addEventListener('click', function () {
-      idx = (idx + 1) % speeds.length;
-      audio.playbackRate = speeds[idx];
-      btn.textContent = speeds[idx].toFixed(2).replace(/0$/, '') + 'x';
-    });
+  function readArticleAudio() {
+    var node = document.querySelector('[data-role="article-data"]');
+    if (!node) return {};
+    try {
+      var data = JSON.parse(node.textContent || '{}');
+      return data && typeof data === 'object' ? data : {};
+    } catch (error) {
+      return {};
+    }
   }
+
+  function formatClock(seconds) {
+    var total = Math.max(0, Math.floor(Number(seconds) || 0));
+    var m = Math.floor(total / 60);
+    var s = total % 60;
+    return m + ':' + (s < 10 ? '0' + s : String(s));
+  }
+
+  class PodcastPlayer {
+    constructor() {
+      this.bar = document.querySelector('[data-role="podcast-bar"]');
+      this.audio = document.querySelector('[data-role="podcast-audio"]');
+      if (!this.bar || !this.audio) {
+        this.available = false;
+        return;
+      }
+      var data = readArticleAudio();
+      this.segments = Array.isArray(data.audio_segments) ? data.audio_segments : [];
+      this.available = Boolean(this.audio.getAttribute('src'));
+      this.blocks = Array.from(body.querySelectorAll('.para-block'));
+      this.speeds = [1.0, 1.25, 1.5, 0.8];
+      this.speedIndex = 0;
+      this.activePara = -1;
+      this.follow = true;
+      if (!this.available) return;
+      this.bind();
+    }
+
+    t(key) {
+      return this.bar.querySelector('[data-role="' + key + '"]');
+    }
+
+    bind() {
+      var self = this;
+      var toggle = this.bar.querySelector('[data-podcast="toggle"]');
+      var iconPlay = this.t('podcast-icon-play');
+      var iconPause = this.t('podcast-icon-pause');
+      var seek = this.t('podcast-seek');
+      var current = this.t('podcast-current');
+      var total = this.t('podcast-total');
+      var speedBtn = this.t('podcast-speed');
+      var followBox = this.t('podcast-follow');
+
+      function paintToggle(playing) {
+        if (iconPlay) iconPlay.hidden = playing;
+        if (iconPause) iconPause.hidden = !playing;
+        if (toggle) toggle.setAttribute('aria-label', playing ? '暂停' : '播放');
+      }
+
+      this.bar.addEventListener('click', function (event) {
+        var btn = event.target.closest('[data-podcast]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-podcast');
+        if (action === 'toggle') {
+          if (self.audio.paused) self.audio.play().catch(function () { LP.toast('音频暂不可播放，请检查网络或文件'); });
+          else self.audio.pause();
+        }
+        if (action === 'rewind') self.audio.currentTime = Math.max(0, self.audio.currentTime - 10);
+        if (action === 'forward') self.audio.currentTime = Math.min(self.duration(), self.audio.currentTime + 10);
+        if (action === 'speed') {
+          self.speedIndex = (self.speedIndex + 1) % self.speeds.length;
+          self.audio.playbackRate = self.speeds[self.speedIndex];
+          if (speedBtn) speedBtn.textContent = self.speeds[self.speedIndex].toFixed(2).replace(/0$/, '') + 'x';
+        }
+      });
+
+      this.audio.addEventListener('play', function () { paintToggle(true); self.stopSpeech(); });
+      this.audio.addEventListener('pause', function () { paintToggle(false); });
+      this.audio.addEventListener('ended', function () {
+        paintToggle(false);
+        self.activePara = -1;
+        self.blocks.forEach(function (b) { b.classList.remove('is-speaking'); });
+      });
+
+      this.audio.addEventListener('loadedmetadata', function () {
+        if (total && isFinite(self.duration())) total.textContent = formatClock(self.duration());
+      });
+
+      this.audio.addEventListener('timeupdate', function () {
+        var dur = self.duration();
+        if (seek && dur > 0) seek.value = String(Math.round((self.audio.currentTime / dur) * 1000));
+        if (current) current.textContent = formatClock(self.audio.currentTime);
+        self.highlight(self.audio.currentTime);
+      });
+
+      if (seek) {
+        seek.addEventListener('input', function () {
+          var dur = self.duration();
+          if (dur > 0) self.audio.currentTime = (Number(seek.value) / 1000) * dur;
+        });
+      }
+
+      if (followBox) {
+        followBox.addEventListener('change', function () { self.follow = followBox.checked; });
+      }
+
+      // 点段跳播
+      document.addEventListener('click', function (event) {
+        var target = event.target.closest('[data-action="podcast-seek-para"]');
+        if (target) {
+          event.preventDefault();
+          self.seekPara(Number(target.getAttribute('data-para-index')));
+          return;
+        }
+        var block = event.target.closest('.para-block');
+        // 关闭自动滚动跟随不影响手动点段跳播；有 MP3 时只走真实音轨。
+        if (block && event.target.closest('[data-action="listen-para"]')) {
+          event.preventDefault();
+          self.seekPara(Number(block.getAttribute('data-para-index')));
+        }
+      });
+
+      this.registerMediaSession();
+      paintToggle(false);
+    }
+
+    duration() {
+      if (isFinite(this.audio.duration) && this.audio.duration) return this.audio.duration;
+      var data = readArticleAudio();
+      return Number(data.audio_duration_sec) || 0;
+    }
+
+    stopSpeech() {
+      if (LP.readAlong && LP.readAlong.active) LP.readAlong.stop();
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+    }
+
+    segmentFor(seconds) {
+      for (var i = 0; i < this.segments.length; i++) {
+        var seg = this.segments[i];
+        if (seconds >= Number(seg.start_sec) && seconds < Number(seg.end_sec)) return seg;
+      }
+      return null;
+    }
+
+    blockForPara(paraIndex) {
+      return this.blocks.find(function (block) {
+        return Number(block.getAttribute('data-para-index')) === Number(paraIndex);
+      }) || null;
+    }
+
+    highlight(seconds) {
+      var seg = this.segmentFor(seconds);
+      var paraIndex = seg ? Number(seg.para_index) : -1;
+      if (paraIndex === this.activePara) return;
+      this.activePara = paraIndex;
+      this.blocks.forEach(function (block) {
+        block.classList.toggle('is-speaking', Number(block.getAttribute('data-para-index')) === paraIndex);
+      });
+      var block = this.blockForPara(paraIndex);
+      if (block && this.follow && this.audio && !this.audio.paused && block.scrollIntoView) {
+        block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    seekPara(paraIndex) {
+      if (!this.available) return;
+      this.stopSpeech(); // 防止 Web Speech 残留朗读与 MP3 重叠
+      var seg = this.segments.find(function (item) { return Number(item.para_index) === Number(paraIndex); });
+      if (!seg) { LP.toast('该段没有独立音轨'); return; }
+      this.audio.currentTime = Number(seg.start_sec) || 0;
+      var self = this;
+      this.audio.play().catch(function () { LP.toast('音频暂不可播放，请检查网络或文件'); });
+      this.highlight(Number(seg.start_sec) || 0);
+      void self;
+    }
+
+    registerMediaSession() {
+      if (!('mediaSession' in navigator) || !window.MediaMetadata) return;
+      var data = readArticleAudio();
+      try {
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: data.title || document.title,
+          artist: data.source || 'LexiPress',
+          album: 'LexiPress · Neural Audio',
+        });
+        var self = this;
+        navigator.mediaSession.setActionHandler('play', function () { self.audio.play(); });
+        navigator.mediaSession.setActionHandler('pause', function () { self.audio.pause(); });
+        navigator.mediaSession.setActionHandler('seekbackward', function (details) {
+          self.audio.currentTime = Math.max(0, self.audio.currentTime - (details.seekOffset || 10));
+        });
+        navigator.mediaSession.setActionHandler('seekforward', function (details) {
+          self.audio.currentTime = Math.min(self.duration(), self.audio.currentTime + (details.seekOffset || 10));
+        });
+        navigator.mediaSession.setActionHandler('seekto', function (details) {
+          if (typeof details.seekTime === 'number') self.audio.currentTime = details.seekTime;
+        });
+      } catch (error) { /* 部分移动端浏览器不支持自定义 action */ }
+    }
+  }
+
+  LP.PodcastPlayer = PodcastPlayer;
 
   /* ----------------------------------------------------------------------
      快捷键
@@ -397,9 +588,12 @@
     bindTabs(sheet || document);
     bindSpoiler();
     bindAaPanel();
-    bindAudio();
+    LP.podcast = new PodcastPlayer();
     initMarkRead();
     bindShortcuts();
+    initSentenceLinker();
+    initClozeQuiz();
+    LP.readAlong = new ReadAlongController();
 
     var fab = document.querySelector('[data-action="open-sheet"]');
     if (fab) fab.addEventListener('click', openSheet);
@@ -420,6 +614,178 @@
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress);
   }
+
+  function pulse(el) {
+    if (!el) return;
+    el.classList.remove('is-pulsing');
+    void el.offsetWidth;
+    el.classList.add('is-pulsing');
+    setTimeout(function () { el.classList.remove('is-pulsing'); }, 1500);
+  }
+
+  function initSentenceLinker() {
+    function activate(event) {
+      var marker = event.target.closest('.sent-marker');
+      var card = event.target.closest('.sentence-card');
+      if (!marker && !card) return;
+      event.preventDefault();
+      if (marker) {
+        var mobile = innerWidth < 1100;
+        if (mobile) {
+          openSheet();
+          sheet.querySelector('[data-tab="sentences"]').click();
+        } else {
+          document.querySelector('[data-role="study-aside"] [data-tab="sentences"]').click();
+          layout.classList.remove('is-zen');
+        }
+        var scope = mobile ? sheetBody : document.querySelector('[data-role="study-aside"]');
+        var target = Array.from(scope.querySelectorAll('.sentence-card')).find(function (c) { return c.dataset.sentId === marker.dataset.sentId; });
+        if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); pulse(target); }
+      } else {
+        closeSheet();
+        var para = body.querySelector('[data-para-index="' + Number(card.dataset.paraIndex) + '"]');
+        if (para) { para.scrollIntoView({ behavior: 'smooth', block: 'center' }); pulse(para); }
+      }
+    }
+    document.addEventListener('click', activate);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target.matches('.sentence-card')) activate(e);
+    });
+  }
+
+  function initClozeQuiz() {
+    var box = document.querySelector('[data-role="cloze-box"]');
+    if (!box) return;
+    var data = JSON.parse(document.querySelector('[data-role="article-data"]').textContent);
+    var bank = box.querySelector('[data-role="cloze-bank"]');
+    var questions = box.querySelector('[data-role="cloze-questions"]');
+    var score = box.querySelector('[data-role="cloze-score"]');
+    var selected = '', solved = 0, total = 0;
+    function escapeRegex(text) { return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+    function shuffle(items) {
+      for (var i = items.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = items[i]; items[i] = items[j]; items[j] = t; }
+      return items;
+    }
+    function reset() {
+      bank.replaceChildren(); questions.replaceChildren(); selected = ''; solved = 0;
+      var eligible = (data.vocab || []).map(function (v) {
+        var para = body.querySelector('[data-para-index="' + Number(v.para_index) + '"] .para-en');
+        var text = v.context_en || (para ? para.textContent.replace(/§\d+/g, '') : '');
+        var variants = [v.surface, v.term].filter(Boolean).map(escapeRegex).join('|');
+        var match = new RegExp('\\b(?:' + variants + ')\\b', 'i').exec(text);
+        return match ? { entry: v, text: text, match: match } : null;
+      }).filter(Boolean);
+      var chosen = shuffle(eligible).slice(0, 5);
+      total = chosen.length;
+      chosen.forEach(function (q) {
+        var button = document.createElement('button'); button.type = 'button'; button.className = 'cloze-word'; button.textContent = q.entry.term;
+        button.addEventListener('click', function () { selected = q.entry.term; bank.querySelectorAll('button').forEach(function (b) { b.classList.toggle('is-active', b === button); }); });
+        bank.appendChild(button);
+        var row = document.createElement('p'); var blank = document.createElement('button'); blank.type = 'button'; blank.className = 'cloze-blank'; blank.dataset.answer = q.entry.term; blank.textContent = '[ ? ]';
+        row.append(document.createTextNode(q.text.slice(0, q.match.index)), blank, document.createTextNode(q.text.slice(q.match.index + q.match[0].length)));
+        var hint = document.createElement('small'); hint.textContent = ' · ' + (q.entry.meaning_zh || q.entry.pos || '选择合适的词'); row.appendChild(hint);
+        blank.addEventListener('click', function () {
+          if (blank.disabled) return;
+          if (!selected) {
+            box.querySelectorAll('.cloze-choices').forEach(function (c) { c.remove(); });
+            var choices = document.createElement('span'); choices.className = 'cloze-choices';
+            Array.from(bank.children).forEach(function (word) {
+              var choice = document.createElement('button'); choice.type = 'button'; choice.className = 'cloze-word'; choice.textContent = word.textContent;
+              choice.addEventListener('click', function () { word.click(); choices.remove(); blank.click(); });
+              choices.appendChild(choice);
+            });
+            row.appendChild(choices); choices.querySelector('button')?.focus(); return;
+          }
+          if (selected !== q.entry.term) { blank.classList.add('is-wrong'); setTimeout(function () { blank.classList.remove('is-wrong'); }, 500); LP.toast('再想一想'); return; }
+          blank.textContent = q.match[0]; blank.disabled = true; blank.classList.add('is-correct'); solved++;
+          score.textContent = solved + ' / ' + total;
+          if (solved === total) {
+            LP.markRead(articleId); LP.updateBadges();
+            var read = document.querySelector('[data-action="mark-read"]'); read.classList.add('is-done'); read.querySelector('[data-role="mark-read-label"]').textContent = '已标记为已读';
+            LP.toast('🎉 满分通过语境自测！已自动为你打卡今日精读');
+          }
+        });
+        questions.appendChild(row);
+      });
+      shuffle(Array.from(bank.children)).forEach(function (b) { bank.appendChild(b); });
+      score.textContent = total ? '0 / ' + total : '本文暂无可出题原句';
+    }
+    box.querySelector('[data-action="cloze-reset"]').addEventListener('click', reset);
+    reset();
+  }
+
+  class ReadAlongController {
+    constructor() {
+      this.blocks = Array.from(body.querySelectorAll('.para-block')); this.bar = document.querySelector('[data-role="listen-bar"]');
+      this.index = 0; this.rate = 1; this.active = false; this.paused = false; this.generation = 0;
+      var self = this;
+      document.querySelector('[data-action="toggle-listen"]').addEventListener('click', function () { self.toggle(); });
+      this.bar.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-listen]'); if (!btn) return;
+        var action = btn.dataset.listen;
+        if (action === 'close') self.stop();
+        if (action === 'prev') self.play(Math.max(0, self.index - 1));
+        if (action === 'next') { if (self.index + 1 < self.blocks.length) self.play(self.index + 1); else self.stop(); }
+        if (action === 'speed') { var speeds = [0.85, 1, 1.15, 1.3]; self.rate = speeds[(speeds.indexOf(self.rate) + 1) % speeds.length]; btn.textContent = self.rate + 'x'; self.play(self.index); }
+        if (action === 'play') { self.paused = !self.paused; if (self.paused) speechSynthesis.pause(); else speechSynthesis.resume(); btn.textContent = self.paused ? '播放' : '暂停'; }
+      });
+      body.addEventListener('dblclick', function (e) {
+        var p = e.target.closest('.para-block');
+        if (!p) return;
+        // 有神经语音时双击段落 = 跳播 MP3，绝不再启动 Web Speech。
+        if (LP.podcast && LP.podcast.available) {
+          LP.podcast.seekPara(Number(p.getAttribute('data-para-index')));
+          return;
+        }
+        self.play(self.blocks.indexOf(p));
+      });
+      body.addEventListener('click', function (e) {
+        if (!e.target.closest('[data-action="listen-para"]')) return;
+        // 点段按钮由 PodcastPlayer 统一处理，这里直接让路，避免双重 seek/朗读。
+        if (LP.podcast && LP.podcast.available) return;
+        self.play(self.blocks.indexOf(e.target.closest('.para-block')));
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key.toLowerCase() === 'l' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('input,textarea,[contenteditable="true"]')) { e.preventDefault(); self.toggle(); }
+      });
+      window.addEventListener('pagehide', function () { self.stop(); });
+      window.addEventListener('beforeunload', function () { self.stop(); });
+    }
+    toggle() {
+      // v2.2：若本文已有神经语音 MP3，🎧 优先控制真实音轨，其次才退回 Web Speech
+      if (LP.podcast && LP.podcast.available) {
+        if (LP.podcast.audio.paused) LP.podcast.audio.play().catch(function () { LP.toast('音频暂不可播放，请检查网络或文件'); });
+        else LP.podcast.audio.pause();
+        return;
+      }
+      if (this.active) { this.stop(); return; }
+      var i = this.blocks.findIndex(function (p) { return p.getBoundingClientRect().bottom > 90; });
+      this.play(Math.max(0, i));
+    }
+    play(index) {
+      // 防御性兜底：任何路径都不得在已有 MP3 的文章上启动浏览器朗读。
+      if (LP.podcast && LP.podcast.available) {
+        var block = this.blocks[index];
+        LP.podcast.seekPara(block ? Number(block.getAttribute('data-para-index')) : index);
+        return;
+      }
+      if (!('speechSynthesis' in window)) { LP.toast('当前浏览器不支持语音朗读'); return; }
+      this.generation++; var generation = this.generation; speechSynthesis.cancel();
+      this.index = index; this.active = true; this.paused = false; this.bar.hidden = false;
+      this.blocks.forEach(function (p) { p.classList.remove('is-speaking'); });
+      var block = this.blocks[index]; if (!block) { this.stop(); return; }
+      block.classList.add('is-speaking'); block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      this.bar.querySelector('[data-role="listen-progress"]').textContent = 'Para ' + (index + 1) + ' / ' + this.blocks.length;
+      this.bar.querySelector('[data-listen="play"]').textContent = '暂停';
+      var u = new SpeechSynthesisUtterance(block.querySelector('.para-en').textContent.replace(/§\d+/g, '')); u.lang = 'en-US'; u.rate = this.rate;
+      var self = this;
+      u.onend = function () { if (!self.active || self.generation !== generation) return; if (index + 1 < self.blocks.length) self.play(index + 1); else { self.stop(); LP.toast('全文伴读完成'); } };
+      u.onerror = function (e) { if (generation === self.generation && e.error !== 'canceled' && e.error !== 'interrupted') { self.stop(); LP.toast('朗读暂不可用，请重试'); } };
+      this.utterance = u; speechSynthesis.speak(u);
+    }
+    stop() { this.generation++; this.active = false; this.paused = false; this.bar.hidden = true; this.blocks.forEach(function (p) { p.classList.remove('is-speaking'); }); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+  }
+  LP.ReadAlongController = ReadAlongController;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);

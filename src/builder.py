@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -20,6 +21,7 @@ from typing import Any, Iterable
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from .config import (
+    AUDIO_DIR,
     DIST_DIR,
     STATIC_SRC_DIR,
     SITE_TEMPLATES_DIR,
@@ -30,8 +32,69 @@ from .config import (
     load_settings,
 )
 from .models import ArticleOverview, BuildSummary, ParsedArticle, VocabItem
+from .learning_refs import build_study_bundle
 from .storage import Storage
-from .utils import count_words, format_date_display, truncate
+from .parser import _build_inflection_regex, _populate_vocab_context, _locate_sentences
+from .utils import count_words, format_date_display, safe_audio_stem, truncate
+
+# ---------------------------------------------------------------------------
+# v2.2：归档 / 专题 / RSS / PWA 辅助
+# ---------------------------------------------------------------------------
+
+_MONTH_NAMES_EN = (
+    "JANUARY",
+    "FEBRUARY",
+    "MARCH",
+    "APRIL",
+    "MAY",
+    "JUNE",
+    "JULY",
+    "AUGUST",
+    "SEPTEMBER",
+    "OCTOBER",
+    "NOVEMBER",
+    "DECEMBER",
+)
+
+DIFFICULTY_ORDER = {"B1": 0, "B2": 1, "C1": 2, "C2": 3}
+RSS_ITEM_LIMIT = 30
+
+
+def format_month_label(published: str) -> str:
+    """`2026-12-05` → `2026 · DECEMBER`；无法解析时返回空串。"""
+
+    value = (published or "").strip()
+    if len(value) < 7:
+        return ""
+    try:
+        year = int(value[:4])
+        month = int(value[5:7])
+    except ValueError:
+        return ""
+    if not 1 <= month <= 12:
+        return ""
+    return f"{year} · {_MONTH_NAMES_EN[month - 1]}"
+
+
+def slugify_topic(tag: str) -> str:
+    """专题 slug：小写、非字母数字折叠为 `-`；纯非 ASCII 时退回短哈希。"""
+
+    raw = (tag or "").strip()
+    if not raw:
+        return ""
+    slug = re.sub(r"[^a-z0-9]+", "-", raw.lower()).strip("-")
+    if slug:
+        return slug
+    digest = hashlib.sha1(raw.encode("utf-8")).hexdigest()[:10]
+    return f"topic-{digest}"
+
+
+def build_version_hash(articles: list[dict[str, Any]]) -> str:
+    """构建版本哈希：文章 revision 集合 + 资产 revision，用于 SW 缓存失效。"""
+
+    seed = "|".join(sorted(f"{a.get('id','')}:{a.get('article_revision','')}:{a.get('asset_revision','')}" for a in articles))
+    return hashlib.sha1(seed.encode("utf-8")).hexdigest()[:10]
+
 
 # ---------------------------------------------------------------------------
 # 生词高亮注入（编译期）
@@ -69,8 +132,14 @@ def build_vocab_pattern(vocab: Iterable[VocabItem | dict[str, Any]]) -> tuple[re
     if not terms:
         return None, {}
 
+    for payload in list(mapping.values()):
+        if payload.get("surface"):
+            mapping.setdefault(str(payload["surface"]).lower(), payload)
     terms.sort(key=len, reverse=True)
-    joined = "|".join(re.escape(t) for t in terms)
+    joined = "|".join(
+        "(?:" + (re.escape(str(mapping[t.lower()].get("surface"))) + "|" if mapping[t.lower()].get("surface") else "")
+        + _build_inflection_regex(t) + ")" for t in terms
+    )
     pattern = re.compile(r"(?<![A-Za-z])(" + joined + r")(?![A-Za-z])", re.IGNORECASE)
     return pattern, mapping
 
@@ -93,6 +162,10 @@ def inject_vocab_highlights(text: str, vocab: Iterable[VocabItem | dict[str, Any
         matched = match.group(0)
         item = mapping.get(matched.lower())
         if not item:
+            item = next((v for v in mapping.values() if re.fullmatch(
+                "(?:" + _build_inflection_regex(str(v["term"])) + "|" + re.escape(str(v.get("surface") or v["term"])) + ")",
+                html.unescape(matched), re.I)), None)
+        if not item:
             return matched
         vid = html.escape(str(item.get("id") or ""), quote=True)
         term_attr = html.escape(str(item.get("term") or matched), quote=True)
@@ -102,6 +175,51 @@ def inject_vocab_highlights(text: str, vocab: Iterable[VocabItem | dict[str, Any
         )
 
     return pattern.sub(_replace, escaped)
+
+
+def inject_sentence_markers(para_html: str, sentences: list[dict], para_index: int) -> str:
+    # Map each visible character to its original HTML end offset. This keeps
+    # markers at the actual sentence boundary even when a sentence contains
+    # highlighted words or escaped entities.
+    visible: list[str] = []
+    offsets: list[int] = []
+    for token in re.finditer(r"<[^>]*>|&(?:#\d+|#x[0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]+);|[^<&]+|[<&]", para_html):
+        value = token.group(0)
+        if value.startswith("<") and value.endswith(">"):
+            continue
+        decoded = html.unescape(value)
+        visible.append(decoded)
+        offsets.extend([token.end()] * len(decoded) if value.startswith("&") else range(token.start() + 1, token.end() + 1))
+    plain = "".join(visible)
+    insertions = []
+    for i, sentence in enumerate(sentences):
+        if sentence.get("para_index", 0) != para_index:
+            continue
+        position = len(para_html)
+        if sentence.get("en"):
+            match = re.search(r"\s+".join(re.escape(w) for w in sentence["en"].split()), plain)
+            if not match or not match.end():
+                continue
+            position = offsets[match.end() - 1]
+            while closing := re.match(r"</[^>]+>", para_html[position:]):
+                position += closing.end()
+        sid = html.escape(str(sentence.get("id") or f"s{i + 1}"), quote=True)
+        marker = f'<button type="button" class="sent-marker" data-sent-id="{sid}" title="查看长难句语法拆解">§{i + 1}</button>'
+        insertions.append((position, i, marker))
+    for position, _index, marker in sorted(insertions, reverse=True):
+        para_html = para_html[:position] + marker + para_html[position:]
+    return para_html
+
+
+def parse_structure_chips(structure_text: str) -> list[dict[str, str]]:
+    chips = []
+    for part in re.split(r"[|\n]+", structure_text):
+        if not part.strip():
+            continue
+        pieces = re.split(r"[:：]", part.strip(), maxsplit=1)
+        label, text = (pieces[0], pieces[1]) if len(pieces) == 2 else ("结构", pieces[0])
+        chips.append({"label": label.strip(), "text": text.strip(), "kind": {"主干": "core", "从句": "clause", "修饰": "modifier"}.get(label.strip(), "modifier")})
+    return chips
 
 
 # ---------------------------------------------------------------------------
@@ -124,7 +242,10 @@ class SiteBuilder:
         )
         self.env.globals["base_url"] = self.settings.base_url
         self.env.globals["site"] = self.settings.site
+        self.env.globals["tutor"] = self.settings.tutor
+        self.env.globals["admin"] = self.settings.admin
         self.env.filters["date_display"] = format_date_display
+        self.env.filters["structure_chips"] = parse_structure_chips
 
     # ------------------------------------------------------------------
     # 对外入口
@@ -136,6 +257,8 @@ class SiteBuilder:
         warnings: list[str] = []
 
         articles = self._collect_articles(warnings)
+        version_hash = build_version_hash(articles)
+        self.env.globals["version_hash"] = version_hash
         out.mkdir(parents=True, exist_ok=True)
         (out / "articles").mkdir(exist_ok=True)
         (out / "static").mkdir(exist_ok=True)
@@ -144,7 +267,9 @@ class SiteBuilder:
         self._clean_article_dirs(out, {a["id"] for a in articles})
 
         featured, rest = self._split_featured(articles)
+        page_size = max(1, int(self.settings.site.articles_per_page or 24))
         page_count = 0
+        asset_count = 0
 
         # 首页
         html_text = self.env.get_template("index.html").render(
@@ -155,6 +280,7 @@ class SiteBuilder:
             difficulties=self._difficulty_facets(articles),
             issue_label=self._issue_label(articles),
             total_count=len(articles),
+            page_size=page_size,
             page="home",
             build_time=datetime.now().strftime("%Y-%m-%d %H:%M"),
         )
@@ -193,7 +319,20 @@ class SiteBuilder:
                 build_time=datetime.now().strftime("%Y-%m-%d %H:%M"),
             )
             atomic_write_text(article_dir / "index.html", page_html)
+            atomic_write_json(article_dir / "study-data.json", article["study_data"])
             page_count += 1
+            asset_count += 1
+
+        # StudyCardStudio（与文章学习数据共用 base_url）
+        studio_dir = out / "studio" / "cards"
+        studio_dir.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(
+            studio_dir / "index.html",
+            self.env.get_template("card-studio.html").render(
+                page="cards", nav_articles=articles[:8], build_time=datetime.now().strftime("%Y-%m-%d %H:%M"),
+            ),
+        )
+        page_count += 1
 
         # 404
         atomic_write_text(
@@ -205,6 +344,75 @@ class SiteBuilder:
             ),
         )
         page_count += 1
+
+        # --------------------------------------------------------------
+        # v2.2 · 归档页 /archive/
+        # --------------------------------------------------------------
+        months = self.month_groups(articles)
+        archive_dir = out / "archive"
+        archive_dir.mkdir(parents=True, exist_ok=True)
+        atomic_write_text(
+            archive_dir / "index.html",
+            self.env.get_template("archive.html").render(
+                months=months,
+                article_count=len(articles),
+                page="archive",
+                nav_articles=articles[:8],
+                build_time=datetime.now().strftime("%Y-%m-%d %H:%M"),
+            ),
+        )
+        page_count += 1
+
+        # --------------------------------------------------------------
+        # v2.2 · 专题总览 /topics/ 与单专题 /topics/<slug>/
+        # --------------------------------------------------------------
+        topics = self.topic_hubs(articles)
+        topics_dir = out / "topics"
+        topics_dir.mkdir(parents=True, exist_ok=True)
+        # 清掉已下线标签留下的旧专题目录（保留 topics/index.html）。
+        self._clean_topic_dirs(out, {topic["slug"] for topic in topics})
+        atomic_write_text(
+            topics_dir / "index.html",
+            self.env.get_template("topics.html").render(
+                topics=topics,
+                topic_count=len(topics),
+                page="topics",
+                nav_articles=articles[:8],
+                build_time=datetime.now().strftime("%Y-%m-%d %H:%M"),
+            ),
+        )
+        page_count += 1
+
+        for topic in topics:
+            topic_dir = topics_dir / topic["slug"]
+            topic_dir.mkdir(parents=True, exist_ok=True)
+            atomic_write_text(
+                topic_dir / "index.html",
+                self.env.get_template("topic.html").render(
+                    topic=topic,
+                    page="topics",
+                    nav_articles=articles[:8],
+                    build_time=datetime.now().strftime("%Y-%m-%d %H:%M"),
+                ),
+            )
+            page_count += 1
+
+        # --------------------------------------------------------------
+        # v2.2 · RSS 2.0 订阅源 feed.xml
+        # --------------------------------------------------------------
+        atomic_write_text(out / "feed.xml", self.render_feed_xml(articles))
+        asset_count += 1
+
+        # --------------------------------------------------------------
+        # v2.2 · 音频拷贝（已上线文章的站内 MP3）
+        # --------------------------------------------------------------
+        asset_count += self._copy_audio(out, articles)
+
+        # --------------------------------------------------------------
+        # v2.2 · PWA：manifest.webmanifest + sw.js
+        # --------------------------------------------------------------
+        self._write_pwa(out, articles, version_hash)
+        asset_count += 2
 
         # .nojekyll（GitHub Pages 必须）
         atomic_write_text(out / ".nojekyll", "")
@@ -221,6 +429,7 @@ class SiteBuilder:
             output_dir=str(out),
             article_count=len(articles),
             page_count=page_count,
+            asset_count=asset_count,
             duration_sec=duration,
             base_url=self.settings.base_url,
             generated_at=datetime.now().replace(microsecond=0).isoformat(),
@@ -266,15 +475,25 @@ class SiteBuilder:
         return articles
 
     def _to_view(self, parsed: ParsedArticle, entry: dict[str, Any], warnings: list[str]) -> dict[str, Any]:
+        # 第一次仅取规范化段落回填上下文；告警只在最终 bundle 里收一次，避免翻倍。
+        bundle = build_study_bundle(parsed, [])
+        normalized_en = [p["en"] for p in bundle["paragraphs"]]
+        _populate_vocab_context(parsed.vocab, normalized_en)
+        _locate_sentences(parsed.sentences, normalized_en)
         vocab_payload = [v.model_dump(mode="json") for v in parsed.vocab]
+        bundle["vocab"] = vocab_payload
+        bundle["sentences"] = [s.model_dump(mode="json") for s in parsed.sentences]
+        # 上下文回填会改变资产哈希，必须以最终数据重新构建公开 bundle。
+        bundle = build_study_bundle(parsed, warnings)
         paragraphs_html = [
             {
-                "index": p.index,
-                "html": inject_vocab_highlights(p.en, vocab_payload),
-                "zh": p.zh,
-                "plain": p.en,
+                "index": p["index"],
+                "para_uid": p["para_uid"],
+                "html": inject_sentence_markers(inject_vocab_highlights(p["en"], vocab_payload), bundle["sentences"], p["index"]),
+                "zh": p["zh"],
+                "plain": p["en"],
             }
-            for p in parsed.paragraphs
+            for p in bundle["paragraphs"]
         ]
 
         paragraphs_en_words = count_words("\n\n".join(p.en for p in parsed.paragraphs))
@@ -293,7 +512,12 @@ class SiteBuilder:
 
         return {
             "id": parsed.id,
+            "article_revision": bundle["article_revision"],
+            "asset_revision": bundle["asset_revision"],
+            "study_data_url": f"{self.settings.base_url}/articles/{parsed.id}/study-data.json",
+            "study_data": bundle,
             "title": parsed.title,
+            "editorial_note": parsed.editorial_note,
             "source": parsed.source or str(entry.get("source") or ""),
             "source_id": parsed.source_id or str(entry.get("source_id") or ""),
             "author": parsed.author,
@@ -307,6 +531,14 @@ class SiteBuilder:
             "cover_image": cover,
             "original_url": parsed.original_url or str(entry.get("canonical_url") or ""),
             "audio_url": parsed.audio_url,
+            "audio_src": self.resolve_audio_src(parsed.audio_url),
+            "audio_voice": parsed.audio_voice,
+            "audio_duration_sec": round(float(parsed.audio_duration_sec or 0.0), 3),
+            "audio_segments": [
+                {"para_index": seg.para_index, "start_sec": round(seg.start_sec, 3), "end_sec": round(seg.end_sec, 3)}
+                for seg in (parsed.audio_segments or [])
+            ],
+            "has_audio": bool(parsed.audio_url and parsed.audio_segments),
             "parser_mode": parsed.parser_mode,
             "vocab": vocab_payload,
             "vocab_count": len(parsed.vocab),
@@ -362,6 +594,26 @@ class SiteBuilder:
             if child.is_dir() and child.name not in keep:
                 shutil.rmtree(child, ignore_errors=True)
 
+    def _clean_topic_dirs(self, out: Path, keep_slugs: set[str]) -> None:
+        """清理已消失标签对应的 `dist/topics/<slug>/` 目录。"""
+
+        root = out / "topics"
+        if not root.exists():
+            return
+        for child in root.iterdir():
+            if child.is_dir() and child.name not in keep_slugs:
+                shutil.rmtree(child, ignore_errors=True)
+
+    def _clean_audio_files(self, out: Path, keep_filenames: set[str]) -> None:
+        """清理 `dist/audio/` 中不再对应上线文章的旧 MP3。"""
+
+        root = out / "audio"
+        if not root.exists():
+            return
+        for child in root.glob("*.mp3"):
+            if child.is_file() and child.name not in keep_filenames:
+                child.unlink(missing_ok=True)
+
     def _search_index(self, articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
         index: list[dict[str, Any]] = []
         for a in articles:
@@ -374,6 +626,9 @@ class SiteBuilder:
                     "difficulty": a["difficulty"],
                     "published_at": a["published_at"],
                     "url": a["url"],
+                    "study_data_url": a["study_data_url"],
+                    "article_revision": a["article_revision"],
+                    "asset_revision": a["asset_revision"],
                     "excerpt": truncate(a["excerpt"], 160),
                     "vocab": [v.get("term", "") for v in a["vocab"]][:40],
                 }
@@ -391,3 +646,396 @@ class SiteBuilder:
             dest = target / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dest)
+
+    # ------------------------------------------------------------------
+    # v2.2 · ArchiveAndTopicHub
+    # ------------------------------------------------------------------
+
+    def month_groups(self, articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """按月时间轴归档：新→旧，组内再按 (日期, 评分) 排序。"""
+
+        buckets: dict[str, dict[str, Any]] = {}
+        for a in articles:
+            published = (a.get("published_at") or "").strip()
+            key = published[:7] if len(published) >= 7 else "unknown"
+            bucket = buckets.get(key)
+            if bucket is None:
+                bucket = {
+                    "key": key,
+                    "label": format_month_label(published) or "UNDATED",
+                    "year": published[:4] if len(published) >= 4 else "",
+                    "month": published[5:7] if len(published) >= 7 else "",
+                    "articles": [],
+                    "count": 0,
+                    "word_total": 0,
+                    "difficulties": set(),
+                }
+                buckets[key] = bucket
+            bucket["articles"].append(a)
+            bucket["count"] += 1
+            bucket["word_total"] += int(a.get("word_count") or 0)
+            if a.get("difficulty"):
+                bucket["difficulties"].add(str(a["difficulty"]))
+
+        groups = sorted(buckets.values(), key=lambda g: g["key"], reverse=True)
+        for group in groups:
+            group["articles"].sort(key=lambda a: (a.get("published_at") or "", a.get("score") or 0.0), reverse=True)
+            group["difficulties"] = sorted(group["difficulties"], key=lambda x: DIFFICULTY_ORDER.get(x, 9))
+            group["anchor"] = f"m-{group['key']}"
+        return groups
+
+    def topic_hubs(self, articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """按 tag 聚合专题：大小写归一，保留首个原始写法作为展示名。"""
+
+        buckets: dict[str, dict[str, Any]] = {}
+        for a in articles:
+            seen_in_article: set[str] = set()
+            for tag in a.get("tags") or []:
+                label = str(tag or "").strip()
+                if not label:
+                    continue
+                slug = slugify_topic(label)
+                if not slug or slug in seen_in_article:
+                    continue
+                seen_in_article.add(slug)
+                bucket = buckets.get(slug)
+                if bucket is None:
+                    bucket = {
+                        "slug": slug,
+                        "label": label,
+                        "articles": [],
+                        "count": 0,
+                        "word_total": 0,
+                        "difficulties": set(),
+                        "vocab_total": 0,
+                        "url": f"{self.settings.base_url}/topics/{slug}/",
+                    }
+                    buckets[slug] = bucket
+                bucket["articles"].append(a)
+                bucket["count"] += 1
+                bucket["word_total"] += int(a.get("word_count") or 0)
+                bucket["vocab_total"] += int(a.get("vocab_count") or 0)
+                if a.get("difficulty"):
+                    bucket["difficulties"].add(str(a["difficulty"]))
+
+        topics = list(buckets.values())
+        for topic in topics:
+            topic["articles"].sort(key=lambda a: (a.get("published_at") or "", a.get("score") or 0.0), reverse=True)
+            levels = sorted(topic["difficulties"], key=lambda x: DIFFICULTY_ORDER.get(x, 9))
+            topic["difficulties"] = levels
+            topic["average_difficulty"] = levels[len(levels) // 2] if levels else ""
+            topic["representative_title"] = topic["articles"][0]["title"] if topic["articles"] else ""
+            topic["representative"] = topic["articles"][0] if topic["articles"] else None
+        topics.sort(key=lambda t: (-t["count"], t["label"].lower()))
+        return topics
+
+    # ------------------------------------------------------------------
+    # v2.2 · RSS 2.0
+    # ------------------------------------------------------------------
+
+    def absolute_url(self, path: str) -> str:
+        """`public_origin` 已配置时拼绝对地址，否则退回 `{base_url}{path}`。"""
+
+        normalized = path if path.startswith("/") else f"/{path}"
+        origin = (self.settings.site.public_origin or "").strip().rstrip("/")
+        if origin:
+            return f"{origin}{self.settings.base_url}{normalized}"
+        return f"{self.settings.base_url}{normalized}"
+
+    def render_feed_xml(self, articles: list[dict[str, Any]]) -> str:
+        items: list[str] = []
+        for a in articles[:RSS_ITEM_LIMIT]:
+            description = a.get("excerpt") or ""
+            note = (a.get("editorial_note") or "").strip()
+            if note:
+                description = f"{description} — {note}" if description else note
+            link = _xml_escape(self.absolute_url("/articles/{0}/".format(a["id"])))
+            items.append(
+                "\n".join(
+                    [
+                        "    <item>",
+                        f"      <title>{_xml_escape(a.get('title') or '')}</title>",
+                        f"      <link>{link}</link>",
+                        f'      <guid isPermaLink="true">{link}</guid>',
+                        f"      <pubDate>{_xml_escape(_rfc822(a.get('published_at') or ''))}</pubDate>",
+                        f"      <category>{_xml_escape(a.get('source') or '')}</category>",
+                        f"      <description>{_xml_escape(description)}</description>",
+                        "    </item>",
+                    ]
+                )
+            )
+
+        last_build = _rfc822(articles[0]["published_at"]) if articles and articles[0].get("published_at") else _rfc822(date.today().isoformat())
+        channel = "\n".join(
+            [
+                '<?xml version="1.0" encoding="UTF-8"?>',
+                '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+                "  <channel>",
+                f"    <title>{_xml_escape(self.settings.site.title)}</title>",
+                f"    <link>{_xml_escape(self.absolute_url('/'))}</link>",
+                f"    <description>{_xml_escape(self.settings.site.description)}</description>",
+                "    <language>zh-CN</language>",
+                f"    <lastBuildDate>{_xml_escape(last_build)}</lastBuildDate>",
+                f'    <atom:link href="{_xml_escape(self.absolute_url("/feed.xml"))}" rel="self" type="application/rss+xml" />',
+                *items,
+                "  </channel>",
+                "</rss>",
+                "",
+            ]
+        )
+        return channel
+
+    # ------------------------------------------------------------------
+    # v2.2 · 音频装配
+    # ------------------------------------------------------------------
+
+    def resolve_audio_src(self, audio_url: str) -> str:
+        """把 `audio_url` 归一为可直接放进 `<audio src>` 的站内/外链地址。
+
+        - 已经是 http(s) 绝对链接 → 原样返回（外链模式 / `public_audio_base_url`）。
+        - 形如 `audio/<id>.mp3` 或 `data/audio/<id>.mp3` 的站内相对路径 → `{base_url}/audio/<id>.mp3`。
+        """
+
+        value = (audio_url or "").strip()
+        if not value:
+            return ""
+        if re.match(r"^https?://", value, re.IGNORECASE):
+            return value
+        clean = value.lstrip("./")
+        for prefix in ("data/", "static/", "dist/"):
+            if clean.startswith(prefix):
+                clean = clean[len(prefix) :]
+        if clean.startswith("audio/"):
+            return f"{self.settings.base_url}/{clean}"
+        return f"{self.settings.base_url}/audio/{clean}"
+
+    def _copy_audio(self, out: Path, articles: list[dict[str, Any]]) -> int:
+        """把已上线文章的站内 MP3 复制到 `dist/audio/`，并清理孤儿文件。"""
+
+        copied = 0
+        keep: set[str] = set()
+        target = out / "audio"
+        for a in articles:
+            filename = f"{safe_audio_stem(a['id'])}.mp3"
+            src = AUDIO_DIR / filename
+            if not src.exists():
+                continue
+            target.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, target / filename)
+            keep.add(filename)
+            copied += 1
+        self._clean_audio_files(out, keep)
+        return copied
+
+    # ------------------------------------------------------------------
+    # v2.2 · OfflinePWAEngine
+    # ------------------------------------------------------------------
+
+    def _write_pwa(self, out: Path, articles: list[dict[str, Any]], version_hash: str) -> None:
+        base = self.settings.base_url or ""
+        icons = [
+            {"src": f"{base}/static/icons/icon-192.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any"},
+            {"src": f"{base}/static/icons/icon-512.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any maskable"},
+        ]
+        manifest = {
+            "name": f"{self.settings.site.title} · 外刊精读工坊",
+            "short_name": self.settings.site.title,
+            "description": self.settings.site.description,
+            "start_url": f"{base}/",
+            "scope": f"{base}/",
+            "display": "standalone",
+            "orientation": "portrait-primary",
+            "background_color": "#FAF8F5",
+            "theme_color": "#FAF8F5",
+            "lang": "zh-CN",
+            "icons": icons,
+        }
+        atomic_write_json(out / "manifest.webmanifest", manifest)
+
+        shell = [
+            f"{base}/",
+            f"{base}/404.html",
+            f"{base}/search-index.json",
+            f"{base}/static/css/tokens.css",
+            f"{base}/static/css/site.css",
+            f"{base}/static/js/app.js",
+            f"{base}/static/js/reader.js",
+            f"{base}/static/js/search.js",
+        ]
+        sw_text = SW_TEMPLATE.replace("__CACHE_VERSION__", json.dumps(f"lexipress-v2.2-{version_hash}"))
+        sw_text = sw_text.replace("__BASE_URL__", json.dumps(base))
+        sw_text = sw_text.replace("__APP_SHELL__", json.dumps(shell, ensure_ascii=False, indent=2))
+        atomic_write_text(out / "sw.js", sw_text)
+
+
+# ---------------------------------------------------------------------------
+# RSS 辅助
+# ---------------------------------------------------------------------------
+
+
+def _xml_escape(value: str) -> str:
+    return html.escape(str(value or ""), quote=True)
+
+
+def _rfc822(value: str) -> str:
+    """`2026-12-05` / ISO 时间 → RFC 822（RSS pubDate）。"""
+
+    text = (value or "").strip()
+    if not text:
+        return ""
+    candidate = text.replace("Z", "+0000")
+    for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
+        try:
+            parsed = datetime.strptime(candidate, fmt)
+        except ValueError:
+            continue
+        if parsed.tzinfo is None:
+            return parsed.strftime("%a, %d %b %Y %H:%M:%S +0000")
+        return parsed.strftime("%a, %d %b %Y %H:%M:%S %z")
+    return text
+
+
+# ---------------------------------------------------------------------------
+# Service Worker 模板（离线 PWA）
+# ---------------------------------------------------------------------------
+
+SW_TEMPLATE = """/* LexiPress Service Worker · v2.2 OfflinePWAEngine
+ * 由 src/builder.py 在构建期注入 CACHE_VERSION / BASE_URL / APP_SHELL。
+ * 策略：
+ *   - App Shell：install 预缓存
+ *   - 页面 / study-data.json：Network-First（离线回退缓存）
+ *   - 静态资源：Stale-While-Revalidate
+ *   - 严格跳过 /api/、跨域、非 GET
+ */
+const CACHE_VERSION = __CACHE_VERSION__;
+const BASE_URL = __BASE_URL__;
+const OFFLINE_CACHE = 'lexipress-offline-articles';
+const APP_SHELL = __APP_SHELL__;
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_VERSION).then((cache) =>
+      Promise.all(
+        APP_SHELL.map((url) =>
+          cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
+        )
+      )
+    ).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_VERSION && key !== OFFLINE_CACHE)
+          .map((key) => caches.delete(key))
+      )
+    ).then(() => self.clients.claim())
+  );
+});
+
+function shouldSkip(request) {
+  if (request.method !== 'GET') return true;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return true;
+  if (url.pathname.startsWith('/api/')) return true;
+  return false;
+}
+
+function isNavigation(request) {
+  return request.mode === 'navigate' || (request.headers.get('accept') || '').includes('text/html');
+}
+
+function isArticleData(url) {
+  return url.pathname.endsWith('study-data.json') || url.pathname.endsWith('.json');
+}
+
+function isStaticAsset(url) {
+  return url.pathname.includes('/static/');
+}
+
+async function networkFirst(request) {
+  const cache = await caches.open(CACHE_VERSION);
+  try {
+    const response = await fetch(request);
+    if (response && response.status === 200) cache.put(request, response.clone());
+    return response;
+  } catch (error) {
+    // 跨版本重建后 CACHE_VERSION 会变，但 OFFLINE_CACHE 长期保留：两者都要查。
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const offlineCache = await caches.open(OFFLINE_CACHE);
+    const offline = await offlineCache.match(request);
+    if (offline) return offline;
+    if (isNavigation(request)) {
+      const fallback =
+        (await cache.match(BASE_URL + '/404.html')) ||
+        (await offlineCache.match(BASE_URL + '/404.html'));
+      if (fallback) return fallback;
+    }
+    throw error;
+  }
+}
+
+async function staleWhileRevalidate(request) {
+  const cache = await caches.open(CACHE_VERSION);
+  const cached = await cache.match(request);
+  const network = fetch(request)
+    .then((response) => {
+      if (response && response.status === 200) cache.put(request, response.clone());
+      return response;
+    })
+    .catch(() => null);
+  if (cached) return cached;
+  const response = await network;
+  // respondWith 只接受 Response；断网且无缓存时必须给出合法的错误响应。
+  return response || Response.error();
+}
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (shouldSkip(request)) return;
+  const url = new URL(request.url);
+  if (isStaticAsset(url)) {
+    event.respondWith(staleWhileRevalidate(request));
+    return;
+  }
+  if (isNavigation(request) || isArticleData(url)) {
+    event.respondWith(networkFirst(request));
+  }
+});
+
+self.addEventListener('message', (event) => {
+  const data = event.data || {};
+  if (data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+    return;
+  }
+  if (data.type === 'CACHE_ARTICLE' && Array.isArray(data.urls)) {
+    event.waitUntil(
+      caches.open(OFFLINE_CACHE).then((cache) =>
+        Promise.all(
+          data.urls
+            .filter((url) => typeof url === 'string' && url)
+            .map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => null))
+        )
+      ).then(() => {
+        if (event.source && event.source.postMessage) {
+          event.source.postMessage({ type: 'ARTICLE_CACHED', urls: data.urls });
+        }
+      })
+    );
+    return;
+  }
+  if (data.type === 'UNCACHE_ARTICLE' && Array.isArray(data.urls)) {
+    event.waitUntil(
+      caches.open(OFFLINE_CACHE).then((cache) =>
+        Promise.all(data.urls.map((url) => cache.delete(url).catch(() => null)))
+      )
+    );
+  }
+});
+"""
+

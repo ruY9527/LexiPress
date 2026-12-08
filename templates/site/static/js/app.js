@@ -14,6 +14,7 @@
     theme: 'lexipress_theme',
     prefs: 'lexipress_reader_prefs',
     history: 'lexipress_read_history',
+    sync: 'lexipress_gist_sync',
     vocab: 'lexipress_vocab_book'
   };
   LP.KEYS = KEYS;
@@ -185,6 +186,7 @@
      生词本
      ---------------------------------------------------------------------- */
   function getVocabBook() {
+    if (LP.learningStore && LP.learningStore.ready) return LP.learningStore.getVocabBook();
     var book = readJSON(KEYS.vocab, []);
     return Array.isArray(book) ? book : [];
   }
@@ -202,12 +204,15 @@
 
   function saveVocab(entry) {
     if (!entry || !entry.term) return { ok: false, reason: 'empty' };
+    if (LP.learningStore && LP.learningStore.ready) return LP.learningStore.journalLegacySave(entry);
+    if (LP.learningStore && !LP.learningStore.error) return { ok: false, reason: 'not_ready' };
     var book = getVocabBook();
     var key = normalizeTerm(entry.term);
     var existing = book.findIndex(function (item) {
       return normalizeTerm(item.term) === key;
     });
-    var record = {
+    var previous = existing >= 0 ? book[existing] : {};
+    var record = Object.assign({}, previous, {
       term: String(entry.term).trim(),
       phonetic: entry.phonetic || '',
       meaning_zh: entry.meaning_zh || '',
@@ -215,11 +220,17 @@
       pos: entry.pos || '',
       source: entry.source || '',
       articleId: entry.articleId || '',
-      savedAt: new Date().toISOString()
-    };
+      surface: entry.surface || previous.surface || '',
+      context_en: entry.context_en || previous.context_en || '',
+      srs_level: entry.srs_level == null ? (previous.srs_level || 0) : entry.srs_level,
+      next_review: entry.next_review || previous.next_review || todayStr(),
+      savedAt: previous.savedAt || new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    });
     if (existing >= 0) {
       book[existing] = record;
       writeJSON(KEYS.vocab, book);
+      updateBadges();
       return { ok: true, action: 'updated', count: book.length };
     }
     book.unshift(record);
@@ -229,6 +240,8 @@
   }
 
   function removeVocab(term) {
+    if (LP.learningStore && LP.learningStore.ready) return LP.learningStore.journalLegacyRemove(term);
+    if (LP.learningStore && !LP.learningStore.error) return -1;
     var key = normalizeTerm(term);
     var book = getVocabBook().filter(function (item) {
       return normalizeTerm(item.term) !== key;
@@ -275,6 +288,7 @@
       }
     }
     renderVocabList();
+    updateDueCount();
   }
   LP.updateBadges = updateBadges;
 
@@ -377,6 +391,7 @@
      ---------------------------------------------------------------------- */
   function speak(text) {
     if (!text) return;
+    if (LP.readAlong && LP.readAlong.active) LP.readAlong.stop();
     if (!('speechSynthesis' in window)) {
       toast('当前浏览器不支持语音朗读');
       return;
@@ -445,7 +460,7 @@
           csvEscape(item.term),
           csvEscape(item.phonetic),
           csvEscape(item.meaning_zh),
-          csvEscape(item.note),
+          csvEscape(item.context_en || item.note),
           csvEscape(item.source)
         ].join(',')
       );
@@ -499,6 +514,7 @@
 
   LP.exportAnki = exportAnki;
   LP.exportMarkdown = exportMarkdown;
+  LP.download = download;
 
   /* ----------------------------------------------------------------------
      遮罩 / 抽屉
@@ -568,6 +584,10 @@
           exportMarkdown();
           return;
         }
+        if (action === 'export-known-words') {
+          exportKnownWords();
+          return;
+        }
         if (action === 'reset-filters') {
           if (typeof window.lexipressResetFilters === 'function') window.lexipressResetFilters();
           return;
@@ -602,27 +622,82 @@
   }
 
   /* ----------------------------------------------------------------------
-     首页：筛选 + 已读标记
+     首页：筛选 + 已读标记 + 渐进加载（v2.2）
      ---------------------------------------------------------------------- */
   function initHome() {
     var grid = document.querySelector('[data-role="grid"]');
     if (!grid) return;
     var filters = { source: 'all', level: 'all', state: 'all' };
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card[data-article-id]'));
+    var pageSize = parseInt(grid.getAttribute('data-page-size') || '0', 10) || cards.length || 1;
+    var loadBtn = document.querySelector('[data-action="load-more"]');
+    var loadCount = document.querySelector('[data-role="load-more-count"]');
+    var loadBar = document.querySelector('[data-role="load-more-bar"]');
+
+    // 渐进加载：初始只展开 pageSize 张，其余进入 is-deferred（display:none）
+    var revealed = pageSize;
+    cards.forEach(function (card, index) {
+      card.setAttribute('data-card-index', String(index));
+      card.classList.toggle('is-deferred', index >= revealed);
+    });
+
+    function matches(card) {
+      if (filters.source !== 'all' && card.getAttribute('data-source') !== filters.source) return false;
+      if (filters.level !== 'all' && card.getAttribute('data-level') !== filters.level) return false;
+      var read = card.getAttribute('data-read') === '1';
+      if (filters.state === 'read' && !read) return false;
+      if (filters.state === 'unread' && read) return false;
+      return true;
+    }
+
+    function syncLoadBar(visible) {
+      if (!loadBtn) return;
+      var hiddenMatched = 0;
+      cards.forEach(function (card, index) {
+        if (index >= revealed && matches(card)) hiddenMatched++;
+      });
+      if (loadCount) loadCount.textContent = String(hiddenMatched);
+      var show = hiddenMatched > 0;
+      if (loadBar) loadBar.hidden = !show;
+      loadBtn.hidden = !show;
+      if (!show && visible === 0) {
+        // 无匹配且无可展开：保持按钮隐藏，交给 empty-state 提示
+        loadBtn.hidden = true;
+      }
+    }
 
     function applyFilters() {
       var visible = 0;
-      grid.querySelectorAll('.card[data-article-id]').forEach(function (card) {
-        var ok = true;
-        if (filters.source !== 'all' && card.getAttribute('data-source') !== filters.source) ok = false;
-        if (filters.level !== 'all' && card.getAttribute('data-level') !== filters.level) ok = false;
-        var read = card.getAttribute('data-read') === '1';
-        if (filters.state === 'read' && !read) ok = false;
-        if (filters.state === 'unread' && read) ok = false;
+      cards.forEach(function (card, index) {
+        var ok = matches(card);
+        var inReveal = index < revealed;
         card.classList.toggle('is-hidden', !ok);
-        if (ok) visible++;
+        card.classList.toggle('is-deferred', !inReveal);
+        if (ok && inReveal) visible++;
       });
       var empty = document.querySelector('[data-role="empty-state"]');
       if (empty) empty.hidden = visible > 0;
+      syncLoadBar(visible);
+      return visible;
+    }
+
+    // 筛选后若当前页全被过滤掉，自动再展开一批，避免“筛选后一片空白”
+    function ensureVisible() {
+      var guard = 0;
+      while (applyFilters() === 0 && revealed < cards.length && guard < 50) {
+        revealed = Math.min(cards.length, revealed + pageSize);
+        guard++;
+      }
+      applyFilters();
+    }
+
+    if (loadBtn) {
+      loadBtn.addEventListener('click', function () {
+        revealed = Math.min(cards.length, revealed + pageSize);
+        applyFilters();
+        var next = cards[revealed - pageSize];
+        if (next && next.scrollIntoView) next.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
     }
 
     document.querySelectorAll('.pill[data-filter]').forEach(function (btn) {
@@ -632,7 +707,7 @@
         document.querySelectorAll('.pill[data-filter="' + group + '"]').forEach(function (peer) {
           peer.classList.toggle('is-active', peer === btn);
         });
-        applyFilters();
+        ensureVisible();
       });
     });
 
@@ -641,11 +716,12 @@
       document.querySelectorAll('.pill[data-filter]').forEach(function (btn) {
         btn.classList.toggle('is-active', btn.getAttribute('data-value') === 'all');
       });
+      revealed = pageSize;
       applyFilters();
     };
 
     // 已读注入
-    grid.querySelectorAll('.card[data-article-id]').forEach(function (card) {
+    cards.forEach(function (card) {
       var id = card.getAttribute('data-article-id');
       if (isRead(id)) {
         card.setAttribute('data-read', '1');
@@ -653,8 +729,142 @@
       }
     });
 
+    // 已读状态变化时（同页其他脚本写入）重新分流
+    window.lexipressRefreshHome = applyFilters;
+
     applyFilters();
   }
+
+  /* ----------------------------------------------------------------------
+     PWA：Service Worker 注册 / 离线状态条 / 离线缓存本文（v2.2）
+     ---------------------------------------------------------------------- */
+  function initPWA() {
+    var base = (LP.baseUrl || '').replace(/\/$/, '');
+    var swUrl = base + '/sw.js';
+    var scope = base + '/';
+    var offlineBar = document.querySelector('[data-role="offline-bar"]');
+    var updateToast = document.querySelector('[data-role="sw-update-toast"]');
+    var waitingWorker = null;
+
+    function showOffline() {
+      if (offlineBar) offlineBar.hidden = false;
+    }
+    function hideOffline() {
+      if (offlineBar) offlineBar.hidden = true;
+    }
+    window.addEventListener('online', hideOffline);
+    window.addEventListener('offline', showOffline);
+    if (navigator.onLine === false) showOffline();
+
+    if (!('serviceWorker' in navigator)) {
+      // 无 SW 支持时，离线缓存按钮降级为提示
+      document.querySelectorAll('[data-action="offline-cache"]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          toast('当前浏览器不支持离线缓存');
+        });
+      });
+      return;
+    }
+
+    navigator.serviceWorker.register(swUrl, { scope: scope }).then(function (reg) {
+      if (reg.waiting && updateToast) {
+        waitingWorker = reg.waiting;
+        updateToast.hidden = false;
+      }
+      reg.addEventListener('updatefound', function () {
+        var installing = reg.installing;
+        if (!installing) return;
+        installing.addEventListener('statechange', function () {
+          if (installing.state === 'installed' && navigator.serviceWorker.controller && updateToast) {
+            waitingWorker = installing;
+            updateToast.hidden = false;
+          }
+        });
+      });
+    }).catch(function () { /* 注册失败（file:// 预览等）静默降级 */ });
+
+    navigator.serviceWorker.addEventListener('message', function (event) {
+      var data = event.data || {};
+      if (data.type === 'ARTICLE_CACHED') {
+        toast('已存入离线缓存，断网也能继续读');
+        document.querySelectorAll('[data-action="offline-cache"]').forEach(function (btn) {
+          btn.textContent = '✓ 已离线缓存';
+        });
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      var target = event.target.closest('[data-action="sw-update"], [data-action="sw-dismiss"], [data-action="offline-cache"]');
+      if (!target) return;
+      var action = target.getAttribute('data-action');
+      if (action === 'sw-dismiss') {
+        if (updateToast) updateToast.hidden = true;
+        return;
+      }
+      if (action === 'sw-update') {
+        if (waitingWorker) waitingWorker.postMessage({ type: 'SKIP_WAITING' });
+        if (updateToast) updateToast.hidden = true;
+        setTimeout(function () { window.location.reload(); }, 220);
+        return;
+      }
+      if (action === 'offline-cache') {
+        var body = document.querySelector('[data-role="article-body"]');
+        var payload = document.querySelector('[data-role="article-data"]');
+        var urls = [];
+        if (body) {
+          var id = body.getAttribute('data-article-id');
+          if (id) urls.push(base + '/articles/' + id + '/');
+          if (id) urls.push(base + '/articles/' + id + '/study-data.json');
+        }
+        urls.push(window.location.href);
+        if (!urls.length) return;
+        navigator.serviceWorker.ready.then(function (reg) {
+          if (reg.active) reg.active.postMessage({ type: 'CACHE_ARTICLE', urls: urls });
+          else toast('离线缓存尚未就绪，请稍后再试');
+        });
+        void payload;
+      }
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     已掌握熟词表导出（v2.2 AdaptiveMasteryFilter）
+     ---------------------------------------------------------------------- */
+  function collectKnownWords() {
+    var book = getVocabBook();
+    var words = [];
+    book.forEach(function (item) {
+      if (!item || typeof item.term !== 'string') return;
+      var level = Number(item.srs_level || item.srsLevel || 0);
+      if (level >= 4) words.push(item.term.toLowerCase());
+    });
+    return words.filter(function (word, index) {
+      return words.indexOf(word) === index;
+    }).sort();
+  }
+
+  function exportKnownWords() {
+    var words = collectKnownWords();
+    if (!words.length) {
+      toast('还没有熟练度 ≥ 4 的词，先复习几轮再导出');
+      return;
+    }
+    var text = '# LexiPress 已掌握熟词表（srs_level >= 4）\n# 导入后台「熟词表」或放入 data/known_words.txt 即可启用 i+1 过滤\n' + words.join('\n');
+    var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'known_words.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    toast('已导出 ' + words.length + ' 个已掌握熟词');
+  }
+
+  LP.initPWA = initPWA;
+  LP.exportKnownWords = exportKnownWords;
+  LP.collectKnownWords = collectKnownWords;
 
   /* ----------------------------------------------------------------------
      主题色块绑定（精读页 Aa 面板）
@@ -678,6 +888,7 @@
     bindGlobal();
     bindThemeDots();
     initHome();
+    initPWA();
     updateBadges();
 
     // 预加载语音列表（部分浏览器异步填充）
@@ -694,4 +905,216 @@
   } else {
     boot();
   }
+  function normalizeSync(payload) {
+    if (!payload || typeof payload !== 'object' || Array.isArray(payload)) throw new Error('同步数据格式无效');
+    var book = payload.vocab_book || [];
+    var history = payload.read_history || {};
+    if (!Array.isArray(book) || typeof history !== 'object' || history === null || (history.readIds && !Array.isArray(history.readIds))) throw new Error('同步数据格式无效');
+    if (book.some(function (v) { return !v || typeof v.term !== 'string'; })) throw new Error('云端词条格式无效');
+    return { vocab_book: book, read_history: history };
+  }
+  function mergeLearningData(local, remote) {
+    local = normalizeSync(local); remote = normalizeSync(remote);
+    var map = new Map();
+    local.vocab_book.concat(remote.vocab_book).forEach(function (entry) {
+      var key = normalizeTerm(entry.term); if (!key) return;
+      var old = map.get(key);
+      if (!old) { map.set(key, Object.assign({}, entry)); return; }
+      var entryTime = String(entry.updatedAt || entry.savedAt || '');
+      var oldTime = String(old.updatedAt || old.savedAt || '');
+      var newer = entryTime > oldTime ? entry : old;
+      var older = newer === entry ? old : entry;
+      var merged = Object.assign({}, older);
+      Object.keys(newer).forEach(function (k) { if (newer[k] !== '' && newer[k] != null) merged[k] = newer[k]; });
+      // A later explicit review (including Again) wins over older mastery.
+      if (entryTime === oldTime && Number(entry.srs_level || 0) > Number(old.srs_level || 0)) {
+        merged.srs_level = entry.srs_level; merged.next_review = entry.next_review;
+      }
+      map.set(key, merged);
+    });
+    var lh = local.read_history, rh = remote.read_history;
+    var latest = String(rh.lastReadDate || '') > String(lh.lastReadDate || '') ? rh : lh;
+    var streak = Math.max(0, Number(latest.streakDays) || 0);
+    if (lh.lastReadDate === rh.lastReadDate) streak = Math.max(streak, Number(rh.streakDays) || 0, Number(lh.streakDays) || 0);
+    return { version: 1, vocab_book: Array.from(map.values()), read_history: {
+      readIds: Array.from(new Set((lh.readIds || []).concat(rh.readIds || []).filter(function (id) { return typeof id === 'string'; }))),
+      lastReadDate: latest.lastReadDate || '', streakDays: streak
+    } };
+  }
+  LP.mergeLearningData = mergeLearningData;
+  var syncing = false;
+  LP.syncWithGist = async function (mode) {
+    if (LP.learningStore && LP.learningStore.ready && LP.gistSync) return LP.gistSync.sync(mode);
+    if (syncing) throw new Error('同步正在进行');
+    if (['both', 'upload', 'download'].indexOf(mode) < 0) throw new Error('未知同步模式');
+    var tokenInput = document.querySelector('[data-role="sync-token"]');
+    var gistInput = document.querySelector('[data-role="sync-gist"]');
+    var status = document.querySelector('[data-role="sync-status"]');
+    var config = readJSON(KEYS.sync, {});
+    config.token = tokenInput.value.trim(); config.gistId = gistInput.value.trim();
+    if (!config.token) throw new Error('请填写具有 gist 权限的 GitHub Token');
+    if (config.gistId && !/^[a-f0-9]+$/i.test(config.gistId)) throw new Error('Gist ID 格式无效');
+    if (!config.gistId && mode === 'download') throw new Error('仅拉取需要提供 Gist ID');
+    syncing = true; status.textContent = '同步中…';
+    document.querySelectorAll('[data-sync]').forEach(function (b) { b.disabled = true; });
+    async function request(path, method, body, etag) {
+      var controller = new AbortController(); var timer = setTimeout(function () { controller.abort(); }, 15000);
+      try {
+        var headers = { Authorization: 'Bearer ' + config.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+        if (body) headers['Content-Type'] = 'application/json';
+        if (etag) headers['If-Match'] = etag;
+        var res = await fetch('https://api.github.com/gists' + path, { method: method, headers: headers, body: body ? JSON.stringify(body) : undefined, signal: controller.signal });
+        if (!res.ok) throw new Error(res.status === 412 ? '云端已更新，请重新同步以合并最新数据' : 'GitHub 同步失败（HTTP ' + res.status + '）');
+        return { data: await res.json(), etag: res.headers.get('ETag') };
+      } finally { clearTimeout(timer); }
+    }
+    try {
+      var remote = { vocab_book: [], read_history: {} }, etag = null;
+      if (config.gistId) {
+        var fetched = await request('/' + config.gistId, 'GET'); etag = fetched.etag;
+        var file = (fetched.data.files || {})['lexipress_sync_v1.json'];
+        if (!file) throw new Error('该 Gist 中没有 LexiPress 同步文件');
+        if (file.truncated) throw new Error('云端同步文件过大，已停止以保护数据');
+        remote = normalizeSync(JSON.parse(file.content));
+      }
+      // Read local data after the network request so edits during fetch are retained.
+      var local = { vocab_book: getVocabBook(), read_history: getHistory() };
+      var merged = mergeLearningData(local, remote);
+      if (mode !== 'download') {
+        var files = {}; files['lexipress_sync_v1.json'] = { content: JSON.stringify(merged, null, 2) };
+        var saved = await request(config.gistId ? '/' + config.gistId : '', config.gistId ? 'PATCH' : 'POST', { description: 'LexiPress learning progress', public: false, files: files }, etag);
+        config.gistId = saved.data.id; gistInput.value = config.gistId;
+      }
+      if (mode !== 'upload') {
+        // A second merge retains learning actions made while the PATCH was in flight.
+        merged = mergeLearningData({ vocab_book: getVocabBook(), read_history: getHistory() }, merged);
+        if (!writeJSON(KEYS.vocab, merged.vocab_book) || !writeJSON(KEYS.history, merged.read_history)) throw new Error('本地存储空间不足，请先导出笔记');
+      }
+      config.lastSyncAt = new Date().toISOString(); config.autoSync = !!config.autoSync;
+      writeJSON(KEYS.sync, config); updateBadges();
+      status.textContent = '上次同步：' + new Date(config.lastSyncAt).toLocaleString();
+      toast('☁️ 同步成功：共 ' + merged.vocab_book.length + ' 个生词 · ' + merged.read_history.readIds.length + ' 篇已读');
+      return merged;
+    } catch (e) { status.textContent = e.name === 'AbortError' ? '同步超时，请重试' : e.message; throw e; }
+    finally { syncing = false; document.querySelectorAll('[data-sync]').forEach(function (b) { b.disabled = false; }); }
+  };
+
+  var deckQueue = [], deckEntry = null, flipped = false;
+  function updateDueCount() {
+    var el = document.querySelector('[data-role="srs-due"]');
+    if (el) el.textContent = getVocabBook().filter(function (v) { return !v.next_review || v.next_review <= todayStr(); }).length;
+  }
+  LP.reviewVocab = function (entry, grade) {
+    var level = Math.max(0, Math.min(5, Number(entry.srs_level) || 0));
+    var days;
+    if (grade === 'again') { level = 0; days = 0; }
+    else if (grade === 'hard') { level = Math.max(1, level); days = 1; }
+    else if (grade === 'good') { level = Math.min(5, level + 1); days = 2 ** level; }
+    else throw new Error('无效复习评分');
+    var next = new Date(); next.setDate(next.getDate() + days);
+    var nextDate = next.getFullYear() + '-' + String(next.getMonth() + 1).padStart(2, '0') + '-' + String(next.getDate()).padStart(2, '0');
+    return Object.assign({}, entry, { srs_level: level, next_review: nextDate, updatedAt: new Date().toISOString() });
+  };
+  function renderFlashcard() {
+    var card = document.querySelector('[data-role="flashcard"]');
+    if (!card) return;
+    card.replaceChildren();
+    var grades = document.querySelector('.srs-grades'); grades.hidden = !deckEntry || !flipped;
+    if (!deckEntry) { card.textContent = '今日复习完成。也可以随机抽查全部生词。'; return; }
+    var title = document.createElement('h2'); title.textContent = deckEntry.term; card.appendChild(title);
+    var phon = document.createElement('p'); phon.textContent = deckEntry.phonetic || ''; card.appendChild(phon);
+    var audio = document.createElement('button'); audio.type = 'button'; audio.className = 'mini-button'; audio.textContent = '🔊 朗读';
+    audio.addEventListener('click', function (e) { e.stopPropagation(); speak(deckEntry.term); }); card.appendChild(audio);
+    var context = document.createElement('p'); context.className = 'flashcard__context';
+    var text = deckEntry.context_en || '收藏时未记录原句，可从原文补充。';
+    var escapedTerm = String(deckEntry.surface || deckEntry.term).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var match = new RegExp('\\b' + escapedTerm + '\\b', 'i').exec(text);
+    if (match) {
+      var mark = document.createElement('mark'); mark.textContent = match[0];
+      context.append(document.createTextNode(text.slice(0, match.index)), mark, document.createTextNode(text.slice(match.index + match[0].length)));
+    } else context.textContent = text;
+    card.appendChild(context);
+    if (flipped) {
+      var answer = document.createElement('p'); answer.textContent = [deckEntry.pos, deckEntry.meaning_zh, deckEntry.note].filter(Boolean).join(' · ') || '暂无释义'; card.appendChild(answer);
+      if (deckEntry.articleId) { var link = document.createElement('a'); link.href = articleHref(deckEntry.articleId); link.textContent = deckEntry.source || '返回原文'; link.addEventListener('click', function (e) { e.stopPropagation(); }); card.appendChild(link); }
+    } else { var hint = document.createElement('small'); hint.textContent = '点击卡片或按空格翻面'; card.appendChild(hint); }
+  }
+  function startDeck(all) {
+    deckQueue = getVocabBook().filter(function (v) { return all || !v.next_review || v.next_review <= todayStr(); });
+    if (all) deckQueue.sort(function () { return Math.random() - 0.5; });
+    nextCard();
+  }
+  function nextCard() { deckEntry = deckQueue.shift() || null; flipped = false; renderFlashcard(); updateDueCount(); }
+
+  function obsidianMarkdown(article) {
+    var metadata = article || { title: 'LexiPress 生词本', source: 'LexiPress', published_at: todayStr(), difficulty: '', word_count: 0, tags: ['English'], original_url: '' };
+    var lines = ['---'];
+    ['title', 'source', 'published_at', 'difficulty', 'word_count', 'tags', 'original_url'].forEach(function (key) { lines.push(key + ': ' + JSON.stringify(metadata[key] == null ? '' : metadata[key])); });
+    lines.push('---', '', '# ' + metadata.title, '');
+    if (article && article.overview) { lines.push('## 导读', article.overview.summary_zh || '', ''); (article.overview.takeaways || []).forEach(function (t) { lines.push('- ' + t); }); }
+    lines.push('', '## 核心词汇', '');
+    (article ? article.vocab || [] : getVocabBook()).forEach(function (v) {
+      var term = String(v.term || '').replace(/[\[\]\n\r|]/g, '');
+      lines.push('### [[' + term + ']]', '', [v.phonetic, v.pos, v.meaning_zh].filter(Boolean).join(' · '), v.note || '', '', '> ' + (v.context_en || '').replace(/\n/g, '\n> '), '');
+      if (!article && v.articleId) lines.push('[来源：' + (v.source || v.articleId) + '](' + articleHref(v.articleId) + ')', '');
+    });
+    if (article) {
+      lines.push('## 长难句拆解', '');
+      (article.sentences || []).forEach(function (s) { lines.push('> ' + s.en, '', s.structure || '', s.zh || '', ''); });
+      lines.push('## 原文摘录', '');
+      (article.paragraphs || []).forEach(function (p) { lines.push(p.plain || p.en || '', '', p.zh || '', ''); });
+    }
+    return lines.join('\n');
+  }
+  LP.obsidianMarkdown = obsidianMarkdown;
+  LP.exportObsidian = function (article) { download('lexipress-' + (article ? article.id : 'vocab-' + todayStr()) + '.md', obsidianMarkdown(article), 'text/markdown'); };
+
+  function initWorkbench() {
+    var token = document.querySelector('[data-role="sync-token"]'); if (!token) return;
+    var config = readJSON(KEYS.sync, {}); token.value = config.token || '';
+    document.querySelector('[data-role="sync-gist"]').value = config.gistId || '';
+    document.querySelector('[data-role="sync-status"]').textContent = config.lastSyncAt ? '上次同步：' + new Date(config.lastSyncAt).toLocaleString() : '尚未同步';
+    document.querySelectorAll('[data-sync]').forEach(function (b) { b.addEventListener('click', function () { LP.syncWithGist(b.dataset.sync).catch(function (e) { toast(e.name === 'AbortError' ? '同步超时，请重试' : e.message); }); }); });
+    document.querySelectorAll('[data-workbench]').forEach(function (b) { b.addEventListener('click', function () {
+      var view = b.dataset.workbench;
+      document.querySelector('[data-role="vocab-list-view"]').hidden = view !== 'list';
+      document.querySelector('[data-role="srs-deck"]').hidden = view !== 'deck';
+      var atlas = document.querySelector('[data-role="atlas-view"]'); if (atlas) atlas.hidden = view !== 'atlas';
+      document.querySelectorAll('[data-workbench]').forEach(function (p) { p.classList.toggle('is-active', p === b); p.setAttribute('aria-selected', p === b ? 'true' : 'false'); });
+      if (view === 'deck') startDeck(false);
+      if (view === 'atlas' && LP.vocabAtlas) LP.vocabAtlas.render();
+    }); });
+    var card = document.querySelector('[data-role="flashcard"]');
+    function flip() { if (deckEntry) { flipped = !flipped; renderFlashcard(); } }
+    card.addEventListener('click', flip);
+    document.addEventListener('keydown', function (e) {
+      if ((e.code === 'Space' || e.key === ' ') && document.querySelector('.drawer.is-open') && !document.querySelector('[data-role="srs-deck"]').hidden && !e.target.closest('input,textarea,a,button')) { e.preventDefault(); flip(); }
+    });
+    document.querySelector('[data-action="srs-random"]').addEventListener('click', function () { startDeck(true); });
+    document.querySelectorAll('[data-grade]').forEach(function (b) { b.addEventListener('click', async function () {
+      if (!deckEntry || !flipped || b.disabled) return;
+      b.disabled = true;
+      try {
+        var reviewed;
+        if (LP.learningStore && LP.learningStore.ready) {
+          var current = deckEntry, cardId = current.sense_id ? 'rc_' + current.sense_id : 'rc_legacy_' + current.lexeme_id;
+          await LP.learningStore.rateCard(cardId, b.dataset.grade);
+          reviewed = getVocabBook().find(function(v){return v.lexeme_id===current.lexeme_id && v.sense_id===current.sense_id;}) || current;
+        } else {
+          reviewed = LP.reviewVocab(deckEntry, b.dataset.grade);
+          var book = getVocabBook().map(function (v) { return normalizeTerm(v.term) === normalizeTerm(reviewed.term) ? reviewed : v; });
+          writeJSON(KEYS.vocab, book);
+        }
+        if (b.dataset.grade === 'again') deckQueue.push(reviewed);
+        nextCard(); updateBadges();
+      } catch (error) { toast(error.message || '评分保存失败，请重试'); }
+      finally { b.disabled = false; }
+    }); });
+    document.querySelector('[data-action="export-obsidian"]').addEventListener('click', function () { LP.exportObsidian(); });
+    var exportArticle = document.querySelector('[data-action="export-obsidian-article"]');
+    if (exportArticle) exportArticle.addEventListener('click', function () { LP.exportObsidian(JSON.parse(document.querySelector('[data-role="article-data"]').textContent)); });
+    updateDueCount();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initWorkbench);
+  else initWorkbench();
 })();

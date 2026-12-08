@@ -71,10 +71,64 @@ async def dashboard(request: Request) -> HTMLResponse:
         except (json.JSONDecodeError, TypeError):
             run["summary"] = {}
     sources = [s.model_dump() for s in storage.list_source_health()]
+    doctor = _doctor_report()
+    usage = storage.get_llm_usage_summary(days=30)
     return _render(
         request,
         "dashboard.html",
-        _context(request, "dashboard", stats=stats, runs=runs, sources=sources),
+        _context(
+            request,
+            "dashboard",
+            stats=stats,
+            runs=runs,
+            sources=sources,
+            doctor=doctor,
+            usage=usage,
+        ),
+    )
+
+
+def _doctor_report() -> dict[str, Any]:
+    """后台仪表盘的体检摘要（不做在线探测，避免每次打开页面都打外网）。"""
+    try:
+        from scripts.doctor import run_doctor
+
+        return run_doctor(check_feeds=False, ping_llm=False)
+    except Exception as exc:  # noqa: BLE001
+        return {
+            "status": "fail",
+            "counts": {"pass": 0, "warn": 0, "fail": 1, "skip": 0},
+            "items": [
+                {
+                    "key": "doctor",
+                    "group": "体检",
+                    "title": "体检执行失败",
+                    "status": "fail",
+                    "detail": str(exc),
+                    "hint": "",
+                }
+            ],
+            "groups": {},
+        }
+
+
+@router.get("/mastery", response_class=HTMLResponse)
+async def mastery_page(request: Request) -> HTMLResponse:
+    from ..mastery import default_known_words_path, load_known_words
+
+    path = default_known_words_path()
+    words = sorted(load_known_words(path))
+    return _render(
+        request,
+        "mastery.html",
+        _context(
+            request,
+            "mastery",
+            words=words,
+            word_count=len(words),
+            known_words_path=str(path),
+            known_words_exists=path.exists(),
+        ),
     )
 
 
@@ -123,8 +177,22 @@ async def publish_page(request: Request) -> HTMLResponse:
     rows.sort(key=lambda r: r["published_at"] or "", reverse=True)
     parsed_ids = {r["id"] for r in rows}
     unstaged = [e for e in index_entries if e.get("id") not in parsed_ids]
+
+    from ..tts import PodcastTTSService
+
+    capability = PodcastTTSService().capability()
     return _render(
         request,
         "publish.html",
-        _context(request, "publish", rows=rows, orphan_entries=unstaged, total=len(rows)),
+        _context(
+            request,
+            "publish",
+            rows=rows,
+            orphan_entries=unstaged,
+            total=len(rows),
+            tts_voices=capability.get("voices") or [],
+            tts_default_voice=capability.get("voice") or "",
+            tts_installed=bool(capability.get("installed")),
+            tts_ready=bool(capability.get("ready")),
+        ),
     )

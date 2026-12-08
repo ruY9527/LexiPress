@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Archive · {{ site.title }}{% endblock %}
+{% block description %}按月时间轴浏览 {{ site.title }} 全部 {{ article_count }} 篇外刊精读{% endblock %}
+{% block og_title %}Archive · {{ site.title }}{% endblock %}
+{% block body_class %}page-archive{% endblock %}
+
+{% block content %}
+<main class="shell" id="main">
+
+  <header class="collection-hero">
+    <span class="collection-hero__kicker">THE ARCHIVE</span>
+    <h1 class="collection-hero__title">按月回看，<br>一路读过的外刊。</h1>
+    <p class="collection-hero__note">{{ article_count }} 篇已发布精读 · 按出版月份倒序归档</p>
+  </header>
+
+  {% if months %}
+  <nav class="timeline-jump" aria-label="按年月跳转">
+    {% for group in months %}
+    <a class="timeline-jump__item" href="#{{ group.anchor }}">
+      <span class="timeline-jump__label">{{ group.label }}</span>
+      <span class="timeline-jump__count">{{ group.count }}</span>
+    </a>
+    {% endfor %}
+  </nav>
+
+  <div class="timeline" data-role="timeline">
+    {% for group in months %}
+    <section class="timeline__group" id="{{ group.anchor }}">
+      <header class="timeline__head">
+        <h2 class="timeline__title">{{ group.label }}</h2>
+        <div class="timeline__meta">
+          <span>{{ group.count }} 篇</span>
+          <span aria-hidden="true">·</span>
+          <span>{{ "{:,}".format(group.word_total) }} words</span>
+          {% if group.difficulties %}
+          <span aria-hidden="true">·</span>
+          <span>{{ group.difficulties|join(' / ') }}</span>
+          {% endif %}
+        </div>
+      </header>
+      <ol class="timeline__list">
+        {% for a in group.articles %}
+        <li class="timeline__item" data-article-id="{{ a.id }}">
+          <span class="timeline__date">{{ a.published_display }}</span>
+          <span class="timeline__body">
+            <a class="timeline__link" href="{{ base_url }}/articles/{{ a.id }}/">{{ a.title }}</a>
+            <span class="timeline__sub">
+              <span class="badge-level">{{ a.difficulty }}</span>
+              <span>{{ a.source }}</span>
+              <span>{{ a.word_count }} words</span>
+              <span>{{ a.read_time_min }} min</span>
+            </span>
+          </span>
+          <span class="timeline__read-dot" data-role="read-dot" aria-hidden="true"></span>
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endfor %}
+  </div>
+  {% else %}
+  <section class="blank-slate">
+    <h2>归档还是空的</h2>
+    <p>还没有已发布的精读文章。运行 <code>python main.py --pipeline full</code> 完成采集与解析后，这里会自动按月归档。</p>
+  </section>
+  {% endif %}
+
+</main>
+{% endblock %}

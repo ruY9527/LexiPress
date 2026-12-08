@@ -34,6 +34,7 @@
           {% if article.published_display %}<span>{{ article.published_display }}</span>{% endif %}
         </div>
         <h1 class="article-head__title">{{ article.title }}</h1>
+        {% if article.editorial_note %}<p class="editorial-note">✦ 主编按：{{ article.editorial_note }}</p>{% endif %}
         <div class="article-head__byline">
           {% if article.author %}<span>{{ article.author }}</span>{% endif %}
           {% if article.tags %}<span aria-hidden="true">·</span><span>{{ article.tags|join(' · ') }}</span>{% endif %}
@@ -49,7 +50,8 @@
 
       <div class="article-body reader-mode-vocab" data-role="article-body" data-article-id="{{ article.id }}">
         {% for para in paragraphs %}
-        <div class="para-block" data-para-index="{{ para.index }}">
+        <div class="para-block" data-para-index="{{ para.index }}" data-para-uid="{{ para.para_uid }}">
+          <button class="para-number" type="button" data-action="listen-para" aria-label="从本段伴读">{{ loop.index }}</button>
           <p class="para-en">{{ para.html|safe }}</p>
           {% if para.zh %}
           <p class="para-zh" lang="zh-CN">{{ para.zh }}</p>
@@ -57,11 +59,15 @@
           {% if para.zh %}
           <button class="para-toggle" type="button" data-action="toggle-para" aria-label="展开/收起本段译文" title="展开/收起本段译文">译</button>
           {% endif %}
+          <div class="para-learning-actions"><button type="button" data-action="collect-para">摘录本段</button><button type="button" data-action="ask-para" data-para-index="{{ para.index }}">询问本段</button></div>
         </div>
         {% endfor %}
       </div>
 
       <footer class="article-foot">
+        {% if vocab|length >= 3 %}<details class="cloze-box" data-role="cloze-box"><summary>🎯 读后 1 分钟语境自测 · 开始自测</summary><div data-role="cloze-bank" class="cloze-bank"></div><div data-role="cloze-questions"></div><p data-role="cloze-score" aria-live="polite"></p><button type="button" class="btn-ghost" data-action="cloze-reset">重新抽题</button></details>{% endif %}
+        <button class="btn-ghost" type="button" data-action="export-obsidian-article">导出 Obsidian 双链笔记（.md）</button>
+        <button class="btn-primary" type="button" data-action="generate-card">生成精读卡</button>
         <span class="finish-mark" aria-hidden="true">✦ ✦ ✦</span>
         <div class="mark-read-row">
           <button class="mark-read" type="button" data-action="mark-read" data-article-id="{{ article.id }}">
@@ -95,6 +101,7 @@
         <button class="aside-tab is-active" type="button" role="tab" data-tab="overview">导读</button>
         <button class="aside-tab" type="button" role="tab" data-tab="vocab">词表{% if article.vocab_count %} <span class="mono">({{ article.vocab_count }})</span>{% endif %}</button>
         <button class="aside-tab" type="button" role="tab" data-tab="sentences">长难句{% if article.sentences %} <span class="mono">({{ article.sentences|length }})</span>{% endif %}</button>
+        <button class="aside-tab" type="button" role="tab" data-tab="tutor">问答</button>
       </div>
 
       {# ---- 导读 ---- #}
@@ -158,6 +165,7 @@
           {% if v.phonetic %}<p class="vocab-card__phonetic">{{ v.phonetic }}</p>{% endif %}
           {% if v.meaning_zh %}<p class="vocab-card__meaning">{{ v.meaning_zh }}</p>{% endif %}
           {% if v.note %}<p class="vocab-card__note">{{ v.note }}</p>{% endif %}
+          <label class="check-row"><input type="checkbox" data-collect-vocab> 选入精读卡</label>
           <div class="vocab-card__actions">
             <button class="mini-button" type="button" data-action="speak" data-term="{{ v.term }}">🔊 发音</button>
             <button class="mini-button" type="button" data-action="save-vocab"
@@ -176,15 +184,25 @@
       <section class="aside-panel" data-panel="sentences">
         {% if sentences %}
         {% for s in sentences %}
-        <div class="sentence-card">
+        <div class="sentence-card" tabindex="0" role="button" data-sent-id="{{ s.id }}" data-para-index="{{ s.para_index }}"><span class="sentence-badge">§{{ loop.index }}</span>
           <p class="sentence-card__en">{{ s.en }}</p>
-          {% if s.structure %}<p class="sentence-card__structure">{{ s.structure }}</p>{% endif %}
+          {% if s.structure %}<div class="syntax-chips">{% for chip in s.structure|structure_chips %}<span class="syntax-chip syntax-chip--{{ chip.kind }}"><b>{{ chip.label }}</b> {{ chip.text }}</span>{% endfor %}</div>{% endif %}
           {% if s.zh %}<p class="sentence-card__zh">{{ s.zh }}</p>{% endif %}
+          <button class="mini-button" type="button" data-action="collect-sentence">加入句法拆解</button><button class="mini-button" type="button" data-action="ask-sentence" data-sent-id="{{ s.id }}">继续问这句话</button>
         </div>
         {% endfor %}
         {% else %}
         <p class="empty-hint">本文暂未拆解长难句。</p>
         {% endif %}
+      </section>
+      {# ---- EvidenceTutor ---- #}
+      <section class="aside-panel" data-panel="tutor" data-role="tutor-panel">
+        <div data-role="tutor-capability" role="status">正在检测问答能力…</div>
+        <div data-role="tutor-selection" class="tutor-selection"></div>
+        <label class="tutor-question-label">你的问题<textarea data-role="tutor-question" rows="4" maxlength="1200" placeholder="询问词义、句法、段落或全文…"></textarea></label>
+        <div class="tutor-actions"><button class="btn-primary" type="button" data-tutor-action="ask">提问</button><button class="btn-ghost" type="button" data-tutor-action="cancel" disabled>取消</button></div>
+        <div data-role="tutor-result" aria-live="polite"></div>
+        <section data-role="tutor-saved"><h3>种子问答与已保存回答</h3><div data-role="tutor-saved-list"></div></section>
       </section>
     </aside>
   </div>
@@ -204,6 +222,7 @@
       <button class="aside-tab is-active" type="button" role="tab" data-tab="overview">导读</button>
       <button class="aside-tab" type="button" role="tab" data-tab="vocab">词表</button>
       <button class="aside-tab" type="button" role="tab" data-tab="sentences">长难句</button>
+      <button class="aside-tab" type="button" role="tab" data-tab="tutor">问答</button>
     </div>
     <button class="icon-button" type="button" data-action="close-sheet" aria-label="关闭">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
@@ -213,12 +232,15 @@
 </div>
 
 {# ==================== 悬浮控制胶囊 ==================== #}
+<div class="listen-bar" data-role="listen-bar" hidden role="toolbar" aria-label="逐段伴读">
+<button type="button" data-listen="prev" aria-label="上一段">⏮</button><button type="button" data-listen="play">暂停</button><button type="button" data-listen="next" aria-label="下一段">⏭</button><span data-role="listen-progress" aria-live="polite"></span><button type="button" data-listen="speed">1.0x</button><button type="button" data-listen="close" aria-label="关闭伴读">✕</button></div>
 <div class="reader-controls" data-role="reader-controls" role="toolbar" aria-label="阅读控制">
   <div class="segmented" role="group" aria-label="阅读模式">
     <button class="segmented__btn" type="button" data-mode="en">纯英</button>
     <button class="segmented__btn is-active" type="button" data-mode="vocab">生词</button>
     <button class="segmented__btn" type="button" data-mode="dual">双语</button>
   </div>
+  <button class="control-btn" type="button" data-action="toggle-listen" title="逐段伴读（L）" aria-label="逐段伴读">🎧</button>
   <span class="controls-divider" aria-hidden="true"></span>
   <div style="position:relative;">
     <button class="control-btn" type="button" data-action="toggle-aa" aria-label="排版设置" title="字号与主题">
@@ -248,13 +270,44 @@
   </button>
 </div>
 
-{% if article.audio_url %}
-<div class="audio-bar">
-  <audio controls preload="none" src="{{ article.audio_url }}"></audio>
-  <button class="speed-btn" type="button" data-action="cycle-speed">1.0x</button>
+{% if article.has_audio %}
+<div class="podcast-bar" data-role="podcast-bar" data-audio-src="{{ article.audio_src }}">
+  <div class="podcast-bar__head">
+    <span class="podcast-bar__kicker">🎙️ NEURAL AUDIO</span>
+    <span class="podcast-bar__voice">{{ article.audio_voice }}</span>
+    <span class="podcast-bar__duration" data-role="podcast-duration">{{ "%.0f"|format(article.audio_duration_sec // 60) }}:{{ "%02.0f"|format(article.audio_duration_sec % 60) }}</span>
+  </div>
+  <div class="podcast-bar__controls">
+    <button class="podcast-btn" type="button" data-podcast="rewind" aria-label="后退 10 秒" title="-10s">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 4 12l7 7"></path><path d="M4 12h9a6 6 0 1 1 0 12"></path></svg><span>10</span>
+    </button>
+    <button class="podcast-btn podcast-btn--play" type="button" data-podcast="toggle" aria-label="播放或暂停" data-role="podcast-toggle">
+      <svg viewBox="0 0 24 24" aria-hidden="true" data-role="podcast-icon-play"><path d="M7 4l13 8-13 8z"></path></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" data-role="podcast-icon-pause" hidden><path d="M8 4v16M16 4v16"></path></svg>
+    </button>
+    <button class="podcast-btn" type="button" data-podcast="forward" aria-label="前进 10 秒" title="+10s">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l7 7-7 7"></path><path d="M20 12h-9a6 6 0 1 0 0 12"></path></svg><span>10</span>
+    </button>
+    <div class="podcast-bar__scrub">
+      <input type="range" min="0" max="1000" value="0" step="1" data-role="podcast-seek" aria-label="播放进度">
+      <span class="podcast-bar__time"><span data-role="podcast-current">0:00</span> / <span data-role="podcast-total">{{ "%.0f"|format(article.audio_duration_sec // 60) }}:{{ "%02.0f"|format(article.audio_duration_sec % 60) }}</span></span>
+    </div>
+    <button class="podcast-btn podcast-btn--speed" type="button" data-podcast="speed" aria-label="播放速度" data-role="podcast-speed">1.0x</button>
+    <label class="podcast-bar__follow" title="自动跟随朗读段落"><input type="checkbox" data-role="podcast-follow" checked> 跟随</label>
+    <button class="podcast-btn" type="button" data-action="offline-cache" data-role="offline-cache" title="把本文存入离线缓存">📥 离线缓存本文</button>
+  </div>
+  <audio data-role="podcast-audio" preload="metadata" src="{{ article.audio_src }}"></audio>
+</div>
+{% else %}
+<div class="podcast-bar podcast-bar--empty" data-role="podcast-bar" hidden>
+  <button class="podcast-btn" type="button" data-action="offline-cache" data-role="offline-cache" title="把本文存入离线缓存">📥 离线缓存本文</button>
 </div>
 {% endif %}
 
+
+<div class="selection-pill" data-role="selection-pill" hidden role="toolbar" aria-label="划词操作"><button type="button" data-selection="speak">🔊 朗读</button><button type="button" data-selection="lookup">📖 查词</button><button type="button" data-selection="save">☆ 存生词</button></div>
+<div class="selection-pill reading-selection" data-role="reading-selection" hidden role="toolbar" aria-label="原文选区操作"><button type="button" data-action="collect-selection">摘录所选句</button><button type="button" data-action="ask-selection">问这句话</button></div>
+<div class="collection-bar" data-role="collection-bar" hidden><button type="button" class="collection-bar__summary" data-action="collection-studio"><span data-role="collection-count">0 段摘录 · 0 个词 · 0 条解释</span><strong>生成精读卡 →</strong></button><button type="button" data-action="collection-suggestions">使用建议内容</button><button type="button" data-action="collection-clear" aria-label="清空本次收集">清空</button></div>
 {# ==================== 生词浮窗 ==================== #}
 <div class="vocab-popover" data-role="vocab-popover" role="dialog" aria-label="生词释义">
   <div class="vocab-popover__head">
@@ -267,13 +320,14 @@
   <p class="vocab-popover__phonetic" data-role="pop-phonetic"></p>
   <p class="vocab-popover__meaning" data-role="pop-meaning"></p>
   <p class="vocab-popover__note" data-role="pop-note" hidden></p>
+  <p class="vocab-popover__context" data-role="pop-context"></p><input data-role="pop-custom-meaning" aria-label="自定义中文释义" placeholder="添加你的语境释义或笔记…">
   <div class="vocab-popover__foot">
-    <button class="save-vocab" type="button" data-action="pop-save" data-role="pop-save">☆ 加入生词本</button>
+    <button class="save-vocab" type="button" data-action="pop-save" data-role="pop-save">☆ 加入生词本</button><button class="mini-button" type="button" data-action="pop-collect">收进卡片</button><button class="mini-button" type="button" data-action="pop-explain">解释本句用法</button>
   </div>
 </div>
 
 <script type="application/json" data-role="article-data">
-{{ {"id": article.id, "title": article.title, "source": article.source, "vocab": vocab, "sentences": sentences, "overview": overview} | tojson }}
+{{ {"id": article.id, "article_id": article.id, "article_revision": article.article_revision, "asset_revision": article.asset_revision, "normalizer_version": "nfc-v1", "study_data_url": article.study_data_url, "title": article.title, "source": article.source, "vocab": vocab, "sentences": sentences, "overview": overview, "paragraphs": article.study_data.paragraphs, "tutor_seeds": article.study_data.tutor_seeds, "published_at": article.published_at, "difficulty": article.difficulty, "word_count": article.word_count, "tags": article.tags, "original_url": article.original_url, "audio_url": article.audio_url, "audio_src": article.audio_src, "audio_voice": article.audio_voice, "audio_duration_sec": article.audio_duration_sec, "audio_segments": article.audio_segments} | tojson }}
 </script>
 {% endblock %}
 

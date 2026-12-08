@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "requestedOutcome": "完整实现并验证 VocabAtlas、EvidenceTutor 与三种 StudyCardStudio 模式，更新文档和真实交付报告。",
+  "goal": "完整实现并验证 VocabAtlas、EvidenceTutor 与三种 StudyCardStudio 模式，更新文档和真实交付报告。",
+  "successEvidence": [],
+  "stopCondition": "Stop when success evidence is satisfied or a blocker/risk requires pause.",
+  "nonGoals": [],
+  "scope": "以 plan/07 为权威规范，保留 v2.0 未提交基线；不提交、不推送、不部署。",
+  "changeKinds": [
+    "architecture"
+  ],
+  "riskHints": []
+}

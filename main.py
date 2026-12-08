@@ -7,18 +7,25 @@
     python main.py --pipeline full         # 全自动：去重同步 → 采集 → 精选 → 解析 → 构建
     python main.py --crawl-only            # 仅采集入库（进入候选池）
     python main.py --build-only            # 仅基于 data/parsed/ 重建 dist/
+    python main.py --doctor                # 上线体检（配置/密钥/资产/dist/纯净性/Git/外刊源）
 
 可选参数：
     --limit N             覆盖每日解析篇数
     --force-rule-only     强制使用 RuleOnlyParser（不调 LLM）
     --port/--host         后台绑定地址（等价于 ADMIN_PORT / ADMIN_HOST）
     --source ID           只采集指定源（可重复）
+
+体检专用参数（配合 --doctor）：
+    --json                以 JSON 输出体检结果（便于 CI 消费）
+    --check-feeds         真正发起外网请求，逐个探测外刊源连通性与延迟
+    --ping-llm            探测 LLM 端点连通性与鉴权（不消耗 token）
 """
 
 from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import sys
 from pathlib import Path
 
@@ -158,7 +165,7 @@ async def cmd_full(args: argparse.Namespace) -> int:
     # 2) 精选
     print("\n▸ [2/4] 按推荐分精选")
     limit = args.limit or settings.harvester.daily_publish_limit
-    candidates = pipeline.select_top_candidates(limit=limit)
+    candidates = await pipeline.triage_candidates_with_llm(limit=limit)
     if not candidates:
         print("  没有符合条件的候选（可能都已处理或篇幅不符），跳过解析。")
     else:
@@ -167,7 +174,7 @@ async def cmd_full(args: argparse.Namespace) -> int:
 
     # 3) 解析
     print("\n▸ [3/4] 精读解析")
-    parser = StudyParser(settings)
+    parser = StudyParser(settings, storage=storage)
     if not parser.llm_available:
         print("  未检测到 LLM_API_KEY → 自动降级 RuleOnlyParser")
     else:
@@ -256,6 +263,26 @@ def cmd_build(args: argparse.Namespace) -> int:
 
 
 # ---------------------------------------------------------------------------
+# 体检（ReleaseHygieneGuard · v2.2）
+# ---------------------------------------------------------------------------
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    """上线体检：配置 / 密钥 / 资产一致性 / dist 产物 / 构建纯净性 / Git / 外刊源。"""
+
+    from scripts.doctor import format_text, run_doctor
+
+    report = run_doctor(check_feeds=bool(getattr(args, "check_feeds", False)), ping_llm=bool(getattr(args, "ping_llm", False)))
+
+    if getattr(args, "json", False):
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        print(format_text(report))
+
+    return 0 if report.get("status") != "fail" else 1
+
+
+# ---------------------------------------------------------------------------
 # CLI
 # ---------------------------------------------------------------------------
 
@@ -276,6 +303,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     mode.add_argument("--crawl-only", action="store_true", help="仅执行采集入库")
     mode.add_argument("--build-only", action="store_true", help="仅重建 dist/")
+    mode.add_argument("--doctor", action="store_true", help="上线体检（配置/密钥/资产/dist/Git/外刊源）")
 
     parser.add_argument("--limit", type=int, default=None, help="覆盖每日解析篇数")
     parser.add_argument("--force-rule-only", action="store_true", help="强制规则解析（不调 LLM）")
@@ -290,6 +318,9 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--host", default=None, help="后台绑定 host")
     parser.add_argument("--port", type=int, default=None, help="后台绑定端口")
     parser.add_argument("--reload", action="store_true", help="后台热重载（开发用）")
+    parser.add_argument("--json", action="store_true", help="--doctor 时以 JSON 输出体检结果")
+    parser.add_argument("--check-feeds", action="store_true", help="--doctor 时探测外刊源真实连通性")
+    parser.add_argument("--ping-llm", action="store_true", help="--doctor 时探测 LLM 端点连通性")
     return parser
 
 
@@ -308,6 +339,8 @@ def main(argv: list[str] | None = None) -> int:
             return asyncio.run(cmd_crawl(args))
         if args.build_only:
             return cmd_build(args)
+        if args.doctor:
+            return cmd_doctor(args)
     except KeyboardInterrupt:
         print("\n  已中断。")
         return 130

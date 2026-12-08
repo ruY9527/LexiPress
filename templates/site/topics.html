@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Topics · {{ site.title }}{% endblock %}
+{% block description %}按主题浏览 {{ site.title }} 的外刊精读专题{% endblock %}
+{% block og_title %}Topics · {{ site.title }}{% endblock %}
+{% block body_class %}page-topics{% endblock %}
+
+{% block content %}
+<main class="shell" id="main">
+
+  <header class="collection-hero">
+    <span class="collection-hero__kicker">TOPICS</span>
+    <h1 class="collection-hero__title">沿着主题，<br>把读过的串起来。</h1>
+    <p class="collection-hero__note">{{ topic_count }} 个专题 · 由文章标签自动聚合</p>
+  </header>
+
+  {% if topics %}
+  <section class="topic-grid" data-role="topic-grid">
+    {% for topic in topics %}
+    <a class="topic-card" href="{{ base_url }}/topics/{{ topic.slug }}/" data-role="topic-card">
+      <span class="topic-card__count">{{ topic.count }} 篇</span>
+      <h2 class="topic-card__title">{{ topic.label }}</h2>
+      <p class="topic-card__rep">{{ topic.representative_title }}</p>
+      <div class="topic-card__meta">
+        {% if topic.average_difficulty %}<span class="badge-level">{{ topic.average_difficulty }}</span>{% endif %}
+        <span>{{ "{:,}".format(topic.word_total) }} words</span>
+        {% if topic.vocab_total %}<span>{{ topic.vocab_total }} vocab</span>{% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </section>
+  {% else %}
+  <section class="blank-slate">
+    <h2>还没有专题</h2>
+    <p>专题由文章标签自动聚合。在后台为文章补充 <code>tags</code> 后重新构建即可生成。</p>
+  </section>
+  {% endif %}
+
+</main>
+{% endblock %}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "aegis.schema.v0",
+  "taskId": "2026-11-25-lexipress-v21",
+  "lastCheckpointRef": "docs/aegis/work/2026-11-25-lexipress-v21/todo-checkpoint-draft.json",
+  "resumeInstruction": "依次读取 plan/07、10-intent.md、20-checkpoint.md，核对 git 工作树后从 P1 继续",
+  "knownPartialWork": [
+    "P0 基线与调用链审计：174 Python、9 Node、105 浏览器检查通过"
+  ],
+  "mustReadBeforeContinuing": [
+    "docs/aegis/work/2026-11-25-lexipress-v21/10-intent.md",
+    "docs/aegis/work/2026-11-25-lexipress-v21/20-checkpoint.md",
+    "docs/aegis/work/2026-11-25-lexipress-v21/todo-checkpoint-draft.json"
+  ],
+  "unsafeToAssume": [
+    "不得把历史数量当新结果；不得覆盖未提交改动；外部模型和 Gist 尚未联通"
+  ]
+}

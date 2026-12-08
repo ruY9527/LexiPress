@@ -34,7 +34,7 @@
         <option value="recent">按抓取时间</option>
         <option value="title">按标题</option>
       </select>
-      <button class="btn btn--sm" data-action="reload">刷新</button>
+      <button class="btn btn--sm" data-action="reload">刷新</button><button class="btn btn--sm" data-action="editorial-triage">✦ 主编预审</button>
     </div>
   </div>
 </section>
@@ -92,7 +92,9 @@
       <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg>
     </button>
   </div>
+  <div class="tabs asset-tabs"><button class="tab is-active" type="button" data-inspector-tab="raw">📄 原始正文</button><button class="tab" type="button" data-inspector-tab="parsed" disabled>✨ 精读资产编辑</button></div>
   <div class="drawer__body" data-role="drawer-body"></div>
+  <div class="drawer__body asset-editor" data-role="asset-editor" hidden></div>
   <div class="drawer__foot" data-role="drawer-foot"></div>
 </aside>
 {% endblock %}
