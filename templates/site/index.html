@@ -21,21 +21,32 @@
 
   {% if featured %}
   {# ---------------- Hero 今日头条 ---------------- #}
-  <section class="hero" aria-labelledby="featured-title">
+  <section class="hero"
+           data-role="hero"
+           data-article-id="{{ featured.id }}"
+           data-source="{{ featured.source_id or featured.source }}"
+           data-category="{{ featured.primary_category }}"
+           data-content-type="{{ featured.content_type }}"
+           data-level="{{ featured.difficulty }}"
+           data-read="0"
+           aria-labelledby="featured-title">
     <div class="hero__copy">
       <div class="hero__meta">
         <span class="hero__source">{{ featured.source }}</span>
+        {% if featured.primary_category %}<span class="tax-badge tax-badge--category">{{ featured.category_label }}</span>{% endif %}
+        {% if featured.content_type %}<span class="tax-badge tax-badge--type">{{ featured.content_type_label }}</span>{% endif %}
         <span aria-hidden="true">·</span>
         <span class="badge-level">{{ featured.difficulty }}</span>
         <span aria-hidden="true">·</span>
         <span>{{ featured.read_time_min }} min read</span>
         {% if featured.published_display %}<span aria-hidden="true">·</span><span>{{ featured.published_display }}</span>{% endif %}
+        <span class="hero__read-badge" data-role="hero-read-badge" hidden>✓ 已精读</span>
       </div>
       <h1 class="hero__title" id="featured-title">
         <a href="{{ base_url }}/articles/{{ featured.id }}/">{{ featured.title }}</a>
       </h1>
       {% if featured.editorial_note %}<p class="editorial-note">✦ 主编按：{{ featured.editorial_note }}</p>{% endif %}
-        <p class="hero__excerpt">{{ featured.excerpt }}</p>
+      <p class="hero__excerpt">{{ featured.excerpt }}</p>
       <div class="hero__actions">
         <a class="btn-primary" href="{{ base_url }}/articles/{{ featured.id }}/">
           开始精读
@@ -50,26 +61,27 @@
     </div>
 
     <figure class="hero__figure">
-      <div class="hero__cover">
-        {% if featured.cover_image %}
-        <img src="{{ featured.cover_image }}" alt="{{ featured.title }} 封面" loading="eager" referrerpolicy="no-referrer">
-        {% else %}
-        {# 印刷排版艺术封面兜底：暖色纸纹 + 超大首字母水印 + 期刊大字 + 金句 #}
-        <div class="art-cover" role="img" aria-label="{{ featured.source }} 排版艺术封面">
-          <span class="art-cover__watermark" aria-hidden="true">{{ featured.first_letter }}</span>
-          <div class="art-cover__top">
-            <span class="art-cover__source">{{ featured.source }}</span>
-            <span class="art-cover__rule" aria-hidden="true"></span>
-            <span class="mono">{{ featured.published_display or 'Issue' }}</span>
-          </div>
-          <blockquote class="art-cover__quote">“{{ featured.kicker or featured.title }}”</blockquote>
-          <div class="art-cover__bottom">
-            <span>{{ featured.difficulty }} · {{ featured.word_count }} words</span>
-            <span>{{ site.title }}</span>
+      <a class="hero__cover-link" href="{{ base_url }}/articles/{{ featured.id }}/" aria-label="阅读头条：{{ featured.title }}">
+        <div class="hero__cover">
+          {% if featured.cover_image %}
+          <img src="{{ featured.cover_image }}" alt="{{ featured.title }} 封面" loading="eager" referrerpolicy="no-referrer" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+          {% endif %}
+          {# 印刷排版艺术封面兜底：无封面图或外链图加载失败（离线/防盗链）时自动显示 #}
+          <div class="art-cover" role="img" aria-label="{{ featured.source }} 排版艺术封面"{% if featured.cover_image %} hidden{% endif %}>
+            <span class="art-cover__watermark" aria-hidden="true">{{ featured.first_letter }}</span>
+            <div class="art-cover__top">
+              <span class="art-cover__source">{{ featured.source }}</span>
+              <span class="art-cover__rule" aria-hidden="true"></span>
+              <span class="mono">{{ featured.published_display or 'Issue' }}</span>
+            </div>
+            <blockquote class="art-cover__quote">“{{ featured.kicker or featured.title }}”</blockquote>
+            <div class="art-cover__bottom">
+              <span>{{ featured.difficulty }} · {{ featured.word_count }} words</span>
+              <span>{{ site.title }}</span>
+            </div>
           </div>
         </div>
-        {% endif %}
-      </div>
+      </a>
     </figure>
   </section>
   {% endif %}
@@ -84,6 +96,15 @@
       <button class="pill" type="button" data-filter="source" data-value="{{ s.id }}">{{ s.name }}</button>
       {% endfor %}
     </div>
+    {% if categories %}
+    <div class="filter-group" data-filter-group="category">
+      <span class="filter-group__label">Category</span>
+      <button class="pill is-active" type="button" data-filter="category" data-value="all">全部</button>
+      {% for c in categories %}
+      <button class="pill" type="button" data-filter="category" data-value="{{ c.id }}">{{ c.label }} <span class="pill__count">{{ c.count }}</span></button>
+      {% endfor %}
+    </div>
+    {% endif %}
     <div class="filter-group" data-filter-group="level">
       <span class="filter-group__label">Level</span>
       <button class="pill is-active" type="button" data-filter="level" data-value="all">全部</button>
@@ -97,29 +118,48 @@
       <button class="pill" type="button" data-filter="state" data-value="unread">未读</button>
       <button class="pill" type="button" data-filter="state" data-value="read">已读</button>
     </div>
+    <div class="filter-meta" data-role="filter-meta">
+      <span class="mono" data-role="filter-summary"></span>
+      <button class="filter-reset" type="button" data-action="reset-filters" data-role="filter-reset" hidden>重置筛选</button>
+    </div>
   </section>
 
   {# ---------------- Bento 网格 ---------------- #}
-  <section class="grid" data-role="grid" data-page-size="{{ page_size }}" aria-label="精选刊物">
+  <section class="grid" data-role="grid" data-page-size="{{ page_size }}" data-visible-count="{{ articles|length }}" aria-label="精选刊物">
     {% for a in articles %}
     <article class="card{% if loop.index0 >= page_size %} is-deferred{% endif %}"
              data-article-id="{{ a.id }}"
              data-card-index="{{ loop.index0 }}"
              data-source="{{ a.source_id or a.source }}"
+             data-category="{{ a.primary_category }}"
+             data-content-type="{{ a.content_type }}"
              data-level="{{ a.difficulty }}"
              data-read="0">
       <div class="card__top">
         <span class="card__source">{{ a.source }}</span>
-        <span>{{ a.published_display }}</span>
-        <span class="card__read-dot" data-role="read-dot" aria-hidden="true"></span>
+        <span class="card__date">{{ a.published_display }}</span>
+        <span class="card__read-dot" data-role="read-dot" title="阅读状态" aria-hidden="true"></span>
       </div>
       <h2 class="card__title"><a href="{{ base_url }}/articles/{{ a.id }}/">{{ a.title }}</a></h2>
+      {% if a.editorial_note %}<p class="card__note">✦ {{ a.editorial_note }}</p>{% endif %}
       <p class="card__excerpt">{{ a.excerpt }}</p>
+      {% if a.primary_category or a.content_type %}
+      <div class="card__taxonomy">
+        {% if a.primary_category %}<span class="tax-badge tax-badge--category">{{ a.category_label }}</span>{% endif %}
+        {% if a.content_type %}<span class="tax-badge tax-badge--type">{{ a.content_type_label }}</span>{% endif %}
+      </div>
+      {% endif %}
+      {% if a.tags %}
+      <div class="card__tags">
+        {% for tag in a.tags[:3] %}<span class="card__tag">{{ tag }}</span>{% endfor %}
+      </div>
+      {% endif %}
       <div class="card__bottom">
         <span class="badge-level">{{ a.difficulty }}</span>
         <span>{{ a.word_count }} words</span>
         <span>{{ a.read_time_min }} min</span>
         {% if a.vocab_count %}<span>{{ a.vocab_count }} vocab</span>{% endif %}
+        <span class="card__arrow" aria-hidden="true">→</span>
       </div>
     </article>
     {% endfor %}
@@ -150,5 +190,5 @@
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ base_url }}/static/js/search.js" defer></script>
+<script src="{{ base_url }}/static/js/search.js?v={{ version_hash }}" defer></script>
 {% endblock %}

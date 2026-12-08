@@ -10,6 +10,8 @@
   "original_url": "https://theconversation.com/how-did-the-cop31-climate-agreement-fall-apart-and-what-happens-now-296994",
   "cover_image": "https://images.theconversation.com/files/773435/original/file-20261122-62-3z7z8g.jpg?ixlib=rb-4.1.1&rect=0%2C202%2C5549%2C2774&q=45&auto=format&w=1356&h=668&fit=crop",
   "tags": [],
+  "primary_category": "",
+  "content_type": "",
   "difficulty": "B1",
   "word_count": 1724,
   "read_time_min": 9,
@@ -37,37 +39,37 @@
     {
       "index": 0,
       "en": "Two days after the COP31 global climate summit was supposed to finish, the talks in Antalya, Turkey, have come to an end – but not as we might have hoped.",
-      "zh": "",
+      "zh": "COP31 全球气候峰会原定结束两天后，在土耳其安塔利亚举行的会谈已经结束 — — 但情况并非如我们所希望的那样。",
       "para_uid": ""
     },
     {
       "index": 1,
       "en": "Agreement simply could not be reached. The sticking point was the omission of fossil fuels in draft texts. The European Union led a revolt, shattering the consensus needed to adopt the cover text proposed by the Turkish and Australian conveners.",
-      "zh": "",
+      "zh": "根本无法达成协议。症结在于文本草案中遗漏了化石燃料。欧盟领导了一场反抗，粉碎了通过土耳其和澳大利亚召集人提出的封面文本所需的共识。",
       "para_uid": ""
     },
     {
       "index": 2,
       "en": "In a year of unprecedented climate disasters, a supercharged El Niño and as the world heads inevitably past 1.5 °C of warming, the EU and other nations said that the international process did not meet the moment.",
-      "zh": "",
+      "zh": "今年是前所未有的气候灾难、厄尔尼诺现象加剧以及全球变暖不可避免地超过 1.5°C 的一年，欧盟和其他国家表示，国际进程不合时宜。",
       "para_uid": ""
     },
     {
       "index": 3,
       "en": "Some coverage has suggested the rejection of the cover text is a sign the entire summit was a failure. This isn’t quite right.",
-      "zh": "",
+      "zh": "一些报道表明，封面文本被拒绝是整个峰会失败的标志。这不太正确。",
       "para_uid": ""
     },
     {
       "index": 4,
       "en": "These texts have always been add-ons to the formal negotiation process. Countries have regularly agreed these political, overarching statements, particularly since the Glasgow meeting in 2021, but they are not a requirement.",
-      "zh": "",
+      "zh": "这些文本一直是正式谈判过程的附加内容。各国经常同意这些政治性的总体声明，特别是自 2021 年格拉斯哥会议以来，但这并不是必需的。",
       "para_uid": ""
     },
     {
       "index": 5,
       "en": "Its failure does not signal the end of the COP process – or the breakdown of the Paris Agreement. What it may mean is that international climate cooperation will look different from this point onwards.",
-      "zh": "",
+      "zh": "它的失败并不意味着缔约方会议进程的结束，也不意味着《巴黎协定》的破裂。这可能意味着，从现在开始，国际气候合作将会有所不同。",
       "para_uid": ""
     },
     {
@@ -79,79 +81,79 @@
     {
       "index": 7,
       "en": "No mention of the ‘F’ word",
-      "zh": "",
+      "zh": "没有提到“F”这个词",
       "para_uid": ""
     },
     {
       "index": 8,
       "en": "For many observers, the litmus test for success at COP31 was whether countries could make any headway on the root cause of climate change – fossil fuels. Unfortunately, fossil fuels proved unmentionable.",
-      "zh": "",
+      "zh": "对于许多观察家来说，COP31 会议成功的试金石是各国能否在气候变化的根本原因——化石燃料方面取得进展。不幸的是，事实证明化石燃料是不可提及的。",
       "para_uid": ""
     },
     {
       "index": 9,
       "en": "Three years ago at COP28 in Dubai, countries agreed to “transition away from fossil fuels”, marking the first time fossil fuels had explicitly been mentioned in an official decision text in decades of negotiations.",
-      "zh": "",
+      "zh": "三年前，在迪拜举行的第 28 届缔约方会议上，各国同意“摆脱化石燃料”，这标志着数十年谈判中首次在官方决定文本中明确提及化石燃料。",
       "para_uid": ""
     },
     {
       "index": 10,
       "en": "The Dubai text was hailed as “the beginning of the end of the fossil fuel era”. But there was little sign that hope would be realised in Turkey.",
-      "zh": "",
+      "zh": "迪拜文本被誉为“化石燃料时代终结的开始”。但几乎没有迹象表明希望会在土耳其实现。",
       "para_uid": ""
     },
     {
       "index": 11,
       "en": "In a repeat of last year’s fraught negotiations at COP30 in Brazil, major fossil fuel producing nations Saudi Arabia and Russia banded together to block any reference in the negotiating outcomes and proposed cover text.",
-      "zh": "",
+      "zh": "去年在巴西举行的第 30 次缔约方大会 (COP30) 上充满争议的谈判重演，主要化石燃料生产国沙特阿拉伯和俄罗斯联合起来，阻止在谈判结果和拟议的封面文本中提及任何内容。",
       "para_uid": ""
     },
     {
       "index": 12,
       "en": "Australia and Turkey proposed a compromise – no fossil fuel language in exchange for support for electrification “with the greatest possible use of clean energy”.",
-      "zh": "",
+      "zh": "澳大利亚和土耳其提出了一项妥协方案——不使用化石燃料语言，以换取对电气化“尽可能使用清洁能源”的支持。",
       "para_uid": ""
     },
     {
       "index": 13,
       "en": "This seemed to get Saudi Arabia over the line but drew backlash from the European Union, Panama, the Marshall Islands, Vanuatu, and Belize, who rejected the cover text.",
-      "zh": "",
+      "zh": "这似乎让沙特阿拉伯越过了底线，但引起了欧盟、巴拿马、马绍尔群岛、瓦努阿图和伯利兹的强烈反对，他们拒绝了封面文字。",
       "para_uid": ""
     },
     {
       "index": 14,
       "en": "Brazil took a different approach to the same problem last year. In a bid to break the deadlock, Brazil committed to develop a global strategy to phase out fossil fuels outside the formal negotiating agenda.",
-      "zh": "",
+      "zh": "巴西去年对同一问题采取了不同的方法。为了打破僵局，巴西承诺制定一项全球战略，在正式谈判议程之外逐步淘汰化石燃料。",
       "para_uid": ""
     },
     {
       "index": 15,
       "en": "The roadmap was launched at this year’s summit in Turkey and managed to attract support from big fossil fuel producers such as India, Germany and Nigeria. Countries across the European Union are launching similar roadmaps.",
-      "zh": "",
+      "zh": "该路线图是在今年的土耳其峰会上推出的，并成功吸引了印度、德国和尼日利亚等大型化石燃料生产国的支持。欧盟各国正在推出类似的路线图。",
       "para_uid": ""
     },
     {
       "index": 16,
       "en": "Frustration over fossil fuels at COP31 is likely to lead more nations to go outside official talks to progress phase-out efforts. Earlier this year, 57 nations attended the first conference on transitioning away from fossil fuels in Santa Marta, Colombia. Another meeting is planned for next year, co-hosted by Tuvalu and Ireland.",
-      "zh": "",
+      "zh": "COP31 上对化石燃料的不满可能会导致更多国家不参加正式谈判以推进逐步淘汰工作。今年早些时候，57 个国家参加了在哥伦比亚圣玛尔塔举行的第一届关于摆脱化石燃料的会议。计划明年举行另一次会议，由图瓦卢和爱尔兰共同主办。",
       "para_uid": ""
     },
     {
       "index": 17,
       "en": "Neither the Turkish hosts nor their Australian partners seemed keen to mention fossil fuels. Turkish President Recep Tayyip Erdoğan was untroubled by the optics of announcing two huge new oilfields in Turkey in his speech at the summit opening. While Australian Prime Minister Anthony Albanese highlighted the existential risks to Pacific countries from climate change, he made no commitment to stop approving new Australian coal and gas projects.",
-      "zh": "",
+      "zh": "东道主土耳其和澳大利亚合作伙伴似乎都不愿意提及化石燃料。土耳其总统雷杰普·塔伊普·埃尔多安在峰会开幕式的演讲中宣布土耳其将建设两个巨大的新油田，但他并没有因此而感到不安。尽管澳大利亚总理安东尼·艾博内塞强调了气候变化给太平洋国家带来的生存风险，但他没有承诺停止批准新的澳大利亚煤炭和天然气项目。",
       "para_uid": ""
     },
     {
       "index": 18,
       "en": "Both leaders much preferred to talk about electrification, namely the flagship “35 by 35” electrification pledge. The goal here is to boost electricity’s share of final energy use globally from around 23% at present to 35% by 2035.",
-      "zh": "",
+      "zh": "两位领导人都更喜欢谈论电气化，即旗舰“35×35”电气化承诺。我们的目标是到 2035 年将电力在全球最终能源使用中的份额从目前的 23% 左右提高到 35%。",
       "para_uid": ""
     },
     {
       "index": 19,
       "en": "Efforts to embed this goal in the cover text failed. But the electrification pledge drew strong support outside official negotiations. More than 75 countries and 180 businesses signed on, including the European Union and China.",
-      "zh": "",
+      "zh": "将这一目标嵌入封面文本的努力失败了。但电气化承诺在官方谈判之外得到了强有力的支持。超过 75 个国家和 180 家企业签署了协议，其中包括欧盟和中国。",
       "para_uid": ""
     },
     {
@@ -163,31 +165,31 @@
     {
       "index": 21,
       "en": "The “COP of action” fails to deliver",
-      "zh": "",
+      "zh": "“行动缔约方会议”未能兑现",
       "para_uid": ""
     },
     {
       "index": 22,
       "en": "This year’s climate summit was billed as an “implementation COP”, focused on delivering the pledges countries had already made to address climate change.",
-      "zh": "",
+      "zh": "今年的气候峰会被称为“实施缔约方会议”，重点是兑现各国已经做出的应对气候变化的承诺。",
       "para_uid": ""
     },
     {
       "index": 23,
       "en": "Overseen by Australia in its role as “president of negotiations”, the formal talks largely focused on the actions countries are taking to reduce emissions and adapt to climate change, whether their response is sufficiently urgent and whether funds aimed at supporting the most vulnerable countries are adequate.",
-      "zh": "",
+      "zh": "在澳大利亚作为“谈判主席”的监督下，正式谈判主要集中在各国正在采取的减少排放和适应气候变化的行动、其应对措施是否足够紧迫以及旨在支持最脆弱国家的资金是否充足。",
       "para_uid": ""
     },
     {
       "index": 24,
       "en": "It was abundantly obvious that longstanding divisions had not been overcome. Developed countries called for emissions to be cut faster, while developing countries responded by pointing to a lack of financial support to do so.",
-      "zh": "",
+      "zh": "很明显，长期存在的分歧尚未消除。发达国家呼吁加快减排速度，而发展中国家则回应称缺乏财政支持。",
       "para_uid": ""
     },
     {
       "index": 25,
       "en": "African countries, in particular, stressed that an “implementation COP” was meaningless if rich nations failed to provide the actual resources needed to act.",
-      "zh": "",
+      "zh": "非洲国家尤其强调，如果富裕国家未能提供采取行动所需的实际资源，那么“执行缔约方会议”就毫无意义。",
       "para_uid": ""
     },
     {
@@ -199,79 +201,79 @@
     {
       "index": 27,
       "en": "Despite the general gloom, these talks did achieve progress in a few areas. Nations moved forwards on supporting a just transition (shifting to clean energy fairly) via a “phased approach”, as well as improving alignment in climate adaptation, which will help the poorest nations to implement their adaptation plans.",
-      "zh": "",
+      "zh": "尽管总体气氛低迷，这些会谈确实在一些领域取得了进展。各国通过“分阶段方法”推动公正转型（公平地转向清洁能源），并加强气候适应方面的协调，这将帮助最贫穷的国家实施其适应计划。",
       "para_uid": ""
     },
     {
       "index": 28,
       "en": "But broader efforts to find a way forward on the Paris Agreement’s Global Goal on Adaptation were left unresolved.",
-      "zh": "",
+      "zh": "但为《巴黎协定》全球适应目标寻找前进道路的更广泛努力尚未得到解决。",
       "para_uid": ""
     },
     {
       "index": 29,
       "en": "Decisions stalled in many negotiating rooms in the face of hard “red lines” declared by different blocs of countries.",
-      "zh": "",
+      "zh": "面对不同国家集团宣布的强硬“红线”，许多谈判室的决定陷入僵局。",
       "para_uid": ""
     },
     {
       "index": 30,
       "en": "Countries failed to reach any agreement on the vital question of cutting emissions, after Saudia Arabia and Russia blocked a proposed decision. Both are among the world’s top fossil fuel exporting nations.",
-      "zh": "",
+      "zh": "在沙特阿拉伯和俄罗斯阻止一项拟议决定后，各国未能就减排这一重要问题达成任何协议。两国都是世界最大的化石燃料出口国。",
       "para_uid": ""
     },
     {
       "index": 31,
       "en": "This failure has left the world without any dedicated negotiating process on cutting emissions under the Paris Agreement. It’s possible nations could agree to renew a work program on climate mitigation at next year’s COP32 talks in Ethiopia.",
-      "zh": "",
+      "zh": "这一失败导致世界没有根据《巴黎协定》进行任何专门的减排谈判进程。明年在埃塞俄比亚举行的 COP32 会议上，各国有可能同意更新气候变化缓解工作计划。",
       "para_uid": ""
     },
     {
       "index": 32,
       "en": "What about money for adaptation?",
-      "zh": "",
+      "zh": "适应的钱怎么办？",
       "para_uid": ""
     },
     {
       "index": 33,
       "en": "Who pays for the costs of climate change has long been a contentious point. Developing countries face the brunt of damage from climate change, but have emitted far less – and have much less money to spend on adaptation.",
-      "zh": "",
+      "zh": "谁来为气候变化付出代价一直是一个有争议的话题。发展中国家首当其冲地面临气候变化带来的损害，但其排放量要少得多，而且用于适应气候变化的资金也少得多。",
       "para_uid": ""
     },
     {
       "index": 34,
       "en": "Ahead of COP31, EU Climate Commissioner Wopke Hoekstra said talks on new climate finance commitments were “dead in the water”. He urged delegates to focus on implementing existing pledges rather than try for fresh funding.",
-      "zh": "",
+      "zh": "在 COP31 召开之前，欧盟气候委员沃普克·霍克斯特拉 (Wopke Hoekstra) 表示，关于新的气候融资承诺的谈判“已毫无进展”。他敦促代表们集中精力履行现有承诺，而不是尝试寻求新的资金。",
       "para_uid": ""
     },
     {
       "index": 35,
       "en": "The summit failed to meet even these low expectations. No concrete progress was achieved on the goal of tripling funds for climate adaptation pledged last year at COP30 in Brazil.",
-      "zh": "",
+      "zh": "峰会甚至未能满足这些低期望。去年在巴西举行的第三十次缔约方大会上承诺的将气候适应资金增加两倍的目标尚未取得具体进展。",
       "para_uid": ""
     },
     {
       "index": 36,
       "en": "Ahead of the summit, the Australian government flagged the need to boost global contributions to the official Pacific climate fund.",
-      "zh": "",
+      "zh": "在峰会之前，澳大利亚政府表示需要增加全球对官方太平洋气候基金的捐款。",
       "para_uid": ""
     },
     {
       "index": 37,
       "en": "This, too, didn’t eventuate. Rich nations – including Australia – merely re-announced their existing pledges, leaving the Pacific fund A$450 million short of its 2026 target of $749 million.",
-      "zh": "",
+      "zh": "这也没有发生。包括澳大利亚在内的富裕国家只是重新宣布了现有的承诺，这使得太平洋基金距离 2026 年 7.49 亿美元的目标还差 4.5 亿澳元。",
       "para_uid": ""
     },
     {
       "index": 38,
       "en": "Ironically, the most notable pledge came from the Solomon Islands, a small Pacific nation. Prime Minister Matthew Wale pledged $600,000 to the global Green Climate Fund. “The Pacific did not create this crisis,” he declared. “But we will not stand by and wait for others to act”.",
-      "zh": "",
+      "zh": "具有讽刺意味的是，最引人注目的承诺来自太平洋小国所罗门群岛。马修·威尔总理承诺向全球绿色气候基金提供 60 万美元。 “这场危机不是太平洋造成的，”他宣称。 “但我们不会袖手旁观，等待其他人采取行动”。",
       "para_uid": ""
     },
     {
       "index": 39,
       "en": "A few new commitments arrived by the end of the two week summit from nations such as Canada and Norway.",
-      "zh": "",
+      "zh": "在为期两周的峰会结束时，加拿大和挪威等国做出了一些新的承诺。",
       "para_uid": ""
     },
     {
@@ -283,25 +285,25 @@
     {
       "index": 41,
       "en": "Unusually, climate science was front and centre at COP31.",
-      "zh": "",
+      "zh": "不同寻常的是，气候科学成为了 COP31 的前沿和中心。",
       "para_uid": ""
     },
     {
       "index": 42,
       "en": "This year, a small bloc of fossil fuel-producing countries has been obstructing the publication of key scientific reports from the world’s leading body of climate scientists, the Intergovernmental Panel on Climate Change.",
-      "zh": "",
+      "zh": "今年，一小群化石燃料生产国一直在阻碍世界领先的气候科学家机构政府间气候变化专门委员会发表重要科学报告。",
       "para_uid": ""
     },
     {
       "index": 43,
       "en": "This year marks the first UN summit since it was officially confirmed the world will overshoot the Paris Agreement’s 1.5°C goal by 2030.",
-      "zh": "",
+      "zh": "今年是自正式确认世界将在 2030 年超越《巴黎协定》1.5°C 目标以来的首次联合国峰会。",
       "para_uid": ""
     },
     {
       "index": 44,
       "en": "With the collapse of support for the cover text, statements supporting release of the latest climate science didn’t get approval. All that remained were technical conclusions which “expressed utmost concern” that climate impacts will continue to increase with every increment of global warming.",
-      "zh": "",
+      "zh": "随着封面文本支持的崩溃，支持发布最新气候科学的声明没有获得批准。剩下的只是技术结论，这些结论“表达了最大的担忧”，即随着全球变暖的每一次加剧，气候影响将继续增加。",
       "para_uid": ""
     },
     {
@@ -313,85 +315,85 @@
     {
       "index": 46,
       "en": "Australia on the global stage",
-      "zh": "",
+      "zh": "澳大利亚在全球舞台上",
       "para_uid": ""
     },
     {
       "index": 47,
       "en": "COP31 gave Australia a unique global role. After being outmanoeuvred in their bid to host the summit, Australia secured a role in overseeing negotiations.",
-      "zh": "",
+      "zh": "COP31 赋予澳大利亚独特的全球角色。在申办峰会的过程中失利后，澳大利亚获得了监督谈判的角色。",
       "para_uid": ""
     },
     {
       "index": 48,
       "en": "Australian Climate and Energy Minister Chris Bowen and his team had the unenviable task of seeking consensus between 195 countries and the European Union.",
-      "zh": "",
+      "zh": "澳大利亚气候与能源部长 Chris Bowen 和他的团队面临着一项艰巨的任务，即在 195 个国家和欧盟之间寻求共识。",
       "para_uid": ""
     },
     {
       "index": 49,
       "en": "After the cover text was rejected, Bowen declared Australia had left “nothing on the field” but had faced “unbridgeable red lines.”",
-      "zh": "",
+      "zh": "在封面文字被拒绝后，鲍文宣称澳大利亚“没有留下任何东西”，但面临着“不可逾越的红线”。",
       "para_uid": ""
     },
     {
       "index": 50,
       "en": "Hours beforehand, Fijian Climate Minister Lynda Tabuya acknowledged Bowen’s efforts, noting the failure was “not yours to carry [...] it is the responsibility of all parties.”",
-      "zh": "",
+      "zh": "几个小时前，斐济气候部长琳达·塔布亚（Lynda Tabuya）承认了鲍文的努力，并指出失败“不是你的责任……这是各方的责任。”",
       "para_uid": ""
     },
     {
       "index": 51,
       "en": "Are COP summits still worthwhile?",
-      "zh": "",
+      "zh": "COP峰会仍然值得吗？",
       "para_uid": ""
     },
     {
       "index": 52,
       "en": "This year’s climate summit took the unenviable record of the longest ever. With consensus seemingly impossible, some civil society representatives dubbed it “the worst COP ever.”",
-      "zh": "",
+      "zh": "今年的气候峰会创下了有史以来最长的纪录，这一纪录并不令人羡慕。由于似乎不可能达成共识，一些民间社会代表称其为“有史以来最糟糕的缔约方会议”。",
       "para_uid": ""
     },
     {
       "index": 53,
       "en": "Outgoing UN Secretary-General Antonio Guterres blamed “powerful fossil fuel interests”, including fossil fuel exporters and corporate lobbyists.",
-      "zh": "",
+      "zh": "即将离任的联合国秘书长安东尼奥·古特雷斯指责“强大的化石燃料利益集团”，包括化石燃料出口商和企业游说者。",
       "para_uid": ""
     },
     {
       "index": 54,
       "en": "Some nations are now calling for urgent reform to negotiations long paralysed by vetoes and disconnected from science.",
-      "zh": "",
+      "zh": "一些国家现在呼吁对长期因否决权而陷入瘫痪且与科学脱节的谈判进行紧急改革。",
       "para_uid": ""
     },
     {
       "index": 55,
       "en": "Unfortunately, any change to official voting processes would itself require a consensus decision.",
-      "zh": "",
+      "zh": "不幸的是，对官方投票程序的任何改变本身都需要达成共识决定。",
       "para_uid": ""
     },
     {
       "index": 56,
       "en": "Consensus is hard to achieve, but powerful. The power of the Paris Agreement draws on the fact it represents the view of nearly every country – big or small, rich or poor.",
-      "zh": "",
+      "zh": "共识很难达成，但却是强大的。 《巴黎协定》的力量在于它代表了几乎所有国家的观点，无论大小、富国还是穷国。",
       "para_uid": ""
     },
     {
       "index": 57,
       "en": "COP31 President Murat Kurum began the summit expressing hopes this year’s talks would leave a legacy of “working together.”",
-      "zh": "",
+      "zh": "COP31 主席穆拉特·库鲁姆 (Murat Kurum) 在峰会开始时表示，希望今年的会谈能够留下“共同努力”的遗产。",
       "para_uid": ""
     },
     {
       "index": 58,
       "en": "That was a false hope. A more realistic hope is that the collapse of consensus may be the shock the world needs to change course.",
-      "zh": "",
+      "zh": "那是一个错误的希望。更现实的希望是，共识的崩溃可能是世界改变方向所需的冲击。",
       "para_uid": ""
     },
     {
       "index": 59,
       "en": "As former UN climate chief Christiana Figueres has said, we should not see the refusal of more than 130 countries to sign an inadequate deal as a failure. Rather, it might be “a sign of courage”.",
-      "zh": "",
+      "zh": "正如前联合国气候变化负责人克里斯蒂娜·菲格雷斯所说，我们不应将 130 多个国家拒绝签署不充分的协议视为失败。相反，这可能是“勇气的标志”。",
       "para_uid": ""
     }
   ],
@@ -405,7 +407,8 @@
       "pos": "",
       "meaning_zh": "",
       "note": "",
-      "para_index": 1
+      "para_index": 1,
+      "exam_tags": []
     },
     {
       "id": "v2",
@@ -416,7 +419,8 @@
       "pos": "",
       "meaning_zh": "",
       "note": "",
-      "para_index": 1
+      "para_index": 1,
+      "exam_tags": []
     },
     {
       "id": "v3",
@@ -427,7 +431,8 @@
       "pos": "",
       "meaning_zh": "",
       "note": "",
-      "para_index": 2
+      "para_index": 2,
+      "exam_tags": []
     },
     {
       "id": "v4",
@@ -438,7 +443,8 @@
       "pos": "",
       "meaning_zh": "",
       "note": "",
-      "para_index": 2
+      "para_index": 2,
+      "exam_tags": []
     },
     {
       "id": "v5",
@@ -449,7 +455,8 @@
       "pos": "adv.",
       "meaning_zh": "",
       "note": "",
-      "para_index": 2
+      "para_index": 2,
+      "exam_tags": []
     },
     {
       "id": "v6",
@@ -460,7 +467,8 @@
       "pos": "adj.",
       "meaning_zh": "",
       "note": "",
-      "para_index": 2
+      "para_index": 2,
+      "exam_tags": []
     },
     {
       "id": "v7",
@@ -471,7 +479,8 @@
       "pos": "n.",
       "meaning_zh": "",
       "note": "",
-      "para_index": 4
+      "para_index": 4,
+      "exam_tags": []
     },
     {
       "id": "v8",
@@ -482,7 +491,8 @@
       "pos": "",
       "meaning_zh": "",
       "note": "",
-      "para_index": 4
+      "para_index": 4,
+      "exam_tags": []
     },
     {
       "id": "v9",
@@ -493,7 +503,8 @@
       "pos": "",
       "meaning_zh": "",
       "note": "",
-      "para_index": 4
+      "para_index": 4,
+      "exam_tags": []
     },
     {
       "id": "v10",
@@ -504,7 +515,8 @@
       "pos": "adv.",
       "meaning_zh": "",
       "note": "",
-      "para_index": 4
+      "para_index": 4,
+      "exam_tags": []
     },
     {
       "id": "v11",
@@ -515,7 +527,8 @@
       "pos": "n.",
       "meaning_zh": "",
       "note": "",
-      "para_index": 4
+      "para_index": 4,
+      "exam_tags": []
     },
     {
       "id": "v12",
@@ -526,7 +539,8 @@
       "pos": "n.",
       "meaning_zh": "",
       "note": "",
-      "para_index": 5
+      "para_index": 5,
+      "exam_tags": []
     }
   ],
   "sentences": [

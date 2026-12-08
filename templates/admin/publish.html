@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 
-{% block title %}构建与发布 · LexiPress Admin{% endblock %}
-{% block page_title %}构建与发布中心{% endblock %}
-{% block page_sub %}Publish Center{% endblock %}
+{% block title %}已解析文章与上线管理 · LexiPress Admin{% endblock %}
+{% block page_title %}已解析文章与上线管理{% endblock %}
+{% block page_sub %}已解析 {{ total }} 篇 · 已上线 {{ stats.online_count }} 篇{% endblock %}
 
 {% block topbar_actions %}
 <button class="btn btn--sm btn--primary" data-action="build">重新生成静态站</button>
@@ -51,12 +51,17 @@
   </section>
 </div>
 
-{# ---------------- 文章发布清单 ---------------- #}
+{# ---------------- 已解析文章清单 ---------------- #}
 <section class="card">
   <div class="card__head">
-    <h2 class="card__title">已写入 <code>data/parsed/</code> 的文章（{{ total }}）</h2>
+    <h2 class="card__title">已解析文章与上线管理（共 {{ total }} 篇）</h2>
     <div class="row row--tight">
       <input class="input" type="search" data-role="publish-search" placeholder="过滤标题…" style="width:180px;">
+      <select class="select" data-role="publish-sort" style="max-width:190px;">
+        <option value="parsed">按最近解析（默认）</option>
+        <option value="published">按原刊日期</option>
+        <option value="words">按词数</option>
+      </select>
       <select class="select" data-role="tts-voice" style="max-width:230px;" title="神经语音音色（edge-tts）">
         <option value="">默认音色</option>
         {% for v in tts_voices %}
@@ -66,41 +71,68 @@
       <button class="btn btn--sm" data-action="tts-batch" title="为已上线文章批量生成神经语音">🎙️ 批量生成语音</button>
     </div>
   </div>
+
   <div class="card__body" style="padding:12px 18px 0;">
-    <p style="margin:0 0 10px;font-size:0.76rem;line-height:1.7;color:var(--text-muted);">
-      神经语音会按段落逐段合成 MP3，写回 <code>data/audio/&lt;id&gt;.mp3</code> 并记录段落时间轴；
-      构建时自动复制到 <code>dist/audio/</code>，前台阅读页即出现播客级音频条。
+    <div class="alert alert--warn" data-role="rebuild-alert" {{ '' if needs_rebuild_count or index_stale else 'hidden' }}>
+      ⚠ 检测到 <strong data-role="rebuild-count">{{ needs_rebuild_count }}</strong> 篇已上线或刚更新的精读文章尚未生成到静态站，
+      请点击右上角「重新生成静态站」使其在前台生效。
+    </div>
+    <div class="funnel-row" data-role="funnel-pills">
+      <button class="funnel-pill is-active" data-filter="all">全部已解析 (<span data-count="all">{{ stats.total_parsed }}</span>)</button>
+      <button class="funnel-pill" data-filter="online">🟢 已上线博客 (<span data-count="online">{{ stats.online_count }}</span>)</button>
+      <button class="funnel-pill" data-filter="pending">🟡 待上线 · 已解析未公开 (<span data-count="pending">{{ stats.pending_online_count }}</span>)</button>
+      <button class="funnel-pill" data-filter="rule">⚙ 规则模式 · 未译 (<span data-count="rule">{{ stats.rule_mode_count }}</span>)</button>
+      <button class="funnel-pill" data-filter="noaudio">🎙️ 缺神经语音 (<span data-count="noaudio">{{ stats.no_audio_count }}</span>)</button>
+      <span class="spacer"></span>
+      <button class="btn btn--sm btn--primary" data-action="publish-all">🚀 全部待上线一键上线</button>
+    </div>
+    <p style="margin:10px 0 2px;font-size:0.76rem;line-height:1.7;color:var(--text-muted);">
+      神经语音会按段落逐段合成 MP3，写回 <code>data/audio/&lt;id&gt;.mp3</code>；构建时自动复制到 <code>dist/audio/</code>。
       {% if not tts_installed %}<strong style="color:var(--error);">当前环境未安装 edge-tts。</strong>{% endif %}
     </p>
   </div>
+
   <div class="card__body card__body--flush">
     <div class="table-wrap">
       <table class="table">
         <thead>
           <tr>
             <th>标题</th>
-            <th>来源</th>
-            <th>发布</th>
-            <th>词数</th>
-            <th>难度</th>
-            <th>生词</th>
-            <th>模式</th>
-            <th>上线</th>
+            <th>解析完成度</th>
+            <th>词数 / 难度</th>
+            <th>上线状态</th>
             <th style="text-align:right;">操作</th>
           </tr>
         </thead>
         <tbody data-role="publish-rows">
           {% for r in rows %}
-          <tr data-article-id="{{ r.id }}" data-title="{{ r.title|lower }}">
+          <tr data-article-id="{{ r.id }}" data-title="{{ r.title|lower }}"
+              data-online="{{ '1' if r.online else '0' }}" data-mode="{{ r.parser_mode }}"
+              data-in-dist="{{ '1' if r.in_dist else '0' }}" data-has-audio="{{ '1' if r.has_audio else '0' }}"
+              data-parsed-at="{{ r.parsed_at }}" data-published-at="{{ r.published_at }}" data-words="{{ r.word_count }}">
             <td class="table__title" data-action="open-article">{{ r.title }}</td>
-            <td style="font-size:0.78rem;color:var(--text-secondary);">{{ r.source }}</td>
-            <td class="mono" style="font-size:0.68rem;">{{ r.published_at }}</td>
-            <td class="mono" style="font-size:0.7rem;">{{ r.word_count }}</td>
-            <td><span class="badge">{{ r.difficulty }}</span></td>
-            <td class="mono" style="font-size:0.7rem;">{{ r.vocab_count }}</td>
-            <td><span class="badge {{ 'badge--published' if r.parser_mode == 'llm' else '' }}">{{ r.parser_mode }}</span></td>
             <td>
-              <button class="switch {{ 'is-on' if r.online }}" data-action="toggle-online" aria-label="上线/下线"></button>
+              <div>
+                <span class="badge {{ 'badge--published' if r.parser_mode == 'llm' else 'badge--shortlisted' }}">
+                  {{ '✨ LLM 精读' if r.parser_mode == 'llm' else '⚙ 规则降级' }}
+                </span>
+              </div>
+              <span class="publish-detail">
+                {% if r.parser_mode == 'llm' %}
+                译文 {{ r.translated_count }}/{{ r.paragraph_count }}段 · {{ r.vocab_count }}词 · {{ r.sentence_count }}长难句 · {{ '🎙️已配音' if r.has_audio else '无语音' }}
+                {% else %}
+                仅英文分段 · 未生成中文译文 · {{ r.vocab_count }}词 · {{ r.sentence_count }}长难句
+                {% endif %}
+              </span>
+              {% if r.has_overview %}<span class="publish-detail">含中文导读</span>{% endif %}
+              <span class="publish-detail">解析于 {{ r.parsed_at or '—' }} · {{ r.source or '—' }}</span>
+            </td>
+            <td class="mono" style="font-size:0.7rem;">{{ r.word_count }}<span class="publish-detail"><span class="badge">{{ r.difficulty }}</span></span></td>
+            <td>
+              <div class="status-stack">
+                <div class="row row--tight"><button class="switch {{ 'is-on' if r.online }}" data-action="toggle-online" aria-label="上线/下线"></button><span data-role="online-label">{{ '已上线' if r.online else '未上线' }}</span></div>
+                <span class="rebuild-badge {{ 'is-live' if r.in_dist else 'is-pending' }}" data-role="build-label">{{ '已生效' if r.in_dist else '待构建' }}</span>
+              </div>
             </td>
             <td>
               <div class="table__actions">
@@ -113,7 +145,7 @@
           {% endfor %}
           {% if not rows %}
           <tr>
-            <td colspan="9" class="empty">
+            <td colspan="5" class="empty">
               <strong>还没有已解析的文章</strong>
               先在「文章候选池」里抓取并解析文章，或把 JSON 直接放入 data/parsed/。
             </td>

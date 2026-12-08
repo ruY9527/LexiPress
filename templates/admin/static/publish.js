@@ -135,9 +135,107 @@
   if (refreshGit) refreshGit.addEventListener('click', loadGit);
 
   /* ----------------------------------------------------------------------
-     文章清单操作
+     文章清单：漏斗筛选 / 排序 / 计数 / 待构建提醒
      ---------------------------------------------------------------------- */
   var rowsEl = document.querySelector('[data-role="publish-rows"]');
+  var activeFilter = 'all';
+
+  function allRows() {
+    return rowsEl ? Array.prototype.slice.call(rowsEl.querySelectorAll('tr[data-article-id]')) : [];
+  }
+
+  function matchesFilter(tr, filter) {
+    if (filter === 'online') return tr.dataset.online === '1';
+    if (filter === 'pending') return tr.dataset.online !== '1';
+    if (filter === 'rule') return tr.dataset.mode === 'rule';
+    if (filter === 'noaudio') return tr.dataset.hasAudio !== '1';
+    return true;
+  }
+
+  function applyFilters() {
+    var q = (document.querySelector('[data-role="publish-search"]') || {}).value || '';
+    q = q.trim().toLowerCase();
+    allRows().forEach(function (tr) {
+      var title = tr.getAttribute('data-title') || '';
+      tr.style.display = (!q || title.indexOf(q) >= 0) && matchesFilter(tr, activeFilter) ? '' : 'none';
+    });
+  }
+
+  function applySort() {
+    var sel = document.querySelector('[data-role="publish-sort"]');
+    var key = sel ? sel.value : 'parsed';
+    if (!rowsEl) return;
+    allRows().sort(function (a, b) {
+      var va = a.dataset[key + 'At'] || '';
+      if (key === 'words') va = String(a.dataset.words || 0).padStart(10, '0');
+      var vb = b.dataset[key + 'At'] || '';
+      if (key === 'words') vb = String(b.dataset.words || 0).padStart(10, '0');
+      return va === vb ? 0 : va > vb ? -1 : 1;
+    }).forEach(function (tr) { rowsEl.appendChild(tr); });
+  }
+
+  function refreshCounts() {
+    var rows = allRows();
+    var counts = {
+      all: rows.length,
+      online: rows.filter(function (tr) { return tr.dataset.online === '1'; }).length,
+      pending: rows.filter(function (tr) { return tr.dataset.online !== '1'; }).length,
+      rule: rows.filter(function (tr) { return tr.dataset.mode === 'rule'; }).length,
+      noaudio: rows.filter(function (tr) { return tr.dataset.hasAudio !== '1'; }).length
+    };
+    Object.keys(counts).forEach(function (key) {
+      var el = document.querySelector('[data-count="' + key + '"]');
+      if (el) el.textContent = String(counts[key]);
+    });
+    var pendingBuild = rows.filter(function (tr) { return tr.dataset.online === '1' && tr.dataset.inDist !== '1'; }).length;
+    var alert = document.querySelector('[data-role="rebuild-alert"]');
+    var countEl = document.querySelector('[data-role="rebuild-count"]');
+    if (countEl) countEl.textContent = String(pendingBuild);
+    if (alert) alert.hidden = pendingBuild === 0;
+    return counts;
+  }
+
+  document.querySelectorAll('[data-filter]').forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      activeFilter = pill.getAttribute('data-filter');
+      document.querySelectorAll('[data-filter]').forEach(function (p) { p.classList.toggle('is-active', p === pill); });
+      applyFilters();
+    });
+  });
+
+  var sortSel = document.querySelector('[data-role="publish-sort"]');
+  if (sortSel) sortSel.addEventListener('change', applySort);
+
+  var publishAll = document.querySelector('[data-action="publish-all"]');
+  if (publishAll) {
+    publishAll.addEventListener('click', async function () {
+      var pending = allRows().filter(function (tr) { return tr.dataset.online !== '1'; });
+      if (!pending.length) { toast('没有待上线的已解析文章'); return; }
+      publishAll.disabled = true;
+      var done = 0;
+      for (var i = 0; i < pending.length; i++) {
+        var tr = pending[i];
+        try {
+          await api('/api/articles/' + encodeURIComponent(tr.getAttribute('data-article-id')) + '/publish', {
+            method: 'POST', body: { online: true }
+          });
+          tr.dataset.online = '1';
+          var label = tr.querySelector('[data-role="online-label"]');
+          if (label) label.textContent = '已上线';
+          var toggle = tr.querySelector('[data-action="toggle-online"]');
+          if (toggle) toggle.classList.add('is-on');
+          var buildLabel = tr.querySelector('[data-role="build-label"]');
+          if (buildLabel) { buildLabel.textContent = '待构建'; buildLabel.className = 'rebuild-badge is-pending'; tr.dataset.inDist = '0'; }
+          done++;
+        } catch (e) { toast('上线失败：' + e.message, 'error'); }
+      }
+      publishAll.disabled = false;
+      refreshCounts(); applyFilters();
+      toast('已一键上线 ' + done + ' 篇 · 请前往发布中心重新生成静态站使其生效', 'ok');
+    });
+  }
+
+  refreshCounts();
 
   var ttsBatch = document.querySelector('[data-action="tts-batch"]');
   if (ttsBatch) {
@@ -188,7 +286,16 @@
               body: { online: !isOn }
             });
             toggle.classList.toggle('is-on', !isOn);
-            toast(id + (isOn ? ' 已下线' : ' 已上线'), 'ok');
+            tr.dataset.online = isOn ? '0' : '1';
+            var label = tr.querySelector('[data-role="online-label"]');
+            if (label) label.textContent = isOn ? '未上线' : '已上线';
+            if (!isOn) {
+              var buildLabel = tr.querySelector('[data-role="build-label"]');
+              if (buildLabel) { buildLabel.textContent = '待构建'; buildLabel.className = 'rebuild-badge is-pending'; tr.dataset.inDist = '0'; }
+            }
+            refreshCounts();
+            applyFilters();
+            toast(id + (isOn ? ' 已下线' : ' 已上线 · 请重新生成静态站使其生效'), 'ok');
           } catch (e) {
             toast('操作失败：' + e.message, 'error');
           } finally {
@@ -253,10 +360,7 @@
     if (search) {
       search.addEventListener('input', function () {
         var q = search.value.trim().toLowerCase();
-        rowsEl.querySelectorAll('tr[data-article-id]').forEach(function (tr) {
-          var title = tr.getAttribute('data-title') || '';
-          tr.style.display = !q || title.indexOf(q) >= 0 ? '' : 'none';
-        });
+        applyFilters();
       });
     }
   }

@@ -28,6 +28,8 @@
       <header class="article-head">
         <div class="article-head__meta">
           <span class="article-head__source">{{ article.source }}</span>
+          {% if article.primary_category %}<span class="tax-badge tax-badge--category">{{ article.category_label }}</span>{% endif %}
+          {% if article.content_type %}<span class="tax-badge tax-badge--type">{{ article.content_type_label }}</span>{% endif %}
           {% if article.original_url %}
           <a class="external-link" href="{{ article.original_url }}" target="_blank" rel="noopener noreferrer">Read Original ↗</a>
           {% endif %}
@@ -45,11 +47,24 @@
           <span class="stat-pill">{{ article.difficulty }}</span>
           {% if article.vocab_count %}<span class="stat-pill">{{ article.vocab_count }} vocab</span>{% endif %}
           <span class="stat-pill">{{ article.paragraph_count }} paragraphs</span>
+          <a class="stat-pill" href="{{ base_url }}/studio/cards/?article={{ article.id }}&amp;mode=fulltext" title="一键生成本文全文中英双语精读卡">🖼️ 全文双语卡</a>
         </div>
       </header>
 
-      <div class="article-body reader-mode-vocab" data-role="article-body" data-article-id="{{ article.id }}">
+      {% if not article.has_translation %}
+      <div class="translation-notice" role="status">
+        <strong>本文暂无本地中文译文</strong>：该篇当前以规则模式解析（解析时未配置 <code>LLM_API_KEY</code>）。在项目根目录配置 <code>.env</code> 后，运行 <code>python main.py --reparse-missing</code> 或在后台点击「重新解析」，即可自动补齐逐段译文、生词释义与长难句拆解。
+      </div>
+      {% endif %}
+
+      <div class="article-body reader-mode-vocab" data-role="article-body" data-article-id="{{ article.id }}" data-has-translation="{{ '1' if article.has_translation else '0' }}">
         {% for para in paragraphs %}
+        {% if para.image %}
+        <figure class="para-figure" data-para-index="{{ para.index }}" data-para-uid="{{ para.para_uid }}">
+          <img src="{{ para.image.url }}" alt="{{ para.image.alt or article.title }}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.para-figure').classList.add('is-broken')">
+          {% if para.image.alt %}<figcaption>{{ para.image.alt }}</figcaption>{% endif %}
+        </figure>
+        {% else %}
         <div class="para-block" data-para-index="{{ para.index }}" data-para-uid="{{ para.para_uid }}">
           <button class="para-number" type="button" data-action="listen-para" aria-label="从本段伴读">{{ loop.index }}</button>
           <p class="para-en">{{ para.html|safe }}</p>
@@ -61,6 +76,7 @@
           {% endif %}
           <div class="para-learning-actions"><button type="button" data-action="collect-para">摘录本段</button><button type="button" data-action="ask-para" data-para-index="{{ para.index }}">询问本段</button></div>
         </div>
+        {% endif %}
         {% endfor %}
       </div>
 
@@ -148,7 +164,12 @@
         {% if article.tags %}
         <div class="aside-block" style="margin-top:var(--space-5);">
           <h3 class="aside-block__title">Topics</h3>
-          <div class="chip-row">{% for tag in article.tags %}<span class="chip">{{ tag }}</span>{% endfor %}</div>
+          <div class="chip-row">
+            {% for tag in article.tags %}
+              {% set link = article.tag_links[loop.index0] if article.tag_links and loop.index0 < article.tag_links|length else none %}
+              {% if link and link.url %}<a class="chip chip--link" href="{{ link.url }}">{{ tag }}</a>{% else %}<span class="chip">{{ tag }}</span>{% endif %}
+            {% endfor %}
+          </div>
         </div>
         {% endif %}
       </section>
@@ -160,7 +181,10 @@
         <div class="vocab-card" data-vocab-id="{{ v.id }}" data-term="{{ v.term }}" tabindex="0">
           <div class="vocab-card__head">
             <span class="vocab-card__term">{{ v.term }}</span>
-            {% if v.pos %}<span class="vocab-card__pos">{{ v.pos }}</span>{% endif %}
+            <span class="vocab-card__head-meta">
+              {% if v.exam_tags %}<span class="exam-tags">{% for tag in v.exam_tags %}<span class="exam-tag">{{ tag }}</span>{% endfor %}</span>{% endif %}
+              {% if v.pos %}<span class="vocab-card__pos">{{ v.pos }}</span>{% endif %}
+            </span>
           </div>
           {% if v.phonetic %}<p class="vocab-card__phonetic">{{ v.phonetic }}</p>{% endif %}
           {% if v.meaning_zh %}<p class="vocab-card__meaning">{{ v.meaning_zh }}</p>{% endif %}
@@ -313,6 +337,7 @@
   <div class="vocab-popover__head">
     <span class="vocab-popover__term" data-role="pop-term"></span>
     <span class="vocab-popover__pos" data-role="pop-pos" hidden></span>
+    <span class="exam-tags" data-role="pop-exams" hidden></span>
     <button class="vocab-popover__speak" type="button" data-action="speak-pop" aria-label="朗读该词">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3l5 4V5L7 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path></svg>
     </button>
@@ -327,11 +352,11 @@
 </div>
 
 <script type="application/json" data-role="article-data">
-{{ {"id": article.id, "article_id": article.id, "article_revision": article.article_revision, "asset_revision": article.asset_revision, "normalizer_version": "nfc-v1", "study_data_url": article.study_data_url, "title": article.title, "source": article.source, "vocab": vocab, "sentences": sentences, "overview": overview, "paragraphs": article.study_data.paragraphs, "tutor_seeds": article.study_data.tutor_seeds, "published_at": article.published_at, "difficulty": article.difficulty, "word_count": article.word_count, "tags": article.tags, "original_url": article.original_url, "audio_url": article.audio_url, "audio_src": article.audio_src, "audio_voice": article.audio_voice, "audio_duration_sec": article.audio_duration_sec, "audio_segments": article.audio_segments} | tojson }}
+{{ {"id": article.id, "article_id": article.id, "article_revision": article.article_revision, "asset_revision": article.asset_revision, "normalizer_version": "nfc-v1", "study_data_url": article.study_data_url, "title": article.title, "source": article.source, "vocab": vocab, "sentences": sentences, "overview": overview, "paragraphs": article.study_data.paragraphs, "tutor_seeds": article.study_data.tutor_seeds, "published_at": article.published_at, "difficulty": article.difficulty, "word_count": article.word_count, "tags": article.tags, "primary_category": article.primary_category, "category_label": article.category_label, "content_type": article.content_type, "content_type_label": article.content_type_label, "original_url": article.original_url, "audio_url": article.audio_url, "audio_src": article.audio_src, "audio_voice": article.audio_voice, "audio_duration_sec": article.audio_duration_sec, "audio_segments": article.audio_segments} | tojson }}
 </script>
 {% endblock %}
 
 {% block scripts %}
-<script src="{{ base_url }}/static/js/vocab.js" defer></script>
-<script src="{{ base_url }}/static/js/reader.js" defer></script>
+<script src="{{ base_url }}/static/js/vocab.js?v={{ version_hash }}" defer></script>
+<script src="{{ base_url }}/static/js/reader.js?v={{ version_hash }}" defer></script>
 {% endblock %}

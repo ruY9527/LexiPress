@@ -32,9 +32,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="{{ base_url }}/static/css/tokens.css">
-  <link rel="stylesheet" href="{{ base_url }}/static/css/site.css">
-  <link rel="stylesheet" href="{{ base_url }}/static/css/learning.css">
+  <link rel="stylesheet" href="{{ base_url }}/static/css/tokens.css?v={{ version_hash }}">
+  <link rel="stylesheet" href="{{ base_url }}/static/css/site.css?v={{ version_hash }}">
+  <link rel="stylesheet" href="{{ base_url }}/static/css/learning.css?v={{ version_hash }}">
   <link rel="manifest" href="{{ base_url }}/manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="{{ base_url }}/static/icons/icon-192.svg">
   <link rel="apple-touch-icon" href="{{ base_url }}/static/icons/icon-192.svg">
@@ -162,14 +162,14 @@
     versionHash: {{ version_hash|default('')|tojson }}
   };
 </script>
-<script src="{{ base_url }}/static/js/source-refs.js" defer></script>
-<script src="{{ base_url }}/static/js/learning-core.js" defer></script>
-<script src="{{ base_url }}/static/js/learning-store.js" defer></script>
-<script src="{{ base_url }}/static/js/app.js" defer></script>
-<script src="{{ base_url }}/static/js/gist-sync.js" defer></script>
-<script src="{{ base_url }}/static/js/vocab-atlas.js" defer></script>
-<script src="{{ base_url }}/static/js/reading-collection.js" defer></script>
-<script src="{{ base_url }}/static/js/evidence-tutor.js" defer></script>
+<script src="{{ base_url }}/static/js/source-refs.js?v={{ version_hash }}" defer></script>
+<script src="{{ base_url }}/static/js/learning-core.js?v={{ version_hash }}" defer></script>
+<script src="{{ base_url }}/static/js/learning-store.js?v={{ version_hash }}" defer></script>
+<script src="{{ base_url }}/static/js/app.js?v={{ version_hash }}" defer></script>
+<script src="{{ base_url }}/static/js/gist-sync.js?v={{ version_hash }}" defer></script>
+<script src="{{ base_url }}/static/js/vocab-atlas.js?v={{ version_hash }}" defer></script>
+<script src="{{ base_url }}/static/js/reading-collection.js?v={{ version_hash }}" defer></script>
+<script src="{{ base_url }}/static/js/evidence-tutor.js?v={{ version_hash }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

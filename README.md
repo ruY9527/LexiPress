@@ -13,11 +13,12 @@
 | **多源采集器** | 插件化 RSS / Atom + Hacker News 高热长文，异步限流并发、指数退避重试 |
 | **正文精准抽取** | `trafilatura` 主抽取 + `readability-lxml` + RSS 富文本三级兜底，付费墙自动识别 |
 | **综合初筛打分** | 来源权重 × 时效性 × 篇幅适配度，自动选出「最值得读」的 Top N |
-| **LLM 精读解析** | 两阶段结构化调用：分批带 `index` 翻译防错位 + 全篇导读/生词/长难句，Pydantic 强校验重试 |
-| **优雅降级** | 未配置 `LLM_API_KEY` 或调用失败时，自动降级为 `RuleOnlyParser`，站点照常发布 |
-| **高端杂志风前台** | Editorial Luxury 美学，三套护眼主题、Hero 头版 + Bento 网格、沉浸式精读页 |
-| **本地可视化后台** | FastAPI + SSE 实时日志，仪表盘/候选池/源管理/日志/发布五大页面 |
-| **轻量自动发布** | GitHub Actions 纯渲染：只跑 `--build-only`，不运行任何后端逻辑 |
+| **LLM 精读解析** | 两阶段结构化调用：分批带 `index` 翻译（防相对序号覆盖 + 跳过图片行 + 漏翻自动拆批补翻）+ 全篇导读/生词/长难句，Pydantic 强校验重试 |
+| **零 Key 省心翻译回退** | 未配置 `LLM_API_KEY` 时自动降级 `RuleOnlyParser` + **免密多引擎翻译链**（`DeepL` → `Microsoft Edge/Bing NMT` → `Google Free`），零额外依赖即可补齐逐段译文 |
+| **高端杂志风前台** | Editorial Luxury 美学，三套护眼主题、Hero 头版 + 自适应 Bento 网格、阅读页全模式单段点击/点「译」切换中文、插图 `<figure>` 语义渲染 |
+| **精读卡工作室** | 单篇回顾 / 单篇全文 / 多篇专题三种模式，三套卡片主题（晨纸 / 羊皮纸 / 深夜墨），双层 Sticky 工具栏，长文分页批量导出 PNG |
+| **本地可视化后台** | FastAPI + SSE 实时日志，仪表盘/候选池/分级熟词库/源管理/日志/发布中心六大页面 |
+| **轻量自动发布** | GitHub Actions 纯渲染：只跑 `--build-only`，全站 CSS/JS 注入 `?v={{ version_hash }}` 杜绝 PWA/浏览器缓存撕裂 |
 
 > **职责边界**：采集、LLM 解析、后台管理**只在本地运行**；GitHub Actions 仅负责把已就绪的博客源文件渲染成静态站并部署。
 
@@ -42,14 +43,17 @@
 | P3 | `ParsedAssetEditor` | 候选池预览抽屉「精读资产编辑」，编辑导读、译文、生词及单段重译 |
 | P3 | `OneClickGitPublisher` | 发布中心自定义提交说明，一键构建 + Commit / Push，SSE 日志与提交结果回显 |
 
-**兼容与存储**：旧 JSON 缺少新字段时使用默认值；`Storage.init_db()` 检测并幂等添加 SQLite `editorial_note` 列。未上线文章编辑后保留未上线状态；保存时校验生词在正文中的位置、补齐词形及原句，再原子替换 JSON。静态资源与站内链接继续通过 `base_url` 生成。
+**兼容与存储**：旧 JSON 缺少新字段时使用默认值；`Storage.init_db()` 检测并幂等添加 SQLite `editorial_note`、`primary_category`、`content_type` 列（含两个分类索引）。未上线文章编辑后保留未上线状态；保存时校验生词在正文中的位置、补齐词形及原句，再原子替换 JSON。静态资源与站内链接继续通过 `base_url` 生成。
 
 **新增 API**：
 
 - `POST /api/articles/clip`：浏览器提交 `{url,title,html,text}`；仅此端点开放剪藏 CORS，重复 URL 保留原记录。
 - `POST /api/articles/triage`：候选池主编预审。
+- `GET /api/taxonomy`：10 大领域 / 6 大体裁元数据；`POST /api/articles/reclassify`：存量候选池本地规则重分类。
+- `GET /api/articles?category=<id>&content_type=<id>`：候选池按领域/体裁筛选；`PUT /api/articles/{id}/parsed` 可保存分类与标签。
 - `GET /api/articles/{id}/parsed`、`PUT /api/articles/{id}/parsed`：读取与校验保存精读资产。
-- `POST /api/articles/{id}/retranslate-para`：`{para_index: 0}`，缺 Key 明确提示，失败保留原译文。
+- `POST /api/articles/{id}/retranslate-para`：`{para_index: 0, allow_free_fallback: false}`，缺 Key 默认返回 400（显式开启 `allow_free_fallback: true` 时走免密引擎），失败保留原译文。
+- `POST /api/articles/reparse-missing`：扫描全部缺译或局部缺译的已上线文章（有 `LLM_API_KEY` 走 LLM 完整重解析，无 Key 自动走免密机器翻译补齐）。
 - `POST /api/git/publish`：`{commit_message, push, build_first}`，任务名 `publish`；并发返回 409。
 
 发布提交范围为 `data/index.json`、`data/parsed/`、`config/feeds.yaml`、`config/settings.yaml`。空变更跳过提交；暂存区含其他文件时提示先处理；缺少 origin 保留本地提交并显示配置提示；推送失败保留 Commit Hash 并显示错误，超时 45 秒。
@@ -189,6 +193,10 @@ v2.2 不改动 v1.0 / v2.0 / v2.1 的任何既有契约：`data/parsed/*.json`�
 | 模块 | 入口与真实能力 |
 | :--- | :--- |
 | **AdaptiveMasteryFilter** | `data/known_words.txt` 熟词表（原子读写）。后台「熟词表」页可粘贴词表或上传 `VocabAtlas` 备份 JSON，按 SRS 等级阈值（默认 ≥ 4）自动提取已掌握词元，支持合并 / 覆盖；前台工作台可「导出已掌握熟词表（.txt）」。解析时只把**本文实际出现**的熟词（最多 40 个）注入 Prompt，返回后再做确定性过滤并重新编号，保证不被选入生词表。 |
+| **TieredMasteryEngine** | `data/wordlists/` 内置高中 / CET-4 / CET-6 / 考研 / IELTS / TOEFL / GRE 七级真实词包；`data/mastery_profile.json` 保存「已掌握级别 / 目标考纲 / 豁免词」。生效熟词 = 已勾选预设 ∪ 个人熟词 − 豁免词，轻量词尾归一（`abandoned` → `abandon`），`【熟词僻义】` 条目放行。`VocabItem.exam_tags` 在解析与构建时自动补齐，前台词卡/浮窗展示考纲徽章。后台 `/mastery` 提供总览、7 级开关矩阵、查词豁免、分页分类浏览器与导入导出。 |
+| **PublishCenterUX** | `/publish` 按最近解析时间展示每篇 `parsed_at / 译文段数 / 生词数 / 长难句 / 语音 / 构建生效状态`，提供状态漏斗胶囊、排序、「全部待上线一键上线」与待构建提醒条。 |
+| **WorkbenchDirectPublish** | `/articles` 行内「🚀 上线 / 下线 / 预览博客 ↗」、预览抽屉底部上线入口与「批量上线」；`publish=False` 解析只写 `data/parsed/`，上线才写 `data/index.json`。 |
+| **ArticleTaxonomyEngine** | `src/taxonomy.py`（仅标准库）：10 大领域 + 6 大体裁 + 2~4 个规范化主题标签。采集期用 URL/RSS Meta 原生标签/标题摘要正文关键词/篇幅源先验零成本打标；LLM 解析期合法值覆盖、非法值回退；SQLite 幂等新增 `primary_category` / `content_type` 列与索引；`/articles` 支持领域/体裁筛选、微徽章、人工编辑与「🏷️ 补全分类」；前台首页/精读页/归档页/搜索索引全链路展示并支持中文领域与体裁搜索。 |
 | **ArchiveAndTopicHub** | 首页 Bento 网格按 `site.articles_per_page` 渐进加载（筛选对未展开卡片同样生效）；`/archive/` 按月时间轴 + 年月锚点跳转；`/topics/` 专题总览 + `/topics/<slug>/` 单专题页（标签大小写归一聚合）；`/feed.xml` 标准 RSS 2.0（≤30 条，配置 `public_origin` 时输出绝对链接）。顶栏整合 `Issues · Archive · Topics · Cards · About`。 |
 
 ### Track B · 移动端离线 PWA 与播客级神经语音
@@ -205,6 +213,18 @@ v2.2 不改动 v1.0 / v2.0 / v2.1 的任何既有契约：`data/parsed/*.json`�
 3. **全路径 `base_url` 规范**：`manifest.webmanifest`、`sw.js`、图标、`/archive/`、`/topics/`、`/feed.xml` 与音频链接 100% 通过 `{{ base_url }}` 或构建期拼接，`base_url="/LexiPress"` 与 `base_url=""` 双模式均已验证。
 
 详细操作见 [USER_USE.md](USER_USE.md#12-v22-生产运维离线听读与归档)。本轮实际验收数字与未联通外部服务的边界见 [plan/11_V2_2_Delivery_Report.md](plan/11_V2_2_Delivery_Report.md)。
+
+### v2.4+ 翻译可靠性、卡片体验与缓存机制优化
+
+| 优化项 | 实现方式与涉及文件 |
+| :--- | :--- |
+| **免密多引擎翻译回退** | `src/translator.py`（纯 `httpx`，零新增依赖）：按 `DeepL（可选 DEEPL_API_KEY）→ Bing/Edge NMT → Google Translate Free` 自动回退，跳过空段和 Markdown 图片行；集成进 `StudyParser`、`--reparse-missing` 与后台补翻接口。 |
+| **多批次翻译防错位与补翻** | `src/parser.py`：严格校验全局 `index` 范围、自动修正模型返回的 0-based 相对序号、单批漏翻自动拆小批次补翻；重解析已上线文章时保持 `published` 状态不意外下线。 |
+| **阅读页全模式单段译文切换** | `templates/site/static/js/reader.js` + `site.css`：取消双语模式对 `.para-zh` 的 CSS 强制覆盖，统一以 `.is-zh-open` 为单一真理源——纯英/生词/双语三模式下点击「译」按钮或英文段落本身均可独立显示/隐藏本段译文。 |
+| **正文插图语义渲染** | `src/builder.py` + `article.html`：识别 trafilatura 抽取出的 `![alt](https://...)` 段落并渲染为 `<figure class="para-figure"><img><figcaption>`（断图自动降级）；卡片工作室自动过滤纯图片行不污染正文卡片。 |
+| **精读卡工作室长文重构** | `card-studio.html` / `card-studio.css` / `card-studio.js` / `card-layout.js` / `card-renderer.js`：双层 Sticky 预览栏（内联翻页器 + 横向滚页签条，11+ 页永不折行）、全文段落默认折叠单行摘要（点「编」可同时编辑英文与中文译文）、一键「全部启用 / 仅保留前 5 段」、中文避头尾换行、生词自动高亮、新增深色主题「深夜墨」、整篇无译文省略刷屏占位字。 |
+| **全站静态资源防缓存撕裂** | `src/builder.py` 的 `build_version_hash()` 同时哈希文章与 `templates/site/static/**`，为全部模板的 CSS/JS 注入 `?v={{ version_hash }}` 并同步轮换 `dist/sw.js` 的 `CACHE_VERSION`。 |
+| **Windows 启动脚本编码修复** | `start.bat` / `stop.bat` / `lexipress.bat` 重写为纯 ASCII，彻底解决 Windows CMD（GBK 代码页）解析 UTF-8 中文注释导致的报错。 |
 
 ## 🏗️ 架构
 
@@ -242,8 +262,10 @@ LexiPress/
 │   ├── config.py              # 配置加载与 feeds.yaml 读写（含 tts / llm 计价字段）
 │   ├── storage.py             # 双层存储 + 双向同步 + llm_usage 账本
 │   ├── utils.py               # URL 归一化 / 打分 / 难度评估 / 词表
-│   ├── parser.py              # StudyParser + RuleOnlyParser（含熟词过滤与成本埋点）
-│   ├── mastery.py             # v2.2 AdaptiveMasteryFilter（data/known_words.txt）
+│   ├── parser.py              # StudyParser + RuleOnlyParser（含熟词过滤、序号防覆盖、漏翻补翻与成本埋点）
+│   ├── translator.py          # 免密多引擎机器翻译回退（DeepL → Bing/Edge NMT → Google Free，纯 httpx）
+│   ├── mastery.py             # v2.3 TieredMasteryEngine（7 级词包 + 个人熟词 + 分级配置）
+│   ├── taxonomy.py            # v2.4 ArticleTaxonomyEngine（纯标准库，10 领域 / 6 体裁 / 标签归一）
 │   ├── tts.py                 # v2.2 NeuralPodcastTTS（惰性导入 edge_tts）
 │   ├── builder.py             # 静态站生成器 + study-data.json + 归档/专题/RSS/PWA
 │   ├── learning_refs.py       # SourceAnchor、revision、Tutor 种子校验
@@ -255,13 +277,15 @@ LexiPress/
 │   ├── site/                  # 前台、工作台、VocabAtlas、CardStudio、Archive、Topics
 │   │   └── static/            # js/（SourceRefs / IndexedDB / Gist v2 / Tutor / 播客播放器）+ icons/
 │   └── admin/                 # 后台模板 + static/(admin.css/js)
-├── data/                      # index.json + parsed/ + lexipress.db + audio/（运行时）
+├── data/                      # index.json + parsed/ + wordlists/（7 级词包）+ mastery_profile.json + lexipress.db + audio/
 ├── dist/                      # 静态构建产物（.gitignore 忽略）
 ├── docs/                      # v2.1 技术参考与过程记录
 ├── plan/                      # 需求规范与逐版交付报告
-├── scripts/                   # seed_demo / doctor / E2E / run_daily.ps1 / register_task.ps1
+├── scripts/                   # seed_demo / doctor / E2E / start_admin / stop_admin / run_daily / register_task / setup_env
 ├── tests/                     # pytest + Node 纯函数 / 状态 / 布局测试
-├── main.py                    # 统一 CLI 入口（--admin / --pipeline / --build-only / --doctor）
+├── start.bat / stop.bat       # Windows 纯 ASCII 一键启停脚本（默认后台运行）
+├── lexipress.bat              # Windows 一站式命令行/交互菜单总入口
+├── main.py                    # 统一 CLI 入口（--admin / --pipeline / --crawl-only / --build-only / --reparse-missing / --doctor）
 ├── requirements.txt           # 完整开发依赖（本地采集/解析/后台/语音用）
 ├── requirements-build.txt     # 构建最小依赖（仅 4 个轻量包）
 └── README.md
@@ -271,13 +295,30 @@ LexiPress/
 
 ## 🚀 快速开始
 
-### 0. Windows 双击极简上手（推荐）
+### 0. Windows 脚本与工具总览
 
-| 双击文件 | 用途 |
+#### 根目录批处理脚本（纯 ASCII，兼容 Windows CMD / PowerShell）
+
+| 脚本 | 用途与常用参数 |
 | :--- | :--- |
-| `start.bat` | **默认后台启动**本地后台并自动打开浏览器（关闭黑框不影响使用，Web Clipper 随时可用）；带 `--fg` 参数则前台运行 |
-| `lexipress.bat` | 一站式总入口；**无参数双击进入中文编号菜单**，也可带 `admin / site / stop / status / crawl / full / build / doctor / setup / test / help` 子命令 |
+| `start.bat` | **默认后台启动**本地后台并自动打开浏览器（关闭黑框不影响使用）；支持 `start.bat --fg`（前台日志模式）、`start.bat -Port 8089`（换端口） |
 | `stop.bat` | 优雅停止后台服务（PID 文件优先，端口健康校验兜底，未运行时幂等退出） |
+| `lexipress.bat` | 一站式总入口；无参数双击进入中文编号菜单，支持 `admin / site / stop / status / crawl / full / build / doctor / setup / test / help` 子命令 |
+
+#### `scripts/` 目录下全部辅助脚本
+
+| 脚本 | 用途 |
+| :--- | :--- |
+| `scripts/start_admin.ps1` / `stop_admin.ps1` | Windows PowerShell 启停核心实现（被 `start.bat` / `stop.bat` 调用，含健康检查、PID 管理、首次自动构建 `dist/`） |
+| `scripts/lexipress.ps1` / `_common.ps1` | 交互菜单与 conda `base` Python 自动定位公共函数 |
+| `scripts/setup_env.ps1` | 一键校验 conda 环境、补装 `requirements.txt` 依赖并初始化配置 |
+| `scripts/run_daily.ps1` | 每日定时更新脚本（`-Mode crawl\|full -Limit N -AutoPush`），自动写 `logs/daily-YYYY-MM-DD.log` 并清理 30 天前日志 |
+| `scripts/register_task.ps1` | 注册/查询/卸载 Windows 计划任务 `LexiPress-Daily`（`-Action install\|status\|uninstall -Time "07:30"`） |
+| `scripts/enable-github-pages.ps1` | 通过 GitHub CLI 辅助启用仓库 GitHub Pages（Actions 部署源） |
+| `scripts/seed_demo.py` | 写入内置示例精读文章用于演示与回归测试 |
+| `scripts/doctor.py` | 发布前全量体检核心模块（`python main.py --doctor` 调用） |
+| `scripts/e2e_check.py` | 前台/后台/响应式/发布中心全链路 Chromium 端到端验收（支持 `--shots --in-process`） |
+| `scripts/e2e_learning_check.py` | 学习系统（IndexedDB、WAL、Gist 分片、Tutor、三种卡片 PNG/QR）Chromium 端到端验收 |
 
 ```text
 start.bat                  # 后台启动 + 自动开浏览器
@@ -329,19 +370,23 @@ python -m pip install -r requirements.txt
 若你更偏好 Python 3.11，可使用已有的 `py311` 环境（`conda activate py311`，Python 3.11.0），
 但它几乎是干净环境，需要完整执行 `pip install -r requirements.txt`。
 
-### 2. 配置
+### 2. 配置（可选，零 Key 也能直接跑）
 
 ```bash
 cp .env.example .env
-# 编辑 .env 填入 LLM_API_KEY（可选，不填则自动降级规则模式）
 ```
+
+- **零配置直接用**：不填 `LLM_API_KEY` 时，精读解析自动走 `RuleOnlyParser` + **免密多引擎机器翻译**（Bing/Edge NMT → Google Free），文章依然自动拥有逐段中文译文。
+- **接入云端 LLM（推荐精读体验）**：在 `.env` 填入 `LLM_API_KEY`（兼容 DeepSeek / OpenAI / 任意 OpenAI 协议服务），可解锁高质量外刊精翻、上下文生词释义与长难句语法拆解。
+- **接入本机 Ollama（零费用全功能）**：在 `.env` 设置 `LLM_BASE_URL=http://127.0.0.1:11434/v1`、`LLM_MODEL=qwen2.5:7b`、`LLM_API_KEY=ollama`。
+- **可选 DeepL**：设置 `DEEPL_API_KEY` 后，无 LLM Key 时会优先使用 DeepL 翻译。
 
 站点子路径、采集阈值、LLM 模型等均在 `config/settings.yaml`，订阅源在 `config/feeds.yaml`。
 
 ### 3. 运行
 
 ```bash
-# 本地可视化后台（含 /LexiPress 预览）
+# 本地可视化后台（含 http://127.0.0.1:8088/LexiPress/ 预览）
 python main.py --admin
 
 # 全自动流水线：采集 → 精选 → 解析 → 构建
@@ -352,6 +397,9 @@ python main.py --crawl-only
 
 # 仅基于 data/parsed/ 重建静态站
 python main.py --build-only
+
+# 一键补全缺失译文（有 LLM Key 走 LLM 完整重解析；无 Key 自动走免密机器翻译补齐）并自动重建
+python main.py --reparse-missing
 
 # v2.2 上线体检（发布前跑一次；可加 --json / --check-feeds / --ping-llm）
 python main.py --doctor
@@ -408,13 +456,13 @@ python scripts/e2e_learning_check.py --shots
 
 | 验收项 | 已执行结果 | 覆盖重点 |
 | :--- | :--- | :--- |
-| Python | **286 passed** | 200 项 v2.1 基线 + 86 项 v2.2 新增（doctor / 成本账本 / 熟词表 / TTS / 构建器扩展） |
-| Node | **45 passed**（9 + 25 + 11） | 状态、ID、SRS、同步、隐私、200 段长文布局 |
-| 原浏览器 E2E | **105/105 passed** | v1.0 / v2.0 既有交互与回归 |
-| v2.1 浏览器 E2E | **48/48 passed** | IndexedDB、WAL、双标签、Gist 分片、Tutor、三种卡片、PNG、手机 |
-| `--doctor` | **✓ 23 / ⚠ 6 / ✗ 0 / – 0** | 配置、密钥、资产、产物、构建纯净性、Git、音频忽略策略 |
-| 构建 | **3 篇文章 / 18 页 / 6 项独立资产** | base_url、PWA、归档、专题、RSS、音频装配 |
-| PNG / QR | 回顾双宽度、全文 4 页、专题 QR | Pillow 解码与 OpenCV 二维码识别 |
+| Python | **365 passed**（注：沙箱内 1 项跨进程回环启动测试需本地非沙箱执行） | v2.1–v2.4 基线 + 新增免密翻译回退、防相对序号覆盖、漏翻拆批补翻、静态资源版本戳 |
+| Node | **48 passed**（9 + 25 + 12 + 2） | 状态、ID、SRS、同步、隐私、200 段长文布局、空译文不刷屏与图片行过滤、音频回归 |
+| 浏览器 E2E | **105/105 passed** | 前台 / 后台 / 响应式 / 发布中心 / 候选池全链路 |
+| 学习 E2E | **48/48 passed** | IndexedDB、WAL、双标签、Gist 分片、Tutor、三种卡片、PNG、手机 |
+| `--doctor` | **✓ 23 / ⚠ 5 / ✗ 0 / – 0** | 配置、密钥、资产、产物、构建纯净性、Git、音频忽略策略 |
+| 构建 | **8 篇文章 / 25 页** | 全站 8 篇 100% 本地中文译文覆盖、base_url、PWA 版本哈希、归档、专题、RSS、音频装配 |
+| PNG / QR | 回顾双宽度、全文分页、专题 QR | Pillow 解码与 OpenCV 二维码识别 |
 
 说明：
 

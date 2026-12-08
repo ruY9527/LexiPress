@@ -69,6 +69,7 @@ class ExtractResult:
     error_message: str = ""
     method: str = ""
     http_status: int = 0
+    tags: list[str] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
@@ -188,7 +189,7 @@ def _extract_with_trafilatura(html: str, url: str) -> dict[str, Any]:
         return dict(raw)
     # trafilatura >=1.9 可能返回 Document 对象
     data: dict[str, Any] = {}
-    for attr in ("title", "author", "date", "text", "image", "url", "excerpt"):
+    for attr in ("title", "author", "date", "text", "image", "url", "excerpt", "tags", "categories"):
         try:
             value = getattr(raw, attr, None)
         except Exception:  # noqa: BLE001
@@ -229,6 +230,39 @@ def _pick_image(html: str) -> str:
     return ""
 
 
+def _extract_meta_tags(html: str) -> list[str]:
+    """提取 `<meta property="article:section|article:tag">` 与 `keywords`。"""
+
+    if not html:
+        return []
+    values: list[str] = []
+    try:
+        from bs4 import BeautifulSoup
+
+        soup = BeautifulSoup(html, "lxml")
+        for tag in soup.find_all("meta"):
+            key = str(tag.get("property") or tag.get("name") or "").strip().lower()
+            if key not in {"article:section", "article:tag", "keywords", "news_keywords"}:
+                continue
+            content = str(tag.get("content") or "").strip()
+            if not content:
+                continue
+            values.extend(part.strip() for part in re.split(r"[,;]", content) if part.strip())
+    except Exception:  # noqa: BLE001 - 元数据缺失不应阻断正文抽取
+        pass
+    if not values:
+        # BeautifulSoup 不可用时做最小正则兜底
+        for match in re.finditer(
+            r'<meta[^>]+(?:property|name)\s*=\s*["\'](?:article:section|article:tag|keywords)["\'][^>]+content\s*=\s*["\']([^"\']+)["\']',
+            html,
+            re.IGNORECASE,
+        ):
+            values.extend(part.strip() for part in re.split(r"[,;]", match.group(1)) if part.strip())
+    from ..taxonomy import normalize_tags
+
+    return normalize_tags(values, limit=8)
+
+
 def extract_from_html(
     html: str,
     url: str,
@@ -244,6 +278,7 @@ def extract_from_html(
 
     result = ExtractResult(http_status=http_status)
     text = html or ""
+    result.tags = _extract_meta_tags(text)
 
     # 付费墙预检：先看原始页面是否明显是登录墙
     pre_paywall = detect_paywall(text, http_status)
@@ -266,6 +301,15 @@ def extract_from_html(
             result.author = clean_text(str(traf.get("author") or "")) or rss_author
             result.published_at = str(traf.get("date") or "") or rss_published
             result.cover_image = str(traf.get("image") or "")
+            traf_tags = list(traf.get("tags") or []) + list(traf.get("categories") or [])
+            if traf_tags:
+                from ..taxonomy import normalize_tags
+
+                known = {t.lower() for t in result.tags}
+                for tag in normalize_tags(traf_tags, limit=8):
+                    if tag.lower() not in known:
+                        known.add(tag.lower())
+                        result.tags.append(tag)
             if paragraphs:
                 method = "trafilatura"
 

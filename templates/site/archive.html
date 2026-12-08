@@ -47,6 +47,8 @@
             <a class="timeline__link" href="{{ base_url }}/articles/{{ a.id }}/">{{ a.title }}</a>
             <span class="timeline__sub">
               <span class="badge-level">{{ a.difficulty }}</span>
+              {% if a.category_label %}<span class="tax-badge tax-badge--category">{{ a.category_label }}</span>{% endif %}
+              {% if a.content_type_label %}<span class="tax-badge tax-badge--type">{{ a.content_type_label }}</span>{% endif %}
               <span>{{ a.source }}</span>
               <span>{{ a.word_count }} words</span>
               <span>{{ a.read_time_min }} min</span>

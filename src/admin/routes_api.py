@@ -18,7 +18,7 @@ from fastapi import APIRouter, Body, HTTPException, Query, Request
 from fastapi.responses import StreamingResponse
 
 from ..builder import SiteBuilder
-from ..config import DIST_DIR, ROOT_DIR, load_feeds, load_settings, save_feeds
+from ..config import DIST_DIR, ROOT_DIR, atomic_write_json, load_feeds, load_settings, save_feeds
 from ..harvester.base import LOG_BUS, log
 from ..harvester.pipeline import HarvesterPipeline
 from ..models import ArticleStatus, SourceConfig, SourceType
@@ -30,6 +30,14 @@ from ..models import ParsedArticle
 from ..parser import StudyParser, _populate_vocab_context, _locate_sentences
 from ..utils import normalize_url, url_hash, count_words, read_time_minutes, iso_now
 from ..storage import STATUS_LABELS, Storage
+from ..taxonomy import (
+    CONTENT_TYPES,
+    PRIMARY_CATEGORIES,
+    CATEGORY_BY_ID,
+    TYPE_BY_ID,
+    classify_article,
+    normalize_tags,
+)
 from .tasks import TASKS, TaskConflict
 
 router = APIRouter(prefix="/api", tags=["api"])
@@ -71,12 +79,13 @@ def _load_asset(storage: Storage, article_id: str) -> ParsedArticle:
 
 def _save_asset(storage: Storage, asset: ParsedArticle) -> None:
     published = any(e.get("id") == asset.id for e in storage.load_index())
-    storage.export_parsed_article(asset, publish=published)
+    storage.export_parsed_article(asset, update_index=published)
 
 
 class RetranslateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     para_index: int = Field(ge=0, strict=True)
+    allow_free_fallback: bool = False
 
 
 class GitPublishRequest(BaseModel):
@@ -236,6 +245,21 @@ async def task_states() -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
+# 文章分类体系
+# ---------------------------------------------------------------------------
+
+
+@router.get("/taxonomy")
+async def get_taxonomy() -> dict[str, Any]:
+    """返回 10 大领域与 6 大体裁元数据，供后台下拉框动态渲染。"""
+
+    return ok({
+        "categories": [dict(m) for m in PRIMARY_CATEGORIES],
+        "content_types": [dict(m) for m in CONTENT_TYPES],
+    })
+
+
+# ---------------------------------------------------------------------------
 # 文章
 # ---------------------------------------------------------------------------
 
@@ -248,6 +272,8 @@ async def list_articles(
     sort: str = Query(default="score"),
     page: int = Query(default=1),
     page_size: int = Query(default=20),
+    category: str = Query(default="all"),
+    content_type: str = Query(default="all"),
 ) -> dict[str, Any]:
     storage = get_storage()
     result = storage.list_articles(
@@ -257,9 +283,48 @@ async def list_articles(
         sort=sort,
         page=page,
         page_size=page_size,
+        category=category,
+        content_type=content_type,
     )
     result["status_labels"] = STATUS_LABELS
     return ok(result)
+
+
+@router.post("/articles/reclassify")
+async def reclassify_articles(payload: dict[str, Any] = Body(default={})) -> dict[str, Any]:
+    """对候选池里缺少领域/体裁的存量文章批量执行本地规则重分类。"""
+
+    storage = get_storage()
+    force = bool(payload.get("force"))
+    stats = storage.reclassify_missing_taxonomy(force=force)
+    touched_assets = 0
+    if payload.get("include_parsed", True):
+        for article_id in [str(x) for x in (payload.get("ids") or []) if x]:
+            raw_row = storage.get_article(article_id)
+            parsed = storage.load_parsed(article_id)
+            if not raw_row or not parsed:
+                continue
+            taxonomy = classify_article(
+                title=str(parsed.get("title") or raw_row.get("title") or ""),
+                url=str(parsed.get("original_url") or raw_row.get("canonical_url") or ""),
+                summary=str((parsed.get("overview") or {}).get("summary_zh") or ""),
+                paragraphs=[str(p.get("en") or "") for p in (parsed.get("paragraphs") or []) if isinstance(p, dict)],
+                raw_tags=list(parsed.get("tags") or raw_row.get("tags") or []),
+                source_category=str(parsed.get("source") or raw_row.get("source_name") or ""),
+                word_count=int(parsed.get("word_count") or raw_row.get("word_count") or 0),
+            )
+            parsed["primary_category"] = taxonomy.primary_category
+            parsed["content_type"] = taxonomy.content_type
+            if not parsed.get("tags"):
+                parsed["tags"] = taxonomy.tags
+            atomic_write_json(storage.parsed_path_for(article_id), parsed)
+            storage.update_article_taxonomy(
+                article_id,
+                primary_category=taxonomy.primary_category,
+                content_type=taxonomy.content_type,
+            )
+            touched_assets += 1
+    return ok({**stats, "parsed_assets": touched_assets}, f"已重分类 {stats['updated']} 篇候选文章")
 
 
 @router.get("/articles/{article_id}")
@@ -303,16 +368,32 @@ async def clip_article(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
     existing = storage.get_article_by_hash(url_hash(url))
     if existing:
         return ok({"id": existing["id"], "word_count": existing["word_count"], "title": existing["title"], "duplicate": True}, "文章已在库中")
+    title = str(payload.get("title") or parsed_url.hostname).strip() or parsed_url.hostname
+    raw_tags = payload.get("tags") or []
+    taxonomy = classify_article(
+        title=title,
+        url=url,
+        summary=str(payload.get("summary") or " ".join(paragraphs[:1])[:400]),
+        paragraphs=paragraphs,
+        raw_tags=raw_tags if isinstance(raw_tags, list) else [raw_tags],
+        source_category=str(payload.get("source_name") or ""),
+        word_count=words,
+    )
     article = RawArticle(url_hash=url_hash(url), canonical_url=url, source_id="clipper",
         source_name=str(payload.get("source_name") or parsed_url.hostname),
-        title=str(payload.get("title") or parsed_url.hostname).strip() or parsed_url.hostname,
+        title=title,
         author=str(payload.get("author") or ""), published_at=iso_now()[:10], fetched_at=iso_now(),
         paragraphs=paragraphs, word_count=words, read_time_min=read_time_minutes(words),
-        score=compute_score(0.85, iso_now(), words))
+        score=compute_score(0.85, iso_now(), words),
+        tags=list(taxonomy.tags),
+        primary_category=taxonomy.primary_category,
+        content_type=taxonomy.content_type)
     storage.upsert_source(SourceConfig(id="clipper", name="Browser Clipper", type=SourceType.MANUAL_URL))
     storage.upsert_article(article)
     LOG_BUS.emit("INFO", f"浏览器剪藏：{article.title} · {words} 词", scope="clipper")
-    return ok({"id": article.id, "word_count": words, "title": article.title}, "剪藏成功")
+    return ok({"id": article.id, "word_count": words, "title": article.title,
+               "primary_category": article.primary_category, "content_type": article.content_type,
+               "tags": article.tags}, "剪藏成功")
 
 
 @router.get("/articles/{article_id}/parsed")
@@ -322,9 +403,25 @@ async def get_parsed_asset(article_id: str) -> dict[str, Any]:
 
 @router.put("/articles/{article_id}/parsed")
 async def edit_parsed_asset(article_id: str, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
-    allowed = {"title", "difficulty", "tags", "editorial_note", "overview", "paragraphs", "vocab", "sentences"}
+    allowed = {
+        "title", "difficulty", "tags", "editorial_note", "overview", "paragraphs", "vocab", "sentences",
+        "primary_category", "content_type",
+    }
     if set(payload) - allowed:
         raise HTTPException(422, "包含不可编辑字段")
+    # 空字符串表示旧资产尚未分类，保持原样即可；仅校验非空的非法 ID。
+    if "primary_category" in payload:
+        cat_value = str(payload["primary_category"] or "")
+        if cat_value and cat_value not in CATEGORY_BY_ID:
+            raise HTTPException(422, "primary_category 不是合法的领域 ID")
+        payload = {**payload, "primary_category": cat_value}
+    if "content_type" in payload:
+        type_value = str(payload["content_type"] or "")
+        if type_value and type_value not in TYPE_BY_ID:
+            raise HTTPException(422, "content_type 不是合法的体裁 ID")
+        payload = {**payload, "content_type": type_value}
+    if "tags" in payload:
+        payload = {**payload, "tags": normalize_tags(payload.get("tags") or [], limit=4)}
     async with _asset_lock(article_id):
         storage = get_storage()
         current = _load_asset(storage, article_id)
@@ -357,15 +454,25 @@ async def retranslate_paragraph(article_id: str, payload: RetranslateRequest) ->
         asset = _load_asset(storage, article_id)
         if payload.para_index >= len(asset.paragraphs):
             raise HTTPException(422, "段落序号超出范围")
-        parser = StudyParser(load_settings())
-        if not parser.llm_available:
-            raise HTTPException(400, "请先配置 LLM_API_KEY 并启用 LLM，单段重译需要模型服务")
-        translations = await parser._translate_paragraphs([asset.paragraphs[payload.para_index].en])
-        if not translations or not translations[0].strip():
+        settings = load_settings()
+        parser = StudyParser(settings)
+        if parser.llm_available:
+            translations = await parser._translate_paragraphs([asset.paragraphs[payload.para_index].en])
+            zh = translations[0].strip() if translations else ""
+        elif payload.allow_free_fallback:
+            from ..translator import FreeTranslator
+
+            res = await FreeTranslator(proxy=settings.harvester.proxy).translate_paragraphs(
+                [asset.paragraphs[payload.para_index].en]
+            )
+            zh = res.translations[0].strip() if res.translations else ""
+        else:
+            raise HTTPException(400, "请先配置 LLM_API_KEY 并启用 LLM，或显式开启免密机器翻译回退")
+        if not zh:
             raise HTTPException(502, "本段翻译失败，原译文已保留，请重试")
-        asset.paragraphs[payload.para_index].zh = translations[0]
+        asset.paragraphs[payload.para_index].zh = zh
         _save_asset(storage, asset)
-    return ok({"para_index": payload.para_index, "zh": translations[0]}, "本段已重译并保存")
+    return ok({"para_index": payload.para_index, "zh": zh}, "本段已重译并保存")
 
 
 @router.post("/articles/triage")
@@ -497,6 +604,61 @@ async def parse_batch(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
     return ok(result, f"已处理 {len(result.get('parsed', []))} 篇")
 
 
+@router.post("/articles/reparse-missing")
+async def reparse_missing_articles(payload: dict[str, Any] = Body(default={})) -> dict[str, Any]:
+    """一键补全所有缺失中文译文的已上线文章（有 LLM Key 走 LLM，无 Key 自动走免密机器翻译）。"""
+    if TASKS.is_running("parse"):
+        raise HTTPException(status_code=409, detail="已有解析任务在运行，请稍候")
+
+    settings = load_settings()
+    use_llm = settings.llm.usable
+    storage = get_storage()
+    targets: list[str] = []
+    for entry in storage.load_index():
+        aid = str(entry.get("id") or "").strip()
+        if not aid:
+            continue
+        data = storage.load_parsed(aid)
+        if not data:
+            continue
+        paras = data.get("paragraphs") or []
+        has_missing_zh = any(
+            isinstance(p, dict)
+            and not StudyParser._is_non_translatable(str(p.get("en") or ""))
+            and not str(p.get("zh") or "").strip()
+            for p in paras
+        )
+        if has_missing_zh or (use_llm and data.get("parser_mode") != "llm"):
+            targets.append(aid)
+
+    limit = int(payload.get("limit") or 0)
+    if limit > 0:
+        targets = targets[:limit]
+    if not targets:
+        return ok({"parsed": [], "failed": [], "targets": 0}, "所有已上线文章均已有中文译文")
+
+    async def factory():
+        service = ParseService(storage=storage, settings=settings)
+        if use_llm:
+            return await service.parse_many(targets, force_rule_only=False, publish=True)
+        parsed_list: list[dict[str, Any]] = []
+        failed_list: list[dict[str, Any]] = []
+        for aid in targets:
+            res = await service.backfill_translations_by_id(aid)
+            if res.get("ok"):
+                parsed_list.append(res)
+            else:
+                failed_list.append({"id": aid, "message": res.get("message", "")})
+        return {"ok": not failed_list, "parsed": parsed_list, "failed": failed_list}
+
+    try:
+        result = await TASKS.run("parse", factory, task_label=f"补全缺失译文 {len(targets)} 篇")
+    except TaskConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    engine = "LLM" if use_llm else "免密机器翻译"
+    return ok({**result, "targets": len(targets)}, f"已通过{engine}补全 {len(result.get('parsed', []))}/{len(targets)} 篇")
+
+
 @router.post("/articles/{article_id}/publish")
 async def publish_article(article_id: str, payload: dict[str, Any] = Body(default={})) -> dict[str, Any]:
     """把已解析 JSON 标记为 published（或下线）。"""
@@ -516,7 +678,7 @@ async def publish_article(article_id: str, payload: dict[str, Any] = Body(defaul
         from ..models import ParsedArticle
 
         try:
-            storage.export_parsed_article(ParsedArticle(**parsed))
+            storage.export_parsed_article(ParsedArticle(**parsed), update_index=True)
         except Exception as exc:  # noqa: BLE001
             raise HTTPException(status_code=500, detail=f"索引更新失败：{exc}") from exc
         return ok({"id": article_id, "status": "published"}, "已上线")
@@ -808,6 +970,166 @@ async def llm_usage(days: int = 30) -> dict[str, Any]:
     storage = get_storage()
     window = max(1, min(int(days), 365))
     return ok(storage.get_llm_usage_summary(days=window))
+
+
+# ---------------------------------------------------------------------------
+# v2.3 · TieredMasteryEngine 七级考纲与熟词配置
+# ---------------------------------------------------------------------------
+
+
+class MasteryProfileRequest(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    known_tiers: list[str] = Field(default_factory=list)
+    target_tiers: list[str] = Field(default_factory=list)
+    pinned_words: list[str] = Field(default_factory=list)
+
+
+@router.get("/mastery/profile")
+async def get_mastery_profile() -> dict[str, Any]:
+    from ..mastery import (
+        TIER_CATALOG,
+        default_known_words_path,
+        load_effective_known_words,
+        load_mastery_profile,
+        load_tier_words,
+    )
+
+    profile = load_mastery_profile()
+    tiers: list[dict[str, Any]] = []
+    for meta in TIER_CATALOG:
+        tier_id = meta["id"]
+        tiers.append(
+            {
+                **meta,
+                "count": len(load_tier_words(tier_id)),
+                "is_known": tier_id in profile["known_tiers"],
+                "is_target": tier_id in profile["target_tiers"],
+            }
+        )
+    custom_count = len(load_tier_words("custom"))
+    return ok(
+        {
+            "tiers": tiers,
+            "known_tiers": profile["known_tiers"],
+            "target_tiers": profile["target_tiers"],
+            "pinned_words": profile["pinned_words"],
+            "custom_count": custom_count,
+            "pinned_count": len(profile["pinned_words"]),
+            "effective_count": len(load_effective_known_words(profile)),
+            "updated_at": profile["updated_at"],
+            "custom_path": str(default_known_words_path()),
+        }
+    )
+
+
+@router.put("/mastery/profile")
+async def put_mastery_profile(payload: MasteryProfileRequest) -> dict[str, Any]:
+    from ..mastery import save_mastery_profile
+
+    saved = save_mastery_profile(payload.model_dump())
+    return ok(saved, "分级熟词配置已保存，下次解析立即生效")
+
+
+@router.get("/mastery/tier/{tier_id}")
+async def get_mastery_tier(
+    tier_id: str,
+    q: str = Query(default=""),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=60, ge=1, le=500),
+) -> dict[str, Any]:
+    from ..mastery import (
+        CUSTOM_TIER_ID,
+        TIER_BY_ID,
+        TIER_CATALOG,
+        load_tier_words,
+    )
+
+    tid = tier_id.strip().lower()
+    if tid != CUSTOM_TIER_ID and tid not in TIER_BY_ID:
+        raise HTTPException(status_code=404, detail=f"未知词包：{tier_id}")
+    meta = TIER_BY_ID.get(tid) or {"id": "custom", "label": "个人熟词", "badge": "个人", "description": "手动添加与个人导入"}
+    words = sorted(load_tier_words(tid))
+    needle = (q or "").strip().lower()
+    if needle:
+        words = [w for w in words if needle in w]
+    total = len(words)
+    size = min(page_size, 500)
+    pages = max(1, (total + size - 1) // size)
+    current = min(page, pages)
+    start = (current - 1) * size
+    return ok(
+        {
+            "tier_id": tid,
+            "label": meta["label"],
+            "badge": meta["badge"],
+            "description": meta.get("description", ""),
+            "catalog": TIER_CATALOG,
+            "total": total,
+            "page": current,
+            "page_size": size,
+            "pages": pages,
+            "words": words[start : start + size],
+        }
+    )
+
+
+@router.post("/mastery/tier/{tier_id}")
+async def post_mastery_tier(tier_id: str, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    from ..mastery import CUSTOM_TIER_ID, TIER_BY_ID, parse_word_lines, save_tier_words
+
+    tid = str(tier_id or "").strip().lower()
+    if tid != CUSTOM_TIER_ID and tid not in TIER_BY_ID:
+        raise HTTPException(status_code=404, detail=f"未知词包：{tier_id}")
+    mode = str(payload.get("mode") or "merge").strip().lower()
+    if mode not in ("merge", "replace"):
+        raise HTTPException(status_code=422, detail="mode 只能是 merge 或 replace")
+    words = set(parse_word_lines(str(payload.get("text") or "")))
+    for item in payload.get("words") or []:
+        words.update(parse_word_lines(str(item)))
+    if not words:
+        raise HTTPException(status_code=422, detail="没有可导入的词元")
+    try:
+        count = save_tier_words(tid, words, mode=mode)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return ok({"tier_id": tid, "count": count, "mode": mode}, f"已导入 {count} 词")
+
+
+@router.get("/mastery/lookup")
+async def lookup_mastery_word(word: str = Query(default="", min_length=1)) -> dict[str, Any]:
+    from ..mastery import (
+        TIER_CATALOG,
+        TIER_BY_ID,
+        _lemma_candidates,
+        expand_lemma_set,
+        load_effective_known_words,
+        load_mastery_profile,
+        load_tier_words,
+        tag_word_exams,
+    )
+
+    term = str(word or "").strip().lower()
+    if not term:
+        raise HTTPException(status_code=422, detail="word 不能为空")
+    profile = load_mastery_profile()
+    effective = load_effective_known_words(profile)
+    candidates = _lemma_candidates(term)
+    pinned_expanded = expand_lemma_set(profile["pinned_words"])
+    is_pinned = bool(candidates & pinned_expanded)
+    badges = tag_word_exams(term)
+    badge_to_id = {meta["badge"]: meta["id"] for meta in TIER_CATALOG}
+    tiers = [TIER_BY_ID[badge_to_id[badge]] for badge in badges if badge in badge_to_id]
+    return ok(
+        {
+            "word": term,
+            "badges": badges,
+            "tiers": tiers,
+            "in_custom": bool(candidates & load_tier_words("custom")),
+            "pinned": is_pinned,
+            "effective": bool(candidates & effective),
+            "will_skip": bool(candidates & effective) and not is_pinned,
+        }
+    )
 
 
 # ---------------------------------------------------------------------------

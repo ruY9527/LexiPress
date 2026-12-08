@@ -33,6 +33,7 @@ from .models import (
     SourceConfig,
     SourceHealth,
 )
+from .taxonomy import classify_article
 from .utils import iso_now, slugify, url_hash
 
 SCHEMA = """
@@ -117,6 +118,30 @@ CREATE INDEX IF NOT EXISTS idx_llm_usage_created ON llm_usage(created_at DESC);
 """
 
 
+def _asset_taxonomy(entry: dict[str, Any], parsed: dict[str, Any]) -> tuple[str, str, list[str]]:
+    """从 index / parsed 资产提取分类；旧资产缺字段时本地即时推导。"""
+
+    cat = str(entry.get("primary_category") or parsed.get("primary_category") or "")
+    ctype = str(entry.get("content_type") or parsed.get("content_type") or "")
+    tags = list(entry.get("tags") or parsed.get("tags") or [])
+    if not cat or not ctype:
+        paragraphs = [str(p.get("en") or "") for p in (parsed.get("paragraphs") or []) if isinstance(p, dict)]
+        result = classify_article(
+            title=str(entry.get("title") or parsed.get("title") or ""),
+            url=str(entry.get("canonical_url") or parsed.get("original_url") or ""),
+            summary=str((parsed.get("overview") or {}).get("summary_zh") or ""),
+            paragraphs=paragraphs,
+            raw_tags=tags,
+            source_category=str(entry.get("source") or parsed.get("source") or ""),
+            word_count=int(entry.get("word_count") or parsed.get("word_count") or 0),
+        )
+        cat = cat or result.primary_category
+        ctype = ctype or result.content_type
+        if not tags:
+            tags = list(result.tags)
+    return cat, ctype, tags
+
+
 def _connect(db_path: Path) -> sqlite3.Connection:
     conn = sqlite3.connect(str(db_path), timeout=10.0, isolation_level=None)
     conn.row_factory = sqlite3.Row
@@ -159,6 +184,13 @@ class Storage:
             columns = {row["name"] for row in conn.execute("PRAGMA table_info(articles)")}
             if "editorial_note" not in columns:
                 conn.execute("ALTER TABLE articles ADD COLUMN editorial_note TEXT DEFAULT ''")
+            # v2.4 · 幂等迁移：存量数据库直接 ALTER，不重建表、不丢历史数据
+            if "primary_category" not in columns:
+                conn.execute("ALTER TABLE articles ADD COLUMN primary_category TEXT DEFAULT ''")
+            if "content_type" not in columns:
+                conn.execute("ALTER TABLE articles ADD COLUMN content_type TEXT DEFAULT ''")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_articles_category ON articles(primary_category)")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_articles_content_type ON articles(content_type)")
 
     # ------------------------------------------------------------------
     # 源（sources）
@@ -382,7 +414,7 @@ class Storage:
                        SET title = ?, author = ?, published_at = ?, fetched_at = ?, cover_image = ?,
                            word_count = ?, read_time_min = ?, score = ?, status = ?, error_message = ?,
                            raw_paragraphs_json = ?, tags_json = ?, source_id = ?, source_name = ?,
-                           canonical_url = ?, updated_at = ?
+                           canonical_url = ?, primary_category = ?, content_type = ?, updated_at = ?
                      WHERE id = ?
                     """,
                     (
@@ -401,6 +433,8 @@ class Storage:
                         article.source_id,
                         article.source_name,
                         article.canonical_url,
+                        article.primary_category,
+                        article.content_type,
                         now,
                         article_id,
                     ),
@@ -412,8 +446,8 @@ class Storage:
                         id, url_hash, canonical_url, source_id, source_name, title, author,
                         published_at, fetched_at, cover_image, word_count, read_time_min, score,
                         status, error_message, raw_paragraphs_json, tags_json, parsed_json_path,
-                        created_at, updated_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?)
+                        primary_category, content_type, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?)
                     """,
                     (
                         article_id,
@@ -433,6 +467,8 @@ class Storage:
                         article.error_message,
                         json.dumps(article.paragraphs, ensure_ascii=False),
                         json.dumps(article.tags, ensure_ascii=False),
+                        article.primary_category,
+                        article.content_type,
                         now,
                         now,
                     ),
@@ -472,6 +508,8 @@ class Storage:
         sort: str = "score",
         page: int = 1,
         page_size: int = 20,
+        category: str | None = None,
+        content_type: str | None = None,
     ) -> dict[str, Any]:
         where: list[str] = []
         params: list[Any] = []
@@ -484,10 +522,16 @@ class Storage:
         if source_id and source_id != "all":
             where.append("source_id = ?")
             params.append(source_id)
+        if category and category != "all":
+            where.append("primary_category = ?")
+            params.append(category)
+        if content_type and content_type != "all":
+            where.append("content_type = ?")
+            params.append(content_type)
         if q:
-            where.append("(LOWER(title) LIKE ? OR LOWER(source_name) LIKE ?)")
+            where.append("(LOWER(title) LIKE ? OR LOWER(source_name) LIKE ? OR LOWER(tags_json) LIKE ?)")
             like = f"%{q.lower()}%"
-            params.extend([like, like])
+            params.extend([like, like, like])
 
         clause = ("WHERE " + " AND ".join(where)) if where else ""
         order = {
@@ -518,6 +562,65 @@ class Storage:
             "page_size": page_size,
             "pages": max(1, (total + page_size - 1) // page_size),
         }
+
+    def update_article_taxonomy(
+        self,
+        article_id: str,
+        *,
+        primary_category: str,
+        content_type: str,
+        tags: list[str] | None = None,
+    ) -> bool:
+        """更新候选池文章的领域 / 体裁 / 标签（后台人工编辑与批量重分类共用）。"""
+
+        with self.connect() as conn:
+            if tags is None:
+                cur = conn.execute(
+                    "UPDATE articles SET primary_category = ?, content_type = ?, updated_at = ? WHERE id = ?",
+                    (primary_category, content_type, iso_now(), article_id),
+                )
+            else:
+                cur = conn.execute(
+                    "UPDATE articles SET primary_category = ?, content_type = ?, tags_json = ?, updated_at = ? WHERE id = ?",
+                    (primary_category, content_type, json.dumps(tags, ensure_ascii=False), iso_now(), article_id),
+                )
+            return cur.rowcount > 0
+
+    def reclassify_missing_taxonomy(self, *, force: bool = False) -> dict[str, int]:
+        """本地零成本重分类候选池：默认只处理缺少领域或体裁的存量文章。"""
+
+        stats = {"scanned": 0, "updated": 0, "skipped": 0}
+        page = 1
+        while True:
+            batch = self.list_articles(status="all", sort="recent", page=page, page_size=200)
+            if not batch["items"]:
+                break
+            for row in batch["items"]:
+                stats["scanned"] += 1
+                if not force and row.get("primary_category") and row.get("content_type"):
+                    stats["skipped"] += 1
+                    continue
+                paragraphs = row.get("paragraphs") or []
+                result = classify_article(
+                    title=str(row.get("title") or ""),
+                    url=str(row.get("canonical_url") or ""),
+                    summary=str(row.get("preview") or ""),
+                    paragraphs=paragraphs,
+                    raw_tags=list(row.get("tags") or []),
+                    source_category=str(row.get("source_name") or ""),
+                    word_count=int(row.get("word_count") or 0),
+                )
+                if self.update_article_taxonomy(
+                    row["id"],
+                    primary_category=result.primary_category,
+                    content_type=result.content_type,
+                    tags=result.tags if not row.get("tags") else None,
+                ):
+                    stats["updated"] += 1
+            if page >= batch["pages"]:
+                break
+            page += 1
+        return stats
 
     def update_status(self, article_id: str, status: str, error_message: str = "") -> bool:
         with self.connect() as conn:
@@ -733,9 +836,21 @@ class Storage:
     def parsed_path_for(self, article_id: str) -> Path:
         return self.parsed_dir / f"{article_id}.json"
 
-    def export_parsed_article(self, article: ParsedArticle, *, publish: bool = True) -> Path:
-        """原子写入 `data/parsed/<id>.json` 并更新 `data/index.json`。"""
+    def export_parsed_article(
+        self,
+        article: ParsedArticle,
+        *,
+        update_index: bool = True,
+        publish: bool | None = None,
+    ) -> Path:
+        """原子写入 `data/parsed/<id>.json`。
 
+        `update_index=False` 时仅落盘精读资产，不写 `data/index.json`——对应
+        「已解析待上线」状态。`publish` 为历史关键字参数别名，默认行为不变。
+        """
+
+        if publish is not None:
+            update_index = publish
         payload = article.model_dump(mode="json")
         path = self.parsed_path_for(article.id)
         atomic_write_json(path, payload)
@@ -755,14 +870,20 @@ class Storage:
             word_count=article.word_count,
             read_time_min=article.read_time_min,
             tags=article.tags,
+            primary_category=article.primary_category,
+            content_type=article.content_type,
             cover_image=article.cover_image,
             vocab_count=len(article.vocab),
             parser_mode=article.parser_mode,
         )
-        if publish:
+        if update_index:
             self.upsert_index_entry(entry)
         with self.connect() as conn:
-            conn.execute("UPDATE articles SET title = ?, editorial_note = ?, updated_at = ? WHERE id = ?", (article.title, article.editorial_note, iso_now(), article.id))
+            conn.execute(
+                "UPDATE articles SET title = ?, editorial_note = ?, primary_category = ?, content_type = ?, tags_json = ?, updated_at = ? WHERE id = ?",
+                (article.title, article.editorial_note, article.primary_category, article.content_type,
+                 json.dumps(article.tags, ensure_ascii=False), iso_now(), article.id),
+            )
         return path
 
     def load_parsed(self, article_id: str) -> dict[str, Any] | None:
@@ -828,6 +949,7 @@ class Storage:
                 continue
             seen_ids.add(aid)
             parsed = parsed_map.get(aid, {})
+            tax_cat, tax_type, tax_tags = _asset_taxonomy(entry, parsed)
             paragraphs = [p.get("en", "") for p in parsed.get("paragraphs", []) if isinstance(p, dict)]
             word_count = int(entry.get("word_count") or parsed.get("word_count") or 0)
             if not word_count and paragraphs:
@@ -849,7 +971,7 @@ class Storage:
                         UPDATE articles SET id = ?, title = ?, source_name = ?, published_at = ?,
                                word_count = ?, read_time_min = ?, score = ?, status = ?,
                                parsed_json_path = ?, canonical_url = ?, cover_image = ?, tags_json = ?,
-                               updated_at = ?
+                               primary_category = ?, content_type = ?, updated_at = ?
                          WHERE url_hash = ?
                         """,
                         (
@@ -864,7 +986,9 @@ class Storage:
                             parsed_rel,
                             canonical,
                             str(entry.get("cover_image") or parsed.get("cover_image") or ""),
-                            json.dumps(entry.get("tags") or parsed.get("tags") or [], ensure_ascii=False),
+                            json.dumps(tax_tags, ensure_ascii=False),
+                            tax_cat,
+                            tax_type,
                             now,
                             h,
                         ),
@@ -876,12 +1000,12 @@ class Storage:
                         INSERT INTO articles (
                             id, url_hash, canonical_url, source_id, source_name, title, author,
                             published_at, fetched_at, cover_image, word_count, read_time_min, score,
-                            status, error_message, raw_paragraphs_json, tags_json, parsed_json_path,
-                            created_at, updated_at
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?)
-                        """,
-                        (
-                            aid,
+                        status, error_message, raw_paragraphs_json, tags_json, parsed_json_path,
+                        primary_category, content_type, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?, ?, ?)
+                    """,
+                    (
+                        aid,
                             h,
                             canonical,
                             str(entry.get("source_id") or parsed.get("source_id") or ""),
@@ -896,8 +1020,10 @@ class Storage:
                             float(entry.get("score") or parsed.get("score") or 0.0),
                             ArticleStatus.PUBLISHED.value,
                             json.dumps(paragraphs, ensure_ascii=False),
-                            json.dumps(entry.get("tags") or parsed.get("tags") or [], ensure_ascii=False),
+                            json.dumps(tax_tags, ensure_ascii=False),
                             parsed_rel,
+                            tax_cat,
+                            tax_type,
                             now,
                             now,
                         ),
@@ -918,13 +1044,17 @@ class Storage:
 
         # 同时把这些资产记录进本地 DB（状态 parsed，可随时在后台一键上线）
         for aid in missing:
+            aid_parsed = parsed_map.get(aid, {})
+            tax_cat, tax_type, tax_tags = _asset_taxonomy({}, aid_parsed)
             if self.get_article(aid):
                 with self.connect() as conn:
                     conn.execute(
-                        "UPDATE articles SET status = ?, parsed_json_path = ?, updated_at = ? WHERE id = ?",
+                        "UPDATE articles SET status = ?, parsed_json_path = ?, primary_category = COALESCE(NULLIF(primary_category, ''), ?), content_type = COALESCE(NULLIF(content_type, ''), ?), updated_at = ? WHERE id = ?",
                         (
                             ArticleStatus.PARSED.value,
                             str(self.parsed_path_for(aid)),
+                            tax_cat,
+                            tax_type,
                             iso_now(),
                             aid,
                         ),
@@ -942,8 +1072,8 @@ class Storage:
                         id, url_hash, canonical_url, source_id, source_name, title, author,
                         published_at, fetched_at, cover_image, word_count, read_time_min, score,
                         status, error_message, raw_paragraphs_json, tags_json, parsed_json_path,
-                        created_at, updated_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?)
+                        primary_category, content_type, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?, ?, ?)
                     """,
                     (
                         aid,
@@ -961,8 +1091,10 @@ class Storage:
                         float(parsed.get("score") or 0.0),
                         ArticleStatus.PARSED.value,
                         json.dumps(paragraphs, ensure_ascii=False),
-                        json.dumps(parsed.get("tags") or [], ensure_ascii=False),
+                        json.dumps(tax_tags, ensure_ascii=False),
                         str(self.parsed_path_for(aid)),
+                        tax_cat,
+                        tax_type,
                         now,
                         now,
                     ),

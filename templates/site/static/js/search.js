@@ -53,6 +53,10 @@
     var source = String(item.source || '').toLowerCase();
     var tags = (item.tags || []).join(' ').toLowerCase();
     var vocab = (item.vocab || []).join(' ').toLowerCase();
+    var category = String(item.category_label || '').toLowerCase();
+    var categoryId = String(item.primary_category || '').toLowerCase();
+    var contentType = String(item.content_type_label || '').toLowerCase();
+    var typeId = String(item.content_type || '').toLowerCase();
     var excerpt = String(item.excerpt || '').toLowerCase();
 
     var score = 0;
@@ -61,6 +65,10 @@
     else if (title.indexOf(q) > 0) score += 50;
     if (source.indexOf(q) >= 0) score += 24;
     if (tags.indexOf(q) >= 0) score += 18;
+    if (category && category.indexOf(q) >= 0) score += 32;
+    if (contentType && contentType.indexOf(q) >= 0) score += 30;
+    if (categoryId && categoryId.indexOf(q) >= 0) score += 20;
+    if (typeId && typeId.indexOf(q) >= 0) score += 20;
     if (vocab.indexOf(q) >= 0) score += 14;
     if (excerpt.indexOf(q) >= 0) score += 8;
 
@@ -108,7 +116,7 @@
 
       var meta = document.createElement('span');
       meta.className = 'palette__item-meta';
-      var bits = [item.source || '', item.difficulty || '', item.published_at || ''].filter(Boolean);
+      var bits = [item.category_label || '', item.content_type_label || '', item.source || '', item.difficulty || '', item.published_at || ''].filter(Boolean);
       meta.textContent = bits.join(' · ');
       li.appendChild(meta);
 

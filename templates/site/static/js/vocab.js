@@ -12,6 +12,7 @@
 
   var termEl = popover.querySelector('[data-role="pop-term"]');
   var posEl = popover.querySelector('[data-role="pop-pos"]');
+  var examsEl = popover.querySelector('[data-role="pop-exams"]');
   var phoneticEl = popover.querySelector('[data-role="pop-phonetic"]');
   var meaningEl = popover.querySelector('[data-role="pop-meaning"]');
   var noteEl = popover.querySelector('[data-role="pop-note"]');
@@ -95,6 +96,7 @@
     } else {
       posEl.hidden = true;
     }
+    renderExamTags(currentEntry.exam_tags || []);
     phoneticEl.textContent = currentEntry.phonetic || '';
     phoneticEl.hidden = !currentEntry.phonetic;
     meaningEl.textContent = currentEntry.meaning_zh || '收藏后可在学习工作台补充笔记。';
@@ -117,6 +119,19 @@
       el.classList.remove('is-active');
     });
     anchor.classList.add('is-active');
+  }
+
+  function renderExamTags(tags) {
+    if (!examsEl) return;
+    examsEl.innerHTML = '';
+    var list = Array.isArray(tags) ? tags.filter(Boolean) : [];
+    list.forEach(function (tag) {
+      var badge = document.createElement('span');
+      badge.className = 'exam-tag';
+      badge.textContent = String(tag);
+      examsEl.appendChild(badge);
+    });
+    examsEl.hidden = list.length === 0;
   }
 
   function close() {

@@ -584,6 +584,67 @@ input {
   color: var(--bg-page);
 }
 
+.hero.is-hidden {
+  display: none;
+}
+
+.hero__read-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.hero__read-badge[hidden] {
+  display: none;
+}
+
+.hero__cover-link {
+  display: block;
+  border-radius: var(--radius-card);
+  transition: transform var(--dur-normal) var(--ease-editorial);
+}
+
+.hero__cover-link:hover {
+  transform: translateY(-2px);
+}
+
+.filter-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+}
+
+.filter-reset {
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-editorial);
+}
+
+.filter-reset:hover {
+  background: var(--accent-soft);
+}
+
+.filter-reset[hidden] {
+  display: none;
+}
+
 /* --------------------------------------------------------------------------
    Bento 网格
    -------------------------------------------------------------------------- */
@@ -594,7 +655,22 @@ input {
   padding-bottom: var(--space-9);
 }
 
+@media (min-width: 901px) {
+  .grid[data-visible-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid[data-visible-count="1"] {
+    grid-template-columns: minmax(0, 680px);
+  }
+}
+
+.grid .empty-state {
+  grid-column: 1 / -1;
+}
+
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -603,6 +679,7 @@ input {
   border-radius: var(--radius-card);
   background: var(--bg-surface);
   box-shadow: var(--shadow-sm);
+  cursor: pointer;
   transition: transform var(--dur-fast) var(--ease-editorial),
     border-color var(--dur-fast) var(--ease-editorial),
     box-shadow var(--dur-fast) var(--ease-editorial),
@@ -613,6 +690,64 @@ input {
   transform: translateY(-3px);
   border-color: var(--border-strong);
   box-shadow: var(--shadow-lg);
+}
+
+.card:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow-sm);
+}
+
+.card__title a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+.card:hover .card__title a {
+  color: var(--accent);
+}
+
+.card__note {
+  margin: -2px 0 0;
+  color: var(--accent);
+  font-family: var(--font-zh);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card__tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.card__tag {
+  padding: 2px 8px;
+  border-radius: var(--radius-tag);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.01em;
+}
+
+.card__arrow {
+  margin-left: auto;
+  color: var(--text-muted);
+  transition: transform var(--dur-fast) var(--ease-editorial),
+    color var(--dur-fast) var(--ease-editorial);
+}
+
+.card:hover .card__arrow {
+  color: var(--accent);
+  transform: translateX(3px);
 }
 
 .card.is-hidden {
@@ -1254,15 +1389,22 @@ input {
   display: none;
 }
 
+.para-block:has(.para-zh) .para-en {
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background-color var(--dur-fast) var(--ease-editorial);
+}
+
+.para-block:has(.para-zh) .para-en:hover {
+  background-color: var(--bg-elevated);
+}
+
 .para-block.is-zh-open .para-zh {
   display: block;
   animation: fade-slide var(--dur-slow) var(--ease-editorial);
 }
 
-/* 双语模式：全部展开 */
-.reader-mode-dual .para-zh {
-  display: block;
-}
+/* 双语模式由 reader.js 统一通过 .is-zh-open 展开，支持点击「译」或段落单独隐藏/显示 */
 
 .para-toggle {
   position: absolute;
@@ -1637,6 +1779,35 @@ input {
   font-size: 0.58rem;
   letter-spacing: 0.08em;
   text-transform: lowercase;
+}
+
+.vocab-card__head-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.exam-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.exam-tags[hidden] {
+  display: none;
+}
+
+.exam-tag {
+  padding: 1px 5px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-tag);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 .vocab-card__phonetic {
@@ -2719,4 +2890,79 @@ input {
   .podcast-bar__follow { display: none; }
   .podcast-bar__scrub { flex-basis: 100%; order: 5; }
   .podcast-bar [data-action='offline-cache'] { margin-left: 0; }
+}
+
+/* v2.4 ArticleTaxonomyEngine · 领域/体裁微标签 */
+.tax-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  padding: 2px 8px; border-radius: var(--radius-pill, 999px);
+  font-family: var(--font-sans, sans-serif); font-size: 0.68rem; line-height: 1.5;
+  letter-spacing: 0.02em; white-space: nowrap;
+}
+.tax-badge--category {
+  border: 1px solid var(--accent-soft, var(--border-subtle));
+  background: var(--accent-soft, var(--bg-elevated));
+  color: var(--accent, var(--text-primary));
+}
+.tax-badge--type {
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  color: var(--text-muted);
+}
+.card__taxonomy { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill__count { margin-left: 4px; opacity: 0.6; font-family: var(--font-mono, monospace); font-size: 0.66rem; }
+.chip--link { text-decoration: none; color: var(--accent, var(--text-secondary)); }
+.chip--link:hover { border-color: var(--accent, var(--border-strong)); }
+
+/* 规则降级无译文提示条 & 文章内插图渲染 */
+.translation-notice {
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border-subtle));
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg-elevated));
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+.translation-notice strong {
+  color: var(--text-primary);
+}
+.translation-notice code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.para-figure {
+  margin: 22px 0;
+  padding: 0;
+}
+.para-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+}
+.para-figure figcaption {
+  margin-top: 8px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.para-figure.is-broken img {
+  display: none;
+}
+.para-figure.is-broken figcaption {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px dashed var(--border-subtle);
 }

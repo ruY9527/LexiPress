@@ -10,6 +10,8 @@
   "original_url": "https://www.technologyreview.com/2026/11/23/1149392/why-using-rocks-for-carbon-removal-could-eventually-reduce-crop-growth",
   "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/Drone-Rice-Fields-3.jpg?resize=1200,600",
   "tags": [],
+  "primary_category": "",
+  "content_type": "",
   "difficulty": "B1",
   "word_count": 2069,
   "read_time_min": 11,
@@ -37,295 +39,295 @@
     {
       "index": 0,
       "en": "Tech companies are investing a lot of hope and money in rocks.",
-      "zh": "",
+      "zh": "科技公司在岩石上投入了大量的希望和资金。",
       "para_uid": ""
     },
     {
       "index": 1,
       "en": "Google, Microsoft, and others have committed hundreds of millions of dollars to get startups to spread crushed basalt, olivine, or other alkaline materials across farms, in an effort to capture carbon from the air and lock it away. A number of influential models have found that this approach, known as enhanced rock weathering (ERW), could eventually remove 3 billion to 8 billion metric tons of carbon dioxide per year, helping to slow or one day even reverse global warming. An additional promise is that these applications of rock could help farmers by improving the quality of their soil.",
-      "zh": "",
+      "zh": "谷歌、微软和其他公司已投入数亿美元，让初创公司在农场中散布粉碎的玄武岩、橄榄石或其他碱性材料，以捕获空气中的碳并将其锁住。许多有影响力的模型发现，这种被称为增强岩石风化 (ERW) 的方法最终可以每年消除 30 亿至 80 亿吨二氧化碳，有助于减缓甚至有一天甚至逆转全球变暖。另一个承诺是，岩石的这些应用可以帮助农民改善土壤质量。",
       "para_uid": ""
     },
     {
       "index": 2,
       "en": "But a pair of preprint studies set for release today raise serious questions about how much material could be added to that soil before it may actually reduce the crop yields that are essential to farmers’ livelihoods, MIT Technology Review can exclusively report.",
-      "zh": "",
+      "zh": "但据《麻省理工技术评论》独家报道，今天即将发布的两项预印本研究提出了一个严重的问题，即在土壤中添加多少材料才可能真正降低对农民生计至关重要的农作物产量。",
       "para_uid": ""
     },
     {
       "index": 3,
       "en": "Cutting back on the rock applications to prevent these negative effects would shrink the method’s carbon dioxide removal capacity, likely capping it at less than a billion tons per year. The analyses were led by researchers at CarbonPlan, a San Francisco nonprofit known for rigorous scientific analysis of carbon removal methods.",
-      "zh": "",
+      "zh": "减少岩石应用以防止这些负面影响将缩小该方法的二氧化碳去除能力，可能会将其限制在每年 10 亿吨以下。这些分析由 CarbonPlan 的研究人员领导，CarbonPlan 是旧金山一家非营利组织，以对除碳方法进行严格的科学分析而闻名。",
       "para_uid": ""
     },
     {
       "index": 4,
       "en": "These concerns come on top of a series of scientific questions about how to accurately estimate the carbon removal achieved through this approach and the possibility that some projects have overstated it, which researchers at CarbonPlan and elsewhere have raised in recent months and years.",
-      "zh": "",
+      "zh": "除了这些担忧之外，还有一系列科学问题，例如如何准确估计通过这种方法实现的碳去除量，以及一些项目是否夸大了碳去除量，CarbonPlan 和其他地方的研究人员近几个月和几年提出了这些问题。",
       "para_uid": ""
     },
     {
       "index": 5,
       "en": "“There’s still a heck of a lot we need to learn about ERW,” says Tyler Kukla, a research scientist at CarbonPlan and lead author of the new reports. “But a real tension, to me, exists between this massive amount of uncertainty and the big questions we have about whether or not this works, sitting alongside tremendous efforts to scale it up really quickly.”",
-      "zh": "",
+      "zh": "“关于战争遗留爆炸物，我们还有很多东西需要了解，”CarbonPlan 的研究科学家、新报告的主要作者泰勒·库克拉 (Tyler Kukla) 说。 “但对我来说，巨大的不确定性和我们对这是否有效的重大疑问之间存在着真正的紧张关系，同时我们还付出了巨大的努力来快速扩大规模。”",
       "para_uid": ""
     },
     {
       "index": 6,
       "en": "There is no scientific dispute that certain rocks and minerals help to sequester carbon. Rain captures carbon dioxide molecules as it falls through the atmosphere, forming carbonic acid. When it lands on exposed silicate materials, that weak acid dissolves or chemically “weathers” the rocks.",
-      "zh": "",
+      "zh": "某些岩石和矿物有助于固碳，这一点在科学上没有争议。雨水在穿过大气层时捕获二氧化碳分子，形成碳酸。当它落在暴露的硅酸盐材料上时，弱酸会溶解或化学“风化”岩石。",
       "para_uid": ""
     },
     {
       "index": 7,
       "en": "The resulting calcium, magnesium, and carbon (in the form of bicarbonate) then travel on a long journey through creeks, streams, and rivers until they reach the ocean, where corals, mollusks, and other marine organisms may eventually use them to form calcium carbonate shells. As they die, those shells fall to the seafloor, combine with sediments, and form limestone rock that locks away the carbon.",
-      "zh": "",
+      "zh": "由此产生的钙、镁和碳（以碳酸氢盐的形式）然后经过小溪、溪流和河流进行长途旅行，直到到达海洋，珊瑚、软体动物和其他海洋生物最终可能会利用它们形成碳酸钙贝壳。当它们死亡时，这些贝壳会落到海底，与沉积物结合，形成石灰岩，从而锁住碳。",
       "para_uid": ""
     },
     {
       "index": 8,
       "en": "If you thought that explanation was long, just imagine how long the process takes to unfold in real life! It’s not called the slow carbon cycle for nothing.",
-      "zh": "",
+      "zh": "如果您认为这个解释很长，请想象一下这个过程在现实生活中展开需要多长时间！慢碳循环之称并非空穴来风。",
       "para_uid": ""
     },
     {
       "index": 9,
       "en": "“Enhanced” rock weathering promises to accelerate the process. Grinding up the rocks and spreading them across fields creates much more surface area for carbonic acid to react with—and that should ultimately direct more carbon into the oceans.",
-      "zh": "",
+      "zh": "“增强”的岩石风化有望加速这一过程。磨碎岩石并将其散布到田野中，可以为碳酸发生反应创造更多的表面积，这最终应该会将更多的碳引入海洋。",
       "para_uid": ""
     },
     {
       "index": 10,
       "en": "ERW doesn’t require as much energy or infrastructure as other carbon dioxide removal options like direct-air-capture plants, and at least in the early rollout stages it can largely rely on waste material from rock mining operations.",
-      "zh": "",
+      "zh": "战争遗留爆炸物不需要像直接空气捕集工厂等其他二氧化碳去除方案那样多的能源或基础设施，而且至少在早期推广阶段，它可以在很大程度上依赖岩石采矿作业中的废料。",
       "para_uid": ""
     },
     {
       "index": 11,
       "en": "But the big selling point is that there can be an economic benefit to doing it; it’s not just a cost like other forms of carbon removal. Added to agricultural soils, these sorts of rocks can increase nutrients, reduce acidity, and improve water retention, helping to boost crop yields (at least up to a point). Indeed, many farmers already routinely add crushed-up limestone to their soil to counteract the increased acidity caused by fertilizer use and other agricultural practices.",
-      "zh": "",
+      "zh": "但最大的卖点是这样做可以带来经济效益；这不仅仅是像其他形式的碳去除那样的成本。添加到农业土壤中，这些岩石可以增加养分、降低酸度并改善保水性，有助于提高作物产量（至少在一定程度上）。事实上，许多农民已经定期在土壤中添加粉碎的石灰石，以抵消化肥使用和其他农业实践造成的酸度增加。",
       "para_uid": ""
     },
     {
       "index": 12,
       "en": "So carrying out enhanced rock weathering could merely be a matter of switching to other types of rock with the potential to lock away more carbon (about twice as much as limestone).",
-      "zh": "",
+      "zh": "因此，进行强化岩石风化只需改用其他类型的岩石，这些岩石有可能锁住更多的碳（大约是石灰石的两倍）。",
       "para_uid": ""
     },
     {
       "index": 13,
       "en": "“It’s something the Earth has been doing for billions of years,” says Mary Yap, chief executive and cofounder of Lithos Carbon, an ERW startup. “It can scale. We know it works kinetically.”",
-      "zh": "",
+      "zh": "“这是地球数十亿年来一直在做的事情，”ERW 初创公司 Lithos Carbon 的首席执行官兼联合创始人 Mary Yap 说。 “它可以扩展。我们知道它是动态起作用的。”",
       "para_uid": ""
     },
     {
       "index": 14,
       "en": "“If we can figure out where in the world are the best places to do this and then make that happen,” she adds, “it can help both the communities and also help our atmosphere.”",
-      "zh": "",
+      "zh": "“如果我们能够找出世界上最适合做这件事的地方，然后实现这一点，”她补充道，“这既可以帮助社区，也可以改善我们的氛围。”",
       "para_uid": ""
     },
     {
       "index": 15,
       "en": "Enhanced rock weathering could be of particular benefit to farmers who haven’t been able to manage their soil acidity, including many subsistence farmers in poorer parts of the world, says Tim Jesper Suhrhoff, a postdoctoral fellow at the Yale Center for Natural Carbon Capture. One recent study found that ERW boosted the median yields of smallholder farmers in India by more than 20%.",
-      "zh": "",
+      "zh": "耶鲁大学天然碳捕获中心博士后研究员蒂姆·杰斯珀·苏霍夫表示，增强岩石风化可能对那些无法管理土壤酸度的农民特别有利，其中包括世界上较贫困地区的许多自给自足的农民。最近的一项研究发现，战争遗留爆炸物使印度小农的平均产量提高了 20% 以上。",
       "para_uid": ""
     },
     {
       "index": 16,
       "en": "“That is huge for subsistence farmers,” he says.",
-      "zh": "",
+      "zh": "“这对于自给自足的农民来说意义重大，”他说。",
       "para_uid": ""
     },
     {
       "index": 17,
       "en": "But the new findings, which have not yet been peer-reviewed, suggest there could be a steep trade-off, at a certain point, between benefits for farmers and benefits for the climate.",
-      "zh": "",
+      "zh": "但尚未经过同行评审的新发现表明，在某种程度上，农民的利益和气候的利益之间可能存在严重的权衡。",
       "para_uid": ""
     },
     {
       "index": 18,
       "en": "A number of modeling studies that inform UN climate reports and national climate efforts have estimated that adding crushed rock to agricultural land could store away four to 12 tons of carbon dioxide per hectare per year (though some estimate lower levels). But the authors state in one of the new papers that these findings don’t account for the ways that significant levels of enhanced rock weathering will alter the pH of agricultural soil over time.",
-      "zh": "",
+      "zh": "许多为联合国气候报告和国家气候努力提供信息的建模研究估计，在农田中添加碎石每年每公顷可储存 4 至 12 吨二氧化碳（尽管有些人估计水平较低）。但作者在一篇新论文中指出，这些发现并没有解释随着时间的推移，岩石风化程度的显着增强会如何改变农业土壤的 pH 值。",
       "para_uid": ""
     },
     {
       "index": 19,
       "en": "Initially it should merely reduce the soil acidity, but adding too much of these materials would eventually push up the pH beyond neutral and into alkaline territory. That could cause micronutrient deficiencies, disease susceptibility, and other problems for certain crops, potentially reducing yields—and, by extension, food supplies and farm revenue. That would likely force farmers to halt the practice, at least until soil pH returns to favorable levels.",
-      "zh": "",
+      "zh": "最初它应该只是降低土壤酸度，但添加过多的这些材料最终会导致 pH 值超过中性并进入碱性区域。这可能会导致某些作物出现微量营养素缺乏、疾病易感性和其他问题，从而可能降低产量，进而减少粮食供应和农业收入。这可能会迫使农民停止这种做法，至少要等到土壤 pH 值恢复到有利水平为止。",
       "para_uid": ""
     },
     {
       "index": 20,
       "en": "The analysis found that preventing the more extreme effects of soil alkalization could limit ERW’s total potential to around 600 million tons of carbon dioxide removal per year, and even that may push pH levels too high for some crops, Kukla says. That’s a fraction of what some models have estimated.",
-      "zh": "",
+      "zh": "库克拉说，分析发现，防止土壤碱化产生更极端的影响可能会将战争遗留爆炸物每年清除二氧化碳的总潜力限制在约 6 亿吨，甚至这可能会导致某些作物的 pH 值过高。这只是一些模型估计值的一小部分。",
       "para_uid": ""
     },
     {
       "index": 21,
       "en": "“All of these models are assuming really, really optimistic things about what enhanced weathering can accomplish,” he says. “And when you just layer in the geochemistry that they’re missing, the numbers not only go down but get really uncertain.”",
-      "zh": "",
+      "zh": "“所有这些模型都对增强风化所能达到的效果做出了非常非常乐观的假设，”他说。 “当你将它们所缺少的地球化学信息分层时，数字不仅会下降，而且变得非常不确定。”",
       "para_uid": ""
     },
     {
       "index": 22,
       "en": "The researchers intend to submit the papers to peer-reviewed journals.",
-      "zh": "",
+      "zh": "研究人员打算将论文提交给同行评审期刊。",
       "para_uid": ""
     },
     {
       "index": 23,
       "en": "Companies have been investing more and more money in ERW. In September, Google announced its largest carbon removal deal, as well as the biggest for this method to date: an agreement with the company Terradot to work with rice farmers in southern Brazil to apply enough crushed rock to their fields to draw down a million tons of carbon by 2040. (The deal includes a separate effort to cut methane emissions by draining the flooded paddies.) Google didn’t respond to an inquiry from MIT Technology Review.",
-      "zh": "",
+      "zh": "公司在战争遗留爆炸物上投入了越来越多的资金。 9 月，谷歌宣布了其最大的碳清除协议，也是该方法迄今为止最大的协议：与 Terradot 公司达成协议，与巴西南部的稻农合作，在他们的田地里施用足够的碎石，到 2040 年减少 100 万吨碳。（该协议包括一项单独的努力，通过排干被淹没的稻田来减少甲烷排放。）谷歌没有回应《麻省理工学院技术评论》的询问。",
       "para_uid": ""
     },
     {
       "index": 24,
       "en": "Frontier, a coalition of companies that has committed to purchase $1.8 billion of carbon dioxide removal, has dedicated $121 million to prepurchasing 333,000 tons’ worth through enhanced rock weathering. That includes a $57 million deal with Lithos to remove more than 150,000 tons.",
-      "zh": "",
+      "zh": "Frontier 是一个承诺购买 18 亿美元二氧化碳去除设备的公司联盟，已投入 1.21 亿美元通过增强岩石风化预购价值 333,000 吨的二氧化碳去除设备。其中包括与 Lithos 达成的价值 5700 万美元的协议，清除超过 15 万吨。",
       "para_uid": ""
     },
     {
       "index": 25,
       "en": "Zeke Hausfather, climate research lead at Frontier, says the early data from their deals has demonstrated consistent weathering of rock across hundreds of fields.",
-      "zh": "",
+      "zh": "Frontier 气候研究负责人泽克·豪斯法瑟 (Zeke Hausfather) 表示，他们交易的早期数据表明数百个田地的岩石风化一致。",
       "para_uid": ""
     },
     {
       "index": 26,
       "en": "He acknowledges there are remaining uncertainties, including how much of the carbon may be released before it’s permanently sequestered in the ocean. But he adds that those and other issues are all the subject of ongoing studies—including some Frontier has backed—by both ERW companies and academic groups.",
-      "zh": "",
+      "zh": "他承认仍然存在不确定性，包括在永久封存在海洋之前可能会释放多少碳。但他补充说，这些问题和其他问题都是战争遗留爆炸物公司和学术团体正在进行的研究的主题，其中包括一些 Frontier 所支持的研究。",
       "para_uid": ""
     },
     {
       "index": 27,
       "en": "All told, companies have committed to spending about $670 million on enhanced rock weathering to date, based on an average cost of about $350 per ton, according to CDR.fyi, a public-benefit corporation that provides independent data on the carbon removal sector. A working group of the UN’s climate panel, the European Commission, and other government agencies are also in discussions about the possibility of incorporating ERW into national or regional climate efforts.",
-      "zh": "",
+      "zh": "根据提供碳去除行业独立数据的公益公司 CDR.fyi 的数据，迄今为止，各公司已承诺在增强岩石风化方面花费约 6.7 亿美元，每吨平均成本约为 350 美元。联合国气候小组、欧盟委员会和其他政府机构的工作组也在讨论将战争遗留爆炸物纳入国家或区域气候努力的可能性。",
       "para_uid": ""
     },
     {
       "index": 28,
       "en": "The new papers add to a growing recognition that enhanced rock weathering is more constrained and “more complicated than we initially thought,” says Rebecca Neumann, who leads a hydro-biogeochemistry research group at the University of Washington but was not involved in the studies.",
-      "zh": "",
+      "zh": "华盛顿大学水文生物地球化学研究小组负责人丽贝卡·诺伊曼（Rebecca Neumann）表示，这些新论文让人们越来越认识到，岩石风化的增强受到更多限制，并且“比我们最初想象的更复杂”，但她并未参与这些研究。",
       "para_uid": ""
     },
     {
       "index": 29,
       "en": "In April, researchers at CarbonPlan, the nonprofit that led the new studies, raised concerns about an allotment of carbon credits that Lithos received for this method. The startup claimed to have removed 8.3 tons of carbon dioxide per hectare per year through ERW, but the CarbonPlan team noted that this figure exceeds around 90% of the rates reported in previously published experiments.",
-      "zh": "",
+      "zh": "今年 4 月，领导这项新研究的非营利组织 CarbonPlan 的研究人员对 Lithos 通过这种方法获得的碳信用额分配表示担忧。该初创公司声称通过 ERW 每年每公顷减少了 8.3 吨二氧化碳，但 CarbonPlan 团队指出，这个数字超过了之前发表的实验中报告的比率的 90% 左右。",
       "para_uid": ""
     },
     {
       "index": 30,
       "en": "CarbonPlan followed up on that report the following month with an analysis finding that modeling of enhanced weathering has often relied on an equation that could inflate the surface area of the crushed rock—and, in turn, overstate the amount of carbon dioxide removal achieved.",
-      "zh": "",
+      "zh": "CarbonPlan 在接下来的一个月对该报告进行了跟进，分析发现，增强风化的建模通常依赖于一个可能会夸大碎石表面积的方程，从而夸大了所实现的二氧化碳去除量。",
       "para_uid": ""
     },
     {
       "index": 31,
       "en": "Finally, several studies last year highlighted a known but important issue: Magnesium and calcium ions can get trapped in soil for long periods instead of traveling with the bicarbonate into the oceans. That creates a risk that the bicarbonate will simply dissolve back into carbon dioxide and water again, “resulting in no carbon removed,” explained Robert Höglund, cofounder of CDR.fyi, in an online post. Or it may delay the carbon removal by years to decades.",
-      "zh": "",
+      "zh": "最后，去年的几项研究强调了一个已知但重要的问题：镁和钙离子可能会长期滞留在土壤中，而不是与碳酸氢盐一起进入海洋。 CDR.fyi 联合创始人 Robert Höglund 在一篇在线帖子中解释道，这就产生了碳酸氢盐再次溶解回二氧化碳和水的风险，“导致碳没有被去除”。或者它可能会延迟碳的去除数年至数十年。",
       "para_uid": ""
     },
     {
       "index": 32,
       "en": "“I’m not saying it doesn’t work,” Höglund said in an interview. “I’m pointing out there’s a lot of uncertainty about what’s permanent and how we should measure it.”",
-      "zh": "",
+      "zh": "“我并不是说它不起作用，”霍格伦德在接受采访时说道。 “我指出什么是永久性的以及我们应该如何衡量它存在很多不确定性。”",
       "para_uid": ""
     },
     {
       "index": 33,
       "en": "Lithos’s Yap stresses that the high rate of carbon removal the company reported in that instance simply reflected large applications of more finely crushed rock on farms with favorable soil chemistry, adding that the project applied as much as 10 times more per hectare than some of the studies cited in the CarbonPlan post. She also criticized the nonprofit for not contacting the company before posting its results and for publishing them on a blog instead of in peer-reviewed literature.",
-      "zh": "",
+      "zh": "Lithos 的 Yap 强调，该公司在该案例中报告的高碳去除率只是反映了在具有良好土壤化学性质的农场中大量应用了更细碎的岩石，并补充说该项目每公顷的应用量比 CarbonPlan 帖子中引用的一些研究多出 10 倍。她还批评该非营利组织在发布结果之前没有联系该公司，并将其发布在博客上而不是同行评审的文献中。",
       "para_uid": ""
     },
     {
       "index": 34,
       "en": "Kukla says CarbonPlan did account for higher applications of crushed rock in its analysis.",
-      "zh": "",
+      "zh": "库克拉表示，CarbonPlan 在其分析中确实考虑到了碎石的更高应用。",
       "para_uid": ""
     },
     {
       "index": 35,
       "en": "A few additional findings further underscore the complexity and uncertainty surrounding this approach. For example, a more recent preprint suggests that the equation CarbonPlan critiqued does accurately capture the rock surface area in some cases. Meanwhile, other papers have found that the problem of trapped calcium and magnesium ions could be mitigated through location choices and certain land management practices.",
-      "zh": "",
+      "zh": "一些额外的发现进一步强调了这种方法的复杂性和不确定性。例如，最近的预印本表明，CarbonPlan 所批评的方程在某些情况下确实准确地捕获了岩石表面积。与此同时，其他论文发现，可以通过位置选择和某些土地管理实践来缓解钙和镁离子滞留的问题。",
       "para_uid": ""
     },
     {
       "index": 36,
       "en": "But all this back and forth raises an obvious question: how can commercial deployments of this practice proceed while the scientific debate is still unfolding?",
-      "zh": "",
+      "zh": "但所有这些反复提出了一个明显的问题：在科学辩论仍在展开的情况下，这种做法的商业部署如何进行？",
       "para_uid": ""
     },
     {
       "index": 37,
       "en": "Kevin Sutherland, a carbon removal scientist at Isometric, one of the first carbon registries to develop methods for certifying how much carbon a project draws out of the atmosphere, says the company accounts for these scientific uncertainties by quantifying the climate benefits of ERW conservatively.",
-      "zh": "",
+      "zh": "Isometric 是最早开发方法来证明项目从大气中吸收了多少碳的碳登记机构之一，该公司的碳清除科学家凯文·萨瑟兰 (Kevin Sutherland) 表示，该公司通过保守地量化战争遗留爆炸物的气候效益来解释这些科学不确定性。",
       "para_uid": ""
     },
     {
       "index": 38,
       "en": "“In practice, this means projects receive fewer certificates than our best estimate of the carbon they remove,” he explained in an emailed response. “We would always rather issue too few certificates than too many.”",
-      "zh": "",
+      "zh": "“实际上，这意味着项目获得的证书少于我们对其消除的碳的最佳估计，”他在一封电子邮件回复中解释道。 “我们总是宁愿颁发太少的证书，也不愿颁发太多的证书。”",
       "para_uid": ""
     },
     {
       "index": 39,
       "en": "Despite the recent findings, Neumann says that ERW is still a promising approach for helping farmers and the climate, even if the carbon removal potential is significantly lower than initially hoped.",
-      "zh": "",
+      "zh": "尽管有最近的发现，诺依曼表示，战争遗留爆炸物仍然是帮助农民和气候的一种有前途的方法，即使碳清除潜力明显低于最初的希望。",
       "para_uid": ""
     },
     {
       "index": 40,
       "en": "Yale’s Suhrhoff, who also read over the new findings but was not involved in the research, says that providing a clearer sense of ideal application levels can help the approach catch on. “If we figure out where enhanced rock weathering makes sense agronomically and how much enhanced rock weathering to do to reach agronomic optimal conditions, I think this can actually greatly improve the realistic uptake speed of this technology,” he says.",
-      "zh": "",
+      "zh": "耶鲁大学的苏尔霍夫也阅读了这些新发现，但没有参与这项研究，他表示，提供对理想应用水平的更清晰的认识可以帮助该方法流行起来。 “如果我们弄清楚增强岩石风化在哪些方面在农艺上有意义，以及增强岩石风化需要做多少才能达到农艺最佳条件，我认为这实际上可以大大提高这项技术的实际采用速度，”他说。",
       "para_uid": ""
     },
     {
       "index": 41,
       "en": "Kukla himself stresses that none of CarbonPlan’s research suggests enhanced rock weathering doesn’t work or can’t make a meaningful contribution to slowing down climate change.",
-      "zh": "",
+      "zh": "库克拉本人强调，CarbonPlan 的所有研究均表明增强岩石风化不起作用或无法对减缓气候变化做出有意义的贡献。",
       "para_uid": ""
     },
     {
       "index": 42,
       "en": "But it’s important to understand the potential scale, he adds, because the world needs to know how much we can count on any given form of carbon removal—and how hard we’ll need to pull on other climate levers, including the basic job of cutting greenhouse-gas emissions.",
-      "zh": "",
+      "zh": "但他补充说，了解潜在的规模很重要，因为世界需要知道我们可以在多大程度上依靠任何特定形式的碳清除，以及我们需要多大努力地利用其他气候杠杆，包括减少温室气体排放的基本工作。",
       "para_uid": ""
     },
     {
       "index": 43,
       "en": "“This is all just about calibrating our expectations and grounding them in the science as best as we can,” he says.",
-      "zh": "",
+      "zh": "“这只是为了校准我们的期望，并尽可能将它们建立在科学的基础上，”他说。",
       "para_uid": ""
     },
     {
       "index": 44,
       "en": "Climate change and energy",
-      "zh": "",
+      "zh": "气候变化与能源",
       "para_uid": ""
     },
     {
       "index": 45,
       "en": "Inside the quest to combat Arctic fires and save the planet’s frozen carbon",
-      "zh": "",
+      "zh": "对抗北极火灾和拯救地球冻结碳的探索",
       "para_uid": ""
     },
     {
       "index": 46,
       "en": "These scientists hope that fire-spotting satellites, AI tools and ancient land practices could preserve the world’s vulnerable permafrost—and the vast carbon it stores.",
-      "zh": "",
+      "zh": "这些科学家希望火灾探测卫星、人工智能工具和古老的土地实践能够保护世界上脆弱的永久冻土及其储存的大量碳。",
       "para_uid": ""
     },
     {
       "index": 47,
       "en": "Get the latest updates from",
-      "zh": "",
+      "zh": "获取最新更新",
       "para_uid": ""
     },
     {
       "index": 48,
       "en": "Discover special offers, top stories, upcoming events, and more.",
-      "zh": "",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等等。",
       "para_uid": ""
     }
   ],
@@ -339,7 +341,8 @@
       "pos": "adj.",
       "meaning_zh": "",
       "note": "",
-      "para_index": 1
+      "para_index": 1,
+      "exam_tags": []
     },
     {
       "id": "v2",
@@ -350,7 +353,8 @@
       "pos": "",
       "meaning_zh": "",
       "note": "",
-      "para_index": 1
+      "para_index": 1,
+      "exam_tags": []
     },
     {
       "id": "v3",
@@ -361,7 +365,8 @@
       "pos": "adv.",
       "meaning_zh": "",
       "note": "",
-      "para_index": 1
+      "para_index": 1,
+      "exam_tags": []
     },
     {
       "id": "v4",
@@ -372,7 +377,8 @@
       "pos": "adj.",
       "meaning_zh": "",
       "note": "",
-      "para_index": 1
+      "para_index": 1,
+      "exam_tags": []
     },
     {
       "id": "v5",
@@ -383,7 +389,8 @@
       "pos": "",
       "meaning_zh": "",
       "note": "",
-      "para_index": 1
+      "para_index": 1,
+      "exam_tags": []
     },
     {
       "id": "v6",
@@ -394,7 +401,8 @@
       "pos": "",
       "meaning_zh": "",
       "note": "",
-      "para_index": 2
+      "para_index": 2,
+      "exam_tags": []
     },
     {
       "id": "v7",
@@ -405,7 +413,8 @@
       "pos": "",
       "meaning_zh": "",
       "note": "",
-      "para_index": 2
+      "para_index": 2,
+      "exam_tags": []
     },
     {
       "id": "v8",
@@ -416,7 +425,8 @@
       "pos": "adv.",
       "meaning_zh": "",
       "note": "",
-      "para_index": 2
+      "para_index": 2,
+      "exam_tags": []
     },
     {
       "id": "v9",
@@ -427,7 +437,8 @@
       "pos": "",
       "meaning_zh": "",
       "note": "",
-      "para_index": 3
+      "para_index": 3,
+      "exam_tags": []
     },
     {
       "id": "v10",
@@ -438,7 +449,8 @@
       "pos": "",
       "meaning_zh": "",
       "note": "",
-      "para_index": 3
+      "para_index": 3,
+      "exam_tags": []
     },
     {
       "id": "v11",
@@ -449,7 +461,8 @@
       "pos": "adj.",
       "meaning_zh": "",
       "note": "",
-      "para_index": 3
+      "para_index": 3,
+      "exam_tags": []
     },
     {
       "id": "v12",
@@ -460,7 +473,8 @@
       "pos": "adj.",
       "meaning_zh": "",
       "note": "",
-      "para_index": 3
+      "para_index": 3,
+      "exam_tags": []
     }
   ],
   "sentences": [

@@ -139,6 +139,18 @@ class RSSAdapter(BaseSourceAdapter):
                 if isinstance(first, dict):
                     content_html = str(first.get("value", "") or "")
 
+            # RSS 2.0 <category> / Atom <category term="..."> → DiscoveryItem.tags
+            entry_tags: list[str] = []
+            for tag in getattr(entry, "tags", None) or []:
+                term = ""
+                if isinstance(tag, dict):
+                    term = tag.get("term") or tag.get("label") or ""
+                else:
+                    term = getattr(tag, "term", "") or getattr(tag, "label", "")
+                term = clean_text(str(term or ""))
+                if term and term not in entry_tags:
+                    entry_tags.append(term)
+
             items.append(
                 DiscoveryItem(
                     url=canonical,
@@ -148,6 +160,7 @@ class RSSAdapter(BaseSourceAdapter):
                     published_at=format_date_iso(published_raw) if published_raw else "",
                     cover_image=cover,
                     content_html=content_html,
+                    tags=entry_tags,
                     extra={"feed_title": feed_title},
                 )
             )

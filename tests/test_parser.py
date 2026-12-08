@@ -279,3 +279,56 @@ def test_truncate_body_keeps_head_and_tail():
 def test_truncate_body_noop_when_short():
     body = "short body"
     assert StudyParser._truncate_body(body, max_words=500) == body
+
+
+def test_translate_paragraphs_skips_images_and_prevents_relative_index_overwrite():
+    """第 2 批即使模型误返回 0-based 相对序号，也绝不覆盖第 1 批译文，并跳过纯图片行。"""
+    parser = StudyParser()
+    parser.settings.llm.translate_batch_size = 2
+    paras = [
+        "First paragraph.",
+        "![hero](https://example.org/hero.jpg)",
+        "Second paragraph.",
+        "Third paragraph.",
+        "Fourth paragraph.",
+    ]
+
+    sent_payloads: list[list[dict]] = []
+
+    async def fake_chat(system: str, user: str, **kwargs):
+        batch = json.loads(user.split("输入段落：")[-1])
+        sent_payloads.append(batch)
+        # 故意在第 2 批返回 0-based 相对 index，模拟常见 LLM 行为
+        if batch[0]["index"] >= 3:
+            return {"translations": [{"index": i, "zh": f"译文-{item['index']}"} for i, item in enumerate(batch)]}
+        return {"translations": [{"index": item["index"], "zh": f"译文-{item['index']}"} for item in batch]}
+
+    parser._chat_json = fake_chat  # type: ignore[assignment]
+    result = asyncio.run(parser._translate_paragraphs(paras))
+
+    # 图片行未送进模型
+    all_sent_indices = [item["index"] for batch in sent_payloads for item in batch]
+    assert 1 not in all_sent_indices
+    assert result == ["译文-0", "", "译文-2", "译文-3", "译文-4"]
+
+
+def test_translate_paragraphs_retries_missing_items():
+    """单批漏翻某段时，自动拆小批次补翻，不留下空洞。"""
+    parser = StudyParser()
+    parser.settings.llm.translate_batch_size = 3
+    paras = ["Para A.", "Para B.", "Para C."]
+    calls = 0
+
+    async def fake_chat(system: str, user: str, **kwargs):
+        nonlocal calls
+        calls += 1
+        batch = json.loads(user.split("输入段落：")[-1])
+        if calls == 1:
+            # 第一次故意漏掉 index=1
+            return {"translations": [{"index": 0, "zh": "甲"}, {"index": 2, "zh": "丙"}]}
+        return {"translations": [{"index": item["index"], "zh": "乙"} for item in batch]}
+
+    parser._chat_json = fake_chat  # type: ignore[assignment]
+    result = asyncio.run(parser._translate_paragraphs(paras))
+    assert calls == 2
+    assert result == ["甲", "乙", "丙"]

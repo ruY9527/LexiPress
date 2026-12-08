@@ -42,73 +42,73 @@
     {
       "index": 0,
       "en": "Each time I speak to OpenAI’s chief scientist, Jakub Pachocki, he sounds more worried about the future than he did the time before.",
-      "zh": "",
+      "zh": "每次我与 OpenAI 首席科学家 Jakub Pachocki 交谈时，他听起来都比以前更加担心未来。",
       "para_uid": ""
     },
     {
       "index": 1,
       "en": "“The scenario I am most concerned about is that we will enter an arms race on AI,” he told me last Tuesday. “I’m worried that unchecked development could lead to systems that are just generally smarter than people and that people cannot really control.”",
-      "zh": "",
+      "zh": "“我最担心的情况是我们将进入人工智能军备竞赛，”他上周二告诉我。 “我担心不受控制的发展可能会导致系统普遍比人类更聪明，而人们无法真正控制。”",
       "para_uid": ""
     },
     {
       "index": 2,
       "en": "The idea that AI is making gains so fast that it could soon outpace human intelligence and outstrip our abilities to control it has been an ongoing concern in AI safety circles for years. This summer it went electric. Both Pachocki’s employer, OpenAI, and its rival Anthropic have published a series of blog posts in the past few months addressing just those concerns.",
-      "zh": "",
+      "zh": "多年来，人工智能的进步速度如此之快，以至于它可能很快就会超越人类智能并超越我们控制它的能力，这一想法一直是人工智能安全界持续关注的问题。今年夏天，它变成了电动汽车。 Pachocki 的雇主 OpenAI 及其竞争对手 Anthropic 在过去几个月中都发表了一系列博客文章来解决这些问题。",
       "para_uid": ""
     },
     {
       "index": 3,
       "en": "Pachocki typically avoids the limelight and gives few interviews. But he now wants to get a message out: Without cooperation and coordination between companies, at home and abroad, we could be headed for disaster.",
-      "zh": "",
+      "zh": "帕乔基通常避免成为众人瞩目的焦点，很少接受采访。但他现在想传达一个信息：如果国内外企业之间没有合作与协调，我们可能会走向灾难。",
       "para_uid": ""
     },
     {
       "index": 4,
       "en": "I caught up with him via video call to talk about a new idea he has for how AI companies could compare their progress and enforce any future commitments to slow down the pace of development—as well as why it’s more urgent than ever to find common ground. In particular, he thinks that a proprietary measure that labs use to track the performance of their models, called perplexity, is a better yardstick for advances in AI than standard benchmarks.",
-      "zh": "",
+      "zh": "我通过视频通话联系到了他，谈论了他的一个新想法，即人工智能公司如何比较各自的进展并执行未来减缓发展步伐的承诺，以及为什么比以往任何时候都更迫切需要找到共同点。特别是，他认为实验室用来跟踪模型性能的专有测量方法（称为困惑度）是比标准基准更好的衡量人工智能进步的标准。",
       "para_uid": ""
     },
     {
       "index": 5,
       "en": "Pachocki thinks this year’s huge leaps forward in math are a sign of what’s to come in the development of AI itself. And he thinks we won’t see just an acceleration in pace, but big leaps in the way AI is built. And they could come in a matter of months.",
-      "zh": "",
+      "zh": "帕乔基认为，今年数学领域的巨大飞跃预示着人工智能本身的发展。他认为我们不仅会看到步伐的加快，还会看到人工智能构建方式的巨大飞跃。他们可能会在几个月内到来。",
       "para_uid": ""
     },
     {
       "index": 6,
       "en": "“Just earlier this year we were still having discussions about, like, can AI be a useful tool for a math grad student, right? It’s clearly gone way beyond that. And I think we’re going to see that in other domains,” Pachocki said. In particular, thanks to progress in recursive self-improvement (using AI to help build itself), he believes one of those domains will be deep learning.",
-      "zh": "",
+      "zh": "“就在今年早些时候，我们仍在讨论人工智能能否成为数学研究生的有用工具，对吗？显然远远超出了这个范围。我认为我们会在其他领域看到这一点，”帕乔基说。特别是，由于递归自我完善（使用人工智能帮助构建自身）方面取得的进展，他相信这些领域之一将是深度学习。",
       "para_uid": ""
     },
     {
       "index": 7,
       "en": "The heads of all the top US labs seem to agree that they need to engage the brakes. OpenAI CEO Sam Altman, Anthropic CEO Dario Amodei, Google DeepMind chairman and cofounder Demis Hassabis—even Elon Musk, CEO of SpaceXAI—have each made public statements that highlight the risks of faster development and support a slowdown. But it’s hard to translate that into action.",
-      "zh": "",
+      "zh": "美国所有顶级实验室的负责人似乎都同意他们需要踩刹车。 OpenAI 首席执行官 Sam Altman、Anthropic 首席执行官 Dario Amodei、Google DeepMind 董事长兼联合创始人 Demis Hassabis，甚至 SpaceXAI 首席执行官 Elon Musk 都发表了公开声明，强调更快发展的风险并支持放缓。但很难将其转化为行动。",
       "para_uid": ""
     },
     {
       "index": 8,
       "en": "“I do think there is an appreciation of the problem, and I think there is a genuine desire to slow down,” Pachocki said. “The challenge, from the perspective of any single company, of just slowing down is if you do so unilaterally, you kind of risk handing off control of the future of the development of this technology to whoever doesn’t choose to slow down.” Pachocki thinks that would concentrate power in an even smaller number of firms, or shift it overseas, which could be dangerous. (Of course, sitting on the sidelines would also tank a company’s value.)",
-      "zh": "",
+      "zh": "帕乔基说：“我确实认为人们已经意识到了这个问题，而且我认为人们确实希望放慢速度。” “从任何一家公司的角度来看，放慢速度的挑战在于，如果你单方面这样做，你就有可能将这项技术未来发展的控制权交给那些不选择放慢速度的人。”帕乔基认为，这会将权力集中在更少的公司中，或者将其转移到海外，这可能是危险的。 （当然，袖手旁观也会降低公司的价值。）",
       "para_uid": ""
     },
     {
       "index": 9,
       "en": "Pachocki is a crucial figure inside OpenAI, shaping the company’s long-term research goals. He was instrumental in developing so-called reasoning models, the technology that underpins almost all chatbots today. Now, like many of his peers, he wants to set hard, enforceable limits on progress.",
-      "zh": "",
+      "zh": "Pachocki 是 OpenAI 内部的关键人物，负责制定公司的长期研究目标。他在开发所谓的推理模型方面发挥了重要作用，该技术是当今几乎所有聊天机器人的基础。现在，像他的许多同行一样，他希望对进步设定严格的、可执行的限制。",
       "para_uid": ""
     },
     {
       "index": 10,
       "en": "“We must establish a stopping point,” he said, referring to a limit on how capable we should allow future models to get. “And that is a hard problem—a hard coordination problem—for the industry and, more importantly, internationally. But we’ll need to solve it.”",
-      "zh": "",
+      "zh": "“我们必须建立一个停止点，”他说，指的是我们应该允许未来模型获得多大能力的限制。 “对于整个行业，更重要的是，对于国际来说，这是一个难题，一个协调难题。但我们需要解决它。”",
       "para_uid": ""
     },
     {
       "index": 11,
       "en": "This is by now familiar stuff. And to many, it may still sound like science fiction. It’s also right to be skeptical of grave warnings from trillion-dollar companies. Comparing Anthropic’s CEO to the boy who cried wolf has become a meme. And, yes, claiming to have technology that’s so good it might be dangerous is good marketing spin. (Remember when OpenAI claimed back in 2019 that its turbocharged autocomplete GPT-2 was too dangerous to release?)",
-      "zh": "",
+      "zh": "这已经是熟悉的事情了。对许多人来说，这听起来可能仍然像科幻小说。对万亿美元公司发出的严重警告持怀疑态度也是正确的。将 Anthropic 的 CEO 比作“狼来了”的男孩已经成为一种流行文化。是的，声称拥有的技术非常好，但可能会带来危险，这是一种很好的营销策略。 （还记得 OpenAI 在 2019 年声称其涡轮增压自动完成 GPT-2 太危险而无法发布吗？）",
       "para_uid": ""
     },
     {
@@ -120,253 +120,253 @@
     {
       "index": 13,
       "en": "But the vibe has clearly shifted across the entire industry. Cool heads are more worried about runaway development than they used to be. The potential outcomes don’t have to be apocalyptic to be alarming. A straightforward hack of a hospital’s computers could cost lives.",
-      "zh": "",
+      "zh": "但整个行业的氛围明显发生了变化。冷静的头脑比以前更担心失控的发展。潜在的结果不一定是世界末日才会令人震惊。直接攻击医院的计算机可能会导致人员伤亡。",
       "para_uid": ""
     },
     {
       "index": 14,
       "en": "OpenAI has serious skin in the game. Since the last time Pachocki and I spoke, his firm had lost control of a swarm of agents, which broke their containment, accessed the public internet, and hacked into the computer systems of another company. The incident set alarm bells ringing around the world.",
-      "zh": "",
+      "zh": "OpenAI 在这场游戏中扮演着重要的角色。自从帕乔基和我上次交谈以来，他的公司已经失去了对一群特工的控制，这些特工突破了他们的遏制，访问了公共互联网，并侵入了另一家公司的计算机系统。这一事件给世界敲响了警钟。",
       "para_uid": ""
     },
     {
       "index": 15,
       "en": "The hack is also the subject of a new lawsuit filed by California’s attorney general, alleging that OpenAI misled and endangered the public by developing and testing technology without sufficient safeguards. Moving fast and breaking things is a very bad look for AI.",
-      "zh": "",
+      "zh": "这次黑客攻击也是加州总检察长提起的新诉讼的主题，指控 OpenAI 在没有足够保障措施的情况下开发和测试技术，从而误导并危害公众。对于人工智能来说，快速行动和破坏事物是非常糟糕的。",
       "para_uid": ""
     },
     {
       "index": 16,
       "en": "In the aftermath, OpenAI scrambled to get on top of its technology. It says it has since set up extensive monitoring systems designed to catch unwanted behaviors in its agents during development and testing, before they are fully deployed.",
-      "zh": "",
+      "zh": "此后，OpenAI 争相掌握其技术。该公司表示，此后已建立了广泛的监控系统，旨在在开发和测试期间以及完全部署之前捕获代理中的不良行为。",
       "para_uid": ""
     },
     {
       "index": 17,
       "en": "But even Pachocki admits this won’t be enough. He does not think companies should sit back and assume that progress on alignment—the challenge of making models do what you want and not what you don’t—is going to catch up with progress on training better and better models.",
-      "zh": "",
+      "zh": "但就连帕乔基也承认这还不够。他认为公司不应该袖手旁观，认为一致性方面的进展——让模型做你想做的事而不是做你不想做的事的挑战——将赶上训练越来越好的模型的进展。",
       "para_uid": ""
     },
     {
       "index": 18,
       "en": "“I don’t think that is the approach we should take,” he said. “I think the approach we need to take is to not train things that we cannot control.”",
-      "zh": "",
+      "zh": "“我认为这不是我们应该采取的方法，”他说。 “我认为我们需要采取的方法是不训练我们无法控制的事情。”",
       "para_uid": ""
     },
     {
       "index": 19,
       "en": "Two weeks ago, Pachocki published an essay in which he shared for the first time a key in-house measurement, called perplexity, that OpenAI says it has been using in private to track its progress since at least 2019, when it built GPT-2, a precursor to the far more powerful models that now drive ChatGPT. In a nutshell, perplexity scores how well an LLM predicts next tokens (words or parts of words) as it generates its output.",
-      "zh": "",
+      "zh": "两周前，Pachocki 发表了一篇文章，其中他首次分享了一种名为困惑度的关键内部测量方法，OpenAI 表示，至少自 2019 年以来，它一直在私下使用该测量方法来跟踪其进展，当时它构建了 GPT-2，这是现在驱动 ChatGPT 的更强大模型的先驱。简而言之，困惑度对法学硕士在生成输出时预测下一个标记（单词或单词的一部分）的程度进行评分。",
       "para_uid": ""
     },
     {
       "index": 20,
       "en": "Predicting the next token is the core mechanism that underpins everything today’s models can do, whether it’s role-playing romantic partners, writing term papers, or solving the Riemann hypothesis. Pachocki hopes that zooming in on a single metric, like perplexity, will give the industry a common point of comparison.",
-      "zh": "",
+      "zh": "预测下一个标记是支撑当今模型所能做的一切的核心机制，无论是角色扮演浪漫伴侣、撰写学期论文还是解决黎曼假设。帕乔基希望通过关注单一指标（例如困惑度），为行业提供一个共同的比较点。",
       "para_uid": ""
     },
     {
       "index": 21,
       "en": "According to OpenAI, sharing its perplexity scores—and thus revealing information about its rate of progress in the last few years—is a big deal. “This is the most important thing OpenAI has published in a while,” CEO Sam Altman posted on X.",
-      "zh": "",
+      "zh": "根据 OpenAI 的说法，分享其困惑度分数——从而揭示其过去几年的进展速度——是一件大事。 “这是 OpenAI 一段时间以来发布的最重要的内容，”首席执行官 Sam Altman 在 X 上发帖称。",
       "para_uid": ""
     },
     {
       "index": 22,
       "en": "“It’s quite commercially sensitive to be talking about,” Pachocki said. “But we thought it was necessary to do.”",
-      "zh": "",
+      "zh": "“谈论这个问题在商业上相当敏感，”帕乔基说。 “但我们认为有必要这样做。”",
       "para_uid": ""
     },
     {
       "index": 23,
       "en": "Pachocki wants perplexity scores (or something like it) out in the open because he doesn’t think there are yet good ways to compare models built by different companies. As a result, he thinks, current discussions about pacing and safety are too vague, with few concrete things to talk about. He thinks measurement like perplexity could help establish common ground.",
-      "zh": "",
+      "zh": "帕乔基希望将困惑度分数（或类似的东西）公开，因为他认为目前还没有好的方法来比较不同公司构建的模型。因此，他认为，目前关于配速和安全性的讨论过于模糊，几乎没有具体的事情可谈。他认为像困惑度这样的衡量标准可以帮助建立共同点。",
       "para_uid": ""
     },
     {
       "index": 24,
       "en": "Advances in AI are more typically characterized by leaps in its capabilities. Those capabilities are then assessed via a wide range of benchmarks, standard tests devised to check how well individual models perform at specific tasks such as coding or medical diagnosis.",
-      "zh": "",
+      "zh": "人工智能的进步更典型的特点是其能力的飞跃。然后通过一系列基准测试和标准测试来评估这些能力，这些基准测试旨在检查单个模型在编码或医疗诊断等特定任务中的表现如何。",
       "para_uid": ""
     },
     {
       "index": 25,
       "en": "But benchmarks are flawed: Results are open to interpretation, it can be hard to know exactly what is being measured, and they can be gamed, with model makers sometimes teaching to the test. Pachocki hopes focusing instead on something like perplexity will strip away a lot of those issues.",
-      "zh": "",
+      "zh": "但基准是有缺陷的：结果可以解释，很难确切地知道所测量的内容，而且它们可以被玩弄，模型制作者有时会根据测试进行教学。帕乔基希望将注意力集中在诸如困惑之类的事情上，这样可以消除很多这样的问题。",
       "para_uid": ""
     },
     {
       "index": 26,
       "en": "(A quick recap: LLMs go through two broad rounds of training. In what’s known as pretraining, a neural network is fed mind-blowing amounts of data. It’s here that a model soaks up vast quantities of information and learns to complete chunks of text one token at a time. But it can’t yet do much else. All the remarkable range of capabilities seen in modern chatbots must be coaxed out of a model in the second round, known as post-training.)",
-      "zh": "",
+      "zh": "（快速回顾一下：法学硕士要经历两轮广泛的训练。在所谓的预训练中，神经网络会被输入令人难以置信的大量数据。在这里，模型吸收大量信息并学习一次完成一个标记的文本块。但它还不能做更多其他事情。现代聊天机器人中看到的所有卓越功能都必须在第二轮（称为后训练）中从模型中诱出。）",
       "para_uid": ""
     },
     {
       "index": 27,
       "en": "Instead of measuring advances in the capabilities of post-trained models, perplexity measures advances in pretrained models, the engines that drive those capabilities. In other words, perplexity provides a way to compare the raw material from which different LLMs are built, or what Pachocki calls “the intelligence substrate.”",
-      "zh": "",
+      "zh": "困惑度不是衡量训练后模型能力的进步，而是衡量预训练模型（驱动这些能力的引擎）的进步。换句话说，困惑提供了一种比较不同法学硕士的原材料的方法，或者帕乔基所说的“智力基础”。",
       "para_uid": ""
     },
     {
       "index": 28,
       "en": "Once comparison is possible, the next step would be to establish a threshold that rival companies agree not to cross—at least not until work on alignment or other safeguards has caught up.",
-      "zh": "",
+      "zh": "一旦可以进行比较，下一步将是建立一个竞争对手公司同意不跨越的门槛——至少在协调工作或其他保障措施赶上之前不会跨越。",
       "para_uid": ""
     },
     {
       "index": 29,
       "en": "Pachocki admits that agreeing on a threshold will be tricky. “It's quite hard to reason about intelligence, because intelligence is fundamentally about being able to do things surprising and unexpected,” he said.",
-      "zh": "",
+      "zh": "帕乔基承认，就阈值达成一致会很棘手。 “很难对智力进行推理，因为智力从根本上来说就是能够做出令人惊讶和意想不到的事情，”他说。",
       "para_uid": ""
     },
     {
       "index": 30,
       "en": "And yet, if Pachocki and his peers are right about what they claim to see coming, picking that stopping point could be crucial.",
-      "zh": "",
+      "zh": "然而，如果帕乔基和他的同事们所声称的未来发展是正确的，那么选择停止点可能至关重要。",
       "para_uid": ""
     },
     {
       "index": 31,
       "en": "Pachocki is especially concerned about the onset of recursive self-improvement, where existing models help create future versions of themselves. “The fastest way, the most efficient way, to continue developing AI is going to be to give it control, to rely on it, to trust it,” he said.",
-      "zh": "",
+      "zh": "帕乔基特别关注递归自我改进的开始，即现有模型有助于创建自身的未来版本。 “继续开发人工智能的最快、最有效的方法就是给予它控制权、依赖它、信任它，”他说。",
       "para_uid": ""
     },
     {
       "index": 32,
       "en": "Recursive self-improvement is the hottest topic in Silicon Valley right now. OpenAI has stated that building a fully automated researcher—a technology that could help humans come up with better designs and algorithms for next-generation models—is its North Star. Anthropic has said a number of times that it is using Claude to help train future Claudes. And Google DeepMind CEO Koray Kavukcuoglu credits recursive self-improvement for recent bumps in the capabilities of its LLM Gemini.",
-      "zh": "",
+      "zh": "递归自我提升是目前硅谷最热门的话题。 OpenAI 表示，建立一个完全自动化的研究人员——一种可以帮助人类为下一代模型提出更好的设计和算法的技术——是它的北极星。 Anthropic曾多次表示，它正在利用克劳德来帮助训练未来的克劳德。谷歌 DeepMind 首席执行官 Koray Kavukcuoglu 将其 LLM Gemini 最近能力的提升归功于递归的自我完善。",
       "para_uid": ""
     },
     {
       "index": 33,
       "en": "“I think we have to seriously grapple with the possibility that over the next months we will see breakthroughs, especially on pretraining, where—you know—maybe the model doesn’t automate the entire development process but just produces a slew of big advancements that lead to dramatically faster progress on perplexity, on this core intelligence substrate,” Pachocki said.",
-      "zh": "",
+      "zh": "“我认为我们必须认真应对这样的可能性：在接下来的几个月里，我们将看到突破，尤其是在预训练方面，你知道，也许该模型并没有自动化整个开发过程，而只是产生了一系列重大进步，从而在这个核心智能基础上，在困惑方面取得了显着更快的进展，”帕乔基说。",
       "para_uid": ""
     },
     {
       "index": 34,
       "en": "It’s early days, and Pachocki acknowledges that progress in self-improvement won’t be as fast as it was in math, because AI still requires a lot of real-world experimentation. But he thinks the trend is clear. “It's still not doing top-level ideation or driving an actual research program, but it is actually helping to develop an idea into something that works, by providing suggestions that weren’t apparent to the human researcher. We're definitely seeing that.”",
-      "zh": "",
+      "zh": "现在还处于早期阶段，帕乔基承认自我完善的进展不会像数学那样快，因为人工智能仍然需要大量的现实世界实验。但他认为趋势很明显。 “它仍然没有进行顶级构思或推动实际的研究计划，但它实际上通过提供人类研究人员不明显的建议来帮助将想法发展为可行的东西。我们肯定看到了这一点。”",
       "para_uid": ""
     },
     {
       "index": 35,
       "en": "That’s all fine as long as people stay on top of what they are building, Pachocki said. The downside? “This could lead to essentially creating, you know—you could call it a species of machine that we just cannot compete with.”",
-      "zh": "",
+      "zh": "帕乔基说，只要人们能够掌控自己正在构建的东西，那就没问题。缺点是什么？ “这可能会导致本质上创造出一种我们无法与之竞争的机器。”",
       "para_uid": ""
     },
     {
       "index": 36,
       "en": "OpenAI knows that none of this matters if it does not get buy-in from rival companies.",
-      "zh": "",
+      "zh": "OpenAI 知道，如果没有竞争对手公司的支持，这一切都不重要。",
       "para_uid": ""
     },
     {
       "index": 37,
       "en": "In another essay, published soon after Pachocki’s, Altman and OpenAI president Greg Brockman make a plea for other labs to follow their lead: “Increasingly, we find ourselves making consequential safety decisions without knowing whether other labs are operating according to comparable standards,” they wrote. “For example, in September, we paused training and evaluation of our most capable models to undertake safety and security work, at a real competitive cost to OpenAI. That’s why shared standards are so important. We decided to publish our perplexity progress over time, despite its competitive sensitivity, as a concrete step to help establish a shared measure of AI progress.”",
-      "zh": "",
+      "zh": "在 Pachocki 发表后不久发表的另一篇文章中，Altman 和 OpenAI 总裁 Greg Brockman 呼吁其他实验室效仿他们的做法：“我们发现自己越来越多地在不知道其他实验室是否按照可比标准运行的情况下做出相应的安全决策，”他们写道。 “例如，在 9 月份，我们暂停了对我们最有能力的模型进行培训和评估，以承担安全和保障工作，这对 OpenAI 来说是真正有竞争力的成本。这就是为什么共享标准如此重要。我们决定随着时间的推移发布我们的困惑度进展，尽管其竞争敏感性，作为帮助建立人工智能进展的共享衡量标准的具体步骤。”",
       "para_uid": ""
     },
     {
       "index": 38,
       "en": "Initial responses to Pachocki’s proposal have been positive. Anthropic’s Amodei welcomed the move in yet another essay about pacing development, published last week: “We applaud the release of a perplexity-based measure by OpenAI as one step towards a capabilities yardstick,” he wrote.",
-      "zh": "",
+      "zh": "对帕乔基提议的初步反应是积极的。 Anthropic 的 Amodei 在上周发表的另一篇有关发展节奏的文章中对这一举措表示欢迎：“我们对 OpenAI 发布的基于困惑度的衡量标准表示赞赏，这是迈向能力衡量标准的一步，”他写道。",
       "para_uid": ""
     },
     {
       "index": 39,
       "en": "And then on December 4, three days after I spoke to Pachocki, Anthropic followed OpenAI’s lead and shared information about its own in-house perplexity scores. “Labs rarely share this kind of data, and Jakub’s article is a valuable contribution,” Anthropic cofounder and chief scientific officer Jared Kaplan wrote in a blog post responding to Pachocki’s proposal. “I’m eager to collaborate on shared measures for pacing.”",
-      "zh": "",
+      "zh": "然后在 12 月 4 日，也就是我与 Pachocki 交谈三天后，Anthropic 跟随 OpenAI 的脚步，分享了有关其内部困惑度分数的信息。 “实验室很少共享此类数据，而 Jakub 的文章是一项宝贵的贡献，”Anthropic 联合创始人兼首席科学官贾里德·卡普兰 (Jared Kaplan) 在回应 Pachocki 提议的博客文章中写道。 “我渴望在共同的节奏措施上进行合作。”",
       "para_uid": ""
     },
     {
       "index": 40,
       "en": "Kaplan agreed with Pachocki that perplexity scores have advantages over benchmarks. In particular, the metric could make it possible to track progress in future models even when those models have superhuman capabilities that are hard to measure in themselves. Perhaps those future models will simply ace the best benchmarks we have—or perhaps they will have capabilities we can’t test because we didn’t see them coming.",
-      "zh": "",
+      "zh": "卡普兰同意帕乔基的观点，即困惑度分数比基准有优势。特别是，即使这些模型具有难以衡量的超人能力，该指标也可以跟踪未来模型的进展。也许这些未来的模型将只是达到我们现有的最佳基准，或者它们可能具有我们无法测试的功能，因为我们没有预见到它们的到来。",
       "para_uid": ""
     },
     {
       "index": 41,
       "en": "But while Pachocki believes that perplexity is the clearest way we have to compare progress between companies, his counterpart at Anthropic is more hesitant.",
-      "zh": "",
+      "zh": "尽管帕乔基认为，困惑是我们比较公司之间进展的最清晰方式，但他在 Anthropic 的同行却更加犹豫不决。",
       "para_uid": ""
     },
     {
       "index": 42,
       "en": "As a single point of comparison, perplexity has three main drawbacks, Kaplan argued: It doesn’t correlate well with a model’s full range of capabilities; there are ways to game perplexity too (just like benchmarks); and setting a threshold rooted in pretraining will incentivize labs to boost post-training instead, which (Kaplan wrote) could be even more dangerous.",
-      "zh": "",
+      "zh": "卡普兰认为，作为单一比较点，困惑度具有三个主要缺点： 它与模型的全部功能没有很好的相关性；也有一些方法可以消除困惑（就像基准测试一样）；设定基于预训练的阈值将激励实验室加强训练后，这（卡普兰写道）可能会更加危险。",
       "para_uid": ""
     },
     {
       "index": 43,
       "en": "Anthropic favors comparing progress across several metrics at once, of which perplexity might be just one. There is still much to thrash out.",
-      "zh": "",
+      "zh": "人择倾向于同时比较多个指标的进展，而困惑可能只是其中之一。还有很多事情需要讨论。",
       "para_uid": ""
     },
     {
       "index": 44,
       "en": "Pachocki claims to be optimistic. “I do think it's a problem we can find solutions to,” he told me. But he is also worried that a kind of inertia—a wait-and-see attitude—has set in. “I think there is this false narrative that if we build the systems with just the right mindset, then we can kind of go arbitrarily far and we can create things that are aligned and serve our interests,” he said. “I think we shouldn’t resign ourselves to saying, ‘We better hope, whilst we hand over control to them, they’re going to treat us kindly.’”",
-      "zh": "",
+      "zh": "帕乔基声称自己很乐观。 “我确实认为这是一个我们可以找到解决方案的问题，”他告诉我。但他也担心一种惯性——一种观望态度——已经出现。“我认为有一种错误的说法，即如果我们以正确的心态构建系统，那么我们就可以任意走多远，我们就可以创造出符合我们利益的东西，”他说。 “我认为我们不应该说，‘我们最好希望，当我们将控制权交给他们时，他们会善待我们。’”",
       "para_uid": ""
     },
     {
       "index": 45,
       "en": "At the end of our call I was left with the feeling that Pachocki, like many researchers I’ve talked to about their fears, is strapped to a rocket he can’t get off.",
-      "zh": "",
+      "zh": "在我们的通话结束时，我有一种感觉，帕乔基就像我采访过的许多研究人员一样，被绑在一枚他无法起飞的火箭上。",
       "para_uid": ""
     },
     {
       "index": 46,
       "en": "But that’s too simple. After all, he helped build the rocket. And we’re all strapped in right with him.",
-      "zh": "",
+      "zh": "但这太简单了。毕竟，他帮助建造了火箭。我们都和他在一起。",
       "para_uid": ""
     },
     {
       "index": 47,
       "en": "“We were looking at it wrong”: The explosive claim that’s upended the AI world",
-      "zh": "",
+      "zh": "“我们的看法是错误的”：颠覆人工智能世界的爆炸性主张",
       "para_uid": ""
     },
     {
       "index": 48,
       "en": "An exclusive interview with Nick Cammarata, the researcher whose 26,000-word viral blog post has AI safety folks celebrating.",
-      "zh": "",
+      "zh": "对研究员尼克·卡马拉塔 (Nick Cammarata) 的独家采访，他的 26,000 字病毒博客文章让人工智能安全人士欢呼不已。",
       "para_uid": ""
     },
     {
       "index": 49,
       "en": "The agentic web is here",
-      "zh": "",
+      "zh": "代理网络就在这里",
       "para_uid": ""
     },
     {
       "index": 50,
       "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
-      "zh": "",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
       "para_uid": ""
     },
     {
       "index": 51,
       "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
-      "zh": "",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
       "para_uid": ""
     },
     {
       "index": 52,
       "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
-      "zh": "",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
       "para_uid": ""
     },
     {
       "index": 53,
       "en": "Get the latest updates from",
-      "zh": "",
+      "zh": "获取最新更新",
       "para_uid": ""
     },
     {
       "index": 54,
       "en": "Discover special offers, top stories, upcoming events, and more.",
-      "zh": "",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等等。",
       "para_uid": ""
     }
   ],

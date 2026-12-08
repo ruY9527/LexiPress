@@ -177,6 +177,7 @@ class DiscoveryItem:
     published_at: str = ""
     cover_image: str = ""
     content_html: str = ""
+    tags: list[str] = field(default_factory=list)
     extra: dict[str, Any] = field(default_factory=dict)
 
 

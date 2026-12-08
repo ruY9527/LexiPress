@@ -7,6 +7,7 @@
     python main.py --pipeline full         # 全自动：去重同步 → 采集 → 精选 → 解析 → 构建
     python main.py --crawl-only            # 仅采集入库（进入候选池）
     python main.py --build-only            # 仅基于 data/parsed/ 重建 dist/
+    python main.py --reparse-missing       # 用 LLM 批量补翻缺失译文/规则模式的已解析文章并重建
     python main.py --doctor                # 上线体检（配置/密钥/资产/dist/纯净性/Git/外刊源）
 
 可选参数：
@@ -267,6 +268,81 @@ def cmd_build(args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------------------
 
 
+async def cmd_reparse_missing(args: argparse.Namespace) -> int:
+    """补全所有缺失中文译文的已上线文章并自动重建静态站。
+
+    - 若已配置 LLM_API_KEY：使用 LLM 完整重解析（译文 + 生词 + 长难句 + 导读）。
+    - 若未配置 LLM_API_KEY：自动使用免密机器翻译（DeepL → Bing/Edge NMT → Google Free）补齐逐段译文。
+    """
+    from src.parser import ParseService, StudyParser
+
+    _banner("LexiPress · 补全缺失译文")
+    ensure_dirs()
+    settings = load_settings()
+    storage = Storage()
+    _sync(storage, backfill_index=args.backfill_index)
+
+    parser = StudyParser(settings, storage=storage)
+    use_llm = parser.llm_available
+
+    targets: list[str] = []
+    for entry in storage.load_index():
+        aid = str(entry.get("id") or "").strip()
+        if not aid:
+            continue
+        data = storage.load_parsed(aid)
+        if not data:
+            continue
+        paras = data.get("paragraphs") or []
+        has_missing_zh = any(
+            isinstance(p, dict)
+            and not StudyParser._is_non_translatable(str(p.get("en") or ""))
+            and not str(p.get("zh") or "").strip()
+            for p in paras
+        )
+        if has_missing_zh or (use_llm and data.get("parser_mode") != "llm"):
+            targets.append(aid)
+
+    if not targets:
+        print("  ✓ 所有已上线文章均已有本地中文译文，无需补翻。")
+        return 0
+
+    if args.limit:
+        targets = targets[: args.limit]
+    if use_llm:
+        print(f"  发现 {len(targets)} 篇待补全文章，使用 LLM（{settings.llm.model}）完整重解析…")
+    else:
+        print(f"  发现 {len(targets)} 篇缺译文章（未配置 LLM_API_KEY），使用免密机器翻译自动补齐…")
+
+    service = ParseService(storage=storage, parser=parser, settings=settings)
+    ok_count = 0
+    for aid in targets:
+        print(f"  ⚙ 补翻 {aid} …", end=" ", flush=True)
+        if use_llm:
+            outcome = await service.parse_by_id(aid, force_rule_only=False, publish=True)
+            if outcome.get("ok") and outcome.get("translated", 0) > 0:
+                ok_count += 1
+                print(f"OK（{outcome['mode']} · 译文 {outcome['translated']}/{outcome['total_paragraphs']} 段 · 生词 {outcome['vocab']}）")
+            else:
+                err = outcome.get("llm_error") or outcome.get("message") or f"降级为 {outcome.get('mode')}"
+                print(f"失败（{err}）")
+        else:
+            outcome = await service.backfill_translations_by_id(aid)
+            if outcome.get("ok"):
+                ok_count += 1
+                print(f"OK（{outcome['backend']} · 译文 {outcome['translated']}/{outcome['total_paragraphs']} 段）")
+            else:
+                print(f"失败（{outcome.get('message') or '翻译失败'}）")
+
+    if ok_count > 0:
+        print("\n▸ 重建静态站")
+        builder = SiteBuilder(storage=storage, settings=settings)
+        summary = builder.build(DIST_DIR)
+        print(f"  完成：{summary.article_count} 篇文章 / {summary.page_count} 个页面 · {summary.duration_sec}s")
+    print(f"\n  补翻完成：{ok_count}/{len(targets)} 篇成功。")
+    return 0 if ok_count == len(targets) else 1
+
+
 def cmd_doctor(args: argparse.Namespace) -> int:
     """上线体检：配置 / 密钥 / 资产一致性 / dist 产物 / 构建纯净性 / Git / 外刊源。"""
 
@@ -303,6 +379,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     mode.add_argument("--crawl-only", action="store_true", help="仅执行采集入库")
     mode.add_argument("--build-only", action="store_true", help="仅重建 dist/")
+    mode.add_argument("--reparse-missing", action="store_true", help="用 LLM 批量补翻缺失译文/规则模式的文章并重建")
     mode.add_argument("--doctor", action="store_true", help="上线体检（配置/密钥/资产/dist/Git/外刊源）")
 
     parser.add_argument("--limit", type=int, default=None, help="覆盖每日解析篇数")
@@ -339,6 +416,8 @@ def main(argv: list[str] | None = None) -> int:
             return asyncio.run(cmd_crawl(args))
         if args.build_only:
             return cmd_build(args)
+        if args.reparse_missing:
+            return asyncio.run(cmd_reparse_missing(args))
         if args.doctor:
             return cmd_doctor(args)
     except KeyboardInterrupt:

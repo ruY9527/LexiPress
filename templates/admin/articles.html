@@ -27,6 +27,19 @@
         <option value="{{ s.id }}">{{ s.name }}</option>
         {% endfor %}
       </select>
+      <select class="select" data-role="category-filter" aria-label="按领域筛选">
+        <option value="all">全部领域</option>
+        {% for c in categories %}
+        <option value="{{ c.id }}">{{ c.label_zh }}</option>
+        {% endfor %}
+      </select>
+      <select class="select" data-role="content-type-filter" aria-label="按体裁筛选">
+        <option value="all">全部体裁</option>
+        {% for t in content_types %}
+        <option value="{{ t.id }}">{{ t.label_zh }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn--sm" data-action="reclassify">🏷️ 补全分类</button>
       <select class="select" data-role="sort">
         <option value="score">按推荐分</option>
         <option value="published">按发布时间</option>
@@ -76,6 +89,7 @@
   <span>已选 <strong data-role="batch-count">0</strong> 篇</span>
   <button class="btn btn--sm" data-action="batch-shortlist">批量精选</button>
   <button class="btn btn--sm" data-action="batch-parse">批量解析</button>
+  <button class="btn btn--sm btn--primary" data-action="batch-publish">批量上线</button>
   <button class="btn btn--sm" data-action="batch-reject">批量淘汰</button>
   <button class="btn btn--sm" data-action="batch-clear">取消</button>
 </div>

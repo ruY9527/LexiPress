@@ -178,6 +178,9 @@ class RawArticle(BaseModel):
     error_message: str = ""
     summary_hint: str = ""
     tags: list[str] = Field(default_factory=list)
+    # v2.4 ArticleTaxonomyEngine：领域 / 体裁（旧数据默认空，由构建期兜底推导）
+    primary_category: str = ""
+    content_type: str = ""
 
     @property
     def body_text(self) -> str:
@@ -210,6 +213,8 @@ class VocabItem(BaseModel):
     meaning_zh: str = ""
     note: str = ""
     para_index: int = Field(default=0, ge=0)
+    # 考纲徽章（如 CET-6 / 考研 / IELTS）；旧 JSON 缺失时自动为空列表
+    exam_tags: list[str] = Field(default_factory=list)
 
     @field_validator("term")
     @classmethod
@@ -284,6 +289,8 @@ class ParsedArticle(BaseModel):
     original_url: str = ""
     cover_image: str = ""
     tags: list[str] = Field(default_factory=list)
+    primary_category: str = ""
+    content_type: str = ""
     difficulty: Difficulty = Difficulty.B2
     word_count: int = 0
     read_time_min: int = 0
@@ -352,6 +359,8 @@ class ArticleIndexEntry(BaseModel):
     word_count: int = 0
     read_time_min: int = 0
     tags: list[str] = Field(default_factory=list)
+    primary_category: str = ""
+    content_type: str = ""
     cover_image: str = ""
     vocab_count: int = 0
     parser_mode: str = "rule"

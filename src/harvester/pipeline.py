@@ -27,6 +27,7 @@ from ..models import (
     TriggerType,
 )
 from ..storage import Storage
+from ..taxonomy import classify_article
 from ..utils import (
     count_words,
     format_date_iso,
@@ -438,6 +439,18 @@ class HarvesterPipeline:
         if extracted.status != "fetched":
             score = round(max(0.0, score - 3.0), 2)
 
+        # 采集期零成本自动打标：RSS/Meta 原生标签 + URL/标题/正文关键词多信号融合
+        merged_tags = list(extracted.tags or []) + list(item.tags or [])
+        taxonomy = classify_article(
+            title=extracted.title or item.title,
+            url=canonical,
+            summary=item.summary,
+            paragraphs=paragraphs,
+            raw_tags=merged_tags,
+            source_category=src.category,
+            word_count=word_count,
+        )
+
         return RawArticle(
             url_hash=compute_url_hash(canonical),
             canonical_url=canonical,
@@ -455,6 +468,9 @@ class HarvesterPipeline:
             status=ArticleStatus(extracted.status),
             error_message=extracted.error_message,
             summary_hint=item.summary,
+            tags=list(taxonomy.tags),
+            primary_category=taxonomy.primary_category,
+            content_type=taxonomy.content_type,
         )
 
     # ------------------------------------------------------------------

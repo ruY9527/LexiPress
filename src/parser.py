@@ -19,10 +19,22 @@ from typing import Any, Callable, Iterable
 from .config import load_settings
 from .mastery import (
     build_known_words_prompt_block,
+    build_target_words_prompt_block,
     filter_known_vocab,
     in_article_known_words,
-    load_known_words,
+    in_article_target_words,
+    load_effective_known_words,
+    load_mastery_profile,
+    load_target_tier_words,
+    tag_word_exams,
+    _lemma_candidates as _lemma_candidates_word,
     _normalize as _normalize_word,
+)
+from .taxonomy import (
+    CATEGORY_IDS,
+    TYPE_IDS,
+    classify_article,
+    resolve_taxonomy,
 )
 from .models import (
     ArticleOverview,
@@ -141,6 +153,9 @@ STUDY_USER_TEMPLATE = """请对下面这篇英文外刊文章做精读提炼，�
 
 输出 JSON Schema（字段名必须完全一致，禁止额外包裹层）：
 {{
+  "primary_category": "从以下 10 个合法领域 ID 中选 1 个最贴合的：{category_ids}",
+  "content_type": "从以下 6 个体裁 ID 中选 1 个最贴合的：{type_ids}",
+  "tags": ["2~4 个规范化英文主题标签，如 AI, Infrastructure, Energy"],
   "overview": {{
     "summary_zh": "3 句话以内的中文核心导读",
     "takeaways": ["要点一", "要点二", "要点三"],
@@ -196,9 +211,10 @@ class LLMCallStats:
 class RuleOnlyParser:
     """无 LLM 时的规则降级解析器：产出合法、可发布的 ParsedArticle。"""
 
-    def __init__(self, settings=None, known_words: set[str] | None = None):
+    def __init__(self, settings=None, known_words: set[str] | None = None, target_tiers: list[str] | None = None):
         self.settings = settings or load_settings()
-        self.known_words = known_words if known_words is not None else load_known_words()
+        self.known_words = known_words if known_words is not None else load_effective_known_words()
+        self.target_tiers = list(target_tiers) if target_tiers is not None else list(load_mastery_profile().get("target_tiers") or [])
 
     def parse(self, raw: RawArticle, *, vocab_limit: int = 12, sentence_limit: int = 4) -> ParsedArticle:
         paragraphs = [ParagraphPair(index=i, en=p, zh="") for i, p in enumerate(raw.paragraphs)]
@@ -209,9 +225,16 @@ class RuleOnlyParser:
 
         vocab = self._build_vocab(raw.paragraphs, vocab_limit)
         sentences = self._build_sentences(raw.paragraphs, sentence_limit)
+        _tag_vocab_exams(vocab)
         _populate_vocab_context(vocab, raw.paragraphs)
         _locate_sentences(sentences, raw.paragraphs)
         overview = self._build_overview(raw, word_count, difficulty)
+        # 规则降级沿用采集期分类；缺字段时本地即时补齐（零成本）
+        if raw.primary_category and raw.content_type and raw.tags:
+            tax_cat, tax_type, tax_tags = raw.primary_category, raw.content_type, list(raw.tags)
+        else:
+            rule_taxonomy = resolve_taxonomy(raw, {})
+            tax_cat, tax_type, tax_tags = rule_taxonomy.primary_category, rule_taxonomy.content_type, list(rule_taxonomy.tags)
 
         return ParsedArticle(
             id=raw.id,
@@ -223,7 +246,9 @@ class RuleOnlyParser:
             published_at=raw.published_at,
             original_url=raw.canonical_url,
             cover_image=raw.cover_image,
-            tags=list(raw.tags) or self._derive_tags(raw),
+            tags=tax_tags,
+            primary_category=tax_cat,
+            content_type=tax_type,
             difficulty=difficulty,
             word_count=word_count,
             read_time_min=raw.read_time_min or read_time_minutes(word_count),
@@ -249,8 +274,8 @@ class RuleOnlyParser:
             for term in advanced_candidates(para, limit=6):
                 if term in used or len(items) >= limit:
                     continue
-                # i+1 过滤：熟词不进入生词表，但继续补位到 limit
-                if _normalize_word(term) in self.known_words:
+                # i+1 过滤：熟词（含常见词形）不进入生词表，但继续补位到 limit
+                if _lemma_candidates_word(term) & self.known_words:
                     continue
                 used.add(term)
                 items.append(
@@ -321,20 +346,23 @@ class StudyParser:
         self.settings = settings or load_settings()
         self.storage = storage
         self.known_words = self._load_known_words()
-        self.rule_parser = RuleOnlyParser(self.settings, known_words=self.known_words)
+        self.target_tiers = list(load_mastery_profile().get("target_tiers") or [])
+        self.rule_parser = RuleOnlyParser(self.settings, known_words=self.known_words, target_tiers=self.target_tiers)
         self.stats = LLMCallStats()
         self._client = client
         self._client_ready = client is not None
         self._current_article_id = ""
 
     def _load_known_words(self) -> set[str]:
-        return load_known_words()
+        return load_effective_known_words()
 
     def reload_known_words(self) -> set[str]:
-        """后台更新熟词表后调用，令下一次解析立刻生效。"""
+        """后台更新熟词表 / 分级配置后调用，令下一次解析立刻生效。"""
 
         self.known_words = self._load_known_words()
+        self.target_tiers = list(load_mastery_profile().get("target_tiers") or [])
         self.rule_parser.known_words = self.known_words
+        self.rule_parser.target_tiers = self.target_tiers
         return self.known_words
 
     # ------------------------------------------------------------------
@@ -345,19 +373,53 @@ class StudyParser:
     def llm_available(self) -> bool:
         return self.settings.llm.usable
 
+    async def _fill_missing_with_free_mt(self, paragraphs: list[ParagraphPair]) -> str:
+        """用免密机器翻译补齐空译文段落；断网时静默跳过，绝不抛出异常。"""
+        missing_indices = [
+            i for i, p in enumerate(paragraphs)
+            if not (p.zh or "").strip() and not self._is_non_translatable(p.en)
+        ]
+        if not missing_indices:
+            return ""
+        try:
+            from .translator import FreeTranslator
+
+            translator = FreeTranslator(proxy=self.settings.harvester.proxy)
+            res = await translator.translate_paragraphs([paragraphs[i].en for i in missing_indices])
+            for offset, global_idx in enumerate(missing_indices):
+                zh = res.translations[offset] if offset < len(res.translations) else ""
+                if zh:
+                    paragraphs[global_idx].zh = zh
+            return res.backend
+        except Exception:  # noqa: BLE001
+            return ""
+
     async def parse_article(self, raw: RawArticle, force_rule_only: bool = False) -> ParsedArticle:
-        """解析单篇；任何异常都回落到规则模式，绝不抛给调用方。"""
+        """解析单篇；无 LLM Key 或异常时自动降级规则模式 + 免密机器翻译补齐译文。"""
 
         self._current_article_id = raw.id
-        if force_rule_only or not self.llm_available:
+        if force_rule_only:
             return self.rule_parser.parse(raw)
 
+        if not self.llm_available:
+            fallback = self.rule_parser.parse(raw)
+            mt_backend = await self._fill_missing_with_free_mt(fallback.paragraphs)
+            if mt_backend:
+                setattr(fallback, "translation_backend", mt_backend)
+            return fallback
+
         try:
-            return await self._parse_with_llm(raw)
+            parsed = await self._parse_with_llm(raw)
+            # LLM 极少数漏翻段用免密翻译补齐，避免留下空白洞
+            await self._fill_missing_with_free_mt(parsed.paragraphs)
+            return parsed
         except Exception as exc:  # noqa: BLE001 - 降级兜底
             self.stats.failures += 1
             fallback = self.rule_parser.parse(raw)
             fallback.parser_mode = "rule"
+            mt_backend = await self._fill_missing_with_free_mt(fallback.paragraphs)
+            if mt_backend:
+                setattr(fallback, "translation_backend", mt_backend)
             # 把失败原因带出去，便于后台可见
             setattr(fallback, "llm_error", str(exc))
             return fallback
@@ -473,48 +535,102 @@ class StudyParser:
         except Exception:  # noqa: BLE001 - 记账失败绝不影响解析主流程
             return
 
+    @staticmethod
+    def _is_non_translatable(text: str) -> bool:
+        """纯空白或 trafilatura 遗留的纯 Markdown 图片行不需要送进翻译模型。"""
+        stripped = (text or "").strip()
+        if not stripped:
+            return True
+        return bool(re.fullmatch(r"!\[[^\]]*\]\([^)]+\)", stripped))
+
+    async def _translate_batch(self, batch_items: list[tuple[int, str]]) -> dict[int, str]:
+        """翻译一批 `(global_index, en)`，严格校验/修正 index，杜绝跨批覆盖。"""
+        if not batch_items:
+            return {}
+        payload = json.dumps(
+            [{"index": idx, "en": text} for idx, text in batch_items],
+            ensure_ascii=False,
+        )
+        user = TRANSLATE_USER_TEMPLATE.format(count=len(batch_items), payload=payload)
+        data = await self._chat_json(TRANSLATE_SYSTEM, user, task_type="parse_translate")
+        translations = data.get("translations") if isinstance(data, dict) else None
+        if not isinstance(translations, list):
+            return {}
+
+        expected = {idx for idx, _ in batch_items}
+        raw_pairs: list[tuple[int, str]] = []
+        for item in translations:
+            if not isinstance(item, dict):
+                continue
+            try:
+                idx = int(item.get("index"))
+            except (TypeError, ValueError):
+                continue
+            zh = str(item.get("zh") or "").strip()
+            if zh:
+                raw_pairs.append((idx, zh))
+
+        if not raw_pairs:
+            return {}
+
+        # 优先按全局 index 匹配（严格限定在 expected 内，绝不覆盖其它批次！）
+        direct = {idx: zh for idx, zh in raw_pairs if idx in expected}
+        if direct:
+            return direct
+
+        # 兜底：部分模型在后续批次会沿用示例里的 0..N-1 相对序号，自动映射回全局 index
+        if all(0 <= idx < len(batch_items) for idx, _ in raw_pairs):
+            return {batch_items[idx][0]: zh for idx, zh in raw_pairs}
+
+        # 最后兜底：若条数完全一致，按顺序一一对应
+        if len(raw_pairs) == len(batch_items):
+            return {batch_items[i][0]: raw_pairs[i][1] for i in range(len(batch_items))}
+        return {}
+
     async def _translate_paragraphs(self, paragraphs: Iterable[str]) -> list[str]:
-        """阶段 A：分批逐段翻译，按 index 回填。"""
+        """阶段 A：分批逐段翻译，跳过纯图片行，防 index 错位覆盖，并对漏翻/失败批次做拆批补翻。"""
 
         texts = [p for p in paragraphs]
         result = ["" for _ in texts]
         batch_size = max(1, self.settings.llm.translate_batch_size)
+        translatable = [(i, text) for i, text in enumerate(texts) if not self._is_non_translatable(text)]
 
-        for start in range(0, len(texts), batch_size):
-            batch = texts[start : start + batch_size]
-            payload = json.dumps(
-                [{"index": start + offset, "en": text} for offset, text in enumerate(batch)],
-                ensure_ascii=False,
-            )
-            user = TRANSLATE_USER_TEMPLATE.format(count=len(batch), payload=payload)
+        for start in range(0, len(translatable), batch_size):
+            batch = translatable[start : start + batch_size]
             try:
-                data = await self._chat_json(TRANSLATE_SYSTEM, user, task_type="parse_translate")
-                translations = data.get("translations") if isinstance(data, dict) else None
-                if not isinstance(translations, list):
-                    continue
-                for item in translations:
-                    if not isinstance(item, dict):
-                        continue
-                    try:
-                        idx = int(item.get("index"))
-                    except (TypeError, ValueError):
-                        continue
-                    zh = str(item.get("zh") or "").strip()
+                mapped = await self._translate_batch(batch)
+                for idx, zh in mapped.items():
                     if 0 <= idx < len(result) and zh:
                         result[idx] = zh
-            except Exception:  # noqa: BLE001 - 单批失败保留空译文，不影响其它批
-                continue
+            except Exception:  # noqa: BLE001 - 单批失败交由下方拆批补翻
+                pass
+
+            # 漏翻或整批失败时，拆小批次补翻一次，避免留下大片「暂无译文」空洞
+            missing = [(idx, text) for idx, text in batch if not result[idx]]
+            if missing and len(batch) > 1:
+                sub_size = max(1, min(3, len(missing) // 2 or 1))
+                for sub_start in range(0, len(missing), sub_size):
+                    sub_batch = missing[sub_start : sub_start + sub_size]
+                    try:
+                        sub_mapped = await self._translate_batch(sub_batch)
+                        for idx, zh in sub_mapped.items():
+                            if 0 <= idx < len(result) and zh:
+                                result[idx] = zh
+                    except Exception:  # noqa: BLE001
+                        continue
 
         return result
 
-    async def _extract_study(self, raw: RawArticle, difficulty: Difficulty) -> tuple[ArticleOverview, list[VocabItem], list[SentenceAnalysis]]:
-        """阶段 B：全篇导读 / 生词 / 长难句。"""
+    async def _extract_study(self, raw: RawArticle, difficulty: Difficulty) -> tuple[ArticleOverview, list[VocabItem], list[SentenceAnalysis], dict[str, Any]]:
+        """阶段 B：全篇导读 / 生词 / 长难句 + LLM 分类校准字段。"""
 
         llm = self.settings.llm
         body = self._truncate_body(raw.body_text, llm.max_input_words)
         user = STUDY_USER_TEMPLATE.format(
             title=raw.title,
             source=raw.source_name,
+            category_ids=", ".join(CATEGORY_IDS),
+            type_ids=", ".join(TYPE_IDS),
             difficulty=difficulty.value,
             body=body,
             vocab_min=llm.vocab_min,
@@ -525,6 +641,11 @@ class StudyParser:
         # i+1：只把本文真实出现的熟词注入 Prompt，最多 40 个
         known_hits = in_article_known_words(self.known_words, raw.paragraphs)
         user += build_known_words_prompt_block(known_hits)
+        # 目标考纲聚焦：优先提取目标级别词元，并在前台打徽章
+        if self.target_tiers:
+            target_hits = in_article_target_words(self.target_tiers, raw.paragraphs)
+            _targets, target_labels = load_target_tier_words()
+            user += build_target_words_prompt_block(target_hits, target_labels)
         data = await self._chat_json(STUDY_SYSTEM, user, task_type="parse_study")
         if not isinstance(data, dict):
             raise ValueError("阶段 B 返回结构不是 JSON 对象")
@@ -581,7 +702,12 @@ class StudyParser:
         if not vocab and not sentences:
             raise ValueError("阶段 B 未返回任何生词与长难句")
 
-        return overview, vocab, sentences
+        taxonomy_override = {
+            "primary_category": data.get("primary_category"),
+            "content_type": data.get("content_type"),
+            "tags": data.get("tags"),
+        }
+        return overview, vocab, sentences, taxonomy_override
 
     async def _parse_with_llm(self, raw: RawArticle) -> ParsedArticle:
         body = raw.body_text
@@ -590,7 +716,8 @@ class StudyParser:
         difficulty = Difficulty(level)
 
         translations = await self._translate_paragraphs(raw.paragraphs)
-        overview, vocab, sentences = await self._extract_study(raw, difficulty)
+        overview, vocab, sentences, taxonomy_override = await self._extract_study(raw, difficulty)
+        taxonomy = resolve_taxonomy(raw, taxonomy_override)
 
         # 校正 para_index：确保 term 真的在该段出现
         vocab = self._fix_para_index(vocab, raw.paragraphs)
@@ -598,6 +725,7 @@ class StudyParser:
         vocab = [v for v in vocab if _term_exists(v.term, body, v.surface)] or vocab
         # i+1 确定性兜底：模型即便被提示仍挑了熟词，这里也一律剔除
         vocab = filter_known_vocab(vocab, self.known_words)
+        _tag_vocab_exams(vocab)
         for idx, item in enumerate(vocab, start=1):
             item.id = f"v{idx}"
         _populate_vocab_context(vocab, raw.paragraphs)
@@ -618,7 +746,9 @@ class StudyParser:
             published_at=raw.published_at,
             original_url=raw.canonical_url,
             cover_image=raw.cover_image,
-            tags=list(raw.tags),
+            tags=list(taxonomy.tags),
+            primary_category=taxonomy.primary_category,
+            content_type=taxonomy.content_type,
             difficulty=difficulty,
             word_count=word_count,
             read_time_min=raw.read_time_min or read_time_minutes(word_count),
@@ -693,6 +823,14 @@ _SUFFIX_POS = (
     ("ate", "v."),
     ("ly", "adv."),
 )
+
+
+def _tag_vocab_exams(vocab: list[VocabItem]) -> None:
+    """为生词条目补齐考纲徽章（幂等，已带徽章的条目不覆盖）。"""
+
+    for item in vocab:
+        if not item.exam_tags:
+            item.exam_tags = tag_word_exams(item.term)
 
 
 def _guess_pos(term: str) -> str:
@@ -792,11 +930,15 @@ class ParseService:
             return {"ok": False, "message": "该文章没有正文段落，无法解析"}
 
         parsed = await self.parser.parse_article(raw, force_rule_only=force_rule_only)
-        path = self.storage.export_parsed_article(parsed)
+        # 若文章已在 index.json 上线，重解析后默认保持上线状态，不意外下线
+        already_published = any(e.get("id") == article_id for e in self.storage.load_index())
+        effective_publish = bool(publish or already_published)
+        # publish=False → 只写 parsed，不提前进入 index.json（上线真理源）
+        path = self.storage.export_parsed_article(parsed, update_index=effective_publish)
         self.storage.set_parsed_path(
             article_id,
             str(path),
-            status="published" if publish else "parsed",
+            status="published" if effective_publish else "parsed",
         )
         return {
             "ok": True,
@@ -806,6 +948,34 @@ class ParseService:
             "vocab": len(parsed.vocab),
             "sentences": len(parsed.sentences),
             "translated": sum(1 for p in parsed.paragraphs if p.zh),
+            "total_paragraphs": len(parsed.paragraphs),
+            "llm_error": getattr(parsed, "llm_error", ""),
+        }
+
+    async def backfill_translations_by_id(self, article_id: str) -> dict[str, Any]:
+        """仅补齐已解析文章中缺失的段落中文译文（无 LLM_API_KEY 时走免密机器翻译）。"""
+        data = self.storage.load_parsed(article_id)
+        if not data:
+            return {"ok": False, "message": f"文章 {article_id} 尚未解析"}
+        parsed = ParsedArticle.model_validate(data)
+        before = sum(1 for p in parsed.paragraphs if (p.zh or "").strip())
+        backend = await self.parser._fill_missing_with_free_mt(parsed.paragraphs)
+        after = sum(1 for p in parsed.paragraphs if (p.zh or "").strip())
+        total_translatable = sum(
+            1 for p in parsed.paragraphs if not StudyParser._is_non_translatable(p.en)
+        )
+        if after > before:
+            already_published = any(e.get("id") == article_id for e in self.storage.load_index())
+            self.storage.export_parsed_article(parsed, update_index=already_published)
+        return {
+            "ok": after > 0 or total_translatable == 0,
+            "id": parsed.id,
+            "mode": parsed.parser_mode,
+            "backend": backend or "none",
+            "added": after - before,
+            "translated": after,
+            "total_paragraphs": total_translatable,
+            "message": "" if (after > 0 or total_translatable == 0) else "免密翻译引擎暂不可达，请检查网络或代理设置",
         }
 
     async def parse_many(self, article_ids: list[str], force_rule_only: bool = False, publish: bool = False) -> dict[str, Any]:

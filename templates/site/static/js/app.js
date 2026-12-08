@@ -277,15 +277,18 @@
     var vocabEl = document.querySelector('[data-role="stat-vocab"]');
     if (vocabEl) vocabEl.textContent = String(stats.vocabCount);
 
+    var homeItems = Array.prototype.slice.call(document.querySelectorAll('[data-role="hero"][data-article-id], .card[data-article-id]'));
+    var homeTotal = homeItems.length;
+    var homeRead = stats.readCount;
+    if (homeTotal > 0) {
+      homeRead = homeItems.filter(function (el) { return isRead(el.getAttribute('data-article-id')); }).length;
+    }
     var readCount = document.querySelector('[data-role="read-count"]');
-    if (readCount) readCount.textContent = String(stats.readCount);
+    if (readCount) readCount.textContent = String(homeRead);
     var fill = document.querySelector('[data-role="read-fill"]');
-    if (fill) {
-      var total = document.querySelectorAll('.card[data-article-id]').length;
-      if (total > 0) {
-        var pct = Math.min(100, (stats.readCount / total) * 100);
-        fill.style.width = pct + '%';
-      }
+    if (fill && homeTotal > 0) {
+      var pct = Math.min(100, (homeRead / homeTotal) * 100);
+      fill.style.width = pct + '%';
     }
     renderVocabList();
     updateDueCount();
@@ -622,17 +625,21 @@
   }
 
   /* ----------------------------------------------------------------------
-     首页：筛选 + 已读标记 + 渐进加载（v2.2）
+     首页：筛选 + Hero 联动 + 已读标记 + 自适应列数 + 渐进加载
      ---------------------------------------------------------------------- */
   function initHome() {
     var grid = document.querySelector('[data-role="grid"]');
     if (!grid) return;
-    var filters = { source: 'all', level: 'all', state: 'all' };
+    var hero = document.querySelector('[data-role="hero"][data-article-id]');
+    var filters = { source: 'all', category: 'all', level: 'all', state: 'all' };
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.card[data-article-id]'));
     var pageSize = parseInt(grid.getAttribute('data-page-size') || '0', 10) || cards.length || 1;
     var loadBtn = document.querySelector('[data-action="load-more"]');
     var loadCount = document.querySelector('[data-role="load-more-count"]');
     var loadBar = document.querySelector('[data-role="load-more-bar"]');
+    var filterSummary = document.querySelector('[data-role="filter-summary"]');
+    var filterReset = document.querySelector('[data-role="filter-reset"]');
+    var totalAll = cards.length + (hero ? 1 : 0);
 
     // 渐进加载：初始只展开 pageSize 张，其余进入 is-deferred（display:none）
     var revealed = pageSize;
@@ -641,16 +648,39 @@
       card.classList.toggle('is-deferred', index >= revealed);
     });
 
-    function matches(card) {
-      if (filters.source !== 'all' && card.getAttribute('data-source') !== filters.source) return false;
-      if (filters.level !== 'all' && card.getAttribute('data-level') !== filters.level) return false;
-      var read = card.getAttribute('data-read') === '1';
+    function hasActiveFilter() {
+      return filters.source !== 'all' || filters.category !== 'all' || filters.level !== 'all' || filters.state !== 'all';
+    }
+
+    function syncReadStates() {
+      if (hero) {
+        var heroRead = isRead(hero.getAttribute('data-article-id'));
+        hero.setAttribute('data-read', heroRead ? '1' : '0');
+        hero.classList.toggle('is-read', heroRead);
+        var heroBadge = hero.querySelector('[data-role="hero-read-badge"]');
+        if (heroBadge) heroBadge.hidden = !heroRead;
+      }
+      cards.forEach(function (card) {
+        var read = isRead(card.getAttribute('data-article-id'));
+        card.setAttribute('data-read', read ? '1' : '0');
+        card.classList.toggle('is-read', read);
+        var dot = card.querySelector('[data-role="read-dot"]');
+        if (dot) dot.setAttribute('title', read ? '已精读' : '未读');
+      });
+    }
+
+    function matches(el) {
+      if (!el) return false;
+      if (filters.source !== 'all' && el.getAttribute('data-source') !== filters.source) return false;
+      if (filters.category !== 'all' && el.getAttribute('data-category') !== filters.category) return false;
+      if (filters.level !== 'all' && el.getAttribute('data-level') !== filters.level) return false;
+      var read = el.getAttribute('data-read') === '1';
       if (filters.state === 'read' && !read) return false;
       if (filters.state === 'unread' && read) return false;
       return true;
     }
 
-    function syncLoadBar(visible) {
+    function syncLoadBar(visibleCards) {
       if (!loadBtn) return;
       var hiddenMatched = 0;
       cards.forEach(function (card, index) {
@@ -660,25 +690,47 @@
       var show = hiddenMatched > 0;
       if (loadBar) loadBar.hidden = !show;
       loadBtn.hidden = !show;
-      if (!show && visible === 0) {
-        // 无匹配且无可展开：保持按钮隐藏，交给 empty-state 提示
+      if (!show && visibleCards === 0) {
         loadBtn.hidden = true;
       }
     }
 
     function applyFilters() {
-      var visible = 0;
+      syncReadStates();
+      var active = hasActiveFilter();
+      var heroVisible = false;
+      if (hero) {
+        heroVisible = !active || matches(hero);
+        hero.classList.toggle('is-hidden', !heroVisible);
+      }
+
+      var visibleCards = 0;
+      var totalMatchedCards = 0;
       cards.forEach(function (card, index) {
         var ok = matches(card);
+        if (ok) totalMatchedCards++;
         var inReveal = index < revealed;
         card.classList.toggle('is-hidden', !ok);
         card.classList.toggle('is-deferred', !inReveal);
-        if (ok && inReveal) visible++;
+        if (ok && inReveal) visibleCards++;
       });
+
+      grid.setAttribute('data-visible-count', String(visibleCards));
+      var totalMatched = totalMatchedCards + (heroVisible ? 1 : 0);
+      var totalVisible = visibleCards + (heroVisible ? 1 : 0);
+
       var empty = document.querySelector('[data-role="empty-state"]');
-      if (empty) empty.hidden = visible > 0;
-      syncLoadBar(visible);
-      return visible;
+      if (empty) empty.hidden = totalVisible > 0;
+
+      if (filterSummary) {
+        filterSummary.textContent = active
+          ? '匹配 ' + totalMatched + ' / ' + totalAll + ' 篇'
+          : '共 ' + totalAll + ' 篇';
+      }
+      if (filterReset) filterReset.hidden = !active;
+
+      syncLoadBar(visibleCards);
+      return totalVisible;
     }
 
     // 筛选后若当前页全被过滤掉，自动再展开一批，避免“筛选后一片空白”
@@ -693,9 +745,10 @@
 
     if (loadBtn) {
       loadBtn.addEventListener('click', function () {
+        var prevRevealed = revealed;
         revealed = Math.min(cards.length, revealed + pageSize);
         applyFilters();
-        var next = cards[revealed - pageSize];
+        var next = cards[prevRevealed];
         if (next && next.scrollIntoView) next.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
     }
@@ -712,22 +765,13 @@
     });
 
     window.lexipressResetFilters = function () {
-      filters = { source: 'all', level: 'all', state: 'all' };
+      filters = { source: 'all', category: 'all', level: 'all', state: 'all' };
       document.querySelectorAll('.pill[data-filter]').forEach(function (btn) {
         btn.classList.toggle('is-active', btn.getAttribute('data-value') === 'all');
       });
       revealed = pageSize;
       applyFilters();
     };
-
-    // 已读注入
-    cards.forEach(function (card) {
-      var id = card.getAttribute('data-article-id');
-      if (isRead(id)) {
-        card.setAttribute('data-read', '1');
-        card.classList.add('is-read');
-      }
-    });
 
     // 已读状态变化时（同页其他脚本写入）重新分流
     window.lexipressRefreshHome = applyFilters;

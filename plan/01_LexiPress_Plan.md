@@ -12,6 +12,8 @@
 > 9. [11_V2_2_Delivery_Report.md](./11_V2_2_Delivery_Report.md) — v2.2 交付与验收报告
 > 10. [12_2026-12-08_V2_2_Bugfix_Audit.md](./12_2026-12-08_V2_2_Bugfix_Audit.md) — 2026-12-08 v2.2 深度 Bug 审计与修复规范（8 项 P0~P2 缺陷清单）
 > 11. [13_2026-12-08_Startup_Scripts_Spec.md](./13_2026-12-08_Startup_Scripts_Spec.md) — 2026-12-08 Windows 一键启停、前后台双模托管与交互式运维脚本规范
+> 12. [14_2026-12-08_Admin_Publish_And_Tiered_Mastery_Spec.md](./14_2026-12-08_Admin_Publish_And_Tiered_Mastery_Spec.md) — 2026-12-08 发布中心可视化升级、候选池直发与 7 级考纲熟词表规范
+> 13. [15_2026-12-08_Article_Taxonomy_And_Labeling_Spec.md](./15_2026-12-08_Article_Taxonomy_And_Labeling_Spec.md) — 2026-12-08 文章多维分类与自动标签体系规范（10 大领域 + 6 大体裁 + 自动打标）
 
 ## 1. 项目概述
 

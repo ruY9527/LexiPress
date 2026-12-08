@@ -1,65 +1,114 @@
 {% extends "base.html" %}
 
-{% block title %}熟词表管理 · LexiPress Admin{% endblock %}
-{% block page_title %}熟词表管理{% endblock %}
-{% block page_sub %}Adaptive Mastery Filter{% endblock %}
+{% block title %}分级熟词库 · LexiPress Admin{% endblock %}
+{% block page_title %}分级熟词库{% endblock %}
+{% block page_sub %}Tiered Mastery Engine{% endblock %}
 
 {% block content %}
+{# ---------------- 生效熟词总览 ---------------- #}
 <section class="card" style="margin-bottom:16px;">
   <div class="card__head">
-    <h2 class="card__title">已掌握熟词表（i+1 过滤）</h2>
-    <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">
-      共 <strong data-role="mastery-count">{{ word_count }}</strong> 词 ·
-      {{ '已写入 ' if known_words_exists else '尚未创建 ' }}<code>{{ known_words_path }}</code>
-    </span>
+    <h2 class="card__title">当前生效熟词总览</h2>
+    <button class="btn btn--sm" data-action="mastery-reload">刷新配置</button>
   </div>
   <div class="card__body">
-    <p style="font-size:0.82rem;line-height:1.7;color:var(--text-secondary);margin:0 0 14px;">
-      LLM 精读时会先读这张表：表内已掌握的词不再选入生词区，prompt 里只会注入本文实际出现的熟词（最多 40 个）。
-      规则解析器也会跳过这些词，保证 i+1 选词。可从 VocabAtlas 备份 JSON 自动提取 srs_level ≥ 阈值 的词。
+    <div class="diag-grid">
+      <div class="diag-cell"><span class="diag-cell__label">生效熟词总计</span><span class="diag-cell__value" data-role="overview-total">—</span></div>
+      <div class="diag-cell"><span class="diag-cell__label">预设分级</span><span class="diag-cell__value" data-role="overview-preset">—</span></div>
+      <div class="diag-cell"><span class="diag-cell__label">个人熟词</span><span class="diag-cell__value" data-role="overview-custom">—</span></div>
+      <div class="diag-cell"><span class="diag-cell__label">豁免词</span><span class="diag-cell__value" data-role="overview-pinned">—</span></div>
+    </div>
+    <p style="margin:12px 0 0;font-size:0.76rem;line-height:1.7;color:var(--text-muted);">
+      生效熟词 = （已勾选预设分级 ∪ 个人熟词）− 豁免词。解析时只会把本文真实出现的熟词注入 Prompt；
+      若出现罕见熟词僻义，仍可选入并标注 <code>【熟词僻义】</code>。
     </p>
+  </div>
+</section>
 
+{# ---------------- 7 级考纲卡片 ---------------- #}
+<section class="card" style="margin-bottom:16px;">
+  <div class="card__head">
+    <h2 class="card__title">七级考纲词包</h2>
+    <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">开关即时保存 · 文件热读取</span>
+  </div>
+  <div class="card__body">
+    <div class="mastery-grid" data-role="tier-grid"><div class="empty">读取中…</div></div>
+  </div>
+</section>
+
+{# ---------------- 查词 ---------------- #}
+<section class="card" style="margin-bottom:16px;">
+  <div class="card__head">
+    <h2 class="card__title">查词与豁免管理</h2>
+  </div>
+  <div class="card__body">
+    <div class="row row--tight">
+      <input class="input input--grow" data-role="lookup-word" placeholder="输入英文单词，例如 abandon" style="max-width:420px;">
+      <button class="btn btn--sm btn--primary" data-action="lookup">🔍 查询</button>
+    </div>
+    <div data-role="lookup-result" style="margin-top:14px;font-size:0.8rem;color:var(--text-secondary);line-height:1.8;">
+      <span class="empty">输入单词后显示所属考纲、当前状态与豁免操作。</span>
+    </div>
+  </div>
+</section>
+
+{# ---------------- 分类浏览器 ---------------- #}
+<section class="card" style="margin-bottom:16px;">
+  <div class="card__head">
+    <h2 class="card__title">分类词库浏览器</h2>
+    <span class="mono" data-role="browser-total" style="font-size:0.72rem;color:var(--text-muted);">—</span>
+  </div>
+  <div class="card__body">
+    <div class="tabs" data-role="browser-tabs" style="margin-bottom:12px;flex-wrap:wrap;"></div>
     <div class="row row--tight" style="margin-bottom:12px;">
-      <button class="btn btn--sm" data-action="mastery-reload">刷新</button>
-      <button class="btn btn--sm btn--ghost" data-action="mastery-download">下载 .txt</button>
+      <input class="input input--grow" data-role="tier-q" placeholder="筛选当前词包…" style="max-width:320px;">
+      <span class="spacer"></span>
+      <button class="btn btn--sm" data-action="tier-prev">上一页</button>
+      <span class="mono" data-role="tier-page" style="font-size:0.74rem;color:var(--text-muted);">—</span>
+      <button class="btn btn--sm" data-action="tier-next">下一页</button>
+    </div>
+    <div class="row row--tight" style="flex-wrap:wrap;gap:6px;" data-role="tier-words"><div class="empty">读取中…</div></div>
+  </div>
+</section>
+
+{# ---------------- 导入 / 导出 ---------------- #}
+<section class="card">
+  <div class="card__head">
+    <h2 class="card__title">导入与导出</h2>
+    <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">共 <strong data-role="mastery-count">{{ word_count }}</strong> 个个人熟词</span>
+  </div>
+  <div class="card__body">
+    <p style="font-size:0.8rem;line-height:1.7;color:var(--text-secondary);margin:0 0 14px;">
+      可直接替换 <code>data/wordlists/&lt;tier_id&gt;.txt</code> 导入完整词表（代码自动热读取），也可在下方粘贴或上传。
+    </p>
+    <div class="row row--tight" style="margin-bottom:12px;flex-wrap:wrap;">
+      <select class="select" data-role="mastery-target" style="max-width:200px;">
+        <option value="custom">个人熟词（默认）</option>
+      </select>
+      <select class="select" data-role="mastery-mode" style="max-width:180px;">
+        <option value="merge" selected>合并进既有词表</option>
+        <option value="replace">覆盖整张词表</option>
+      </select>
       <select class="select" data-role="mastery-min-srs" style="max-width:200px;">
         <option value="3">VocabAtlas 阈值：srs ≥ 3</option>
         <option value="4" selected>VocabAtlas 阈值：srs ≥ 4（默认）</option>
         <option value="5">VocabAtlas 阈值：srs ≥ 5</option>
         <option value="6">VocabAtlas 阈值：srs ≥ 6</option>
       </select>
-      <select class="select" data-role="mastery-mode" style="max-width:180px;">
-        <option value="merge" selected>合并进既有表</option>
-        <option value="replace">覆盖整张表</option>
-      </select>
+      <button class="btn btn--sm btn--ghost" data-action="mastery-download">下载当前词表 .txt</button>
     </div>
-
     <label class="mono" style="display:block;font-size:0.72rem;color:var(--text-muted);margin-bottom:6px;">① 粘贴词表（换行 / 空格 / 逗号分隔均可）</label>
     <textarea class="input" data-role="mastery-text" rows="5" style="width:100%;font-family:var(--mono);font-size:0.78rem;resize:vertical;" placeholder="attention&#10;infrastructure&#10;deliberate"></textarea>
-
-    <label class="mono" style="display:block;font-size:0.72rem;color:var(--text-muted);margin:14px 0 6px;">② 或上传 VocabAtlas 备份 JSON</label>
+    <label class="mono" style="display:block;font-size:0.72rem;color:var(--text-muted);margin:14px 0 6px;">② 或上传 VocabAtlas 备份 JSON（仅个人熟词）</label>
     <div class="row row--tight">
       <input class="input input--grow" type="file" accept=".json,application/json" data-role="mastery-file">
-      <button class="btn btn--primary" data-action="mastery-save">保存到熟词表</button>
+      <button class="btn btn--primary" data-action="mastery-save">保存到所选词表</button>
+    </div>
+    <div class="row row--tight" style="flex-wrap:wrap;gap:6px;margin-top:14px;" data-role="mastery-words">
+      {% for word in words %}<span class="badge">{{ word }}</span>{% endfor %}
+      {% if not words %}<div class="empty" style="padding:8px 0;">个人熟词表还是空的。</div>{% endif %}
     </div>
     <div class="mono" data-role="mastery-status" style="margin-top:12px;font-size:0.75rem;color:var(--text-muted);"></div>
-  </div>
-</section>
-
-<section class="card">
-  <div class="card__head">
-    <h2 class="card__title">当前词表</h2>
-    <span class="mono" style="font-size:0.72rem;color:var(--text-muted);">按字母序 · 仅小写词元</span>
-  </div>
-  <div class="card__body">
-    <div class="row row--tight" style="flex-wrap:wrap;gap:6px;" data-role="mastery-words">
-      {% for word in words %}
-      <span class="badge">{{ word }}</span>
-      {% endfor %}
-      {% if not words %}
-      <div class="empty" style="padding:18px 0;">熟词表还是空的。可以先在前台抽屉里点「导出已掌握熟词表」，或在这里粘贴词表。</div>
-      {% endif %}
-    </div>
   </div>
 </section>
 {% endblock %}

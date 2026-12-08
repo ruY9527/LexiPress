@@ -8,13 +8,14 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime
 from typing import Any
 
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
-from ..config import ADMIN_TEMPLATES_DIR, DIST_DIR, load_feeds, load_settings
+from ..config import ADMIN_TEMPLATES_DIR, DIST_DIR, INDEX_FILE, load_feeds, load_settings
 from ..storage import STATUS_LABELS, Storage
 from .tasks import TASKS
 
@@ -136,7 +137,19 @@ async def mastery_page(request: Request) -> HTMLResponse:
 async def articles_page(request: Request) -> HTMLResponse:
     storage = Storage()
     sources = [s.model_dump() for s in storage.list_source_health()]
-    return _render(request, "articles.html", _context(request, "articles", sources=sources))
+    from ..taxonomy import CONTENT_TYPES, PRIMARY_CATEGORIES
+
+    return _render(
+        request,
+        "articles.html",
+        _context(
+            request,
+            "articles",
+            sources=sources,
+            categories=PRIMARY_CATEGORIES,
+            content_types=CONTENT_TYPES,
+        ),
+    )
 
 
 @router.get("/sources", response_class=HTMLResponse)
@@ -152,6 +165,36 @@ async def logs_page(request: Request) -> HTMLResponse:
     return _render(request, "logs.html", _context(request, "logs"))
 
 
+def _format_parsed_time(value: str, path: Any = None) -> str:
+    """解析时间格式化；缺省回退到文件修改时间。"""
+
+    if value:
+        text = str(value).replace("Z", "+00:00")
+        try:
+            stamp = datetime.fromisoformat(text)
+            return stamp.strftime("%Y-%m-%d %H:%M")
+        except (ValueError, TypeError):
+            pass
+    try:
+        if path and path.exists():
+            return datetime.fromtimestamp(path.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
+    except OSError:
+        pass
+    return ""
+
+
+def _dist_index_stale() -> bool:
+    """`index.json` 是否比 `dist/index.html` 更新（或尚未构建）。"""
+
+    built = DIST_DIR / "index.html"
+    if not built.exists():
+        return INDEX_FILE.exists()
+    try:
+        return INDEX_FILE.stat().st_mtime > built.stat().st_mtime
+    except OSError:
+        return False
+
+
 @router.get("/publish", response_class=HTMLResponse)
 async def publish_page(request: Request) -> HTMLResponse:
     storage = Storage()
@@ -159,24 +202,49 @@ async def publish_page(request: Request) -> HTMLResponse:
     parsed_articles = storage.iter_parsed_articles()
 
     published_ids = {e.get("id") for e in index_entries}
-    rows = []
+    rows: list[dict[str, Any]] = []
     for article in parsed_articles:
+        parsed_path = storage.parsed_path_for(article.id)
+        dist_page = DIST_DIR / "articles" / article.id / "index.html"
+        in_dist = False
+        try:
+            in_dist = dist_page.exists() and dist_page.stat().st_mtime >= parsed_path.stat().st_mtime
+        except OSError:
+            in_dist = False
+        paragraphs = list(article.paragraphs)
         rows.append(
             {
                 "id": article.id,
                 "title": article.title,
                 "source": article.source,
                 "published_at": article.published_at,
+                "parsed_at": _format_parsed_time(article.parsed_at, parsed_path),
                 "word_count": article.word_count,
                 "difficulty": article.difficulty.value,
                 "vocab_count": len(article.vocab),
+                "sentence_count": len(article.sentences),
+                "translated_count": sum(1 for p in paragraphs if p.zh.strip()),
+                "paragraph_count": len(paragraphs),
+                "has_overview": bool(article.overview.summary_zh.strip()),
+                "has_audio": bool(article.audio_url),
                 "parser_mode": article.parser_mode,
                 "online": article.id in published_ids,
+                "in_dist": in_dist,
             }
         )
-    rows.sort(key=lambda r: r["published_at"] or "", reverse=True)
+    rows.sort(key=lambda r: r["parsed_at"] or r["published_at"] or "", reverse=True)
     parsed_ids = {r["id"] for r in rows}
     unstaged = [e for e in index_entries if e.get("id") not in parsed_ids]
+
+    stats = {
+        "total_parsed": len(rows),
+        "online_count": sum(1 for r in rows if r["online"]),
+        "pending_online_count": sum(1 for r in rows if not r["online"]),
+        "rule_mode_count": sum(1 for r in rows if r["parser_mode"] == "rule"),
+        "no_audio_count": sum(1 for r in rows if not r["has_audio"]),
+        "needs_rebuild_count": sum(1 for r in rows if r["online"] and not r["in_dist"]),
+        "index_stale": _dist_index_stale(),
+    }
 
     from ..tts import PodcastTTSService
 
@@ -190,6 +258,9 @@ async def publish_page(request: Request) -> HTMLResponse:
             rows=rows,
             orphan_entries=unstaged,
             total=len(rows),
+            stats=stats,
+            needs_rebuild_count=stats["needs_rebuild_count"],
+            index_stale=stats["index_stale"],
             tts_voices=capability.get("voices") or [],
             tts_default_voice=capability.get("voice") or "",
             tts_installed=bool(capability.get("installed")),

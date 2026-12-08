@@ -7,6 +7,8 @@
 from __future__ import annotations
 
 import json
+import re
+from pathlib import Path
 
 import pytest
 
@@ -163,3 +165,163 @@ def test_prompt_block_is_empty_without_hits():
     assert "用户已完全掌握以下词汇" in block
     assert "attention, art" in block
     assert block.startswith("\n\n")
+
+
+# ---------------------------------------------------------------------------
+# v2.3 · TieredMasteryEngine（M1）
+# ---------------------------------------------------------------------------
+
+
+@pytest.fixture()
+def tiered_env(tmp_path, monkeypatch):
+    """隔离 7 级词包 / 个人熟词 / 分级配置，避免污染真实数据。"""
+
+    known = tmp_path / "known_words.txt"
+    wordlists = tmp_path / "wordlists"
+    wordlists.mkdir()
+    profile = tmp_path / "mastery_profile.json"
+    monkeypatch.setenv(mastery.ENV_KNOWN_WORDS, str(known))
+    monkeypatch.setenv(mastery.ENV_WORDLISTS_DIR, str(wordlists))
+    monkeypatch.setenv(mastery.ENV_MASTERY_PROFILE, str(profile))
+    fixtures = {
+        "gaokao": ["basic", "common", "school"],
+        "cet4": ["abandon", "attention", "modern"],
+        "cet6": ["deliberate", "infrastructure", "coherent"],
+        "kaoyan": ["paradigm", "analogy", "hypothesis"],
+        "ielts": ["sustainable", "migration", "habitat"],
+        "toefl": ["photosynthesis", "metabolism", "sediment"],
+        "gre": ["obfuscate", "quixotic", "perfunctory"],
+    }
+    for tier_id, words in fixtures.items():
+        (wordlists / f"{tier_id}.txt").write_text("\n".join(words) + "\n", encoding="utf-8")
+    return {"known": known, "wordlists": wordlists, "profile": profile, "fixtures": fixtures}
+
+
+def test_bundled_tier_wordlists_are_valid_and_non_empty():
+    root = Path(__file__).resolve().parent.parent / "data" / "wordlists"
+    pattern = re.compile(r"^[a-z][a-z'-]*$")
+    for meta in mastery.TIER_CATALOG:
+        path = root / meta["filename"]
+        assert path.exists(), path
+        words = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip() and not line.startswith("#")]
+        assert len(words) >= 300, f"{meta['id']} 词包过小：{len(words)}"
+        assert len(words) == len(set(words)), f"{meta['id']} 存在重复词元"
+        assert all(pattern.match(w) for w in words), meta["id"]
+
+
+def test_tier_catalog_order_and_ids():
+    assert [t["id"] for t in mastery.TIER_CATALOG] == [
+        "gaokao", "cet4", "cet6", "kaoyan", "ielts", "toefl", "gre"
+    ]
+    assert [t["badge"] for t in mastery.TIER_CATALOG] == [
+        "高中", "CET-4", "CET-6", "考研", "IELTS", "TOEFL", "GRE"
+    ]
+
+
+def test_profile_default_empty_and_atomic_roundtrip(tiered_env):
+    assert mastery.load_mastery_profile() == mastery.empty_mastery_profile()
+    saved = mastery.save_mastery_profile({
+        "known_tiers": ["cet4", "cet4", "bogus"],
+        "target_tiers": ["cet6"],
+        "pinned_words": ["ART", "attention"],
+    })
+    assert saved["known_tiers"] == ["cet4"]
+    assert saved["target_tiers"] == ["cet6"]
+    assert saved["pinned_words"] == ["art", "attention"]
+    assert saved["updated_at"]
+    assert mastery.load_mastery_profile() == saved
+    assert not list(tiered_env["profile"].parent.glob("*.tmp"))
+
+
+def test_load_and_save_tier_words(tiered_env):
+    assert mastery.load_tier_words("cet4") == {"abandon", "attention", "modern"}
+    assert mastery.save_tier_words("cet4", ["Abandon", "novel"]) == 4
+    assert mastery.load_tier_words("cet4") == {"abandon", "attention", "modern", "novel"}
+    assert mastery.save_tier_words("cet4", ["novel"], mode="replace") == 1
+    assert mastery.load_tier_words("cet4") == {"novel"}
+    with pytest.raises(ValueError):
+        mastery.save_tier_words("bogus", ["word"])
+
+
+def test_effective_known_words_formula(tiered_env):
+    mastery.save_known_words(["personal", "modern"])
+    mastery.save_mastery_profile({
+        "known_tiers": ["cet4"], "target_tiers": [], "pinned_words": ["attention"]
+    })
+    effective = mastery.load_effective_known_words()
+    assert {"abandon", "personal", "modern"} <= effective
+    assert "attention" not in effective  # 预设 ∪ 个人 − 豁免
+
+
+def test_lemma_normalization_and_known_filter(tiered_env):
+    assert "abandon" in mastery._lemma_candidates("abandoned")
+    assert "study" in mastery._lemma_candidates("studies")
+    mastery.save_known_words(["abandon"])
+    kept = mastery.filter_known_vocab([_Item("abandoned"), _Item("modern")], {"abandon"})
+    assert [i.term for i in kept] == ["modern"]
+    assert mastery.in_article_known_words({"abandon"}, ["They abandoned the plan."]) == ["abandon"]
+
+
+def test_rare_sense_vocab_is_never_filtered(tiered_env):
+    class Rare:
+        term = "abandon"
+        note = "【熟词僻义】此处意为“放任”，非常用“放弃”"
+
+    kept = mastery.filter_known_vocab([{"term": "abandon", "note": "【熟词僻义】放任"}], {"abandon"})
+    assert kept == [{"term": "abandon", "note": "【熟词僻义】放任"}]
+
+
+def test_tag_word_exams_and_target_words(tiered_env):
+    assert mastery.tag_word_exams("abandon") == ["CET-4"]
+    assert mastery.tag_word_exams("deliberate") == ["CET-6"]
+    assert mastery.tag_word_exams("unlisted") == []
+    mastery.save_mastery_profile({"target_tiers": ["cet6"]})
+    hits = mastery.in_article_target_words(["cet6"], ["A deliberate infrastructure plan."])
+    assert "deliberate" in hits and "infrastructure" in hits
+    mastery.save_known_words(["deliberate"])
+    assert "deliberate" not in mastery.in_article_target_words(["cet6"], ["A deliberate plan."])
+
+
+def test_prompt_blocks_include_rare_sense_and_target_guidance():
+    known = mastery.build_known_words_prompt_block(["attention"])
+    assert mastery.RARE_SENSE_MARK in known
+    target = mastery.build_target_words_prompt_block(["deliberate"], ["CET-6"])
+    assert "CET-6" in target and "deliberate" in target
+    assert mastery.build_target_words_prompt_block([], ["CET-6"]) == ""
+
+
+def test_mastery_api_profile_tier_and_lookup(tiered_env):
+    from fastapi.testclient import TestClient
+
+    from src.admin.app import create_app
+
+    client = TestClient(create_app())
+    profile = client.get("/api/mastery/profile")
+    assert profile.status_code == 200, profile.text
+    data = profile.json()["data"]
+    assert len(data["tiers"]) == 7
+    assert data["effective_count"] == 0
+
+    updated = client.put("/api/mastery/profile", json={
+        "known_tiers": ["cet4"], "target_tiers": ["cet6"], "pinned_words": ["attention"]
+    })
+    assert updated.status_code == 200, updated.text
+    assert updated.json()["data"]["known_tiers"] == ["cet4"]
+    assert client.get("/api/mastery/profile").json()["data"]["effective_count"] >= 2
+
+    tier = client.get("/api/mastery/tier/cet4?page=1&page_size=2")
+    assert tier.status_code == 200, tier.text
+    assert tier.json()["data"]["total"] == 3
+    assert len(tier.json()["data"]["words"]) == 2
+    imported = client.post("/api/mastery/tier/cet4", json={"text": "novel, gentle"})
+    assert imported.status_code == 200, imported.text
+    assert imported.json()["data"]["count"] == 5
+
+    lookup = client.get("/api/mastery/lookup?word=abandon")
+    assert lookup.status_code == 200, lookup.text
+    assert lookup.json()["data"]["badges"] == ["CET-4"]
+    assert lookup.json()["data"]["will_skip"] is True
+    pinned = client.get("/api/mastery/lookup?word=attention")
+    assert pinned.json()["data"]["pinned"] is True
+    assert pinned.json()["data"]["will_skip"] is False
+    assert client.get("/api/mastery/tier/unknown").status_code == 404

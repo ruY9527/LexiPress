@@ -134,9 +134,9 @@ def test_all_assets_prefixed_with_base_url(built):
 
     html = (out / "index.html").read_text(encoding="utf-8")
     for pattern in (
-        'href="/LexiPress/static/css/tokens.css"',
-        'href="/LexiPress/static/css/site.css"',
-        'src="/LexiPress/static/js/app.js"',
+        'href="/LexiPress/static/css/tokens.css',
+        'href="/LexiPress/static/css/site.css',
+        'src="/LexiPress/static/js/app.js',
     ):
         assert pattern in html
 

@@ -173,10 +173,12 @@ python main.py --admin
 日常最常用的页面：
 
 - **状态页签**：全部 / 新抓取 / 已精选 / 已解析 / 已发布 / 异常付费墙 / 已淘汰。
-- **筛选排序**：按来源、关键词、推荐分、发布时间、词数。
-- **单行操作**：预览、精选 ★、解析 ✨、淘汰 ✕、重试 ↻。
-- **右侧预览抽屉**：点任意文章标题或「预览」，无需跳转即可查看清洗后的正文、词数、推荐分与抓取状态。
-- **批量操作**：勾选多篇后底部浮出「批量精选 / 批量解析 / 批量淘汰」。
+- **筛选排序**：按来源、领域、体裁、关键词、推荐分、发布时间、词数。
+- **分类微徽章**：每行标题下方显示「主领域 + 体裁 + 最多 2 个主题标签」，悬停可看全部标签；缺少分类的存量文章点「🏷️ 补全分类」一键本地重分类。
+- **单行操作**：预览、精选 ★、解析 ✨、`parsed` 状态的「🚀 上线」、`published` 状态的「预览博客 ↗ / 下线」、淘汰 ✕、重试 ↻。
+- **右侧预览抽屉**：点任意文章标题或「预览」，无需跳转即可查看清洗后的正文、词数、推荐分与抓取状态；已解析文章底部可直接「🚀 上线到博客」或「查看博客页 ↗ / 下线」。切到「✨ 精读资产编辑」后，可用下拉框修改主领域/体裁，并用逗号分隔修改主题标签。
+- **批量操作**：勾选多篇后底部浮出「批量精选 / 批量解析 / 批量上线 / 批量淘汰」。未解析文章会提示先解析。
+- **状态语义**：单篇解析（`publish: false`）只写入 `data/parsed/`，标注「已解析待上线」；只有点上线才写入 `data/index.json`。解析/上线成功后的提示会引导前往 `/publish` 构建并推送。
 
 #### ③ 外刊源管理（`/sources`）
 
@@ -194,7 +196,11 @@ python main.py --admin
 
 - **构建状态**：显示 `dist/` 的构建时间、文章页数、必备产物是否齐全。
 - **一键构建**：`重新生成静态站`，随后访问 <http://127.0.0.1:8088/LexiPress/> 预览。
-- **文章上线/下线开关**：控制哪些文章出现在前台。
+- **已解析文章清单**：标题为「已解析文章与上线管理（共 N 篇）」，默认按最近解析时间排序，也可按原刊日期或词数排序。
+- **解析完成度列**：LLM 精读显示 `译文 x/y 段 · 生词数 · 长难句数 · 语音状态 · 解析时间 · 来源`；规则降级显示「仅英文分段 · 未生成中文译文」。
+- **上线状态列**：文字「已上线 / 未上线」+ 构建角标「已生效 / 待构建」；上线/下线后即时刷新漏斗计数与待构建提醒。
+- **状态漏斗胶囊**：全部 / 已上线 / 待上线 / 规则模式 / 缺语音，右侧可「🚀 全部待上线一键上线」。
+- **待构建提醒条**：已上线或刚更新的文章尚未生成到静态站时，琥珀色横幅提示重新生成静态站。
 - **Git 同步状态**：展示 `data/`、`config/` 的待提交变更，一键复制提交命令。
 
 ---
@@ -305,7 +311,8 @@ sources:
 
 - **Hero 今日头条**：综合评分最高的文章以杂志头版形态呈现；无封面图时自动渲染印刷排版艺术封面。
 - **筛选胶囊**：按来源 / 难度 / 已读状态即时过滤。
-- **全局搜索**：`Ctrl/Cmd + K` 唤起，模糊匹配标题、来源、标签、生词。
+- **全局搜索**：`Ctrl/Cmd + K` 唤起，模糊匹配标题、来源、标签、生词，以及中文领域名 / 体裁名（如搜「心理」「深度长文」「随笔」）。
+- **分类筛选**：首页筛选栏新增 `Category` 胶囊组，只列出当前已发布文章实际涵盖的领域，与来源、难度、已读状态联动；卡片与精读页均显示领域/体裁徽章，精读页 Topics 标签可点击跳转专题页。
 
 ### 精读页
 
@@ -597,6 +604,7 @@ python -m pytest tests -q
 node tests/frontend_state.test.js
 node tests/frontend_learning.test.js
 node tests/frontend_card_layout.test.js
+node tests/frontend_reader.test.js
 python scripts/e2e_check.py --shots --in-process
 python scripts/e2e_learning_check.py --shots
 ```
@@ -871,23 +879,38 @@ pwsh -File scripts/register_task.ps1 -Action uninstall
 - `-AutoPush` 只在 `data/index.json` 内容确实变化时才提交，提交失败或推送失败只记 WARN，不中断。
 - 计划任务默认以当前用户、`Limited` 权限、`Interactive` 登录方式运行，**不需要管理员权限**。
 
-### 17.4 i+1 熟词过滤（AdaptiveMasteryFilter）
+### 17.4 分级熟词库与 i+1 过滤（TieredMasteryEngine）
 
-目的：已经掌握的词不该再出现在生词表里，把注意力留给真正的新表达。
+目的：不用从空表开始，勾选已掌握级别即可跳过大量熟词，同时把目标考纲词优先选入生词表。
 
-1. 后台左侧「熟词表」页，可以直接粘贴词表（逗号 / 分号 / 空格 / 换行都行），也可以上传 `VocabAtlas` 备份 JSON。
-2. 选择 SRS 等级阈值（默认 ≥ 4），选「合并」或「覆盖」，点保存。
-3. 前台学习工作台抽屉底部有「导出已掌握熟词表（.txt）」，按当前词库熟练度 ≥ 4 导出，可再粘贴回后台。
+1. 后台左侧「分级熟词库」页顶部显示**生效熟词总计**，以及预设分级 / 个人熟词 / 豁免词三项来源计数。
+2. 七级考纲卡片（高中 / CET-4 / CET-6 / 考研 / IELTS / TOEFL / GRE）各有「已掌握（解析跳过）」与「目标考纲（优先提取）」开关，点击即时保存，下一次解析立即生效。
+3. 查词框输入任意单词，显示所属考纲徽章、将跳过/将保留状态，并可「加入豁免 / 移出豁免」。
+4. 中部按词包分页浏览（个人熟词 + 7 级考纲），可搜索、点词元直接查词。
+5. 底部保留原「粘贴词表 / 上传 `VocabAtlas` JSON / 下载 `.txt`」，并可选择导入目标（个人熟词或任意考纲词包）。也可直接替换 `data/wordlists/<tier_id>.txt`，代码热读取。
 
 工作方式：
 
-- 词表存在 `data/known_words.txt`，一行一个词，小写归一，原子写入。
-- 解析时只把**本文实际出现**的熟词（最多 40 个）注入 Prompt，提示模型别再选它们。
-- 模型返回后还会做一次确定性过滤并重新编号，所以即使模型不听话，熟词也不会混进生词表。
+- 三层数据：`data/wordlists/<tier_id>.txt`（内置真实词包）、`data/known_words.txt`（个人熟词，格式不变）、`data/mastery_profile.json`（已掌握级别 / 目标考纲 / 豁免词，默认空配置不改变旧行为）。
+- 生效熟词 = （已勾选预设 ∪ 个人熟词）− 豁免词；轻量词尾归一让 `abandoned` 也能命中熟词 `abandon`。
+- 熟词僻义保护：Prompt 明确允许罕见义项入选并要求 `note` 开头标注 `【熟词僻义】`，确定性过滤对该类词条放行。
+- 解析时只把**本文实际出现**的熟词（最多 40 个）注入 Prompt；目标考纲词另有一条优先提取提示。
+- 生词项新增 `exam_tags`，解析与构建静态站时自动补齐；前台词卡与生词浮窗展示 `CET-6 / 考研 / IELTS` 等徽章，历史文章无需重跑 LLM。
 
-对应 API：`GET /api/mastery/known-words`、`POST /api/mastery/known-words`（字段 `words` / `text` / `backup` / `min_srs_level` / `mode`）。
+对应 API：`GET/PUT /api/mastery/profile`、`GET/POST /api/mastery/tier/{tier_id}`、`GET /api/mastery/lookup?word=xxx`；兼容保留 `GET/POST /api/mastery/known-words`。
 
-### 17.5 归档页、专题页与 RSS
+### 17.5 文章多维分类与自动标签（ArticleTaxonomyEngine）
+
+文章有三个正交维度：**主领域**（10 选 1，如「心理与认知」「气候与能源」）、**体裁**（6 选 1，如「思想随笔」「科普解析」）、**主题标签**（2~4 个规范化英文标签，驱动 `/topics/` 与搜索）。
+
+- **采集期零成本打标**：RSS `<category>`、HTML `article:section / article:tag / keywords`、URL 路径（`/essays/`、`/the-long-read/`、`/science/` 等）、标题/摘要/前 3 段关键词、篇幅与源分类先验加权融合；手动 URL 与浏览器剪藏同样即时打标。
+- **LLM 解析期校准**：解析 Prompt 要求返回合法领域 ID / 体裁 ID / 标签；合法值覆盖规则初判，缺失或非法值自动保留规则结论，不会报错。
+- **存量无痛兼容**：旧 `parsed/*.json` 与 `index.json` 无分类字段时，构建静态站现场推导领域/体裁；SQLite 在 `init_db()` 幂等新增两列与索引，不重建表。
+- **人工微调**：候选池按领域/体裁筛选，行内显示微徽章；「🏷️ 补全分类」批量重跑本地规则；精读资产编辑抽屉可下拉修改领域/体裁、逗号分隔修改标签。
+
+对应 API：`GET /api/taxonomy`、`POST /api/articles/reclassify`、`GET /api/articles?category=<id>&content_type=<id>`；`PUT /api/articles/{id}/parsed` 支持保存 `primary_category`、`content_type`、`tags`。
+
+### 17.6 归档页、专题页与 RSS
 
 - `/archive/`：按月时间轴倒序，每段显示该月篇数、总词数、难度分布，顶部有年月锚点跳转；已读文章标点。
 - `/topics/`：标签大小写归一聚合出的专题总览；点进 `/topics/<slug>/` 看单专题文章。
@@ -896,7 +919,7 @@ pwsh -File scripts/register_task.ps1 -Action uninstall
 
 顶栏导航固定为 `Issues · Archive · Topics · Cards · About`。
 
-### 17.6 离线 PWA
+### 17.7 离线 PWA
 
 1. 用 Chrome / Edge / Safari 打开站点，Service Worker 会自动注册（需要 HTTPS 或 localhost）。
 2. 文章页播客条右侧有「📥 离线缓存本文」按钮，点一下会把该文页面与 `study-data.json` 存进 `lexipress-offline-articles` 缓存。
@@ -906,7 +929,7 @@ pwsh -File scripts/register_task.ps1 -Action uninstall
 
 Service Worker 严格跳过 `/api/` 与跨域请求——后台接口和 Tutor 调用永远不会被离线缓存劫持。
 
-### 17.7 神经语音播客条
+### 17.8 神经语音播客条
 
 ```bash
 python -m pip install "edge-tts>=6.1.12"   # 只有需要语音时才装
@@ -921,7 +944,7 @@ python -m pip install "edge-tts>=6.1.12"   # 只有需要语音时才装
 
 `edge-tts` 永远不进入 `requirements-build.txt`；`src/tts.py` 顶层也不导入它，未安装时给出「请执行 pip install "edge-tts>=6.1.12"」的友好提示，不会破坏构建。
 
-### 17.8 本轮验证命令
+### 17.9 本轮验证命令
 
 ```bash
 python main.py --build-only
@@ -930,8 +953,9 @@ python -m pytest tests -q
 node tests/frontend_state.test.js
 node tests/frontend_learning.test.js
 node tests/frontend_card_layout.test.js
+node tests/frontend_reader.test.js
 python scripts/e2e_check.py --shots --in-process
 python scripts/e2e_learning_check.py --shots
 ```
 
-实测结果（286 / 45 / 105 / 48 全绿，构建 18 页）与未联通外部服务的边界见 [v2.2 交付报告](plan/11_V2_2_Delivery_Report.md)。
+实测结果（Python 360 / Node 47 / 主 E2E 105/105 / 学习 E2E 48/48 全绿）与未联通外部服务的边界见 [v2.2 交付报告](plan/11_V2_2_Delivery_Report.md)。

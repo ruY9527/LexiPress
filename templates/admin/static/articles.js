@@ -15,16 +15,34 @@
   var state = {
     status: 'all',
     source_id: 'all',
+    category: 'all',
+    content_type: 'all',
     q: '',
     sort: 'score',
     page: 1,
     page_size: 20,
     total: 0,
     pages: 1,
-    selected: new Set()
+    selected: new Set(),
+    statusById: {}
   };
 
   var pageState = { current: null };
+  var taxonomy = { categories: [], content_types: [] };
+
+  function labelFor(list, id) {
+    var found = (list || []).find(function (item) { return item.id === id; });
+    return found ? found.label_zh : '';
+  }
+
+  async function loadTaxonomy() {
+    try {
+      var res = await api('/api/taxonomy');
+      taxonomy = res.data || taxonomy;
+    } catch (e) {
+      // 元数据加载失败时徽章退化为 ID，不影响候选池主流程
+    }
+  }
 
   /* ----------------------------------------------------------------------
      渲染
@@ -32,6 +50,17 @@
   function statusBadge(status, label) {
     var cls = 'badge--' + (status || 'fetched');
     return '<span class="badge ' + cls + '">' + A.escapeHtml(label || status) + '</span>';
+  }
+
+  function taxonomyBadges(item) {
+    var bits = [];
+    if (item.primary_category) bits.push('<span class="tax-badge tax-badge--category">' + A.escapeHtml(labelFor(taxonomy.categories, item.primary_category) || item.primary_category) + '</span>');
+    if (item.content_type) bits.push('<span class="tax-badge tax-badge--type">' + A.escapeHtml(labelFor(taxonomy.content_types, item.content_type) || item.content_type) + '</span>');
+    (item.tags || []).slice(0, 2).forEach(function (tag) {
+      bits.push('<span class="tax-badge tax-badge--tag">' + A.escapeHtml(tag) + '</span>');
+    });
+    if (!bits.length) return '';
+    return '<span class="table__taxonomy" title="' + A.escapeHtml((item.tags || []).join(', ')) + '">' + bits.join('') + '</span>';
   }
 
   function renderRows(items) {
@@ -46,15 +75,16 @@
     items.forEach(function (item) {
       var tr = document.createElement('tr');
       tr.setAttribute('data-id', item.id);
+      state.statusById[item.id] = item.status || 'fetched';
 
       var statusCls = item.status || 'fetched';
-      var canPreview = true;
 
       tr.innerHTML =
         '<td><input class="checkbox" type="checkbox" data-role="row-check" data-id="' + A.escapeHtml(item.id) + '"' +
         (state.selected.has(item.id) ? ' checked' : '') + ' aria-label="选择"></td>' +
         '<td>' +
         '<div class="table__title" data-action="preview">' + A.escapeHtml(item.title) + '</div>' +
+        taxonomyBadges(item) +
         '<span class="table__title-meta">' + A.escapeHtml(item.id) + '</span>' +
         '</td>' +
         '<td style="font-size:0.78rem;color:var(--text-secondary);">' + A.escapeHtml(item.source_name || '—') + '</td>' +
@@ -76,6 +106,13 @@
           : '') +
         (statusCls === 'failed' || statusCls === 'paywalled'
           ? '<button class="btn btn--xs" data-act="refetch">↻ 重试</button>'
+          : '') +
+        (statusCls === 'parsed'
+          ? '<button class="btn btn--xs btn--primary" data-act="publish">🚀 上线</button>'
+          : '') +
+        (statusCls === 'published'
+          ? '<a class="btn btn--xs" href="/LexiPress/articles/' + A.escapeHtml(item.id) + '/" target="_blank" rel="noopener">预览博客 ↗</a>' +
+            '<button class="btn btn--xs" data-act="unpublish">下线</button>'
           : '') +
         (statusCls !== 'rejected' ? '<button class="btn btn--xs btn--danger" data-act="reject">✕</button>' : '') +
         '</div>' +
@@ -111,6 +148,8 @@
           else if (act === 'reject') changeStatus(id, 'rejected');
           else if (act === 'refetch') refetch(id);
           else if (act === 'parse') parseOne(id);
+          else if (act === 'publish') publishOne(id, true);
+          else if (act === 'unpublish') publishOne(id, false);
         });
       });
 
@@ -159,10 +198,25 @@
         method: 'POST',
         body: { publish: false }
       });
-      toast(res.message || '解析完成', res.ok ? 'ok' : 'error');
+      toast(res.ok ? '已解析到待发布清单 · 前往 /publish 构建并推送' : (res.message || '解析失败'), res.ok ? 'ok' : 'error');
       load();
     } catch (e) {
       toast('解析失败：' + e.message, 'error');
+    }
+  }
+
+  async function publishOne(id, online) {
+    try {
+      var res = await api('/api/articles/' + encodeURIComponent(id) + '/publish', {
+        method: 'POST',
+        body: { online: online }
+      });
+      state.statusById[id] = online ? 'published' : 'parsed';
+      toast(online ? '已上线到博客 · 请前往 /publish 重新生成静态站' : '已下线，回到待发布清单', 'ok');
+      load();
+      if (drawer && drawer.classList.contains('is-open') && pageState.current === id) openPreview(id);
+    } catch (e) {
+      toast((online ? '上线' : '下线') + '失败：' + e.message, 'error');
     }
   }
 
@@ -209,6 +263,32 @@
         load();
       } catch (e) {
         toast('批量解析失败：' + e.message, 'error');
+      }
+    });
+
+  document.querySelector('[data-action="batch-publish"]') &&
+    document.querySelector('[data-action="batch-publish"]').addEventListener('click', async function () {
+      var ids = Array.from(state.selected);
+      if (!ids.length) return;
+      var ready = ids.filter(function (id) { return state.statusById[id] === 'parsed' || state.statusById[id] === 'published'; });
+      if (ready.length !== ids.length) {
+        toast('所选文章中有 ' + (ids.length - ready.length) + ' 篇尚未解析，请先解析再上线', 'error');
+        return;
+      }
+      try {
+        toast('批量上线 ' + ready.length + ' 篇…');
+        var done = 0;
+        for (var i = 0; i < ready.length; i++) {
+          try {
+            await api('/api/articles/' + encodeURIComponent(ready[i]) + '/publish', { method: 'POST', body: { online: true } });
+            done++;
+          } catch (e) { toast(ready[i] + ' 上线失败：' + e.message, 'error'); }
+        }
+        toast('已批量上线 ' + done + ' 篇 · 前往 /publish 构建并推送', 'ok');
+        state.selected.clear();
+        load();
+      } catch (e) {
+        toast('批量上线失败：' + e.message, 'error');
       }
     });
 
@@ -351,6 +431,13 @@
       footEl.innerHTML =
         (row.status !== 'shortlisted' ? '<button class="btn btn--sm" data-foot="shortlist">★ 设为精选</button>' : '') +
         '<button class="btn btn--sm btn--primary" data-foot="parse">✨ 立即解析</button>' +
+        (row.has_parsed && row.status !== 'published'
+          ? '<button class="btn btn--sm btn--primary" data-foot="publish">🚀 上线到博客</button>'
+          : '') +
+        (row.status === 'published'
+          ? '<a class="btn btn--sm" href="/LexiPress/articles/' + A.escapeHtml(id) + '/" target="_blank" rel="noopener">查看博客页 ↗</a>' +
+            '<button class="btn btn--sm" data-foot="unpublish">下线</button>'
+          : '') +
         (row.canonical_url
           ? '<a class="btn btn--sm" href="' + A.escapeHtml(row.canonical_url) + '" target="_blank" rel="noopener">原文 ↗</a>'
           : '') +
@@ -369,6 +456,10 @@
           } else if (act === 'parse') {
             await parseOne(id);
             closeDrawer();
+          } else if (act === 'publish') {
+            await publishOne(id, true);
+          } else if (act === 'unpublish') {
+            await publishOne(id, false);
           }
         });
       });
@@ -389,6 +480,8 @@
     var params = new URLSearchParams({
       status: state.status,
       source_id: state.source_id,
+      category: state.category,
+      content_type: state.content_type,
       q: state.q,
       sort: state.sort,
       page: String(state.page),
@@ -452,6 +545,32 @@
     });
   }
 
+  [['[data-role="category-filter"]', 'category'], ['[data-role="content-type-filter"]', 'content_type']].forEach(function (pair) {
+    var el = document.querySelector(pair[0]);
+    if (!el) return;
+    el.addEventListener('change', function () {
+      state[pair[1]] = el.value;
+      state.page = 1;
+      load();
+    });
+  });
+
+  var reclassifyBtn = document.querySelector('[data-action="reclassify"]');
+  if (reclassifyBtn) {
+    reclassifyBtn.addEventListener('click', async function () {
+      reclassifyBtn.disabled = true;
+      try {
+        var res = await api('/api/articles/reclassify', { method: 'POST', body: {} });
+        toast(res.message || '分类补全完成', 'ok');
+        load();
+      } catch (e) {
+        toast('补全失败：' + e.message, 'error');
+      } finally {
+        reclassifyBtn.disabled = false;
+      }
+    });
+  }
+
   var sortSelect = document.querySelector('[data-role="sort"]');
   if (sortSelect) {
     sortSelect.addEventListener('change', function () {
@@ -497,7 +616,7 @@
     });
   }
 
-  load();
+  loadTaxonomy().then(load);
   var asset = null;
   var assetEditor = document.querySelector('[data-role="asset-editor"]');
   function field(label, value, multiline, onInput) {
@@ -508,9 +627,26 @@
     input.addEventListener('input', function () { onInput(input.value); if (multiline) { input.style.height = 'auto'; input.style.height = input.scrollHeight + 'px'; } });
     wrapper.append(caption, input); return wrapper;
   }
+  function selectField(label, value, options, onInput) {
+    var wrapper = document.createElement('label'); wrapper.className = 'asset-field';
+    var caption = document.createElement('span'); caption.textContent = label;
+    var select = document.createElement('select'); select.className = 'select';
+    options.forEach(function (opt) {
+      var option = document.createElement('option');
+      option.value = opt.id; option.textContent = opt.label_zh;
+      option.selected = opt.id === value;
+      select.appendChild(option);
+    });
+    select.addEventListener('change', function () { onInput(select.value); });
+    wrapper.append(caption, select); return wrapper;
+  }
+
   function renderAssetEditor() {
     assetEditor.replaceChildren();
     assetEditor.appendChild(field('标题', asset.title, false, function (v) { asset.title = v; }));
+    assetEditor.appendChild(selectField('主领域', asset.primary_category || 'general', taxonomy.categories, function (v) { asset.primary_category = v; }));
+    assetEditor.appendChild(selectField('文章体裁', asset.content_type || 'deep-dive', taxonomy.content_types, function (v) { asset.content_type = v; }));
+    assetEditor.appendChild(field('主题标签（逗号分隔）', (asset.tags || []).join(', '), false, function (v) { asset.tags = v.split(/[,，]/).map(function (s) { return s.trim(); }).filter(Boolean); }));
     assetEditor.appendChild(field('主编推荐语', asset.editorial_note, true, function (v) { asset.editorial_note = v; }));
     assetEditor.appendChild(field('导读摘要', asset.overview.summary_zh, true, function (v) { asset.overview.summary_zh = v; }));
     assetEditor.appendChild(field('要点列表（每行一条）', (asset.overview.takeaways || []).join('\n'), true, function (v) { asset.overview.takeaways = v.split('\n').filter(function (line) { return line.trim(); }); }));
@@ -546,7 +682,7 @@
     save.addEventListener('click', async function () {
       save.disabled = true;
       try {
-        var payload = {}; ['title', 'difficulty', 'tags', 'editorial_note', 'overview', 'paragraphs', 'vocab', 'sentences'].forEach(function (k) { payload[k] = asset[k]; });
+        var payload = {}; ['title', 'difficulty', 'primary_category', 'content_type', 'tags', 'editorial_note', 'overview', 'paragraphs', 'vocab', 'sentences'].forEach(function (k) { payload[k] = asset[k]; });
         var res = await api('/api/articles/' + encodeURIComponent(asset.id) + '/parsed', { method: 'PUT', body: payload });
         asset = res.data; renderAssetEditor(); toast(res.message, 'ok'); load();
       } catch (e) { toast(e.message, 'error'); }

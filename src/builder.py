@@ -35,6 +35,14 @@ from .models import ArticleOverview, BuildSummary, ParsedArticle, VocabItem
 from .learning_refs import build_study_bundle
 from .storage import Storage
 from .parser import _build_inflection_regex, _populate_vocab_context, _locate_sentences
+from .taxonomy import (
+    PRIMARY_CATEGORIES,
+    category_label,
+    classify_article,
+    content_type_label,
+    get_category_meta,
+    get_content_type_meta,
+)
 from .utils import count_words, format_date_display, safe_audio_stem, truncate
 
 # ---------------------------------------------------------------------------
@@ -90,10 +98,20 @@ def slugify_topic(tag: str) -> str:
 
 
 def build_version_hash(articles: list[dict[str, Any]]) -> str:
-    """构建版本哈希：文章 revision 集合 + 资产 revision，用于 SW 缓存失效。"""
+    """构建版本哈希：文章 revision 集合 + 静态 CSS/JS 内容指纹，用于 SW 与资源缓存失效。"""
 
+    hasher = hashlib.sha1()
     seed = "|".join(sorted(f"{a.get('id','')}:{a.get('article_revision','')}:{a.get('asset_revision','')}" for a in articles))
-    return hashlib.sha1(seed.encode("utf-8")).hexdigest()[:10]
+    hasher.update(seed.encode("utf-8"))
+    if STATIC_SRC_DIR.exists():
+        for src in sorted(p for p in STATIC_SRC_DIR.rglob("*") if p.is_file()):
+            rel = src.relative_to(STATIC_SRC_DIR).as_posix()
+            hasher.update(f"|{rel}:".encode("utf-8"))
+            try:
+                hasher.update(src.read_bytes())
+            except OSError:
+                continue
+    return hasher.hexdigest()[:10]
 
 
 # ---------------------------------------------------------------------------
@@ -211,6 +229,18 @@ def inject_sentence_markers(para_html: str, sentences: list[dict], para_index: i
     return para_html
 
 
+_MD_IMAGE_RE = re.compile(r"^!\[([^\]]*)\]\((https?://[^)\s]+)\)$")
+
+
+def parse_markdown_image(text: str) -> dict[str, str] | None:
+    """识别 trafilatura 抽取出的纯 Markdown 图片行 `![alt](https://...)`。"""
+    match = _MD_IMAGE_RE.match((text or "").strip())
+    if not match:
+        return None
+    alt, url = match.group(1).strip(), match.group(2).strip()
+    return {"alt": alt, "url": url}
+
+
 def parse_structure_chips(structure_text: str) -> list[dict[str, str]]:
     chips = []
     for part in re.split(r"[|\n]+", structure_text):
@@ -277,6 +307,7 @@ class SiteBuilder:
             articles=rest,
             all_articles=articles,
             sources=self._source_facets(articles),
+            categories=self._category_facets(articles),
             difficulties=self._difficulty_facets(articles),
             issue_label=self._issue_label(articles),
             total_count=len(articles),
@@ -475,26 +506,66 @@ class SiteBuilder:
         return articles
 
     def _to_view(self, parsed: ParsedArticle, entry: dict[str, Any], warnings: list[str]) -> dict[str, Any]:
+        # 历史无分类 JSON：构建期即时推导视图字段，不反写旧文件，无需重跑 LLM。
+        if not parsed.primary_category or not parsed.content_type:
+            inferred = classify_article(
+                title=parsed.title,
+                url=parsed.original_url or str(entry.get("canonical_url") or ""),
+                summary=parsed.overview.summary_zh,
+                paragraphs=[p.en for p in parsed.paragraphs],
+                raw_tags=list(parsed.tags) or list(entry.get("tags") or []),
+                source_category=parsed.source or str(entry.get("source") or ""),
+                word_count=parsed.word_count or int(entry.get("word_count") or 0),
+            )
+            if not parsed.primary_category:
+                parsed.primary_category = inferred.primary_category
+            if not parsed.content_type:
+                parsed.content_type = inferred.content_type
+            # 主题标签保持历史原样：不为无标签旧文章凭空制造专题页。
+        cat_meta = get_category_meta(parsed.primary_category)
+        type_meta = get_content_type_meta(parsed.content_type)
+        tags = list(parsed.tags) or list(entry.get("tags") or [])
         # 第一次仅取规范化段落回填上下文；告警只在最终 bundle 里收一次，避免翻倍。
         bundle = build_study_bundle(parsed, [])
         normalized_en = [p["en"] for p in bundle["paragraphs"]]
         _populate_vocab_context(parsed.vocab, normalized_en)
         _locate_sentences(parsed.sentences, normalized_en)
+        # 历史已解析文章无需重跑 LLM：构建时实时补齐考纲徽章
+        from .mastery import tag_word_exams
+
+        for vocab_item in parsed.vocab:
+            if not vocab_item.exam_tags:
+                vocab_item.exam_tags = tag_word_exams(vocab_item.term)
         vocab_payload = [v.model_dump(mode="json") for v in parsed.vocab]
         bundle["vocab"] = vocab_payload
         bundle["sentences"] = [s.model_dump(mode="json") for s in parsed.sentences]
         # 上下文回填会改变资产哈希，必须以最终数据重新构建公开 bundle。
         bundle = build_study_bundle(parsed, warnings)
-        paragraphs_html = [
-            {
-                "index": p["index"],
-                "para_uid": p["para_uid"],
-                "html": inject_sentence_markers(inject_vocab_highlights(p["en"], vocab_payload), bundle["sentences"], p["index"]),
-                "zh": p["zh"],
-                "plain": p["en"],
-            }
-            for p in bundle["paragraphs"]
-        ]
+        paragraphs_html = []
+        for p in bundle["paragraphs"]:
+            img_meta = parse_markdown_image(p["en"])
+            if img_meta:
+                paragraphs_html.append(
+                    {
+                        "index": p["index"],
+                        "para_uid": p["para_uid"],
+                        "html": "",
+                        "image": img_meta,
+                        "zh": "",
+                        "plain": p["en"],
+                    }
+                )
+            else:
+                paragraphs_html.append(
+                    {
+                        "index": p["index"],
+                        "para_uid": p["para_uid"],
+                        "html": inject_sentence_markers(inject_vocab_highlights(p["en"], vocab_payload), bundle["sentences"], p["index"]),
+                        "image": None,
+                        "zh": p["zh"],
+                        "plain": p["en"],
+                    }
+                )
 
         paragraphs_en_words = count_words("\n\n".join(p.en for p in parsed.paragraphs))
         word_count = parsed.word_count or int(entry.get("word_count") or 0) or paragraphs_en_words
@@ -523,7 +594,17 @@ class SiteBuilder:
             "author": parsed.author,
             "published_at": published,
             "published_display": format_date_display(published),
-            "tags": parsed.tags or list(entry.get("tags") or []),
+            "tags": tags,
+            "tag_links": [
+                {"label": tag, "url": f"{self.settings.base_url}/topics/{slugify_topic(tag)}/"}
+                for tag in tags
+            ],
+            "primary_category": parsed.primary_category,
+            "category_label": cat_meta["label_zh"],
+            "category_label_en": cat_meta["label_en"],
+            "content_type": parsed.content_type,
+            "content_type_label": type_meta["label_zh"],
+            "content_type_label_en": type_meta["label_en"],
             "difficulty": parsed.difficulty.value if hasattr(parsed.difficulty, "value") else str(parsed.difficulty),
             "word_count": word_count,
             "read_time_min": parsed.read_time_min or max(1, round(word_count / 200)),
@@ -572,6 +653,19 @@ class SiteBuilder:
             if sid not in seen:
                 seen[sid] = a["source"] or sid
         return [{"id": sid, "name": name} for sid, name in seen.items()]
+
+    def _category_facets(self, articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """首页 Category 胶囊：只展示当前已发布文章实际涵盖的领域。"""
+
+        counts: dict[str, int] = {}
+        for a in articles:
+            cat_id = a.get("primary_category") or "general"
+            counts[cat_id] = counts.get(cat_id, 0) + 1
+        return [
+            {"id": meta["id"], "label": meta["label_zh"], "count": counts[meta["id"]]}
+            for meta in PRIMARY_CATEGORIES
+            if counts.get(meta["id"])
+        ]
 
     def _difficulty_facets(self, articles: list[dict[str, Any]]) -> list[str]:
         order = {"B1": 0, "B2": 1, "C1": 2, "C2": 3}
@@ -623,6 +717,10 @@ class SiteBuilder:
                     "title": a["title"],
                     "source": a["source"],
                     "tags": a["tags"],
+                    "primary_category": a.get("primary_category", ""),
+                    "category_label": a.get("category_label", ""),
+                    "content_type": a.get("content_type", ""),
+                    "content_type_label": a.get("content_type_label", ""),
                     "difficulty": a["difficulty"],
                     "published_at": a["published_at"],
                     "url": a["url"],

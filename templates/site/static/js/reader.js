@@ -48,12 +48,18 @@
       btn.classList.toggle('is-active', btn.getAttribute('data-mode') === mode);
     });
 
-    // 双语模式：全部段落展开译文，同时隐藏单段「译」按钮的高亮态
-    if (mode === 'dual') {
-      document.querySelectorAll('.para-block').forEach(function (block) {
-        block.classList.add('is-zh-open');
-      });
+    // 双语模式：全部展开；切回纯英/生词模式：统一收起（之后每段仍可点「译」或段落单独切换）
+    var openAll = mode === 'dual';
+    if (openAll && body.getAttribute('data-has-translation') === '0' && persist !== false && LP.toast) {
+      LP.toast('本文为规则模式解析，暂无本地中文译文；配置 LLM_API_KEY 重解析后即可显示双语');
     }
+    document.querySelectorAll('.para-block').forEach(function (block) {
+      var hasZh = !!block.querySelector('.para-zh');
+      var shouldOpen = openAll && hasZh;
+      block.classList.toggle('is-zh-open', shouldOpen);
+      var btn = block.querySelector('[data-action="toggle-para"]');
+      if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+    });
 
     if (persist !== false) savePrefs({ mode: mode });
     if (typeof LP.vocab === 'object' && LP.vocab.close) LP.vocab.close();
@@ -101,20 +107,43 @@
   }
 
   /* ----------------------------------------------------------------------
-     单段译文
+     单段译文（支持点右侧「译」按钮 + 直接点击英文段落展开/收起中文）
      ---------------------------------------------------------------------- */
   function bindParaToggles() {
+    function toggleBlock(block) {
+      if (!block || !block.querySelector('.para-zh')) return;
+      block.classList.toggle('is-zh-open');
+      var btn = block.querySelector('[data-action="toggle-para"]');
+      if (btn) {
+        btn.setAttribute(
+          'aria-expanded',
+          block.classList.contains('is-zh-open') ? 'true' : 'false'
+        );
+      }
+    }
+
     body.addEventListener('click', function (event) {
       var toggle = event.target.closest('[data-action="toggle-para"]');
-      if (!toggle) return;
-      var block = toggle.closest('.para-block');
-      if (!block) return;
-      event.preventDefault();
-      block.classList.toggle('is-zh-open');
-      toggle.setAttribute(
-        'aria-expanded',
-        block.classList.contains('is-zh-open') ? 'true' : 'false'
-      );
+      if (toggle) {
+        var block = toggle.closest('.para-block');
+        if (!block) return;
+        event.preventDefault();
+        toggleBlock(block);
+        return;
+      }
+
+      // 直接点击英文段落：非划词拖选、非点生词/角标/按钮时，切换本段中文译文（三模式通用）
+      var paraEn = event.target.closest('.para-en');
+      if (!paraEn) return;
+      if (event.target.closest('.vocab-term, .sent-marker, button, a, input, textarea')) return;
+      var sel = window.getSelection ? window.getSelection().toString().trim() : '';
+      if (sel.length > 0) return;
+      var parentBlock = paraEn.closest('.para-block');
+      if (parentBlock && parentBlock.querySelector('.para-zh')) {
+        toggleBlock(parentBlock);
+      } else if (parentBlock && LP.toast) {
+        LP.toast('本段暂无本地中文译文（本文当前为规则模式解析）');
+      }
     });
   }
 

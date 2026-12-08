@@ -213,7 +213,22 @@ def main() -> int:
         # ---------------- 精读页 ----------------
         print("\n▸ 精读页")
         page.goto(site + "/", wait_until="networkidle")
-        first_link = page.locator('.card__title a').first.get_attribute("href")
+        # 精读页断言依赖「主编按 / 语法胶囊 / 译文」，选一篇确实带这些资产的文章，
+        # 避免内容更新后首页头条恰好为空导致假失败。
+        note_ids: set[str] = set()
+        for parsed_file in (ROOT / "data" / "parsed").glob("*.json"):
+            try:
+                if json.loads(parsed_file.read_text(encoding="utf-8")).get("editorial_note"):
+                    note_ids.add(parsed_file.stem)
+            except (OSError, json.JSONDecodeError):
+                continue
+        first_link = ""
+        for href in page.locator('.card__title a').evaluate_all("els => els.map(e => e.getAttribute('href') || '')"):
+            if note_ids and any(article_id in href for article_id in note_ids):
+                first_link = href
+                break
+        if not first_link:
+            first_link = page.locator('.card__title a').first.get_attribute("href")
         if first_link.startswith("/"):
             first_link = base + first_link
         page.goto(first_link, wait_until="networkidle")
