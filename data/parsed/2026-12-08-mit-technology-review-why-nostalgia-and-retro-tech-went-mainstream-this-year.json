@@ -1,0 +1,422 @@
+{
+  "id": "2026-12-08-mit-technology-review-why-nostalgia-and-retro-tech-went-mainstream-this-year",
+  "url_hash": "a4ed9ca98a74032c2f3b0512ee5bcf0fde48651b2f999101de35659d5647a5c1",
+  "title": "Why nostalgia and retro tech went mainstream this year",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Daniel Seifert",
+  "published_at": "2026-12-08",
+  "original_url": "https://www.technologyreview.com/2026/12/08/1150606/nostalgia-retro-tech-mainstream",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/nostalgia-R1.png?resize=1200,600",
+  "local_cover": "media/2026-12-08-mit-technology-review-why-nostalgia-and-retro-tech-went-mainstream-this-year/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/nostalgia-R1.png?resize=1200,600": "media/2026-12-08-mit-technology-review-why-nostalgia-and-retro-tech-went-mainstream-this-year/cover.webp"
+  },
+  "tags": [
+    "Humans and technology",
+    "APP",
+    "Summary"
+  ],
+  "primary_category": "culture-ideas",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 2888,
+  "read_time_min": 15,
+  "score": 8.91,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-09T02:02:22+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Kari Lawler isn’t your typical twentysomething. Talk of the latest smartphone is not her vibe. But mention the Commodore Amiga A500, a computer released in 1987, and her eyes light up. Lawler, a YouTuber, has amassed 10…",
+    "takeaways": [
+      "Kari Lawler isn’t your typical twentysomething. Talk of the latest smartphone is not her vibe. But mention the Commodor…",
+      "Psychologically, some users report that the presence of wires makes them feel more connected to the moment of listening…",
+      "He expects a form of tech tribalism to emerge along similar lines by 2030: “Some people will fully embrace AI-first liv…"
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-08。",
+    "structure": "全文 30 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Kari Lawler isn’t your typical twentysomething. Talk of the latest smartphone is not her vibe. But mention the Commodore Amiga A500, a computer released in 1987, and her eyes light up. Lawler, a YouTuber, has amassed 100,000 followers by tinkering with old technology, from Game Boys to early-1980s speech synthesizers.",
+      "zh": "卡里·劳勒 (Kari Lawler) 并不是典型的二十多岁的人。谈论最新的智能手机不是她的风格。但一提到 1987 年发布的 Commodore Amiga A500 电脑，她的眼睛就亮了。 Lawler 是一位 YouTuber，通过修补旧技术（从 Game Boys 到 20 世纪 80 年代早期的语音合成器），积累了 10 万粉丝。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "As befits a streamer whose setup looks like what you’d get if a tech lab exploded in a 1980s Walmart—crammed with Etch-A-Sketches, a cutout of David Hasselhoff at his Knight Rider sexiest, Nerf guns, and Sega Mega Drive consoles—Lawler loves the tangibility of old hardware and enjoys taking it apart to understand how it works. “On the one hand you could argue that computers are more accessible than ever,” she says, “but it feels like we are getting further and further away from the general public having the ability to truly operate and understand them.” Her channel is helping remedy that, in part by tapping into beloved media. “There’s a strong link between pop culture and retro tech,” she says. “A lot of my interest comes from seeing the cool technology in classic films.” In her latest video, she re-created the “Easy Money” ATM hacking scene from Terminator 2, complete with an authentic 1989 Atari Portfolio minicomputer. Videos like this, she says, introduce younger generations to tech they’ve never seen before and engage them not just as consumers but as budding gearheads who see gadgets as artifacts—and portals to the past.",
+      "zh": "作为一名主播，他的设置看起来就像是 20 世纪 80 年代沃尔玛里爆炸的技术实验室一样——里面塞满了蚀刻草图、大卫·哈塞尔霍夫 (David Hasselhoff) 在他最性感的《霹雳游侠》中的剪纸、Nerf 枪和世嘉 Mega Drive 控制台——劳勒喜欢旧硬件的有形性，并喜欢将其拆开以了解其工作原理。 “一方面，你可能会说计算机比以往任何时候都更容易使用，”她说，“但感觉我们距离普通公众真正操作和理解它们的能力越来越远。”她的频道正在帮助解决这个问题，部分方法是利用深受喜爱的媒体。 “流行文化和复古科技之间存在着密切的联系，”她说。 “我的很多兴趣来自于看到经典电影中的炫酷技术。”在她最新的视频中，她重现了《终结者 2》中的“Easy Money”ATM 黑客场景，并使用了一台正宗的 1989 年 Atari Portfolio 小型计算机。她说，这样的视频向年轻一代介绍了他们以前从未见过的技术，不仅让他们成为消费者，而且让他们成为将小玩意视为文物和通往过去的门户的初露头角的齿轮迷。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Most of her uploads trigger nostalgia ripples that extend beyond her immediate audience, kick-starting conversations among families. “One of my favorite things to hear is when people say they introduced their younger relatives to retro computing through my videos,” she says. “I think it helps to experience the items older generations grew up with—the games they played, the consoles they used.” Engaging with throwback tech used to be a niche pursuit that would get you branded a Luddite, but over the past year, it’s popped up everywhere. DVD and Blu-Ray sales are surging . It suddenly feels as if everyone’s using wired headphones, and instant cameras and dumb phones have become shiny “new” status symbols among everyone from high flyers to screen-fatigued teens . Tamagotchi (chirruping, needy pocket-size digital pets that were hugely popular in the ’90s) have cumulatively sold 100 million units globally since their release, with a recent surge driven by “kidults” looking to share their childhood enthusiasm with their Gen Alpha broods. Arcades crammed with retro cabinet-style games are opening and making video games social again. Smartphone-free anti–Big Tech festivals have been held in the Netherlands and New York (the mascot for the latter event is Gowanus , a puppet made of trash who “opposes the machines that harm the common good”).",
+      "zh": "她上传的大部分内容都会引发怀旧的涟漪，影响范围超出了她的直接受众，从而引发了家庭之间的对话。 “我最喜欢听到的一件事是，人们说他们通过我的视频向年轻亲戚介绍了复古计算，”她说。 “我认为体验老一辈人成长过程中的物品是有帮助的——他们玩的游戏，他们使用的游戏机。”参与复古技术曾经是一种小众追求，会让你被贴上勒德分子的标签，但在过去的一年里，它随处可见。 DVD 和蓝光销量猛增。突然感觉好像每个人都在使用有线耳机，而拍立得相机和哑铃手机已经成为每个人（从高高在上的人到屏幕疲劳的青少年）闪亮的“新”身份象征。 Tamagotchi（会叽叽喳喳、饥渴难耐的袖珍数字宠物，在上世纪 90 年代非常流行）自发布以来，在全球已累计售出 1 亿只，最近销量激增的原因是希望与 Alpha 一代孩子们分享童年热情的“大孩子”。充满复古柜式游戏的游乐场正在开放，视频游戏再次变得社交化。荷兰和纽约举办了无智能手机的反大型科技节（后一个活动的吉祥物是 Gowanus，一个用垃圾制成的傀儡，“反对损害公共利益的机器”）。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Why everyone wants to look back",
+      "zh": "为什么每个人都想回头看",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "It’s hard to pin down what exactly is behind this wistful craze. Ask tinkerers like Lawler and they might highlight the aesthetic and mental pleasure of working with older devices. Sociologists say a love of specific eras is a great way to find your tribe in a world that feels isolating, and other experts say old media like vinyl slows consumption down and makes it more intentional. What binds all these behaviors together seems to be a search for comfort and control in crazy times.",
+      "zh": "很难确定这种渴望热潮背后到底是什么。询问像劳勒这样的修补匠，他们可能会强调使用旧设备的美学和精神愉悦。社会学家表示，对特定时代的热爱是在一个感觉孤立的世界中找到自己部落的好方法，而其他专家则表示，像黑胶唱片这样的旧媒体会减慢消费速度，使其更有目的性。将所有这些行为联系在一起的似乎是在疯狂时期寻求安慰和控制。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Paradoxically, there’s comfort in rebellion. As artificial intelligence swarms into every corner of life, many consumers are gleefully gearing up for the future. They’re buying Meta AI glasses or tracking every micro-biometric via smart watch. But many others dislike having tech pressed upon them. A recent global survey by market researchers the Harris Poll, 4As, and Infillion found that 54% of people say hearing about AI constantly is “starting to annoy me.” It’s no surprise, then, that a growing number of consumers are seeking out the chunky feel of older tech. For example, the weighty, loud plastic clack of keys, once deemed deeply uncool, is now a selling point. The mechanical-keyboard market grew from $705 million in 2017 to $2.7 billion in 2025, according to the analyst firm Market Research Future , driven largely by e-sports and the rise in working from home. That market is projected to increase by nearly 6% a year from 2026 to 2035 .",
+      "zh": "矛盾的是，叛逆中却有安慰。随着人工智能涌入生活的各个角落，许多消费者正在兴高采烈地为未来做好准备。他们购买 Meta AI 眼镜或通过智能手表跟踪每一个微生物特征。但许多其他人不喜欢科技强加在他们身上。市场研究人员 Harris Poll、4As 和 Infillion 最近进行的一项全球调查发现，54% 的人表示，不断听到人工智能“开始让我烦恼”。因此，越来越多的消费者正在寻求旧科技的厚重感，也就不足为奇了。例如，塑料按键发出的沉重、响亮的咔哒声曾经被认为非常不酷，但现在却成为了一个卖点。根据分析公司 Market Research Future 的数据，机械键盘市场从 2017 年的 7.05 亿美元增长到 2025 年的 27 亿美元，这主要是由电子竞技和在家工作的兴起推动的。预计从 2026 年到 2035 年，该市场将以每年近 6% 的速度增长。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "But there may be more than just aesthetics and geeky performative purchasing going on. The rich sound and feel create sensory feedback—each click gives your brain confirmation of every decision, something you don’t get with flatter, less clamorous modern keyboards or touchscreens. It’s what thinkers like the psychologist James J. Gibson and his adherents call haptic “affordances,” meaning the properties through which the physical world invites us to participate. Stairs invite us to climb. Hefty buttons invite us to click. Slick smartphone touchscreens? Not really. In an ideal world, a growing mass of future-skeptics say, they wouldn’t be here at all. Many yearn for eras they never experienced. This year, a survey of 3,000 people carried out by NBC News found that nearly half of Gen Zers say they would prefer to live in the past—specifically, a time before constant connectivity, when (as one respondent put it) technology was “made for one thing at a time.” Lacking a time machine, what’s a burnt-out consumer to do? Bring the past to life by embracing old gadgets, imperfections and all.",
+      "zh": "但可能不仅仅是美学和极客的表演性购买。丰富的声音和感觉创造了感官反馈——每次点击都会让你的大脑确认每一个决定，这是你用更扁平、不那么喧闹的现代键盘或触摸屏所无法得到的。这就是心理学家詹姆斯·J·吉布森（James J. Gibson）等思想家及其追随者所说的触觉“可供性”，意思是物理世界邀请我们参与的属性。楼梯邀请我们攀爬。巨大的按钮邀请我们点击。光滑的智能手机触摸屏？并不真地。越来越多的未来怀疑论者表示，在理想的世界里，他们根本不会存在。许多人向往他们从未经历过的时代。今年，NBC 新闻对 3000 人进行的一项调查发现，近一半的 Z 世代表示，他们更愿意生活在过去，具体来说，是在没有持续连接的时代，当时（正如一位受访者所说）技术“一次只为一件事而生”。没有时间机器，精疲力尽的消费者该怎么办？拥抱旧的小玩意、不完美的东西等等，让过去焕然一新。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Track to the future",
+      "zh": "追踪未来",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The ’80s are chic again. Pop culture, from Stranger Things to Rivals (an adaptation of the Jilly Cooper bonkbuster book set in ’80s England), has both misty-eyed Gen Xers and wide-eyed kids thinking about the brash, relatively innocent comforts of the Reagan years. And if there’s one prop those shows love, it’s a Walkman. Grandparent to the iPod, it changed the way we listened to music, and made us look good doing it. As with keyboards, buyers are rushing to experience that tangible past. But how?",
+      "zh": "八十年代又时髦了。从《怪奇物语》到《宿敌》（改编自吉莉·库珀的畅销小说，以 80 年代英国为背景）的流行文化，让 X 世代泪流满面，也让孩子们睁大眼睛思考里根时代傲慢、相对天真的舒适。如果有一件道具能表达爱意，那就是随身听。它是 iPod 的祖辈，它改变了我们听音乐的方式，让我们听音乐时看起来很棒。与键盘一样，买家急于体验那有形的过去。但如何呢？",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Cassettes and their players stopped being mass-produced decades ago. Luckily, small companies like We Are Rewind heard the nostalgia blowing in the wind. Getting set up as a new cassette-player manufacturer wasn’t easy, though. As cofounder Matthieu Mazières explains, the industrial ecosystem around the technology has withered.“There are only a handful of suppliers left, so you cannot simply take an old Walkman and reproduce it. Some components no longer exist; some manufacturing knowledge [is] lost,” he says.“We’re working with a technology that is older than some of the people on our team!”",
+      "zh": "磁带及其播放机几十年前就停止了大规模生产。幸运的是，像 We Are Rewind 这样的小公司听到了风中飘扬的怀旧之情。然而，成为一家新的卡带播放器制造商并不容易。正如联合创始人马蒂厄·马齐埃 (Matthieu Mazières) 所解释的那样，围绕该技术的工业生态系统已经萎缩。“只剩下少数供应商了，所以你不能简单地拿一个旧的随身听来复制它。一些组件已不复存在；一些制造知识已经丢失，”他说。“我们正在使用一项比我们团队中的一些人更古老的技术！”",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "The result is a $159 cassette player meant to be ogled , with a porthole in its aluminium body showing off the mechanical guts, thick rows of buttons designed to click satisfyingly, bright yellow foam earbuds, and a range of color schemes from ’80s-style neon orange to the rainbow of Pink Floyd’s iconic Dark Side of the Moon cover art. Modern touches are minor but effective, like a rechargeable lithium-ion battery and a Bluetooth connection. The selling point is not how much the player can do, but how little. Its minimal features, users say , are a tactile, engaging balm compared with digital listening. Spotify interrupts you with endless ads unless you fork out for premium, and music players on our phones compete with notifications. Cassettes offer “an element of purpose,” says Avi Greengart, founder of the technology advisory firm Techsponential : “When you put on an album, you are engaging with the music directly rather than letting an algorithm select from an endless playlist of everything.”",
+      "zh": "结果是一款售价 159 美元的卡带播放器，其铝制机身上的舷窗展示了机械内部结构，一排排厚厚的按钮设计得让人满意，明亮的黄色泡沫耳塞，以及一系列配色方案，从 80 年代风格的霓虹橙色到 Pink Floyd 标志性的《月之暗面》封面艺术的彩虹色。现代的设计虽小但很有效，例如可充电锂离子电池和蓝牙连接。卖点不在于玩家能做多少，而在于能做多少。用户表示，与数字聆听相比，它的最小功能是一种触觉上、引人入胜的安慰。 Spotify 会用没完没了的广告打断你，除非你付费付费，而我们手机上的音乐播放器则与通知竞争。技术咨询公司 Techsponential 的创始人阿维·格林加特 (Avi Greengart) 表示，磁带提供了“目的性元素”：“当你放一张专辑时，你是在直接与音乐互动，而不是让算法从无穷无尽的播放列表中进行选择。”",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Single-purpose gadgets like retro music players, he says, also allow room for boredom, an experience many consumers are (re)learning is a good thing. At the same time, he says, there’s “an increased awareness that being distracted or even radicalized by apps on smartphones is hurting our mental health and productivity.” Many of us openly acknowledge we have a problem. A Pew Research survey from this summer found that over half of Americans admit they spend too much time on their smartphone. “Obsolete” tech, from vinyl to cassettes, should have been killed off by more “efficient” new models, Mazières says. “But efficiency isn’t the only thing people care about. Sometimes they want the opposite. They want to slow down. The limitation becomes the pleasure.”",
+      "zh": "他说，像复古音乐播放器这样的单一用途的小玩意也给无聊提供了空间，许多消费者正在（重新）学习这种体验是一件好事。与此同时，他说，“人们越来越意识到，智能手机上的应用程序分散注意力甚至变得激进正在损害我们的心理健康和生产力。”我们中的许多人公开承认我们有问题。皮尤研究中心今年夏天的一项调查发现，超过一半的美国人承认他们在智能手机上花费了太多时间。马齐埃说，从黑胶唱片到磁带等“过时”技术应该被更“高效”的新型号所淘汰。 “但效率并不是人们唯一关心的事情。有时他们想要相反的东西。他们想要放慢速度。限制变成了乐趣。”",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "They also don’t want the art they love to be hidden in an algorithm. “A beautiful cassette player next to a collection of tapes can almost become part of the interior architecture of a room,” says Mazières. “The cassette itself is a fantastic visual object. The artwork, the typography, the colors—when you put dozens of them together, you create something very personal.” The blend of audio and art has helped We Are Rewind sell over 70,000 players since it launched in 2020.",
+      "zh": "他们也不希望自己喜欢的艺术被隐藏在算法中。 “一个漂亮的录音机和一组磁带几乎可以成为房间内部结构的一部分，”Mazières 说。 “磁带本身就是一个奇妙的视觉对象。艺术品、版式、颜色——当你把几十个放在一起时，你就创造出了非常个性化的东西。”自 2020 年推出以来，音频和艺术的融合帮助 We Are Rewind 售出了超过 70,000 名玩家。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Other audio consumers are not retreating all the way to the ’80s but regressing only a decade or two. Wired headphones are finding favor again, with global sales up by 20% at the start of 2026, according to the analytics firm Circana. This November, Sony re-released its iconic MDR-3R wired headphones. The half-century-old design , lightly updated with in-line mics, promptly sold out multiple times. It’s partly a countercurrent to the tide. Major brands like Apple cut the cord years ago in favor of AirPods and other wireless in-ear sets, which both audiophiles and mass consumers often complain are uncomfortable or lacking in audio quality. They also require charging and rely on sometimes fiddly Bluetooth connections. And they’re expensive—a pair of wireless AirPods Max 2 will set you back $549 , while the wired equivalent costs only $19.",
+      "zh": "其他音频消费者并没有一路退回到 80 年代，而只是倒退了一两年。分析公司 Circana 的数据显示，有线耳机再次受到青睐，到 2026 年初全球销量将增长 20%。今年 11 月，索尼重新发布了其标志性的 MDR-3R 有线耳机。这种已有半个世纪历史的设计，稍微更新了一些内置麦克风，很快就多次售空。这在一定程度上是潮流的逆流。苹果等主要品牌多年前就放弃了耳机线，转而使用 AirPods 和其他无线入耳式耳机，而发烧友和大众消费者经常抱怨这些耳机不舒服或音质不佳。它们还需要充电，并且有时依赖于繁琐的蓝牙连接。而且它们价格昂贵——一对无线 AirPods Max 2 的售价为 549 美元，而有线版的售价仅为 19 美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Conversely, the simplicity of wired earbuds is their biggest asset. “They’re always charged, are clearly connected or disconnected with a physical action, and in-line microphones often sound better than more sophisticated headsets, simply because the mic is placed right next to your mouth,” says Greengart.",
+      "zh": "相反，有线耳机的简单性是它们最大的优点。 Greengart 表示：“它们始终处于充电状态，可以通过物理动作清楚地连接或断开连接，而且内嵌式麦克风通常比更复杂的耳机听起来更好，因为麦克风就放在您的嘴边。”",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Psychologically, some users report that the presence of wires makes them feel more connected to the moment of listening. That may explain why a whole new generation of young lovers are discovering the Y2K-era frisson of sharing an earbud with your crush. Social media accounts like wireditgirls , which features chic women sporting wires as a laid-back lifestyle accessory, also don’t hurt when it comes to spreading the word that cords are cool again.",
+      "zh": "从心理上来说，一些用户报告说，电线的存在让他们在聆听时感觉更亲近。这也许可以解释为什么全新一代的年轻恋人正在体验与心仪对象共用耳机的那种千禧年时代的兴奋感。像wireditgirls这样的社交媒体账户，其特色是时尚女性将电线作为一种悠闲的生活方式配饰，在传播电线再次变得很酷的消息时，也没有什么坏处。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Dumb is the new smart",
+      "zh": "笨蛋是新的聪明人",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "In an age of anxiety, dumb phones are also hot commodities that come with much less baggage than their contemporary cousins. We all now know that as we watch content, the apps on our phone are watching back : harvesting personal data, tracking our movement, and listening for keywords to target ads. For many, this is getting tiresome, and dumb phones are the logical response. These phones—once the preserve of technophobes and people with something to hide—are booming among average Joes and Janes, especially young ones. Among those aged 18 to 24, sales of non-smart phones jumped by 148% between 2021 and 2024, according to the peer-reviewed Partners Universal Innovative Research Publication . No surprise, perhaps, that a generation that’s been bombarded by claims about the harms of blue-light-emitting screens and notification overload are enjoying the pleasures of WhatsApp-less devices. According to Jose Brione, moderator of the r/dumphones forum on Reddit (whose weekly visitor count exploded from under 10,000 in 2020 to 150,000 today), attractive retro aesthetics, a hunger for less screen time, and a concern for privacy are key motivators among the community..",
+      "zh": "在这个焦虑的时代，哑铃手机也是热门商品，它们的负担比同时代的手机要少得多。我们现在都知道，当我们观看内容时，手机上的应用程序会进行回看：收集个人数据，跟踪我们的活动，并监听关键字以定位广告。对于许多人来说，这已经变得令人厌烦，而愚蠢的手机是合乎逻辑的反应。这些手机曾经是技术恐惧症和有东西隐藏的人的专利，现在在普通人，尤其是年轻人中蓬勃发展。根据同行评审的 Partners Universal Innovative Research Publication 的数据，在 18 至 24 岁的人群中，非智能手机的销量在 2021 年至 2024 年间增长了 148%。饱受蓝光屏幕危害和通知过载困扰的一代人正在享受无 WhatsApp 设备的乐趣，这也许并不奇怪。 Reddit 上 r/dumphones 论坛的版主 Jose Brione 表示（其每周访问量从 2020 年的不到 10,000 人猛增到如今的 150,000 人），有吸引力的复古美学、对减少屏幕时间的渴望以及对隐私的关注是社区的关键动机。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "In the US, Brione says, a growing number of public surveillance technologies like automatic license plate recognition cameras are behind the pushback, but there’s also something bigger going on. “I think a major reason driving people toward simple technology is the ‘inescapable’ nature of technology in our lives,” says Brione, who also authored Low-Tech Life: A Guide to Digital Minimalism and runs the online platform Dumbphone Finder. “In the ’90s or aughts, technology at home or work was something that most people adopted willingly or opted into.” Now, he argues, it’s a requirement for a functional modern life, and “people want to exercise a certain level of free will and opt out of a ‘mandated’ system.”",
+      "zh": "布里奥内表示，在美国，越来越多的公共监控技术（例如自动车牌识别摄像头）是造成这种抵制的原因，但还有一些更大的事情正在发生。 “我认为促使人们转向简单技术的一个主要原因是技术在我们的生活中‘不可避免’的本质，”布里奥内说，他也是《低科技生活：数字极简主义指南》一书的作者，并运营着在线平台 Dumbphone Finder。 “在 20 世纪 90 年代左右，大多数人都愿意在家里或工作中采用或选择使用技术。”他认为，现在这是现代生活的必要条件，“人们希望行使一定程度的自由意志，选择退出‘强制’系统。”",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "A booming sub-industry has also sprung up to help make your distracting smartphone a little dumber. NFC keycards like the Bloom Card , for instance, will block distracting apps with a tap against your phone. Other “friction-based” apps make it deliberately difficult for users to binge on addictive content by introducing time limits, scheduling lockout times, or requiring a physical QR code scan.",
+      "zh": "一个蓬勃发展的子行业也如雨后春笋般涌现，帮助你的分散注意力的智能手机变得更加笨拙。例如，像 Bloom Card 这样的 NFC 钥匙卡只需轻按手机即可阻止分散注意力的应用程序。其他“基于摩擦”的应用程序通过引入时间限制、安排锁定时间或要求物理二维码扫描，故意让用户难以沉迷于令人上瘾的内容。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "The past as a product",
+      "zh": "过去作为产品",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Nostalgia has always been a powerful driver of behavior. Now, the desire to turn the clock back is stronger than ever. As Google Trends will tell you, use of the phrase “back in the day” online has spiked by 400% since 2004. What’s going on? Gary Cross, a professor of history at Pennsylvania State University and author of Consumed Nostalgia: Memory in the Age of Fast Capitalism , argues that the phenomenon sped up along with post–World War II consumerism. Pop culture has helped keep desire for the past alive since well before Back to the Future made viewers long for the 1950s the way modern viewers long for the ’80s. “The rebooting has become more common today, but it had predecessors much earlier—as far back as sheet music from the 1890s consumed in the 1920s,” Cross says. It’s a pattern that will recur, not least because reboots are often cheaper and more likely to succeed in an uncertain media market: “Despite a culture that worships novelty, consumers like the familiar—or at least bits of the familiar mixed in.” That love of the familiar explains why studios happily bankrolled not one but two recent movies based on the game Super Mario Bros., with a sequel that became the first billion-dollar-grossing film of 2026 . Each spawned a flood of nostalgic discourse online, buoyed by merchandise and booming secondhand sales of Nintendo consoles . The humble Game Boy is now a collectible and commodity, with games reselling at auction for tens of thousands of dollars.",
+      "zh": "怀旧一直是行为的强大驱动力。现在，让时光倒流的愿望比以往任何时候都更加强烈。正如 Google 趋势将告诉您的那样，自 2004 年以来，“back in the day”一词的在线使用量激增了 400%。这是怎么回事？宾夕法尼亚州立大学历史学教授、《消耗的怀旧：快速资本主义时代的记忆》一书的作者加里·克罗斯认为，这种现象随着二战后的消费主义而加速。早在《回到未来》让观众像现代观众渴望 80 年代一样渴望 1950 年代之前，流行文化就帮助人们保持了对过去的渴望。 “如今，重新启动已经变得更加普遍，但它的前身却要早得多——早在 1920 年代消费 1890 年代的乐谱时就出现了，”克罗斯说。这种模式将会反复出现，尤其是因为在不确定的媒体市场中，重新启动通常更便宜，也更有可能取得成功：“尽管存在崇尚新奇的文化，但消费者还是喜欢熟悉的东西——或者至少是熟悉的东西混合在一起。”这种对熟悉事物的热爱解释了为什么电影公司高兴地资助了不是一部而是两部基于游戏《超级马里奥兄弟》的最新电影，其续集成为 2026 年第一部票房十亿美元的电影。在商品和任天堂游戏机二手销售蓬勃发展的推动下，每一次都在网上引发了大量怀旧言论。不起眼的 Game Boy 现在已成为收藏品和商品，游戏在拍卖会上转售的价格高达数万美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Aging and nostalgia go hand in hand. So as the global elderly population mushrooms (those aged over 65 are set to outnumber people under 18 by 2070, according to the United Nations), it’s no wonder those graying consumers are looking back.",
+      "zh": "衰老和怀旧是相辅相成的。因此，随着全球老年人口的激增（根据联合国的数据，到 2070 年，65 岁以上的人口数量将超过 18 岁以下的人口），难怪那些老龄化的消费者会回头看。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "But old tech is also beloved by some youngsters who never experienced the era of its original release. For under-20s, a digital camera feels pleasingly exotic, and a disposable model even more so. Harry Styles did his part to spread low-tech love to Gen Z when he banned phone cameras at his concert this year and handed out 20,000 disposable snap-shooters.",
+      "zh": "但旧技术也受到一些从未经历过其最初发布时代的年轻人的喜爱。对于 20 岁以下的年轻人来说，数码相机给人一种令人愉悦的异国情调，而一次性相机更是如此。哈利·斯泰尔斯 (Harry Styles) 在今年的音乐会上禁止使用手机摄像头，并分发了 20,000 个一次性快照器，尽了自己的一份力量，向 Z 世代传播了低科技的热爱。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Tangible pleasures aside, there are darker themes propelling the retro wave. Just as the end of the Cold War led the West to experience a collapse of purpose and what the cultural theorist Mark Fisher called our “ lost futures ,” this current age of constant crisis has hardened into what Katharina Niemeyer, professor of media theory at the Université du Québec à Montréal, dubs “timesickness.” Niemeyer, whose work deals extensively with nostalgia and society , argues that our current obsession with retro media and analog gadgets is an attempt to self-medicate.",
+      "zh": "除了有形的乐趣之外，还有一些更黑暗的主题推动着复古浪潮。正如冷战的结束导致西方经历了目标的崩溃以及文化理论家马克·费舍尔所说的“失去的未来”一样，当前这个危机不断的时代已经变成了蒙特利尔魁北克大学媒体理论教授卡塔琳娜·尼迈耶所称的“倒计时病”。尼迈耶的作品广泛涉及怀旧和社会，他认为我们目前对复古媒体和模拟设备的痴迷是一种自我治疗的尝试。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Nostalgia, she reminds us, was first diagnosed in the 17th century not as a cultural trend, but as a physical illness, where one pined for one’s home and the innocent days of childhood. In contrast, reaching for a 35mm camera or vinyl record is now framed by psychologists as an act of personal care: The comforting, simple imperfections of older tech are part of the medicine. As she notes, analog friction is “our answer to the machines of perfection that we ourselves have built.”",
+      "zh": "她提醒我们，怀旧症最初是在 17 世纪被诊断出来的，它不是一种文化趋势，而是一种身体疾病，人们怀念家乡和童年的纯真时光。相比之下，伸手去拿 35 毫米相机或黑胶唱片现在被心理学家视为一种个人护理行为：旧技术令人安慰的、简单的缺陷是药物的一部分。正如她所指出的，模拟摩擦是“我们对自己建造的完美机器的回答”。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Niemeyer imagines that the next few years could see the very things we are trying to escape—AI and Big Tech—capitalizing ever more on this love of the good ol’ days. The commodification of the past is nothing new, and we can see it today in “the accumulation of old objects for sale online, the omnipresence of digitized media texts from the past, the reruns from the media, and AI-generated pictures simulating the ’80s,” she says.",
+      "zh": "尼迈耶想象，未来几年我们可能会看到我们试图逃避的事物——人工智能和大型科技——更多地利用对美好时光的热爱。过去的商品化并不是什么新鲜事，我们今天可以在“网上出售的旧物品的积累、过去数字化媒体文本的无所不在、媒体的重播以及人工智能生成的模拟 80 年代的图片中看到它，”她说。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Is Matthieu Mazières of We Are Rewind worried about such coldhearted commercialization of nostalgia? He maintains with typical Gallic poise that it could “actually strengthen the appeal” of physical objects like cassette players. In fact, the more our everyday lives become automated and virtual, he says, the more users will revolt by seeking warm-blooded, tangible human experiences. “For us,” he says, “authenticity comes from respecting the object itself—how it works, its history, and the music culture surrounding it. We are not trying to sell an illusion of the past, but to bring back experiences that still have meaning today.”",
+      "zh": "《We Are Rewind》的马蒂厄·马齐埃 (Matthieu Mazières) 是否担心这种冷酷无情的怀旧商业化？他以典型的高卢人的态度坚持认为，它可以“实际上增强”磁带播放器等物理对象的吸引力。他说，事实上，我们的日常生活越自动化和虚拟，就越多的用户会通过寻求热血、有形的人类体验来反抗。 “对我们来说，”他说，“真实性来自于对物体本身的尊重——它的工作原理、它的历史以及围绕它的音乐文化。我们并不是试图兜售过去的幻觉，而是带回今天仍然有意义的体验。”",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "Digital minimalist Briones, meanwhile, expects retro-tech adoption to be uneven in the next few years. He uses postwar population distribution as an example. When suburbia became the dominant American lifestyle in the 1950s, he notes, not everyone moved into cookie-cutter houses. Some welcomed suburban life, others remained in cities, and many rural communities stubbornly maintained traditional ways of living.",
+      "zh": "与此同时，数字极简主义者 Briones 预计未来几年复古技术的采用将参差不齐。他以战后人口分布为例。他指出，当郊区在 20 世纪 50 年代成为美国主流生活方式时，并不是每个人都搬进了千篇一律的房子。一些人欢迎郊区生活，另一些人则留在城市，许多农村社区顽固地维持着传统的生活方式。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "He expects a form of tech tribalism to emerge along similar lines by 2030: “Some people will fully embrace AI-first living and give their credit card, address, and Social Security number to whatever agent wins the AI race. Others will intentionally use older devices and digital-minimalist tools when away from work to strike a balance.” Some may rebel against AI altogether, casting off whatever tech shackles they can. “Humans,” Briones says, “have an amazing way of swimming against the current when motivated enough.”",
+      "zh": "他预计到 2030 年，一种类似的科技部落主义将会出现：“有些人将完全拥抱人工智能优先的生活，并将他们的信用卡、地址和社会安全号码提供给在人工智能竞赛中获胜的任何代理。其他人会在下班时故意使用旧设备和数字极简主义工具来取得平衡。”有些人可能会完全反抗人工智能，尽可能地摆脱技术束缚。 “人类，”布里奥内斯说，“当有足够的动力时，他们有一种令人惊叹的逆流游泳方式。”",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "twentysomething",
+      "surface": "twentysomething",
+      "context_en": "Kari Lawler isn’t your typical twentysomething.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "smartphone",
+      "surface": "smartphone",
+      "context_en": "Talk of the latest smartphone is not her vibe.",
+      "phonetic": "/ˈsmɑːtfəʊn/",
+      "pos": "noun",
+      "meaning_zh": "比功能手机具有更先进功能和更大计算能力的手机。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "Lawler, a YouTuber, has amassed 100,000 followers by tinkering with old technology, from Game Boys to early-1980s speech synthesizers.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "synthesizers",
+      "surface": "synthesizers",
+      "context_en": "Lawler, a YouTuber, has amassed 100,000 followers by tinkering with old technology, from Game Boys to early-1980s speech synthesizers.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一种电子乐器，通过电子元件发出声音并具有键盘。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "etch-a-sketches",
+      "surface": "Etch-A-Sketches",
+      "context_en": "As befits a streamer whose setup looks like what you’d get if a tech lab exploded in a 1980s Walmart—crammed with Etch-A-Sketches, a cutout of David Hasselhoff at his Knight Rider sexiest, Nerf guns, and Sega Mega Drive consoles—Lawler loves the tangibility of old hardware and enjoys taking it apart to understand how it works.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "hasselhoff",
+      "surface": "Hasselhoff",
+      "context_en": "As befits a streamer whose setup looks like what you’d get if a tech lab exploded in a 1980s Walmart—crammed with Etch-A-Sketches, a cutout of David Hasselhoff at his Knight Rider sexiest, Nerf guns, and Sega Mega Drive consoles—Lawler loves the tangibility of old hardware and enjoys taking it apart to understand how it works.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "tangibility",
+      "surface": "tangibility",
+      "context_en": "As befits a streamer whose setup looks like what you’d get if a tech lab exploded in a 1980s Walmart—crammed with Etch-A-Sketches, a cutout of David Hasselhoff at his Knight Rider sexiest, Nerf guns, and Sega Mega Drive consoles—Lawler loves the tangibility of old hardware and enjoys taking it apart to understand how it works.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "understand",
+      "surface": "understand",
+      "context_en": "As befits a streamer whose setup looks like what you’d get if a tech lab exploded in a 1980s Walmart—crammed with Etch-A-Sketches, a cutout of David Hasselhoff at his Knight Rider sexiest, Nerf guns, and Sega Mega Drive consoles—Lawler loves the tangibility of old hardware and enjoys taking it apart to understand how it works.",
+      "phonetic": "/ˌɞndəɹˈstand/",
+      "pos": "verb",
+      "meaning_zh": "充分彻底地掌握一个概念，尤其是（词语、陈述、艺术等）意识到其含义和（人）意识到其意图。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "accessible",
+      "surface": "accessible",
+      "context_en": "“On the one hand you could argue that computers are more accessible than ever,” she says, “but it feels like we are getting further and further away from the general public having the ability to truly operate and understand them.” Her channel is helping remedy that, in part by tapping into beloved media.",
+      "phonetic": "/əkˈsɛs.ə.bəl/",
+      "pos": "adj.",
+      "meaning_zh": "易于访问或接近。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "remedy",
+      "surface": "remedy",
+      "context_en": "“On the one hand you could argue that computers are more accessible than ever,” she says, “but it feels like we are getting further and further away from the general public having the ability to truly operate and understand them.” Her channel is helping remedy that, in part by tapping into beloved media.",
+      "phonetic": "/ˈɹɛmədi/",
+      "pos": "noun",
+      "meaning_zh": "纠正或抵消的东西。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "kick-starting",
+      "surface": "kick-starting",
+      "context_en": "Most of her uploads trigger nostalgia ripples that extend beyond her immediate audience, kick-starting conversations among families.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "启动摩托车。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "conversations",
+      "surface": "conversations",
+      "context_en": "Most of her uploads trigger nostalgia ripples that extend beyond her immediate audience, kick-starting conversations among families.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "通过与他人交谈表达和交流个人想法；此外，此类谈话的特定实例或场合。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "As befits a streamer whose setup looks like what you’d get if a tech lab exploded in a 1980s Walmart—crammed with Etch-A-Sketches, a cutout of David Hasselhoff at his Knight Rider sexiest, Nerf guns, and Sega Mega Drive consoles—Lawler loves the tangibility of old hardware and enjoys taking it apart to understand how it works.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, whose) · 共 55 词",
+      "zh": "作为一名主播，他的设置看起来就像是 20 世纪 80 年代沃尔玛里爆炸的技术实验室一样——里面塞满了蚀刻草图、大卫·哈塞尔霍夫 (David Hasselhoff) 在他最性感的《霹雳游侠》中的剪纸、Nerf 枪和世嘉 Mega Drive 控制台——劳勒喜欢旧硬件的有形性，并喜欢将其拆开以了解其工作原理。"
+    },
+    {
+      "id": "s2",
+      "para_index": 1,
+      "en": "“On the one hand you could argue that computers are more accessible than ever,” she says, “but it feels like we are getting further and further away from the general public having the ability to truly operate and understand them.” Her channel is helping remedy that, in part by tapping into beloved media.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 53 词",
+      "zh": "“一方面，你可能会说计算机比以往任何时候都更容易使用，”她说，“但感觉我们距离普通公众真正操作和理解它们的能力越来越远。”她的频道正在帮助解决这个问题，部分方法是利用深受喜爱的媒体。"
+    },
+    {
+      "id": "s3",
+      "para_index": 1,
+      "en": "“A lot of my interest comes from seeing the cool technology in classic films.” In her latest video, she re-created the “Easy Money” ATM hacking scene from Terminator 2, complete with an authentic 1989 Atari Portfolio minicomputer.",
+      "structure": "并列/分句结构 · 共 37 词",
+      "zh": "“我的很多兴趣来自于看到经典电影中的炫酷技术。”在她最新的视频中，她重现了《终结者 2》中的“Easy Money”ATM 黑客场景，并使用了一台正宗的 1989 年 Atari Portfolio 小型计算机。"
+    },
+    {
+      "id": "s4",
+      "para_index": 1,
+      "en": "Videos like this, she says, introduce younger generations to tech they’ve never seen before and engage them not just as consumers but as budding gearheads who see gadgets as artifacts—and portals to the past.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (who) · 共 34 词",
+      "zh": "她说，这样的视频向年轻一代介绍了他们以前从未见过的技术，不仅让他们成为消费者，而且让他们成为将小玩意视为文物和通往过去的门户的初露头角的齿轮迷。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

@@ -1,0 +1,310 @@
+{
+  "id": "2026-12-08-mit-technology-review-the-creator-of-pokemon-go-has-built-an-ai-model-that-mirr",
+  "url_hash": "66e3763e1e9c90cbfe92cb4b8376656cfaec664cd39a675e26ec276ac3be5a35",
+  "title": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Amit Katwala",
+  "published_at": "2026-12-08",
+  "original_url": "https://www.technologyreview.com/2026/12/08/1151617/creator-pokemon-go-ai-model-real-world",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/vega_neural-map.png?resize=1200,600",
+  "local_cover": "media/2026-12-08-mit-technology-review-the-creator-of-pokemon-go-has-built-an-ai-model-that-mirr/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/vega_neural-map.png?resize=1200,600": "media/2026-12-08-mit-technology-review-the-creator-of-pokemon-go-has-built-an-ai-model-that-mirr/cover.webp"
+  },
+  "tags": [
+    "AI",
+    "APP"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 984,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-09T02:02:00+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Niantic Spatial has unveiled Vega , an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a spinout from Niantic, which created the…",
+    "takeaways": [
+      "Niantic Spatial has unveiled Vega , an AI model that can turn photos and sensor data into an accurate 3D map of the rea…",
+      "But Niantic Spatial is also pitching Vega to robotics companies, which could cheaply map a location, train robots in a…",
+      "Some of Vega’s roots lie in the augmented-reality mobile game Pokémon Go, which at one time let players opt in to donat…"
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-08。",
+    "structure": "全文 12 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Niantic Spatial has unveiled Vega , an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company—a spinout from Niantic, which created the hugely popular mobile game Pokémon Go—says the model will help machines navigate the real world.",
+      "zh": "Niantic Spatial 推出了 Vega，这是一种人工智能模型，可以比以前更快地将照片和传感器数据转化为现实世界的准确 3D 地图。该公司是 Niantic 的衍生公司，该公司开发了极受欢迎的手机游戏《Pokémon Go》。该公司表示，该模型将帮助机器在现实世界中导航。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Today’s frontier models are getting better at understanding the physical world, but because they are trained on words and images, their representation of reality is generally not up to date. AI labs have also been building generative “world models” trained on video footage, which try to understand the physical world by predicting the next frame in the same way that a large language model predicts the next word. This method can create effective representations of real-world spaces, but it is vulnerable to hallucinations that limit its usefulness. Humanoid robots of the future, for instance, will need to know exactly where things are, not where they plausibly might be.",
+      "zh": "当今的前沿模型在理解物理世界方面越来越好，但由于它们是接受文字和图像训练的，因此它们对现实的表示通常不是最新的。人工智能实验室还一直在构建基于视频片段训练的生成“世界模型”，该模型试图通过预测下一帧来理解物理世界，就像大型语言模型预测下一个单词一样。这种方法可以创建现实世界空间的有效表示，但它很容易受到幻觉的影响，从而限制了它的实用性。例如，未来的人形机器人需要准确地知道物体在哪里，而不是它们可能在哪里。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "That’s the problem Vega is designed to solve, using real-world data. Users can input images, drone footage, or information from sensors or databases, and it will create a neural map: a representation of the world that incorporates everything it knows, from the placement of objects to the ways a place has changed over time. “This isn’t a hallucination of what could be,” says Dave Citron, Niantic Spatial’s chief product officer. “This is a ground-truth reality of the physical world.”",
+      "zh": "这就是 Vega 旨在使用现实世界数据来解决的问题。用户可以输入图像、无人机镜头或来自传感器或数据库的信息，它将创建一个神经地图：包含它所知道的一切的世界表示，从物体的放置到一个地方随时间变化的方式。 Niantic Spatial 首席产品官戴夫·西特伦 (Dave Citron) 表示：“这并不是幻觉。” “这是物质世界的真实现实。”",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "In the past, a company that wanted to map out one of its factories would have had to spend months scanning with lidar and stitching the data into a 3D model. With Vega, it can film a walk-through with an off-the-shelf 360-degree camera and get a reconstruction in minutes. That means sites can be regularly re-scanned to see what has changed. Although neural maps are designed to be read by other AIs, their understanding of the world also connects to language. Vega knows both where things are and what they are, so scanned sites can be searched with plain text: You can type in “fire extinguisher” or “pressure valve” to find such objects even if no one has labeled the scan.",
+      "zh": "过去，一家公司想要绘制其工厂的地图，必须花费数月时间使用激光雷达进行扫描，并将数据拼接到 3D 模型中。借助 Vega，它可以使用现成的 360 度相机拍摄步行过程，并在几分钟内进行重建。这意味着可以定期重新扫描站点以查看发生了什么变化。尽管神经地图被设计为可供其他人工智能阅读，但它们对世界的理解也与语言有关。 Vega 知道物体在哪里以及它们是什么，因此可以使用纯文本搜索扫描的站点：即使没有人标记扫描，您也可以输入“灭火器”或“压力阀”来查找此类物体。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Niantic Spatial says Vega can reconstruct a scene from a minute of 360-degree video about 25 times faster than its previous system. The company was able to build San Francisco from aerial and street-level imagery over the course of a weekend. Once a neural map has been built, Vega can figure out to within 17 centimeters, on average, where a photo from inside it was taken—even if it was taken in different weather conditions, from an unusual angle, or years earlier.",
+      "zh": "Niantic Spatial 表示，Vega 可以从一分钟的 360 度视频中重建场景，速度比之前的系统快约 25 倍。该公司能够在一个周末的时间内利用空中和街道图像构建旧金山。一旦建立了神经图谱，Vega 就可以在平均 17 厘米的范围内找出从内部拍摄的照片的位置，即使它是在不同的天气条件下、从不寻常的角度或更早几年拍摄的。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "The most obvious uses for this technology are in industrial infrastructure, Citron says: refineries, construction sites, data centers. Combined with other data, a neural map could reveal trends over time—that a hole in the roof of a building is getting bigger, for instance, or how construction traffic for a new data center is affecting the quality of the local roads.",
+      "zh": "Citron 表示，这项技术最明显的用途是工业基础设施：炼油厂、建筑工地、数据中心。与其他数据相结合，神经图可以揭示随时间变化的趋势，例如建筑物屋顶上的洞越来越大，或者新数据中心的施工交通如何影响当地道路的质量。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "But Niantic Spatial is also pitching Vega to robotics companies, which could cheaply map a location, train robots in a simulation built from that map, and then use the map to guide them around without having to rely on GPS. Any data the robots collect from their sensors or cameras could also be fed into the map to keep it current.",
+      "zh": "但 Niantic Spatial 还向机器人公司推销 Vega，这些公司可以廉价地绘制位置图，在根据该地图构建的模拟中训练机器人，然后使用地图引导它们，而无需依赖 GPS。机器人从传感器或摄像头收集的任何数据也可以输入到地图中以保持最新状态。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "This could be one approach to tackling the “sim-to-real gap” —the difficulty that robots trained in simulation have achieving some tasks in the real world, which differs from their simulated world in tiny ways. In a pilot with the robotics company Flexion, Niantic Spatial says, a navigation model trained on its data succeeded 98% of the time, compared with 94% for the same model trained on synthetic data. Since May, the company has also been running a pilot with Coco Robotics, which operates wheeled delivery robots in cities across the US and Europe.",
+      "zh": "这可能是解决“模拟与真实差距”的一种方法，即经过模拟训练的机器人在现实世界中完成某些任务的困难，而现实世界与模拟世界有细微的差别。 Niantic Spatial 表示，在机器人公司 Flexion 的一项试点中，根据其数据训练的导航模型的成功率为 98%，而根据合成数据训练的同一模型的成功率为 94%。自 5 月份以来，该公司还与 Coco Robotics 进行了试点，该公司在美国和欧洲的城市运营轮式送货机器人。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Bill Lakeland, the CEO of Spexi, a drone imaging company that has been working with Niantic Spatial for the last couple of years, says the technology has sped up the process of converting footage from drone flights into maps that his customers can use to solve problems. “Google Earth is pretty to look at, but from a business perspective, you don’t need to look at it,” Lakeland says. “You just need the answer to the question.” Eventually, he says, humans might never need to look at a map again. Instead, they’ll simply ask an AI model to show all the roofs in the city that need replacing, or the buildings damaged in last night’s storm, or the cracks in the sidewalk wider than three millimeters.",
+      "zh": "过去几年一直与 Niantic Spatial 合作的无人机成像公司 Spexi 的首席执行官 Bill Lakeland 表示，这项技术加快了将无人机飞行的镜头转换为客户可以用来解决问题的地图的过程。 “谷歌地球看起来很漂亮，但从商业角度来看，你不需要看它，”莱克兰说。 “你只需要问题的答案。”他说，最终，人类可能永远不需要再看地图了。相反，他们只会要求人工智能模型显示城市中所有需要更换的屋顶，或者在昨晚的暴风雨中受损的建筑物，或者人行道上宽度超过三毫米的裂缝。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "“The problem is a data gap, and particularly a real-time data gap,” says Neil Barbour, an analyst at S&P Global who covers virtual 3D spaces. “As far as AI has come, it is missing an eye on the real world.” Barbour says Vega amounts to a “constantly updating digital twin that has layers of data that weren’t available to it before.”",
+      "zh": "“问题在于数据差距，尤其是实时数据差距，”标准普尔全球 (S&P Global) 虚拟 3D 空间分析师尼尔·巴伯 (Neil Barbour) 表示。 “就人工智能的发展而言，它忽视了现实世界。”巴伯表示，Vega 相当于一个“不断更新的数字孪生体，拥有以前无法获得的数据层”。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Vega is now available to early-access customers through an API and will be rolled out more widely in January. Early users include the government of Singapore and the city of Rancho Cordova in California, which has mapped four square kilometers of its downtown by drone to use in a traffic simulation.",
+      "zh": "Vega 现已通过 API 向早期访问客户开放，并将于 1 月份更广泛地推出。早期用户包括新加坡政府和加利福尼亚州兰乔科尔多瓦市，该市通过无人机绘制了四平方公里的市中心地图，用于交通模拟。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Some of Vega’s roots lie in the augmented-reality mobile game Pokémon Go, which at one time let players opt in to donate scans of their surroundings for research. Citron says some of the ideas spawned during that period of the company’s history made their way into Vega. Even when the technology was focused on mobile gaming, it was always rooted in the real world. “Niantic would not be in the position it is right now had they not had that five-to-10-year experiment with Pokémon Go,” Barbour says.",
+      "zh": "Vega 的部分根源在于增强现实手机游戏 Pokémon Go，该游戏​​一度允许玩家选择捐赠周围环境的扫描图像以供研究。 Citron 表示，公司历史上那个时期产生的一些想法已经融入了 Vega。即使该技术专注于移动游戏，它也始终植根于现实世界。 “如果 Niantic 没有对 Pokémon Go 进行为期 5 到 10 年的实验，他们就不会处于现在的位置，”Barbour 说。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "previously",
+      "surface": "previously",
+      "context_en": "Niantic Spatial has unveiled Vega , an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible.",
+      "phonetic": "/ˈpɹiːvi.əsli/",
+      "pos": "adv.",
+      "meaning_zh": "（使用现在时结构）第一；事先，提前。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "understanding",
+      "surface": "understanding",
+      "context_en": "Today’s frontier models are getting better at understanding the physical world, but because they are trained on words and images, their representation of reality is generally not up to date.",
+      "phonetic": "/ʌndəˈstandɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "充分彻底地掌握一个概念，尤其是（词语、陈述、艺术等）意识到其含义和（人）意识到其意图。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v3",
+      "term": "representation",
+      "surface": "representation",
+      "context_en": "Today’s frontier models are getting better at understanding the physical world, but because they are trained on words and images, their representation of reality is generally not up to date.",
+      "phonetic": "/ˌɹɛp.ɹə.zɛn.ˈteɪ.ʃən/",
+      "pos": "n.",
+      "meaning_zh": "代表其他东西的东西。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "generative",
+      "surface": "generative",
+      "context_en": "AI labs have also been building generative “world models” trained on video footage, which try to understand the physical world by predicting the next frame in the same way that a large language model predicts the next word.",
+      "phonetic": "/dʒəˈnɛɹətɪv/",
+      "pos": "adj.",
+      "meaning_zh": "具有产生、传播、起源或生产的能力。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "understand",
+      "surface": "understanding",
+      "context_en": "Today’s frontier models are getting better at understanding the physical world, but because they are trained on words and images, their representation of reality is generally not up to date.",
+      "phonetic": "/ˌɞndəɹˈstand/",
+      "pos": "verb",
+      "meaning_zh": "充分彻底地掌握一个概念，尤其是（词语、陈述、艺术等）意识到其含义和（人）意识到其意图。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "predicting",
+      "surface": "predicting",
+      "context_en": "AI labs have also been building generative “world models” trained on video footage, which try to understand the physical world by predicting the next frame in the same way that a large language model predicts the next word.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "做出预测：根据知识和推理预测、预言或估计未来事件；基于神秘知识或力量来预言未来事件。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "representations",
+      "surface": "representations",
+      "context_en": "This method can create effective representations of real-world spaces, but it is vulnerable to hallucinations that limit its usefulness.",
+      "phonetic": "/ˌɹɛp.ɹə.zɛn.ˈteɪ.ʃənz/",
+      "pos": "noun",
+      "meaning_zh": "代表其他东西的东西。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "real-world",
+      "surface": "real-world",
+      "context_en": "That’s the problem Vega is designed to solve, using real-world data.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "information",
+      "surface": "information",
+      "context_en": "Users can input images, drone footage, or information from sensors or databases, and it will create a neural map: a representation of the world that incorporates everything it knows, from the placement of objects to the ways a place has changed over time.",
+      "phonetic": "/ˌɪnfəˈmeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "解决不确定性的东西；任何回答“给定实体是什么”问题的东西。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "incorporates",
+      "surface": "incorporates",
+      "context_en": "Users can input images, drone footage, or information from sensors or databases, and it will create a neural map: a representation of the world that incorporates everything it knows, from the placement of objects to the ways a place has changed over time.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "将（某物）作为一部分包含在内。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "everything",
+      "surface": "everything",
+      "context_en": "Users can input images, drone footage, or information from sensors or databases, and it will create a neural map: a representation of the world that incorporates everything it knows, from the placement of objects to the ways a place has changed over time.",
+      "phonetic": "/ˈɛvɹiθɪŋ/",
+      "pos": "pronoun",
+      "meaning_zh": "所有的事情都在讨论中。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "hallucination",
+      "surface": "hallucination",
+      "context_en": "“This isn’t a hallucination of what could be,” says Dave Citron, Niantic Spatial’s chief product officer.",
+      "phonetic": "/həˌluːsɪˈneɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "对不存在的事物的感觉知觉，通常由神经系统紊乱引起，如震颤性谵妄；一种错觉。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Niantic Spatial has unveiled Vega , an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 30 词",
+      "zh": "Niantic Spatial 推出了 Vega，这是一种人工智能模型，可以比以前更快地将照片和传感器数据转化为现实世界的准确 3D 地图。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "The company—a spinout from Niantic, which created the hugely popular mobile game Pokémon Go—says the model will help machines navigate the real world.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 23 词",
+      "zh": "该公司是 Niantic 的衍生公司，该公司开发了极受欢迎的手机游戏《Pokémon Go》。该公司表示，该模型将帮助机器在现实世界中导航。"
+    },
+    {
+      "id": "s3",
+      "para_index": 1,
+      "en": "Today’s frontier models are getting better at understanding the physical world, but because they are trained on words and images, their representation of reality is generally not up to date.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (because) · 共 30 词",
+      "zh": "当今的前沿模型在理解物理世界方面越来越好，但由于它们是接受文字和图像训练的，因此它们对现实的表示通常不是最新的。"
+    },
+    {
+      "id": "s4",
+      "para_index": 1,
+      "en": "AI labs have also been building generative “world models” trained on video footage, which try to understand the physical world by predicting the next frame in the same way that a large language model predicts the next word.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which, that) · 共 38 词",
+      "zh": "人工智能实验室还一直在构建基于视频片段训练的生成“世界模型”，该模型试图通过预测下一帧来理解物理世界，就像大型语言模型预测下一个单词一样。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

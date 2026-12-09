@@ -1,0 +1,800 @@
+{
+  "id": "2026-12-08-hacker-news-top-finding-a-zero-day-rce-in-zoom-s-custom-video-codec",
+  "url_hash": "20c6adaf0b3a87394a33e4f82344e94a1fea91c2f1d95b4383303cf60a10bc7b",
+  "title": "Finding a zero-day RCE in Zoom's custom video codec",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "mtlynch",
+  "published_at": "2026-12-08",
+  "original_url": "https://mrbruh.com/zoom",
+  "cover_image": "",
+  "local_cover": "",
+  "local_media": {},
+  "tags": [
+    "General",
+    "Long Read"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1973,
+  "read_time_min": 10,
+  "score": 9.4,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-09T01:59:39+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Finding a zero-day RCE in Zoom’s custom video codec",
+    "takeaways": [
+      "Finding a zero-day RCE in Zoom’s custom video codec",
+      "What the Chinese model (no not Alice Huang) came up with was actually pretty smart. After the video frame in loaded in…",
+      "If you would like to support me, consider buying me a coffee here."
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-08。",
+    "structure": "全文 94 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Finding a zero-day RCE in Zoom’s custom video codec",
+      "zh": "在 Zoom 的自定义视频编解码器中查找零日 RCE",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "TLDR: Found a Zoom zero-day RCE that is still unpatched.",
+      "zh": "TLDR：发现了一个尚未修补的 Zoom 零日 RCE。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "I had recently read A Security’s writeup where they used AI to find a Zoom zero-day RCE in under 24 hours. I thought it’d be funny if a human could do the same and time how long it took for comparison.",
+      "zh": "我最近读过 A Security 的文章，他们使用 AI 在 24 小时内找到了 Zoom 零日 RCE。我认为如果人类可以做同样的事情并计算比较需要多长时间，那会很有趣。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "I do not recommend anyone else do this, but I ended up working on this for four days straight, starting at 8 am each day and finishing at around 2 am the following morning. In total I estimate I spent about 60 to 70 hours researching.",
+      "zh": "我不建议其他人这样做，但我最终连续工作了四天，每天早上 8 点开始，到第二天凌晨 2 点左右结束。我估计我总共花了大约 60 到 70 个小时进行研究。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "So to start with, I went ahead and loaded the Linux zoom binary in IDA Pro. One slight problem: the zoom binary was over 300 Megabytes and ended up taking over 3 hours for my poor laptop to finish loading.",
+      "zh": "首先，我在 IDA Pro 中加载了 Linux Zoom 二进制文件。一个小问题：zoom 二进制文件超过 300 MB，最终我那可怜的笔记本电脑花了 3 个多小时才完成加载。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "![The IDA Pro function list showing 511,697 functions](https://mrbruh.com/zoom_ida_function_count.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "IDA Pro had found 500 thousand functions, I spent a couple hours digging through it but I could feel my remaining brain cells turning to mush by the second. So I decided to work smarter, not harder.",
+      "zh": "IDA Pro已经找到了50万个函数，我花了几个小时挖掘它，但我能感觉到我剩余的脑细胞每一秒都变成了糊状。所以我决定更聪明地工作，而不是更努力地工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "I extracted Zoom for the other three platforms (Windows, macOS and Android) and found that they are all modular instead of being one big monolithic executable.",
+      "zh": "我提取了其他三个平台（Windows、macOS 和 Android）的 Zoom，发现它们都是模块化的，而不是一个大的整体可执行文件。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The nice thing about modular software is that the libraries they use need to “export” the name and location of any functions they intend to use. Zoom’s first-party binaries and libraries export a total of 70 thousand function names and locations across 148 files. This is extremely useful in figuring out what files do what functionality.",
+      "zh": "模块化软件的好处是，他们使用的库需要“导出”他们想要使用的任何函数的名称和位置。 Zoom 的第一方二进制文件和库在 148 个文件中总共导出 7 万个函数名称和位置。这对于确定哪些文件执行哪些功能非常有用。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Part way through my four day marathon, one of the files I looked at was zlt.dll.",
+      "zh": "在我四天的马拉松比赛中，我查看的文件之一是 zlt.dll。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "I checked the exports and saw several references to a “Decoder” and “Encoder”. Given that Zoom is used for teleconferencing, I figured that zlt.dll was either a video or audio codec.",
+      "zh": "我检查了导出并看到了一些对“解码器”和“编码器”的引用。鉴于 Zoom 用于电话会议，我认为 zlt.dll 是视频或音频编解码器。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "![zlt.dll exports referencing a Decoder and Encoder](https://mrbruh.com/zoom_zlt_exports.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "So I searched the strings for “codec”, and what do you know, I found a bunch of strings containing stuff like “Width”, “Height”, “Framerate” and reference to a video file format called .yuv. So at this point it was pretty clear zlt.dll is a video encoder/decoder.",
+      "zh": "所以我在字符串中搜索“编解码器”，你知道吗，我发现了一堆字符串，其中包含“宽度”、“高度”、“帧速率”等内容以及对名为 .yuv 的视频文件格式的引用。所以现在很清楚 zlt.dll 是一个视频编码器/解码器。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "![Codec related strings inside zlt.dll](https://mrbruh.com/zoom_codec_strings.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "![A description of the YUV video file format](https://mrbruh.com/zoom_yuv_explainer.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "A custom video encoder/decoder made by Zoom is a goldmine for vulnerabilities, it is such a well known issue that in 2025 a $20k bounty was announced if someone was able to make the memory safe (rust) variant of FFMpegs AV1 encoder as quick as the existing C implementation.",
+      "zh": "Zoom 制作的自定义视频编码器/解码器是一个漏洞金矿，这是一个众所周知的问题，以至于在 2025 年，如果有人能够像现有 C 实现一样快地制作 FFMpegs AV1 编码器的内存安全（rust）变体，我们将悬赏 2 万美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "To be precise, this seems to be a custom implementation of an H.264 video decoder/encoder written by Zoom in C++.",
+      "zh": "准确地说，这似乎是 Zoom 用 C++ 编写的 H.264 视频解码器/编码器的自定义实现。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "So after a bunch more digging, I found a video-decoder-related (virtual) function table that looked like this:",
+      "zh": "因此，经过大量挖掘后，我发现了一个与视频解码器相关的（虚拟）函数表，如下所示：",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "![The zltCDecodeSession virtual function table](https://mrbruh.com/zoom_decode_vtable.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "In C++ it would look something like this:",
+      "zh": "在 C++ 中，它看起来像这样：",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "public:",
+      "zh": "民众：",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "virtual int Decode(zltFrameIn*, zltFrameOut*); // sub_1800307E0",
+      "zh": "virtual int Decode(zltFrameIn*, zltFrameOut*); // sub_1800307E0",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "virtual int Dispatch(uint32_t cmd, void* in, void* out);",
+      "zh": "virtual int Dispatch(uint32_t cmd, void* in, void* out);",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "virtual int GetParam(int id, void* out);",
+      "zh": "虚拟 int GetParam(int id, void* out);",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "virtual int SetParam(int id, int* arg);",
+      "zh": "虚拟 int SetParam(int id, int* arg);",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "If we follow the “Decode” function down the chain, we find something interesting.",
+      "zh": "如果我们沿着链向下追踪“解码”功能，我们会发现一些有趣的东西。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "![The Decode function calling zltDec_DecodeInternal](https://mrbruh.com/zoom_decode_slot3.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "![Decode internal](https://mrbruh.com/zoom_decode_internal.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "![Software decoding](https://mrbruh.com/zoom_software_decoding.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "![Frame Init](https://mrbruh.com/zoom_frame_init.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "There are two different types of “frames” we care about in the FrameInit function, an SPS and SEI frame.",
+      "zh": "我们在 FrameInit 函数中关心两种不同类型的“帧”：SPS 和 SEI 帧。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "An SPS frame contains metadata for the video frames that follow it, for example it contains the width and height of the video. SEI frames follow an SPS frame and contain additional video metadata such as captions or HDR information.",
+      "zh": "SPS 帧包含其后面的视频帧的元数据，例如，它包含视频的宽度和高度。 SEI 帧遵循 SPS 帧，并包含附加视频元数据，例如字幕或 HDR 信息。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "For any non SPS frames, the width and height are pulled from the last SPS frame and bitpacked into “picDims”.",
+      "zh": "对于任何非 SPS 帧，宽度和高度从最后一个 SPS 帧中提取并位打包到“picDims”中。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "![Width and height being bitpacked into picDims](https://mrbruh.com/zoom_picdims.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Further through the function, for SPS frames they hardcode a 5120 byte buffer size. For all other frames, the buffer size is set to 2 * Width * Height that the previous SPS frame specified.",
+      "zh": "进一步通过该函数，对于 SPS 帧，它们硬编码了 5120 字节的缓冲区大小。对于所有其他帧，缓冲区大小设置为前一个 SPS 帧指定的 2 * 宽度 * 高度。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "![The 5120 byte buffer size for SPS frames, and 2 * Width * Height for everything else](https://mrbruh.com/zoom_buffer_size.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "This size is then passed into sub_180097D90 which allocates the memory for the frame to be loaded into.",
+      "zh": "然后这个大小被传递到 sub_180097D90 中，它为要加载的帧分配内存。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "![The buffer size being passed into sub_180097D90](https://mrbruh.com/zoom_alloc_call.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "![The function signature of sub_180097D90](https://mrbruh.com/zoom_alloc_signature.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "![convOutSize being assigned to nAllocBytes](https://mrbruh.com/zoom_alloc_bytes.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "![nAllocBytes being passed to malloc](https://mrbruh.com/zoom_alloc_malloc.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "The problem with this is that attackers could trigger a buffer overflow in two separate ways.",
+      "zh": "这样做的问题是攻击者可以通过两种不同的方式触发缓冲区溢出。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "- Create a SPS frame that is larger than 5120 bytes in size",
+      "zh": "- 创建大小大于 5120 字节的 SPS 帧",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "- Create a valid SPS frame stating that the video has dimensions of 1x1, meaning that only a couple of bytes are allocated for the subsequent SEI frame. Then follow that up with a SEI frame larger than the buffer.",
+      "zh": "- 创建一个有效的 SPS 帧，声明视频的尺寸为 1x1，这意味着仅为后续 SEI 帧分配几个字节。然后使用比缓冲区大的 SEI 帧。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "Now to be completely honest, this is where my skills start to run dry. Binary exploitation is by far my biggest weakness.",
+      "zh": "老实说，这就是我的技能开始枯竭的地方。迄今为止，二进制开发是我最大的弱点。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "In CTFs I have been able to find the vulnerable code, but I never seem to be able to turn that into a shell. So I at this point, turn to a Chinese LLM model to help PoC this so I can report it to Zoom.",
+      "zh": "在 CTF 中，我已经能够找到易受攻击的代码，但我似乎始终无法将其转换为 shell。所以我此时求助于中国的 LLM 模型来帮助 PoC，这样我就可以将其报告给 Zoom。",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "![A meme about getting the Chinese LLM to do it instead](https://mrbruh.com/zoom_llm_meme.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "What the Chinese model (no not Alice Huang) came up with was actually pretty smart. After the video frame in loaded in the buffer, is it then parsed by a subsequent function.",
+      "zh": "中国模特（不是爱丽丝·黄）想出的办法实际上非常聪明。将视频帧加载到缓冲区后，然后由后续函数对其进行解析。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "What you could do is overwrite the vtable that pointed to that function’s location with the location of malicious shellcode, which you could also embed in the malicious video frame.",
+      "zh": "您可以做的是用恶意 shellcode 的位置覆盖指向该函数位置的 vtable，您也可以将其嵌入到恶意视频帧中。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "After the buffer is overflowed with our malicious payload, it gets “parsed” but execution instead jumps into our malicious shellcode. Once that happens, you could do anything such as launching calculator, or installing remote access software onto their system.",
+      "zh": "当我们的恶意负载溢出缓冲区后，它会被“解析”，但执行会跳转到我们的恶意 shellcode。一旦发生这种情况，您可以执行任何操作，例如启动计算器或在其系统上安装远程访问软件。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "GLM managed to create a shoddy proof of concept that would load Zoom into memory and then jump execution to the decoder function with a malicious video frame as the input. This would reliably run shellcode and lead a Linux command of my choice to run.",
+      "zh": "GLM 设法创建了一个劣质的概念证明，它将 Zoom 加载到内存中，然后以恶意视频帧作为输入跳转执行到解码器功能。这将可靠地运行 shellcode 并导致我选择的 Linux 命令运行。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "![The proof of concept corrupting the parser vtable and executing the payload](https://mrbruh.com/zoom_poc_output.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "![The marker file appearing once the payload had run](https://mrbruh.com/zoom_poc_marker.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "Live proof of concept",
+      "zh": "现场概念证明",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "The obvious next step is to trigger this live, and remotely from a different device. This, unfortunately, is where issues started to occur.",
+      "zh": "显然，下一步是从不同的设备远程实时触发此操作。不幸的是，这就是问题开始发生的地方。",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "This specific path to trigger the vulnerable decoder requires a setting called “Scalable Video Coding” to be enabled. This is where anyone in the meeting can upload multiple different video “layers”.",
+      "zh": "触发易受攻击的解码器的特定路径需要启用名为“可扩展视频编码”的设置。会议中的任何人都可以在这里上传多个不同的视频“层”。",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "Each layer has a different video quality, such as 1080p, 720p and 360p. Other clients in the meeting can choose which video quality they want to receive. This allows for flexibility, as some people may have better or worse internet connections than others.",
+      "zh": "每层都有不同的视频质量，例如 1080p、720p 和 360p。会议中的其他客户端可以选择他们想要接收的视频质量。这提供了灵活性，因为有些人的互联网连接可能比其他人更好或更差。",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "The problem is that Zoom’s servers decide if, per client, the multi-layer path is enabled. There is almost zero transparency on what is required for Zoom to enable this.",
+      "zh": "问题在于 Zoom 的服务器决定是否为每个客户端启用多层路径。 Zoom 实现这一目标所需的透明度几乎为零。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "My best guess is that it depends on the quality of your internet connection, and how powerful your computer is.",
+      "zh": "我最好的猜测是，这取决于您的互联网连接质量以及您的计算机的功能。",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "I spent about two weeks all up, and even with the help of the LLMs I was not able to get Zoom to enable SVC in a real meeting. I assume it was because my laptop had a pretty weak iGPU or because my internet is really slow.",
+      "zh": "我花了大约两周的时间，即使在法学硕士的帮助下，我也无法让 Zoom 在真正的会议中启用 SVC。我认为这是因为我的笔记本电脑的 iGPU 非常弱或者因为我的互联网速度非常慢。",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "I did not realise this until writing this up, but Zoom on macOS does not require SVC to be enabled for the vulnerable parser to be used. It’s still not of any use though as I don’t own a Mac and am not going to buy one just for this.",
+      "zh": "在写这篇文章之前我没有意识到这一点，但 macOS 上的 Zoom 不需要启用 SVC 来使用易受攻击的解析器。但它仍然没有任何用处，因为我没有 Mac，也不打算为此购买一台。",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "I reported this four months ago in August, and given that I wasn’t able to trigger this remotely I was not expecting a bug bounty payout. Or even if I did, I was not expecting to get the full $50k payout.",
+      "zh": "我在四个月前的八月份报告了这一点，鉴于我无法远程触发这一点，我并不期望获得错误赏金。或者即使我这样做了，我也没有想到会得到 5 万美元的全额赔付。",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "So anyhow, I reported this and basically showed that I could get remote code execution locally by injecting a malicious video frame into the decoder function. But I couldn’t do it remotely because of the SVC bit not being enabled, and asked Zoom for what the requirements were to enable it and if they could tell me I would return with a full proof of concept.",
+      "zh": "所以无论如何，我报告了这一点，并基本上表明我可以通过将恶意视频帧注入解码器功能来在本地远程执行代码。但由于 SVC 位未启用，我无法远程执行此操作，因此我询问 Zoom 启用它的要求是什么，如果他们可以告诉我，我会带着完整的概念证明回来。",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "Zoom responded two months later.",
+      "zh": "Zoom 两个月后做出回应。",
+      "para_uid": ""
+    },
+    {
+      "index": 64,
+      "en": "Client does not have an overflow issue. The POC invokes the encoding interface directly via a hook, thereby bypassing the pre-encoding stream check;",
+      "zh": "客户端不存在溢出问题。 POC通过hook直接调用编码接口，从而绕过编码前流检查；",
+      "para_uid": ""
+    },
+    {
+      "index": 65,
+      "en": "(and closed the report as Informative - Closed)",
+      "zh": "（并将报告关闭为“信息性 - 关闭”）",
+      "para_uid": ""
+    },
+    {
+      "index": 66,
+      "en": "In short, Zoom was saying that this buffer overflow was not exploitable because the attacker does sanitisation before encoding the video to make sure that it’s not corrupted in any way.",
+      "zh": "简而言之，Zoom 表示这种缓冲区溢出无法被利用，因为攻击者在对视频进行编码之前会进行清理，以确保视频不会以任何方式损坏。",
+      "para_uid": ""
+    },
+    {
+      "index": 67,
+      "en": "The problem is that this does not matter in the slightest, as any real attacker can just bypass or disable any client side sanitisation.",
+      "zh": "问题是，这根本不重要，因为任何真正的攻击者都可以绕过或禁用任何客户端清理。",
+      "para_uid": ""
+    },
+    {
+      "index": 68,
+      "en": "I confirmed that there was no sanitisation that I had missed on the victim’s end, and there is nothing that would prevent a custom crafted video frame from reaching them.",
+      "zh": "我确认我在受害者那边没有遗漏任何消毒措施，也没有什么可以阻止定制的视频帧到达他们那里。",
+      "para_uid": ""
+    },
+    {
+      "index": 69,
+      "en": "So I responded to Zoom explained the above, and asking again for the preconditions for the multi-layer video codec to be enabled (they did not respond the first time).",
+      "zh": "于是我回复Zoom解释了上面的情况，并再次询问启用多层视频编解码器的前提条件（他们第一时间没有回复）。",
+      "para_uid": ""
+    },
+    {
+      "index": 70,
+      "en": "They ghosted me for another month, so I asked again and also said that I would be writing this up since they had closed the report and were not planned to fix this issue.",
+      "zh": "他们又给我留了一个月的时间，所以我再次询问，并说我会写这篇文章，因为他们已经关闭了报告，并且不打算解决这个问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 71,
+      "en": "They responded to me within 48 hours saying I needed approval for my writeup, while again ignoring the other parts of my message. So clearly they were reading my messages but did not care enough to respond to the other stuff.",
+      "zh": "他们在 48 小时内回复我，说我的文章需要获得批准，但又忽略了我消息的其他部分。很明显，他们正在阅读我的消息，但并没有足够关心回复其他内容。",
+      "para_uid": ""
+    },
+    {
+      "index": 72,
+      "en": "![Zoom demanding approval before publication](https://mrbruh.com/zoom_approval_comments.avif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 73,
+      "en": "Even if there was sanitisation when receiving and parsing video frames (which there isn’t), I still consider it bad practice to leave a buffer overflow in your video decoder. If it’s not exploitable now, it may be exploitable in a year or two when other parts of the code change, so it’s just a ticking time bomb.",
+      "zh": "即使在接收和解析视频帧时进行了清理（实际上没有），我仍然认为在视频解码器中留下缓冲区溢出是不好的做法。如果现在无法利用，那么一两年后当代码的其他部分发生变化时，它可能会被利用，所以它只是一个定时炸弹。",
+      "para_uid": ""
+    },
+    {
+      "index": 74,
+      "en": "While I understand Zoom not being willing to pay out a bug bounty, I still think that their unwillingness to communicate or fix these issues to be unprofessional and somewhat concerning.",
+      "zh": "虽然我理解 Zoom 不愿意支付错误赏金，但我仍然认为他们不愿意沟通或解决这些问题是不专业的，而且有些令人担忧。",
+      "para_uid": ""
+    },
+    {
+      "index": 75,
+      "en": "At the time of writing, this vulnerability is still present in the latest version of Zoom for Android, Linux, MacOS and Windows.",
+      "zh": "截至撰写本文时，此漏洞仍然存在于 Android、Linux、MacOS 和 Windows 版 Zoom 的最新版本中。",
+      "para_uid": ""
+    },
+    {
+      "index": 76,
+      "en": "At a minimum, I hope that this knowledge will empower you to make the choice on if you wish to continue to use software that has deliberately unpatched vulnerabilities live in it.",
+      "zh": "至少，我希望这些知识能让您做出选择，决定是否继续使用故意未修补漏洞的软件。",
+      "para_uid": ""
+    },
+    {
+      "index": 77,
+      "en": "Reference Material for further research",
+      "zh": "进一步研究的参考资料",
+      "para_uid": ""
+    },
+    {
+      "index": 78,
+      "en": "macOS zlt 7.2.5.90525:",
+      "zh": "macOS zlt 7.2.5.90525：",
+      "para_uid": ""
+    },
+    {
+      "index": 79,
+      "en": "- 0xE48D8 - Header rewriter (zltCBsHeaderConvert)",
+      "zh": "- 0xE48D8 - 标头重写器 (zltCBsHeaderConvert)",
+      "para_uid": ""
+    },
+    {
+      "index": 80,
+      "en": "Windows zlt.dll 7.2.5.51704:",
+      "zh": "Windows zlt.dll 7.2.5.51704：",
+      "para_uid": ""
+    },
+    {
+      "index": 81,
+      "en": "- 0x180098CB0 - Header rewriter (zltCBsHeaderConvert)",
+      "zh": "- 0x180098CB0 - 标头重写器 (zltCBsHeaderConvert)",
+      "para_uid": ""
+    },
+    {
+      "index": 82,
+      "en": "- 0x180097F00 - Uncapped copy",
+      "zh": "- 0x180097F00 - 无上限副本",
+      "para_uid": ""
+    },
+    {
+      "index": 83,
+      "en": "Android libzlt.so 7.2.5.45052:",
+      "zh": "Android libzlt.so 7.2.5.45052：",
+      "para_uid": ""
+    },
+    {
+      "index": 84,
+      "en": "- 0x8ADEC4 - Header rewriter (zltCBsHeaderConvert)",
+      "zh": "- 0x8ADEC4 - 标头重写器 (zltCBsHeaderConvert)",
+      "para_uid": ""
+    },
+    {
+      "index": 85,
+      "en": "- 0x8B6BE0 - Uncapped copy",
+      "zh": "- 0x8B6BE0 - 无上限副本",
+      "para_uid": ""
+    },
+    {
+      "index": 86,
+      "en": "Disclosure Timeline (DD/MM/YYYY)",
+      "zh": "披露时间表（日/月/年）",
+      "para_uid": ""
+    },
+    {
+      "index": 87,
+      "en": "- 17/08/2026 - Found the buffer overflow vulnerability",
+      "zh": "- 17/08/2026 - 发现缓冲区溢出漏洞",
+      "para_uid": ""
+    },
+    {
+      "index": 88,
+      "en": "- 18/08/2026 - Reported it to Zoom",
+      "zh": "- 18/08/2026 - 向 Zoom 报告",
+      "para_uid": ""
+    },
+    {
+      "index": 89,
+      "en": "- 05/10/2026 - Zoom responds and closes report",
+      "zh": "- 05/10/2026 - Zoom 回应并关闭报告",
+      "para_uid": ""
+    },
+    {
+      "index": 90,
+      "en": "- 05/10/2026 - Follow up message sent to Zoom",
+      "zh": "- 05/10/2026 - 发送至 Zoom 的后续消息",
+      "para_uid": ""
+    },
+    {
+      "index": 91,
+      "en": "- 19/10/2026 - Follow up and intent to publish sent",
+      "zh": "- 19/10/2026 - 跟进并意图发布已发送",
+      "para_uid": ""
+    },
+    {
+      "index": 92,
+      "en": "- 20/10/2026 - Zoom responds and says I need permission to publish",
+      "zh": "- 2026 年 10 月 20 日 - Zoom 回复说我需要获得发布许可",
+      "para_uid": ""
+    },
+    {
+      "index": 93,
+      "en": "If you would like to support me, consider buying me a coffee here.",
+      "zh": "如果你想支持我，可以考虑在这里给我买杯咖啡。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "security’s",
+      "surface": "Security’s",
+      "context_en": "I had recently read A Security’s writeup where they used AI to find a Zoom zero-day RCE in under 24 hours.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "comparison",
+      "surface": "comparison",
+      "context_en": "I thought it’d be funny if a human could do the same and time how long it took for comparison.",
+      "phonetic": "/kəmˈpæɹɪsən/",
+      "pos": "noun",
+      "meaning_zh": "比较的行为或被比较的状态或过程。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "researching",
+      "surface": "researching",
+      "context_en": "In total I estimate I spent about 60 to 70 hours researching.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "持续小心地进行搜查或检查；去努力寻求。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "monolithic",
+      "surface": "monolithic",
+      "context_en": "I extracted Zoom for the other three platforms (Windows, macOS and Android) and found that they are all modular instead of being one big monolithic executable.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "属于或类似于巨石。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "executable",
+      "surface": "executable",
+      "context_en": "I extracted Zoom for the other three platforms (Windows, macOS and Android) and found that they are all modular instead of being one big monolithic executable.",
+      "phonetic": "/ˈɛksɪkjuːtəbl/",
+      "pos": "adj.",
+      "meaning_zh": "可以由计算机硬件或 p 代码解释器直接运行而无需进一步处理的文件。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "first-party",
+      "surface": "first-party",
+      "context_en": "Zoom’s first-party binaries and libraries export a total of 70 thousand function names and locations across 148 files.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "functionality",
+      "surface": "functionality",
+      "context_en": "This is extremely useful in figuring out what files do what functionality.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "执行任务或职能的能力；某事物能够或有能力执行的一组功能。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "references",
+      "surface": "references",
+      "context_en": "I checked the exports and saw several references to a “Decoder” and “Encoder”.",
+      "phonetic": "/ˈɹɛf.(ə)ɹən.sɪz/",
+      "pos": "noun",
+      "meaning_zh": "（与某事物）的关系或关系。",
+      "note": "",
+      "para_index": 10,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "teleconferencing",
+      "surface": "teleconferencing",
+      "context_en": "Given that Zoom is used for teleconferencing, I figured that zlt.dll was either a video or audio codec.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "参加电话会议。",
+      "note": "",
+      "para_index": 10,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "referencing",
+      "surface": "referencing",
+      "context_en": "![zlt.dll exports referencing a Decoder and Encoder](https://mrbruh.com/zoom_zlt_exports.avif)",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "提供（文本）的参考文献列表。",
+      "note": "",
+      "para_index": 11,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "containing",
+      "surface": "containing",
+      "context_en": "So I searched the strings for “codec”, and what do you know, I found a bunch of strings containing stuff like “Width”, “Height”, “Framerate” and reference to a video file format called .yuv.",
+      "phonetic": "/kənˈteɪnɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "保持在里面。",
+      "note": "",
+      "para_index": 12,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "description",
+      "surface": "description",
+      "context_en": "![A description of the YUV video file format](https://mrbruh.com/zoom_yuv_explainer.avif)",
+      "phonetic": "/dɪˈskɹɪpʃən/",
+      "pos": "n.",
+      "meaning_zh": "用文字描述任何事物的草图或描述；肖像画或语言表述；对事物或物种的基本品质的列举。",
+      "note": "",
+      "para_index": 14,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 3,
+      "en": "I do not recommend anyone else do this, but I ended up working on this for four days straight, starting at 8 am each day and finishing at around 2 am the following morning.",
+      "structure": "并列/分句结构 · 共 34 词",
+      "zh": "我不建议其他人这样做，但我最终连续工作了四天，每天早上 8 点开始，到第二天凌晨 2 点左右结束。"
+    },
+    {
+      "id": "s2",
+      "para_index": 6,
+      "en": "IDA Pro had found 500 thousand functions, I spent a couple hours digging through it but I could feel my remaining brain cells turning to mush by the second.",
+      "structure": "并列/分句结构 · 共 29 词",
+      "zh": "IDA Pro已经找到了50万个函数，我花了几个小时挖掘它，但我能感觉到我剩余的脑细胞每一秒都变成了糊状。"
+    },
+    {
+      "id": "s3",
+      "para_index": 7,
+      "en": "I extracted Zoom for the other three platforms (Windows, macOS and Android) and found that they are all modular instead of being one big monolithic executable.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 26 词",
+      "zh": "我提取了其他三个平台（Windows、macOS 和 Android）的 Zoom，发现它们都是模块化的，而不是一个大的整体可执行文件。"
+    },
+    {
+      "id": "s4",
+      "para_index": 8,
+      "en": "The nice thing about modular software is that the libraries they use need to “export” the name and location of any functions they intend to use.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 26 词",
+      "zh": "模块化软件的好处是，他们使用的库需要“导出”他们想要使用的任何函数的名称和位置。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

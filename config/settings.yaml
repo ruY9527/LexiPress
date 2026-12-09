@@ -40,6 +40,14 @@ llm:
   price_input_per_1m: 1.0           # 输入 token 单价（每百万 token，人民币）
   price_output_per_1m: 2.0          # 输出 token 单价（每百万 token，人民币）
 
+media:
+  enabled: true                     # 采集/补齐阶段本地化封面与正文插图
+  max_images_per_article: 8
+  max_width_px: 1440
+  max_file_kb: 450
+  quality: 82
+  timeout_sec: 15
+
 tts:
   enabled: true
   voice: "en-US-AndrewMultilingualNeural"  # 默认神经语音音色

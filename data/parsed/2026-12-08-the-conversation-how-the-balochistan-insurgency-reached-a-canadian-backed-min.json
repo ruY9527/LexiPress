@@ -1,0 +1,388 @@
+{
+  "id": "2026-12-08-the-conversation-how-the-balochistan-insurgency-reached-a-canadian-backed-min",
+  "url_hash": "7e2cb86cfecaa211b740d722e383524909dde9f3ce04de2401a1d2c0374cde33",
+  "title": "How the Balochistan insurgency reached a Canadian-backed mine",
+  "editorial_note": "",
+  "source": "The Conversation",
+  "source_id": "the-conversation",
+  "author": "Saira Bano, Assistant Professor in Political Science, Thompson Rivers University",
+  "published_at": "2026-12-08",
+  "original_url": "https://theconversation.com/how-the-balochistan-insurgency-reached-a-canadian-backed-mine-298457",
+  "cover_image": "https://images.theconversation.com/files/776718/original/file-20261207-62-6sxzvq.jpg?ixlib=rb-4.1.1&rect=0%2C531%2C7742%2C3871&q=45&auto=format&w=1356&h=668&fit=crop",
+  "local_cover": "media/2026-12-08-the-conversation-how-the-balochistan-insurgency-reached-a-canadian-backed-min/cover.webp",
+  "local_media": {
+    "https://images.theconversation.com/files/776718/original/file-20261207-62-6sxzvq.jpg?ixlib=rb-4.1.1&rect=0%2C531%2C7742%2C3871&q=45&auto=format&w=1356&h=668&fit=crop": "media/2026-12-08-the-conversation-how-the-balochistan-insurgency-reached-a-canadian-backed-min/cover.webp"
+  },
+  "tags": [
+    "Baloch insurgency",
+    "Mining"
+  ],
+  "primary_category": "business-econ",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 796,
+  "read_time_min": 4,
+  "score": 9.18,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-09T02:01:03+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Separatist militants in the southwestern Pakistani state of Balochistan recently stormed a workers’ camp at the Reko Diq copper and gold project overnight and took workers hostage . The Balochistan Liberation Front clai…",
+    "takeaways": [
+      "Separatist militants in the southwestern Pakistani state of Balochistan recently stormed a workers’ camp at the Reko Di…",
+      "In 2023, militants attacked a convoy carrying Chinese workers in Gwadar . A separate attack near Karachi’s airport kill…",
+      "Saira Bano does not work for, consult, own shares in or receive funding from any company or organisation that would ben…"
+    ],
+    "background": "来自 The Conversation，发布于 2026-12-08。",
+    "structure": "全文 27 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Separatist militants in the southwestern Pakistani state of Balochistan recently stormed a workers’ camp at the Reko Diq copper and gold project overnight and took workers hostage . The Balochistan Liberation Front claimed responsibility for the attack that killed eight people — five Pakistanis, one Australian and two South Africans.",
+      "zh": "巴基斯坦西南部俾路支省的分裂主义武装分子最近连夜袭击了雷科迪克铜金项目的工人营地，并将工人劫持为人质。俾路支解放阵线声称对这起造成八人死亡的袭击负责，其中包括五名巴基斯坦人、一名澳大利亚人和两名南非人。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Toronto-based Barrick Mining, which operates the project and owns half of it, said four employees and four contractors were killed. The company suspended work at the site .",
+      "zh": "总部位于多伦多的巴里克矿业公司负责运营该项目并拥有该项目的一半股权，该公司表示，四名员工和四名承包商遇难。该公司已暂停现场工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Canadian Foreign Affairs Minister Anita Anand condemned the attack and offered Barrick assistance.",
+      "zh": "加拿大外交部长安妮塔·阿南德谴责了这次袭击，并向巴里克提供援助。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "But why did it happen?",
+      "zh": "但为什么会发生这样的事呢？",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Reko Diq is one of the world’s largest undeveloped copper and gold deposits and a key component of Pakistan’s plans to attract foreign investment and boost mineral exports.",
+      "zh": "雷科迪克矿是世界上最大的未开发铜矿和金矿之一，也是巴基斯坦吸引外国投资和促进矿产出口计划的关键组成部分。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "The attack brings a longstanding dispute into focus. Who decides how Balochistan’s resources are developed and who shares in the wealth they generate? Baloch separatists see Reko Diq as part of a pattern in which resources are extracted from the province while local communities have little say over how the benefits are shared.",
+      "zh": "这次袭击使长期存在的争端成为焦点。谁决定如何开发俾路支省的资源以及谁分享其产生的财富？俾路支分离主义者认为雷科迪克是从该省提取资源的模式的一部分，而当地社区对于如何分享利益几乎没有发言权。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Armed groups such as the Balochistan Liberation Front seek independence. The wider dispute also involves political leaders and activists who seek greater provincial autonomy within Pakistan.",
+      "zh": "俾路支解放阵线等武装团体寻求独立。更广泛的争议还涉及寻求巴基斯坦境内更大省级自治权的政治领导人和活动人士。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "A dispute older than the mine",
+      "zh": "一场比矿井更古老的争端",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The Baloch insurgency is rooted in a complaint Balochistan has carried for decades: the province is Pakistan’s largest by territory and richest in natural resources, yet still its poorest .",
+      "zh": "俾路支叛乱根源于俾路支省数十年来的抱怨：该省是巴基斯坦面积最大、自然资源最丰富的省份，但仍然是最贫穷的省份。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Long before Reko Diq, natural gas from the Sui fields was a flashpoint . Baloch leaders sought a greater share of royalties from the gas produced in their province and a greater say over how it was developed.",
+      "zh": "早在雷科·迪克之前，隋油田的天然气就曾是一个热点。俾路支领导人寻求从本省生产的天然气中获得更大份额的特许权使用费，并对其开发方式拥有更大的发言权。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Pakistan’s 18th constitutional amendment expanded provincial powers in 2010, but changes on paper did not settle who exercises power in practice.",
+      "zh": "2010年，巴基斯坦第18次宪法修正案扩大了省级权力，但纸面上的变化并没有解决实际权力由谁行使的问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "The port of Gwadar is another point of contention. It’s the flagship project of the China Pakistan Economic Corridor and is being built on Balochistan’s coast , but Baloch leaders argue that local people see little of the benefit.",
+      "zh": "瓜达尔港是另一个争论点。这是中巴经济走廊的旗舰项目，正在俾路支省海岸建设，但俾路支省领导人认为，当地人几乎看不到任何好处。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "The port is operated by a Chinese company under a 40-year lease . The jobs, contracts and revenues around it have largely gone to outsiders, while Gwadar city itself still struggles with clean drinking water and reliable electricity.",
+      "zh": "该港口由一家中国公司经营，租期为 40 年。周围的工作、合同和收入大部分都流向了外来者，而瓜达尔市本身仍在为清洁的饮用水和可靠的电力而苦苦挣扎。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "In 2023, militants attacked a convoy carrying Chinese workers in Gwadar . A separate attack near Karachi’s airport killed two Chinese nationals in 2024.",
+      "zh": "2023年，武装分子在瓜达尔袭击了一支载有中国工人的车队。 2024 年，卡拉奇机场附近发生的另一起袭击事件导致两名中国公民死亡。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "The Balochistan Liberation Army claimed responsibility for both.",
+      "zh": "俾路支解放军声称对这两起事件负责。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The attack on Reko Diq is part of this ongoing history. For decades, Baloch militants have targeted the projects that symbolize outside control of the province’s wealth. What’s new is the larger scale of the target.",
+      "zh": "对雷科·迪克的袭击是这段持续历史的一部分。几十年来，俾路支武装分子一直瞄准那些象征着该省财富受到外部控制的项目。不同的是目标的规模更大了。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Pakistan’s allegations and India’s denial",
+      "zh": "巴基斯坦的指控和印度的否认",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Pakistan’s first response to the Reko Diq attack was to blame India. Interior Minister Mohsin Naqvi said he had no doubt India’s intelligence agency, RAW, was behind the attack and that Pakistan had evidence to support the charge.",
+      "zh": "巴基斯坦对雷科迪克袭击事件的第一反应是指责印度。内政部长穆赫辛·纳克维表示，他毫不怀疑印度情报机构 RAW 是此次袭击的幕后黑手，巴基斯坦有证据支持这一指控。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "India rejected the allegation, calling it “poorly orchestrated gimmicks by Pakistan.” Pakistan has long alleged that India helps Baloch militants in an effort to obstruct the country’s development — first to sabotage the China Pakistan Economic Corridor and now to scare away the foreign investment Pakistan is courting to extract the province’s minerals.",
+      "zh": "印度否认了这一指控，称其为“巴基斯坦精心策划的噱头”。巴基斯坦长期以来一直声称印度帮助俾路支武装分子，以阻碍该国的发展——首先是为了破坏中巴经济走廊，现在是为了吓跑巴基斯坦为开采该省矿产而吸引的外国投资。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "The Reko Diq attack came three weeks after Islamabad hosted a minerals conference to attract investors to Balochistan’s reserves.",
+      "zh": "雷科迪克袭击发生三周前，伊斯兰堡举办了一次矿产会议，以吸引投资者投资俾路支省的储量。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "The blame game is part of a longer pattern, and so is the response inside Balochistan. For two decades, Pakistan’s security forces have met the insurgency with force. Human Rights Watch documented a pattern of enforced disappearances in which soldiers, paramilitary troops and intelligence officers picked up Baloch nationalist and suspected militants, then denied any knowledge of them.",
+      "zh": "指责游戏是长期模式的一部分，俾路支省内部的反应也是如此。二十年来，巴基斯坦安全部队一直以武力镇压叛乱分子。人权观察记录了一种强迫失踪的模式，其中士兵、准军事部队和情报官员抓获了俾路支民族主义者和可疑武装分子，然后否认对他们有任何了解。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Amnesty International counted at least 249 Baloch activists who have disappeared or been slain in less than a year between 2010 and 2011 alone. Baloch rights groups say the practice continues: one documented 628 disappearances in 2024 . The Pakistan government denies that enforced disappearance is state policy.",
+      "zh": "国际特赦组织统计，仅 2010 年至 2011 年不到一年的时间里，至少就有 249 名俾路支活动人士失踪或被杀害。俾路支人权组织称这种做法仍在继续：2024 年有记录显示 628 人失踪。巴基斯坦政府否认强迫失踪是国家政策。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Peaceful movements such as the women-led Baloch Yakjehti Committee have organized protests over enforced disappearances, most prominently a long march in December 2023.",
+      "zh": "妇女领导的 Baloch Yakjehti 委员会等和平运动组织了针对强迫失踪的抗议活动，其中最引人注目的是 2023 年 12 月的长征。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Families want to know what happened to relatives who vanished after being taken into custody. A 2025 fact-finding mission by the Human Rights Commission of Pakistan documented enforced disappearances and restrictions on peaceful protests.",
+      "zh": "家人想知道被拘留后失踪的亲属怎么样了。巴基斯坦人权委员会 2025 年的一次实况调查团记录了强迫失踪和对和平抗议的限制。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "When authorities restrict the very avenues through which citizens can raise grievances, they deepen the distrust that has long fuelled the conflict in Balochistan.",
+      "zh": "当当局限制公民提出申诉的渠道时，他们就会加深长期以来助长俾路支省冲突的不信任。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Many questions will remain when the work at Reko Diq resumes: Can communities influence decisions about mining in their districts? Will they see a share of the wealth? Will families get answers about those who have disappeared?",
+      "zh": "当雷科迪克的工作恢复时，仍然存在许多问题：社区能否影响其所在地区的采矿决策？他们会分享财富吗？失踪者的家人会得到答案吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Saira Bano does not work for, consult, own shares in or receive funding from any company or organisation that would benefit from this article, and has disclosed no relevant affiliations beyond their academic appointment.",
+      "zh": "Saira Bano 不为任何可从本文中受益的公司或组织工作、咨询、拥有股份或接受其资助，并且未披露除其学术任命之外的任何相关关系。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "separatist",
+      "surface": "Separatist",
+      "context_en": "Separatist militants in the southwestern Pakistani state of Balochistan recently stormed a workers’ camp at the Reko Diq copper and gold project overnight and took workers hostage .",
+      "phonetic": "/ˈsɛpəɹətɪst/",
+      "pos": "n.",
+      "meaning_zh": "主张与既定教会分离的人；任何不同教派或分裂派的成员。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "southwestern",
+      "surface": "southwestern",
+      "context_en": "Separatist militants in the southwestern Pakistani state of Balochistan recently stormed a workers’ camp at the Reko Diq copper and gold project overnight and took workers hostage .",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "属于或关于西南地区的。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "balochistan",
+      "surface": "Balochistan",
+      "context_en": "Separatist militants in the southwestern Pakistani state of Balochistan recently stormed a workers’ camp at the Reko Diq copper and gold project overnight and took workers hostage .",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "liberation",
+      "surface": "Liberation",
+      "context_en": "The Balochistan Liberation Front claimed responsibility for the attack that killed eight people — five Pakistanis, one Australian and two South Africans.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "解放的行为或被解放的状态。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "responsibility",
+      "surface": "responsibility",
+      "context_en": "The Balochistan Liberation Front claimed responsibility for the attack that killed eight people — five Pakistanis, one Australian and two South Africans.",
+      "phonetic": "/ɹɪˌspɑnsəˈbɪlɪɾi/",
+      "pos": "n.",
+      "meaning_zh": "负责、负责或负责的状态。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "pakistanis",
+      "surface": "Pakistanis",
+      "context_en": "The Balochistan Liberation Front claimed responsibility for the attack that killed eight people — five Pakistanis, one Australian and two South Africans.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "toronto-based",
+      "surface": "Toronto-based",
+      "context_en": "Toronto-based Barrick Mining, which operates the project and owns half of it, said four employees and four contractors were killed.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "contractors",
+      "surface": "contractors",
+      "context_en": "Toronto-based Barrick Mining, which operates the project and owns half of it, said four employees and four contractors were killed.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "建造或改进建筑物的个人或公司。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "assistance",
+      "surface": "assistance",
+      "context_en": "Canadian Foreign Affairs Minister Anita Anand condemned the attack and offered Barrick assistance.",
+      "phonetic": "/əˈsɪs.təns/",
+      "pos": "n.",
+      "meaning_zh": "援助;帮助;协助的行为或结果。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "undeveloped",
+      "surface": "undeveloped",
+      "context_en": "Reko Diq is one of the world’s largest undeveloped copper and gold deposits and a key component of Pakistan’s plans to attract foreign investment and boost mineral exports.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "未开发或使用",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "pakistan’s",
+      "surface": "Pakistan’s",
+      "context_en": "Reko Diq is one of the world’s largest undeveloped copper and gold deposits and a key component of Pakistan’s plans to attract foreign investment and boost mineral exports.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "investment",
+      "surface": "investment",
+      "context_en": "Reko Diq is one of the world’s largest undeveloped copper and gold deposits and a key component of Pakistan’s plans to attract foreign investment and boost mineral exports.",
+      "phonetic": "/ɪnˈvɛsmənt/",
+      "pos": "n.",
+      "meaning_zh": "投资行为或被投资状态。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Separatist militants in the southwestern Pakistani state of Balochistan recently stormed a workers’ camp at the Reko Diq copper and gold project overnight and took workers hostage .",
+      "structure": "简单句结构 · 共 28 词",
+      "zh": "巴基斯坦西南部俾路支省的分裂主义武装分子最近连夜袭击了雷科迪克铜金项目的工人营地，并将工人劫持为人质。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "Reko Diq is one of the world’s largest undeveloped copper and gold deposits and a key component of Pakistan’s plans to attract foreign investment and boost mineral exports.",
+      "structure": "简单句结构 · 共 28 词",
+      "zh": "雷科迪克矿是世界上最大的未开发铜矿和金矿之一，也是巴基斯坦吸引外国投资和促进矿产出口计划的关键组成部分。"
+    },
+    {
+      "id": "s3",
+      "para_index": 5,
+      "en": "Baloch separatists see Reko Diq as part of a pattern in which resources are extracted from the province while local communities have little say over how the benefits are shared.",
+      "structure": "并列/分句结构 · 含定语/状语引导词 (while, which) · 共 30 词",
+      "zh": "俾路支分离主义者认为雷科迪克是从该省提取资源的模式的一部分，而当地社区对于如何分享利益几乎没有发言权。"
+    },
+    {
+      "id": "s4",
+      "para_index": 8,
+      "en": "The Baloch insurgency is rooted in a complaint Balochistan has carried for decades: the province is Pakistan’s largest by territory and richest in natural resources, yet still its poorest .",
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "俾路支叛乱根源于俾路支省数十年来的抱怨：该省是巴基斯坦面积最大、自然资源最丰富的省份，但仍然是最贫穷的省份。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
