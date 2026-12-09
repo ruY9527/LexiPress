@@ -394,6 +394,24 @@ class StudyParser:
         except Exception:  # noqa: BLE001
             return ""
 
+    async def _enrich_rule_fallback(self, parsed: ParsedArticle) -> str:
+        """无 Key 规则模式补全：逐段译文 → 生词 IPA/中文释义 → 长难句中文。
+
+        全部步骤都自带静默降级；任何一步失败都保留已有数据，不影响主流程。
+        """
+
+        backend = await self._fill_missing_with_free_mt(parsed.paragraphs)
+        if parsed.parser_mode != "rule":
+            return backend
+        try:
+            from .dict_enricher import DictEnricher
+
+            enricher = DictEnricher(self.settings, proxy=self.settings.harvester.proxy)
+            await enricher.enrich(parsed)
+        except Exception:  # noqa: BLE001
+            pass
+        return backend
+
     async def parse_article(self, raw: RawArticle, force_rule_only: bool = False) -> ParsedArticle:
         """解析单篇；无 LLM Key 或异常时自动降级规则模式 + 免密机器翻译补齐译文。"""
 
@@ -403,7 +421,7 @@ class StudyParser:
 
         if not self.llm_available:
             fallback = self.rule_parser.parse(raw)
-            mt_backend = await self._fill_missing_with_free_mt(fallback.paragraphs)
+            mt_backend = await self._enrich_rule_fallback(fallback)
             if mt_backend:
                 setattr(fallback, "translation_backend", mt_backend)
             return fallback
@@ -417,7 +435,7 @@ class StudyParser:
             self.stats.failures += 1
             fallback = self.rule_parser.parse(raw)
             fallback.parser_mode = "rule"
-            mt_backend = await self._fill_missing_with_free_mt(fallback.paragraphs)
+            mt_backend = await self._enrich_rule_fallback(fallback)
             if mt_backend:
                 setattr(fallback, "translation_backend", mt_backend)
             # 把失败原因带出去，便于后台可见
@@ -959,23 +977,30 @@ class ParseService:
             return {"ok": False, "message": f"文章 {article_id} 尚未解析"}
         parsed = ParsedArticle.model_validate(data)
         before = sum(1 for p in parsed.paragraphs if (p.zh or "").strip())
-        backend = await self.parser._fill_missing_with_free_mt(parsed.paragraphs)
+        vocab_before = sum(1 for v in parsed.vocab if (v.phonetic or "").strip() and (v.meaning_zh or "").strip())
+        sentence_before = sum(1 for s in parsed.sentences if (s.zh or "").strip())
+        backend = await self.parser._enrich_rule_fallback(parsed)
         after = sum(1 for p in parsed.paragraphs if (p.zh or "").strip())
+        vocab_after = sum(1 for v in parsed.vocab if (v.phonetic or "").strip() and (v.meaning_zh or "").strip())
+        sentence_after = sum(1 for s in parsed.sentences if (s.zh or "").strip())
+        dict_added = (vocab_after - vocab_before) + (sentence_after - sentence_before)
         total_translatable = sum(
             1 for p in parsed.paragraphs if not StudyParser._is_non_translatable(p.en)
         )
-        if after > before:
+        if after > before or dict_added > 0:
             already_published = any(e.get("id") == article_id for e in self.storage.load_index())
             self.storage.export_parsed_article(parsed, update_index=already_published)
+        successful = after > before or dict_added > 0 or total_translatable == 0
         return {
-            "ok": after > 0 or total_translatable == 0,
+            "ok": successful,
             "id": parsed.id,
             "mode": parsed.parser_mode,
             "backend": backend or "none",
             "added": after - before,
+            "dict_added": dict_added,
             "translated": after,
             "total_paragraphs": total_translatable,
-            "message": "" if (after > 0 or total_translatable == 0) else "免密翻译引擎暂不可达，请检查网络或代理设置",
+            "message": "" if successful else "免密翻译 / 词典接口暂不可达，请检查网络或代理设置",
         }
 
     async def parse_many(self, article_ids: list[str], force_rule_only: bool = False, publish: bool = False) -> dict[str, Any]:

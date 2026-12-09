@@ -15,10 +15,13 @@
     每日触发时刻，24 小时制 "HH:mm"，默认 07:30
 
 .PARAMETER Mode
-    crawl | full，决定 run_daily.ps1 的执行深度，默认 crawl（更省 LLM 成本）
+    crawl | full | autopublish，决定 run_daily.ps1 的执行深度，默认 crawl（更省 LLM 成本）
 
 .PARAMETER Limit
-    每日发布上限，0 表示使用 settings.yaml 里的 daily_publish_limit
+    crawl/full 模式每日发布上限，0 表示使用 settings.yaml 里的 daily_publish_limit
+
+.PARAMETER Top
+    autopublish 模式精选篇数（传给 run_daily.ps1 -Top，默认由 CLI 取 5）
 
 .PARAMETER AutoPush
     注册时附带 -AutoPush，让每日任务跑完自动 commit + push
@@ -28,6 +31,7 @@
 
 .EXAMPLE
     .\scripts\register_task.ps1 -Action install -Time "07:30" -Mode crawl
+    .\scripts\register_task.ps1 -Action install -Time "07:30" -Mode autopublish -Top 5 -AutoPush
     .\scripts\register_task.ps1 -Action status
     .\scripts\register_task.ps1 -Action uninstall
 #>
@@ -39,10 +43,12 @@ param(
     [ValidatePattern('^\d{1,2}:\d{2}$')]
     [string]$Time = '07:30',
 
-    [ValidateSet('crawl', 'full')]
+    [ValidateSet('crawl', 'full', 'autopublish')]
     [string]$Mode = 'crawl',
 
     [int]$Limit = 0,
+
+    [int]$Top = 0,
 
     [switch]$AutoPush,
 
@@ -102,7 +108,10 @@ switch ($Action) {
             '-File', ('"{0}"' -f $Runner)
             '-Mode', $Mode
         )
-        if ($Limit -gt 0) { $argumentParts += @('-Limit', "$Limit") }
+        if ($Mode -eq 'autopublish') {
+            if ($Top -gt 0) { $argumentParts += @('-Top', "$Top") }
+        }
+        elseif ($Limit -gt 0) { $argumentParts += @('-Limit', "$Limit") }
         if ($AutoPush) { $argumentParts += '-AutoPush' }
         $argumentLine = ($argumentParts -join ' ')
 
@@ -131,11 +140,11 @@ switch ($Action) {
             -Trigger $trigger `
             -Settings $settings `
             -Principal $principal `
-            -Description 'LexiPress 每日自动采集 / 精读 / 构建（v2.2 LocalSchedulerKit）' | Out-Null
+            -Description 'LexiPress 每日自动采集 / 精选 / 精读 / 媒体本地化 / 构建（v2.6 LocalSchedulerKit）' | Out-Null
 
         Write-Info ("✓ 已注册计划任务 {0}" -f $TaskName) 'Green'
         Write-Info ("  触发时间 : 每日 {0}" -f $Time)
-        Write-Info ("  执行模式 : {0}{1}" -f $Mode, $(if ($AutoPush) { '（含 AutoPush）' } else { '' }))
+        Write-Info ("  执行模式 : {0}{1}{2}" -f $Mode, $(if ($Mode -eq 'autopublish' -and $Top -gt 0) { " -Top $Top" } else { '' }), $(if ($AutoPush) { '（含 AutoPush）' } else { '' }))
         Write-Info ("  工作目录 : {0}" -f $Root)
         Write-Info ("  可执行   : {0} {1}" -f $pwshPath.Source, $argumentLine)
         Write-Info ''

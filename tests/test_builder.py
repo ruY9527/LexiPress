@@ -408,9 +408,10 @@ def test_rss_feed_is_valid_rss2(built):
     assert '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">' in xml
     assert xml.count("<item>") == 3
     assert "<title>Test Article Number 3</title>" in xml
-    assert "<guid isPermaLink=\"true\">/LexiPress/articles/2026-11-23-test-article-3/</guid>" in xml
+    origin = load_settings().site.public_origin
+    assert f'<guid isPermaLink="true">{origin}/LexiPress/articles/2026-11-23-test-article-3/</guid>' in xml
     assert "<pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>" in xml
-    assert '<atom:link href="/LexiPress/feed.xml" rel="self"' in xml
+    assert f'<atom:link href="{origin}/LexiPress/feed.xml" rel="self"' in xml
     # XML 必须可解析
     import xml.etree.ElementTree as ET
 

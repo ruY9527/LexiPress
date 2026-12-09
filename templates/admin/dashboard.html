@@ -138,6 +138,22 @@
   </section>
 </div>
 
+{# ---------------- v2.6 Phase 2 · 本机 Ollama 零费用解析 ---------------- #}
+<section class="card" style="margin-top:16px;" data-role="ollama-card">
+  <div class="card__head">
+    <h2 class="card__title">本机 Ollama · 零 Key 全量 LLM 解析</h2>
+    <button class="btn btn--sm btn--ghost" type="button" data-action="ollama-refresh">重新检测</button>
+  </div>
+  <div class="card__body">
+    <p style="font-size:0.78rem;color:var(--text-secondary);">
+      状态：<strong data-role="ollama-status">检测中…</strong>
+      <span data-role="ollama-models" class="mono"></span>
+    </p>
+    <pre class="publish-log" data-role="ollama-snippet" style="white-space:pre-wrap;">读取中…</pre>
+    <button class="btn btn--sm" type="button" data-action="ollama-copy">复制 .env 配置片段</button>
+  </div>
+</section>
+
 {# ---------------- v2.2 · 成本账本 ---------------- #}
 <section class="card" style="margin-top:16px;" data-role="cost-card">
   <div class="card__head">

@@ -590,6 +590,42 @@ class Doctor:
                 "干净" if not bad else f"发现：{', '.join(bad)}",
             )
 
+        # v2.6 Phase 1：media.py 必须惰性导入 httpx / PIL
+        media_src = self.root / "src" / "media.py"
+        if media_src.exists():
+            bad_top = [
+                ln.strip()
+                for ln in media_src.read_text(encoding="utf-8", errors="replace").splitlines()
+                if not ln.startswith((" ", "\t"))
+                and (ln.strip().startswith(("import httpx", "from httpx", "import PIL", "from PIL")))
+            ]
+            self.add(
+                "media_lazy_import",
+                "构建纯净性",
+                "src/media.py 惰性导入 httpx / PIL",
+                PASS if not bad_top else FAIL,
+                "无顶层导入" if not bad_top else f"发现顶层导入：{bad_top[0]}",
+            )
+
+        # v2.6 Phase 2：dict_enricher.py 必须惰性导入 httpx / translator
+        dict_src = self.root / "src" / "dict_enricher.py"
+        if dict_src.exists():
+            bad_top = [
+                ln.strip()
+                for ln in dict_src.read_text(encoding="utf-8", errors="replace").splitlines()
+                if not ln.startswith((" ", "\t"))
+                and (
+                    ln.strip().startswith(("import httpx", "from httpx", "from .translator", "from src.translator"))
+                )
+            ]
+            self.add(
+                "dict_enricher_lazy_import",
+                "构建纯净性",
+                "src/dict_enricher.py 惰性导入重依赖",
+                PASS if not bad_top else FAIL,
+                "无顶层导入" if not bad_top else f"发现顶层导入：{bad_top[0]}",
+            )
+
     # ------------------------------------------------------------------
     # 6. Git 工作区
     # ------------------------------------------------------------------
@@ -677,6 +713,19 @@ class Doctor:
                     if ignored or total_mb < 200
                     else "音频体积较大，考虑把 data/audio/ 加入 .gitignore 或改用 public_audio_base_url",
                 )
+
+        media_dir = DATA_DIR / "media"
+        if media_dir.exists():
+            files = [p for p in media_dir.rglob("*") if p.is_file()]
+            total_mb = round(sum(p.stat().st_size for p in files) / (1024 * 1024), 2)
+            self.add(
+                "media_size",
+                "Git",
+                "本地化媒体体积",
+                WARN if total_mb > 80 else PASS,
+                f"{len(files)} 个文件 · {total_mb} MB",
+                hint="" if total_mb <= 80 else "媒体体积超过 80MB，建议提高压缩率或降低 max_images_per_article",
+            )
 
     # ------------------------------------------------------------------
     # 7. 外刊源连通性

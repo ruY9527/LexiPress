@@ -77,6 +77,23 @@ def _load_asset(storage: Storage, article_id: str) -> ParsedArticle:
     return ParsedArticle.model_validate(data)
 
 
+def _translation_completeness(data: dict[str, Any] | None) -> dict[str, Any]:
+    """Phase 4：为列表行提供统一的译文完整度与本地封面指示。"""
+
+    payload = data or {}
+    paragraphs = [
+        p for p in (payload.get("paragraphs") or [])
+        if isinstance(p, dict) and not StudyParser._is_non_translatable(str(p.get("en") or ""))
+    ]
+    translated = sum(1 for p in paragraphs if str(p.get("zh") or "").strip())
+    return {
+        "translated_count": translated,
+        "translatable_count": len(paragraphs),
+        "missing_zh_count": len(paragraphs) - translated,
+        "has_local_cover": bool(str(payload.get("local_cover") or "").strip()),
+    }
+
+
 def _save_asset(storage: Storage, asset: ParsedArticle) -> None:
     published = any(e.get("id") == asset.id for e in storage.load_index())
     storage.export_parsed_article(asset, update_index=published)
@@ -286,8 +303,30 @@ async def list_articles(
         category=category,
         content_type=content_type,
     )
+    for item in result.get("items") or []:
+        item.update(_translation_completeness(storage.load_parsed(str(item.get("id") or ""))))
     result["status_labels"] = STATUS_LABELS
     return ok(result)
+
+
+@router.get("/publish/summary")
+async def publish_summary() -> dict[str, Any]:
+    """Phase 4：发布中心的译文完整度汇总（每篇含 translated_count 等字段）。"""
+
+    storage = get_storage()
+    published = {str(e.get("id") or "") for e in storage.load_index()}
+    rows: list[dict[str, Any]] = []
+    for article in storage.iter_parsed_articles():
+        row = article.model_dump(mode="json")
+        row.update(_translation_completeness(row))
+        row["online"] = article.id in published
+        rows.append(row)
+    return ok({
+        "articles": rows,
+        "total": len(rows),
+        "missing_zh_total": sum(int(r["missing_zh_count"]) for r in rows),
+        "local_cover_total": sum(1 for r in rows if r["has_local_cover"]),
+    })
 
 
 @router.post("/articles/reclassify")
@@ -628,7 +667,14 @@ async def reparse_missing_articles(payload: dict[str, Any] = Body(default={})) -
             and not str(p.get("zh") or "").strip()
             for p in paras
         )
-        if has_missing_zh or (use_llm and data.get("parser_mode") != "llm"):
+        has_missing_dict = any(
+            not str(v.get("phonetic") or "").strip() or not str(v.get("meaning_zh") or "").strip()
+            for v in (data.get("vocab") or []) if isinstance(v, dict)
+        ) or any(
+            not str(s.get("zh") or "").strip()
+            for s in (data.get("sentences") or []) if isinstance(s, dict)
+        )
+        if has_missing_zh or has_missing_dict or (use_llm and data.get("parser_mode") != "llm"):
             targets.append(aid)
 
     limit = int(payload.get("limit") or 0)
@@ -657,6 +703,58 @@ async def reparse_missing_articles(payload: dict[str, Any] = Body(default={})) -
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     engine = "LLM" if use_llm else "免密机器翻译"
     return ok({**result, "targets": len(targets)}, f"已通过{engine}补全 {len(result.get('parsed', []))}/{len(targets)} 篇")
+
+
+@router.post("/articles/{article_id}/localize-media")
+async def localize_article_media(article_id: str) -> dict[str, Any]:
+    """Phase 1：本地化单篇文章的封面与正文插图（失败保留外链）。"""
+
+    from ..media import MediaLocalizer
+
+    storage = get_storage()
+    asset = _load_asset(storage, article_id)
+    async with _asset_lock(article_id):
+        result = await MediaLocalizer(load_settings()).localize_and_save(asset, storage)
+    return ok(result.to_dict(), f"本地化 {result.downloaded} 张，复用 {result.reused} 张")
+
+
+@router.post("/media/localize-all")
+async def localize_all_media(payload: dict[str, Any] = Body(default={})) -> dict[str, Any]:
+    """Phase 1：批量本地化所有已上线文章的图片。"""
+
+    from ..media import MediaLocalizer
+
+    if TASKS.is_running("media"):
+        raise HTTPException(status_code=409, detail="已有媒体本地化任务在运行，请稍候")
+    storage = get_storage()
+    settings = load_settings()
+    ids = [str(e.get("id") or "").strip() for e in storage.load_index()]
+    ids = [aid for aid in ids if aid and storage.load_parsed(aid)]
+    limit = int(payload.get("limit") or 0)
+    if limit > 0:
+        ids = ids[:limit]
+
+    async def factory() -> dict[str, Any]:
+        localizer = MediaLocalizer(settings)
+        results: list[dict[str, Any]] = []
+        new_count = 0
+        warnings = 0
+        for aid in ids:
+            data = storage.load_parsed(aid)
+            if not data:
+                continue
+            asset = ParsedArticle.model_validate(data)
+            res = await localizer.localize_and_save(asset, storage)
+            new_count += res.downloaded
+            warnings += len(res.warnings)
+            results.append(res.to_dict())
+        return {"targets": len(ids), "downloaded": new_count, "warnings": warnings, "results": results}
+
+    try:
+        result = await TASKS.run("media", factory, task_label=f"本地化图片 {len(ids)} 篇")
+    except TaskConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return ok(result, f"新增 {result['downloaded']} 张本地图片，{result['warnings']} 条警告")
 
 
 @router.post("/articles/{article_id}/publish")
@@ -970,6 +1068,38 @@ async def llm_usage(days: int = 30) -> dict[str, Any]:
     storage = get_storage()
     window = max(1, min(int(days), 365))
     return ok(storage.get_llm_usage_summary(days=window))
+
+
+@router.get("/llm/ollama-models")
+async def ollama_models() -> dict[str, Any]:
+    """探测本机 Ollama（2 秒超时）；未启动时不报错，返回 running=false。"""
+
+    payload: dict[str, Any] = {
+        "running": False,
+        "models": [],
+        "env_snippet": "LLM_BASE_URL=http://127.0.0.1:11434/v1\nLLM_MODEL=llama3.1\nLLM_API_KEY=ollama",
+    }
+    try:
+        import httpx
+
+        async with httpx.AsyncClient(timeout=2.0, trust_env=False) as client:
+            response = await client.get("http://127.0.0.1:11434/api/tags")
+            response.raise_for_status()
+            data = response.json()
+        models = [
+            str(item.get("name") or item.get("model") or "")
+            for item in (data.get("models") or [])
+            if isinstance(item, dict)
+        ]
+        payload.update({"running": True, "models": [m for m in models if m]})
+        if payload["models"]:
+            payload["env_snippet"] = (
+                "LLM_BASE_URL=http://127.0.0.1:11434/v1\n"
+                f"LLM_MODEL={payload['models'][0]}\nLLM_API_KEY=ollama"
+            )
+    except Exception:  # noqa: BLE001 - Ollama 未安装 / 未启动时静默返回
+        pass
+    return ok(payload)
 
 
 # ---------------------------------------------------------------------------

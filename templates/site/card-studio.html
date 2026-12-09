@@ -103,10 +103,18 @@
       <label>模板<select data-role="card-template"><option value="editorial-paper">晨纸精读</option><option value="vocab-notes">词汇札记（羊皮纸）</option><option value="deep-ink">深夜墨韵（暗夜）</option></select></label>
 
       <h2>排版与导出</h2>
+      <div class="preset-pills" role="group" aria-label="社媒画幅预设">
+        <button type="button" data-preset="xhs" aria-pressed="false">小红书 3:4</button>
+        <button type="button" data-preset="douyin" aria-pressed="false">抖音 9:16</button>
+        <button type="button" data-preset="square" aria-pressed="false">方图 1:1</button>
+        <button type="button" data-preset="long" aria-pressed="false">精读长图</button>
+        <button type="button" data-preset="ultra" aria-pressed="false">超长图文</button>
+      </div>
       <label>语言<select data-role="card-language"><option value="bilingual">中英双语</option><option value="en">纯英文</option></select></label>
       <label>字号<select data-role="card-font"><option value="s">紧凑</option><option value="m" selected>标准</option><option value="l">舒展</option></select></label>
       <label>PNG 宽度<select data-role="card-width"><option value="720">720 px</option><option value="1080" selected>1080 px</option></select></label>
-      <label>单张高度策略<select data-role="card-height"><option value="3072">标准分图（3072 px）</option><option value="6000">长图（能力检测后最高 6000 px）</option></select></label>
+      <label>单张高度策略<select data-role="card-height"><option value="1080">方图 1:1（1080 px）</option><option value="1440">小红书 3:4（1440 px）</option><option value="1920">抖音 9:16（1920 px）</option><option value="3072" selected>标准分图（3072 px）</option><option value="6000">长图（能力检测后最高 6000 px）</option></select></label>
+      <label class="check-row"><input type="checkbox" data-role="cover-slide"> 首页添加自动封面（品牌 + 同源封面图 + 金句）</label>
 
       <h2>显示选项</h2>
       <label class="check-row"><input type="checkbox" data-role="include-reflection"> 分享图包含个人心得</label>
@@ -124,6 +132,7 @@
 {% endblock %}
 {% block scripts %}
 <script src="{{ base_url }}/static/js/card-layout.js?v={{ version_hash }}" defer></script>
+<script src="{{ base_url }}/static/js/mini-zip.js?v={{ version_hash }}" defer></script>
 <script src="{{ base_url }}/static/js/vendor/qrcode.js?v={{ version_hash }}" defer></script>
 <script src="{{ base_url }}/static/js/card-renderer.js?v={{ version_hash }}" defer></script>
 <script src="{{ base_url }}/static/js/card-studio.js?v={{ version_hash }}" defer></script>

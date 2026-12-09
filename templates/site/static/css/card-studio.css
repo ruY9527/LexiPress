@@ -508,6 +508,34 @@
   font-weight: 600;
 }
 
+/* v2.6 Phase 3 · 社媒画幅胶囊预设 */
+.preset-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.preset-pills button {
+  padding: 6px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  background: var(--bg-page);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.preset-pills button:hover { border-color: var(--border-strong); }
+
+.preset-pills button.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
 .swatch-dot {
   width: 24px;
   height: 24px;

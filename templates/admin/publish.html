@@ -84,6 +84,8 @@
       <button class="funnel-pill" data-filter="rule">⚙ 规则模式 · 未译 (<span data-count="rule">{{ stats.rule_mode_count }}</span>)</button>
       <button class="funnel-pill" data-filter="noaudio">🎙️ 缺神经语音 (<span data-count="noaudio">{{ stats.no_audio_count }}</span>)</button>
       <span class="spacer"></span>
+      <button class="btn btn--sm" data-action="reparse-missing" title="无 Key 时自动走免密翻译 + 词典与长难句补强">🌐 一键补全缺失译文</button>
+      <button class="btn btn--sm" data-action="localize-media" title="下载封面与正文插图到 data/media/">🖼️ 一键本地化图片</button>
       <button class="btn btn--sm btn--primary" data-action="publish-all">🚀 全部待上线一键上线</button>
     </div>
     <p style="margin:10px 0 2px;font-size:0.76rem;line-height:1.7;color:var(--text-muted);">
@@ -116,13 +118,12 @@
                 <span class="badge {{ 'badge--published' if r.parser_mode == 'llm' else 'badge--shortlisted' }}">
                   {{ '✨ LLM 精读' if r.parser_mode == 'llm' else '⚙ 规则降级' }}
                 </span>
+                <span class="badge {{ 'badge--published' if r.missing_zh_count == 0 else ('badge--rejected' if r.translated_count == 0 else 'badge--warn') }}" title="译文完整度">译 {{ r.translated_count }}/{{ r.translatable_count }}</span>
+                {% if r.has_local_cover %}<span class="badge badge--published" title="封面已本地化">🖼️ 本地封面</span>{% endif %}
               </div>
               <span class="publish-detail">
-                {% if r.parser_mode == 'llm' %}
-                译文 {{ r.translated_count }}/{{ r.paragraph_count }}段 · {{ r.vocab_count }}词 · {{ r.sentence_count }}长难句 · {{ '🎙️已配音' if r.has_audio else '无语音' }}
-                {% else %}
-                仅英文分段 · 未生成中文译文 · {{ r.vocab_count }}词 · {{ r.sentence_count }}长难句
-                {% endif %}
+                {% if r.parser_mode == 'rule' %}仅英文分段 · 未生成中文译文 · {% endif %}
+                译文 {{ r.translated_count }}/{{ r.translatable_count }}段{% if r.missing_zh_count %}（缺 {{ r.missing_zh_count }}）{% endif %} · {{ r.vocab_count }}词 · {{ r.sentence_count }}长难句 · {{ '🎙️已配音' if r.has_audio else '无语音' }}
               </span>
               {% if r.has_overview %}<span class="publish-detail">含中文导读</span>{% endif %}
               <span class="publish-detail">解析于 {{ r.parsed_at or '—' }} · {{ r.source or '—' }}</span>

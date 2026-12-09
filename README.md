@@ -226,6 +226,22 @@ v2.2 不改动 v1.0 / v2.0 / v2.1 的任何既有契约：`data/parsed/*.json`�
 | **全站静态资源防缓存撕裂** | `src/builder.py` 的 `build_version_hash()` 同时哈希文章与 `templates/site/static/**`，为全部模板的 CSS/JS 注入 `?v={{ version_hash }}` 并同步轮换 `dist/sw.js` 的 `CACHE_VERSION`。 |
 | **Windows 启动脚本编码修复** | `start.bat` / `stop.bat` / `lexipress.bat` 重写为纯 ASCII，彻底解决 Windows CMD（GBK 代码页）解析 UTF-8 中文注释导致的报错。 |
 
+## v2.6.0 · 媒体本地化、零 Key 全量精读补强与社媒卡片 2.0
+
+v2.6.0 完整覆盖 7 个 Phase，全部保持 `requirements-build.txt` 四包纯净、`base_url` 双模式与存量 JSON/DB 向后兼容。详细变更与实测数字见 [plan/17_2026-12-08_V2_6_Delivery_Report.md](plan/17_2026-12-08_V2_6_Delivery_Report.md)。
+
+| Phase | 用户可见能力 | 关键入口 |
+| :--- | :--- | :--- |
+| **1 · 媒体本地化** | 封面与正文插图下载、压缩为 WebP 落盘 `data/media/<id>/`，构建时同源拷贝到 `dist/media/`；离线 PWA 与精读卡不再裂图。 | `python main.py --localize-media`；后台「🖼️ 一键本地化图片」 |
+| **2 · 零 Key 补强** | 规则模式文章自动补齐 IPA、中文释义与长难句译文；免费词典缓存 `data/dict_cache.json`；一键探测本机 Ollama 模型。 | `python main.py --reparse-missing`；`/api/llm/ollama-models` |
+| **3 · CardStudio 2.0** | 小红书 3:4、抖音 9:16、方图 1:1、长图与超长图文一键预设；可选自动封面首图；多页 PNG 纯前端零依赖打包为单个 ZIP（标准 CRC32 + STORE）。 | 精读卡工作室右侧「画幅预设 / 自动封面」与「📦 打包下载全部」 |
+| **4 · 后台可视化** | 候选池与发布中心显示 `译 N/M` 完整度徽章和本地封面标识，顶部一键补全译文 / 本地化图片并提示重建。 | `/api/articles`、`/api/publish/summary` |
+| **5 · 学习复盘** | 工作台新增「📈 学习复盘」：12 周活跃热力图、5 项核心指标、领域偏好 Top 10，以及 UTF-8 BOM 的 Anki TSV 导出（全部 / 待复习 / 指定考纲）。 | 学习工作台抽屉 → 学习复盘 |
+| **6 · 自动发版** | 推送 `v*` Tag 自动跑构建 + 卡片布局校验并创建 GitHub Release（`-rc` / `-beta` 自动预发布）。 | `.github/workflows/release.yml` |
+| **7 · 一键精选发布** | 单命令无头走完「采集 → 多样性精选 Top 5 → 解析 → 图片本地化 → 质量门禁 → 构建 → 可选白名单推送」；支持 `--dry-run` / `--skip-crawl` / `--push`，每天追加 `logs/autopublish-YYYY-MM-DD.log`。 | `python main.py --autopublish --top 5`；根目录纯 ASCII `publish.bat` |
+
+构建纯净性红线保持不变：`requirements-build.txt` 仍只有 `Jinja2 / pydantic / PyYAML / python-dotenv`；`src/media.py` 与 `src/dict_enricher.py` 中的 `httpx` / `PIL` / `FreeTranslator` 全部惰性导入，`src/autopublish.py` 顶层同样不加载采集/解析重依赖。新增 CSS/JS 全部带 `?v={{ version_hash }}` 并兼容 `base_url="/LexiPress"` 与 `base_url=""`；根目录 `publish.bat` 为纯 ASCII，避免 Windows CMD（GBK）解析报错。
+
 ## 🏗️ 架构
 
 ```
@@ -255,7 +271,7 @@ v2.2 不改动 v1.0 / v2.0 / v2.1 的任何既有契约：`data/parsed/*.json`�
 
 ```
 LexiPress/
-├── .github/workflows/         # deploy-site.yml（纯渲染部署）
+├── .github/workflows/         # deploy-site.yml（纯渲染部署）+ release.yml（Tag 自动发版）
 ├── config/                    # settings.yaml（站点/采集/LLM/TTS/后台）+ feeds.yaml（订阅源）
 ├── src/
 │   ├── models.py              # Pydantic v2 数据契约（含 AudioSegment）
@@ -268,6 +284,9 @@ LexiPress/
 │   ├── taxonomy.py            # v2.4 ArticleTaxonomyEngine（纯标准库，10 领域 / 6 体裁 / 标签归一）
 │   ├── tts.py                 # v2.2 NeuralPodcastTTS（惰性导入 edge_tts）
 │   ├── builder.py             # 静态站生成器 + study-data.json + 归档/专题/RSS/PWA
+│   ├── media.py               # v2.6 MediaLocalizer（惰性导入 httpx / PIL）
+│   ├── dict_enricher.py       # v2.6 离线词典 + 长难句补强（惰性导入重依赖）
+│   ├── autopublish.py         # v2.6 Phase 7 七步无头编排 + 白名单安全推送
 │   ├── learning_refs.py       # SourceAnchor、revision、Tutor 种子校验
 │   ├── tutor_models.py        # Tutor 请求 / 回答严格数据契约
 │   ├── tutor.py               # 证据构造、模型调用、引用核验、成本埋点
@@ -277,7 +296,7 @@ LexiPress/
 │   ├── site/                  # 前台、工作台、VocabAtlas、CardStudio、Archive、Topics
 │   │   └── static/            # js/（SourceRefs / IndexedDB / Gist v2 / Tutor / 播客播放器）+ icons/
 │   └── admin/                 # 后台模板 + static/(admin.css/js)
-├── data/                      # index.json + parsed/ + wordlists/（7 级词包）+ mastery_profile.json + lexipress.db + audio/
+├── data/                      # index.json + parsed/ + media/ + wordlists/（7 级词包）+ mastery_profile.json + lexipress.db + audio/
 ├── dist/                      # 静态构建产物（.gitignore 忽略）
 ├── docs/                      # v2.1 技术参考与过程记录
 ├── plan/                      # 需求规范与逐版交付报告
@@ -285,7 +304,8 @@ LexiPress/
 ├── tests/                     # pytest + Node 纯函数 / 状态 / 布局测试
 ├── start.bat / stop.bat       # Windows 纯 ASCII 一键启停脚本（默认后台运行）
 ├── lexipress.bat              # Windows 一站式命令行/交互菜单总入口
-├── main.py                    # 统一 CLI 入口（--admin / --pipeline / --crawl-only / --build-only / --reparse-missing / --doctor）
+├── publish.bat                # Windows 纯 ASCII 一键精选发布（透传 --top / --dry-run / --push 等参数）
+├── main.py                    # 统一 CLI 入口（--admin / --pipeline / --crawl-only / --build-only / --reparse-missing / --autopublish / --doctor）
 ├── requirements.txt           # 完整开发依赖（本地采集/解析/后台/语音用）
 ├── requirements-build.txt     # 构建最小依赖（仅 4 个轻量包）
 └── README.md
@@ -304,6 +324,7 @@ LexiPress/
 | `start.bat` | **默认后台启动**本地后台并自动打开浏览器（关闭黑框不影响使用）；支持 `start.bat --fg`（前台日志模式）、`start.bat -Port 8089`（换端口） |
 | `stop.bat` | 优雅停止后台服务（PID 文件优先，端口健康校验兜底，未运行时幂等退出） |
 | `lexipress.bat` | 一站式总入口；无参数双击进入中文编号菜单，支持 `admin / site / stop / status / crawl / full / build / doctor / setup / test / help` 子命令 |
+| `publish.bat` | v2.6 Phase 7 一键无头精选发布；默认 `--autopublish --top 5`，可透传 `--dry-run` / `--skip-crawl` / `--push` / `--max-per-source` 等参数 |
 
 #### `scripts/` 目录下全部辅助脚本
 
@@ -312,8 +333,8 @@ LexiPress/
 | `scripts/start_admin.ps1` / `stop_admin.ps1` | Windows PowerShell 启停核心实现（被 `start.bat` / `stop.bat` 调用，含健康检查、PID 管理、首次自动构建 `dist/`） |
 | `scripts/lexipress.ps1` / `_common.ps1` | 交互菜单与 conda `base` Python 自动定位公共函数 |
 | `scripts/setup_env.ps1` | 一键校验 conda 环境、补装 `requirements.txt` 依赖并初始化配置 |
-| `scripts/run_daily.ps1` | 每日定时更新脚本（`-Mode crawl\|full -Limit N -AutoPush`），自动写 `logs/daily-YYYY-MM-DD.log` 并清理 30 天前日志 |
-| `scripts/register_task.ps1` | 注册/查询/卸载 Windows 计划任务 `LexiPress-Daily`（`-Action install\|status\|uninstall -Time "07:30"`） |
+| `scripts/run_daily.ps1` | 每日定时更新脚本（`-Mode crawl\|full\|autopublish -Limit N -Top 5 -SkipCrawl -DryRun -AutoPush`），自动写 `logs/daily-YYYY-MM-DD.log` 并清理 30 天前日志；`-AutoPush` 白名单新增 `data/media/` |
+| `scripts/register_task.ps1` | 注册/查询/卸载 Windows 计划任务 `LexiPress-Daily`（`-Action install\|status\|uninstall -Time "07:30" -Mode crawl\|full\|autopublish -Top 5`） |
 | `scripts/enable-github-pages.ps1` | 通过 GitHub CLI 辅助启用仓库 GitHub Pages（Actions 部署源） |
 | `scripts/seed_demo.py` | 写入内置示例精读文章用于演示与回归测试 |
 | `scripts/doctor.py` | 发布前全量体检核心模块（`python main.py --doctor` 调用） |
@@ -398,8 +419,16 @@ python main.py --crawl-only
 # 仅基于 data/parsed/ 重建静态站
 python main.py --build-only
 
-# 一键补全缺失译文（有 LLM Key 走 LLM 完整重解析；无 Key 自动走免密机器翻译补齐）并自动重建
+# 一键补全缺失译文（有 LLM Key 走 LLM；无 Key 自动补齐段落译文 + 生词 IPA/释义 + 长难句译文）并自动重建
 python main.py --reparse-missing
+# v2.6 Phase 1：一键本地化封面与正文插图，随后自动重建 dist/
+python main.py --localize-media
+
+# v2.6 Phase 7：无头全流程精选发布（默认 Top 5，单源上限 2）
+python main.py --autopublish --top 5
+python main.py --autopublish --top 5 --skip-crawl --dry-run   # 只预演榜单，不落盘
+python main.py --autopublish --top 5 --push                   # 构建通过后白名单暂存并提交推送
+publish.bat --top 5 --dry-run                                # Windows 一键入口（纯 ASCII）
 
 # v2.2 上线体检（发布前跑一次；可加 --json / --check-feeds / --ping-llm）
 python main.py --doctor
@@ -410,6 +439,9 @@ python main.py --doctor
 ```powershell
 # 手动跑一次每日更新（写 logs/daily-YYYY-MM-DD.log，自动清理 30 天前日志）
 pwsh -File scripts/run_daily.ps1 -Mode full -Limit 3
+
+# v2.6 无头闭环（多样性精选 + 本地化 + 门禁 + 构建）
+pwsh -File scripts/run_daily.ps1 -Mode autopublish -Top 5 -AutoPush
 
 # 注册 Windows 计划任务 LexiPress-Daily，每天 07:30 跑采集+构建
 pwsh -File scripts/register_task.ps1 -Action install -Time "07:30" -Mode crawl
@@ -439,13 +471,18 @@ python -m pip install "edge-tts>=6.1.12"
 在已有 conda base 中执行，不创建虚拟环境：
 
 ```bash
-# Python：模型、解析、后台、SourceRefs、Tutor API、doctor、成本账本、熟词表、TTS
+# Python：模型、解析、后台、SourceRefs、Tutor API、doctor、成本账本、熟词表、TTS、媒体、词典、无头发布
 python -m pytest tests -q
 
-# Node：旧兼容状态、v2.1 学习协议、Canvas 布局
+# Node：旧兼容状态、v2.1 学习协议、Canvas 布局、零依赖 ZIP、学习复盘
 node tests/frontend_state.test.js
 node tests/frontend_learning.test.js
 node tests/frontend_card_layout.test.js
+node tests/frontend_mini_zip.test.js
+node tests/frontend_insights.test.js
+
+# 无头发布预演（不落盘、不推送）
+python main.py --autopublish --top 5 --skip-crawl --dry-run
 
 # 上线体检 + 构建与真实 Chromium
 python main.py --doctor
@@ -456,11 +493,12 @@ python scripts/e2e_learning_check.py --shots
 
 | 验收项 | 已执行结果 | 覆盖重点 |
 | :--- | :--- | :--- |
-| Python | **365 passed**（注：沙箱内 1 项跨进程回环启动测试需本地非沙箱执行） | v2.1–v2.4 基线 + 新增免密翻译回退、防相对序号覆盖、漏翻拆批补翻、静态资源版本戳 |
-| Node | **48 passed**（9 + 25 + 12 + 2） | 状态、ID、SRS、同步、隐私、200 段长文布局、空译文不刷屏与图片行过滤、音频回归 |
+| Python | **405 passed** | v2.1–v2.6 全部基线 + 媒体本地化、离线词典补强、后台完整度、无头精选发布 |
+| Node | **73 checks**（9 + 25 + 22 + 3 + 14） | 状态、学习协议、社媒画幅/封面、纯前端 ZIP、学习复盘 |
 | 浏览器 E2E | **105/105 passed** | 前台 / 后台 / 响应式 / 发布中心 / 候选池全链路 |
 | 学习 E2E | **48/48 passed** | IndexedDB、WAL、双标签、Gist 分片、Tutor、三种卡片、PNG、手机 |
-| `--doctor` | **✓ 23 / ⚠ 5 / ✗ 0 / – 0** | 配置、密钥、资产、产物、构建纯净性、Git、音频忽略策略 |
+| 无头发布预演 | **Top 5 榜单正常输出** | `--autopublish --top 5 --skip-crawl --dry-run` 不写 parsed/index、不推送 |
+| `--doctor` | **✓ 26 / ⚠ 5 / ✗ 0 / – 0** | 配置、密钥、资产、产物、构建纯净性、Git、音频忽略策略 |
 | 构建 | **8 篇文章 / 25 页** | 全站 8 篇 100% 本地中文译文覆盖、base_url、PWA 版本哈希、归档、专题、RSS、音频装配 |
 | PNG / QR | 回顾双宽度、全文分页、专题 QR | Pillow 解码与 OpenCV 二维码识别 |
 

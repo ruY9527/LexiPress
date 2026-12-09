@@ -9,6 +9,10 @@
   "published_at": "2026-11-23",
   "original_url": "https://www.technologyreview.com/2026/11/23/1149392/why-using-rocks-for-carbon-removal-could-eventually-reduce-crop-growth",
   "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/Drone-Rice-Fields-3.jpg?resize=1200,600",
+  "local_cover": "media/2026-11-23-mit-technology-review-why-using-rocks-for-carbon-removal-could-eventually-reduc/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/11/Drone-Rice-Fields-3.jpg?resize=1200,600": "media/2026-11-23-mit-technology-review-why-using-rocks-for-carbon-removal-could-eventually-reduc/cover.webp"
+  },
   "tags": [],
   "primary_category": "",
   "content_type": "",
@@ -337,9 +341,9 @@
       "term": "influential",
       "surface": "influential",
       "context_en": "A number of influential models have found that this approach, known as enhanced rock weathering (ERW), could eventually remove 3 billion to 8 billion metric tons of carbon dioxide per year, helping to slow or one day even reverse global warming.",
-      "phonetic": "",
+      "phonetic": "/ɪnfluˈɛnʃəl/",
       "pos": "adj.",
-      "meaning_zh": "",
+      "meaning_zh": "一个有影响力的人",
       "note": "",
       "para_index": 1,
       "exam_tags": []
@@ -350,8 +354,8 @@
       "surface": "weathering",
       "context_en": "A number of influential models have found that this approach, known as enhanced rock weathering (ERW), could eventually remove 3 billion to 8 billion metric tons of carbon dioxide per year, helping to slow or one day even reverse global warming.",
       "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "pos": "verb",
+      "meaning_zh": "暴露于天气，或显示这种暴露的影响，或承受这种影响。",
       "note": "",
       "para_index": 1,
       "exam_tags": []
@@ -361,9 +365,9 @@
       "term": "eventually",
       "surface": "eventually",
       "context_en": "A number of influential models have found that this approach, known as enhanced rock weathering (ERW), could eventually remove 3 billion to 8 billion metric tons of carbon dioxide per year, helping to slow or one day even reverse global warming.",
-      "phonetic": "",
+      "phonetic": "/ɪ.ˈvɛn.tjʊ.li/",
       "pos": "adv.",
-      "meaning_zh": "",
+      "meaning_zh": "到底;在后来的某个时间，特别是在很长一段时间之后，一系列的问题、挣扎、拖延或挫折。",
       "note": "",
       "para_index": 1,
       "exam_tags": []
@@ -373,9 +377,9 @@
       "term": "additional",
       "surface": "additional",
       "context_en": "An additional promise is that these applications of rock could help farmers by improving the quality of their soil.",
-      "phonetic": "",
+      "phonetic": "/əˈdɪʃənəl/",
       "pos": "adj.",
-      "meaning_zh": "",
+      "meaning_zh": "添加了一些东西。",
       "note": "",
       "para_index": 1,
       "exam_tags": []
@@ -385,9 +389,9 @@
       "term": "applications",
       "surface": "applications",
       "context_en": "An additional promise is that these applications of rock could help farmers by improving the quality of their soil.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/ˌæplɪˈkeɪʃənz/",
+      "pos": "noun",
+      "meaning_zh": "从字面意义上来说，涂抹或涂抹的行为",
       "note": "",
       "para_index": 1,
       "exam_tags": []
@@ -398,8 +402,8 @@
       "surface": "livelihoods",
       "context_en": "But a pair of preprint studies set for release today raise serious questions about how much material could be added to that soil before it may actually reduce the crop yields that are essential to farmers’ livelihoods, MIT Technology Review can exclusively report.",
       "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "pos": "noun",
+      "meaning_zh": "为自己提供生活必需品的手段（例如工作或收入）。",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -409,9 +413,9 @@
       "term": "technology",
       "surface": "Technology",
       "context_en": "But a pair of preprint studies set for release today raise serious questions about how much material could be added to that soil before it may actually reduce the crop yields that are essential to farmers’ livelihoods, MIT Technology Review can exclusively report.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -421,9 +425,9 @@
       "term": "exclusively",
       "surface": "exclusively",
       "context_en": "But a pair of preprint studies set for release today raise serious questions about how much material could be added to that soil before it may actually reduce the crop yields that are essential to farmers’ livelihoods, MIT Technology Review can exclusively report.",
-      "phonetic": "",
+      "phonetic": "/ɪkˈskluːsɪvli/",
       "pos": "adv.",
-      "meaning_zh": "",
+      "meaning_zh": "（焦点）排除任何事物或任何人；单独或全部",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -434,8 +438,8 @@
       "surface": "researchers",
       "context_en": "The analyses were led by researchers at CarbonPlan, a San Francisco nonprofit known for rigorous scientific analysis of carbon removal methods.",
       "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
       "note": "",
       "para_index": 3,
       "exam_tags": []
@@ -447,7 +451,7 @@
       "context_en": "The analyses were led by researchers at CarbonPlan, a San Francisco nonprofit known for rigorous scientific analysis of carbon removal methods.",
       "phonetic": "",
       "pos": "",
-      "meaning_zh": "",
+      "meaning_zh": "碳计划",
       "note": "",
       "para_index": 3,
       "exam_tags": []
@@ -457,9 +461,9 @@
       "term": "rigorous",
       "surface": "rigorous",
       "context_en": "The analyses were led by researchers at CarbonPlan, a San Francisco nonprofit known for rigorous scientific analysis of carbon removal methods.",
-      "phonetic": "",
+      "phonetic": "/ˈɹɪɡəɹəs/",
       "pos": "adj.",
-      "meaning_zh": "",
+      "meaning_zh": "表现出、导致或支持严谨；极其准确或严格；彻底。",
       "note": "",
       "para_index": 3,
       "exam_tags": []
@@ -469,9 +473,9 @@
       "term": "scientific",
       "surface": "scientific",
       "context_en": "The analyses were led by researchers at CarbonPlan, a San Francisco nonprofit known for rigorous scientific analysis of carbon removal methods.",
-      "phonetic": "",
+      "phonetic": "/ˌsaɪənˈtɪfɪk/",
       "pos": "adj.",
-      "meaning_zh": "",
+      "meaning_zh": "属于科学或与科学有关。",
       "note": "",
       "para_index": 3,
       "exam_tags": []
@@ -482,29 +486,29 @@
       "id": "s1",
       "para_index": 1,
       "en": "Google, Microsoft, and others have committed hundreds of millions of dollars to get startups to spread crushed basalt, olivine, or other alkaline materials across farms, in an effort to capture carbon from the air and lock it away.",
-      "structure": "共 38 词 · 6 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "并列/分句结构 · 共 38 词",
+      "zh": "谷歌、微软和其他公司已投入数亿美元，让初创公司在农场中散布粉碎的玄武岩、橄榄石或其他碱性材料，以捕获空气中的碳并将其锁住。"
     },
     {
       "id": "s2",
       "para_index": 1,
       "en": "A number of influential models have found that this approach, known as enhanced rock weathering (ERW), could eventually remove 3 billion to 8 billion metric tons of carbon dioxide per year, helping to slow or one day even reverse global warming.",
-      "structure": "共 39 词 · 4 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 41 词",
+      "zh": "许多有影响力的模型发现，这种被称为增强岩石风化 (ERW) 的方法最终可以每年消除 30 亿至 80 亿吨二氧化碳，有助于减缓甚至有一天甚至逆转全球变暖。"
     },
     {
       "id": "s3",
       "para_index": 2,
       "en": "But a pair of preprint studies set for release today raise serious questions about how much material could be added to that soil before it may actually reduce the crop yields that are essential to farmers’ livelihoods, MIT Technology Review can exclusively report.",
-      "structure": "共 43 词 · 2 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 43 词",
+      "zh": "但据《麻省理工技术评论》独家报道，今天即将发布的两项预印本研究提出了一个严重的问题，即在土壤中添加多少材料才可能真正降低对农民生计至关重要的农作物产量。"
     },
     {
       "id": "s4",
       "para_index": 3,
       "en": "Cutting back on the rock applications to prevent these negative effects would shrink the method’s carbon dioxide removal capacity, likely capping it at less than a billion tons per year.",
-      "structure": "共 30 词 · 2 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "减少岩石应用以防止这些负面影响将缩小该方法的二氧化碳去除能力，可能会将其限制在每年 10 亿吨以下。"
     }
   ]
 }

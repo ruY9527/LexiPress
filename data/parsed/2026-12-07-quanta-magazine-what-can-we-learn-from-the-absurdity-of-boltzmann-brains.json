@@ -9,6 +9,15 @@
   "published_at": "2026-12-07",
   "original_url": "https://www.quantamagazine.org/what-can-we-learn-from-the-absurdity-of-boltzmann-brains-20261207",
   "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Qualia_BoltzmannBrains-crOlgaKhaletskaya-Social.jpg",
+  "local_cover": "media/2026-12-07-quanta-magazine-what-can-we-learn-from-the-absurdity-of-boltzmann-brains/cover.webp",
+  "local_media": {
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/Qualia_BoltzmannBrains-crOlgaKhaletskaya-Social.jpg": "media/2026-12-07-quanta-magazine-what-can-we-learn-from-the-absurdity-of-boltzmann-brains/cover.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/01/QUALIA-Separator-2.webp": "media/2026-12-07-quanta-magazine-what-can-we-learn-from-the-absurdity-of-boltzmann-brains/img_754f3829.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/whale-spot-1.webp": "media/2026-12-07-quanta-magazine-what-can-we-learn-from-the-absurdity-of-boltzmann-brains/img_ec6d77a7.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/11/UltralightDarkMatter-crCelsiusPictor-Default.webp": "media/2026-12-07-quanta-magazine-what-can-we-learn-from-the-absurdity-of-boltzmann-brains/img_5c4c3a25.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/11/DES-cr.CTIO-NOIRLab-NSF-AURA-T.-Matsopoulos-Default.webp": "media/2026-12-07-quanta-magazine-what-can-we-learn-from-the-absurdity-of-boltzmann-brains/img_57b6eaa6.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/11/Death-of-Reality-cr.Samuel-Velasco-Default.webp": "media/2026-12-07-quanta-magazine-what-can-we-learn-from-the-absurdity-of-boltzmann-brains/img_f3937aa5.webp"
+  },
   "tags": [
     "Science & Health",
     "Long Read"
@@ -251,8 +260,8 @@
       "surface": "thermodynamics",
       "context_en": "I’m troubled by a nightmare that follows from the second law of thermodynamics, which is like the One Ring of physics, the law to which all others bend.",
       "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "pos": "noun",
+      "meaning_zh": "热与其他形式的能量之间转换的科学。",
       "note": "",
       "para_index": 0,
       "exam_tags": []
@@ -264,7 +273,7 @@
       "context_en": "It suggests that when the universe is inconceivably ancient, everything will have run down, spread out, and gone dark and quiet.",
       "phonetic": "",
       "pos": "adv.",
-      "meaning_zh": "",
+      "meaning_zh": "不可思议地",
       "note": "",
       "para_index": 0,
       "exam_tags": []
@@ -274,9 +283,9 @@
       "term": "everything",
       "surface": "everything",
       "context_en": "It suggests that when the universe is inconceivably ancient, everything will have run down, spread out, and gone dark and quiet.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/ˈɛvɹiθɪŋ/",
+      "pos": "pronoun",
+      "meaning_zh": "所有的事情都在讨论中。",
       "note": "",
       "para_index": 0,
       "exam_tags": []
@@ -286,9 +295,9 @@
       "term": "understanding",
       "surface": "understanding",
       "context_en": "Our understanding of the second law is based on statistics and probability, so it leaves open the possibility of a random quantum fluctuation.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/ʌndəˈstandɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "充分彻底地掌握一个概念，尤其是（词语、陈述、艺术等）意识到其含义和（人）意识到其意图。",
       "note": "",
       "para_index": 1,
       "exam_tags": [
@@ -301,9 +310,9 @@
       "term": "statistics",
       "surface": "statistics",
       "context_en": "Our understanding of the second law is based on statistics and probability, so it leaves open the possibility of a random quantum fluctuation.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/stəˈtɪstɪks/",
+      "pos": "noun",
+      "meaning_zh": "一门涉及数据收集、呈现、分析和解释的数学科学。",
       "note": "",
       "para_index": 1,
       "exam_tags": [
@@ -316,9 +325,9 @@
       "term": "probability",
       "surface": "probability",
       "context_en": "Our understanding of the second law is based on statistics and probability, so it leaves open the possibility of a random quantum fluctuation.",
-      "phonetic": "",
+      "phonetic": "/pɹɒbəˈbɪlɪti/",
       "pos": "n.",
-      "meaning_zh": "",
+      "meaning_zh": "可能的状态；可能性。",
       "note": "",
       "para_index": 1,
       "exam_tags": [
@@ -330,9 +339,9 @@
       "term": "possibility",
       "surface": "possibility",
       "context_en": "Our understanding of the second law is based on statistics and probability, so it leaves open the possibility of a random quantum fluctuation.",
-      "phonetic": "",
+      "phonetic": "/ˌpɒsɪˈbɪliti/",
       "pos": "n.",
-      "meaning_zh": "",
+      "meaning_zh": "成为可能的品质。",
       "note": "",
       "para_index": 1,
       "exam_tags": []
@@ -342,9 +351,9 @@
       "term": "fluctuation",
       "surface": "fluctuation",
       "context_en": "Our understanding of the second law is based on statistics and probability, so it leaves open the possibility of a random quantum fluctuation.",
-      "phonetic": "",
+      "phonetic": "/flʌktʃuːˈeɪʃən/",
       "pos": "n.",
-      "meaning_zh": "",
+      "meaning_zh": "像波浪一样的运动；朝这个和那个方向移动。",
       "note": "",
       "para_index": 1,
       "exam_tags": []
@@ -354,9 +363,9 @@
       "term": "architecture",
       "surface": "architecture",
       "context_en": "Or at least one with a neural architecture identical to yours, with the same memories, desires, and quirks.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/ˈɑː.kɪ.ˌtɛk.tʃə/",
+      "pos": "noun",
+      "meaning_zh": "设计和管理建筑物和其他结构的建造的艺术和科学，特别是当它们比例和装饰良好时。",
       "note": "",
       "para_index": 2,
       "exam_tags": [
@@ -375,7 +384,7 @@
       "context_en": "And then, after a few attoseconds, it’s gone.",
       "phonetic": "",
       "pos": "",
-      "meaning_zh": "",
+      "meaning_zh": "阿秒",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -387,7 +396,7 @@
       "context_en": "In some leading cosmological models — which otherwise account for big questions about the origin and fate of everything — there’s a much higher probability that you, right now, are one of these brains, rather than an observant person living somewhere in an evolving, expanding universe.",
       "phonetic": "",
       "pos": "adj.",
-      "meaning_zh": "",
+      "meaning_zh": "属于或关于宇宙学，或宇宙的整体结构",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -399,7 +408,7 @@
       "context_en": "This is the nightmare — that it’s overwhelmingly likely that reality is a fleeting quantum hiccup at the end of time.",
       "phonetic": "",
       "pos": "adv.",
-      "meaning_zh": "",
+      "meaning_zh": "以压倒性的方式；非常大或强烈。",
       "note": "",
       "para_index": 3,
       "exam_tags": []
@@ -410,29 +419,29 @@
       "id": "s1",
       "para_index": 0,
       "en": "I’m troubled by a nightmare that follows from the second law of thermodynamics, which is like the One Ring of physics, the law to which all others bend.",
-      "structure": "共 28 词 · 3 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which, that) · 共 28 词",
+      "zh": "我被热力学第二定律所引发的噩梦所困扰，该定律就像物理学的“一环”，是所有其他定律都必须遵守的定律。"
     },
     {
       "id": "s2",
       "para_index": 1,
       "en": "Keep waiting, and by the rules of probability, extremely unlikely things may manifest as fluctuations: a blue whale, or the Eiffel Tower, or a disembodied brain.",
-      "structure": "共 26 词 · 5 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "继续等待，根据概率规则，极不可能的事物可能会表现为波动：蓝鲸、埃菲尔铁塔或脱离实体的大脑。"
     },
     {
       "id": "s3",
       "para_index": 2,
       "en": "In some leading cosmological models — which otherwise account for big questions about the origin and fate of everything — there’s a much higher probability that you, right now, are one of these brains, rather than an observant person living somewhere in an evolving, expanding universe.",
-      "structure": "共 44 词 · 5 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which, that) · 共 46 词",
+      "zh": "在一些领先的宇宙学模型中——这些模型解释了一切事物的起源和命运的重大问题——你现在更有可能是这些大脑之一，而不是生活在不断发展、膨胀的宇宙中某个善于观察的人。"
     },
     {
       "id": "s4",
       "para_index": 3,
       "en": "“Frankly, I don’t think we are, but that’s kind of instinct, rather than logic,” the cosmologist Alan Guth of the Massachusetts Institute of Technology told me cheerfully.",
-      "structure": "共 27 词 · 5 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 27 词",
+      "zh": "“坦率地说，我不认为我们是这样，但这是一种本能，而不是逻辑，”麻省理工学院的宇宙学家艾伦·古斯高兴地告诉我。"
     }
   ]
 }

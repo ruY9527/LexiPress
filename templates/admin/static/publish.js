@@ -235,6 +235,32 @@
     });
   }
 
+  [['reparse-missing', '/api/articles/reparse-missing', 'parse', '译文补全'],
+   ['localize-media', '/api/media/localize-all', 'media', '图片本地化']].forEach(function (item) {
+    var button = document.querySelector('[data-action="' + item[0] + '"]');
+    if (!button) return;
+    button.addEventListener('click', async function () {
+      var original = button.textContent;
+      button.disabled = true;
+      button.textContent = item[3] + '进行中…';
+      try {
+        var res = await api(item[1], { method: 'POST', body: {} });
+        var task = await A.waitTask(item[2]);
+        if (task.status === 'done' && window.confirm(item[3] + '完成。是否立即重建静态站？')) {
+          await api('/api/site/build', { method: 'POST', body: {} });
+          toast('静态站已重建', 'ok');
+        } else {
+          toast(res.message || (item[3] + '完成'), 'ok');
+        }
+        window.location.reload();
+      } catch (e) {
+        toast(item[3] + '失败：' + e.message, 'error');
+        button.disabled = false;
+        button.textContent = original;
+      }
+    });
+  });
+
   refreshCounts();
 
   var ttsBatch = document.querySelector('[data-action="tts-batch"]');

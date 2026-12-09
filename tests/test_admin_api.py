@@ -366,3 +366,85 @@ def test_crawl_runs_pagination(client):
     data = client.get("/api/crawl/runs", params={"page": 1, "page_size": 5}).json()["data"]
     assert "items" in data
     assert data["page"] == 1
+
+
+# ---------------------------------------------------------------------------
+# v2.6 Phase 4 · 译文完整度与一键补全
+# ---------------------------------------------------------------------------
+
+
+def test_articles_include_translation_completeness(client):
+    data = client.get("/api/articles", params={"page_size": 5}).json()["data"]
+    items = data["items"]
+    assert items
+    for item in items:
+        assert isinstance(item["translated_count"], int)
+        assert isinstance(item["translatable_count"], int)
+        assert isinstance(item["missing_zh_count"], int)
+        assert isinstance(item["has_local_cover"], bool)
+        assert item["missing_zh_count"] == item["translatable_count"] - item["translated_count"]
+
+
+def test_publish_summary_reports_completeness_per_article(client):
+    res = client.get("/api/publish/summary")
+    assert res.status_code == 200
+    data = res.json()["data"]
+    assert data["total"] == len(data["articles"])
+    assert data["articles"]
+    for row in data["articles"]:
+        assert {"translated_count", "translatable_count", "missing_zh_count", "has_local_cover"} <= set(row)
+    assert isinstance(data["missing_zh_total"], int)
+
+
+def test_reparse_missing_endpoint_returns_task_summary(client, monkeypatch):
+    import src.admin.routes_api as api
+
+    class FakeService:
+        def __init__(self, **_kwargs):
+            pass
+
+        async def backfill_translations_by_id(self, article_id):
+            return {"ok": True, "id": article_id, "backend": "fake", "added": 1, "translated": 3, "total_paragraphs": 3}
+
+        async def parse_many(self, ids, **_kwargs):
+            return {"parsed": [{"id": i} for i in ids], "failed": []}
+
+    monkeypatch.setattr(api, "ParseService", FakeService)
+    monkeypatch.setattr(
+        api,
+        "load_settings",
+        lambda: type("S", (), {"llm": type("L", (), {"usable": False})()})(),
+    )
+    res = client.post("/api/articles/reparse-missing", json={"limit": 1})
+    assert res.status_code == 200
+    body = res.json()
+    assert body["ok"] is True
+    assert body["data"]["targets"] == 1
+    assert "免密机器翻译" in body["message"]
+
+
+def test_media_localize_all_endpoint_is_idempotent(client, monkeypatch):
+    class FakeResult:
+        downloaded = 0
+        reused = 1
+        warnings = []
+
+        def to_dict(self):
+            return {"downloaded": 0, "reused": 1, "warnings": []}
+
+    class FakeLocalizer:
+        def __init__(self, _settings=None):
+            pass
+
+        async def localize_and_save(self, _asset, _storage):
+            return FakeResult()
+
+    # 端点内部惰性 import，因此直接替换 media 模块级实现
+    import src.media as media_module
+
+    monkeypatch.setattr(media_module, "MediaLocalizer", FakeLocalizer)
+    res = client.post("/api/media/localize-all", json={"limit": 1})
+    assert res.status_code == 200
+    body = res.json()
+    assert body["ok"] is True
+    assert body["data"]["downloaded"] == 0

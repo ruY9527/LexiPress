@@ -5,6 +5,8 @@
 {% block page_sub %}Articles Workbench{% endblock %}
 
 {% block topbar_actions %}
+<button class="btn btn--sm" data-action="reparse-missing" title="无 Key 时自动走免密翻译 + 免费词典与长难句补强">🌐 一键补全缺失译文</button>
+<button class="btn btn--sm" data-action="localize-media" title="把封面与正文插图下载到 data/media/，构建时同源分发">🖼️ 一键本地化图片</button>
 <button class="btn btn--sm" data-action="run-crawl">立即采集</button>
 {% endblock %}
 

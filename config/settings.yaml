@@ -6,7 +6,7 @@ site:
   articles_per_page: 24
   default_theme: "paper"            # paper | sepia | ink
   author: "LexiPress Studio"
-  public_origin: ""                 # 可选公开 HTTPS origin；与 base_url、原刊网址分开
+  public_origin: "https://ruy9527.github.io"  # 可选公开 HTTPS origin；与 base_url、原刊网址分开
   tutor_transport: "local_preview"  # disabled | local_preview | same_origin
 
 harvester:

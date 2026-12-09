@@ -54,6 +54,9 @@
       published_at: data.metadata.published_at,
       difficulty: data.metadata.difficulty,
       original_url: data.metadata.original_url,
+      cover_src: data.metadata.cover_src || '',
+      primary_category: data.primary_category || '',
+      content_type: data.content_type || '',
       overview: data.overview
     };
   }
@@ -69,7 +72,8 @@
       articles: [a],
       blocks: [],
       template: 'editorial-paper',
-      layout: { logical_width: 540, export_width: 1080, font_size: 'm', language: 'bilingual', page_height: 3072 },
+      metadata: { cover_src: a.cover_src || '', source: a.source, difficulty: a.difficulty },
+      layout: { logical_width: 540, export_width: 1080, font_size: 'm', language: 'bilingual', page_height: 3072, cover_slide: false },
       privacy: { include_reflection: false, include_full_chat: false },
       created_at: stamp,
       updated_at: stamp,
@@ -160,6 +164,17 @@
     });
   }
 
+  function syncPresets() {
+    if (!doc || !LP.cardLayout || !LP.cardLayout.presets) return;
+    document.querySelectorAll('[data-preset]').forEach(function (btn) {
+      var preset = LP.cardLayout.presets[btn.dataset.preset];
+      var active = preset && Number(preset.export_width) === Number(doc.layout.export_width)
+        && Number(preset.page_height) === Number(doc.layout.page_height);
+      btn.classList.toggle('is-active', !!active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
   function syncControls() {
     if (!doc) return;
     $('[data-role="card-title"]').value = doc.title;
@@ -169,6 +184,8 @@
     $('[data-role="card-font"]').value = doc.layout.font_size;
     $('[data-role="card-width"]').value = String(doc.layout.export_width);
     $('[data-role="card-height"]').value = String(doc.layout.page_height);
+    $('[data-role="cover-slide"]').checked = !!doc.layout.cover_slide;
+    syncPresets();
     $('[data-role="include-reflection"]').checked = !!doc.privacy.include_reflection;
     $('[data-role="qr-enabled"]').checked = !!(doc.qr && doc.qr.enabled);
     $('[data-role="qr-source"]').value = (doc.qr && doc.qr.source) || 'original';
@@ -540,6 +557,11 @@
   }
 
   function drawPreview() {
+    if (doc && doc.layout.cover_slide && LP.cardRenderer.prepareCoverImage && !LP.cardRenderer.hasCoverImage()) {
+      LP.cardRenderer.prepareCoverImage(doc).then(function () {
+        if (LP.cardRenderer.hasCoverImage()) drawPreview();
+      });
+    }
     var host = $('[data-role="preview-canvases"]');
     host.replaceChildren();
     if (!layout) return;
@@ -591,13 +613,39 @@
       if (pngResults.length > 1) {
         var head = el('div', 'png-pages__head');
         head.appendChild(el('span', '', '共生成 ' + pngResults.length + ' 张高清 PNG'));
-        var allBtn = el('button', 'btn-primary', '📥 全部下载（' + pngResults.length + ' 张）');
+        var allBtn = el('button', 'btn-primary', '📦 打包下载全部（' + pngResults.length + ' 张 .zip）');
         allBtn.type = 'button';
-        allBtn.addEventListener('click', function () {
-          pngResults.forEach(function (page, i) {
-            setTimeout(function () { LP.cardRenderer.downloadPage(page); }, i * 320);
-          });
-          status.textContent = '已依次发起全部 ' + pngResults.length + ' 张 PNG 下载';
+        allBtn.addEventListener('click', async function () {
+          if (!LP.miniZip) {
+            pngResults.forEach(function (page, i) {
+              setTimeout(function () { LP.cardRenderer.downloadPage(page); }, i * 320);
+            });
+            status.textContent = 'ZIP 模块不可用，已回退为逐张下载';
+            return;
+          }
+          status.textContent = '正在打包 ' + pngResults.length + ' 张 PNG…';
+          try {
+            var entries = [];
+            for (var i = 0; i < pngResults.length; i++) {
+              entries.push({
+                name: pngResults[i].filename,
+                data: new Uint8Array(await pngResults[i].blob.arrayBuffer())
+              });
+            }
+            var bytes = LP.miniZip.createZip(entries);
+            var zipBlob = new Blob([bytes], { type: 'application/zip' });
+            var zipUrl = URL.createObjectURL(zipBlob);
+            var link = document.createElement('a');
+            link.href = zipUrl;
+            link.download = 'lexipress-cards-' + doc.id.slice(0, 12) + '.zip';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(function () { URL.revokeObjectURL(zipUrl); }, 2000);
+            status.textContent = '已打包 ' + pngResults.length + ' 张 PNG 为 1 个 ZIP 文件';
+          } catch (err) {
+            status.textContent = 'ZIP 打包失败：' + err.message;
+          }
         });
         head.appendChild(allBtn);
         host.prepend(head);
@@ -662,6 +710,26 @@
         renderAll();
         renderPreview();
       });
+    });
+
+    document.querySelectorAll('[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var preset = LP.cardLayout.presets && LP.cardLayout.presets[btn.dataset.preset];
+        if (!preset || !doc) return;
+        doc.layout.logical_width = preset.logical_width;
+        doc.layout.export_width = preset.export_width;
+        doc.layout.page_height = preset.page_height;
+        $('[data-role="card-width"]').value = String(preset.export_width);
+        $('[data-role="card-height"]').value = String(preset.page_height);
+        syncPresets();
+        renderAll();
+        renderPreview();
+      });
+    });
+    $('[data-role="cover-slide"]').addEventListener('change', function (e) {
+      doc.layout.cover_slide = e.target.checked;
+      renderAll();
+      renderPreview();
     });
 
     $('[data-role="include-reflection"]').addEventListener('change', function (e) {

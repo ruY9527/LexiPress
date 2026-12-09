@@ -125,8 +125,9 @@
       <div class="sync-actions"><button class="btn-ghost" type="button" data-action="backup-export">完整备份</button><label class="btn-ghost">恢复备份<input type="file" data-role="backup-import" accept="application/json,.json" hidden></label><button class="btn-ghost" type="button" data-action="sync-archive">归档到新 Gist</button></div><div data-role="backup-preview"></div>
       <p data-role="sync-status" role="status"></p>
     </details>
-    <div class="workbench-tabs"><button class="btn-ghost is-active" type="button" data-workbench="list">📚 兼容列表</button><button class="btn-ghost" type="button" data-workbench="atlas">🧭 VocabAtlas</button><button class="btn-ghost" type="button" data-workbench="deck">⚡ 闪卡复习（<span data-role="srs-due">0</span>）</button></div>
+    <div class="workbench-tabs"><button class="btn-ghost is-active" type="button" data-workbench="list">📚 兼容列表</button><button class="btn-ghost" type="button" data-workbench="atlas">🧭 VocabAtlas</button><button class="btn-ghost" type="button" data-workbench="deck">⚡ 闪卡复习（<span data-role="srs-due">0</span>）</button><button class="btn-ghost" type="button" data-workbench="insights">📈 学习复盘</button></div>
     <section data-role="atlas-view" hidden><div data-role="atlas-status" role="status">正在打开学习库…</div><input class="drawer__search" type="search" data-role="atlas-filter" placeholder="搜索词条、释义、文章或笔记…" aria-label="搜索多语境词库"><div data-role="atlas-list"></div><div data-role="atlas-detail" hidden></div></section>
+    <section data-role="insights-view" hidden><div data-role="insights-status" role="status"></div></section>
     <section data-role="srs-deck" hidden><div class="flashcard" data-role="flashcard" tabindex="0" role="button" aria-label="翻面查看释义"></div><div class="srs-grades" hidden><button class="btn-ghost" type="button" data-grade="again">忘记</button><button class="btn-ghost" type="button" data-grade="hard">模糊</button><button class="btn-ghost" type="button" data-grade="good">掌握</button></div><button class="btn-ghost" type="button" data-action="srs-random">随机抽查全部生词</button></section>
     <section data-role="vocab-list-view">
     <input class="drawer__search" type="text" data-role="vocab-filter" placeholder="过滤生词…" aria-label="过滤生词">
@@ -169,6 +170,7 @@
 <script src="{{ base_url }}/static/js/gist-sync.js?v={{ version_hash }}" defer></script>
 <script src="{{ base_url }}/static/js/vocab-atlas.js?v={{ version_hash }}" defer></script>
 <script src="{{ base_url }}/static/js/reading-collection.js?v={{ version_hash }}" defer></script>
+<script src="{{ base_url }}/static/js/learning-insights.js?v={{ version_hash }}" defer></script>
 <script src="{{ base_url }}/static/js/evidence-tutor.js?v={{ version_hash }}" defer></script>
 {% block scripts %}{% endblock %}
 </body>

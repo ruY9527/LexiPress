@@ -74,6 +74,20 @@
   }
   A.toast = toast;
 
+  /** Phase 4：等待后台命名任务结束（轮询 /api/tasks，超时后返回最后状态）。 */
+  A.waitTask = async function waitTask(name, timeoutMs) {
+    var deadline = Date.now() + (timeoutMs || 180000);
+    while (Date.now() < deadline) {
+      await new Promise(function (resolve) { setTimeout(resolve, 1200); });
+      try {
+        var res = await api('/api/tasks');
+        var state = ((res.data || {})[name]) || {};
+        if (state.status === 'done' || state.status === 'error' || state.status === 'idle') return state;
+      } catch (e) { /* 轮询暂不可用时继续重试 */ }
+    }
+    return { status: 'timeout' };
+  };
+
   /* ----------------------------------------------------------------------
      工具
      ---------------------------------------------------------------------- */
@@ -284,6 +298,36 @@
       return;
     }
   });
+  // v2.6 Phase 2 · Ollama 状态与 .env 片段（仪表盘按需探测，失败静默）
+  var ollamaCard = document.querySelector('[data-role="ollama-card"]');
+  if (ollamaCard) {
+    var ollamaData = null;
+    async function refreshOllama() {
+      var status = ollamaCard.querySelector('[data-role="ollama-status"]');
+      status.textContent = '检测中…';
+      try {
+        var res = await api('/api/llm/ollama-models');
+        ollamaData = res.data || {};
+        status.textContent = ollamaData.running ? '已运行' : '未运行（将自动走规则 + 免密翻译）';
+        ollamaCard.querySelector('[data-role="ollama-models"]').textContent = (ollamaData.models || []).slice(0, 5).join(' · ');
+        ollamaCard.querySelector('[data-role="ollama-snippet"]').textContent = ollamaData.env_snippet || '';
+      } catch (e) {
+        status.textContent = '检测失败（不影响其它功能）';
+      }
+    }
+    ollamaCard.querySelector('[data-action="ollama-refresh"]').addEventListener('click', refreshOllama);
+    ollamaCard.querySelector('[data-action="ollama-copy"]').addEventListener('click', async function () {
+      if (!ollamaData) await refreshOllama();
+      try {
+        await navigator.clipboard.writeText(ollamaData.env_snippet || '');
+        toast('已复制 Ollama .env 配置片段', 'ok');
+      } catch (e) {
+        toast('复制失败，请手动选取文本框内容', 'error');
+      }
+    });
+    refreshOllama();
+  }
+
   function boot() {
     startTaskPolling();
   }

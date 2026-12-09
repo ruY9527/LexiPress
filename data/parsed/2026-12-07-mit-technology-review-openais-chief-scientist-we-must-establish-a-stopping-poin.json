@@ -9,6 +9,11 @@
   "published_at": "2026-12-07",
   "original_url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point",
   "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/perplexity-threshold3.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-07-mit-technology-review-openais-chief-scientist-we-must-establish-a-stopping-poin/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/perplexity-threshold3.jpg?resize=1200,600": "media/2026-12-07-mit-technology-review-openais-chief-scientist-we-must-establish-a-stopping-poin/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/241107_OAI_ExecPortraits_JakubPachocki_2422.jpg?w=840": "media/2026-12-07-mit-technology-review-openais-chief-scientist-we-must-establish-a-stopping-poin/img_0ea895c2.webp"
+  },
   "tags": [
     "Science & Health",
     "Long Read"
@@ -376,9 +381,9 @@
       "term": "development",
       "surface": "development",
       "context_en": "“I’m worried that unchecked development could lead to systems that are just generally smarter than people and that people cannot really control.”",
-      "phonetic": "",
+      "phonetic": "/dɪˈvɛləpmənt/",
       "pos": "n.",
-      "meaning_zh": "",
+      "meaning_zh": "发展的过程；成长，定向变革。",
       "note": "",
       "para_index": 1,
       "exam_tags": []
@@ -388,9 +393,9 @@
       "term": "intelligence",
       "surface": "intelligence",
       "context_en": "The idea that AI is making gains so fast that it could soon outpace human intelligence and outstrip our abilities to control it has been an ongoing concern in AI safety circles for years.",
-      "phonetic": "",
+      "phonetic": "/ɪnˈtɛl.ɪ.d͡ʒəns/",
       "pos": "n.",
-      "meaning_zh": "",
+      "meaning_zh": "思维能力，特别是理解原理、真理、事实或意义、获取知识并将其应用于实践的能力；理解和学习的能力。",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -402,7 +407,7 @@
       "context_en": "Both Pachocki’s employer, OpenAI, and its rival Anthropic have published a series of blog posts in the past few months addressing just those concerns.",
       "phonetic": "",
       "pos": "",
-      "meaning_zh": "",
+      "meaning_zh": "帕乔基的",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -412,9 +417,9 @@
       "term": "addressing",
       "surface": "addressing",
       "context_en": "Both Pachocki’s employer, OpenAI, and its rival Anthropic have published a series of blog posts in the past few months addressing just those concerns.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/əˈdɹɛsɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "为自己做好准备。",
       "note": "",
       "para_index": 2,
       "exam_tags": [
@@ -427,8 +432,8 @@
       "surface": "interviews",
       "context_en": "Pachocki typically avoids the limelight and gives few interviews.",
       "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "pos": "noun",
+      "meaning_zh": "君主或其他重要人物的正式面对面会议。",
       "note": "",
       "para_index": 3,
       "exam_tags": []
@@ -438,9 +443,9 @@
       "term": "cooperation",
       "surface": "cooperation",
       "context_en": "But he now wants to get a message out: Without cooperation and coordination between companies, at home and abroad, we could be headed for disaster.",
-      "phonetic": "",
+      "phonetic": "/kowɑpəˈɹejʃən/",
       "pos": "n.",
-      "meaning_zh": "",
+      "meaning_zh": "（通常不可数）合作的行为。",
       "note": "",
       "para_index": 3,
       "exam_tags": []
@@ -450,9 +455,9 @@
       "term": "coordination",
       "surface": "coordination",
       "context_en": "But he now wants to get a message out: Without cooperation and coordination between companies, at home and abroad, we could be headed for disaster.",
-      "phonetic": "",
+      "phonetic": "/koʊˌɔɹdɪˈneɪʃən/",
       "pos": "n.",
-      "meaning_zh": "",
+      "meaning_zh": "协调的行为，使不同的人或事物共同努力以实现目标或效果。",
       "note": "",
       "para_index": 3,
       "exam_tags": []
@@ -463,8 +468,8 @@
       "surface": "commitments",
       "context_en": "I caught up with him via video call to talk about a new idea he has for how AI companies could compare their progress and enforce any future commitments to slow down the pace of development—as well as why it’s more urgent than ever to find common ground.",
       "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "pos": "noun",
+      "meaning_zh": "承诺、负责、保留或信任的行为或实例，尤其是：",
       "note": "",
       "para_index": 4,
       "exam_tags": []
@@ -474,9 +479,9 @@
       "term": "particular",
       "surface": "particular",
       "context_en": "In particular, he thinks that a proprietary measure that labs use to track the performance of their models, called perplexity, is a better yardstick for advances in AI than standard benchmarks.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/pəˈtɪkjələ/",
+      "pos": "noun",
+      "meaning_zh": "较大事物的一小部分；一个细节，一个点。",
       "note": "",
       "para_index": 4,
       "exam_tags": [
@@ -488,9 +493,9 @@
       "term": "proprietary",
       "surface": "proprietary",
       "context_en": "In particular, he thinks that a proprietary measure that labs use to track the performance of their models, called perplexity, is a better yardstick for advances in AI than standard benchmarks.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/pɹəˈpɹɑɪətɛɹi/",
+      "pos": "noun",
+      "meaning_zh": "业主或所有者。",
       "note": "",
       "para_index": 4,
       "exam_tags": []
@@ -500,9 +505,9 @@
       "term": "performance",
       "surface": "performance",
       "context_en": "In particular, he thinks that a proprietary measure that labs use to track the performance of their models, called perplexity, is a better yardstick for advances in AI than standard benchmarks.",
-      "phonetic": "",
+      "phonetic": "[pə.ˈfɔː.məns]",
       "pos": "n.",
-      "meaning_zh": "",
+      "meaning_zh": "表演的行为；实施或采取行动；执行;成就;成就;以行动代表。",
       "note": "",
       "para_index": 4,
       "exam_tags": []
@@ -512,9 +517,9 @@
       "term": "perplexity",
       "surface": "perplexity",
       "context_en": "In particular, he thinks that a proprietary measure that labs use to track the performance of their models, called perplexity, is a better yardstick for advances in AI than standard benchmarks.",
-      "phonetic": "",
+      "phonetic": "/pəˈplɛksɪti/",
       "pos": "n.",
-      "meaning_zh": "",
+      "meaning_zh": "困惑的状态或品质；困惑或困惑。",
       "note": "",
       "para_index": 4,
       "exam_tags": []
@@ -525,29 +530,29 @@
       "id": "s1",
       "para_index": 2,
       "en": "The idea that AI is making gains so fast that it could soon outpace human intelligence and outstrip our abilities to control it has been an ongoing concern in AI safety circles for years.",
-      "structure": "共 34 词 · 1 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 34 词",
+      "zh": "多年来，人工智能的进步速度如此之快，以至于它可能很快就会超越人类智能并超越我们控制它的能力，这一想法一直是人工智能安全界持续关注的问题。"
     },
     {
       "id": "s2",
       "para_index": 2,
       "en": "Both Pachocki’s employer, OpenAI, and its rival Anthropic have published a series of blog posts in the past few months addressing just those concerns.",
-      "structure": "共 24 词 · 3 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "并列/分句结构 · 共 24 词",
+      "zh": "Pachocki 的雇主 OpenAI 及其竞争对手 Anthropic 在过去几个月中都发表了一系列博客文章来解决这些问题。"
     },
     {
       "id": "s3",
       "para_index": 3,
       "en": "But he now wants to get a message out: Without cooperation and coordination between companies, at home and abroad, we could be headed for disaster.",
-      "structure": "共 25 词 · 3 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "并列/分句结构 · 共 25 词",
+      "zh": "但他现在想传达一个信息：如果国内外企业之间没有合作与协调，我们可能会走向灾难。"
     },
     {
       "id": "s4",
       "para_index": 4,
       "en": "I caught up with him via video call to talk about a new idea he has for how AI companies could compare their progress and enforce any future commitments to slow down the pace of development—as well as why it’s more urgent than ever to find common ground.",
-      "structure": "共 49 词 · 1 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "简单句结构 · 共 48 词",
+      "zh": "我通过视频通话联系到了他，谈论了他的一个新想法，即人工智能公司如何比较各自的进展并执行未来减缓发展步伐的承诺，以及为什么比以往任何时候都更迫切需要找到共同点。"
     }
   ]
 }

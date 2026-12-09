@@ -8,6 +8,8 @@
     python main.py --crawl-only            # 仅采集入库（进入候选池）
     python main.py --build-only            # 仅基于 data/parsed/ 重建 dist/
     python main.py --reparse-missing       # 用 LLM 批量补翻缺失译文/规则模式的已解析文章并重建
+    python main.py --localize-media        # 一键本地化已上线文章的封面/正文图片并重建
+    python main.py --autopublish --top 5   # 无头全流程：采集→多样性精选→解析→本地化→门禁→构建
     python main.py --doctor                # 上线体检（配置/密钥/资产/dist/纯净性/Git/外刊源）
 
 可选参数：
@@ -15,6 +17,8 @@
     --force-rule-only     强制使用 RuleOnlyParser（不调 LLM）
     --port/--host         后台绑定地址（等价于 ADMIN_PORT / ADMIN_HOST）
     --source ID           只采集指定源（可重复）
+    --autopublish 专用：
+    --top N / --max-per-source M / --skip-crawl / --dry-run / --push / --commit-message "..."
 
 体检专用参数（配合 --doctor）：
     --json                以 JSON 输出体检结果（便于 CI 消费）
@@ -300,7 +304,14 @@ async def cmd_reparse_missing(args: argparse.Namespace) -> int:
             and not str(p.get("zh") or "").strip()
             for p in paras
         )
-        if has_missing_zh or (use_llm and data.get("parser_mode") != "llm"):
+        has_missing_dict = any(
+            not str(v.get("phonetic") or "").strip() or not str(v.get("meaning_zh") or "").strip()
+            for v in (data.get("vocab") or []) if isinstance(v, dict)
+        ) or any(
+            not str(s.get("zh") or "").strip()
+            for s in (data.get("sentences") or []) if isinstance(s, dict)
+        )
+        if has_missing_zh or has_missing_dict or (use_llm and data.get("parser_mode") != "llm"):
             targets.append(aid)
 
     if not targets:
@@ -343,6 +354,76 @@ async def cmd_reparse_missing(args: argparse.Namespace) -> int:
     return 0 if ok_count == len(targets) else 1
 
 
+async def cmd_localize_media(args: argparse.Namespace) -> int:
+    """Phase 1：把所有已上线文章的封面与正文插图本地化后重建静态站。"""
+
+    from src.media import MediaLocalizer
+    from src.models import ParsedArticle
+
+    _banner("LexiPress · 媒体图片本地化")
+    ensure_dirs()
+    settings = load_settings()
+    storage = Storage()
+    _sync(storage, backfill_index=args.backfill_index)
+
+    localizer = MediaLocalizer(settings)
+    targets: list[str] = []
+    for entry in storage.load_index():
+        aid = str(entry.get("id") or "").strip()
+        if aid and storage.load_parsed(aid):
+            targets.append(aid)
+    if args.limit:
+        targets = targets[: args.limit]
+
+    total_new = 0
+    total_reused = 0
+    failed = 0
+    for aid in targets:
+        data = storage.load_parsed(aid)
+        if not data:
+            continue
+        parsed = ParsedArticle(**data)
+        result = await localizer.localize_and_save(parsed, storage)
+        total_new += result.downloaded
+        total_reused += result.reused
+        if result.warnings:
+            failed += 1
+            print(f"  ⚠ {aid}：本地化 {result.downloaded} 张，{len(result.warnings)} 张失败（已保留外链）")
+        elif result.downloaded:
+            print(f"  ✓ {aid}：新增 {result.downloaded} 张本地图片")
+
+    print(f"\n  本地化完成：新增 {total_new} 张 · 复用 {total_reused} 张 · {len(targets)} 篇文章")
+    builder = SiteBuilder(storage=storage, settings=settings)
+    summary = builder.build(DIST_DIR)
+    print(f"  静态站重建：{summary.article_count} 篇文章 / {summary.page_count} 页面 · {summary.duration_sec}s")
+    return 0 if failed == 0 else 1
+
+
+async def cmd_autopublish(args: argparse.Namespace) -> int:
+    """Phase 7：无头全流程一键精选发布（采集/精选/解析/本地化/门禁/构建/可选推送）。"""
+
+    from src.autopublish import run_autopublish  # 惰性导入，构建路径零重依赖
+
+    ensure_dirs()
+    settings = load_settings()
+    storage = Storage()
+    await run_autopublish(
+        top=args.top,
+        max_per_source=args.max_per_source,
+        skip_crawl=args.skip_crawl,
+        dry_run=args.dry_run,
+        push=args.push,
+        commit_message=args.commit_message,
+        backfill_index=args.backfill_index,
+        trigger=args.trigger,
+        output_dir=Path(args.output) if args.output else None,
+        settings=settings,
+        storage=storage,
+        log_cb=lambda text: _log("INFO", text, scope="autopublish"),
+    )
+    return 0
+
+
 def cmd_doctor(args: argparse.Namespace) -> int:
     """上线体检：配置 / 密钥 / 资产一致性 / dist 产物 / 构建纯净性 / Git / 外刊源。"""
 
@@ -380,8 +461,20 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument("--crawl-only", action="store_true", help="仅执行采集入库")
     mode.add_argument("--build-only", action="store_true", help="仅重建 dist/")
     mode.add_argument("--reparse-missing", action="store_true", help="用 LLM 批量补翻缺失译文/规则模式的文章并重建")
+    mode.add_argument("--localize-media", action="store_true", help="一键本地化封面/正文图片并重建静态站")
+    mode.add_argument(
+        "--autopublish",
+        action="store_true",
+        help="无头全流程：采集→多样性精选→解析→本地化→门禁→构建（可选 --push）",
+    )
     mode.add_argument("--doctor", action="store_true", help="上线体检（配置/密钥/资产/dist/Git/外刊源）")
 
+    parser.add_argument("--top", type=int, default=5, help="--autopublish 精选发布篇数（默认 5）")
+    parser.add_argument("--max-per-source", type=int, default=2, help="--autopublish 单外刊源入选上限（默认 2）")
+    parser.add_argument("--skip-crawl", action="store_true", help="--autopublish 跳过抓取，直接精选候选池")
+    parser.add_argument("--dry-run", action="store_true", help="--autopublish 只打印精选榜单，不落盘不推送")
+    parser.add_argument("--push", action="store_true", help="--autopublish 构建成功后白名单暂存并提交推送")
+    parser.add_argument("--commit-message", default="", help="--push 时自定义提交说明")
     parser.add_argument("--limit", type=int, default=None, help="覆盖每日解析篇数")
     parser.add_argument("--force-rule-only", action="store_true", help="强制规则解析（不调 LLM）")
     parser.add_argument("--source", action="append", default=[], help="只采集指定源 id（可重复）")
@@ -418,6 +511,10 @@ def main(argv: list[str] | None = None) -> int:
             return cmd_build(args)
         if args.reparse_missing:
             return asyncio.run(cmd_reparse_missing(args))
+        if args.localize_media:
+            return asyncio.run(cmd_localize_media(args))
+        if args.autopublish:
+            return asyncio.run(cmd_autopublish(args))
         if args.doctor:
             return cmd_doctor(args)
     except KeyboardInterrupt:

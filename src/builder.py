@@ -22,7 +22,9 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from .config import (
     AUDIO_DIR,
+    DATA_DIR,
     DIST_DIR,
+    MEDIA_DIR,
     STATIC_SRC_DIR,
     SITE_TEMPLATES_DIR,
     atomic_write_json,
@@ -440,6 +442,11 @@ class SiteBuilder:
         asset_count += self._copy_audio(out, articles)
 
         # --------------------------------------------------------------
+        # v2.6 Phase 1 · 本地化媒体（同源图片，PWA 离线可用）
+        # --------------------------------------------------------------
+        asset_count += self._copy_media(out, articles)
+
+        # --------------------------------------------------------------
         # v2.2 · PWA：manifest.webmanifest + sw.js
         # --------------------------------------------------------------
         self._write_pwa(out, articles, version_hash)
@@ -545,6 +552,7 @@ class SiteBuilder:
         for p in bundle["paragraphs"]:
             img_meta = parse_markdown_image(p["en"])
             if img_meta:
+                img_meta["src"] = self.resolve_media_src(parsed.local_media.get(img_meta["url"], ""), img_meta["url"])
                 paragraphs_html.append(
                     {
                         "index": p["index"],
@@ -579,6 +587,8 @@ class SiteBuilder:
             excerpt = truncate(parsed.title, 120)
 
         cover = parsed.cover_image or str(entry.get("cover_image") or "")
+        cover_src = self.resolve_media_src(parsed.local_cover, cover)
+        bundle["metadata"]["cover_src"] = cover_src
         published = parsed.published_at or str(entry.get("published_at") or "")
 
         return {
@@ -610,6 +620,8 @@ class SiteBuilder:
             "read_time_min": parsed.read_time_min or max(1, round(word_count / 200)),
             "score": round(float(parsed.score or entry.get("score") or 0.0), 2),
             "cover_image": cover,
+            "cover_src": cover_src,
+            "has_local_cover": parsed.has_local_cover and cover_src != cover,
             "original_url": parsed.original_url or str(entry.get("canonical_url") or ""),
             "audio_url": parsed.audio_url,
             "audio_src": self.resolve_audio_src(parsed.audio_url),
@@ -907,6 +919,45 @@ class SiteBuilder:
             return f"{self.settings.base_url}/{clean}"
         return f"{self.settings.base_url}/audio/{clean}"
 
+    def resolve_media_src(self, local_rel: str, fallback_url: str) -> str:
+        """把 `data/` 相对媒体路径解析为带 base_url 的站内地址。
+
+        - 本地文件存在 → `{base_url}/media/<id>/...`（base_url 为空时得到 `/media/...`）
+        - 文件缺失或未提供 → 原样返回外链，保证旧 JSON 100% 兼容。
+        """
+
+        rel = (local_rel or "").strip().lstrip("/").replace("\\", "/")
+        while rel.startswith(("data/", "./")):
+            rel = rel.split("/", 1)[-1] if rel.startswith("data/") else rel[2:]
+        if rel and (DATA_DIR / rel).is_file():
+            return f"{self.settings.base_url}/{rel}"
+        return fallback_url or ""
+
+    def _copy_media(self, out: Path, articles: list[dict[str, Any]]) -> int:
+        """把已上线文章引用的 `data/media/<id>/` 复制到 `dist/media/<id>/`。"""
+
+        copied = 0
+        target_root = out / "media"
+        keep: set[str] = set()
+        pattern = re.compile(r"^(?:cover|img_[0-9a-f]{8})\.(?:webp|jpg|png|gif|avif|bmp|img)$")
+        for article in articles:
+            aid = str(article.get("id") or "")
+            src_dir = MEDIA_DIR / aid
+            if not aid or not src_dir.is_dir():
+                continue
+            keep.add(aid)
+            target_dir = target_root / aid
+            target_dir.mkdir(parents=True, exist_ok=True)
+            for item in sorted(src_dir.iterdir()):
+                if item.is_file() and pattern.fullmatch(item.name):
+                    shutil.copy2(item, target_dir / item.name)
+                    copied += 1
+        if target_root.exists():
+            for child in target_root.iterdir():
+                if child.is_dir() and child.name not in keep:
+                    shutil.rmtree(child, ignore_errors=True)
+        return copied
+
     def _copy_audio(self, out: Path, articles: list[dict[str, Any]]) -> int:
         """把已上线文章的站内 MP3 复制到 `dist/audio/`，并清理孤儿文件。"""
 
@@ -959,6 +1010,9 @@ class SiteBuilder:
             f"{base}/static/js/app.js",
             f"{base}/static/js/reader.js",
             f"{base}/static/js/search.js",
+            f"{base}/static/js/card-layout.js",
+            f"{base}/static/js/mini-zip.js",
+            f"{base}/static/js/learning-insights.js",
         ]
         sw_text = SW_TEMPLATE.replace("__CACHE_VERSION__", json.dumps(f"lexipress-v2.2-{version_hash}"))
         sw_text = sw_text.replace("__BASE_URL__", json.dumps(base))

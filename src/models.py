@@ -288,6 +288,9 @@ class ParsedArticle(BaseModel):
     published_at: str = ""
     original_url: str = ""
     cover_image: str = ""
+    # v2.6 Phase 1：本地化媒体（相对 data/ 路径，缺省时无缝回退原外链）
+    local_cover: str = ""
+    local_media: dict[str, str] = Field(default_factory=dict)
     tags: list[str] = Field(default_factory=list)
     primary_category: str = ""
     content_type: str = ""
@@ -326,6 +329,12 @@ class ParsedArticle(BaseModel):
         """是否已有可播放的神经语音（MP3 链接 + 时间轴）。"""
 
         return bool(self.audio_url and self.audio_segments)
+
+    @property
+    def has_local_cover(self) -> bool:
+        """是否已有本地化封面（路径非空且指向 data/ 下相对路径）。"""
+
+        return bool(self.local_cover) and not self.local_cover.startswith(("http://", "https://"))
 
     @property
     def has_vocab(self) -> bool:

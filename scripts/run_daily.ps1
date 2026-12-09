@@ -7,11 +7,21 @@
     并清理 30 天前的旧日志。可被 Windows 计划任务（LexiPress-Daily）直接调用。
 
 .PARAMETER Mode
-    crawl  仅采集 + 打分（不调用 LLM，最省成本）
-    full   采集 → 主编排序 → 逐篇精读解析 → 构建静态站点（默认）
+    crawl       仅采集 + 打分（不调用 LLM，最省成本）
+    full        采集 → 主编排序 → 逐篇精读解析 → 构建静态站点（默认）
+    autopublish v2.6 无头闭环：采集 → 多样性精选 → 解析 → 本地化 → 门禁 → 构建
 
 .PARAMETER Limit
-    每日发布上限（传给 --limit），留空则使用 config/settings.yaml 的 daily_publish_limit
+    full 模式每日发布上限（传给 --limit），留空则使用 config/settings.yaml 的 daily_publish_limit
+
+.PARAMETER Top
+    autopublish 模式精选篇数（传给 --top，默认由 CLI 取 5）
+
+.PARAMETER SkipCrawl
+    autopublish 模式跳过抓取，直接从候选池精选
+
+.PARAMETER DryRun
+    autopublish 模式只打印精选榜单，不落盘、不构建、不推送
 
 .PARAMETER AutoPush
     构建完成后自动 git commit + push（需仓库已配置远端与凭据）
@@ -25,13 +35,21 @@
 .EXAMPLE
     .\scripts\run_daily.ps1 -Mode crawl -Limit 3
     .\scripts\run_daily.ps1 -Mode full -AutoPush
+    .\scripts\run_daily.ps1 -Mode autopublish -Top 5 -AutoPush
+    .\scripts\run_daily.ps1 -Mode autopublish -Top 5 -SkipCrawl -DryRun
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('crawl', 'full')]
+    [ValidateSet('crawl', 'full', 'autopublish')]
     [string]$Mode = 'full',
 
     [int]$Limit = 0,
+
+    [int]$Top = 0,
+
+    [switch]$SkipCrawl,
+
+    [switch]$DryRun,
 
     [switch]$AutoPush,
 
@@ -98,7 +116,7 @@ function Remove-StaleLogs {
 # -------------------------------------------------------------------- 主流程
 $startedAt = Get-Date
 Write-Log -Level STEP -Message ('=' * 68)
-Write-Log -Level STEP -Message ("LexiPress 每日任务启动 · Mode={0} · Limit={1} · AutoPush={2}" -f $Mode, $Limit, [bool]$AutoPush)
+Write-Log -Level STEP -Message ("LexiPress 每日任务启动 · Mode={0} · Limit={1} · Top={2} · SkipCrawl={3} · DryRun={4} · AutoPush={5}" -f $Mode, $Limit, $Top, [bool]$SkipCrawl, [bool]$DryRun, [bool]$AutoPush)
 
 $pythonPath = Resolve-LexiPressPython -Explicit $Python
 Write-Log -Message ("Python: {0}" -f $pythonPath)
@@ -114,9 +132,15 @@ $env:PYTHONUTF8 = '1'
 
 $arguments = switch ($Mode) {
     'crawl' { @('main.py', '--crawl-only') }
+    'autopublish' { @('main.py', '--autopublish') }
     default { @('main.py', '--pipeline', 'full') }
 }
-if ($Limit -gt 0) { $arguments += @('--limit', "$Limit") }
+if ($Mode -eq 'autopublish') {
+    if ($Top -gt 0) { $arguments += @('--top', "$Top") }
+    if ($SkipCrawl) { $arguments += @('--skip-crawl') }
+    if ($DryRun) { $arguments += @('--dry-run') }
+}
+elseif ($Limit -gt 0) { $arguments += @('--limit', "$Limit") }
 $arguments += @('--trigger', 'schedule')
 
 Write-Log -Message ("命令: {0} {1}" -f $pythonPath, ($arguments -join ' '))
@@ -156,7 +180,10 @@ else {
 }
 
 # ------------------------------------------------------------------ 自动推送
-if ($AutoPush -and $exitCode -eq 0) {
+if ($AutoPush -and $DryRun) {
+    Write-Log -Level WARN -Message 'DryRun 模式跳过 AutoPush，不提交、不推送'
+}
+elseif ($AutoPush -and $exitCode -eq 0) {
     Write-Log -Level STEP -Message 'AutoPush：提交并推送静态站点与数据'
     Push-Location -LiteralPath $Root
     try {
@@ -168,7 +195,7 @@ if ($AutoPush -and $exitCode -eq 0) {
         }
 
         # 定时任务只允许提交内容与配置资产；其余本地改动一律不碰、不推。
-        $allowList = @('data/index.json', 'data/parsed/', 'config/feeds.yaml', 'config/settings.yaml')
+        $allowList = @('data/index.json', 'data/parsed/', 'data/media/', 'config/feeds.yaml', 'config/settings.yaml')
         $stageTargets = @()
         foreach ($rel in $allowList) {
             $fullPath = Join-Path $Root $rel.Replace('/', [IO.Path]::DirectorySeparatorChar)
@@ -191,7 +218,8 @@ if ($AutoPush -and $exitCode -eq 0) {
                     $unexpected = @($staged | Where-Object {
                         $path = [string]$_
                         $path -and $path -ne 'data/index.json' -and $path -ne 'config/feeds.yaml' -and `
-                            $path -ne 'config/settings.yaml' -and -not $path.StartsWith('data/parsed/')
+                            $path -ne 'config/settings.yaml' -and -not $path.StartsWith('data/parsed/') -and `
+                            -not $path.StartsWith('data/media/')
                     })
                     if ($unexpected.Count -gt 0) {
                         Write-Log -Level WARN -Message ("暂存区含白名单外文件，已中止自动推送：{0}" -f ($unexpected -join ', '))

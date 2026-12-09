@@ -9,6 +9,17 @@
   "published_at": "2026-11-22",
   "original_url": "https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth",
   "cover_image": "https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth/opengraph-image-17m7t5?6653c98c6cd84ba6",
+  "local_cover": "media/2026-11-22-hacker-news-top-a-beginner-s-guide-to-local-ai-with-inkling-qwen-and-unsloth/cover.webp",
+  "local_media": {
+    "https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth/opengraph-image-17m7t5?6653c98c6cd84ba6": "media/2026-11-22-hacker-news-top-a-beginner-s-guide-to-local-ai-with-inkling-qwen-and-unsloth/cover.webp",
+    "https://cdn.gpupartner.com/prod/nvidia-geforce-rtx-5090-green-blueprint-hero-1440x600.jpg": "media/2026-11-22-hacker-news-top-a-beginner-s-guide-to-local-ai-with-inkling-qwen-and-unsloth/img_64eae9a7.webp",
+    "https://cdn.gpupartner.com/prod/quantization-same-photo-8-bit-4-bit-2-bit-1600x417.png": "media/2026-11-22-hacker-news-top-a-beginner-s-guide-to-local-ai-with-inkling-qwen-and-unsloth/img_d46a61b8.webp",
+    "https://cdn.gpupartner.com/prod/qwen3-8-27b-memory-by-precision-128k-context-chart-1600x698.png": "media/2026-11-22-hacker-news-top-a-beginner-s-guide-to-local-ai-with-inkling-qwen-and-unsloth/img_260dd4ab.webp",
+    "https://cdn.gpupartner.com/prod/unsloth-desktop-first-launch-home-screen-1600x870.png": "media/2026-11-22-hacker-news-top-a-beginner-s-guide-to-local-ai-with-inkling-qwen-and-unsloth/img_ae6289a0.webp",
+    "https://cdn.gpupartner.com/prod/unsloth-desktop-model-picker-recommended-list-1600x1058.png": "media/2026-11-22-hacker-news-top-a-beginner-s-guide-to-local-ai-with-inkling-qwen-and-unsloth/img_fe06a2af.webp",
+    "https://cdn.gpupartner.com/prod/unsloth-desktop-quantization-list-ud-q4-k-xl-1600x1081.png": "media/2026-11-22-hacker-news-top-a-beginner-s-guide-to-local-ai-with-inkling-qwen-and-unsloth/img_7c00c977.webp",
+    "https://cdn.gpupartner.com/prod/unsloth-desktop-remote-lan-access-settings-1600x1217.png": "media/2026-11-22-hacker-news-top-a-beginner-s-guide-to-local-ai-with-inkling-qwen-and-unsloth/img_3d019e88.webp"
+  },
   "tags": [],
   "primary_category": "",
   "content_type": "",
@@ -645,7 +656,7 @@
       "context_en": "A beginner's guide to Local AI with Inkling, Qwen, and Unsloth",
       "phonetic": "",
       "pos": "",
-      "meaning_zh": "",
+      "meaning_zh": "初学者的",
       "note": "",
       "para_index": 0,
       "exam_tags": []
@@ -655,9 +666,9 @@
       "term": "background",
       "surface": "background",
       "context_en": "![NVIDIA GeForce RTX 5090 Founders Edition, close on its two fans, against a green background of white blueprint line drawings.](https://cdn.gpupartner.com/prod/nvidia-geforce-rtx-5090-green-blueprint-hero-1440x600.jpg)",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/ˈbæk.ɡɹaʊnd/",
+      "pos": "noun",
+      "meaning_zh": "一个人的社会遗产，或前世；一个人过去做过什么。",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -669,7 +680,7 @@
       "context_en": "![NVIDIA GeForce RTX 5090 Founders Edition, close on its two fans, against a green background of white blueprint line drawings.](https://cdn.gpupartner.com/prod/nvidia-geforce-rtx-5090-green-blueprint-hero-1440x600.jpg)",
       "phonetic": "",
       "pos": "",
-      "meaning_zh": "",
+      "meaning_zh": "GPU合作伙伴",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -681,7 +692,7 @@
       "context_en": "![NVIDIA GeForce RTX 5090 Founders Edition, close on its two fans, against a green background of white blueprint line drawings.](https://cdn.gpupartner.com/prod/nvidia-geforce-rtx-5090-green-blueprint-hero-1440x600.jpg)",
       "phonetic": "",
       "pos": "",
-      "meaning_zh": "",
+      "meaning_zh": "nvidia-geforce-rtx-",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -693,7 +704,7 @@
       "context_en": "![NVIDIA GeForce RTX 5090 Founders Edition, close on its two fans, against a green background of white blueprint line drawings.](https://cdn.gpupartner.com/prod/nvidia-geforce-rtx-5090-green-blueprint-hero-1440x600.jpg)",
       "phonetic": "",
       "pos": "",
-      "meaning_zh": "",
+      "meaning_zh": "绿色-蓝图-英雄-",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -705,7 +716,7 @@
       "context_en": "With the launch of open-weight models like Qwen, cloud-based LLM providers seem like they're more of infrastructure or appliance businesses when it comes to most routine tasks that an AI model can handle.",
       "phonetic": "",
       "pos": "",
-      "meaning_zh": "",
+      "meaning_zh": "开放重量",
       "note": "",
       "para_index": 3,
       "exam_tags": []
@@ -717,7 +728,7 @@
       "context_en": "With the launch of open-weight models like Qwen, cloud-based LLM providers seem like they're more of infrastructure or appliance businesses when it comes to most routine tasks that an AI model can handle.",
       "phonetic": "",
       "pos": "",
-      "meaning_zh": "",
+      "meaning_zh": "基于云的",
       "note": "",
       "para_index": 3,
       "exam_tags": []
@@ -727,9 +738,9 @@
       "term": "infrastructure",
       "surface": "infrastructure",
       "context_en": "With the launch of open-weight models like Qwen, cloud-based LLM providers seem like they're more of infrastructure or appliance businesses when it comes to most routine tasks that an AI model can handle.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/ˈɪnfɹəˌstɹʌk(t)ʃɚ/",
+      "pos": "noun",
+      "meaning_zh": "（系统理论）特别是组织或系统的基础或基础。",
       "note": "",
       "para_index": 3,
       "exam_tags": []
@@ -739,9 +750,9 @@
       "term": "businesses",
       "surface": "businesses",
       "context_en": "With the launch of open-weight models like Qwen, cloud-based LLM providers seem like they're more of infrastructure or appliance businesses when it comes to most routine tasks that an AI model can handle.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/ˈbɪz.nɪ.sɪz/",
+      "pos": "noun",
+      "meaning_zh": "特定的商业企业或机构。",
       "note": "",
       "para_index": 3,
       "exam_tags": []
@@ -752,8 +763,8 @@
       "surface": "controlling",
       "context_en": "OpenAI and Anthropic have displayed a pattern of dropping model quality in the 'latest' version and controlling exactly what you're allowed to run on their models.",
       "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "pos": "verb",
+      "meaning_zh": "施加影响；建议或指示……的行为。",
       "note": "",
       "para_index": 4,
       "exam_tags": []
@@ -763,9 +774,9 @@
       "term": "ballooning",
       "surface": "ballooning",
       "context_en": "Add to this ballooning costs and privacy concerns, and we get a pretty good case for moving away from this 'convenient' cloud experience.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/bəˈluːnɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "迅速增加或扩大。",
       "note": "",
       "para_index": 4,
       "exam_tags": []
@@ -777,7 +788,7 @@
       "context_en": "Add to this ballooning costs and privacy concerns, and we get a pretty good case for moving away from this 'convenient' cloud experience.",
       "phonetic": "",
       "pos": "",
-      "meaning_zh": "",
+      "meaning_zh": "方便的'",
       "note": "",
       "para_index": 4,
       "exam_tags": []
@@ -788,29 +799,29 @@
       "id": "s1",
       "para_index": 2,
       "en": "![NVIDIA GeForce RTX 5090 Founders Edition, close on its two fans, against a green background of white blueprint line drawings.](https://cdn.gpupartner.com/prod/nvidia-geforce-rtx-5090-green-blueprint-hero-1440x600.jpg)",
-      "structure": "共 28 词 · 3 个逗号分句（规则模式未做语法拆解）",
+      "structure": "并列/分句结构 · 共 20 词",
       "zh": ""
     },
     {
       "id": "s2",
       "para_index": 3,
       "en": "With the launch of open-weight models like Qwen, cloud-based LLM providers seem like they're more of infrastructure or appliance businesses when it comes to most routine tasks that an AI model can handle.",
-      "structure": "共 33 词 · 2 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when, that) · 共 33 词",
+      "zh": "随着像 Qwen 这样的开放权重模型的推出，当涉及到人工智能模型可以处理的大多数日常任务时，基于云的 LLM 提供商似乎更多地是基础设施或设备业务。"
     },
     {
       "id": "s3",
       "para_index": 4,
       "en": "OpenAI and Anthropic have displayed a pattern of dropping model quality in the 'latest' version and controlling exactly what you're allowed to run on their models.",
-      "structure": "共 26 词 · 1 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "简单句结构 · 共 26 词",
+      "zh": "OpenAI 和 Anthropic 展示了一种在“最新”版本中降低模型质量并精确控制允许在其模型上运行的内容的模式。"
     },
     {
       "id": "s4",
       "para_index": 5,
       "en": "So, as any reasonable human being would do, I decided to set up my own local AI: a Claude and ChatGPT replacement that runs at home on my own hardware.",
-      "structure": "共 30 词 · 3 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 30 词",
+      "zh": "因此，就像任何理性的人都会做的那样，我决定建立自己的本地人工智能：一个 Claude 和 ChatGPT 的替代品，在家里在我自己的硬件上运行。"
     }
   ]
 }

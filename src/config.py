@@ -36,6 +36,8 @@ DIST_DIR = ROOT_DIR / "dist"
 LOG_DIR = ROOT_DIR / "logs"
 
 AUDIO_DIR = DATA_DIR / "audio"
+MEDIA_DIR = DATA_DIR / "media"
+DICT_CACHE_FILE = DATA_DIR / "dict_cache.json"
 KNOWN_WORDS_FILE = DATA_DIR / "known_words.txt"
 
 SETTINGS_FILE = CONFIG_DIR / "settings.yaml"
@@ -47,7 +49,7 @@ DB_FILE = DATA_DIR / "lexipress.db"
 def ensure_dirs() -> None:
     """确保运行所需目录存在。"""
 
-    for d in (DATA_DIR, PARSED_DIR, DIST_DIR, LOG_DIR, AUDIO_DIR):
+    for d in (DATA_DIR, PARSED_DIR, DIST_DIR, LOG_DIR, AUDIO_DIR, MEDIA_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
 
@@ -168,6 +170,18 @@ class AdminConfig:
 
 
 @dataclass
+class MediaConfig:
+    """v2.6 Phase 1 · 媒体图片本地化配置（零新增构建期依赖）。"""
+
+    enabled: bool = True
+    max_images_per_article: int = 8
+    max_width_px: int = 1440
+    max_file_kb: int = 450
+    quality: int = 82
+    timeout_sec: int = 15
+
+
+@dataclass
 class TTSConfig:
     """神经语音播客配置（v2.2 NeuralPodcastTTS）。"""
 
@@ -199,6 +213,7 @@ class Settings:
     tutor: TutorConfig = field(default_factory=TutorConfig)
     admin: AdminConfig = field(default_factory=AdminConfig)
     tts: TTSConfig = field(default_factory=TTSConfig)
+    media: MediaConfig = field(default_factory=MediaConfig)
 
     @property
     def base_url(self) -> str:
@@ -245,6 +260,7 @@ def load_settings(reload: bool = False) -> Settings:
     tutor_raw = raw.get("tutor") or {}
     admin_raw = raw.get("admin") or {}
     tts_raw = raw.get("tts") or {}
+    media_raw = raw.get("media") or {}
 
     site = SiteConfig(
         title=str(site_raw.get("title", "LexiPress")),
@@ -349,7 +365,16 @@ def load_settings(reload: bool = False) -> Settings:
         if origin.scheme not in ("http", "https") or not origin.netloc or origin.username or origin.password:
             raise ValueError("tts.public_audio_base_url 必须为不含凭据的 HTTP(S) 地址")
 
-    return Settings(site=site, harvester=harvester, llm=llm, tutor=tutor, admin=admin, tts=tts)
+    media = MediaConfig(
+        enabled=bool(media_raw.get("enabled", True)),
+        max_images_per_article=max(0, _as_int(media_raw.get("max_images_per_article"), 8)),
+        max_width_px=max(320, _as_int(media_raw.get("max_width_px"), 1440)),
+        max_file_kb=max(32, _as_int(media_raw.get("max_file_kb"), 450)),
+        quality=min(95, max(30, _as_int(media_raw.get("quality"), 82))),
+        timeout_sec=max(1, _as_int(media_raw.get("timeout_sec"), 15)),
+    )
+
+    return Settings(site=site, harvester=harvester, llm=llm, tutor=tutor, admin=admin, tts=tts, media=media)
 
 
 # ---------------------------------------------------------------------------

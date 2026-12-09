@@ -10,6 +10,16 @@
   var CARD_PAD_Y = 14;
   var BLOCK_GAP = 14;
 
+  // v2.6 Phase 3 · 社媒画幅预设（逻辑画布宽度固定 540，仅改变导出尺寸）
+  var PRESETS = {
+    xhs: { label: '小红书 3:4', export_width: 1080, page_height: 1440, logical_width: 540 },
+    douyin: { label: '抖音图文 9:16', export_width: 1080, page_height: 1920, logical_width: 540 },
+    square: { label: '方图 1:1', export_width: 1080, page_height: 1080, logical_width: 540 },
+    long: { label: '精读长图', export_width: 1080, page_height: 3072, logical_width: 540 },
+    ultra: { label: '超长图文', export_width: 1080, page_height: 6000, logical_width: 540 }
+  };
+  var ALLOWED_HEIGHTS = [1080, 1440, 1920, 3072, 6000];
+
   // 行首禁则标点（不可出现在行首，需与前一个字符粘连）
   var NO_START_RE = /^[，。、；：！？）》】」』”’%％.,;:!?)\]}—…]$/u;
   // 行尾禁则标点（不可单独留在行尾，需与后一个字符粘连）
@@ -92,11 +102,16 @@
     doc = LP.learningCore.safeCardDocument(JSON.parse(JSON.stringify(doc)));
     doc.renderer_version = 'canvas-v1';
     doc.layout = Object.assign(
-      { logical_width: 540, export_width: 1080, font_size: 'm', language: 'bilingual', page_height: 3072 },
+      { logical_width: 540, export_width: 1080, font_size: 'm', language: 'bilingual', page_height: 3072, cover_slide: false },
       doc.layout || {}
     );
     if ([720, 1080].indexOf(Number(doc.layout.export_width)) < 0) throw new Error('invalid export width');
-    if ([3072, 6000].indexOf(Number(doc.layout.page_height)) < 0) throw new Error('invalid page height');
+    // 旧草稿的 3072 / 6000 与新增社媒画幅都合法，历史数据零迁移。
+    if (ALLOWED_HEIGHTS.indexOf(Number(doc.layout.page_height)) < 0) throw new Error('invalid page height');
+    doc.layout.cover_slide = !!doc.layout.cover_slide;
+    if (doc.metadata && typeof doc.metadata === 'object') {
+      doc.metadata.cover_src = String(doc.metadata.cover_src || '');
+    }
     doc.privacy = { include_reflection: !!doc.privacy.include_reflection, include_full_chat: false };
     doc.blocks.forEach(function (b) {
       if (!b.snapshot || typeof b.snapshot !== 'object') b.snapshot = {};
@@ -499,6 +514,20 @@
     var model = buildRenderBlocks(document);
     var measured = measureBlocks(model, ctx);
     var pages = paginate(measured, model.document);
+    if (model.document.layout.cover_slide) {
+      var total = pages.length + 1;
+      pages.forEach(function (page, i) { page.index = i + 1; page.total = total; });
+      pages.unshift({
+        cover: true,
+        items: [],
+        used: 0,
+        index: 0,
+        total: total,
+        width: model.document.layout.export_width,
+        height: model.document.layout.page_height,
+        scale: Number(model.document.layout.export_width) / WIDTH
+      });
+    }
     return {
       document: model.document,
       blocks: measured,
@@ -519,6 +548,8 @@
     layoutDocument: layoutDocument,
     fonts: fonts,
     fontFor: fontFor,
+    presets: PRESETS,
+    allowedHeights: ALLOWED_HEIGHTS,
     WIDTH: WIDTH,
     MARGIN: MARGIN
   };

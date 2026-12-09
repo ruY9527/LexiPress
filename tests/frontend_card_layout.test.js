@@ -20,4 +20,34 @@ const edited=doc([block('excerpt',{en:'my paraphrase',provenance:'personal_parap
 const malicious=doc([block('excerpt',{en:'<img src=x onerror=alert(1)>',zh:''})]);malicious.extra=JSON.parse('{"__proto__":{"polluted":true}}');assert.throws(()=>layout.normalizeCardDocument(malicious));checks++;console.log('✓ dangerous draft keys are rejected');
 const six=doc([block('excerpt',{en:'x',zh:''})]);six.articles=Array.from({length:6},(_,i)=>({article_id:'a'+i}));assert.throws(()=>layout.normalizeCardDocument(six));checks++;console.log('✓ sixth article exceeds product limit');
 const noZhDoc=doc([block('excerpt',{en:'English paragraph without translation.',zh:''}),block('excerpt',{en:'![cover](https://example.org/a.jpg)',zh:''})]);const noZhModel=layout.layoutDocument(noZhDoc,ctx);check('empty zh omits placeholder spam and skips raw markdown images',!noZhModel.text.includes('暂无译文')&&!noZhModel.text.includes('https://example.org/a.jpg'));
+// v2.6 Phase 3 · 社媒画幅预设：旧草稿 3072/6000 与新 1080/1440/1920 全部兼容
+const presetCases = [
+  { key: 'xhs', width: 1080, height: 1440 },
+  { key: 'douyin', width: 1080, height: 1920 },
+  { key: 'square', width: 1080, height: 1080 },
+  { key: 'long', width: 1080, height: 3072 },
+  { key: 'ultra', width: 1080, height: 6000 }
+];
+presetCases.forEach(function (preset) {
+  const card = doc([block('excerpt', { en: 'A short social card paragraph.', zh: '一张社媒精读卡。' })]);
+  card.layout.export_width = layout.presets[preset.key].export_width;
+  card.layout.page_height = layout.presets[preset.key].page_height;
+  const presetModel = layout.layoutDocument(layout.normalizeCardDocument(card), ctx);
+  check(preset.key + ' preset renders ' + preset.width + 'x' + preset.height,
+    presetModel.pages.every(p => p.width === preset.width && p.height === preset.height));
+});
+const legacyDraft = doc([block('excerpt', { en: 'legacy draft', zh: '' })]);
+delete legacyDraft.layout.cover_slide;
+check('legacy draft without cover_slide defaults to false', layout.normalizeCardDocument(legacyDraft).layout.cover_slide === false);
+
+const coverDoc = doc([block('excerpt', { en: 'Content paragraph after cover.', zh: '封面之后是正文。' })]);
+coverDoc.layout.cover_slide = true;
+coverDoc.metadata = { cover_src: '/LexiPress/media/demo/cover.webp' };
+const coverModel = layout.layoutDocument(layout.normalizeCardDocument(coverDoc), ctx);
+check('cover_slide=true inserts a standalone first page', coverModel.pages.length === 2 && coverModel.pages[0].cover === true && coverModel.pages[0].items.length === 0);
+check('cover page shares the selected social ratio', coverModel.pages[0].width === 1080 && coverModel.pages[0].height === 3072 && coverModel.pages[1].index === 1 && coverModel.pages[1].total === 2);
+check('cover source metadata survives normalization', layout.normalizeCardDocument(coverDoc).metadata.cover_src === '/LexiPress/media/demo/cover.webp');
+const noCoverModel = layout.layoutDocument(layout.normalizeCardDocument(doc([block('excerpt', { en: 'plain', zh: '' })])), ctx);
+check('default export keeps the original page count', !noCoverModel.pages.some(p => p.cover));
+
 console.log(`\n${checks} card layout checks passed`);

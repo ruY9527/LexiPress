@@ -63,6 +63,18 @@
     return '<span class="table__taxonomy" title="' + A.escapeHtml((item.tags || []).join(', ')) + '">' + bits.join('') + '</span>';
   }
 
+  function translationBadge(item) {
+    if (typeof item.translatable_count !== 'number') return '';
+    var translated = Number(item.translated_count || 0);
+    var total = Number(item.translatable_count || 0);
+    var missing = Number(item.missing_zh_count || 0);
+    var cls = missing === 0 ? 'badge--published' : (translated === 0 ? 'badge--rejected' : 'badge--warn');
+    var label = '译 ' + translated + '/' + total;
+    var bits = ['<span class="badge ' + cls + '" title="译文完整度">' + label + '</span>'];
+    if (item.has_local_cover) bits.push('<span class="badge badge--published" title="封面已本地化">🖼️ 本地封面</span>');
+    return bits.join(' ');
+  }
+
   function renderRows(items) {
     rowsEl.innerHTML = '';
     if (!items.length) {
@@ -85,6 +97,7 @@
         '<td>' +
         '<div class="table__title" data-action="preview">' + A.escapeHtml(item.title) + '</div>' +
         taxonomyBadges(item) +
+        translationBadge(item) +
         '<span class="table__title-meta">' + A.escapeHtml(item.id) + '</span>' +
         '</td>' +
         '<td style="font-size:0.78rem;color:var(--text-secondary);">' + A.escapeHtml(item.source_name || '—') + '</td>' +
@@ -570,6 +583,34 @@
       }
     });
   }
+
+  [['reparse-missing', '/api/articles/reparse-missing', 'parse', '译文补全'],
+   ['localize-media', '/api/media/localize-all', 'media', '图片本地化']].forEach(function (item) {
+    var button = document.querySelector('[data-action="' + item[0] + '"]');
+    if (!button) return;
+    button.addEventListener('click', async function () {
+      var original = button.textContent;
+      button.disabled = true;
+      button.textContent = item[3] + '进行中…';
+      try {
+        var res = await api(item[1], { method: 'POST', body: {} });
+        var task = await A.waitTask(item[2]);
+        var rebuild = task.status === 'done' && window.confirm(item[3] + '完成。是否立即重建静态站使前台生效？');
+        if (rebuild) {
+          await api('/api/site/build', { method: 'POST', body: {} });
+          toast('静态站已重建', 'ok');
+        } else {
+          toast(res.message || (item[3] + '完成'), 'ok');
+        }
+        load();
+      } catch (e) {
+        toast(item[3] + '失败：' + e.message, 'error');
+      } finally {
+        button.disabled = false;
+        button.textContent = original;
+      }
+    });
+  });
 
   var sortSelect = document.querySelector('[data-role="sort"]');
   if (sortSelect) {

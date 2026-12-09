@@ -58,7 +58,8 @@ def test_builder_emits_study_data_and_base_url(tmp_path, base_url):
     html = (out / "articles" / "fixture-reading" / "index.html").read_text(encoding="utf-8")
     prefix = base_url
     assert f'"study_data_url": "{prefix}/articles/fixture-reading/study-data.json"' in html
-    assert 'src="' + prefix + '/static/js/source-refs.js"' in html
+    # v2.5 起所有静态 JS 必须带 ?v=version_hash 防撕裂，旧断言同步接受查询串
+    assert prefix + "/static/js/source-refs.js?v=" in html
     index = json.loads((out / "search-index.json").read_text(encoding="utf-8"))
     assert index[0]["study_data_url"] == prefix + "/articles/fixture-reading/study-data.json"
     assert (out / "studio" / "cards" / "index.html").exists()

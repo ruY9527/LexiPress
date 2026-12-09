@@ -64,7 +64,7 @@
       <a class="hero__cover-link" href="{{ base_url }}/articles/{{ featured.id }}/" aria-label="阅读头条：{{ featured.title }}">
         <div class="hero__cover">
           {% if featured.cover_image %}
-          <img src="{{ featured.cover_image }}" alt="{{ featured.title }} 封面" loading="eager" referrerpolicy="no-referrer" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
+          <img src="{{ featured.cover_src or featured.cover_image }}" alt="{{ featured.title }} 封面" loading="eager" referrerpolicy="no-referrer" onerror="this.hidden=true;if(this.nextElementSibling)this.nextElementSibling.hidden=false;">
           {% endif %}
           {# 印刷排版艺术封面兜底：无封面图或外链图加载失败（离线/防盗链）时自动显示 #}
           <div class="art-cover" role="img" aria-label="{{ featured.source }} 排版艺术封面"{% if featured.cover_image %} hidden{% endif %}>

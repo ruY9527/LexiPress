@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import asyncio
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Any, Callable, Iterable
@@ -109,6 +110,94 @@ def compute_score(
         + length_fit_score(word_count, ideal) * w_len
     )
     return round(max(0.0, min(10.0, raw)), 2)
+
+
+def _candidate_key(row: dict[str, Any]) -> str:
+    """候选去重键：优先 id，其次稳定 URL/标题，最后退化为对象身份。"""
+
+    return str(
+        row.get("id")
+        or row.get("url_hash")
+        or row.get("canonical_url")
+        or row.get("title")
+        or f"row-{id(row)}"
+    )
+
+
+def select_diverse_top(
+    candidates: list[dict[str, Any]],
+    *,
+    limit: int = 5,
+    max_per_source: int = 2,
+) -> list[dict[str, Any]]:
+    """按分数择优选 Top N，同时兼顾来源与领域多样性（纯函数，便于单测）。
+
+    三轮策略：
+    1. 分数降序，遵守单源上限且领域未出现；
+    2. 不足 ``limit`` 时放宽领域唯一约束，仍遵守单源上限；
+    3. 仍不足时（例如候选集中在单一来源）忽略单源上限按分数补齐，宁可补齐也不空缺。
+    """
+
+    limit = max(0, int(limit))
+    max_per_source = max(1, int(max_per_source))
+    if limit <= 0 or not candidates:
+        return []
+
+    ordered = [
+        row
+        for _, row in sorted(
+            enumerate(candidates),
+            key=lambda pair: (-float(pair[1].get("score") or 0.0), pair[0]),
+        )
+    ]
+    selected: list[dict[str, Any]] = []
+    used: set[str] = set()
+    used_categories: set[str] = set()
+    source_count: Counter[str] = Counter()
+
+    def source_of(row: dict[str, Any]) -> str:
+        return str(row.get("source_id") or row.get("source") or "")
+
+    def category_of(row: dict[str, Any]) -> str:
+        return str(row.get("primary_category") or "")
+
+    def take(row: dict[str, Any]) -> None:
+        selected.append(row)
+        used.add(_candidate_key(row))
+        used_categories.add(category_of(row))
+        source_count[source_of(row)] += 1
+
+    # 第一轮：单源上限 + 领域唯一
+    for row in ordered:
+        if len(selected) >= limit:
+            break
+        if _candidate_key(row) in used:
+            continue
+        if source_count[source_of(row)] >= max_per_source:
+            continue
+        if category_of(row) in used_categories:
+            continue
+        take(row)
+
+    # 第二轮：放宽领域唯一，保留单源上限
+    for row in ordered:
+        if len(selected) >= limit:
+            break
+        if _candidate_key(row) in used:
+            continue
+        if source_count[source_of(row)] >= max_per_source:
+            continue
+        take(row)
+
+    # 第三轮：候选集中单一源时按分数补齐，保证不空缺
+    for row in ordered:
+        if len(selected) >= limit:
+            break
+        if _candidate_key(row) in used:
+            continue
+        take(row)
+
+    return selected
 
 
 # ---------------------------------------------------------------------------

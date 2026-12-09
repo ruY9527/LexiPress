@@ -212,6 +212,10 @@ async def publish_page(request: Request) -> HTMLResponse:
         except OSError:
             in_dist = False
         paragraphs = list(article.paragraphs)
+        from ..translator import is_non_translatable
+
+        translatable = [p for p in paragraphs if not is_non_translatable(p.en)]
+        translated = sum(1 for p in translatable if p.zh.strip())
         rows.append(
             {
                 "id": article.id,
@@ -223,7 +227,10 @@ async def publish_page(request: Request) -> HTMLResponse:
                 "difficulty": article.difficulty.value,
                 "vocab_count": len(article.vocab),
                 "sentence_count": len(article.sentences),
-                "translated_count": sum(1 for p in paragraphs if p.zh.strip()),
+                "translated_count": translated,
+                "translatable_count": len(translatable),
+                "missing_zh_count": len(translatable) - translated,
+                "has_local_cover": bool(article.local_cover),
                 "paragraph_count": len(paragraphs),
                 "has_overview": bool(article.overview.summary_zh.strip()),
                 "has_audio": bool(article.audio_url),

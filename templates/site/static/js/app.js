@@ -148,6 +148,9 @@
     var h = getHistory();
     if (h.readIds.indexOf(articleId) < 0) h.readIds.push(articleId);
     var today = todayStr();
+    // v2.6 Phase 5：逐日阅读活跃度（旧 history 无此字段时安全补齐）
+    h.activity = h.activity && typeof h.activity === 'object' ? h.activity : {};
+    h.activity[today] = (Number(h.activity[today]) || 0) + 1;
     if (h.lastReadDate !== today) {
       if (h.lastReadDate && dayDiff(today, h.lastReadDate) === 1) {
         h.streakDays = (h.streakDays || 0) + 1;
@@ -1124,9 +1127,11 @@
       document.querySelector('[data-role="vocab-list-view"]').hidden = view !== 'list';
       document.querySelector('[data-role="srs-deck"]').hidden = view !== 'deck';
       var atlas = document.querySelector('[data-role="atlas-view"]'); if (atlas) atlas.hidden = view !== 'atlas';
+      var insights = document.querySelector('[data-role="insights-view"]'); if (insights) insights.hidden = view !== 'insights';
       document.querySelectorAll('[data-workbench]').forEach(function (p) { p.classList.toggle('is-active', p === b); p.setAttribute('aria-selected', p === b ? 'true' : 'false'); });
       if (view === 'deck') startDeck(false);
       if (view === 'atlas' && LP.vocabAtlas) LP.vocabAtlas.render();
+      if (view === 'insights' && LP.learningInsights) LP.learningInsights.render();
     }); });
     var card = document.querySelector('[data-role="flashcard"]');
     function flip() { if (deckEntry) { flipped = !flipped; renderFlashcard(); } }

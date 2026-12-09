@@ -18,6 +18,9 @@ data/lexipress.db-shm
 data/*.tmp
 data/parsed/*.tmp
 data/.cache/
+data/dict_cache.json
+# v2.6 Phase 1：本地化图片必须随仓库分发，供 GitHub Pages --build-only 打包
+!data/media/
 logs/
 
 # ---- 构建产物（由 Workflow / 本地构建生成）----

@@ -61,7 +61,7 @@
         {% for para in paragraphs %}
         {% if para.image %}
         <figure class="para-figure" data-para-index="{{ para.index }}" data-para-uid="{{ para.para_uid }}">
-          <img src="{{ para.image.url }}" alt="{{ para.image.alt or article.title }}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.para-figure').classList.add('is-broken')">
+          <img src="{{ para.image.src or para.image.url }}" alt="{{ para.image.alt or article.title }}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.para-figure').classList.add('is-broken')">
           {% if para.image.alt %}<figcaption>{{ para.image.alt }}</figcaption>{% endif %}
         </figure>
         {% else %}

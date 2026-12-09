@@ -9,6 +9,8 @@
   "published_at": "2026-11-23",
   "original_url": "https://theconversation.com/how-did-the-cop31-climate-agreement-fall-apart-and-what-happens-now-296994",
   "cover_image": "https://images.theconversation.com/files/773435/original/file-20261122-62-3z7z8g.jpg?ixlib=rb-4.1.1&rect=0%2C202%2C5549%2C2774&q=45&auto=format&w=1356&h=668&fit=crop",
+  "local_cover": "",
+  "local_media": {},
   "tags": [],
   "primary_category": "",
   "content_type": "",
@@ -404,8 +406,8 @@
       "surface": "shattering",
       "context_en": "The European Union led a revolt, shattering the consensus needed to adopt the cover text proposed by the Turkish and Australian conveners.",
       "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "pos": "verb",
+      "meaning_zh": "用暴力将某物打碎成碎片。",
       "note": "",
       "para_index": 1,
       "exam_tags": []
@@ -417,7 +419,7 @@
       "context_en": "The European Union led a revolt, shattering the consensus needed to adopt the cover text proposed by the Turkish and Australian conveners.",
       "phonetic": "",
       "pos": "",
-      "meaning_zh": "",
+      "meaning_zh": "澳大利亚人",
       "note": "",
       "para_index": 1,
       "exam_tags": []
@@ -427,9 +429,9 @@
       "term": "unprecedented",
       "surface": "unprecedented",
       "context_en": "In a year of unprecedented climate disasters, a supercharged El Niño and as the world heads inevitably past 1.5 °C of warming, the EU and other nations said that the international process did not meet the moment.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/ʌnˈpɹɛsɪdɛntɪd/",
+      "pos": "adjective",
+      "meaning_zh": "以前从未见过、做过或经历过；史无前例。",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -440,8 +442,8 @@
       "surface": "supercharged",
       "context_en": "In a year of unprecedented climate disasters, a supercharged El Niño and as the world heads inevitably past 1.5 °C of warming, the EU and other nations said that the international process did not meet the moment.",
       "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "pos": "verb",
+      "meaning_zh": "通过利用从曲轴提取的动力压缩进气来增加内燃机（奥托循环或柴油循环）的功率。",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -451,9 +453,9 @@
       "term": "inevitably",
       "surface": "inevitably",
       "context_en": "In a year of unprecedented climate disasters, a supercharged El Niño and as the world heads inevitably past 1.5 °C of warming, the EU and other nations said that the international process did not meet the moment.",
-      "phonetic": "",
+      "phonetic": "/ɪˈnɛvətəbli/",
       "pos": "adv.",
-      "meaning_zh": "",
+      "meaning_zh": "以一种无法避免或阻止的方式。",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -463,9 +465,9 @@
       "term": "international",
       "surface": "international",
       "context_en": "In a year of unprecedented climate disasters, a supercharged El Niño and as the world heads inevitably past 1.5 °C of warming, the EU and other nations said that the international process did not meet the moment.",
-      "phonetic": "",
+      "phonetic": "/ˌɪntəˈnæʃ(ə)n(ə)l/",
       "pos": "adj.",
-      "meaning_zh": "",
+      "meaning_zh": "代表国家参加某项特定运动的人。",
       "note": "",
       "para_index": 2,
       "exam_tags": []
@@ -475,9 +477,9 @@
       "term": "negotiation",
       "surface": "negotiation",
       "context_en": "These texts have always been add-ons to the formal negotiation process.",
-      "phonetic": "",
+      "phonetic": "/nɪˌɡəʊʃiˈeɪʃən/",
       "pos": "n.",
-      "meaning_zh": "",
+      "meaning_zh": "通过讨论达成一致的过程。",
       "note": "",
       "para_index": 4,
       "exam_tags": []
@@ -487,9 +489,9 @@
       "term": "overarching",
       "surface": "overarching",
       "context_en": "Countries have regularly agreed these political, overarching statements, particularly since the Glasgow meeting in 2021, but they are not a requirement.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/ˌəʊvəɹˈɑːtʃɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "在某物上形成拱门。",
       "note": "",
       "para_index": 4,
       "exam_tags": []
@@ -499,9 +501,9 @@
       "term": "statements",
       "surface": "statements",
       "context_en": "Countries have regularly agreed these political, overarching statements, particularly since the Glasgow meeting in 2021, but they are not a requirement.",
-      "phonetic": "",
-      "pos": "",
-      "meaning_zh": "",
+      "phonetic": "/ˈsteɪt.mənts/",
+      "pos": "noun",
+      "meaning_zh": "声明或评论。",
       "note": "",
       "para_index": 4,
       "exam_tags": []
@@ -511,9 +513,9 @@
       "term": "particularly",
       "surface": "particularly",
       "context_en": "Countries have regularly agreed these political, overarching statements, particularly since the Glasgow meeting in 2021, but they are not a requirement.",
-      "phonetic": "",
+      "phonetic": "/pəˈtɪkjəli/",
       "pos": "adv.",
-      "meaning_zh": "",
+      "meaning_zh": "（重点）尤其，非常。",
       "note": "",
       "para_index": 4,
       "exam_tags": []
@@ -523,9 +525,9 @@
       "term": "requirement",
       "surface": "requirement",
       "context_en": "Countries have regularly agreed these political, overarching statements, particularly since the Glasgow meeting in 2021, but they are not a requirement.",
-      "phonetic": "",
+      "phonetic": "/ɹɪˈkwʌɪəm(ə)nt/",
       "pos": "n.",
-      "meaning_zh": "",
+      "meaning_zh": "必要性或先决条件；一些必需的或强制性的东西。它的介词通常与给予它的人或事物有关，与给予它的人或事物有关，以及与要求的事物有关。",
       "note": "",
       "para_index": 4,
       "exam_tags": []
@@ -535,9 +537,9 @@
       "term": "cooperation",
       "surface": "cooperation",
       "context_en": "What it may mean is that international climate cooperation will look different from this point onwards.",
-      "phonetic": "",
+      "phonetic": "/kowɑpəˈɹejʃən/",
       "pos": "n.",
-      "meaning_zh": "",
+      "meaning_zh": "（通常不可数）合作的行为。",
       "note": "",
       "para_index": 5,
       "exam_tags": []
@@ -548,29 +550,29 @@
       "id": "s1",
       "para_index": 0,
       "en": "Two days after the COP31 global climate summit was supposed to finish, the talks in Antalya, Turkey, have come to an end – but not as we might have hoped.",
-      "structure": "共 29 词 · 4 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "COP31 全球气候峰会原定结束两天后，在土耳其安塔利亚举行的会谈已经结束 — — 但情况并非如我们所希望的那样。"
     },
     {
       "id": "s2",
       "para_index": 2,
       "en": "In a year of unprecedented climate disasters, a supercharged El Niño and as the world heads inevitably past 1.5 °C of warming, the EU and other nations said that the international process did not meet the moment.",
-      "structure": "共 37 词 · 3 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 37 词",
+      "zh": "今年是前所未有的气候灾难、厄尔尼诺现象加剧以及全球变暖不可避免地超过 1.5°C 的一年，欧盟和其他国家表示，国际进程不合时宜。"
     },
     {
       "id": "s3",
       "para_index": 6,
       "en": "![A man in a suit talks to a group of media, who are standing behind a barrier.](https://images.theconversation.com/files/773436/original/file-20261122-62-2uhtza.jpg?ixlib=rb-4.1.1&q=45&auto=format&w=754&fit=clip)",
-      "structure": "共 34 词 · 2 个逗号分句（规则模式未做语法拆解）",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (who) · 共 17 词",
       "zh": ""
     },
     {
       "id": "s4",
       "para_index": 8,
       "en": "For many observers, the litmus test for success at COP31 was whether countries could make any headway on the root cause of climate change – fossil fuels.",
-      "structure": "共 26 词 · 2 个逗号分句（规则模式未做语法拆解）",
-      "zh": ""
+      "structure": "并列/分句结构 · 共 27 词",
+      "zh": "对于许多观察家来说，COP31 会议成功的试金石是各国能否在气候变化的根本原因——化石燃料方面取得进展。"
     }
   ]
 }

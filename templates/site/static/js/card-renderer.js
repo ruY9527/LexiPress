@@ -134,6 +134,125 @@
     return true;
   }
 
+  // ---- v2.6 Phase 3 · 自动封面首图（Cover Slide） ----
+  var loadedCover = null, loadedCoverSrc = '';
+
+  function coverSrc(cardDoc) {
+    if (cardDoc && cardDoc.metadata && cardDoc.metadata.cover_src) return cardDoc.metadata.cover_src;
+    if (cardDoc && cardDoc.articles && cardDoc.articles[0] && cardDoc.articles[0].cover_src) return cardDoc.articles[0].cover_src;
+    return '';
+  }
+
+  async function prepareCoverImage(cardDoc) {
+    var src = coverSrc(cardDoc);
+    if (!src || !root.Image) { loadedCover = null; loadedCoverSrc = ''; return; }
+    if (loadedCover && loadedCoverSrc === src) return;
+    loadedCover = null;
+    await new Promise(function (resolve) {
+      var image = new Image();
+      var done = false;
+      function finish() { if (!done) { done = true; resolve(); } }
+      image.onload = function () {
+        if (image.naturalWidth > 0) { loadedCover = image; loadedCoverSrc = src; }
+        finish();
+      };
+      image.onerror = finish;
+      image.src = src;
+      setTimeout(finish, 2500);
+    });
+  }
+
+  function drawWrapped(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+    var chars = Array.from(String(text || ''));
+    var line = '', lines = [];
+    chars.forEach(function (ch) {
+      if (ctx.measureText(line + ch).width > maxWidth && line) { lines.push(line); line = ch; }
+      else line += ch;
+    });
+    if (line) lines.push(line);
+    lines.slice(0, maxLines).forEach(function (value, i) {
+      var display = (i === maxLines - 1 && lines.length > maxLines && value.length > 1)
+        ? value.slice(0, -1) + '…' : value;
+      ctx.fillText(display, x, y + i * lineHeight);
+    });
+    return Math.min(lines.length, maxLines);
+  }
+
+  function drawCover(ctx, cardDoc, theme, logicalH) {
+    ctx.fillStyle = theme.bg;
+    ctx.fillRect(0, 0, 540, logicalH);
+    ctx.fillStyle = theme.accent;
+    ctx.fillRect(0, 0, 540, 5);
+
+    ctx.font = '600 12px "Inter", "Microsoft YaHei", sans-serif';
+    ctx.fillStyle = theme.accent;
+    ctx.fillText('LEXIPRESS  ·  COVER STORY', 32, 34);
+
+    var first = (cardDoc.articles || [])[0] || {};
+    var badges = [first.primary_category, first.content_type, first.difficulty].filter(Boolean).slice(0, 3);
+    var badgeX = 32;
+    ctx.font = '600 10.5px "Inter", "Microsoft YaHei", sans-serif';
+    badges.forEach(function (label) {
+      var w = ctx.measureText(label).width + 20;
+      roundRectPath(ctx, badgeX, 50, w, 21, 10);
+      ctx.fillStyle = theme.pillBg;
+      ctx.fill();
+      ctx.fillStyle = theme.secondary;
+      ctx.fillText(label, badgeX + 10, 65);
+      badgeX += w + 8;
+    });
+
+    var boxY = 88;
+    var boxH = Math.max(120, Math.min(250, logicalH * 0.34));
+    ctx.save();
+    roundRectPath(ctx, 32, boxY, 476, boxH, 12);
+    ctx.clip();
+    if (loadedCover) {
+      var iw = loadedCover.naturalWidth, ih = loadedCover.naturalHeight;
+      var scale = Math.max(476 / iw, boxH / ih);
+      var sw = 476 / scale, sh = boxH / scale;
+      ctx.drawImage(loadedCover, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 32, boxY, 476, boxH);
+    } else {
+      ctx.fillStyle = theme.soft;
+      ctx.fillRect(32, boxY, 476, boxH);
+      ctx.strokeStyle = theme.border;
+      ctx.lineWidth = 1;
+      for (var d = -boxH; d < 476; d += 26) {
+        ctx.beginPath(); ctx.moveTo(32 + d, boxY + boxH); ctx.lineTo(32 + d + boxH, boxY); ctx.stroke();
+      }
+      ctx.font = '700 108px Georgia, serif';
+      ctx.fillStyle = theme.accent;
+      ctx.globalAlpha = 0.22;
+      ctx.fillText(String(cardDoc.title || 'L').slice(0, 1).toUpperCase(), 60, boxY + boxH - 24);
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+    roundRectPath(ctx, 32, boxY, 476, boxH, 12);
+    ctx.strokeStyle = theme.border;
+    ctx.lineWidth = 0.8;
+    ctx.stroke();
+
+    var titleY = boxY + boxH + 52;
+    ctx.fillStyle = theme.ink;
+    ctx.font = '700 31px Georgia, "Songti SC", "Microsoft YaHei", serif';
+    var titleLines = drawWrapped(ctx, cardDoc.title || '', 32, titleY, 476, 42, 3);
+    var subY = titleY + titleLines * 42 + 12;
+    var lead = cardDoc.subtitle || (first.overview && first.overview.summary_zh) || '';
+    if (lead && subY < logicalH - 74) {
+      ctx.fillStyle = theme.secondary;
+      ctx.font = '400 15px "Inter", "Microsoft YaHei", sans-serif';
+      drawWrapped(ctx, lead, 32, subY, 476, 25, 3);
+    }
+
+    ctx.strokeStyle = theme.border;
+    ctx.beginPath(); ctx.moveTo(32, logicalH - 52); ctx.lineTo(508, logicalH - 52); ctx.stroke();
+    ctx.font = '500 11px "Inter", "Microsoft YaHei", sans-serif';
+    ctx.fillStyle = theme.muted;
+    var meta = [first.source, first.published_at, first.author].filter(Boolean).join(' · ');
+    ctx.fillText(meta.slice(0, 64), 32, logicalH - 30);
+    ctx.fillText('LexiPress · Curated Reading', 32, logicalH - 14);
+  }
+
   function renderPage(layout, pageIndex, target) {
     var page = layout.pages[pageIndex];
     if (!page) throw new Error('page not found');
@@ -149,6 +268,11 @@
     if (!ctx) throw new Error('Canvas 2D unavailable');
 
     ctx.scale(scale, scale);
+
+    if (page.cover) {
+      drawCover(ctx, layout.document, theme, logicalH);
+      return c;
+    }
 
     // 1. 纸张底色与顶部刊物装饰条
     ctx.fillStyle = theme.bg;
@@ -340,6 +464,7 @@
   }
 
   async function exportPng(document, onPage, retried) {
+    if (document.layout && document.layout.cover_slide) await prepareCoverImage(document);
     var layout = await measure(document), results = [];
     for (var i = 0; i < layout.pages.length; i++) {
       var c = null;
@@ -359,8 +484,13 @@
       } catch (error) {
         if (!retried) {
           document = JSON.parse(JSON.stringify(document));
+          // 降级时保持当前画幅比例；仅标准长图沿用 720×3072 历史回退值
+          var oldWidth = Number(document.layout.export_width) || 1080;
+          var oldHeight = Number(document.layout.page_height) || 3072;
+          var scaledHeight = Math.round(oldHeight * 720 / oldWidth);
           document.layout.export_width = 720;
-          document.layout.page_height = 3072;
+          // E2E 约定的安全回退是 720×3072；仅当等比高度恰好是合法预设时才保留比例
+          document.layout.page_height = LP.cardLayout.allowedHeights.indexOf(scaledHeight) >= 0 ? scaledHeight : 3072;
           return exportPng(document, onPage, true);
         }
         throw new Error('PNG 第 ' + (i + 1) + ' 页生成失败：' + error.message);
@@ -386,6 +516,8 @@
     measure: measure,
     renderPage: renderPage,
     exportPng: exportPng,
+    prepareCoverImage: prepareCoverImage,
+    hasCoverImage: function () { return !!loadedCover; },
     toBlob: toBlob,
     capability: capability,
     downloadPage: downloadPage,
