@@ -138,6 +138,54 @@
   </section>
 </div>
 
+{# ---------------- v2.7 Phase 2 · 模型与密钥配置（可视化 .env） ---------------- #}
+<section class="card" style="margin-top:16px;" data-role="env-config-card">
+  <div class="card__head">
+    <h2 class="card__title">⚙️ 模型与密钥配置</h2>
+    <div class="row row--tight" style="margin-left:auto;">
+      <button class="btn btn--sm btn--ghost" type="button" data-role="env-reload">重新读取</button>
+      <button class="btn btn--sm" type="button" data-role="env-ollama">🦙 一键填入 Ollama 本地配置</button>
+    </div>
+  </div>
+  <div class="card__body">
+    <div class="env-engine" data-role="env-engine" style="margin-bottom:12px;"></div>
+
+    <div class="env-grid">
+      <div class="field">
+        <label class="label" for="env-base-url">LLM_BASE_URL</label>
+        <input class="input" id="env-base-url" type="text" data-role="env-base-url" placeholder="https://api.deepseek.com/v1" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="label" for="env-model">LLM_MODEL</label>
+        <input class="input" id="env-model" type="text" data-role="env-model" placeholder="deepseek-chat" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="label" for="env-llm-key">LLM_API_KEY（留空 = 保持原值）</label>
+        <input class="input" id="env-llm-key" type="password" data-role="env-llm-key" placeholder="sk-…（不会回显明文）" autocomplete="new-password">
+        <div class="env-hint" data-role="env-key-state">读取中…</div>
+      </div>
+      <div class="field">
+        <label class="label" for="env-deepl-key">DEEPL_API_KEY（留空 = 保持原值）</label>
+        <input class="input" id="env-deepl-key" type="password" data-role="env-deepl-key" placeholder="DeepL 免费版以 :fx 结尾" autocomplete="new-password">
+        <div class="env-hint" data-role="env-deepl-state">读取中…</div>
+      </div>
+      <div class="field">
+        <label class="label" for="env-host">ADMIN_HOST</label>
+        <input class="input" id="env-host" type="text" data-role="env-host" placeholder="127.0.0.1" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="label" for="env-port">ADMIN_PORT</label>
+        <input class="input" id="env-port" type="number" min="1" max="65535" data-role="env-port" placeholder="8088">
+      </div>
+    </div>
+
+    <div class="row row--tight">
+      <button class="btn btn--primary" type="button" data-role="env-save">保存到 .env</button>
+      <span class="env-hint" data-role="env-note"></span>
+    </div>
+  </div>
+</section>
+
 {# ---------------- v2.6 Phase 2 · 本机 Ollama 零费用解析 ---------------- #}
 <section class="card" style="margin-top:16px;" data-role="ollama-card">
   <div class="card__head">
@@ -274,4 +322,8 @@
     </ul>
   </div>
 </section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/admin-static/env-config.js" defer></script>
 {% endblock %}

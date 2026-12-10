@@ -20,6 +20,8 @@ data/parsed/*.tmp
 data/.cache/
 data/dict_cache.json
 data/creator_history.json
+# v2.7 Desktop：WebView2 独立持久化目录（IndexedDB 学习库、主题偏好等运行时数据）
+data/.webview2_profile/
 # v2.6 Phase 1：本地化图片必须随仓库分发，供 GitHub Pages --build-only 打包
 !data/media/
 logs/

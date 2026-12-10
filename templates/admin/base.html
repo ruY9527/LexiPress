@@ -49,6 +49,10 @@
         <svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"></path><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg>
         构建与发布
       </a>
+      <a class="nav__link {{ 'is-active' if page == 'creator' }}" href="/creator">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 10 4-3 4 4 4-5 6 4"></path><circle cx="8.5" cy="15.5" r="1.4"></circle></svg>
+        素材工厂
+      </a>
     </div>
 
     <div class="nav__footer">
@@ -71,6 +75,16 @@
         <h1>{% block page_title %}LexiPress{% endblock %}</h1>
         <span class="mono">{% block page_sub %}{% endblock %}</span>
       </div>
+
+      {# v2.7 · 仅在桌面壳内显示的视图切换胶囊（浏览器访问保持原样） #}
+      <nav class="desktop-switch" data-role="desktop-switch" hidden>
+        <a class="desktop-switch__pill" data-view="admin" href="/">管理后台</a>
+        <a class="desktop-switch__pill" data-view="creator" href="/creator">素材工厂</a>
+        <a class="desktop-switch__pill" data-view="site" href="/LexiPress/">阅读站预览</a>
+        <a class="desktop-switch__pill" data-view="cards" href="/LexiPress/studio/cards/">精读卡工作室</a>
+        <button class="desktop-switch__pill desktop-switch__pill--action" type="button" data-action="open-output-folder">📂 打开输出目录</button>
+      </nav>
+
       <div class="topbar__actions">
         {% block topbar_actions %}{% endblock %}
         <span class="badge" data-role="global-task-badge" {{ '' if any_running else 'hidden' }}>

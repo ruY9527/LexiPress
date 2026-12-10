@@ -23,3 +23,9 @@ edge-tts>=6.1.12
 # 开发 / 验证（可选）
 pytest>=8.0.0
 pytest-asyncio>=0.23.0
+
+# 桌面端增强包（可选，v2.7 LexiPress Desktop）
+# 说明：两个包均为「可选」——未安装时 `python main.py --desktop` 会自动回退到
+#      Edge/Chrome `--app=` 独立窗口模式，绝不报错退出。
+# pywebview>=5.0  # 可选：桌面端原生 WebView2 窗口（未安装时自动回退 Edge --app= 模式）
+# pystray>=0.19   # 可选：桌面端系统托盘常驻（另需 Pillow）

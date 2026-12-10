@@ -448,3 +448,368 @@ def test_media_localize_all_endpoint_is_idempotent(client, monkeypatch):
     body = res.json()
     assert body["ok"] is True
     assert body["data"]["downloaded"] == 0
+
+
+# ---------------------------------------------------------------------------
+# v2.7 Phase 1 · 素材工厂 / 原生打开目录 / 可视化 .env
+# ---------------------------------------------------------------------------
+
+
+def test_creator_packs_empty_directory(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    monkeypatch.setattr(api, "CREATOR_OUTPUT_DIR", tmp_path / "creator-none")
+    body = client.get("/api/creator/packs").json()
+    assert body["ok"] is True
+    assert body["data"]["packs"] == []
+    assert body["data"]["total"] == 0
+
+
+def test_creator_packs_reads_manifest_sorted_desc(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    root = tmp_path / "creator"
+    for name, stamp, cards, audio, title in (
+        ("2026-12-01_a", "2026-12-01T09:00:00", 6, {"bilingual": {}}, "旧包"),
+        ("2026-12-10_b", "2026-12-10T09:00:00", 9, {"bilingual": {}, "en": {}}, "新包"),
+    ):
+        pack = root / name
+        (pack / "cards").mkdir(parents=True)
+        payload = {
+            "generated_at": stamp,
+            "date": stamp[:10],
+            "article_id": name.split("_", 1)[1],
+            "title": title,
+            "source": "MIT Technology Review",
+            "duration_sec": 12.5,
+            "cards": {"card_count": cards},
+            "audio": audio,
+            "warnings": ["示例警告"],
+            "xhs_payload": {"title": f"{title} · 小红书"},
+        }
+        (pack / "manifest.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+    # 坏包不应中断扫描
+    broken = root / "2026-12-11_broken"
+    broken.mkdir(parents=True)
+    (broken / "manifest.json").write_text("{ not json", encoding="utf-8")
+
+    monkeypatch.setattr(api, "CREATOR_OUTPUT_DIR", root)
+    data = client.get("/api/creator/packs").json()["data"]
+    assert data["total"] == 2
+    first = data["packs"][0]
+    assert first["pack_name"] == "2026-12-10_b"
+    assert first["card_count"] == 9
+    assert first["audio_modes"] == ["bilingual", "en"]
+    assert first["xhs_title"] == "新包 · 小红书"
+    assert first["warnings"] == ["示例警告"]
+    assert first["duration_sec"] == 12.5
+    assert data["packs"][1]["pack_name"] == "2026-12-01_a"
+
+
+def test_open_folder_rejects_path_traversal(client):
+    for subpath in ("../", "../../Windows", "..\\..\\Windows", "a/../../b"):
+        res = client.post("/api/system/open-folder", json={"target": "logs", "subpath": subpath})
+        assert res.status_code == 422, subpath
+
+
+def test_open_folder_rejects_absolute_and_unknown_target(client):
+    assert client.post("/api/system/open-folder", json={"target": "logs", "subpath": "/etc"}).status_code == 422
+    assert client.post("/api/system/open-folder", json={"target": "logs", "subpath": "C:/Windows"}).status_code == 422
+    assert client.post("/api/system/open-folder", json={"target": "c:/Windows"}).status_code == 422
+    assert client.post("/api/system/open-folder", json={"target": "system32"}).status_code == 422
+
+
+def test_open_folder_missing_directory_is_404(client):
+    res = client.post("/api/system/open-folder", json={"target": "media", "subpath": "definitely-not-here"})
+    assert res.status_code == 404
+
+
+def test_open_folder_opens_whitelisted_directory(client, monkeypatch):
+    import os
+
+    from src.config import LOG_DIR
+
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    opened: list[str] = []
+    monkeypatch.setattr(os, "startfile", lambda path: opened.append(str(path)), raising=False)
+    res = client.post("/api/system/open-folder", json={"target": "logs"})
+    assert res.status_code == 200
+    body = res.json()
+    assert body["ok"] is True
+    assert body["data"]["target"] == "logs"
+    assert opened and os.path.normcase(opened[0]) == os.path.normcase(str(LOG_DIR.resolve()))
+
+
+def test_open_folder_rejects_non_loopback_client(client, monkeypatch):
+    from fastapi import HTTPException
+
+    import src.admin.routes_api as api
+
+    def deny(_request):
+        raise HTTPException(status_code=403, detail="仅允许本机回环访问该接口")
+
+    # 用 deny 替换回环校验，验证拒绝分支的状态码映射（真实客户端判定见 loopback 白名单常量）
+    monkeypatch.setattr(api, "_assert_loopback", deny)
+    res = client.post("/api/system/open-folder", json={"target": "logs"})
+    assert res.status_code == 403
+    assert api.LOOPBACK_HOSTS == {"127.0.0.1", "::1", "localhost", "testclient"}
+
+
+def test_env_config_masks_secrets_and_never_leaks_plaintext(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    secret = "sk-live-supersecret-abcdefghijklmn"
+    deepl = "deepl-secret-0000111122223333"
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "# 手写注释必须保留\n"
+        f"LLM_API_KEY={secret}\n"
+        "LLM_BASE_URL=https://api.deepseek.com/v1\n"
+        "LLM_MODEL=deepseek-chat\n"
+        f"DEEPL_API_KEY={deepl}\n"
+        "ADMIN_HOST=127.0.0.1\n"
+        "ADMIN_PORT=8088\n"
+        "SOME_OTHER_KEY=keep-me\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(api, "ENV_FILE", env_file)
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    monkeypatch.delenv("DEEPL_API_KEY", raising=False)
+
+    res = client.get("/api/system/env-config")
+    assert res.status_code == 200
+    raw_text = res.text
+    assert secret not in raw_text
+    assert deepl not in raw_text
+    data = res.json()["data"]
+    assert data["env_exists"] is True
+    values = data["values"]
+    assert values["LLM_API_KEY"]["configured"] is True
+    assert values["LLM_API_KEY"]["masked"].startswith("sk-")
+    assert values["LLM_API_KEY"]["masked"].endswith("klmn")
+    assert values["LLM_API_KEY"]["length"] == len(secret)
+    assert values["LLM_MODEL"] == "deepseek-chat"
+    assert "ollama" in data and "running" in data["ollama"]
+
+
+def test_env_config_put_keeps_existing_secret_when_blank(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    secret = "sk-original-key-1234567890abcd"
+    env_file = tmp_path / ".env"
+    env_file.write_text(
+        "# 保留注释\n"
+        f"LLM_API_KEY={secret}\n"
+        "LLM_BASE_URL=https://old.example.com/v1\n"
+        "SOME_OTHER_KEY=keep-me\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(api, "ENV_FILE", env_file)
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+
+    res = client.put(
+        "/api/system/env-config",
+        json={
+            "LLM_API_KEY": "",
+            "LLM_BASE_URL": "https://new.example.com/v1",
+            "LLM_MODEL": "deepseek-reasoner",
+        },
+    )
+    assert res.status_code == 200, res.text
+    assert secret not in res.text
+    text = env_file.read_text(encoding="utf-8")
+    assert "# 保留注释" in text
+    assert "SOME_OTHER_KEY=keep-me" in text
+    assert f"LLM_API_KEY={secret}" in text
+    assert "LLM_BASE_URL=https://new.example.com/v1" in text
+    assert "LLM_MODEL=deepseek-reasoner" in text
+    body = res.json()["data"]
+    assert set(body["updated"]) == {"LLM_BASE_URL", "LLM_MODEL"}
+    assert body["values"]["LLM_API_KEY"]["configured"] is True
+
+
+def test_env_config_put_unchanged_sentinel_and_explicit_clear(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    env_file = tmp_path / ".env"
+    env_file.write_text("LLM_API_KEY=sk-keep-this-1234567890\nDEEPL_API_KEY=deepl-keep-1234567890\n", encoding="utf-8")
+    monkeypatch.setattr(api, "ENV_FILE", env_file)
+    monkeypatch.delenv("LLM_API_KEY", raising=False)
+    monkeypatch.delenv("DEEPL_API_KEY", raising=False)
+
+    client.put("/api/system/env-config", json={"LLM_API_KEY": "__UNCHANGED__"})
+    text = env_file.read_text(encoding="utf-8")
+    assert "LLM_API_KEY=sk-keep-this-1234567890" in text
+
+    client.put("/api/system/env-config", json={"clear_deepl_key": True})
+    text = env_file.read_text(encoding="utf-8")
+    assert "DEEPL_API_KEY=\n" in text or text.rstrip().endswith("DEEPL_API_KEY=")
+    assert "LLM_API_KEY=sk-keep-this-1234567890" in text
+
+
+def test_env_config_put_rejects_unknown_or_invalid_keys(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    env_file = tmp_path / ".env"
+    env_file.write_text("LLM_MODEL=deepseek-chat\n", encoding="utf-8")
+    monkeypatch.setattr(api, "ENV_FILE", env_file)
+
+    assert client.put("/api/system/env-config", json={"EVIL_KEY": "x"}).status_code == 422
+    assert client.put("/api/system/env-config", json={"ADMIN_PORT": "not-a-port"}).status_code == 422
+    assert client.put("/api/system/env-config", json={"LLM_BASE_URL": "ftp://bad"}).status_code == 422
+    assert env_file.read_text(encoding="utf-8") == "LLM_MODEL=deepseek-chat\n"
+
+
+def test_creator_run_conflicts_when_reserved(client):
+    from src.admin.tasks import TASKS
+
+    TASKS.reserve("creator", "测试占位")
+    try:
+        res = client.post("/api/creator/run", json={})
+        assert res.status_code == 409
+        assert "素材包" in res.json()["detail"] or "运行" in res.json()["detail"]
+    finally:
+        TASKS.release("creator")
+
+
+def test_creator_run_rejects_extra_fields(client):
+    res = client.post("/api/creator/run", json={"unknown": 1})
+    assert res.status_code == 422
+
+
+def test_creator_run_returns_manifest_summary(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+    import src.creator_pack as creator_pack
+
+    pack_dir = tmp_path / "2026-12-10_demo"
+
+    async def fake_run_creator_pack(**_kwargs):
+        pack_dir.mkdir(parents=True, exist_ok=True)
+        manifest = {
+            "generated_at": "2026-12-10T10:00:00",
+            "date": "2026-12-10",
+            "article_id": "demo",
+            "title": "Demo Title",
+            "source": "Demo Source",
+            "duration_sec": 3.2,
+            "cards": {"card_count": 4},
+            "audio": {"bilingual": {"mp3_path": "x.mp3"}},
+            "warnings": [],
+            "xhs_payload": {"title": "Demo 小红书"},
+        }
+        (pack_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+        return {"ok": True, "manifest": manifest, "pack_dir": str(pack_dir)}
+
+    monkeypatch.setattr(creator_pack, "run_creator_pack", fake_run_creator_pack)
+    res = client.post("/api/creator/run", json={"ratio": "douyin", "audio_mode": "en", "max_cards": 5})
+    assert res.status_code == 200, res.text
+    body = res.json()
+    assert body["ok"] is True
+    summary = body["data"]["summary"]
+    assert summary["pack_name"] == "2026-12-10_demo"
+    assert summary["card_count"] == 4
+    assert summary["audio_modes"] == ["bilingual"]
+
+
+# ---------------------------------------------------------------------------
+# v2.7 Phase 2 · 素材工厂页面与桌面模式切换条
+# ---------------------------------------------------------------------------
+
+
+def test_creator_page_renders_form_and_hooks(client):
+    res = client.get("/creator")
+    assert res.status_code == 200
+    html = res.text
+    for token in (
+        'data-role="creator-form"',
+        'data-role="pack-grid"',
+        'data-role="creator-run"',
+        "/admin-static/creator.js",
+        "一键生成今日素材包",
+        'name="ratio"',
+        'name="audio_mode"',
+        'name="card_template"',
+    ):
+        assert token in html, token
+    # 侧边栏入口
+    assert 'href="/creator"' in html
+
+
+def test_dashboard_has_env_config_card(client):
+    html = client.get("/").text
+    for token in (
+        'data-role="env-config-card"',
+        'data-role="env-llm-key"',
+        'data-role="env-save"',
+        'data-role="env-ollama"',
+        "/admin-static/env-config.js",
+    ):
+        assert token in html, token
+
+
+@pytest.mark.parametrize("path", ["/", "/creator", "/articles", "/sources", "/logs", "/publish", "/mastery"])
+def test_desktop_switcher_present_but_hidden_by_default(client, path):
+    html = client.get(path).text
+    assert 'data-role="desktop-switch"' in html
+    assert 'hidden' in html.split('data-role="desktop-switch"')[1][:40]
+    for view in ("admin", "creator", "site", "cards"):
+        assert f'data-view="{view}"' in html
+    assert "📂 打开输出目录" in html
+
+
+def test_creator_page_lists_article_options(client):
+    html = client.get("/creator").text
+    assert "自动挑今日最优 1 篇" in html
+    assert "window.CREATOR_PAGE" in html
+
+
+# ---------------------------------------------------------------------------
+# v2.7 Phase 2 · 素材工厂页面与桌面模式切换条
+# ---------------------------------------------------------------------------
+
+
+def test_creator_page_renders_form_and_hooks(client):
+    res = client.get("/creator")
+    assert res.status_code == 200
+    html = res.text
+    for token in (
+        'data-role="creator-form"',
+        'data-role="pack-grid"',
+        'data-role="creator-run"',
+        "/admin-static/creator.js",
+        "一键生成今日素材包",
+        'name="ratio"',
+        'name="audio_mode"',
+        'name="card_template"',
+    ):
+        assert token in html, token
+    # 侧边栏入口
+    assert 'href="/creator"' in html
+
+
+def test_dashboard_has_env_config_card(client):
+    html = client.get("/").text
+    for token in (
+        'data-role="env-config-card"',
+        'data-role="env-llm-key"',
+        'data-role="env-save"',
+        'data-role="env-ollama"',
+        "/admin-static/env-config.js",
+    ):
+        assert token in html, token
+
+
+@pytest.mark.parametrize("path", ["/", "/creator", "/articles", "/sources", "/logs", "/publish", "/mastery"])
+def test_desktop_switcher_present_but_hidden_by_default(client, path):
+    html = client.get(path).text
+    assert 'data-role="desktop-switch"' in html
+    assert 'hidden' in html.split('data-role="desktop-switch"')[1][:40]
+    for view in ("admin", "creator", "site", "cards"):
+        assert f'data-view="{view}"' in html
+    assert "📂 打开输出目录" in html
+
+
+def test_creator_page_lists_article_options(client):
+    html = client.get("/creator").text
+    assert "自动挑今日最优 1 篇" in html
+    assert "window.CREATOR_PAGE" in html

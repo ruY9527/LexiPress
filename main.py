@@ -10,6 +10,7 @@
     python main.py --reparse-missing       # 用 LLM 批量补翻缺失译文/规则模式的已解析文章并重建
     python main.py --localize-media        # 一键本地化已上线文章的封面/正文图片并重建
     python main.py --autopublish --top 5   # 无头全流程：采集→多样性精选→解析→本地化→门禁→构建
+    python main.py --desktop               # 启动原生桌面应用（WebView2 窗口 + 内置后台）
     python main.py --doctor                # 上线体检（配置/密钥/资产/dist/纯净性/Git/外刊源）
 
 可选参数：
@@ -17,6 +18,8 @@
     --force-rule-only     强制使用 RuleOnlyParser（不调 LLM）
     --port/--host         后台绑定地址（等价于 ADMIN_PORT / ADMIN_HOST）
     --source ID           只采集指定源（可重复）
+    --desktop 专用：
+    --view admin|creator|site|cards / --tray / --fallback-browser
     --autopublish 专用：
     --top N / --max-per-source M / --skip-crawl / --dry-run / --push / --commit-message "..."
 
@@ -458,6 +461,20 @@ async def cmd_creator_pack(args: argparse.Namespace) -> int:
     return 0 if result.get("ok") else 1
 
 
+def cmd_desktop(args: argparse.Namespace) -> int:
+    """v2.7：启动 LexiPress Desktop（内置后台 + WebView2 原生窗口 / Edge --app= 兜底）。"""
+
+    from src.desktop import run_desktop  # 惰性导入：桌面依赖全部在模块内部再惰性加载
+
+    ensure_dirs()
+    return run_desktop(
+        port=args.port,
+        view=getattr(args, "view", "admin"),
+        tray=bool(getattr(args, "tray", False)),
+        fallback_browser=bool(getattr(args, "fallback_browser", False)),
+    )
+
+
 def cmd_doctor(args: argparse.Namespace) -> int:
     """上线体检：配置 / 密钥 / 资产一致性 / dist 产物 / 构建纯净性 / Git / 外刊源。"""
 
@@ -506,6 +523,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="每日单篇自媒体素材工厂：自动采集→挑今日最优1篇→学习卡片+双语播客MP3+小红书/喜马拉雅文案",
     )
+    mode.add_argument(
+        "--desktop",
+        action="store_true",
+        help="启动 LexiPress 原生桌面应用（内置后台 + WebView2 窗口，缺 pywebview 时自动回退 Edge --app=）",
+    )
     mode.add_argument("--doctor", action="store_true", help="上线体检（配置/密钥/资产/dist/Git/外刊源）")
 
     parser.add_argument("--top", type=int, default=5, help="--autopublish 精选发布篇数（默认 5）")
@@ -524,6 +546,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--card-template", choices=["editorial-paper", "vocab-notes", "deep-ink"], default="editorial-paper", help="--creator-pack 卡片视觉主题")
     parser.add_argument("--force", action="store_true", help="--creator-pack 允许对已生成过的文章重新出包")
     parser.add_argument("--open-folder", action="store_true", help="--creator-pack 完成后自动打开素材文件夹")
+    parser.add_argument(
+        "--view",
+        choices=["admin", "creator", "site", "cards"],
+        default="admin",
+        help="--desktop 启动时打开的视图（默认 admin 管理后台）",
+    )
+    parser.add_argument("--tray", action="store_true", help="--desktop 启用系统托盘常驻（需 pystray + Pillow）")
+    parser.add_argument(
+        "--fallback-browser",
+        action="store_true",
+        help="--desktop 强制使用 Edge/Chrome --app= 独立窗口模式（不依赖 pywebview）",
+    )
     parser.add_argument("--limit", type=int, default=None, help="覆盖每日解析篇数")
     parser.add_argument("--force-rule-only", action="store_true", help="强制规则解析（不调 LLM）")
     parser.add_argument("--source", action="append", default=[], help="只采集指定源 id（可重复）")
@@ -566,6 +600,8 @@ def main(argv: list[str] | None = None) -> int:
             return asyncio.run(cmd_autopublish(args))
         if args.creator_pack:
             return asyncio.run(cmd_creator_pack(args))
+        if args.desktop:
+            return cmd_desktop(args)
         if args.doctor:
             return cmd_doctor(args)
     except KeyboardInterrupt:

@@ -274,3 +274,40 @@ async def publish_page(request: Request) -> HTMLResponse:
             tts_ready=bool(capability.get("ready")),
         ),
     )
+
+
+# ---------------------------------------------------------------------------
+# v2.7 Phase 2 · 素材工厂（DailyCreatorKit 可视化）
+# ---------------------------------------------------------------------------
+
+
+@router.get("/creator", response_class=HTMLResponse)
+async def creator_page(request: Request) -> HTMLResponse:
+    """素材工厂页面：表单 + 历史素材包列表（首屏 SSR，列表由 API 增量刷新）。"""
+
+    from ..safepaths import TARGET_LABELS, TARGET_ORDER
+
+    storage = Storage()
+    articles = storage.list_articles(page=1, page_size=60, sort="score").get("items") or []
+    options = [
+        {
+            "id": str(a.get("id") or ""),
+            "title": str(a.get("title") or ""),
+            "source": str(a.get("source_name") or a.get("source_id") or ""),
+            "status": str(a.get("status") or ""),
+            "word_count": int(a.get("word_count") or 0),
+            "published_at": str(a.get("published_at") or ""),
+        }
+        for a in articles
+        if str(a.get("id") or "").strip()
+    ]
+    return _render(
+        request,
+        "creator.html",
+        _context(
+            request,
+            "creator",
+            article_options=options,
+            open_targets=[{"id": key, "label": TARGET_LABELS.get(key, key)} for key in TARGET_ORDER],
+        ),
+    )

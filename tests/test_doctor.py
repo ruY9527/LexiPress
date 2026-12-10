@@ -384,3 +384,51 @@ def test_doctor_does_not_touch_network_without_flags(sandbox):
     report = run_doctor(root=sandbox["root"])
     assert report["checked_feeds"] is False
     assert report["pinged_llm"] is False
+
+
+# ---------------------------------------------------------------------------
+# v2.7 Phase 5 · desktop.py / creator_pack.py 惰性导入守卫
+# ---------------------------------------------------------------------------
+
+
+def test_real_repository_desktop_and_creator_lazy_imports_are_clean():
+    """真实仓库：桌面壳与素材工厂顶层均不导入 webview/uvicorn/playwright 等。"""
+
+    report = run_doctor()
+    items = _by_key(report)
+    assert items["desktop_lazy_import"]["status"] == "pass"
+    assert items["creator_pack_lazy_import"]["status"] == "pass"
+    assert items["build_req_forbidden"]["status"] == "pass"
+    assert items["build_req_required"]["status"] == "pass"
+
+
+def test_top_level_webview_import_fails_doctor(sandbox):
+    (sandbox["root"] / "src" / "desktop.py").write_text(
+        "import webview\n\n\ndef main():\n    return webview\n", encoding="utf-8"
+    )
+    item = _by_key(run_doctor(root=sandbox["root"]))["desktop_lazy_import"]
+    assert item["status"] == "fail"
+    assert "import webview" in item["detail"]
+
+
+def test_top_level_playwright_import_in_creator_pack_fails_doctor(sandbox):
+    (sandbox["root"] / "src" / "creator_pack.py").write_text(
+        "from playwright.async_api import async_playwright\n", encoding="utf-8"
+    )
+    item = _by_key(run_doctor(root=sandbox["root"]))["creator_pack_lazy_import"]
+    assert item["status"] == "fail"
+    assert "playwright" in item["detail"]
+
+
+def test_indented_imports_are_accepted_as_lazy(sandbox):
+    (sandbox["root"] / "src" / "desktop.py").write_text(
+        "from __future__ import annotations\n\nimport os\n\n\ndef main():\n    import webview\n    import uvicorn\n    return webview, uvicorn\n",
+        encoding="utf-8",
+    )
+    (sandbox["root"] / "src" / "creator_pack.py").write_text(
+        "from __future__ import annotations\n\n\ndef render():\n    from playwright.async_api import async_playwright\n    return async_playwright\n",
+        encoding="utf-8",
+    )
+    items = _by_key(run_doctor(root=sandbox["root"]))
+    assert items["desktop_lazy_import"]["status"] == "pass"
+    assert items["creator_pack_lazy_import"]["status"] == "pass"

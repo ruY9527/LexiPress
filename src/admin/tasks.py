@@ -55,7 +55,8 @@ class TaskConflict(Exception):
 class TaskManager:
     """三类长任务的并发闸门。"""
 
-    NAMES = ("crawl", "parse", "build", "publish", "tts", "media")
+    # v2.7：新增 "creator"（每日自媒体素材工厂）任务位，与其它长任务共享同一并发闸门。
+    NAMES = ("crawl", "parse", "build", "publish", "tts", "media", "creator")
 
     def __init__(self) -> None:
         self._locks: dict[str, asyncio.Lock] = {name: asyncio.Lock() for name in self.NAMES}

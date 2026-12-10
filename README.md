@@ -17,7 +17,9 @@
 | **零 Key 省心翻译回退** | 未配置 `LLM_API_KEY` 时自动降级 `RuleOnlyParser` + **免密多引擎翻译链**（`DeepL` → `Microsoft Edge/Bing NMT` → `Google Free`），零额外依赖即可补齐逐段译文 |
 | **高端杂志风前台** | Editorial Luxury 美学，三套护眼主题、Hero 头版 + 自适应 Bento 网格、阅读页全模式单段点击/点「译」切换中文、插图 `<figure>` 语义渲染 |
 | **精读卡工作室** | 单篇回顾 / 单篇全文 / 多篇专题三种模式，三套卡片主题（晨纸 / 羊皮纸 / 深夜墨），双层 Sticky 工具栏，长文分页批量导出 PNG |
-| **本地可视化后台** | FastAPI + SSE 实时日志，仪表盘/候选池/分级熟词库/源管理/日志/发布中心六大页面 |
+| **本地可视化后台** | FastAPI + SSE 实时日志，仪表盘/候选池/分级熟词库/源管理/日志/发布中心/素材工厂七大页面 |
+| **原生桌面端（v2.7）** | 双击 `LexiPressDesktop.vbs` 零黑框秒开 WebView2 窗口；内置后台托管、端口复用、JS↔Python 桥、可选系统托盘，缺 `pywebview` 时自动回退 Edge `--app=` 独立窗口 |
+| **可视化素材工厂（v2.7）** | 后台一键产出小红书卡片、双语播客 MP3、喜马拉雅封面与 4 套开箱即用文案；仪表盘可直接编辑 `.env` 密钥（脱敏回显）并一键填入本机 Ollama |
 | **轻量自动发布** | GitHub Actions 纯渲染：只跑 `--build-only`，全站 CSS/JS 注入 `?v={{ version_hash }}` 杜绝 PWA/浏览器缓存撕裂 |
 
 > **职责边界**：采集、LLM 解析、后台管理**只在本地运行**；GitHub Actions 仅负责把已就绪的博客源文件渲染成静态站并部署。
@@ -242,6 +244,26 @@ v2.6.0 完整覆盖 7 个 Phase，全部保持 `requirements-build.txt` 四包�
 
 构建纯净性红线保持不变：`requirements-build.txt` 仍只有 `Jinja2 / pydantic / PyYAML / python-dotenv`；`src/media.py` 与 `src/dict_enricher.py` 中的 `httpx` / `PIL` / `FreeTranslator` 全部惰性导入，`src/autopublish.py` 顶层同样不加载采集/解析重依赖。新增 CSS/JS 全部带 `?v={{ version_hash }}` 并兼容 `base_url="/LexiPress"` 与 `base_url=""`；根目录 `publish.bat` 为纯 ASCII，避免 Windows CMD（GBK）解析报错。
 
+## v2.7.0 · LexiPress Desktop 原生桌面端与可视化素材工厂
+
+v2.7.0 按 [plan/18_2026-12-10_V2_7_Desktop_App_Spec.md](plan/18_2026-12-10_V2_7_Desktop_App_Spec.md) 完成 5 个 Phase，把「本地 Web 后台」升级为**双击即开的 Windows 原生桌面应用**，同时把 `DailyCreatorKit` 与 `.env` 配置搬进可视化界面。详细变更与实测数字见 [plan/19_2026-12-10_V2_7_Delivery_Report.md](plan/19_2026-12-10_V2_7_Delivery_Report.md)。
+
+| Phase | 用户可见能力 | 关键入口 |
+| :--- | :--- | :--- |
+| **1 · 后台 API 扩展** | 素材包列表 / 一键出包 / 原生打开目录 / 可视化 `.env` 四个新接口；并发冲突统一 409，密钥**只回掩码**（`sk-***1234`）。 | `GET/POST /api/creator/*`、`POST /api/system/open-folder`、`GET/PUT /api/system/env-config` |
+| **2 · 后台 Web UI** | 新增「🎬 素材工厂」页（选题 + 画幅 + 语音 + 主题 + 卡片上限 + 历史素材包卡片 + 复制小红书文案）；仪表盘新增「⚙️ 模型与密钥配置」卡片；桌面壳内顶栏出现视图切换胶囊。 | `/creator`；仪表盘配置卡片；`管理后台 · 素材工厂 · 阅读站预览 · 精读卡工作室 · 📂 打开输出目录` |
+| **3 · 桌面壳** | `pywebview` + 内置 `uvicorn` + WebView2 原生窗口（1380×880），JS ↔ Python 桥（运行信息 / 开目录 / 切视图 / 选文件）；端口复用、自动换端口、关闭窗口优雅停服。 | `src/desktop.py` |
+| **4 · CLI 与启动脚本** | `python main.py --desktop [--view ...] [--tray] [--fallback-browser]`；根目录新增纯 ASCII `desktop.bat` 与 `LexiPressDesktop.vbs`（无黑框秒开）。 | `main.py --desktop`、`desktop.bat`、双击 `LexiPressDesktop.vbs` |
+| **5 · 测试与守卫** | 新增 `tests/test_desktop.py`（35 项离线测试）；`doctor` 增加 `src/desktop.py` / `src/creator_pack.py` 惰性导入守卫。 | `python -m pytest tests/test_desktop.py`；`python main.py --doctor` |
+
+### 桌面端安全与一致性红线
+
+- **目录白名单**：`open_folder` 只允许 `output/creator/`、`logs/`、`data/media/`、`data/audio/`、`dist/` 五个根目录；`subpath` 出现 `..`、盘符、前导 `/` 或解析后越界一律拒绝，后台接口还额外要求**回环来源**（127.0.0.1 / ::1 / testclient）。
+- **密钥永不回传**：`GET /api/system/env-config` 对 `LLM_API_KEY`、`DEEPL_API_KEY` 只返回 `{configured, masked, length}`；`PUT` 传空字符串或 `__UNCHANGED__` 表示「保持原值」，只有显式 `clear_llm_key` / `clear_deepl_key` 才清空；写盘为原子替换并保留 `.env` 原有注释与其它行。
+- **WebView2 数据持久化**：桌面窗口使用独立 profile 目录 `data/.webview2_profile/`（已加入 `.gitignore`），IndexedDB 学习库、暗色主题重启后不丢。
+- **零依赖兜底**：本机未装 `pywebview`（或显式 `--fallback-browser`）时自动用本机 `msedge.exe` / `chrome.exe` 以 `--app=<url> --window-size=1380,880` 独立窗口运行，并提示 `pip install pywebview`，**绝不崩溃**。
+- **构建纯净性不变**：`requirements-build.txt` 仍严格保持 `Jinja2 / pydantic / PyYAML / python-dotenv` 四包；`src/desktop.py` 顶层只导入标准库，`webview` / `pystray` / `uvicorn` 全部在函数内惰性导入。
+
 ## 🏗️ 架构
 
 ```
@@ -287,6 +309,9 @@ LexiPress/
 │   ├── media.py               # v2.6 MediaLocalizer（惰性导入 httpx / PIL）
 │   ├── dict_enricher.py       # v2.6 离线词典 + 长难句补强（惰性导入重依赖）
 │   ├── autopublish.py         # v2.6 Phase 7 七步无头编排 + 白名单安全推送
+│   ├── creator_pack.py        # v2.7 DailyCreatorKit（惰性导入 playwright / edge_tts）
+│   ├── desktop.py             # v2.7 LexiPress Desktop 桌面壳（顶层纯标准库 + 惰性导入）
+│   ├── safepaths.py           # v2.7 本地目录白名单解析（后台 API 与桌面桥共用）
 │   ├── learning_refs.py       # SourceAnchor、revision、Tutor 种子校验
 │   ├── tutor_models.py        # Tutor 请求 / 回答严格数据契约
 │   ├── tutor.py               # 证据构造、模型调用、引用核验、成本埋点
@@ -295,7 +320,7 @@ LexiPress/
 ├── templates/
 │   ├── site/                  # 前台、工作台、VocabAtlas、CardStudio、Archive、Topics
 │   │   └── static/            # js/（SourceRefs / IndexedDB / Gist v2 / Tutor / 播客播放器）+ icons/
-│   └── admin/                 # 后台模板 + static/(admin.css/js)
+│   └── admin/                 # 后台模板 + static/(admin.css/js/creator.js/env-config.js)
 ├── data/                      # index.json + parsed/ + media/ + wordlists/（7 级词包）+ mastery_profile.json + lexipress.db + audio/
 ├── dist/                      # 静态构建产物（.gitignore 忽略）
 ├── docs/                      # v2.1 技术参考与过程记录
@@ -305,7 +330,10 @@ LexiPress/
 ├── start.bat / stop.bat       # Windows 纯 ASCII 一键启停脚本（默认后台运行）
 ├── lexipress.bat              # Windows 一站式命令行/交互菜单总入口
 ├── publish.bat                # Windows 纯 ASCII 一键精选发布（透传 --top / --dry-run / --push 等参数）
-├── main.py                    # 统一 CLI 入口（--admin / --pipeline / --crawl-only / --build-only / --reparse-missing / --autopublish / --doctor）
+├── creator_pack.bat           # v2.7 Windows 纯 ASCII 一键素材工厂（完成后自动打开素材目录）
+├── desktop.bat                # v2.7 桌面端带日志启动入口（纯 ASCII）
+├── LexiPressDesktop.vbs       # v2.7 桌面端零黑框双击入口（pythonw.exe，纯 ASCII）
+├── main.py                    # 统一 CLI 入口（--admin / --pipeline / --crawl-only / --build-only / --reparse-missing / --autopublish / --creator-pack / --desktop / --doctor）
 ├── requirements.txt           # 完整开发依赖（本地采集/解析/后台/语音用）
 ├── requirements-build.txt     # 构建最小依赖（仅 4 个轻量包）
 └── README.md
@@ -317,7 +345,7 @@ LexiPress/
 
 ### 0. Windows 脚本与工具总览
 
-#### 根目录批处理脚本（纯 ASCII，兼容 Windows CMD / PowerShell）
+#### 根目录启动脚本（纯 ASCII，兼容 Windows CMD / WSH / PowerShell）
 
 | 脚本 | 用途与常用参数 |
 | :--- | :--- |
@@ -325,6 +353,9 @@ LexiPress/
 | `stop.bat` | 优雅停止后台服务（PID 文件优先，端口健康校验兜底，未运行时幂等退出） |
 | `lexipress.bat` | 一站式总入口；无参数双击进入中文编号菜单，支持 `admin / site / stop / status / crawl / full / build / doctor / setup / test / help` 子命令 |
 | `publish.bat` | v2.6 Phase 7 一键无头精选发布；默认 `--autopublish --top 5`，可透传 `--dry-run` / `--skip-crawl` / `--push` / `--max-per-source` 等参数 |
+| `creator_pack.bat` | v2.7 DailyCreatorKit 一键素材工厂；默认 `--creator-pack --open-folder`，完成后自动打开 `output/creator/<日期>_<文章>/` 素材包目录 |
+| `desktop.bat` | v2.7 桌面端**带日志**启动入口（`python main.py --desktop` + 透传参数），适合排查问题或带 `--view creator` / `--tray` 启动 |
+| `LexiPressDesktop.vbs` | v2.7 桌面端**零黑框**入口：以 `pythonw.exe` 隐藏控制台启动 `main.py --desktop`，**双击即开原生 WebView2 窗口** |
 
 #### `scripts/` 目录下全部辅助脚本
 
@@ -434,6 +465,42 @@ publish.bat --top 5 --dry-run                                # Windows 一键入
 python main.py --doctor
 ```
 
+### 3.1 桌面端（v2.7 LexiPress Desktop）
+
+```bash
+# 原生桌面窗口（内置后台 + WebView2，1380×880）
+python main.py --desktop
+python main.py --desktop --view creator     # 直接打开「素材工厂」页
+python main.py --desktop --view cards       # 直接打开「精读卡工作室」
+python main.py --desktop --port 8099 --tray # 换端口 + 系统托盘常驻（需 pystray + Pillow）
+python main.py --desktop --fallback-browser # 强制走 Edge/Chrome --app= 独立窗口（不依赖 pywebview）
+```
+
+```text
+desktop.bat                  # 带控制台日志启动（排查问题用）
+LexiPressDesktop.vbs         # 双击零黑框启动（pythonw.exe，隐藏控制台）
+```
+
+| 行为 | 说明 |
+| :--- | :--- |
+| **端口复用** | 默认 `8088` 上已有健康 LexiPress 后台时直接复用（关闭窗口**不会**停掉你手动 `start.bat` 起的服务）；被其它程序占用时自动改用空闲端口 |
+| **自动构建** | 启动前若缺 `dist/index.html`，自动调用 `SiteBuilder` 构建一次，窗口不会白屏 |
+| **WebView2 持久化** | profile 落在 `data/.webview2_profile/`，学习库 / 主题偏好重启后仍在 |
+| **优雅退出** | 关闭窗口时通知内置 `uvicorn` `should_exit=True` 并等待线程退出（5s 超时），不留孤儿进程 |
+| **可选托盘** | `--tray` + `pystray` 提供「打开后台 / 阅读站 / 素材工厂 / 退出并停服」；未安装时打印提示并正常运行 |
+
+> 桌面端增强包是**可选依赖**：`requirements.txt` 底部以注释形式列出 `pywebview` / `pystray`，未安装也能跑（自动回退浏览器独立窗口）。
+
+### 3.2 素材工厂（v2.7 DailyCreatorKit）
+
+```bash
+python main.py --creator-pack                 # 自动挑今日最优 1 篇出整包
+python main.py --creator-pack --ratio douyin  # 9:16 抖音画幅
+creator_pack.bat                              # Windows 一键（完成后自动打开素材目录）
+```
+
+后台可视化入口：侧边栏「🎬 素材工厂」→ 选题 / 画幅 / 语音 / 主题 / 卡片上限 → **✨ 一键生成今日素材包**；历史素材包卡片支持 **📂 打开素材文件夹** 与 **📋 复制小红书文案**。
+
 ### 4. 每日自动更新（v2.2 LocalSchedulerKit）
 
 ```powershell
@@ -471,7 +538,7 @@ python -m pip install "edge-tts>=6.1.12"
 在已有 conda base 中执行，不创建虚拟环境：
 
 ```bash
-# Python：模型、解析、后台、SourceRefs、Tutor API、doctor、成本账本、熟词表、TTS、媒体、词典、无头发布
+# Python：模型、解析、后台、SourceRefs、Tutor API、doctor、成本账本、熟词表、TTS、媒体、词典、无头发布、桌面壳
 python -m pytest tests -q
 
 # Node：旧兼容状态、v2.1 学习协议、Canvas 布局、零依赖 ZIP、学习复盘
@@ -493,11 +560,12 @@ python scripts/e2e_learning_check.py --shots
 
 | 验收项 | 已执行结果 | 覆盖重点 |
 | :--- | :--- | :--- |
-| Python | **405 passed** | v2.1–v2.6 全部基线 + 媒体本地化、离线词典补强、后台完整度、无头精选发布 |
+| Python | **461 passed** | v2.1–v2.7 全部基线 + 媒体本地化、离线词典补强、素材工厂 API、可视化 `.env`、桌面壳 |
 | Node | **73 checks**（9 + 25 + 22 + 3 + 14） | 状态、学习协议、社媒画幅/封面、纯前端 ZIP、学习复盘 |
 | 浏览器 E2E | **105/105 passed** | 前台 / 后台 / 响应式 / 发布中心 / 候选池全链路 |
 | 学习 E2E | **48/48 passed** | IndexedDB、WAL、双标签、Gist 分片、Tutor、三种卡片、PNG、手机 |
-| 无头发布预演 | **Top 5 榜单正常输出** | `--autopublish --top 5 --skip-crawl --dry-run` 不写 parsed/index、不推送 |
+| 桌面壳 | **45 项离线测试通过** | 目录白名单越界拦截、端口复用/换端口、Edge `--app=` 兜底、WebView2 持久化、纯 ASCII 脚本 |
+| 构建纯净性 | **0 failures** | `requirements-build.txt` 4 包；`desktop.py` / `creator_pack.py` 顶层零重依赖 |
 | `--doctor` | **✓ 26 / ⚠ 5 / ✗ 0 / – 0** | 配置、密钥、资产、产物、构建纯净性、Git、音频忽略策略 |
 | 构建 | **8 篇文章 / 25 页** | 全站 8 篇 100% 本地中文译文覆盖、base_url、PWA 版本哈希、归档、专题、RSS、音频装配 |
 | PNG / QR | 回顾双宽度、全文分页、专题 QR | Pillow 解码与 OpenCV 二维码识别 |

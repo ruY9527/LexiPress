@@ -125,7 +125,7 @@
   /* ----------------------------------------------------------------------
      任务状态轮询（全局）
      ---------------------------------------------------------------------- */
-  var TASK_LABELS = { publish: '发布', crawl: '采集', parse: '解析', build: '构建' };
+  var TASK_LABELS = { publish: '发布', crawl: '采集', parse: '解析', build: '构建', tts: '语音', media: '图片', creator: '素材' };
 
   function updateTaskBadges(states) {
     var running = [];
@@ -275,6 +275,11 @@
         });
       return;
     }
+    if (action === 'open-output-folder') {
+      event.preventDefault();
+      openOutputFolder();
+      return;
+    }
     if (action === 'doctor-refresh' || action === 'doctor-feeds') {
       event.preventDefault();
       var checkFeeds = action === 'doctor-feeds';
@@ -328,8 +333,82 @@
     refreshOllama();
   }
 
+  /* ----------------------------------------------------------------------
+     v2.7 · 桌面壳模式识别与顶部视图切换胶囊
+     - 命中 ?desktop=1 或存在 window.pywebview（pywebview 注入）时启用；
+     - 用 sessionStorage 记住状态，避免站内跳转后切换条闪烁消失。
+     ---------------------------------------------------------------------- */
+  var DESKTOP_FLAG = 'lexipress_desktop';
+
+  function isDesktopShell() {
+    try {
+      if (window.pywebview && window.pywebview.api) return true;
+      if (sessionStorage.getItem(DESKTOP_FLAG) === '1') return true;
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('desktop') === '1') return true;
+    } catch (e) {
+      /* 隐私模式下 sessionStorage 不可用时按浏览器处理 */
+    }
+    return false;
+  }
+  A.isDesktopShell = isDesktopShell;
+
+  function revealDesktopSwitcher() {
+    var bar = document.querySelector('[data-role="desktop-switch"]');
+    if (!bar || !isDesktopShell()) return;
+    try {
+      sessionStorage.setItem(DESKTOP_FLAG, '1');
+    } catch (e) { /* ignore */ }
+    bar.hidden = false;
+    var path = window.location.pathname;
+    var active = 'admin';
+    if (path.indexOf('/LexiPress/studio/cards') === 0) active = 'cards';
+    else if (path.indexOf('/LexiPress') === 0) active = 'site';
+    else if (path.indexOf('/creator') === 0) active = 'creator';
+    Array.prototype.forEach.call(bar.querySelectorAll('[data-view]'), function (pill) {
+      pill.classList.toggle('is-active', pill.getAttribute('data-view') === active);
+    });
+  }
+  A.revealDesktopSwitcher = revealDesktopSwitcher;
+
+  function initDesktopMode() {
+    revealDesktopSwitcher();
+    // pywebview 的 bridge 在页面加载后才注入，需要监听就绪事件再补一次
+    window.addEventListener('pywebviewready', function () {
+      try {
+        sessionStorage.setItem(DESKTOP_FLAG, '1');
+      } catch (e) { /* ignore */ }
+      revealDesktopSwitcher();
+    });
+  }
+
+  async function openOutputFolder() {
+    var bridge = window.pywebview && window.pywebview.api;
+    if (bridge && typeof bridge.open_folder === 'function') {
+      try {
+        var res = await bridge.open_folder('creator_output', '');
+        toast((res && res.message) || '已打开素材输出目录', res && res.ok === false ? 'error' : 'ok');
+        return;
+      } catch (e) {
+        toast('打开失败：' + (e && e.message ? e.message : e), 'error');
+        return;
+      }
+    }
+    try {
+      var payload = await api('/api/system/open-folder', {
+        method: 'POST',
+        body: { target: 'creator_output', subpath: '' }
+      });
+      toast(payload.message || '已打开素材输出目录', 'ok');
+    } catch (e) {
+      toast('打开失败：' + e.message, 'error');
+    }
+  }
+  A.openOutputFolder = openOutputFolder;
+
   function boot() {
     startTaskPolling();
+    initDesktopMode();
   }
 
   if (document.readyState === 'loading') {

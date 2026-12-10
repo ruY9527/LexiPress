@@ -626,10 +626,59 @@ class Doctor:
                 "无顶层导入" if not bad_top else f"发现顶层导入：{bad_top[0]}",
             )
 
+        # v2.7 Phase 5：桌面壳与素材工厂必须保持顶层零重依赖（惰性导入）
+        for rel_path, key, title in (
+            ("src/desktop.py", "desktop_lazy_import", "src/desktop.py 惰性导入桌面/服务依赖"),
+            ("src/creator_pack.py", "creator_pack_lazy_import", "src/creator_pack.py 惰性导入重依赖"),
+        ):
+            self._check_module_lazy_imports(rel_path, key, title)
+
+    # ------------------------------------------------------------------
+    # 5b. 单文件惰性导入守卫（v2.7）
+    # ------------------------------------------------------------------
+    LAZY_ONLY_MODULES: tuple[str, ...] = (
+        "webview",
+        "pystray",
+        "uvicorn",
+        "httpx",
+        "playwright",
+        "edge_tts",
+        "PIL",
+    )
+
+    def _check_module_lazy_imports(self, rel_path: str, key: str, title: str) -> None:
+        """检查某模块顶层（无缩进行）没有直接 import 桌面/后端重依赖。"""
+
+        target = self.root / rel_path
+        if not target.exists():
+            self.add(key, "构建纯净性", title, WARN, f"{rel_path} 缺失")
+            return
+        offenders: list[str] = []
+        import re as _re
+
+        for line in target.read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.startswith((" ", "\t")):
+                continue  # 缩进行 = 函数/类内部，属于惰性导入
+            stripped = line.strip()
+            if not stripped.startswith(("import ", "from ")):
+                continue
+            for module in self.LAZY_ONLY_MODULES:
+                pattern = rf"^(?:import|from)\s+{_re.escape(module)}(?:[.\s]|$)"
+                if _re.match(pattern, stripped):
+                    offenders.append(stripped)
+                    break
+        self.add(
+            key,
+            "构建纯净性",
+            title,
+            PASS if not offenders else FAIL,
+            "无顶层导入" if not offenders else f"发现顶层导入：{offenders[0]}",
+            hint="" if not offenders else "把 import 移到函数内部，保持 --build-only 与 --desktop 纯净",
+        )
+
     # ------------------------------------------------------------------
     # 6. Git 工作区
-    # ------------------------------------------------------------------
-    def _is_gitignored(self, rel_path: str) -> bool:
+    # ------------------------------------------------------------------    def _is_gitignored(self, rel_path: str) -> bool:
         try:
             proc = subprocess.run(
                 ["git", "-c", f"safe.directory={self.root.as_posix()}", "check-ignore", "-q", rel_path],

@@ -8,10 +8,11 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import subprocess
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from fastapi import APIRouter, Body, HTTPException, Query, Request
@@ -28,6 +29,7 @@ from ..harvester.pipeline import compute_score
 from ..models import RawArticle
 from ..models import ParsedArticle
 from ..parser import StudyParser, _populate_vocab_context, _locate_sentences
+from ..safepaths import TARGET_LABELS, TARGET_ORDER, UnsafePath, resolve_open_target
 from ..utils import normalize_url, url_hash, count_words, read_time_minutes, iso_now
 from ..storage import STATUS_LABELS, Storage
 from ..taxonomy import (
@@ -1074,6 +1076,12 @@ async def llm_usage(days: int = 30) -> dict[str, Any]:
 async def ollama_models() -> dict[str, Any]:
     """探测本机 Ollama（2 秒超时）；未启动时不报错，返回 running=false。"""
 
+    return ok(await _probe_ollama())
+
+
+async def _probe_ollama() -> dict[str, Any]:
+    """本机 Ollama 探测（v2.7 抽出，供仪表盘配置卡片与 ``/api/llm/ollama-models`` 复用）。"""
+
     payload: dict[str, Any] = {
         "running": False,
         "models": [],
@@ -1099,7 +1107,7 @@ async def ollama_models() -> dict[str, Any]:
             )
     except Exception:  # noqa: BLE001 - Ollama 未安装 / 未启动时静默返回
         pass
-    return ok(payload)
+    return payload
 
 
 # ---------------------------------------------------------------------------
@@ -1392,3 +1400,449 @@ async def synthesize_article_tts(article_id: str, payload: dict[str, Any] = Body
         return fail(str(exc))
 
     return ok(result, f"语音已生成：{result.get('segment_count')} 段 / {result.get('duration_sec')}s")
+
+
+# ---------------------------------------------------------------------------
+# v2.7 Phase 1 · 素材工厂（DailyCreatorKit）控制接口
+# ---------------------------------------------------------------------------
+
+CREATOR_OUTPUT_DIR = ROOT_DIR / "output" / "creator"
+CREATOR_PACK_LIMIT = 30
+
+CREATOR_RATIOS = ("xhs", "douyin", "square", "long")
+CREATOR_AUDIO_MODES = ("both", "bilingual", "en", "none")
+CREATOR_TEMPLATES = ("editorial-paper", "vocab-notes", "deep-ink")
+
+
+class CreatorRunRequest(BaseModel):
+    """`POST /api/creator/run` 请求体：严格禁止未声明字段。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    article_id: str = ""
+    ratio: Literal["xhs", "douyin", "square", "long"] = "xhs"
+    audio_mode: Literal["both", "bilingual", "en", "none"] = "both"
+    max_cards: int = Field(default=9, ge=1, le=60)
+    fulltext: bool = False
+    max_audio_paras: int = Field(default=12, ge=0, le=300)
+    card_template: Literal["editorial-paper", "vocab-notes", "deep-ink"] = "editorial-paper"
+    skip_crawl: bool = False
+    force: bool = False
+
+
+def _creator_pack_summary(manifest_path: Path) -> dict[str, Any] | None:
+    """把单个 ``manifest.json`` 归一成前端卡片所需的扁平结构。"""
+
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(data, dict):
+        return None
+    cards = data.get("cards") if isinstance(data.get("cards"), dict) else {}
+    audio = data.get("audio") if isinstance(data.get("audio"), dict) else {}
+    xhs = data.get("xhs_payload") if isinstance(data.get("xhs_payload"), dict) else {}
+    try:
+        duration = float(data.get("duration_sec") or 0.0)
+    except (TypeError, ValueError):
+        duration = 0.0
+    try:
+        card_count = int(cards.get("card_count") or 0)
+    except (TypeError, ValueError):
+        card_count = 0
+    return {
+        "pack_name": manifest_path.parent.name,
+        "pack_dir": str(data.get("pack_dir") or manifest_path.parent),
+        "date": str(data.get("date") or ""),
+        "generated_at": str(data.get("generated_at") or ""),
+        "article_id": str(data.get("article_id") or ""),
+        "title": str(data.get("title") or ""),
+        "source": str(data.get("source") or ""),
+        "card_count": card_count,
+        "audio_modes": sorted(str(k) for k, v in audio.items() if isinstance(v, dict)),
+        "warnings": [str(w) for w in (data.get("warnings") or []) if str(w).strip()],
+        "xhs_title": str(xhs.get("title") or ""),
+        "xhs_body": str(xhs.get("body") or ""),
+        "xhs_tags": [str(t) for t in (xhs.get("tags") or []) if str(t).strip()],
+        "duration_sec": round(duration, 2),
+    }
+
+
+def load_creator_packs(root: Path | None = None, *, limit: int = CREATOR_PACK_LIMIT) -> list[dict[str, Any]]:
+    """扫描 ``output/creator/*/manifest.json``，按 ``generated_at`` 倒序返回最近 N 条。"""
+
+    base = Path(root) if root is not None else CREATOR_OUTPUT_DIR
+    if not base.exists():
+        return []
+    packs: list[dict[str, Any]] = []
+    for manifest in base.glob("*/manifest.json"):
+        summary = _creator_pack_summary(manifest)
+        if summary is not None:
+            packs.append(summary)
+    packs.sort(key=lambda r: (r["generated_at"], r["date"], r["pack_name"]), reverse=True)
+    return packs[: max(1, int(limit))]
+
+
+@router.get("/creator/packs")
+async def creator_packs(limit: int = Query(default=CREATOR_PACK_LIMIT, ge=1, le=100)) -> dict[str, Any]:
+    packs = await asyncio.to_thread(load_creator_packs, None, limit=limit)
+    return ok(
+        {
+            "packs": packs,
+            "total": len(packs),
+            "root": str(CREATOR_OUTPUT_DIR),
+            "ratios": list(CREATOR_RATIOS),
+            "audio_modes": list(CREATOR_AUDIO_MODES),
+            "templates": list(CREATOR_TEMPLATES),
+        }
+    )
+
+
+@router.post("/creator/run")
+async def creator_run(payload: CreatorRunRequest) -> dict[str, Any]:
+    """触发每日素材包生成（与解析/构建等长任务共用并发闸门，重复触发 409）。"""
+
+    if TASKS.is_running("creator"):
+        raise HTTPException(
+            status_code=409,
+            detail="素材包正在生成中，请查看实时日志流（/logs）观察进度",
+        )
+
+    settings = load_settings()
+    storage = get_storage()
+
+    async def factory() -> dict[str, Any]:
+        from ..creator_pack import run_creator_pack  # 惰性导入，保持构建路径纯净
+
+        LOG_BUS.emit(
+            "INFO",
+            f"素材工厂启动：画幅={payload.ratio} · 语音={payload.audio_mode} · "
+            f"卡片上限={payload.max_cards} · 主题={payload.card_template}",
+            scope="creator",
+        )
+        return await run_creator_pack(
+            article_id=payload.article_id.strip(),
+            ratio=payload.ratio,
+            audio_mode=payload.audio_mode,
+            max_cards=payload.max_cards,
+            fulltext=payload.fulltext,
+            max_audio_paras=payload.max_audio_paras,
+            template=payload.card_template,
+            skip_crawl=payload.skip_crawl,
+            force=payload.force,
+            settings=settings,
+            storage=storage,
+        )
+
+    try:
+        result = await TASKS.run("creator", factory, task_label="生成每日自媒体素材包")
+    except TaskConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except Exception as exc:  # noqa: BLE001 - 素材包失败不应让后台 500 白屏
+        LOG_BUS.emit("ERROR", f"素材包生成失败：{exc}", scope="creator")
+        return fail(f"素材包生成失败：{exc}")
+
+    manifest = result.get("manifest") if isinstance(result, dict) else None
+    summary = _creator_pack_summary(Path(manifest.get("pack_dir", "")) / "manifest.json") if manifest else None
+    if summary is None and manifest:
+        summary = {
+            "pack_name": Path(str(result.get("pack_dir") or "")).name,
+            "pack_dir": str(result.get("pack_dir") or ""),
+            "date": str(manifest.get("date") or ""),
+            "generated_at": str(manifest.get("generated_at") or ""),
+            "article_id": str(manifest.get("article_id") or ""),
+            "title": str(manifest.get("title") or ""),
+            "source": str(manifest.get("source") or ""),
+            "card_count": int((manifest.get("cards") or {}).get("card_count") or 0),
+            "audio_modes": sorted(
+                str(k) for k, v in (manifest.get("audio") or {}).items() if isinstance(v, dict)
+            ),
+            "warnings": [str(w) for w in (manifest.get("warnings") or [])],
+            "xhs_title": str((manifest.get("xhs_payload") or {}).get("title") or ""),
+            "xhs_body": str((manifest.get("xhs_payload") or {}).get("body") or ""),
+            "xhs_tags": [str(t) for t in ((manifest.get("xhs_payload") or {}).get("tags") or [])],
+            "duration_sec": float(manifest.get("duration_sec") or 0.0),
+        }
+    return ok(
+        {"manifest": manifest or {}, "summary": summary or {}},
+        "素材包已生成" if manifest else "素材包任务已完成",
+    )
+
+
+# ---------------------------------------------------------------------------
+# v2.7 Phase 1 · 原生打开本地目录（严格白名单 + 仅回环访问）
+# ---------------------------------------------------------------------------
+
+LOOPBACK_HOSTS = {"127.0.0.1", "::1", "localhost", "testclient"}
+
+
+def _assert_loopback(request: Request) -> None:
+    """只允许回环客户端调用原生能力接口。"""
+
+    client = getattr(request, "client", None)
+    host = str(getattr(client, "host", "") or "")
+    if host not in LOOPBACK_HOSTS:
+        raise HTTPException(status_code=403, detail="仅允许本机回环访问该接口")
+
+
+@router.post("/system/open-folder")
+async def system_open_folder(request: Request, payload: dict[str, Any] = Body(default={})) -> dict[str, Any]:
+    target = str(payload.get("target") or "").strip()
+    subpath = str(payload.get("subpath") or "")
+    _assert_loopback(request)
+    try:
+        resolved = resolve_open_target(target, subpath)
+    except UnsafePath as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if not resolved.exists():
+        raise HTTPException(status_code=404, detail=f"目录不存在：{resolved.name}")
+    if not resolved.is_dir():
+        raise HTTPException(status_code=422, detail="目标不是目录")
+
+    def _open(path: str) -> bool:
+        opener = getattr(os, "startfile", None)
+        if opener is None:  # 非 Windows（测试/CI）下退回不抛错
+            return False
+        opener(path)  # type: ignore[misc]
+        return True
+
+    await asyncio.to_thread(_open, str(resolved))
+    LOG_BUS.emit("INFO", f"已打开本地目录：{TARGET_LABELS.get(target, target)}", scope="desktop")
+    return ok(
+        {"target": target, "path": str(resolved), "label": TARGET_LABELS.get(target, target)},
+        "已在资源管理器中打开",
+    )
+
+
+# ---------------------------------------------------------------------------
+# v2.7 Phase 1 · 可视化 .env 配置（密钥永不明文回传）
+# ---------------------------------------------------------------------------
+
+ENV_ALLOWLIST: tuple[str, ...] = (
+    "LLM_API_KEY",
+    "LLM_BASE_URL",
+    "LLM_MODEL",
+    "DEEPL_API_KEY",
+    "ADMIN_HOST",
+    "ADMIN_PORT",
+)
+ENV_SECRET_KEYS: tuple[str, ...] = ("LLM_API_KEY", "DEEPL_API_KEY")
+ENV_UNCHANGED = "__UNCHANGED__"
+ENV_FILE = ROOT_DIR / ".env"
+
+MASKED_TAIL = 4
+MASKED_HEAD = 3
+
+
+def mask_secret(value: str) -> str:
+    """把密钥渲染成 ``sk-***1234`` 形态；短密钥整体打码，绝不回传明文。"""
+
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    length = len(raw)
+    if length <= MASKED_HEAD + MASKED_TAIL:
+        return "*" * length
+    return f"{raw[:MASKED_HEAD]}***{raw[-MASKED_TAIL:]}"
+
+
+def read_env_values(path: Path | None = None) -> dict[str, str]:
+    """解析 `.env` 中白名单键的原始值（不展开变量，保留写入顺序无关）。"""
+
+    target = Path(path) if path is not None else ENV_FILE
+    values: dict[str, str] = {}
+    if not target.exists():
+        return values
+    try:
+        text = target.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return values
+    for line in text.splitlines():
+        raw = line.strip()
+        if not raw or raw.startswith("#") or "=" not in raw:
+            continue
+        key, value = raw.split("=", 1)
+        key = key.strip()
+        if key.startswith("export "):
+            key = key[len("export ") :].strip()
+        if key not in ENV_ALLOWLIST:
+            continue
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+            value = value[1:-1]
+        values[key] = value
+    return values
+
+
+def _effective_value(key: str, file_values: dict[str, str]) -> str:
+    """进程环境变量优先（与 `load_settings` 的优先级一致），回退到 `.env` 文件值。"""
+
+    env_value = os.getenv(key)
+    if env_value is not None and str(env_value).strip():
+        return str(env_value).strip()
+    return str(file_values.get(key, ""))
+
+
+def env_values_payload() -> dict[str, Any]:
+    """构造脱敏后的白名单取值（密钥只暴露是否配置 / 掩码 / 长度）。"""
+
+    file_values = read_env_values()
+    try:
+        settings = load_settings()
+        fallbacks = {
+            "LLM_BASE_URL": settings.llm.base_url,
+            "LLM_MODEL": settings.llm.model,
+            "ADMIN_HOST": settings.admin.host,
+            "ADMIN_PORT": str(settings.admin.port),
+        }
+    except Exception:  # noqa: BLE001 - 配置异常时仍要能打开配置面板
+        fallbacks = {}
+    payload: dict[str, Any] = {}
+    for key in ENV_ALLOWLIST:
+        value = _effective_value(key, file_values)
+        if key in ENV_SECRET_KEYS:
+            payload[key] = {
+                "configured": bool(value),
+                "masked": mask_secret(value),
+                "length": len(value),
+                "source": "process" if os.getenv(key) else ("env_file" if key in file_values else "unset"),
+            }
+        else:
+            payload[key] = value or str(fallbacks.get(key, ""))
+    return payload
+
+
+class EnvConfigRequest(BaseModel):
+    """`PUT /api/system/env-config`：仅白名单键可写，未知字段直接 422。"""
+
+    model_config = ConfigDict(extra="forbid")
+
+    LLM_API_KEY: str | None = None
+    LLM_BASE_URL: str | None = None
+    LLM_MODEL: str | None = None
+    DEEPL_API_KEY: str | None = None
+    ADMIN_HOST: str | None = None
+    ADMIN_PORT: str | int | None = None
+    clear_llm_key: bool = False
+    clear_deepl_key: bool = False
+
+
+def _validate_env_update(key: str, value: str) -> str:
+    """非密钥字段的轻量校验，非法值直接 422。"""
+
+    if key == "ADMIN_PORT":
+        try:
+            port = int(str(value).strip())
+        except (TypeError, ValueError) as exc:
+            raise HTTPException(status_code=422, detail="ADMIN_PORT 必须是 1-65535 的整数") from exc
+        if not 1 <= port <= 65535:
+            raise HTTPException(status_code=422, detail="ADMIN_PORT 必须是 1-65535 的整数")
+        return str(port)
+    if key == "LLM_BASE_URL":
+        url = str(value).strip()
+        if not url:
+            return ""
+        if not url.startswith(("http://", "https://")):
+            raise HTTPException(status_code=422, detail="LLM_BASE_URL 必须以 http:// 或 https:// 开头")
+        return url
+    if key == "ADMIN_HOST":
+        host = str(value).strip()
+        if host and " " in host:
+            raise HTTPException(status_code=422, detail="ADMIN_HOST 不能包含空格")
+        return host
+    return str(value).strip()
+
+
+def write_env_atomic(updates: dict[str, str], path: Path | None = None) -> Path:
+    """原子写回 `.env`：只替换白名单键所在行，保留原有注释与其它行。"""
+
+    target = Path(path) if path is not None else ENV_FILE
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        existing = target.read_text(encoding="utf-8", errors="replace").splitlines() if target.exists() else []
+    except OSError:
+        existing = []
+
+    remaining = dict(updates)
+    lines: list[str] = []
+    for line in existing:
+        raw = line.strip()
+        if raw and not raw.startswith("#") and "=" in raw:
+            key = raw.split("=", 1)[0].strip()
+            if key.startswith("export "):
+                key = key[len("export ") :].strip()
+            if key in remaining:
+                lines.append(f"{key}={remaining.pop(key)}")
+                continue
+        lines.append(line)
+    for key, value in remaining.items():
+        lines.append(f"{key}={value}")
+
+    text = "\n".join(lines).rstrip("\n") + "\n"
+    tmp = target.with_name(target.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, target)
+    return target
+
+
+def _apply_process_env(updates: dict[str, str]) -> None:
+    """同步刷新当前进程环境变量，并清掉配置缓存让下一次解析立即生效。"""
+
+    for key, value in updates.items():
+        os.environ[key] = value
+    try:
+        load_settings(reload=True)
+    except Exception:  # noqa: BLE001 - 配置非法时不阻断写盘结果
+        pass
+
+
+@router.get("/system/env-config")
+async def get_env_config() -> dict[str, Any]:
+    return ok(
+        {
+            "env_exists": Path(ENV_FILE).exists(),
+            "values": env_values_payload(),
+            "ollama": await _probe_ollama(),
+        }
+    )
+
+
+@router.put("/system/env-config")
+async def put_env_config(payload: EnvConfigRequest) -> dict[str, Any]:
+    updates: dict[str, str] = {}
+
+    for key in ENV_ALLOWLIST:
+        if key in ENV_SECRET_KEYS:
+            continue
+        raw = getattr(payload, key)
+        if raw is None:
+            continue
+        updates[key] = _validate_env_update(key, "" if raw is None else str(raw))
+
+    # 密钥：空字符串 / "__UNCHANGED__" 一律保留原值，只有显式 clear_* 才清空
+    for key, clear_flag in (("LLM_API_KEY", payload.clear_llm_key), ("DEEPL_API_KEY", payload.clear_deepl_key)):
+        if clear_flag:
+            updates[key] = ""
+            continue
+        raw = getattr(payload, key)
+        if raw is None:
+            continue
+        value = str(raw).strip()
+        if value in ("", ENV_UNCHANGED):
+            continue
+        updates[key] = value
+
+    if not updates:
+        return ok(
+            {"updated": [], "env_exists": Path(ENV_FILE).exists(), "values": env_values_payload()},
+            "没有需要保存的改动",
+        )
+
+    write_env_atomic(updates)
+    _apply_process_env(updates)
+    changed = [k for k in ENV_ALLOWLIST if k in updates]
+    LOG_BUS.emit("INFO", f"已更新 .env 配置：{', '.join(changed)}", scope="config")
+    return ok(
+        {"updated": changed, "env_exists": True, "values": env_values_payload()},
+        f"已保存 {len(changed)} 项配置，密钥已脱敏存储",
+    )

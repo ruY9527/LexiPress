@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}素材工厂 · LexiPress Admin{% endblock %}
+{% block page_title %}素材工厂{% endblock %}
+{% block page_sub %}Daily Creator Kit{% endblock %}
+
+{% block topbar_actions %}
+<a class="btn btn--sm btn--ghost" href="/logs">实时日志 →</a>
+{% endblock %}
+
+{% block content %}
+<div class="run-banner" data-role="run-banner" hidden>
+  <span class="dot dot--running"></span>
+  <span data-role="run-banner-text">任务运行中…</span>
+  <a class="btn btn--sm btn--ghost" href="/logs" style="margin-left:auto;">查看实时日志 →</a>
+</div>
+
+{# ---------------- 表单区 ---------------- #}
+<section class="card creator-form-card">
+  <div class="card__head">
+    <h2 class="card__title">一键生成今日自媒体素材包</h2>
+    <span class="mono" style="font-size:0.68rem;color:var(--text-muted);">自动采集 → 精读 → 卡片 → 语音 → 文案</span>
+  </div>
+  <div class="card__body">
+    <form class="creator-form" data-role="creator-form" autocomplete="off">
+      <div class="field creator-form__wide">
+        <label class="label" for="creator-article">文章（默认自动挑今日最优 1 篇）</label>
+        <select class="select" id="creator-article" data-field="article_id">
+          <option value="">自动挑今日最优 1 篇</option>
+          {% for item in article_options %}
+          <option value="{{ item.id }}">{{ item.title[:52] }}{% if item.source %} · {{ item.source }}{% endif %}</option>
+          {% endfor %}
+        </select>
+        <div class="creator-hint">共 {{ article_options|length }} 篇可选题材；已生成过的文章默认不会被重复挑选。</div>
+      </div>
+
+      <fieldset class="creator-group">
+        <legend class="label">画幅比例</legend>
+        <div class="seg" data-group="ratio">
+          <label class="seg__item"><input type="radio" name="ratio" value="xhs" checked><span>小红书 3:4</span></label>
+          <label class="seg__item"><input type="radio" name="ratio" value="douyin"><span>抖音 9:16</span></label>
+          <label class="seg__item"><input type="radio" name="ratio" value="square"><span>喜马拉雅 1:1</span></label>
+          <label class="seg__item"><input type="radio" name="ratio" value="long"><span>长图</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="creator-group">
+        <legend class="label">语音模式</legend>
+        <div class="seg" data-group="audio_mode">
+          <label class="seg__item"><input type="radio" name="audio_mode" value="both" checked><span>双语 + 纯英</span></label>
+          <label class="seg__item"><input type="radio" name="audio_mode" value="bilingual"><span>仅双语</span></label>
+          <label class="seg__item"><input type="radio" name="audio_mode" value="en"><span>仅纯英</span></label>
+          <label class="seg__item"><input type="radio" name="audio_mode" value="none"><span>不生成</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="creator-group">
+        <legend class="label">卡片主题</legend>
+        <div class="seg" data-group="card_template">
+          <label class="seg__item"><input type="radio" name="card_template" value="editorial-paper" checked><span>晨纸</span></label>
+          <label class="seg__item"><input type="radio" name="card_template" value="vocab-notes"><span>羊皮纸</span></label>
+          <label class="seg__item"><input type="radio" name="card_template" value="deep-ink"><span>深夜墨</span></label>
+        </div>
+      </fieldset>
+
+      <div class="creator-numbers">
+        <div class="field">
+          <label class="label" for="creator-max-cards">卡片上限</label>
+          <input class="input" id="creator-max-cards" type="number" min="1" max="60" step="1" value="9" data-field="max_cards">
+        </div>
+        <div class="field">
+          <label class="label" for="creator-max-audio">双语朗读段数（0 = 全文）</label>
+          <input class="input" id="creator-max-audio" type="number" min="0" max="300" step="1" value="12" data-field="max_audio_paras">
+        </div>
+        <div class="field creator-checks">
+          <label class="check-row">
+            <input class="checkbox" type="checkbox" data-field="skip_crawl">
+            <span>跳过重新抓取（直接用现有候选库）</span>
+          </label>
+          <label class="check-row">
+            <input class="checkbox" type="checkbox" data-field="force">
+            <span>允许重复出包（忽略历史记录）</span>
+          </label>
+          <label class="check-row">
+            <input class="checkbox" type="checkbox" data-field="fulltext">
+            <span>生成全文全部段落卡片（不截断）</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="creator-actions">
+        <button class="btn btn--accent" type="submit" data-role="creator-run">
+          ✨ 一键生成今日素材包
+        </button>
+        <button class="btn btn--ghost" type="button" data-role="creator-refresh">刷新历史素材包</button>
+        <span class="creator-status mono" data-role="creator-status"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+{# ---------------- 历史素材包列表 ---------------- #}
+<section class="card" style="margin-top:16px;">
+  <div class="card__head">
+    <h2 class="card__title">历史素材包</h2>
+    <div class="row row--tight" style="margin-left:auto;">
+      <span class="mono" style="font-size:0.68rem;color:var(--text-muted);" data-role="packs-count">—</span>
+      <button class="btn btn--sm btn--ghost" type="button" data-role="open-creator-folder">📂 打开素材总目录</button>
+    </div>
+  </div>
+  <div class="card__body card__body--flush">
+    <div class="pack-grid" data-role="pack-grid">
+      <div class="empty">
+        <strong>正在读取素材包…</strong>
+        生成完成后会自动出现在这里。
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  window.CREATOR_PAGE = {
+    openTargets: {{ open_targets|tojson }},
+    articleCount: {{ article_options|length }}
+  };
+</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="/admin-static/creator.js" defer></script>
+{% endblock %}
