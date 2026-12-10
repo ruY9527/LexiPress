@@ -424,6 +424,40 @@ async def cmd_autopublish(args: argparse.Namespace) -> int:
     return 0
 
 
+async def cmd_creator_pack(args: argparse.Namespace) -> int:
+    """每日单篇自媒体素材工厂：自动采集/择优/解析/无头卡片/双语语音/多平台文案。"""
+
+    from src.creator_pack import run_creator_pack  # 惰性导入，构建路径零重依赖
+
+    ensure_dirs()
+    settings = load_settings()
+    storage = Storage()
+    result = await run_creator_pack(
+        article_id=args.article or "",
+        target_date=args.date or "",
+        ratio=args.ratio,
+        audio_mode=args.audio_mode,
+        max_cards=args.max_cards,
+        fulltext=args.fulltext,
+        max_audio_paras=args.max_audio_paras,
+        template=args.card_template,
+        skip_crawl=args.skip_crawl,
+        dry_run=args.dry_run,
+        force=args.force,
+        output_root=Path(args.output) if args.output else None,
+        settings=settings,
+        storage=storage,
+    )
+    if args.open_folder and not args.dry_run and result.get("pack_dir"):
+        import os
+
+        try:
+            os.startfile(str(result["pack_dir"]))  # type: ignore[attr-defined]
+        except Exception:  # noqa: BLE001
+            pass
+    return 0 if result.get("ok") else 1
+
+
 def cmd_doctor(args: argparse.Namespace) -> int:
     """上线体检：配置 / 密钥 / 资产一致性 / dist 产物 / 构建纯净性 / Git / 外刊源。"""
 
@@ -467,6 +501,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="无头全流程：采集→多样性精选→解析→本地化→门禁→构建（可选 --push）",
     )
+    mode.add_argument(
+        "--creator-pack",
+        action="store_true",
+        help="每日单篇自媒体素材工厂：自动采集→挑今日最优1篇→学习卡片+双语播客MP3+小红书/喜马拉雅文案",
+    )
     mode.add_argument("--doctor", action="store_true", help="上线体检（配置/密钥/资产/dist/Git/外刊源）")
 
     parser.add_argument("--top", type=int, default=5, help="--autopublish 精选发布篇数（默认 5）")
@@ -475,6 +514,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--dry-run", action="store_true", help="--autopublish 只打印精选榜单，不落盘不推送")
     parser.add_argument("--push", action="store_true", help="--autopublish 构建成功后白名单暂存并提交推送")
     parser.add_argument("--commit-message", default="", help="--push 时自定义提交说明")
+    parser.add_argument("--article", default="", help="--creator-pack 指定文章 ID（不填则自动挑今日最优 1 篇）")
+    parser.add_argument("--date", default="", help="--creator-pack 指定日期 YYYY-MM-DD（默认今日）")
+    parser.add_argument("--ratio", choices=["xhs", "douyin", "square", "long"], default="xhs", help="--creator-pack 卡片画幅预设（默认 xhs 3:4）")
+    parser.add_argument("--audio-mode", choices=["both", "bilingual", "en", "none"], default="both", help="--creator-pack 语音合成模式（默认 both）")
+    parser.add_argument("--max-cards", type=int, default=9, help="--creator-pack 小红书卡片最多张数（默认 9）")
+    parser.add_argument("--fulltext", action="store_true", help="--creator-pack 生成全文全部段落卡片（不受 --max-cards 截断）")
+    parser.add_argument("--max-audio-paras", type=int, default=12, help="--creator-pack 双语播客最多朗读段落数（0 为全文，默认 12）")
+    parser.add_argument("--card-template", choices=["editorial-paper", "vocab-notes", "deep-ink"], default="editorial-paper", help="--creator-pack 卡片视觉主题")
+    parser.add_argument("--force", action="store_true", help="--creator-pack 允许对已生成过的文章重新出包")
+    parser.add_argument("--open-folder", action="store_true", help="--creator-pack 完成后自动打开素材文件夹")
     parser.add_argument("--limit", type=int, default=None, help="覆盖每日解析篇数")
     parser.add_argument("--force-rule-only", action="store_true", help="强制规则解析（不调 LLM）")
     parser.add_argument("--source", action="append", default=[], help="只采集指定源 id（可重复）")
@@ -515,6 +564,8 @@ def main(argv: list[str] | None = None) -> int:
             return asyncio.run(cmd_localize_media(args))
         if args.autopublish:
             return asyncio.run(cmd_autopublish(args))
+        if args.creator_pack:
+            return asyncio.run(cmd_creator_pack(args))
         if args.doctor:
             return cmd_doctor(args)
     except KeyboardInterrupt:

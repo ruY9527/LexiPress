@@ -1,7 +1,32 @@
 {
-  "generated_at": "2026-12-09T06:54:35+00:00",
-  "count": 13,
+  "generated_at": "2026-12-10T08:48:59+00:00",
+  "count": 14,
   "articles": [
+    {
+      "id": "2026-12-09-mit-technology-review-a-landmark-report-forecast-ai-doom-by-2030-we-checked-if",
+      "url_hash": "497d41928df5ae758d2ad3290172950f94706e506c58f704a747314d8c229d6f",
+      "canonical_url": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track",
+      "title": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-09",
+      "updated_at": "2026-12-10T08:48:59+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 1532,
+      "read_time_min": 8,
+      "tags": [
+        "AI",
+        "APP",
+        "Summary"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "news-brief",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/predictions1b.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
     {
       "id": "2026-12-08-hacker-news-top-finding-a-zero-day-rce-in-zoom-s-custom-video-codec",
       "url_hash": "20c6adaf0b3a87394a33e4f82344e94a1fea91c2f1d95b4383303cf60a10bc7b",

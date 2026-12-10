@@ -16,6 +16,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
@@ -23,6 +24,9 @@ from typing import Any, Iterable
 from .config import AUDIO_DIR, load_settings
 from .models import AudioSegment, ParsedArticle, utc_now_iso
 from .utils import safe_audio_stem
+
+_MD_IMAGE_RE = re.compile(r"^!\[[^\]]*\]\([^)]+\)$")
+DEFAULT_ZH_VOICE = "zh-CN-XiaoxiaoNeural"
 
 # 每段独立 MP3 的默认码率估计（edge-tts 输出 audio-24khz-48kbitrate-mono-mp3）
 DEFAULT_MP3_BITRATE_KBPS = 48.0
@@ -207,10 +211,97 @@ class PodcastTTSService:
         out: list[tuple[int, str]] = []
         for para in article.paragraphs:
             text = (para.en or "").strip()
-            if len(text) < MIN_PARAGRAPH_CHARS:
+            if len(text) < MIN_PARAGRAPH_CHARS or _MD_IMAGE_RE.fullmatch(text):
                 continue
             out.append((int(para.index), text))
         return out
+
+    async def synthesize_script_tracks(
+        self,
+        tracks: list[dict[str, Any]],
+        target_mp3: Path,
+        *,
+        srt_path: Path | None = None,
+        chapters_path: Path | None = None,
+        default_rate: str = "",
+    ) -> dict[str, Any]:
+        """按多语种轨道列表合成完整播客 MP3，并同步产出时间轴 .srt 与章节 chapters.txt。
+
+        每条 track 结构：
+        ``{"text": str, "voice": str, "rate": str (可选), "chapter": str (可选), "subtitle": str (可选)}``
+        """
+        if not self.enabled:
+            raise TTSError("神经语音功能在 config/settings.yaml 的 tts.enabled 已关闭")
+        if not edge_tts_available():
+            raise TTSError("未安装 edge-tts，无法合成播客语音")
+
+        cleaned = [
+            t for t in tracks
+            if isinstance(t, dict) and len(str(t.get("text") or "").strip()) >= MIN_PARAGRAPH_CHARS
+        ]
+        if not cleaned:
+            raise TTSError("没有可合成的语音文本轨道")
+
+        rate_fallback = (default_rate or self.settings.tts.rate).strip() or "+0%"
+        synthesized: list[tuple[dict[str, Any], bytes]] = []
+        for track in cleaned:
+            text = str(track["text"]).strip()
+            voice = str(track.get("voice") or self.settings.tts.voice).strip()
+            rate = str(track.get("rate") or rate_fallback).strip()
+            audio_bytes = await self._speak(text, voice, rate)
+            if audio_bytes:
+                synthesized.append((track, audio_bytes))
+
+        if not synthesized:
+            raise TTSError("全部语音轨道合成失败，请检查网络或音色配置")
+
+        target_mp3 = Path(target_mp3)
+        target_mp3.parent.mkdir(parents=True, exist_ok=True)
+        tmp = target_mp3.with_suffix(".mp3.tmp")
+
+        srt_entries: list[str] = []
+        chapters: list[str] = []
+        cursor = 0.0
+        total_bytes = 0
+        try:
+            with tmp.open("wb") as fh:
+                for idx, (track, audio_bytes) in enumerate(synthesized, start=1):
+                    fh.write(audio_bytes)
+                    total_bytes += len(audio_bytes)
+                    dur = _mp3_seconds(len(audio_bytes))
+                    start = round(cursor, 3)
+                    end = round(cursor + dur, 3)
+                    cursor = end
+
+                    chapter_title = str(track.get("chapter") or "").strip()
+                    if chapter_title:
+                        chapters.append(f"{format_chapter_timestamp(start)} {chapter_title}")
+
+                    sub_text = str(track.get("subtitle") or track.get("text") or "").strip()
+                    srt_entries.append(
+                        f"{idx}\n{format_srt_timestamp(start)} --> {format_srt_timestamp(end)}\n{sub_text}\n"
+                    )
+            tmp.replace(target_mp3)
+        except OSError as exc:
+            tmp.unlink(missing_ok=True)
+            raise TTSError(f"写入播客音频失败：{exc}") from exc
+
+        if srt_path is not None:
+            Path(srt_path).parent.mkdir(parents=True, exist_ok=True)
+            Path(srt_path).write_text("\n".join(srt_entries), encoding="utf-8")
+        if chapters_path is not None:
+            Path(chapters_path).parent.mkdir(parents=True, exist_ok=True)
+            Path(chapters_path).write_text("\n".join(chapters) + ("\n" if chapters else ""), encoding="utf-8")
+
+        return {
+            "mp3_path": str(target_mp3),
+            "srt_path": str(srt_path) if srt_path else "",
+            "chapters_path": str(chapters_path) if chapters_path else "",
+            "duration_sec": round(cursor, 3),
+            "bytes_total": total_bytes,
+            "track_count": len(synthesized),
+            "chapters": chapters,
+        }
 
     async def _speak(self, text: str, voice: str, rate: str) -> bytes:
         """单段合成，返回 MP3 字节；惰性导入 edge_tts。"""
@@ -248,6 +339,28 @@ def plan_voice_options(settings=None) -> list[dict[str, str]]:
 
     cfg = settings or load_settings()
     return cfg.tts.voice_options()
+
+
+def format_srt_timestamp(seconds: float) -> str:
+    """秒数 → SRT 时间戳 `HH:MM:SS,mmm`。"""
+    total_ms = max(0, int(round(float(seconds) * 1000)))
+    ms = total_ms % 1000
+    total_s = total_ms // 1000
+    s = total_s % 60
+    m = (total_s // 60) % 60
+    h = total_s // 3600
+    return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def format_chapter_timestamp(seconds: float) -> str:
+    """秒数 → 播客章节时间戳 `MM:SS`（超过 1 小时用 `HH:MM:SS`）。"""
+    total_s = max(0, int(round(float(seconds))))
+    s = total_s % 60
+    m = (total_s // 60) % 60
+    h = total_s // 3600
+    if h > 0:
+        return f"{h:02d}:{m:02d}:{s:02d}"
+    return f"{m:02d}:{s:02d}"
 
 
 def describe_segments(segments: Iterable[AudioSegment]) -> str:

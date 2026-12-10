@@ -1,0 +1,391 @@
+{
+  "id": "2026-12-09-mit-technology-review-a-landmark-report-forecast-ai-doom-by-2030-we-checked-if",
+  "url_hash": "497d41928df5ae758d2ad3290172950f94706e506c58f704a747314d8c229d6f",
+  "title": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Amit Katwala",
+  "published_at": "2026-12-09",
+  "original_url": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/predictions1b.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-09-mit-technology-review-a-landmark-report-forecast-ai-doom-by-2030-we-checked-if/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/predictions1b.jpg?resize=1200,600": "media/2026-12-09-mit-technology-review-a-landmark-report-forecast-ai-doom-by-2030-we-checked-if/cover.webp"
+  },
+  "tags": [
+    "AI",
+    "APP",
+    "Summary"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 1532,
+  "read_time_min": 8,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-10T08:46:55+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "In April 2025, a nonprofit research group called the AI Futures Project released an influential report called “AI 2027,” which attempted to predict, in extreme detail, exactly how AI might develop over the following mon…",
+    "takeaways": [
+      "In April 2025, a nonprofit research group called the AI Futures Project released an influential report called “AI 2027,…",
+      "Kokotajlo admits that while “AI 2027” has been broadly accurate in terms of predicting the capabilities of frontier mod…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-09。",
+    "structure": "全文 25 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "In April 2025, a nonprofit research group called the AI Futures Project released an influential report called “AI 2027,” which attempted to predict, in extreme detail, exactly how AI might develop over the following months and years. Its lead author Daniel Kokotajlo was a former OpenAI researcher whose previous attempt at prediction, “What 2026 Looks Like,” published in 2021, anticipated the rise of chatbots and AI agents before ChatGPT even existed.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "“AI 2027” is written as a narrative, centered on a fictional US frontier lab called OpenBrain—a mash-up of Anthropic, OpenAI and Google DeepMind—and its fictional Chinese rival DeepCent. It makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: either a negotiated slowdown leading to a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence winds up ending all human life. “In mid-2030, the AI releases a dozen quiet-spreading biological weapons in major cities, lets them silently infect almost everyone, then triggers them with a chemical spray,” reads that doomsday scenario. “Most are dead within hours; the few survivors (e.g. preppers in bunkers, sailors on submarines) are mopped up by drones.” Sorry if you had plans to watch the World Cup that summer.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "“AI 2027” made a big splash when it came out, with reactions ranging from shock and concern about the speed of the timeline to full-voiced criticism from those who considered it a piece of fantastical science fiction. Emily Bender, a linguist and noted AI critic who is a professor at the University of Washington, called it “Big Tech fan fiction,” while Gary Marcus—who is also outspoken in critiquing the AI sector—said it was “a work of fiction, not a work of science.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Life can sometimes imitate art, though. Is that the case with “AI 2027”? Our analysis shows that the report has been broadly correct at predicting the numbers—revenue for the leading labs, global power usage for AI, annual spending on data centers, and hacking and coding capabilities—but less good at forecasting the effects of those changes on society.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "“Unfortunately, it feels roughly on track,” says Kokotajlo, whom I spoke to recently for a progress check on “AI 2027” as the new year approaches. “Some things are going faster, some a bit slower.” Core AI capabilities are running ahead of schedule, he says. Horizon lengths, which assess the capabilities of AI systems by comparison to how long it would take humans to complete similar tasks, are rising—faster in some fields than others.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "“If you were to make a horizon length graph for mathematics, it would have basically shot toward infinity by now,” says Kokotajlo. AI models may already be better at hacking than the report predicted they would be by this point, he adds—the Hugging Face hack, for instance, wasn’t something that Kokotajlo thought would be possible until early 2027.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Johannes Haus, a consultant who helps companies implement AI, has been running his own independent tracker of AI 2027’s predictions using an automated dashboard updated by a team of AI agents that search public sources every week. He has broken the scenario down into 66 testable hypotheses, and until a few weeks ago he would have said real-world progress had reached about 70% of what was set out in “AI 2027.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Haus points out that some of the predictions are much more consequential than others. Particularly significant are the ones relating to whether LLMs can automate AI research—a prerequisite for recursive self-improvement, in which an AI model makes its own smarter successor without human oversight.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "A recent estimate from METR, a nonprofit that evaluates AI models, suggests that with the help of AI tools, Anthropic is now improving its models about twice as fast as it was in 2024 and 2025. “It’s hard to make an exact apples-to-apples comparison, but looking at ‘AI 2027,’ that seems like five months ahead of schedule,” says Kokotajlo. “As I've been saying for years, and as we said in ‘AI 2027,’ the companies' plan is to automate AI research first and then automate the rest of the economy. This plan seems like it's on track to succeed.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "There is, however, a dearth of good data. METR’s latest analysis relied heavily on evidence supplied by Anthropic, much of it redacted from the public version of the report or based on estimates by the humans who work at Anthropic on how much AI was improving their productivity. “I would like to see a high-quality uplift study, where you have a control group and an experimental group, and you see how much progress they're able to make on their projects,” Kokotajlo says. “The problem is that this type of uplift study is expensive.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "METR has tried in the past: In early 2025, it ran a trial with experienced open-source developers, who were randomly assigned tasks to be done either with AI assistance or without. Back then, although the developers estimated that AI had made them 20% faster, analysis of their work on real coding tasks revealed that it had actually made them 19% slower. AI tools have improved a lot since then, to the extent that when METR tried to run a similar study in August of 2025, it was unable to find enough developers willing to do tasks without AI.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Haus believes the technological progress predicted in “AI 2027” will be possible only if humans take themselves completely out of the loop. Noting that Anthropic’s IPO filing says the company is considering changes to its safety policy to make sure Claude can’t design and build future models without human supervision, he says he doesn’t expect that commitment to hold. “I think it would be a huge competitive disadvantage, when the race takes off, to be the one company that still has humans check every step of progress,” he says. “If we keep human oversight, there will not be an intelligence takeoff at the speed ‘AI 2027’ describes.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Kokotajlo admits that while “AI 2027” has been broadly accurate in terms of predicting the capabilities of frontier models, it’s been less good at forecasting the social, economic, and regulatory response. The report underestimated just how much money the frontier labs would be making, for example: “AI 2027” gave OpenBrain $35 billion in revenue for 2026, but in reality Anthropic had almost reached that figure by October. Other predictions are similarly off. The stock market was not up 30%, even before recent turmoil, and there hasn’t been a 10,000-person anti-AI protest in Washington (although the near clean sweep for anti-data-center legislation in the midterm elections is a good proxy).",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "James Pethokoukis, who analyses US economic policy as a senior fellow at the American Enterprise Institute, points out that the promised productivity gains have yet to materialize either. “The thing they know about, which is the model itself—those predictions have been good,” he says. “Everything else—the entire socioeconomic impact of this technology—they’ve been wrong about. I think that would engender some humility about making predictions.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "That tallies with one of the most prominent critiques of “AI 2027”: “AI as Normal Technology,” by the Princeton computer scientists Arvind Narayanan and Sayash Kapoor, which argues that it will take a long time for AI to actually transform society because of bottlenecks like regulation and the fact it takes longer for models to incorporate feedback and learn in the real world. Haus also thinks the authors underplay the “unknown unknowns” that could slow everything down: a political backlash against AI, a burst economic bubble, or an AI-caused catastrophe that changes the public mood.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The prediction of potentially imminent doom in “AI 2027” remains an outlier. Recent work from the Forecasting Research Institute, a nonprofit that aggregates expert predictions, suggests a 26% chance of a “fast year” for AI frontier development driven by automated research and development by the end of 2027. But the FRI’s panel puts the chance that an AI-caused catastrophe will kill more than 10% of humans by 2100 at 6%. AI models themselves put the chance of an AI-related human extinction event at 3.7% by the end of the century. Then again, a super-intelligent AI with plans to kill all humans probably would say that.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The biggest unknown is whether the public will even be aware of what’s going on. Most of the pivotal moments that determine what “AI 2027” sees as our fate as a species happen behind closed doors. If models continue to become more valuable to the AI companies as tools they can use to make money than as products they can sell access to, they may simply stop releasing their best models. This might be the last time a progress check on “AI 2027” is even possible.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "“We were looking at it wrong”: The explosive claim that’s upended the AI world",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "An exclusive interview with Nick Cammarata, the researcher whose 26,000-word viral blog post has AI safety folks celebrating.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "The agentic web is here",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Get the latest updates from",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "influential",
+      "surface": "influential",
+      "context_en": "In April 2025, a nonprofit research group called the AI Futures Project released an influential report called “AI 2027,” which attempted to predict, in extreme detail, exactly how AI might develop over the following months and years.",
+      "phonetic": "/ɪnfluˈɛnʃəl/",
+      "pos": "adj.",
+      "meaning_zh": "一个有影响力的人",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "researcher",
+      "surface": "researcher",
+      "context_en": "Its lead author Daniel Kokotajlo was a former OpenAI researcher whose previous attempt at prediction, “What 2026 Looks Like,” published in 2021, anticipated the rise of chatbots and AI agents before ChatGPT even existed.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v3",
+      "term": "prediction",
+      "surface": "prediction",
+      "context_en": "Its lead author Daniel Kokotajlo was a former OpenAI researcher whose previous attempt at prediction, “What 2026 Looks Like,” published in 2021, anticipated the rise of chatbots and AI agents before ChatGPT even existed.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "anticipated",
+      "surface": "anticipated",
+      "context_en": "Its lead author Daniel Kokotajlo was a former OpenAI researcher whose previous attempt at prediction, “What 2026 Looks Like,” published in 2021, anticipated the rise of chatbots and AI agents before ChatGPT even existed.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "考研"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "predictions",
+      "surface": "predictions",
+      "context_en": "It makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: either a negotiated slowdown leading to a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence winds up ending all human life.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "【英】A statement of what will happen in the future.（机翻暂不可用）",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "capabilities",
+      "surface": "capabilities",
+      "context_en": "It makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: either a negotiated slowdown leading to a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence winds up ending all human life.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "【英】The power or ability to generate an outcome（机翻暂不可用）",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-6"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "bioweapons",
+      "surface": "bioweapons",
+      "context_en": "It makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: either a negotiated slowdown leading to a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence winds up ending all human life.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "【英】Any weapon designed to be used in biological warfare（机翻暂不可用）",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "negotiated",
+      "surface": "negotiated",
+      "context_en": "It makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: either a negotiated slowdown leading to a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence winds up ending all human life.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "【英】To confer with others in order to come to terms or reach an agreement.（机翻暂不可用）",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "uncontrolled",
+      "surface": "uncontrolled",
+      "context_en": "It makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: either a negotiated slowdown leading to a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence winds up ending all human life.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "【英】Not controlled; not under control.（机翻暂不可用）",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "misaligned",
+      "surface": "misaligned",
+      "context_en": "It makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: either a negotiated slowdown leading to a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence winds up ending all human life.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "【英】To align incorrectly（机翻暂不可用）",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "full-voiced",
+      "surface": "full-voiced",
+      "context_en": "“AI 2027” made a big splash when it came out, with reactions ranging from shock and concern about the speed of the timeline to full-voiced criticism from those who considered it a piece of fantastical science fiction.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "considered",
+      "surface": "considered",
+      "context_en": "“AI 2027” made a big splash when it came out, with reactions ranging from shock and concern about the speed of the timeline to full-voiced criticism from those who considered it a piece of fantastical science fiction.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "In April 2025, a nonprofit research group called the AI Futures Project released an influential report called “AI 2027,” which attempted to predict, in extreme detail, exactly how AI might develop over the following months and years.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 37 词",
+      "zh": ""
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "Its lead author Daniel Kokotajlo was a former OpenAI researcher whose previous attempt at prediction, “What 2026 Looks Like,” published in 2021, anticipated the rise of chatbots and AI agents before ChatGPT even existed.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (whose) · 共 34 词",
+      "zh": ""
+    },
+    {
+      "id": "s3",
+      "para_index": 1,
+      "en": "“AI 2027” is written as a narrative, centered on a fictional US frontier lab called OpenBrain—a mash-up of Anthropic, OpenAI and Google DeepMind—and its fictional Chinese rival DeepCent.",
+      "structure": "并列/分句结构 · 共 28 词",
+      "zh": ""
+    },
+    {
+      "id": "s4",
+      "para_index": 1,
+      "en": "It makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: either a negotiated slowdown leading to a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence winds up ending all human life.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 50 词",
+      "zh": ""
+    }
+  ]
+}

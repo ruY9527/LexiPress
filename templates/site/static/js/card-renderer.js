@@ -148,12 +148,36 @@
     if (!src || !root.Image) { loadedCover = null; loadedCoverSrc = ''; return; }
     if (loadedCover && loadedCoverSrc === src) return;
     loadedCover = null;
+    loadedCoverSrc = '';
+    var sameOrigin = false;
+    try {
+      var parsedUrl = new URL(src, root.location ? root.location.href : 'http://127.0.0.1');
+      sameOrigin = !!(root.location && parsedUrl.origin === root.location.origin);
+    } catch (e) {
+      return;
+    }
     await new Promise(function (resolve) {
       var image = new Image();
       var done = false;
       function finish() { if (!done) { done = true; resolve(); } }
+      if (!sameOrigin) image.crossOrigin = 'anonymous';
       image.onload = function () {
-        if (image.naturalWidth > 0) { loadedCover = image; loadedCoverSrc = src; }
+        if (image.naturalWidth > 0) {
+          try {
+            var probe = canvas();
+            probe.width = 1;
+            probe.height = 1;
+            var pctx = probe.getContext('2d');
+            pctx.drawImage(image, 0, 0, 1, 1);
+            pctx.getImageData(0, 0, 1, 1);
+            loadedCover = image;
+            loadedCoverSrc = src;
+          } catch (taintErr) {
+            // 跨域图片缺少 CORS 头会污染 Canvas，自动退回杂志风文字封面，绝不让 PNG 导出报错
+            loadedCover = null;
+            loadedCoverSrc = '';
+          }
+        }
         finish();
       };
       image.onerror = finish;
