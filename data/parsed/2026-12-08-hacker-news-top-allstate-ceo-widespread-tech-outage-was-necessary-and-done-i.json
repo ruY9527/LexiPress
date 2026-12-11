@@ -1,0 +1,330 @@
+{
+  "id": "2026-12-08-hacker-news-top-allstate-ceo-widespread-tech-outage-was-necessary-and-done-i",
+  "url_hash": "7e1a5044e8787ca2727f1fcc226818183da2f420d178b8ab231a0119469746b3",
+  "title": "Allstate CEO: widespread tech outage was 'necessary' and done 'intentionally'",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "wglb",
+  "published_at": "2026-12-08",
+  "original_url": "https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally",
+  "cover_image": "https://techcrunch.com/wp-content/uploads/2026/11/allstate-GettyImages-2291452807-Medium-1.jpeg?w=640",
+  "local_cover": "media/2026-12-08-hacker-news-top-allstate-ceo-widespread-tech-outage-was-necessary-and-done-i/cover.webp",
+  "local_media": {
+    "https://techcrunch.com/wp-content/uploads/2026/11/allstate-GettyImages-2291452807-Medium-1.jpeg?w=640": "media/2026-12-08-hacker-news-top-allstate-ceo-widespread-tech-outage-was-necessary-and-done-i/cover.webp"
+  },
+  "tags": [
+    "Mind & Behavior",
+    "News & Trends"
+  ],
+  "primary_category": "psychology",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 667,
+  "read_time_min": 4,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-11T09:29:22+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Allstate’s lengthy tech outage, which disrupted the insurance giant’s operations for more than a week, was the result of a deliberate decision to shut down its systems, CEO Tom Wilson told agency owners during an intern…",
+    "takeaways": [
+      "Allstate’s lengthy tech outage, which disrupted the insurance giant’s operations for more than a week, was the result o…",
+      "During the recent discussion, Wilson acknowledged the stress the shutdown put on agencies and the lack of internal comm…",
+      "If you have more information to share about Allstate’s outage, you can reach this reporter at [email protected] or on S…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-08。",
+    "structure": "全文 15 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Allstate’s lengthy tech outage, which disrupted the insurance giant’s operations for more than a week, was the result of a deliberate decision to shut down its systems, CEO Tom Wilson told agency owners during an internal company event, a video of which was obtained and verified by TechCrunch. What the executive didn’t explain was what triggered the extraordinary security measure or whether the company had experienced a cyberattack, leaving agency owners frustrated with the lack of transparency.",
+      "zh": "好事达公司首席执行官汤姆·威尔逊 (Tom Wilson) 在一次公司内部活动中告诉代理商所有者，好事达公司的长期技术中断导致这家保险巨头的运营中断了一个多星期，这是公司故意决定关闭其系统的结果，TechCrunch 获得并核实了一段视频。这位高管没有解释是什么触发了这一非同寻常的安全措施，也没有解释该公司是否经历过网络攻击，这让机构所有者对缺乏透明度感到沮丧。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "The discussion, titled “Chat with the Chairs,” is an internally produced podcast aimed at insurance agents. Wilson does not typically appear at these discussions.",
+      "zh": "这次讨论的标题是“与主席聊天”，是一个针对保险代理人的内部制作播客。威尔逊通常不会出现在这些讨论中。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "“Let me address last week’s outages, technology outages, operational outages,” Wilson said near the start of the program, referring to the multiweek outage that began on November 23, before the busy Thanksgiving holiday in the U.S.",
+      "zh": "“让我谈谈上周的停电、技术停电和运营停电，”威尔逊在该计划开始时说道，他指的是 11 月 23 日美国繁忙的感恩节假期之前开始的多周停电。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "“As it relates to those outages, you should know it was necessary. It was necessary to do it really quickly, and we did it intentionally. This wasn’t somebody [who] had a fat finger and pushed the wrong button and the place shut down. We knew exactly what we were doing. We knew when we had to do it, and we did it really well, and so our operational resilience plans worked, and they enabled us to be there for the most important time for customers,” he added.",
+      "zh": "“当涉及到这些停电时，你应该知道这是必要的。有必要非常快地做到这一点，而且我们是故意这样做的。这不是某个手指粗的人按错按钮导致工厂关闭的情况。我们清楚地知道我们在做什么。我们知道什么时候必须这样做，而且我们做得非常好，因此我们的运营弹性计划发挥了作用，使我们能够在对客户来说最重要的时刻出现在现场，”他补充道。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "His comments suggest that Allstate’s outage was not an accidental technology failure but rather the result of a deliberate shutdown carried out as part of the company’s operational resilience plans.",
+      "zh": "他的评论表明，好事达的停电并不是意外的技术故障，而是作为公司运营弹性计划的一部分而故意关闭的结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "During the discussion, Allstate’s leadership addressed the challenges of preventing unauthorized access to its systems, emerging threats posed by AI, and the need to protect customer information and company assets. However, Wilson never confirmed what prompted Allstate to take such action, noting that sharing certain information could allow others to circumvent Allstate’s security measures.",
+      "zh": "在讨论中，好事达的领导层解决了防止未经授权访问其系统、人工智能带来的新威胁以及保护客户信息和公司资产的需要等挑战。然而，威尔逊从未证实是什么促使好事达采取此类行动，并指出共享某些信息可能会让其他人绕过好事达的安全措施。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Allstate did not respond to multiple requests for comment about the CEO’s recent comments. The insurance giant had provided a statement to TechCrunch on December 1 that said “virtually all of Allstate’s customer support services are back up and running,” and that it was addressing outstanding customer service issues.",
+      "zh": "好事达没有回应针对首席执行官最近言论的多次置评请求。这家保险巨头于 12 月 1 日向 TechCrunch 提供了一份声明，称“几乎所有好事达的客户支持服务都已恢复并运行”，并且正在解决突出的客户服务问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "During the recent discussion, Wilson acknowledged the stress the shutdown put on agencies and the lack of internal communication, admitting, “Not everything was perfect. When you shut the place down, things happen. People don’t get rental cars. They don’t get to make their payments. So we’re in the process of remediating that, and we will get that taken care of,” he said.",
+      "zh": "在最近的讨论中，威尔逊承认关闭给各机构带来的压力以及缺乏内部沟通，他承认，“并不是一切都是完美的。当你关闭这个地方时，事情就会发生。人们无法租到汽车。他们无法支付费用。所以我们正在补救这个问题，我们会解决这个问题，”他说。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Most of the company’s systems were back online by November 30, as the company had prioritized restoring its claims operations over agency systems, like eAgent. (As of Monday, December 7, eAgent and other internal systems remain down, multiple sources told TechCrunch, while others are seeing sporadic issues.)",
+      "zh": "该公司的大部分系统已于 11 月 30 日恢复上线，因为该公司优先恢复其索赔业务，而不是 eAgent 等代理系统。 （多位消息人士告诉 TechCrunch，截至 12 月 7 日星期一，eAgent 和其他内部系统仍然处于关闭状态，而其他人则发现了零星问题。）",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Agency representatives expressed frustration with leadership over the lack of communication about the outage, which affected their ability to quote insurance, bind policies, process documents, access records, and serve their customers.",
+      "zh": "机构代表对领导层缺乏有关停电的沟通表示失望，这影响了他们报价保险、绑定保单、处理文件、访问记录和服务客户​​的能力。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Allstate leadership acknowledged that agencies incurred operating expenses during the outage and offered them financial assistance. The amount of assistance, which averaged around $2,000, was based on the number of insured items in each agency’s book of business.",
+      "zh": "好事达领导层承认各机构在停电期间产生了运营费用，并向他们提供了财务援助。援助金额平均约为 2,000 美元，根据每个机构业务簿中的保险项目数量而定。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Despite the compensation, agency representatives said the payments wouldn’t fully make up for lost business, as they had permanently lost customers to other carriers as a result of the outage.",
+      "zh": "尽管获得了赔偿，但机构代表表示，这些付款并不能完全弥补业务损失，因为停电导致他们永久地将客户流失到其他运营商手中。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Public companies are required to disclose material cybersecurity incidents in a Form 8-K filing with the SEC within four business days of determining that an incident is material — meaning it’s significant enough to matter to investors. Allstate has made no such disclosure.",
+      "zh": "上市公司必须在确定事件属重大事件后的四个工作日内向 SEC 提交 8-K 表格，披露重大网络安全事件，这意味着该事件的严重性足以对投资者产生影响。 Allstate 没有做出此类披露。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "At one point, Wilson even joked about the outage, suggesting that the email disruption was also intentional: “Thank you for being patient, or at least not sending us a ton of emails. That was why we shut you off. Just kidding!”",
+      "zh": "有一次，威尔逊甚至拿这次中断开玩笑，暗示电子邮件中断也是故意的：“谢谢您的耐心，或者至少没有给我们发送大量电子邮件。这就是我们关闭您的原因。开个玩笑！”",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "If you have more information to share about Allstate’s outage, you can reach this reporter at [email protected] or on Signal at @sarahperez.01.",
+      "zh": "如果您想分享有关 Allstate 停电的更多信息，您可以通过 [email protected] 或 Signal @sarahperez.01 联系本记者。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "allstate’s",
+      "surface": "Allstate’s",
+      "context_en": "Allstate’s lengthy tech outage, which disrupted the insurance giant’s operations for more than a week, was the result of a deliberate decision to shut down its systems, CEO Tom Wilson told agency owners during an internal company event, a video of which was obtained and verified by TechCrunch.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "好事达的",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "operations",
+      "surface": "operations",
+      "context_en": "Allstate’s lengthy tech outage, which disrupted the insurance giant’s operations for more than a week, was the result of a deliberate decision to shut down its systems, CEO Tom Wilson told agency owners during an internal company event, a video of which was obtained and verified by TechCrunch.",
+      "phonetic": "/ˌɒpəˈɹeɪʃənz/",
+      "pos": "noun",
+      "meaning_zh": "设备执行其功能的方法。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "deliberate",
+      "surface": "deliberate",
+      "context_en": "Allstate’s lengthy tech outage, which disrupted the insurance giant’s operations for more than a week, was the result of a deliberate decision to shut down its systems, CEO Tom Wilson told agency owners during an internal company event, a video of which was obtained and verified by TechCrunch.",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning_zh": "仔细考虑；心里好好掂量。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "techcrunch",
+      "surface": "TechCrunch",
+      "context_en": "Allstate’s lengthy tech outage, which disrupted the insurance giant’s operations for more than a week, was the result of a deliberate decision to shut down its systems, CEO Tom Wilson told agency owners during an internal company event, a video of which was obtained and verified by TechCrunch.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "技术危机",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "extraordinary",
+      "surface": "extraordinary",
+      "context_en": "What the executive didn’t explain was what triggered the extraordinary security measure or whether the company had experienced a cyberattack, leaving agency owners frustrated with the lack of transparency.",
+      "phonetic": "/ɪksˈtɹɔː(ɹ)dɪnəɹi/",
+      "pos": "noun",
+      "meaning_zh": "任何超越平常的事物。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "experienced",
+      "surface": "experienced",
+      "context_en": "What the executive didn’t explain was what triggered the extraordinary security measure or whether the company had experienced a cyberattack, leaving agency owners frustrated with the lack of transparency.",
+      "phonetic": "/ɪkˈspɪə.ɹɪənst/",
+      "pos": "verb",
+      "meaning_zh": "观察某些事件；经历某种感觉或过程；或执行某些可能改变一个人或有助于一个人的知识、观点或技能的行为。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "discussion",
+      "surface": "discussion",
+      "context_en": "The discussion, titled “Chat with the Chairs,” is an internally produced podcast aimed at insurance agents.",
+      "phonetic": "/dɪsˈkʊʃən/",
+      "pos": "n.",
+      "meaning_zh": "关于特定主题的对话或辩论。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "internally",
+      "surface": "internally",
+      "context_en": "The discussion, titled “Chat with the Chairs,” is an internally produced podcast aimed at insurance agents.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "以内部方式；在外部限制之内或之内；在内心的部分或情况中。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "discussions",
+      "surface": "discussions",
+      "context_en": "Wilson does not typically appear at these discussions.",
+      "phonetic": "/dɪˈskʌʃənz/",
+      "pos": "noun",
+      "meaning_zh": "关于特定主题的对话或辩论。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "“Let me address last week’s outages, technology outages, operational outages,” Wilson said near the start of the program, referring to the multiweek outage that began on November 23, before the busy Thanksgiving holiday in the U.S.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "operational",
+      "surface": "operational",
+      "context_en": "“Let me address last week’s outages, technology outages, operational outages,” Wilson said near the start of the program, referring to the multiweek outage that began on November 23, before the busy Thanksgiving holiday in the U.S.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "属于或与行动有关的，尤其是军事行动。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "thanksgiving",
+      "surface": "Thanksgiving",
+      "context_en": "“Let me address last week’s outages, technology outages, operational outages,” Wilson said near the start of the program, referring to the multiweek outage that began on November 23, before the busy Thanksgiving holiday in the U.S.",
+      "phonetic": "/ˈθæŋksˌɡɪv.ɪŋ/",
+      "pos": "noun",
+      "meaning_zh": "表达感激之情。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Allstate’s lengthy tech outage, which disrupted the insurance giant’s operations for more than a week, was the result of a deliberate decision to shut down its systems, CEO Tom Wilson told agency owners during an internal company event, a video of which was obtained and verified by TechCrunch.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 48 词",
+      "zh": "好事达公司首席执行官汤姆·威尔逊 (Tom Wilson) 在一次公司内部活动中告诉代理商所有者，好事达公司的长期技术中断导致这家保险巨头的运营中断了一个多星期，这是公司故意决定关闭其系统的结果，TechCrunch 获得并核实了一段视频。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "What the executive didn’t explain was what triggered the extraordinary security measure or whether the company had experienced a cyberattack, leaving agency owners frustrated with the lack of transparency.",
+      "structure": "并列/分句结构 · 共 29 词",
+      "zh": "这位高管没有解释是什么触发了这一非同寻常的安全措施，也没有解释该公司是否经历过网络攻击，这让机构所有者对缺乏透明度感到沮丧。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "“Let me address last week’s outages, technology outages, operational outages,” Wilson said near the start of the program, referring to the multiweek outage that began on November 23, before the busy Thanksgiving holiday in the U.S.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 36 词",
+      "zh": "“让我谈谈上周的停电、技术停电和运营停电，”威尔逊在该计划开始时说道，他指的是 11 月 23 日美国繁忙的感恩节假期之前开始的多周停电。"
+    },
+    {
+      "id": "s4",
+      "para_index": 3,
+      "en": "We knew when we had to do it, and we did it really well, and so our operational resilience plans worked, and they enabled us to be there for the most important time for customers,” he added.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when) · 共 37 词",
+      "zh": "我们知道什么时候必须这样做，而且我们做得非常好，因此我们的运营弹性计划发挥了作用，使我们能够在对客户来说最重要的时刻出现。”他补充道。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

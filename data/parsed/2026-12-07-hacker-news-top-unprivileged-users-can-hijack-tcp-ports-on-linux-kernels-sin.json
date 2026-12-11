@@ -1,0 +1,859 @@
+{
+  "id": "2026-12-07-hacker-news-top-unprivileged-users-can-hijack-tcp-ports-on-linux-kernels-sin",
+  "url_hash": "4bd4e12af03766f1d3b46111ad2a099d418d297f877fccee33ededca71cbf4ed",
+  "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "acossta",
+  "published_at": "2026-12-07",
+  "original_url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+  "cover_image": "",
+  "local_cover": "",
+  "local_media": {
+    "https://www.openwall.com/logo.png": "media/2026-12-07-hacker-news-top-unprivileged-users-can-hijack-tcp-ports-on-linux-kernels-sin/img_eea28b25.webp"
+  },
+  "tags": [
+    "General",
+    "Long Read"
+  ],
+  "primary_category": "general",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1027,
+  "read_time_min": 6,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-11T09:29:59+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "| ![Openwall](https://www.openwall.com/logo.png) | |",
+    "takeaways": [
+      "| ![Openwall](https://www.openwall.com/logo.png) | |",
+      "# Set TARGET_PORT to the port of the service to take over, then:",
+      "Confused about mailing lists and their use? Read about mailing lists on Wikipedia and check out these guidelines on pro…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-07。",
+    "structure": "全文 108 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "| ![Openwall](https://www.openwall.com/logo.png) | |",
+      "zh": "| ![Openwall](https://www.openwall.com/logo.png) | |",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "| Hash Suite - Windows password security audit tool. GUI, reports in PDF. |",
+      "zh": "| Hash Suite - Windows 密码安全审核工具。 GUI，PDF 格式的报告。 |",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Message-ID: <20261207201113.10424-1-juanagusnicco@gmail.com>",
+      "zh": "消息 ID：<20261207201113.10424-1-juanagusnicco@gmail.com>",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "From: Juan Agustin Niccolini <juanagusnicco@...il.com>",
+      "zh": "发件人：胡安·奥古斯丁·尼科利尼 <juanagusnicco@...il.com>",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "To: oss-security@...ts.openwall.com",
+      "zh": "至：oss-security@...ts.openwall.com",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Subject: CVE-2026-143532: Linux TCP port hijack by unprivileged users (4.11 to 7.4-rc3, any configuration)",
+      "zh": "主题：CVE-2026-143532：Linux TCP 端口被非特权用户劫持（4.11 到 7.4-rc3，任何配置）",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "I am writing to inform you about CVE-2026-143532, a vulnerability in the",
+      "zh": "我写这封信是为了通知您有关 CVE-2026-143532 的信息，这是",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Linux kernel TCP implementation that allows unprivileged users to hijack",
+      "zh": "Linux内核TCP实现允许非特权用户劫持",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "ports belonging to other users. The flaw was introduced in v4.11 (2017)",
+      "zh": "属于其他用户的端口。该缺陷是在 v4.11 (2017) 中引入的",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "by a performance optimization that skipped conflict checks under certain",
+      "zh": "通过性能优化，在某些情况下跳过冲突检查",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "circumstances; the fix keeps the optimization and is available on all",
+      "zh": "情况;该修复保持了优化并且适用于所有",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "supported stable releases. A deterministic proof of concept of the",
+      "zh": "支持稳定版本。概念的确定性证明",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "attack is available below. All unpatched kernels are affected no matter",
+      "zh": "攻击可在下面进行。无论如何，所有未打补丁的内核都会受到影响",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "the configuration they use.",
+      "zh": "他们使用的配置。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "An unprivileged user, process, or sandboxed app can hijack a port in use",
+      "zh": "非特权用户、进程或沙盒应用程序可以劫持正在使用的端口",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "by another process and get all of its traffic. No special configuration",
+      "zh": "通过另一个进程并获取其所有流量。无特殊配置",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "is needed to be vulnerable. Ports using TCP and listening on 0.0.0.0 are",
+      "zh": "需要变得脆弱。使用 TCP 并侦听 0.0.0.0 的端口是",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "affected.",
+      "zh": "做作的。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "CVSS: 7.8 High - CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "zh": "CVSS：7.8 高 - CVSS：3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Source: kernel CNA - https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/cve/published/2026/CVE-2026-143532.cvss",
+      "zh": "来源：内核 CNA - https://git.kernel.org/pub/scm/linux/security/vulns.git/tree/cve/published/2026/CVE-2026-143532.cvss",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Introduced in: v4.11 (2017-04-30) with commit 637bc8bbe6c0a288a596edfdcdd5657c72a848db",
+      "zh": "引入于：v4.11 (2017-04-30)，提交 637bc8bbe6c0a288a596edfdcdd5657c72a848db",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Fixed in: v7.4-rc4 (2026-11-22) with commit f675070191f202010b010160b509a543dd232ae6",
+      "zh": "修复于：v7.4-rc4 (2026-11-22)，提交为 f675070191f202010b010160b509a543dd232ae6",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "The fix is available in the following stable releases: 6.1.194, 6.6.164, 6.12.121, 6.18.67, and 7.3.8",
+      "zh": "该修复程序在以下稳定版本中提供：6.1.194、6.6.164、6.12.121、6.18.67 和 7.3.8",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Source: kernel CNA - https://lore.kernel.org/linux-cve-announce/2026120708-CVE-2026-143532-876d@gregkh/",
+      "zh": "来源：内核 CNA - https://lore.kernel.org/linux-cve-announce/2026120708-CVE-2026-143532-876d@gregkh/",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "There is no general mitigation for this issue that can be applied",
+      "zh": "没有可以应用的针对此问题的一般缓解措施",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "without side effects. Restricting unprivileged port binding or limiting",
+      "zh": "无副作用。限制非特权端口绑定或限制",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "which ports each service may bind can prevent exploitation, but it",
+      "zh": "每个服务可以绑定哪些端口可以防止利用，但它",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "requires configuration specific to each system and may affect existing",
+      "zh": "需要针对每个系统进行特定配置，并且可能会影响现有的",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "services. Updating the kernel is the recommended fix.",
+      "zh": "服务。更新内核是建议的修复方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "When a program binds a TCP port, the kernel checks the new socket",
+      "zh": "当程序绑定 TCP 端口时，内核会检查新的套接字",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "against every socket already using that port and refuses it if they",
+      "zh": "针对已经使用该端口的每个套接字，并拒绝它，如果它们",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "would conflict. To make this faster, the kernel remembers one socket on",
+      "zh": "会发生冲突。为了加快速度，内核会记住一个套接字",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "the port that already passed the check, and lets later SO_REUSEPORT",
+      "zh": "已经通过检查的端口，稍后让 SO_REUSEPORT",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "sockets that resemble it skip the check entirely. That shortcut ignores",
+      "zh": "类似的套接字完全跳过检查。该快捷方式忽略",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "two socket options that decide whether sockets conflict: binding to a",
+      "zh": "决定套接字是否冲突的两个套接字选项：绑定到",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "network interface (SO_BINDTODEVICE) and IPv6-only mode (IPV6_V6ONLY).",
+      "zh": "网络接口 (SO_BINDTODEVICE) 和仅 IPv6 模式 (IPV6_V6ONLY)。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "An attacker first binds a socket that does not conflict with the victim,",
+      "zh": "攻击者首先绑定一个与受害者不冲突的套接字，",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "for example an IPv6-only socket on the same port as a service listening",
+      "zh": "例如，与服务侦听位于同一端口上的仅 IPv6 套接字",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "on 0.0.0.0. The kernel accepts it and remembers it. The attacker then",
+      "zh": "在 0.0.0.0 上。内核接受它并记住它。然后攻击者",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "binds a second socket that does conflict with the victim, and the kernel",
+      "zh": "绑定与受害者和内核发生冲突的第二个套接字",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "accepts it without checking because it resembles the first one. The",
+      "zh": "不检查就接受它，因为它类似于第一个。这",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "attacker is now listening on the victim's address and port. By also",
+      "zh": "攻击者现在正在侦听受害者的地址和端口。还由",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "setting options that make its socket a better match for incoming",
+      "zh": "设置选项使其套接字更好地匹配传入的",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "connections (SO_BINDTODEVICE and SO_INCOMING_CPU), it receives all the",
+      "zh": "连接（SO_BINDTODEVICE 和 SO_INCOMING_CPU），它接收所有",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "victim's new connections.",
+      "zh": "受害者的新关系。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "The script below takes over a TCP service listening on 0.0.0.0 and",
+      "zh": "下面的脚本接管监听 0.0.0.0 的 TCP 服务并",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "prints what its clients send to it. It needs no privileges, and the",
+      "zh": "打印客户端发送给它的内容。它不需要任何特权，并且",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "service it steals from keeps running: it is never stopped, restarted, or",
+      "zh": "它窃取的服务持续运行：它永远不会停止、重新启动或",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "sent an error. On a fixed kernel the script exits reporting that the",
+      "zh": "发送了一个错误。在固定内核上，脚本退出并报告",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "bind was refused.",
+      "zh": "绑定被拒绝。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "#!/usr/bin/env python3",
+      "zh": "#!/usr/bin/env python3",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "# Copyright (c) 2026 Juan Agustin Niccolini <juanagusnicco@...il.com>",
+      "zh": "# 版权所有 (c) 2026 胡安·奥古斯丁·尼科里尼 <juanagusnicco@...il.com>",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "# CVE-2026-143532 proof of concept: take over another user's TCP service",
+      "zh": "# CVE-2026-143532 概念证明：接管另一个用户的 TCP 服务",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "# listening on 0.0.0.0 and print what its clients send.",
+      "zh": "# 监听 0.0.0.0 并打印客户端发送的内容。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "# Set TARGET_PORT to the port of the service to take over, then:",
+      "zh": "# 将TARGET_PORT设置为要接管的服务的端口，然后：",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "# Needs no privileges. The service keeps running and is never restarted.",
+      "zh": "# 不需要任何特权。该服务保持运行并且永远不会重新启动。",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "import errno, os, select, socket, sys",
+      "zh": "导入错误号、操作系统、选择、套接字、系统",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "# 1. Bind a socket that does not conflict with the victim: IPv6-only,",
+      "zh": "# 1. 绑定一个与受害者不冲突的套接字：IPv6-only，",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "# so it shares no address with a service on 0.0.0.0. The kernel",
+      "zh": "# 因此它不与 0.0.0.0 上的服务共享地址。内核",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "# checks it, admits it, and remembers it as the port's cached socket.",
+      "zh": "# 检查它，承认它，并将它记住为端口的缓存套接字。",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "seed = socket.socket(socket.AF_INET6, socket.SOCK_STREAM)",
+      "zh": "种子 = socket.socket(socket.AF_INET6, socket.SOCK_STREAM)",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "seed.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)",
+      "zh": "种子.setsockopt（套接字.IPPROTO_IPV6，套接字.IPV6_V6ONLY，1）",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "seed.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)",
+      "zh": "种子.setsockopt（套接字.SOL_SOCKET，套接字.SO_REUSEPORT，1）",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "try:",
+      "zh": "尝试：",
+      "para_uid": ""
+    },
+    {
+      "index": 64,
+      "en": "seed.bind((\"::\", TARGET_PORT))",
+      "zh": "种子.bind((\"::\", TARGET_PORT))",
+      "para_uid": ""
+    },
+    {
+      "index": 65,
+      "en": "except OSError as e:",
+      "zh": "除了 OSError 为 e：",
+      "para_uid": ""
+    },
+    {
+      "index": 66,
+      "en": "if e.errno == errno.EACCES:",
+      "zh": "如果 e.errno == errno.EACCES：",
+      "para_uid": ""
+    },
+    {
+      "index": 67,
+      "en": "sys.exit(f\"port {TARGET_PORT} is a privileged port, which this \"",
+      "zh": "sys.exit(f\"端口 {TARGET_PORT} 是一个特权端口，该端口",
+      "para_uid": ""
+    },
+    {
+      "index": 68,
+      "en": "f\"does not reach\")",
+      "zh": "f“未达到”）",
+      "para_uid": ""
+    },
+    {
+      "index": 69,
+      "en": "sys.exit(f\"the seed bind was refused ({e.strerror}): the service on \"",
+      "zh": "sys.exit(f\"种子绑定被拒绝 ({e.strerror}): 服务位于 \"",
+      "para_uid": ""
+    },
+    {
+      "index": 70,
+      "en": "f\"port {TARGET_PORT} listens on IPv6 as well, so it does not \"",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 71,
+      "en": "f\"have the shape this attack needs\")",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 72,
+      "en": "# 2. Sockets that do conflict: dual-stack, so they cover the victim's",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 73,
+      "en": "# 0.0.0.0. The kernel admits them without any check because they resemble",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 74,
+      "en": "# the seed. One per interface and CPU: being bound to the interface a",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 75,
+      "en": "# connection arrives on, and to the CPU that handles it, makes them a",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 76,
+      "en": "# better match for it than the victim's socket.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 77,
+      "en": "for _, ifname in socket.if_nameindex():",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 78,
+      "en": "for cpu in range(os.cpu_count()):",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 79,
+      "en": "s = socket.socket(socket.AF_INET6, socket.SOCK_STREAM)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 80,
+      "en": "s.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)",
+      "zh": "s.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)",
+      "para_uid": ""
+    },
+    {
+      "index": 81,
+      "en": "s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)",
+      "zh": "s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)",
+      "para_uid": ""
+    },
+    {
+      "index": 82,
+      "en": "s.setsockopt(socket.SOL_SOCKET, socket.SO_BINDTODEVICE,",
+      "zh": "s.setsockopt(socket.SOL_SOCKET, socket.SO_BINDTODEVICE,",
+      "para_uid": ""
+    },
+    {
+      "index": 83,
+      "en": "s.setsockopt(socket.SOL_SOCKET, SO_INCOMING_CPU, cpu)",
+      "zh": "s.setsockopt(socket.SOL_SOCKET, SO_INCOMING_CPU, cpu)",
+      "para_uid": ""
+    },
+    {
+      "index": 84,
+      "en": "s.bind((\"::\", TARGET_PORT))",
+      "zh": "s.bind((\"::\", TARGET_PORT))",
+      "para_uid": ""
+    },
+    {
+      "index": 85,
+      "en": "sys.exit(f\"bind refused ({e.strerror}): this kernel is fixed\")",
+      "zh": "sys.exit(f\"绑定被拒绝 ({e.strerror})：此内核已修复\")",
+      "para_uid": ""
+    },
+    {
+      "index": 86,
+      "en": "print(f\"listening on port {TARGET_PORT} as uid {os.getuid()} with \"",
+      "zh": "print(f\"以 uid {os.getuid()} 的身份监听端口 {TARGET_PORT}，其中“",
+      "para_uid": ""
+    },
+    {
+      "index": 87,
+      "en": "f\"{len(listeners)} sockets\", flush=True)",
+      "zh": "f“{len(listeners)}套接字”，flush=True)",
+      "para_uid": ""
+    },
+    {
+      "index": 88,
+      "en": "# 3. Print the hijacked traffic.",
+      "zh": "# 3. 打印被劫持的流量。",
+      "para_uid": ""
+    },
+    {
+      "index": 89,
+      "en": "while True:",
+      "zh": "而真实：",
+      "para_uid": ""
+    },
+    {
+      "index": 90,
+      "en": "for s in select.select(listeners, [], [])[0]:",
+      "zh": "for s in select.select(listeners, [], [])[0]:",
+      "para_uid": ""
+    },
+    {
+      "index": 91,
+      "en": "conn, peer = s.accept()",
+      "zh": "conn, 对等​​ = s.accept()",
+      "para_uid": ""
+    },
+    {
+      "index": 92,
+      "en": "except OSError:",
+      "zh": "除了操作系统错误：",
+      "para_uid": ""
+    },
+    {
+      "index": 93,
+      "en": "data = b\"\"",
+      "zh": "数据 = b\"\"",
+      "para_uid": ""
+    },
+    {
+      "index": 94,
+      "en": "print(f\"from {peer[0]}:{peer[1]}: {data!r}\", flush=True)",
+      "zh": "打印（f“来自{peer [0]}：{peer [1]}：{data！r}”，flush = True）",
+      "para_uid": ""
+    },
+    {
+      "index": 95,
+      "en": "2026-11-11 Fix posted publicly to netdev",
+      "zh": "2026-11-11 修复公开发布到 netdev",
+      "para_uid": ""
+    },
+    {
+      "index": 96,
+      "en": "2026-11-16 Fix applied to net.git",
+      "zh": "2026-11-16 修复应用于 net.git",
+      "para_uid": ""
+    },
+    {
+      "index": 97,
+      "en": "2026-11-22 Fix released in v7.4-rc4",
+      "zh": "2026-11-22 v7.4-rc4 中发布修复",
+      "para_uid": ""
+    },
+    {
+      "index": 98,
+      "en": "2026-12-06 Fix released in 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8",
+      "zh": "2026-12-06 6.1.194、6.6.164、6.12.121、6.18.67 和 7.3.8 中发布的修复",
+      "para_uid": ""
+    },
+    {
+      "index": 99,
+      "en": "Found and fixed by Juan Agustin Niccolini. Thanks to Eric Dumazet and",
+      "zh": "由胡安·奥古斯丁·尼科利尼发现并修复。感谢埃里克·杜马塞特和",
+      "para_uid": ""
+    },
+    {
+      "index": 100,
+      "en": "Kuniyuki Iwashima for reviewing the fix.",
+      "zh": "Kuniyuki Iwashima 审查了修复程序。",
+      "para_uid": ""
+    },
+    {
+      "index": 101,
+      "en": "A technical writeup is available here: https://agus.red/writeups/tcp-port-hijack/",
+      "zh": "此处提供技术文章：https://agus.red/writeups/tcp-port-hijack/",
+      "para_uid": ""
+    },
+    {
+      "index": 102,
+      "en": "The fix is available here: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f675070191f202010b010160b509a543dd232ae6",
+      "zh": "该修复程序可在此处找到：https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f675070191f202010b010160b509a543dd232ae6",
+      "para_uid": ""
+    },
+    {
+      "index": 103,
+      "en": "I am happy to answer any questions. You may reply to this email or",
+      "zh": "我很乐意回答任何问题。您可以回复此电子邮件或",
+      "para_uid": ""
+    },
+    {
+      "index": 104,
+      "en": "email in private if preferred.",
+      "zh": "如果愿意，可以私信发送电子邮件。",
+      "para_uid": ""
+    },
+    {
+      "index": 105,
+      "en": "Powered by blists - more mailing lists",
+      "zh": "由 blists 提供支持 - 更多邮件列表",
+      "para_uid": ""
+    },
+    {
+      "index": 106,
+      "en": "Please check out the Open Source Software Security Wiki, which is counterpart to this mailing list.",
+      "zh": "请查看开源软件安全 Wiki，它与此邮件列表相对应。",
+      "para_uid": ""
+    },
+    {
+      "index": 107,
+      "en": "Confused about mailing lists and their use? Read about mailing lists on Wikipedia and check out these guidelines on proper formatting of your messages.",
+      "zh": "对邮件列表及其使用感到困惑吗？阅读 Wikipedia 上的邮件列表，并查看这些有关正确设置邮件格式的指南。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "message-id",
+      "surface": "Message-ID",
+      "context_en": "Message-ID: <20261207201113.10424-1-juanagusnicco@gmail.com>",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "消息ID",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "juanagusnicco",
+      "surface": "juanagusnicco",
+      "context_en": "Message-ID: <20261207201113.10424-1-juanagusnicco@gmail.com>",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "胡安古斯尼科",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "oss-security",
+      "surface": "oss-security",
+      "context_en": "To: oss-security@...ts.openwall.com",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "oss安全",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "unprivileged",
+      "surface": "unprivileged",
+      "context_en": "Subject: CVE-2026-143532: Linux TCP port hijack by unprivileged users (4.11 to 7.4-rc3, any configuration)",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "没有特权，与特权相反。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "configuration",
+      "surface": "configuration",
+      "context_en": "Subject: CVE-2026-143532: Linux TCP port hijack by unprivileged users (4.11 to 7.4-rc3, any configuration)",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "形式，取决于事物形状各部分的相对配置；数字;外形尺寸。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "vulnerability",
+      "surface": "vulnerability",
+      "context_en": "I am writing to inform you about CVE-2026-143532, a vulnerability in the",
+      "phonetic": "/ˌvʌlnəɹəˈbɪlɪti/",
+      "pos": "n.",
+      "meaning_zh": "容易受到攻击或伤害；虚弱或防御不力的状态或状况。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "implementation",
+      "surface": "implementation",
+      "context_en": "Linux kernel TCP implementation that allows unprivileged users to hijack",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "将想法从概念转变为现实的过程。在商业、工程和其他领域，实施是指构建过程而不是设计过程。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "introduced",
+      "surface": "introduced",
+      "context_en": "The flaw was introduced in v4.11 (2017)",
+      "phonetic": "/ˌɪntɹəˈdjuːst/",
+      "pos": "verb",
+      "meaning_zh": "（人）使（某人）认识（与其他人）。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "performance",
+      "surface": "performance",
+      "context_en": "by a performance optimization that skipped conflict checks under certain",
+      "phonetic": "[pə.ˈfɔː.məns]",
+      "pos": "n.",
+      "meaning_zh": "表演的行为；实施或采取行动；执行;成就;成就;以行动代表。",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "optimization",
+      "surface": "optimization",
+      "context_en": "by a performance optimization that skipped conflict checks under certain",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "系统或流程的设计和操作，使其在某种定义的意义上尽可能好。",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "circumstances",
+      "surface": "circumstances",
+      "context_en": "circumstances; the fix keeps the optimization and is available on all",
+      "phonetic": "/ˈsɜːkəmst(ə)nsɪz/",
+      "pos": "noun",
+      "meaning_zh": "涉及、涉及、或以某种方式影响事实或事件的事物；伴随的事物或事物的状态。",
+      "note": "",
+      "para_index": 10,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "deterministic",
+      "surface": "deterministic",
+      "context_en": "A deterministic proof of concept of the",
+      "phonetic": "/dɪˈtɜːmɪnɪstɪk/",
+      "pos": "adj.",
+      "meaning_zh": "属于决定论或与决定论有关。",
+      "note": "",
+      "para_index": 11,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 102,
+      "en": "The fix is available here: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f675070191f202010b010160b509a543dd232ae6",
+      "structure": "简单句结构 · 共 6 词",
+      "zh": "该修复程序可在此处找到：https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=f675070191f202010b010160b509a543dd232ae6"
+    }
+  ],
+  "translation_backend": "google_free"
+}

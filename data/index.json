@@ -1,7 +1,57 @@
 {
-  "generated_at": "2026-12-10T08:48:59+00:00",
-  "count": 14,
+  "generated_at": "2026-12-11T09:32:45+00:00",
+  "count": 19,
   "articles": [
+    {
+      "id": "2026-12-10-mit-technology-review-the-download-an-ai-doomsday-forecast-and-the-end-of-gas-s",
+      "url_hash": "ebb595907c8651287e89582c11884b6c51d0627421eba4a89b025fd69391cc47",
+      "canonical_url": "https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs",
+      "title": "The Download: An AI doomsday forecast and the end of gas stations",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-10",
+      "updated_at": "2026-12-11T09:32:44+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 966,
+      "read_time_min": 5,
+      "tags": [
+        "The download",
+        "AI"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "news-brief",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/predictions1b.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-10-mit-technology-review-the-ev-transition-is-coming-what-happens-to-gas-stations",
+      "url_hash": "edc02335add72530356b14ae29a4a78684586bddd98a563c4663923c5e666f0c",
+      "canonical_url": "https://www.technologyreview.com/2026/12/10/1152063/gas-stations-closing",
+      "title": "The EV transition is coming. What happens to gas stations?",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-10",
+      "updated_at": "2026-12-11T09:32:44+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 934,
+      "read_time_min": 5,
+      "tags": [
+        "Climate change and energy",
+        "APP",
+        "Summary",
+        "The spark"
+      ],
+      "primary_category": "environment",
+      "content_type": "explainer",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/AdobeStock_123354546.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
     {
       "id": "2026-12-09-mit-technology-review-a-landmark-report-forecast-ai-doom-by-2030-we-checked-if",
       "url_hash": "497d41928df5ae758d2ad3290172950f94706e506c58f704a747314d8c229d6f",
@@ -24,6 +74,32 @@
       "primary_category": "ai-tech",
       "content_type": "news-brief",
       "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/predictions1b.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-09-the-verge-dune-part-three-ends-the-trilogy-in-breathtaking-form",
+      "url_hash": "c944ff05a74c6f4bf6222df5cd9759c12ef88f9ee030038f7caf82809c76f5ce",
+      "canonical_url": "https://www.theverge.com/entertainment/1052942/dune-part-three-review",
+      "title": "Dune: Part Three ends the trilogy in breathtaking form",
+      "editorial_note": "",
+      "source": "The Verge",
+      "source_id": "the-verge",
+      "published_at": "2026-12-09",
+      "updated_at": "2026-12-11T09:32:45+00:00",
+      "score": 8.6,
+      "difficulty": "B1",
+      "word_count": 886,
+      "read_time_min": 5,
+      "tags": [
+        "Books",
+        "Entertainment",
+        "Film",
+        "Movie review"
+      ],
+      "primary_category": "culture-ideas",
+      "content_type": "review",
+      "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/rev-1-DUN3-FP-0447_High_Res_JPEG.jpeg?quality=90&strip=all&crop=6.7763020833333%2C0%2C86.447395833333%2C100&w=1200",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -125,6 +201,30 @@
       "parser_mode": "rule"
     },
     {
+      "id": "2026-12-08-hacker-news-top-allstate-ceo-widespread-tech-outage-was-necessary-and-done-i",
+      "url_hash": "7e1a5044e8787ca2727f1fcc226818183da2f420d178b8ab231a0119469746b3",
+      "canonical_url": "https://techcrunch.com/2026/12/07/allstate-ceo-says-widespread-tech-outage-was-necessary-and-done-intentionally",
+      "title": "Allstate CEO: widespread tech outage was 'necessary' and done 'intentionally'",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-08",
+      "updated_at": "2026-12-11T09:32:44+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 667,
+      "read_time_min": 4,
+      "tags": [
+        "Mind & Behavior",
+        "News & Trends"
+      ],
+      "primary_category": "psychology",
+      "content_type": "news-brief",
+      "cover_image": "https://techcrunch.com/wp-content/uploads/2026/11/allstate-GettyImages-2291452807-Medium-1.jpeg?w=640",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
       "id": "2026-12-07-quanta-magazine-what-can-we-learn-from-the-absurdity-of-boltzmann-brains",
       "url_hash": "b4001ca2e19ee7423a9e9174eea0b7a3367b6b5f7d21730c2e7c1601692c5c39",
       "canonical_url": "https://www.quantamagazine.org/what-can-we-learn-from-the-absurdity-of-boltzmann-brains-20261207",
@@ -193,6 +293,30 @@
       "primary_category": "science",
       "content_type": "deep-dive",
       "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/perplexity-threshold3.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-07-hacker-news-top-unprivileged-users-can-hijack-tcp-ports-on-linux-kernels-sin",
+      "url_hash": "4bd4e12af03766f1d3b46111ad2a099d418d297f877fccee33ededca71cbf4ed",
+      "canonical_url": "https://www.openwall.com/lists/oss-security/2026/12/07/3",
+      "title": "Unprivileged users can hijack TCP ports on Linux kernels since 4.11",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-07",
+      "updated_at": "2026-12-11T09:32:44+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 1027,
+      "read_time_min": 6,
+      "tags": [
+        "General",
+        "Long Read"
+      ],
+      "primary_category": "general",
+      "content_type": "deep-dive",
+      "cover_image": "",
       "vocab_count": 12,
       "parser_mode": "rule"
     },

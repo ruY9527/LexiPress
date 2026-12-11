@@ -1,0 +1,343 @@
+{
+  "id": "2026-12-10-mit-technology-review-the-ev-transition-is-coming-what-happens-to-gas-stations",
+  "url_hash": "edc02335add72530356b14ae29a4a78684586bddd98a563c4663923c5e666f0c",
+  "title": "The EV transition is coming. What happens to gas stations?",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Casey Crownhart",
+  "published_at": "2026-12-10",
+  "original_url": "https://www.technologyreview.com/2026/12/10/1152063/gas-stations-closing",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/AdobeStock_123354546.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-10-mit-technology-review-the-ev-transition-is-coming-what-happens-to-gas-stations/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/AdobeStock_123354546.jpg?resize=1200,600": "media/2026-12-10-mit-technology-review-the-ev-transition-is-coming-what-happens-to-gas-stations/cover.webp"
+  },
+  "tags": [
+    "Climate change and energy",
+    "APP",
+    "Summary",
+    "The spark"
+  ],
+  "primary_category": "environment",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 934,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-11T09:28:52+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Imagine a future where most drivers have switched to EVs and there are just a handful of gas-powered stragglers driving around your city. Those holdouts will still need to fuel up, but they certainly won’t need all the…",
+    "takeaways": [
+      "Imagine a future where most drivers have switched to EVs and there are just a handful of gas-powered stragglers driving…",
+      "But in cities across Alberta, you could essentially get rid of 94% of gas stations and still support drivers. “The mini…",
+      "This article is from The Spark, MIT Technology Review ’s weekly climate newsletter. To receive it in your inbox every W…"
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-10。",
+    "structure": "全文 17 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Imagine a future where most drivers have switched to EVs and there are just a handful of gas-powered stragglers driving around your city. Those holdouts will still need to fuel up, but they certainly won’t need all the gas stations we have in operation today.",
+      "zh": "想象一下，未来大多数司机都改用电动汽车，而只有少数汽油驱动的落后者在你的城市中行驶。这些坚持不懈的人仍然需要加油，但他们肯定不需要我们今天运营的所有加油站。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "As researchers found in a new study, we’ll probably be able to close a lot of these stations before drivers of gas cars are truly inconvenienced.",
+      "zh": "正如研究人员在一项新研究中发现的那样，在汽油车司机真正感到不便之前，我们可能能够关闭许多此类加油站。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "This future is still pretty far away, as only about 3% of cars currently on the roads forgo gas tanks, and EVs make up just 20% of new vehicle sales globally. But it’s worth considering how we might plan ahead as EV sales tick up, especially in early-adopting markets like China and Norway. And a look at our easy access to gas stations might also give us a window into why anxiety over EV range and charging is so tough to shake.",
+      "zh": "这一未来仍然相当遥远，因为目前上路的汽车中只有约 3% 放弃了油箱，而电动汽车仅占全球新车销量的 20%。但值得考虑的是，随着电动汽车销量的增加，我们如何提前计划，尤其是在中国和挪威等早期采用市场。看看我们交通便利的加油站也可能让我们了解为什么对电动汽车续航里程和充电的焦虑如此难以摆脱。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "I’ve thought a lot about how regulators and businesses can work together to build chargers to support the growing EV fleet. But I hadn’t given much consideration to the flip side of this: A whole lot of fueling infrastructure could become obsolete within decades. Some of these stations will surely be transformed to EV charging hubs—but as the energy transition rolls on, they won’t be pumping fuel anymore.",
+      "zh": "我思考了很多关于监管机构和企业如何合作构建充电器以支持不断增长的电动汽车车队的问题。但我并没有太多考虑到这一点的另一面：大量的燃料基础设施可能会在几十年内变得过时。其中一些充电站肯定会转变为电动汽车充电中心，但随着能源转型的推进，它们将不再提供燃料。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "To understand how drivers might experience the shrinking of our fuel network, researchers looked at real gas station locations and simulated city trips across Alberta, Canada. The results were published in a new study in Communications Earth & Environment .",
+      "zh": "为了了解驾驶员可能会如何体验燃料网络的萎缩，研究人员研究了加拿大艾伯塔省的真实加油站位置和模拟城市旅行。研究结果发表在《通讯·地球与环境》杂志的一项新研究中。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "The researchers found that closing our fueling network will come with its own unique challenges. “It’s not the case that it’s just the reversal of the EV story,” says Sara Hastings-Simon, an associate professor at the University of Calgary and one of the authors of the study.",
+      "zh": "研究人员发现，关闭我们的加油网络将带来其独特的挑战。该研究的作者之一、卡尔加里大学副教授萨拉·黑斯廷斯-西蒙 (Sara Hastings-Simon) 表示：“这并不是电动汽车故事的逆转。”",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "The researchers defined a “convenience distance”—essentially, how far out of the way a driver needs to travel to fill up the tank. If your normal route is six kilometers and the total journey with a fueling stop is seven kilometers, that’s a one-kilometer convenience distance.",
+      "zh": "研究人员定义了一个“便利距离”——本质上是指驾驶员需要行驶多远才能加满油箱。如果您的正常路线为 6 公里，加上加油站的总行程为 7 公里，那么便利距离为 1 公里。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "The researchers looked at the average convenience distance as they simulated removing gas stations. And it turns out that you can remove a pretty decent number of them before things start getting dicey for drivers. For most cities, the convenience distance grows pretty slowly until 70% to 80% of stations have been eliminated. After that, things get much more inconvenient, much more quickly.",
+      "zh": "研究人员在模拟拆除加油站时观察了平均便利距离。事实证明，在司机遇到危险之前，你可以删除相当多的它们。对于大多数城市来说，便利距离增长相当缓慢，直至 70% 至 80% 的车站被淘汰。在那之后，事情变得更加不方便，速度也更快。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "But in cities across Alberta, you could essentially get rid of 94% of gas stations and still support drivers. “The minimum network you actually need on the whole is actually quite small compared to how many gas stations you have,” Hastings-Simon says.",
+      "zh": "但在艾伯塔省的各个城市，您基本上可以取消 94% 的加油站，同时仍然为司机提供支持。 “与您拥有的加油站数量相比，您实际需要的最小网络总体来说实际上相当小，”黑斯廷斯-西蒙说。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "That’s not to say that you could close all those stations today without consequence—the lines would probably get pretty long with the number of gas-powered cars on the road today. This study was about the distance you’d need to travel, not the number of people those stations could serve.",
+      "zh": "这并不是说你今天可以关闭所有这些车站而不会产生任何后果——随着今天路上汽油动力汽车的数量，排队的队伍可能会很长。这项研究是关于你需要行驶的距离，而不是这些车站可以服务的人数。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "(It’s a little in the weeds, but for those interested: The researchers defined this minimum relative to what exists in the city today. The minimum network is one whose longest convenience distance isn’t more than 0.5 kilometers longer than the longest convenience distance in the old network. Basically, the worst-case scenario for how far you have to drive to get gas shouldn’t get longer, at least not by much.)",
+      "zh": "（这有点不成熟，但对于那些感兴趣的人来说：研究人员相对于当今城市中存在的情况定义了这个最小值。最小网络是指最长便利距离不比旧网络中最长便利距离长超过 0.5 公里。基本上，在最坏的情况下，你必须开车多远才能获得汽油不应该变得更长，至少不会太多。）",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "The bottom line here is that we have a lot of gas stations, and you can remove a lot of them and still allow drivers to fuel up without going too far out of their way.",
+      "zh": "最重要的是，我们有很多加油站，你可以拆除其中很多加油站，但仍然允许司机加油，而不必走得太远。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "There could be policy implications in these results, Hastings-Simon says. One takeaway is that it’ll be important to plan before cities hit that inflection point, when things get much worse for drivers quite quickly. By the way, one reason this sort of planning is crucial is that this late transition will largely affect people driving older cars, who on average have a lower income. So if there’s extra time and cost associated with filling up, it will likely affect those who can least afford it.",
+      "zh": "黑斯廷斯-西蒙表示，这些结果可能会产生政策影响。一个要点是，在城市达到拐点之前做好计划非常重要，因为司机的情况很快就会变得更糟。顺便说一句，这种规划至关重要的原因之一是，这种较晚的过渡将在很大程度上影响驾驶旧车的人，而他们的平均收入较低。因此，如果加油需要额外的时间和成本，那么很可能会影响那些最无力承担的人。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "One tidbit I found really fascinating: The researchers found that certain stations might be especially important to the network. The city of Spruce Grove is home to a population of 35,000 people and 37 gas stations (as of 2016). In their modeling, the researchers found that the city would need roughly seven gas stations in its minimum network. Every single minimum viable network they simulated featured four specific stations, so those might be targets to prioritize keeping open.",
+      "zh": "我发现一件事非常有趣：研究人员发现某些电台可能对网络特别重要。斯普鲁斯格罗夫市拥有 35,000 名人口和 37 个加油站（截至 2016 年）。在他们的模型中，研究人员发现该市的最小网络中大约需要七个加油站。他们模拟的每个最小可行网络都有四个特定的站点，因此这些站点可能是优先保持开放的目标。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "This is just the beginning of this sort of research, Hastings-Simon says. Future studies could consider where EV adoption rates are highest to get a better local picture in different places. And while she says these results are likely generalizable to other places around the world, there could be different results in different countries, or if studies included more rural areas.",
+      "zh": "黑斯廷斯-西蒙说，这只是此类研究的开始。未来的研究可以考虑电动汽车采用率最高的地方，以便更好地了解不同地方的当地情况。虽然她说这些结果可能适用于世界其他地方，但在不同的国家，或者如果研究包括更多的农村地区，可能会有不同的结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "These results also might say something about why there’s so much anxiety around EV range and charging, she adds. In many cities around the world, there are far more gas stations than strictly necessary, but we’ve grown used to their ubiquity. So even if a model would say that a certain level of EV charging infrastructure is sufficient to support all the battery-powered vehicles hitting the roads, it might not feel like it, because we’ve been spoiled by our gas station riches.",
+      "zh": "她补充说，这些结果也可能说明了为什么人们对电动汽车的续航里程和充电如此焦虑。在世界各地的许多城市，加油站的数量远远超出了严格必要的数量，但我们已经习惯了它们的无处不在。因此，即使一个模型说一定水平的电动汽车充电基础设施足以支持所有上路的电池驱动车辆，但它可能不会让人感觉如此，因为我们已经被加油站的财富宠坏了。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "This article is from The Spark, MIT Technology Review ’s weekly climate newsletter. To receive it in your inbox every Wednesday, sign up here .",
+      "zh": "本文来自《麻省理工科技评论》的每周气候通讯 The Spark。要每周三在您的收件箱中收到它，请在此处注册。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "gas-powered",
+      "surface": "gas-powered",
+      "context_en": "Imagine a future where most drivers have switched to EVs and there are just a handful of gas-powered stragglers driving around your city.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "由汽油发动机提供动力。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "stragglers",
+      "surface": "stragglers",
+      "context_en": "Imagine a future where most drivers have switched to EVs and there are just a handful of gas-powered stragglers driving around your city.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "掉队或偏离直接或正确路线的人，或偏离其所属公司的人。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "researchers",
+      "surface": "researchers",
+      "context_en": "As researchers found in a new study, we’ll probably be able to close a lot of these stations before drivers of gas cars are truly inconvenienced.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "inconvenienced",
+      "surface": "inconvenienced",
+      "context_en": "As researchers found in a new study, we’ll probably be able to close a lot of these stations before drivers of gas cars are truly inconvenienced.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "打扰；到不适",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "considering",
+      "surface": "considering",
+      "context_en": "But it’s worth considering how we might plan ahead as EV sales tick up, especially in early-adopting markets like China and Norway.",
+      "phonetic": "/kənˈsɪdəɹɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "要认真思考一下。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "especially",
+      "surface": "especially",
+      "context_en": "But it’s worth considering how we might plan ahead as EV sales tick up, especially in early-adopting markets like China and Norway.",
+      "phonetic": "/əˈspɛʃ(ə)li/",
+      "pos": "adv.",
+      "meaning_zh": "（方式）以特殊方式；特别。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "early-adopting",
+      "surface": "early-adopting",
+      "context_en": "But it’s worth considering how we might plan ahead as EV sales tick up, especially in early-adopting markets like China and Norway.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "早期采用",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "regulators",
+      "surface": "regulators",
+      "context_en": "I’ve thought a lot about how regulators and businesses can work together to build chargers to support the growing EV fleet.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "控制或限制某物的装置。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "businesses",
+      "surface": "businesses",
+      "context_en": "I’ve thought a lot about how regulators and businesses can work together to build chargers to support the growing EV fleet.",
+      "phonetic": "/ˈbɪz.nɪ.sɪz/",
+      "pos": "noun",
+      "meaning_zh": "特定的商业企业或机构。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "consideration",
+      "surface": "consideration",
+      "context_en": "But I hadn’t given much consideration to the flip side of this: A whole lot of fueling infrastructure could become obsolete within decades.",
+      "phonetic": "/kənˌsɪdəˈɹeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "考虑、考虑多个或特定因素的思维过程（以of为主要对应副词）。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "infrastructure",
+      "surface": "infrastructure",
+      "context_en": "But I hadn’t given much consideration to the flip side of this: A whole lot of fueling infrastructure could become obsolete within decades.",
+      "phonetic": "/ˈɪnfɹəˌstɹʌk(t)ʃɚ/",
+      "pos": "noun",
+      "meaning_zh": "（系统理论）特别是组织或系统的基础或基础。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "transformed",
+      "surface": "transformed",
+      "context_en": "Some of these stations will surely be transformed to EV charging hubs—but as the energy transition rolls on, they won’t be pumping fuel anymore.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "极大地改变…的外观或形式。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "As researchers found in a new study, we’ll probably be able to close a lot of these stations before drivers of gas cars are truly inconvenienced.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "正如研究人员在一项新研究中发现的那样，在汽油车司机真正感到不便之前，我们可能能够关闭许多此类加油站。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "This future is still pretty far away, as only about 3% of cars currently on the roads forgo gas tanks, and EVs make up just 20% of new vehicle sales globally.",
+      "structure": "并列/分句结构 · 共 31 词",
+      "zh": "这一未来仍然相当遥远，因为目前上路的汽车中只有约 3% 放弃了油箱，而电动汽车仅占全球新车销量的 20%。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "And a look at our easy access to gas stations might also give us a window into why anxiety over EV range and charging is so tough to shake.",
+      "structure": "简单句结构 · 共 29 词",
+      "zh": "看看我们交通便利的加油站也可能让我们了解为什么对电动汽车续航里程和充电的焦虑如此难以摆脱。"
+    },
+    {
+      "id": "s4",
+      "para_index": 3,
+      "en": "Some of these stations will surely be transformed to EV charging hubs—but as the energy transition rolls on, they won’t be pumping fuel anymore.",
+      "structure": "并列/分句结构 · 共 24 词",
+      "zh": "其中一些充电站肯定会转变为电动汽车充电中心，但随着能源转型的推进，它们将不再提供燃料。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

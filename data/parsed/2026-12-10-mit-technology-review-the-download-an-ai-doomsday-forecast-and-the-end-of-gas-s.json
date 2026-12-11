@@ -1,0 +1,454 @@
+{
+  "id": "2026-12-10-mit-technology-review-the-download-an-ai-doomsday-forecast-and-the-end-of-gas-s",
+  "url_hash": "ebb595907c8651287e89582c11884b6c51d0627421eba4a89b025fd69391cc47",
+  "title": "The Download: An AI doomsday forecast and the end of gas stations",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Thomas Macaulay",
+  "published_at": "2026-12-10",
+  "original_url": "https://www.technologyreview.com/2026/12/10/1152196/the-download-ai-2027-doomsday-forecast-gas-stations-evs",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/predictions1b.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-10-mit-technology-review-the-download-an-ai-doomsday-forecast-and-the-end-of-gas-s/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/predictions1b.jpg?resize=1200,600": "media/2026-12-10-mit-technology-review-the-download-an-ai-doomsday-forecast-and-the-end-of-gas-s/cover.webp"
+  },
+  "tags": [
+    "The download",
+    "AI"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 966,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-11T09:28:18+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "This is today’s edition of The Download , our weekday newsletter that provides a daily dose of what’s going on in the world of technology.",
+    "takeaways": [
+      "This is today’s edition of The Download , our weekday newsletter that provides a daily dose of what’s going on in the w…",
+      "3 Nvidia has cut Jensen Huang’s pay to $1 and warned of export fines Its latest financial filing reveals it faces furth…",
+      "+ This clever tool renders every solar eclipse, past or future, over any city on Earth. + Here’s a dazzling selection o…"
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-10。",
+    "structure": "全文 36 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "This is today’s edition of The Download , our weekday newsletter that provides a daily dose of what’s going on in the world of technology.",
+      "zh": "这是今天版本的《下载》，这是我们的工作日时事通讯，每天提供技术世界中正在发生的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "zh": "一份具有里程碑意义的报告预测人工智能将在 2030 年终结。我们检查了它是否步入正轨",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "In April 2025, the AI Futures Project released “AI 2027,” an influential report that attempted to predict, in extreme detail, exactly how AI might develop. Its lead author, a former OpenAI researcher, had previously anticipated the rise of chatbots and AI agents before ChatGPT even existed.",
+      "zh": "2025 年 4 月，人工智能未来项目发布了《人工智能 2027》，这是一份颇具影响力的报告，试图极其详细地预测人工智能到底会如何发展。其主要作者是前 OpenAI 研究员，在 ChatGPT 存在之前就已经预见到聊天机器人和人工智能代理的崛起。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "The report makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence ends all human life.",
+      "zh": "该报告对人工智能在编码、生物武器和机器人方面的能力做出了具体的预测，并以“选择你自己的冒险”风格结束，有两种场景可供选择：精心管理的乌托邦或失控的种族，其中错误的超级智能结束了所有人类的生命。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Find out what it got right, and what it got wrong .",
+      "zh": "找出什么是对的，什么是错的。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "The EV transition is coming. What happens to gas stations?",
+      "zh": "电动汽车转型即将到来。加油站会发生什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Imagine a future where most drivers have switched to EVs, and there are just a handful of gas-powered stragglers driving around your city. Those holdouts will still need to fuel up, but they certainly won’t need all the gas stations we have in operation today.",
+      "zh": "想象一下，未来大多数司机都改用电动汽车，而只有少数汽油驱动的落后者在你的城市中行驶。这些坚持不懈的人仍然需要加油，但他们肯定不需要我们今天运营的所有加油站。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "As researchers found in a new study, we’ll probably be able to close a lot of these stations before drivers of gas-powered cars are truly inconvenienced. In cities across Alberta, Canada, you could essentially get rid of 94% of gas stations. But closing our fueling network will come with its own unique challenges.",
+      "zh": "正如研究人员在一项新研究中发现的那样，在汽油动力汽车的司机真正感到不便之前，我们可能能够关闭许多此类加油站。在加拿大艾伯塔省的各个城市，您基本上可以取消 94% 的加油站。但关闭我们的加油网络将会带来其独特的挑战。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Here’s why it will take careful planning, and what it reveals about our anxiety over EV range .",
+      "zh": "这就是为什么需要仔细规划，以及它揭示了我们对电动汽车续航里程的焦虑。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "This story is from The Spark, our weekly climate tech newsletter. Sign up to receive it in your inbox every Wednesday.",
+      "zh": "这个故事来自我们的每周气候技术通讯《The Spark》。注册后每周三都会在您的收件箱中收到它。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "What’s working, what’s changing, what’s next in 2027?",
+      "zh": "什么在起作用，什么在变化，2027 年下一步是什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "What were the biggest storylines in AI and climate tech in 2026? And what should we expect in the year ahead? We’ll explore these questions at an exclusive MIT Technology Review Roundtables event today.",
+      "zh": "2026 年人工智能和气候技术领域最大的故事情节是什么？未来一年我们应该期待什么？我们将在今天的麻省理工学院技术评论圆桌会议独家活动中探讨这些问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Join executive editor Niall Firth in conversation with climate reporter Casey Crownhart and AI reporter Grace Huckins for the subscriber-only discussion.",
+      "zh": "与执行主编 Niall Firth 一起，与气候记者 Casey Crownhart 和 AI 记者 Grace Huckins 进行仅限订阅者的讨论。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Tune in live today at 5:30 p.m. GMT / 12:30 p.m. EST / 9:30 a.m. PST .",
+      "zh": "今天下午 5:30 准时收看直播格林尼治标准时间 / 中午 12:30美国东部时间/太平洋标准时间上午 9:30。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Want to join the conversation? Subscribe to MIT Technology Review for exclusive access to all our Roundtables.",
+      "zh": "想加入对话吗？订阅《麻省理工学院技术评论》，独家访问我们所有的圆桌会议。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "I’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.",
+      "zh": "我梳理了互联网，为您找到当今最有趣/最重要/最可怕/最迷人的技术故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "1 AI attacks have taken unemployment portals offline in seven US states At least 17 states were targeted. ( AP ) + The outages could prevent workers from filing for benefits. ( WP $) + A Chinese open-weight model can hack as well as Anthropic’s Mythos. ( Guardian ) + But AI cybersecurity threats can be incredibly simple. ( MIT Technology Review )",
+      "zh": "1 人工智能攻击已导致美国 7 个州的失业门户网站离线 至少 17 个州成为攻击目标。 ( 美联社 ) + 停电可能会阻止工人申请福利。 (WP $) + 中国的开放权重模型可以像 Anthropic 的神话一样破解。 （卫报）+ 但人工智能网络安全威胁可能非常简单。 （麻省理工科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "2 The US House has voted to ban Chinese cars The bill still faces an uncertain path through the Senate. ( CNBC ) + Critics say the ban would keep affordable EVs out. ( Reuters $) + Mercedes-Benz could be affected as a result of its Chinese shareholders. ( NYT $) + Can the US battery market untangle from China? ( MIT Technology Review )",
+      "zh": "2 美国众议院投票禁止中国汽车 该法案在参议院的通过仍面临不确定的道路。 (CNBC) + 批评者表示，该禁令将使经济实惠的电动汽车被排除在外。 （路透社$）+梅赛德斯-奔驰可能因其中国股东而受到影响。 (NYT $) + 美国电池市场能否摆脱中国的束缚？ （麻省理工科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "3 Nvidia has cut Jensen Huang’s pay to $1 and warned of export fines Its latest financial filing reveals it faces further risks ahead. ( NYT $) + Chinese firms are now trying to rent Nvidia chips in the US. ( WSJ $) + Megaspeed denied links to a man charged with chip smuggling. ( BBC )",
+      "zh": "3 英伟达已将黄仁勋的薪酬削减至 1 美元，并警告出口罚款。其最新的财务报告显示，该公司未来面临进一步的风险。 （纽约时报美元）+ 中国公司现在正尝试在美国租用 Nvidia 芯片。 (《华尔街日报》美元) + Megaspeed 否认与一名被控走私芯片的男子有联系。 （英国广播公司）",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "4 Italy and NASA will build the first home for humans on the Moon The project is part of plans for a permanent base by 2032. ( Guardian ) + What it would take to build a city on the Moon. ( MIT Technology Review )",
+      "zh": "4 意大利和 NASA 将在月球上为人类建造第一个家园 该项目是到 2032 年建立永久基地计划的一部分。（卫报）+ 在月球上建造一座城市需要什么。 （麻省理工科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "5 Elizabeth Warren wants jail time for AI bosses who cause harm She wants government inspectors embedded inside AI firms. ( Time ) + Warren also warned against allowing self-regulation. ( Guardian )",
+      "zh": "5 伊丽莎白·沃伦 (Elizabeth Warren) 希望对造成伤害的人工智能老板入狱 她希望政府检查员融入人工智能公司。 （《时代》杂志）+ 沃伦还警告不要允许自我监管。 （监护人）",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "6 Musk and Starlink fought South Africa’s 30% Black ownership rule They lobbied to enter the country without giving up equity. ( 404 Media )",
+      "zh": "6 马斯克和 Starlink 反对南非 30% 黑人所有权规定 他们游说在不放弃股权的情况下进入该国。 （404媒体）",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "7 Pediatricians in the US say some babies may need an extra measles shot The guidance comes amid declining childhood vaccination rates. ( WP $) + Moderna is avoiding the word “vaccine.” ( MIT Technology Review )",
+      "zh": "7 美国儿科医生表示，一些婴儿可能需要额外注射麻疹疫苗。该指导意见是在儿童疫苗接种率下降的情况下提出的。 (WP $) + Moderna 正在避免使用“疫苗”这个词。 （麻省理工科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "8 Scientists say evidence of climate change’s health risks has grown They chided the EPA for scrapping its endangerment ruling. ( Ars Technica )",
+      "zh": "8 科学家表示，气候变化对健康造成风险的证据越来越多，他们指责美国环保局废除了其危害裁决。 （Ars Technica）",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "9 China’s secretive spaceplane may be testing satellite deployment New images show a mystery component inside its cargo bay. ( Gizmodo )",
+      "zh": "9 中国的秘密航天飞机可能正在测试卫星部署 新图像显示其货舱内有一个神秘部件。 （小发明）",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "10 A new map reveals how “superbubbles” shape the Milky Way The cavities help form galactic structure and new stars. ( Nature )",
+      "zh": "10 一张新地图揭示了“超级气泡”如何塑造银河系 空腔有助于形成银河系结构和新恒星。 （ 自然 ）",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Quote of the day",
+      "zh": "当日报价",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "“A handful of Big Tech CEOs are walking around like gods and doing everything in their power to kill any attempt to rein them in.”",
+      "zh": "“少数大型科技公司的首席执行官像神一样四处走动，并竭尽全力阻止任何遏制他们的企图。”",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "—Senator Elizabeth Warren tells the Council on Foreign Relations why she’s pushing to regulate AI, The Boston Globe reports .",
+      "zh": "——据《波士顿环球报》报道，参议员伊丽莎白·沃伦 (Elizabeth Warren) 向外交关系委员会讲述了她为何推动人工智能监管。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Gavesh’s journey started, seemingly innocently, with a job ad on Facebook promising work he desperately needed. Instead, he found himself trafficked into a business commonly known as “pig butchering”—a form of fraud in which scammers form close relationships with targets online and extract money from them.",
+      "zh": "加维什的旅程看似无辜，始于 Facebook 上的一则招聘广告，承诺提供他迫切需要的工作。相反，他发现自己被贩卖到了一种通常被称为“宰猪”的行业——这是一种欺诈形式，诈骗者在网上与目标建立密切关系，并从他们身上榨取金钱。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "The Chinese crime syndicates behind the scams have netted billions of dollars, and they have used violence and coercion to force their workers to carry out the frauds from large compounds, several of which operate openly in the quasi-lawless borderlands of Myanmar.",
+      "zh": "这些诈骗背后的中国犯罪集团已净赚数十亿美元，他们使用暴力和胁迫手段迫使工人在大型场所实施诈骗，其中一些场所在缅甸几乎无法无天的边境地区公开运营。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Read our story about these scam syndicates and how they could be broken up .",
+      "zh": "请阅读我们关于这些诈骗集团以及如何瓦解它们的故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "—Peter Guest & Emily Fishbein",
+      "zh": "——彼得·盖斯特和艾米丽·菲什拜因",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "We can still have nice things",
+      "zh": "我们仍然可以拥有美好的事物",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "A place for comfort, fun, and distraction to brighten up your day. (Got any ideas? Drop me a line .)",
+      "zh": "一个舒适、有趣、分散注意力的地方，让您的一天充满活力。 （有什么想法吗？给我留言。）",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "+ This clever tool renders every solar eclipse, past or future, over any city on Earth. + Here’s a dazzling selection of the 25 most influential fashion photographs of the past century. + From Sinatra to SZA and Appalachian folk to Detroit funk, The Atlantic has distilled the story of America into 50 songs . + The mountain karts of Sölden, Austria, are wildly fast, a little dangerous, and the closest thing yet to real-life Mario Kart .",
+      "zh": "+ 这个聪明的工具可以渲染地球上任何城市上空的每一次日食，无论过去还是未来。 + 以下精选了上个世纪 25 张最具影响力的时尚照片。 + 从 Sinatra 到 SZA，从阿巴拉契亚民谣到底特律放克，《大西洋月刊》将美国的故事提炼成 50 首歌曲。 + 奥地利索尔登的山地卡丁车速度极快，但有点危险，是迄今为止最接近现实生活中的马里奥卡丁车的东西。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "newsletter",
+      "surface": "newsletter",
+      "context_en": "This is today’s edition of The Download , our weekday newsletter that provides a daily dose of what’s going on in the world of technology.",
+      "phonetic": "/ˈnjuːzˌlɛtə/",
+      "pos": "noun",
+      "meaning_zh": "定期发送的出版物，包含当前事件等，通常针对特定主题或面向有限的受众。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "This is today’s edition of The Download , our weekday newsletter that provides a daily dose of what’s going on in the world of technology.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v3",
+      "term": "influential",
+      "surface": "influential",
+      "context_en": "In April 2025, the AI Futures Project released “AI 2027,” an influential report that attempted to predict, in extreme detail, exactly how AI might develop.",
+      "phonetic": "/ɪnfluˈɛnʃəl/",
+      "pos": "adj.",
+      "meaning_zh": "一个有影响力的人",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "researcher",
+      "surface": "researcher",
+      "context_en": "Its lead author, a former OpenAI researcher, had previously anticipated the rise of chatbots and AI agents before ChatGPT even existed.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "previously",
+      "surface": "previously",
+      "context_en": "Its lead author, a former OpenAI researcher, had previously anticipated the rise of chatbots and AI agents before ChatGPT even existed.",
+      "phonetic": "/ˈpɹiːvi.əsli/",
+      "pos": "adv.",
+      "meaning_zh": "（使用现在时结构）第一；事先，提前。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "anticipated",
+      "surface": "anticipated",
+      "context_en": "Its lead author, a former OpenAI researcher, had previously anticipated the rise of chatbots and AI agents before ChatGPT even existed.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "在（某人）之前采取行动，尤指阻止某项行动。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "考研"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "predictions",
+      "surface": "predictions",
+      "context_en": "The report makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence ends all human life.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "【英】A statement of what will happen in the future.（机翻暂不可用）",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "capabilities",
+      "surface": "capabilities",
+      "context_en": "The report makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence ends all human life.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "【英】The power or ability to generate an outcome（机翻暂不可用）",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "CET-6"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "bioweapons",
+      "surface": "bioweapons",
+      "context_en": "The report makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence ends all human life.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "【英】Any weapon designed to be used in biological warfare（机翻暂不可用）",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "uncontrolled",
+      "surface": "uncontrolled",
+      "context_en": "The report makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence ends all human life.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "【英】Not controlled; not under control.（机翻暂不可用）",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "misaligned",
+      "surface": "misaligned",
+      "context_en": "The report makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence ends all human life.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "【英】To align incorrectly（机翻暂不可用）",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "superintelligence",
+      "surface": "superintelligence",
+      "context_en": "The report makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence ends all human life.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "超级智能",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "This is today’s edition of The Download , our weekday newsletter that provides a daily dose of what’s going on in the world of technology.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 25 词",
+      "zh": "这是今天版本的《下载》，这是我们的工作日时事通讯，每天提供技术世界中正在发生的事情。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "The report makes specific predictions about AI capabilities in coding, bioweapons, and robotics and ends, “choose your own adventure” style, with a choice between two scenarios: a carefully managed utopia or an uncontrolled race in which a misaligned superintelligence ends all human life.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 43 词",
+      "zh": "该报告对人工智能在编码、生物武器和机器人方面的能力做出了具体的预测，并以“选择你自己的冒险”风格结束，有两种场景可供选择：精心管理的乌托邦或失控的种族，其中错误的超级智能结束了所有人类的生命。"
+    },
+    {
+      "id": "s3",
+      "para_index": 7,
+      "en": "As researchers found in a new study, we’ll probably be able to close a lot of these stations before drivers of gas-powered cars are truly inconvenienced.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "正如研究人员在一项新研究中发现的那样，在汽油动力汽车的司机真正感到不便之前，我们可能能够关闭许多此类加油站。"
+    },
+    {
+      "id": "s4",
+      "para_index": 19,
+      "en": "4 Italy and NASA will build the first home for humans on the Moon The project is part of plans for a permanent base by 2032.",
+      "structure": "简单句结构 · 共 26 词",
+      "zh": "4 意大利和 NASA 将在月球上建造人类第一个家园 该项目是到 2032 年建立永久基地计划的一部分。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
