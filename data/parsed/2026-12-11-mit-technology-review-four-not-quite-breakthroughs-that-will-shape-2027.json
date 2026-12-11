@@ -1,0 +1,400 @@
+{
+  "id": "2026-12-11-mit-technology-review-four-not-quite-breakthroughs-that-will-shape-2027",
+  "url_hash": "27f3583bc2ea7d75073d9f3d8adf8c5be2fe44b601112212025842e9daab927f",
+  "title": "Four not-quite-breakthroughs that will shape 2027",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Amy Nordrum",
+  "published_at": "2026-12-11",
+  "original_url": "https://www.technologyreview.com/2026/12/11/1152143/2027-breakthroughs-organ-preservation-tech",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/missed2a.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-11-mit-technology-review-four-not-quite-breakthroughs-that-will-shape-2027/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/missed2a.jpg?resize=1200,600": "media/2026-12-11-mit-technology-review-four-not-quite-breakthroughs-that-will-shape-2027/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/2-kidneys.png?w=840": "media/2026-12-11-mit-technology-review-four-not-quite-breakthroughs-that-will-shape-2027/img_b11aa7f8.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/2-starfield-space.png?w=840": "media/2026-12-11-mit-technology-review-four-not-quite-breakthroughs-that-will-shape-2027/img_7f417ea1.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/2-flip-phone.png?w=651": "media/2026-12-11-mit-technology-review-four-not-quite-breakthroughs-that-will-shape-2027/img_894d850d.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/2-drone.png?w=840": "media/2026-12-11-mit-technology-review-four-not-quite-breakthroughs-that-will-shape-2027/img_39e3c901.webp"
+  },
+  "tags": [
+    "Culture",
+    "APP",
+    "Tr10 2027"
+  ],
+  "primary_category": "culture-ideas",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 939,
+  "read_time_min": 5,
+  "score": 9.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-11T13:00:43+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Every year, our newsroom produces a list of 10 Breakthrough Technologies. It’s one of our favorite projects, and one we put a lot of thought into. We hope it helps our audience know which advances are really worth your…",
+    "takeaways": [
+      "Every year, our newsroom produces a list of 10 Breakthrough Technologies. It’s one of our favorite projects, and one we…",
+      "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/2-flip-phone.png?w=651)",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-11。",
+    "structure": "全文 24 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Every year, our newsroom produces a list of 10 Breakthrough Technologies. It’s one of our favorite projects, and one we put a lot of thought into. We hope it helps our audience know which advances are really worth your attention.",
+      "zh": "每年，我们的新闻编辑室都会列出 10 项突破性技术。这是我们最喜欢的项目之一，也是我们投入很多思考的项目。我们希望它可以帮助我们的观众了解哪些进展真正值得您关注。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "This is not that list. Rest assured, the 2027 edition of 10 Breakthrough Technologies will be here soon—on January 12, to be precise. (It’ll be worth the wait!) In the meantime, we wanted to share a few of the technologies that MIT Technology Review’s editors were excited about but that were just edged out of the running.",
+      "zh": "这不是那个列表。请放心，2027 年版的 10 项突破性技术很快就会发布——准确地说是 1 月 12 日。 （等待是值得的！）与此同时，我们想分享一些《麻省理工学院技术评论》的编辑们感到兴奋但刚刚被淘汰的技术。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Why? Well, we consider many dozens of technologies each year in a months-long process. There are plenty of interesting advances that we can’t include in the final lineup but believe are still poised to make an impact. By sharing our rationale for why we passed on certain candidates, we hope to provide a glimpse into what we think makes a true breakthrough.",
+      "zh": "为什么？嗯，我们每年都会在长达数月的过程中考虑数十种技术。有很多有趣的进步我们无法包含在最终的阵容中，但相信仍然会产生影响。通过分享我们放弃某些候选人的理由，我们希望能让大家了解我们认为真正的突破是什么。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "With that in mind, here are four technologies that we’ll be watching closely in the months to come.",
+      "zh": "考虑到这一点，我们将在未来几个月密切关注以下四种技术。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/2-kidneys.png?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "In recent months, researchers have announced a series of incredible results from experiments that aim to find better ways to preserve organs outside the human body. One team showed that pig kidneys can be supercooled and stored for more than a year. In another case, a human liver was kept alive outside a donor’s body for seven weeks by a perfusion device that pumped blood and nutrients through it.",
+      "zh": "近几个月来，研究人员宣布了一系列令人难以置信的实验结果，旨在寻找更好的方法来保存人体外的器官。一个团队表明，猪肾可以过冷并保存一年以上。在另一个案例中，人类肝脏通过灌注装置在捐献者体外存活七周，通过它泵送血液和营养物质。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "This work could someday help make more organs available for people who require a transplant. Thousands of donated organs go unused each year in the US, and sometimes it’s because the organ expires before it can be matched with a recipient.",
+      "zh": "这项工作有一天可能有助于为需要移植的人提供更多的器官。在美国，每年有数千个捐赠的器官闲置，有时是因为器官在与接受者匹配之前就过期了。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "But it’s early days—in the case of cryopreservation, we need to make the jump to human organs and show that those preserved organs will work after being transplanted to a recipient. And while perfusion has already extended the survival time of human organs outside the body, researchers are just starting to test how far this technology can take us. We’d like to see more results before we deem these sorts of techniques a breakthrough.",
+      "zh": "但现在还处于早期阶段——就冷冻保存而言，我们需要跳转到人体器官，并证明这些保存的器官在移植到受体后仍能发挥作用。虽然灌注已经延长了人体器官在体外的存活时间，但研究人员才刚刚开始测试这项技术能带我们走多远。在我们认为此类技术是突破之前，我们希望看到更多结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/2-starfield-space.png?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "A new space telescope called Plato, scheduled to launch in April, aims to expand the ongoing search for planets beyond the solar system. Plato has 26 cameras on board, 24 of which are grouped together and placed at different angles to make up the largest combined digital camera ever to operate in space. Led by the European Space Agency, Plato will focus on finding rocky planets whose orbits around nearby stars could be conducive to harboring life (as we know it, anyway).",
+      "zh": "一架名为柏拉图的新太空望远镜计划于四月发射，旨在扩大对太阳系以外行星的持续搜索。 Plato 船上有 26 个相机，其中 24 个组合在一起并以不同角度放置，构成了有史以来在太空运行的最大的组合数码相机。在欧洲航天局的领导下，柏拉图将专注于寻找围绕附近恒星运行的岩石行星，这些行星可能有利于孕育生命（无论如何，正如我们所知）。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Finding more Earth-like exoplanets could help astrobiologists better understand what conditions may lead to extraterrestrial life. So why didn’t Plato make our breakthrough list?",
+      "zh": "寻找更多类地系外行星可以帮助天体生物学家更好地了解什么条件可能会导致外星生命的存在。那么为什么柏拉图没有进入我们的突破性名单呢？",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "While the telescope’s tech is certainly impressive, the spacecraft is one of many that have contributed to the decades-long search for and study of exoplanets, including ESA’s Gaia spacecraft and NASA’s James Webb Space Telescope (which made our 2023 Breakthroughs list). We see Plato as an evolution of these important efforts rather than a radical new approach—unless by some chance it turns up evidence that we’re not alone in the universe.",
+      "zh": "虽然该望远镜的技术确实令人印象深刻，但该航天器是为长达数十年的系外行星搜索和研究做出贡献的众多航天器之一，其中包括欧空局的盖亚航天器和美国宇航局的詹姆斯·韦伯太空望远镜（它进入了我们的 2023 年突破名单）。我们将柏拉图视为这些重要努力的演变，而不是一种激进的新方法——除非它有机会证明我们在宇宙中并不孤单。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/2-flip-phone.png?w=651)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Many people are getting sick of spending so much time on their smartphones or want to curb their addiction to social media. To do that, they’re intentionally making their smartphones less convenient and, well, smart.",
+      "zh": "许多人已经厌倦了在智能手机上花费太多时间，或者想要抑制对社交媒体的沉迷。为此，他们故意降低智能手机的便利性和智能性。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Some are using products like Brick or built-in app timers to limit their screen time and block themselves from their own devices. Others are banishing their smartphones to a dedicated spot in their homes (in the kitchen or living room, usually). And instead of handing their children smartphones, some parents are buying them Tin Can phones, which operate on Wi-Fi but work like a landline. Their killer feature is that they have no screens.",
+      "zh": "有些人使用 Brick 或内置应用程序计时器等产品来限制他们的屏幕时间并阻止自己使用自己的设备。其他人则将智能手机放在家中的专用位置（通常在厨房或客厅）。一些家长不再给孩子智能手机，而是给他们买 Tin Can 手机，这种手机通过 Wi-Fi 运行，但工作方式就像固定电话一样。他们的杀手锏是没有屏幕。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "This is a notable shift, in our view, and certainly says something about the cultural moment we’re in. But it’s more of a trend than a technological breakthrough. In fact, you might even say it’s a rejection of one.",
+      "zh": "在我们看来，这是一个显着的转变，当然也反映了我们所处的文化时刻。但这更多的是一种趋势，而不是技术突破。事实上，你甚至可能会说这是对一个人的拒绝。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/2-drone.png?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "“Loyal wingmen”",
+      "zh": "“忠诚的僚机”",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Imagine a fighter pilot during battle, twisting and turning to avoid enemy fire and shooting back at the adversary. Now picture a drone flying alongside it, performing the same maneuvers as the lead plane and identical to it in every way. Except there’s no pilot on board that second aircraft—it’s flying autonomously.",
+      "zh": "想象一下，一名战斗机飞行员在战斗中，扭转身子以避免敌人的火力并向对手开火。现在想象一架无人机在它旁边飞行，执行与主机相同的动作，并且在各个方面都与它相同。除了第二架飞机上没有飞行员之外，它是自动飞行的。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "The US Air Force is looking to realize this vision, which relies on what are known as collaborative combat aircraft or “loyal wingmen.” It has awarded contracts to Anduril and General Atomics to begin manufacturing semiautonomous versions. Both companies have already flight-tested prototypes, and a fleet could arrive by the end of the decade.",
+      "zh": "美国空军正在寻求实现这一愿景，这依赖于所谓的协作战斗机或“忠诚僚机”。它已向 Anduril 和通用原子公司授予合同，开始制造半自主版本。两家公司都已经对原型机进行了飞行测试，一支机队可能会在本世纪末抵达。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "These new aircraft are a striking example of how militaries are pushing for more automation, both to shield their own soldiers from harm and to inflict more damage on enemies. But there are a host of challenges involved in moving these vehicles to the production phase. Chief among them is that pilots will have to trust the technology enough to willingly fly alongside the drones in life-or-death situations. We’re curious to see how that goes.",
+      "zh": "这些新飞机是军队如何推动更多自动化的一个引人注目的例子，既可以保护自己的士兵免受伤害，又可以对敌人造成更多伤害。但将这些车辆转入生产阶段存在许多挑战。其中最主要的是，飞行员必须足够信任这项技术，才能在生死攸关的情况下愿意与无人机一起飞行。我们很想知道事情进展如何。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Decoding how animals communicate could reveal the inner lives of other species—and give humans a window onto how they see the world.",
+      "zh": "解码动物如何交流可以揭示其他物种的内心生活，并为人类提供一扇了解他们如何看待世界的窗口。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "breakthrough",
+      "surface": "Breakthrough",
+      "context_en": "Every year, our newsroom produces a list of 10 Breakthrough Technologies.",
+      "phonetic": "/ˈbɹeɪkθɹuː/",
+      "pos": "noun",
+      "meaning_zh": "突破并越过敌军防线。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "technologies",
+      "surface": "Technologies",
+      "context_en": "Every year, our newsroom produces a list of 10 Breakthrough Technologies.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v3",
+      "term": "technology",
+      "surface": "Technologies",
+      "context_en": "Rest assured, the 2027 edition of 10 Breakthrough Technologies will be here soon—on January 12, to be precise.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "months-long",
+      "surface": "months-long",
+      "context_en": "Well, we consider many dozens of technologies each year in a months-long process.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "长达数月的",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "interesting",
+      "surface": "interesting",
+      "context_en": "There are plenty of interesting advances that we can’t include in the final lineup but believe are still poised to make an impact.",
+      "phonetic": "/ˈɪnt(ə)ɹɛstɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "吸引……的注意力；唤醒兴趣；代表某人或某事激发情感或激情。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "candidates",
+      "surface": "candidates",
+      "context_en": "By sharing our rationale for why we passed on certain candidates, we hope to provide a glimpse into what we think makes a true breakthrough.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "参加选举的人。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "technologyreview",
+      "surface": "technologyreview",
+      "context_en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/2-kidneys.png?w=840)",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "技术评论",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "wp-content",
+      "surface": "wp-content",
+      "context_en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/2-kidneys.png?w=840)",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "wp 内容",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "researchers",
+      "surface": "researchers",
+      "context_en": "In recent months, researchers have announced a series of incredible results from experiments that aim to find better ways to preserve organs outside the human body.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "incredible",
+      "surface": "incredible",
+      "context_en": "In recent months, researchers have announced a series of incredible results from experiments that aim to find better ways to preserve organs outside the human body.",
+      "phonetic": "/ɪŋˈkɹɛdɪbəl/",
+      "pos": "adj.",
+      "meaning_zh": "太难以置信，不可信；难以置信；难以置信。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "GRE"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "experiments",
+      "surface": "experiments",
+      "context_en": "In recent months, researchers have announced a series of incredible results from experiments that aim to find better ways to preserve organs outside the human body.",
+      "phonetic": "/ɪkˈspɛɹ.ɪ.mənts/",
+      "pos": "noun",
+      "meaning_zh": "在受控条件下进行的测试，旨在证明已知的事实、检验假设的有效性或确定以前未尝试过的事物的功效。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "supercooled",
+      "surface": "supercooled",
+      "context_en": "One team showed that pig kidneys can be supercooled and stored for more than a year.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "将材料冷却到其转变温度以下而不发生转变",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "(It’ll be worth the wait!) In the meantime, we wanted to share a few of the technologies that MIT Technology Review’s editors were excited about but that were just edged out of the running.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 34 词",
+      "zh": "（等待是值得的！）与此同时，我们想分享一些《麻省理工学院技术评论》的编辑们感到兴奋但刚刚被淘汰的技术。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "By sharing our rationale for why we passed on certain candidates, we hope to provide a glimpse into what we think makes a true breakthrough.",
+      "structure": "并列/分句结构 · 共 25 词",
+      "zh": "通过分享我们放弃某些候选人的理由，我们希望能让大家了解我们认为真正的突破是什么。"
+    },
+    {
+      "id": "s3",
+      "para_index": 5,
+      "en": "In recent months, researchers have announced a series of incredible results from experiments that aim to find better ways to preserve organs outside the human body.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 26 词",
+      "zh": "近几个月来，研究人员宣布了一系列令人难以置信的实验结果，旨在寻找更好的方法来保存人体外的器官。"
+    },
+    {
+      "id": "s4",
+      "para_index": 5,
+      "en": "In another case, a human liver was kept alive outside a donor’s body for seven weeks by a perfusion device that pumped blood and nutrients through it.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 27 词",
+      "zh": "在另一个案例中，人类肝脏通过灌注装置在捐献者体外存活七周，通过它泵送血液和营养物质。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

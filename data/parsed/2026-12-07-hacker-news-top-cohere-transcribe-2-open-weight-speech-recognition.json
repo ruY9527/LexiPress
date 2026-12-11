@@ -1,0 +1,807 @@
+{
+  "id": "2026-12-07-hacker-news-top-cohere-transcribe-2-open-weight-speech-recognition",
+  "url_hash": "e0e03f2247270836d6e83ecdd1ffe8fd4262c6bc1d07c3291159b3e74de0eed0",
+  "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "handfuloflight",
+  "published_at": "2026-12-07",
+  "original_url": "https://cohere.com/blog/transcribe-2",
+  "cover_image": "https://cdn.sanity.io/images/rjtqmwfu/web3-prod/37b39b4dbc602a7cf4db2d5034439fec63629787-3840x2160.png?rect=0,72,3840,2016&w=1200&h=630&q=80&fit=crop&auto=format",
+  "local_cover": "",
+  "local_media": {},
+  "tags": [
+    "General",
+    "Long Read"
+  ],
+  "primary_category": "engineering",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2281,
+  "read_time_min": 12,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-11T13:01:52+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "The next frontier in automatic speech recognition (ASR) is accuracy in real-world conditions — where people speak across languages, accents and variable acoustic environments.",
+    "takeaways": [
+      "The next frontier in automatic speech recognition (ASR) is accuracy in real-world conditions — where people speak acros…",
+      "Transcribe 2 takes the top spot on the Far-Field ASR Leaderboard, which evaluates speech recognition on audio captured…",
+      "Julian Mack, Ekagra Ranjan, Shaun Cassini, Bharat Venkitesh, Dhruti Joshi, Lawrence Rogers, Timothy Ang, Pierre Richemo…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-07。",
+    "structure": "全文 96 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "The next frontier in automatic speech recognition (ASR) is accuracy in real-world conditions — where people speak across languages, accents and variable acoustic environments.",
+      "zh": "自动语音识别 (ASR) 的下一个前沿是现实世界条件下的准确性——人们在不同语言、口音和多变的声学环境中说话。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Today, we’re releasing Cohere Transcribe 2 and Transcribe 2 Nano, two open-weight models that set a new standard for transcription accuracy and efficiency.",
+      "zh": "今天，我们发布了 Cohere Transcribe 2 和 Transcribe 2 Nano，这两个开放权重模型为转录准确性和效率设立了新标准。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "- Transcribe 2 achieves the lowest word error rate (WER) of any open model across English and multilingual benchmarks, including evaluations of far-field audio, long-form transcription, accented English and code-switching. It also delivers best-in-class word-level timestamp accuracy.",
+      "zh": "- Transcribe 2 在英语和多语言基准测试中实现了所有开放模型中最低的单词错误率 (WER)，包括远场音频、长格式转录、重音英语和语码转换的评估。它还提供一流的字级时间戳精度。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "- Transcribe 2 Nano matches the accuracy of the original Transcribe at just a quarter of its size, frequently matching or outperforming leading proprietary APIs.",
+      "zh": "- Transcribe 2 Nano 的准确性仅相当于原始 Transcribe 的四分之一，经常匹配或优于领先的专有 API。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Both models deliver significant throughput improvements and introduce several features requested by our community and enterprise partners: best-in-class word-level timestamps, automatic language detection and configurable verbatim and clean transcription modes.",
+      "zh": "这两种模型都提供了显着的吞吐量改进，并引入了我们的社区和企业合作伙伴要求的多项功能：一流的字级时间戳、自动语言检测以及可配置的逐字和干净转录模式。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Both models are released under Apache 2.0, with the flexibility to run them on-device, in your own cloud environment or through Cohere Model Vault.",
+      "zh": "这两个模型均在 Apache 2.0 下发布，可以灵活地在设备上、您自己的云环境中或通过 Cohere Model Vault 运行它们。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Try Transcribe 2 on your own audio in our Hugging Face Space or download the weights to run it yourself.",
+      "zh": "在我们的 Hugging Face Space 中尝试在您自己的音频上使用 Transcribe 2 或下载权重自行运行。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "| Model ID | cohere-transcribe-2.0 cohere-transcribe-2.0-nano |",
+      "zh": "|型号 ID | cohere-transcribe-2.0 cohere-transcribe-2.0-nano | cohere-transcribe-2.0 cohere-transcribe-2.0-nano | cohere-transcribe-2.0 cohere-transcribe-2.0-nano",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "| Model size | 2B (Transcribe 2) 450M (Transcribe 2 Nano) |",
+      "zh": "|型号尺寸| 2B（转录2）450M（转录2纳米）|",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "| Model architecture | conformer-based encoder-decoder. New FastConformer variant (+RoPE, RMSNorm, SwiGLU) with GQA decoder |",
+      "zh": "|模型架构|基于构象异构体的编码器-解码器。带有 GQA 解码器的新 FastConformer 变体（+RoPE、RMSNorm、SwiGLU）|",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "| Input | audio waveform → log-Mel spectrogram |",
+      "zh": "|输入 |音频波形 → log-Mel 频谱图 |",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "| Output | transcribed text; timestamps |",
+      "zh": "|输出|转录文本；时间戳|",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "| Training objective | supervised cross-entropy on output tokens; Bayes Risk CTC for timestamp prediction; trained from scratch |",
+      "zh": "|培训目标|输出标记的监督交叉熵；用于时间戳预测的贝叶斯风险 CTC；从头开始训练|",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "| Languages | trained on 14 languages: |",
+      "zh": "|语言 |受过 14 种语言培训： |",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "| Automatic language detection | Supported |",
+      "zh": "|自动语言检测 |支持 |",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "| Verbatim / Clean mode | Supported |",
+      "zh": "|逐字/清洁模式|支持 |",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Transcribe 2 is now the highest-ranked open-weight model on the Hugging Face Open ASR Leaderboard, across both English and multilingual evaluation tracks. On the seven public English datasets, Transcribe 2 achieves a WER of 4.39% — a 1.87 percentage point reduction from the original Cohere Transcribe (03-2026) and 3.45 percentage points from open-source heavyweights like OpenAI Whisper large-v3. Across six European languages, it achieves a WER of 2.55%, even edging out MAI-Transcribe-2.",
+      "zh": "Transcribe 2 现在是 Hugging Face Open ASR 排行榜上排名最高的开放权重模型，涵盖英语和多语言评估轨道。在七个公共英语数据集上，Transcribe 2 的 WER 为 4.39%，比原始 Cohere Transcribe (03-2026) 降低了 1.87 个百分点，比 OpenAI Whisper large-v3 等开源重量级产品降低了 3.45 个百分点。在六种欧洲语言中，它的 WER 为 2.55%，甚至超过了 MAI-Transcribe-2。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Transcribe 2 Nano also manages to outperform commercial APIs including ElevenLabs Scribe v3 and Mistral Voxtral Mini Transcribe 3 on English, with a WER of 5.22%.",
+      "zh": "Transcribe 2 Nano 在英语方面的表现也优于商业 API，包括 ElevenLabs Scribe v3 和 Mistral Voxtral Mini Transcribe 3，WER 为 5.22%。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/ed2f75b4818e78c8666de2efb078d3a993831560-3140x1804.png?auto=format&fit=max&q=80&w=800)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "“Transcribe 2 is a huge leap forward in transcription. The jump in capability, accuracy, and speed makes this one of the most impressive model releases I’ve seen.”",
+      "zh": "“Transcribe 2 是转录领域的一次巨大飞跃。功能、准确性和速度的飞跃使其成为我见过的最令人印象深刻的模型版本之一。”",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "— Neil Chudleigh, Founder, Superwhisper",
+      "zh": "— Neil Chudleigh，Superwhisper 创始人",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "| Model | Av. | PT | IT | NL | ES | DE | FR |",
+      "zh": "|型号| AV。 | PT |信息技术 |荷兰 |英语 |德国 |法国 |",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "| Mistral Voxtral Mini Transcribe 3 | 2.61 | 2.71 | 2.99 | 3.16 | 1.83 | 1.88 | 3.10 |",
+      "zh": "| Mistral Voxtral 迷你转录 3 | 2.61 | 2.61 2.71 | 2.71 2.99 | 2.99 3.16 | 3.16 1.83 | 1.83 1.88 | 1.88 3.10 | 3.10",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "| Alibaba Qwen3-ASR-1.7B | 4.98 | 4.67 | 5.77 | 6.88 | 3.21 | 4.04 | 5.34 |",
+      "zh": "|阿里巴巴Qwen3-ASR-1.7B | 4.98 | 4.98 4.67 | 4.67 5.77 | 5.77 6.88 | 3.21 | 3.21 4.04 | 4.04 5.34 | 5.34",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Figure 2. Multilingual transcription accuracy. Hugging Face Open ASR Leaderboard for six European languages. Word error rate (%), lower is better.",
+      "zh": "图 2. 多语言转录准确性。 Hugging Face 打开六种欧洲语言的 ASR 排行榜。错误率（%），越低越好。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "On FLEURS, Transcribe 2 averages 2.99% WER across 14 languages — more than 40% lower than both OpenAI Whisper large-v3 and NVIDIA Nemotron 3.5 Transcribe, and within just 0.3 percentage points of Microsoft MAI-Transcribe-2 and ElevenLabs Scribe v3.",
+      "zh": "在 FLEURS 上，Transcribe 2 在 14 种语言中的平均 WER 为 2.99%，比 OpenAI Whisper large-v3 和 NVIDIA Nemotron 3.5 Transcribe 低 40% 以上，仅比 Microsoft MAI-Transcribe-2 和 ElevenLabs Scribe v3 低 0.3 个百分点。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "For Arabic — one of the hardest languages to transcribe because of its many regional dialects — Transcribe 2 and Nano score 19.96% and 22.29% respectively on the Open Universal Arabic ASR Leaderboard, each surpassing Cohere Transcribe Arabic, which led the leaderboard when it launched in July. For Arabic-language users, this means you no longer need a dedicated model for premium performance.",
+      "zh": "对于阿拉伯语（因其多种方言而成为最难转录的语言之一），Transcribe 2 和 Nano 在开放通用阿拉伯语 ASR 排行榜上分别得分 19.96% 和 22.29%，均超过了 7 月份推出时领先排行榜的 Cohere Transcribe 阿拉伯语。对于阿拉伯语用户，这意味着您不再需要专用模型来获得卓越性能。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/7c8bdc9e7089dc0a3754c51c98b37228c4941ad2-3140x1684.png?auto=format&fit=max&q=80&w=800)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/60ee6ee9401d0af1e8ffa35f8460aea24add4fc0-3140x1684.png?auto=format&fit=max&q=80&w=800)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "“Transcribe 2 delivers impressive accuracy across the diversity of Arabic speech, from Saudi dialects to Modern Standard Arabic... Its robustness makes it a compelling foundation for Arabic speech applications. We’re excited to build our next diacritization model on it.”",
+      "zh": "“Transcribe 2 在阿拉伯语语音的多样性（从沙特方言到现代标准阿拉伯语）中提供了令人印象深刻的准确性......它的稳健性使其成为阿拉伯语语音应用程序令人信服的基础。我们很高兴能够在其上构建下一个变音模型。”",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Omar Najar, Founder, NAMAA (Network for Advancing Modern Arabic NLP & AI)",
+      "zh": "Omar Najar，NAMAA（推进现代阿拉伯语 NLP 和人工智能网络）创始人",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "“No other open-weights model in our benchmark transcribes German, French, Spanish, Italian, Portuguese and Dutch as accurately as Transcribe 2. That’s why TypeWhisper now recommends it for local dictation in those languages.”",
+      "zh": "“在我们的基准测试中，没有其他开放权重模型能够像 Transcribe 2 那样准确地转录德语、法语、西班牙语、意大利语、葡萄牙语和荷兰语。这就是为什么 TypeWhisper 现在推荐它用于这些语言的本地听写。”",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Marco Hillger, Founder, TypeWhisper",
+      "zh": "Marco Hillger，TypeWhisper 创始人",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "“Cohere Transcribe 2 is the most accurate open model we've ever tested. On real voice memos in 10 languages, it made about a third of the mistakes of other open models, and it comes very close to the best closed ones.”",
+      "zh": "“Cohere Transcribe 2 是我们测试过的最准确的开放模型。在 10 种语言的真实语音备忘录中，它犯的错误大约是其他开放模型的三分之一，并且非常接近最好的封闭模型。”",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Vojtech Rinik, Founder, Whisper Memos",
+      "zh": "Vojtech Rinik，Whisper Memos 创始人",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "“In our testing, Transcribe 2 was by far the best model in the non-English language categories. In English, it was the top open-weights model and performed very competitively against large proprietary audio models.”",
+      "zh": "“在我们的测试中，Transcribe 2 是迄今为止非英语语言类别中最好的模型。在英语中，它是顶级的开放权重模型，并且与大型专有音频模型相比，其表现非常有竞争力。”",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "Harras Mansoor, AI Engineer, Lemon",
+      "zh": "Harras Mansoor，Lemon 人工智能工程师",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "Preferred by human evaluators",
+      "zh": "受到人类评估者的青睐",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "Beyond WER reporting, we ran head-to-head human evaluations against leading open-weight and commercial models. Evaluators preferred Transcribe 2 in every open-weight comparison, and over several proprietary models including Voxtral Mini Transcribe 3 and Gemini 3.5 Transcribe.",
+      "zh": "除了 WER 报告之外，我们还针对领先的开放权重模型和商业模型进行了面对面的人类评估。在每次开放重量比较中，评估人员都更喜欢 Transcribe 2，并且优于包括 Voxtral Mini Transcribe 3 和 Gemini 3.5 Transcribe 在内的多种专有模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/05a0a87c041a4b26c8c8d7a02970b50897ba6e2f-3140x1804.png?auto=format&fit=max&q=80&w=800)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Robust to acoustic and linguistic diversity",
+      "zh": "稳健的声学和语言多样性",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "Real-world speech rarely sounds like clean benchmark audio. Transcribe 2 is built to stay accurate through challenging acoustics, long recordings, diverse accents and conversations that switch between languages.",
+      "zh": "现实世界的语音很少听起来像干净的基准音频。 Transcribe 2 旨在通过具有挑战性的声学效果、长时间录音、不同口音以及在语言之间切换的对话来保持准确。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "Noisy and far-field audio",
+      "zh": "嘈杂的远场音频",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "On CHiME-6, natural multi-speaker conversations recorded with distant microphones, Transcribe 2 outperforms every model we evaluated, including commercial APIs. Its 13.26% WER is 38% lower than ElevenLabs Scribe v3 and 35% lower than OpenAI Whisper large-v3. On Voices-in-the-Wild-Bench, both Transcribe 2 and Transcribe 2 Nano outperform NVIDIA Nemotron 3.5 Transcribe and OpenAI Whisper large-v3.",
+      "zh": "在 CHiME-6（使用远程麦克风录制的自然多说话人对话）上，Transcribe 2 优于我们评估的每个模型，包括商业 API。其 13.26% 的 WER 比 ElevenLabs Scribe v3 低 38%，比 OpenAI Whisper large-v3 低 35%。在 Voices-in-the-Wild-Bench 上，Transcribe 2 和 Transcribe 2 Nano 的性能均优于 NVIDIA Nemotron 3.5 Transcribe 和 OpenAI Whisper large-v3。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "| Model | CHiME-6 | URGENT 2024 | Voices-in-the-Wild-Bench |",
+      "zh": "|型号| CHiME-6 | 2024 年紧急 |野外之声 |",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "| Mistral Voxtral Mini Transcribe 3 | 14.21 | 10.59 | 5.49 |",
+      "zh": "| Mistral Voxtral 迷你转录 3 | 14.21 | 14.21 10.59 | 10.59 5.49 | 5.49",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "| Alibaba Qwen3-ASR-1.7B | 14.67 | 9.93 | 7.58 |",
+      "zh": "|阿里巴巴Qwen3-ASR-1.7B | 14.67 | 14.67 9.93 | 9.93 7.58 |",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "Figure 6. Noisy and far-field transcription robustness. URGENT 2024 evaluates speech degraded by noise, reverberation, clipping and bandwidth limits. CHiME-6 evaluates natural, multi-speaker conversations recorded in domestic environments using distant microphones. Voices-in-the-Wild-Bench evaluates English transcription across eight acoustic conditions, including background noise, far-field speech, distortion, echo and audio dropouts. Word error rate (WER %), lower is better.",
+      "zh": "图 6. 噪声和远场转录稳健性。 URGENT 2024 评估因噪声、混响、削波和带宽限制而导致的语音质量下降。 CHiME-6 可评估使用远程麦克风在家庭环境中录制的自然多说话者对话。 Voices-in-the-Wild-Bench 可评估八种声学条件下的英语转录，包括背景噪声、远场语音、失真、回声和音频丢失。单词错误率（WER %）越低越好。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "Transcribe 2 takes the top spot on the Far-Field ASR Leaderboard, which evaluates speech recognition on audio captured at a distance from the speaker. Transcribe 2 marks a 2.21 percentage point lead over the next competitor, Ishiki Labs’ Ishiki-ASR-1.0, and an almost 7 percentage point improvement over Cohere Transcribe (03-2026), which led the leaderboard on its debut earlier this year.",
+      "zh": "Transcribe 2 在远场 ASR 排行榜上名列前茅，该排行榜评估了在距说话者一定距离处捕获的音频的语音识别能力。 Transcribe 2 比下一个竞争对手 Ishiki Labs 的 Ishiki-ASR-1.0 领先 2.21 个百分点，比 Cohere Transcribe (03-2026) 提高了近 7 个百分点，Cohere Transcribe 在今年早些时候首次亮相时就在排行榜上处于领先地位。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b18fd36c7c79a4c140e22c88345d1fa294057c68-3140x1444.png?auto=format&fit=max&q=80&w=800)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "Transcribe 2 and Transcribe 2 Nano lead the open-weight models we evaluated across six long-form English datasets, at 7.77% and 8.20% WER respectively. Both outperform NVIDIA Nemotron 3.5 Transcribe, with 9% and 4% fewer errors, so accuracy holds up across extended recordings common to business and customer service.",
+      "zh": "Transcribe 2 和 Transcribe 2 Nano 在我们对六个长格式英语数据集进行评估的开放权重模型中领先，WER 分别为 7.77% 和 8.20%。两者的性能均优于 NVIDIA Nemotron 3.5 Transcribe，错误率分别减少了 9% 和 4%，因此在业务和客户服务常见的扩展录音中仍保持准确性。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/400313d1360b03c28fe7dd2947d7cf5d77770c8b-3140x1444.png?auto=format&fit=max&q=80&w=800)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "Transcribe 2 stays accurate when speech is accented or switches between languages mid-sentence (code-switching). It posts the lowest error rate of the models compared on EdAcc (conversational English across dozens of accents) and outperforms every commercial API we evaluated on Monsoon en-IN (conversational Indian English). Transcribe 2 Nano beats ElevenLabs Scribe v3 on both, and Microsoft MAI-Transcribe-2 on Monsoon en-IN. On code-switching, common in multinational business settings, Transcribe 2 is the strongest open-weight model by a wide margin: it makes 64% fewer errors than NVIDIA Nemotron 3.5 Transcribe on SwitchLingua and trails only Microsoft MAI-Transcribe-2 on CS-FLEURS.",
+      "zh": "当语音带有重音或在句子中间切换语言（语码切换）时，转录 2 保持准确。与 EdAcc（跨越数十种口音的会话英语）相比，它的模型错误率最低，并且优于我们在 Monsoon en-IN（印度会话英语）上评估的每个商业 API。 Transcribe 2 Nano 在两者上都击败了 ElevenLabs Scribe v3，在 Monsoon en-IN 上击败了 Microsoft MAI-Transcribe-2。在跨国商业环境中常见的语码转换方面，Transcribe 2 是最强大的开放权重模型，遥遥领先：它在 SwitchLingua 上比 NVIDIA Nemotron 3.5 Transcribe 减少了 64% 的错误，并且在 CS-FLEURS 上仅落后于 Microsoft MAI-Transcribe-2。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "| Model | EdAcc | Monsoon en-IN | CS-FLEURS | SwitchLingua |",
+      "zh": "|型号|教育加速器 |季风 en-IN | CS-FLEURS | SwitchLingua |",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "| Alibaba Qwen3-ASR-1.7B | 13.22 | 3.50 | 34.86 | 18.57 |",
+      "zh": "|阿里巴巴Qwen3-ASR-1.7B | 13.22 | 13.22 3.50 | 3.50 34.86 | 34.86 18.57 | 18.57",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "| Mistral Voxtral Mini Transcribe 3 | 14.70 | 3.31 | 28.68 | 8.94 |",
+      "zh": "| Mistral Voxtral 迷你转录 3 | 14.70 | 14.70 3.31 | 3.31 28.68 | 28.68 8.94 | 8.94",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "Figure 9. Accent and code-switching robustness. EdAcc (conversational English with regional accents) and Monsoon en-IN (conversational Indian English from more than 1,400 speakers). CS-FLEURS (code-switched sentences across nine languages, human-read and synthesized) and SwitchLingua (human-recorded speech mixing English with eight languages). Word error rate (%), lower is better.",
+      "zh": "图 9. 口音和语码转换的稳健性。 EdAcc（带有地方口音的会话英语）和 Monsoon en-IN（超过 1,400 位使用者的印度会话英语）。 CS-FLEURS（跨九种语言的语码转换句子，人工阅读和合成）和 SwitchLingua（人工录制的英语与八种语言混合的语音）。错误率（%），越低越好。",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "Transcribe 2 Nano brings leading accuracy to resource-constrained devices and compute-sensitive deployments. It is the most accurate open-weight model under one billion parameters we evaluated on five of six benchmarks, and outperforms the larger NVIDIA Parakeet TDT 0.6B v3 and Alibaba Qwen3-ASR-0.6B on all six, from English transcription and accents to long-form and noisy audio. At just 450M parameters, it also beats two commercial APIs on English: ElevenLabs Scribe v3 and Mistral Voxtral Mini Transcribe 3.",
+      "zh": "Transcribe 2 Nano 为资源受限的设备和计算敏感的部署带来领先的准确性。它是我们在 6 个基准测试中的 5 个中评估的 10 亿个参数下最准确的开放权重模型，并且在所有 6 个基准测试中（从英语转录和口音到长格式和嘈杂的音频）均优于较大的 NVIDIA Parakeet TDT 0.6B v3 和阿里巴巴 Qwen3-ASR-0.6B。仅 450M 参数，它还击败了英语方面的两个商业 API：ElevenLabs Scribe v3 和 Mistral Voxtral Mini Transcribe 3。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "| Model | Open ASR Leaderboard (English) | EdAcc | Monsoon en-IN | Long-form | CHiME-6 | Voices-in-the-Wild-Bench |",
+      "zh": "|型号|打开 ASR 排行榜（英文）|教育加速器 |季风 en-IN |长篇| CHiME-6 |野外之声 |",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "| Cohere Transcribe 2 Nano (0.45B) | 5.22 | 12.84 | 2.95 | 8.20 | 14.92 | 5.57 |",
+      "zh": "| Cohere Transcribe 2 Nano（0.45B）| 5.22 | 5.22 12.84 | 12.84 2.95 | 2.95 8.20 | 14.92 | 14.92 5.57 | 5.57",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "| Reson8 Rumble-2-Flash (0.5B) | 6.08 | 14.03 | 3.56 | 8.90 | 14.52 | 7.53 |",
+      "zh": "| Reson8 Rumble-2-Flash (0.5B) | 6.08 | 14.03 | 14.03 3.56 | 3.56 8.90 | 8.90 14.52 | 14.52 7.53 | 7.53",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "| NVIDIA Parakeet TDT 0.6B v3 | 6.38 | 14.13 | 3.96 | 10.13 | 16.37 | 8.77 |",
+      "zh": "| NVIDIA Parakeet TDT 0.6B v3 | NVIDIA Parakeet TDT 0.6B v3 6.38 | 14.13 | 14.13 3.96 | 3.96 10.13 | 10.13 16.37 | 16.37 8.77 | 8.77",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "| Alibaba Qwen3-ASR-0.6B | 6.60 | 14.37 | 4.23 | 9.69 | 15.37 | 9.67 |",
+      "zh": "|阿里巴巴Qwen3-ASR-0.6B | 6.60 | 6.60 14.37 | 14.37 4.23 | 4.23 9.69 | 9.69 15.37 | 15.37 9.67 | 9.67",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "| IBM Granite Speech 5.0 470M TurboCTC | 6.84 | 17.19 | 4.75 | 9.76 | 17.38 | 9.56 |",
+      "zh": "| IBM Granite Speech 5.0 470M TurboCTC | IBM Granite Speech 5.0 470M TurboCTC | IBM Granite Speech 5.0 470M TurboCTC 6.84 | 6.84 17.19 | 17.19 4.75 | 4.75 9.76 | 9.76 17.38 | 17.38 9.56 |",
+      "para_uid": ""
+    },
+    {
+      "index": 64,
+      "en": "Figure 10. Transcribe 2 Nano compared with open-weight models under 1B parameters. Hugging Face Open ASR Leaderboard English (7-dataset average), EdAcc (conversational English with regional accents), Monsoon en-IN (conversational Indian English), long-form English (6-dataset average, as in Figure 7), CHiME-6 (multi-speaker conversations recorded with distant microphones) and Voices-in-the-Wild-Bench (English across eight acoustic conditions). Transcribe 2 Nano runs in verbatim mode with automatic language detection (language=auto); Reson8 Rumble-2-Flash was run on 5-minute chunks. Word error rate (%), lower is better.",
+      "zh": "图 10. Transcribe 2 Nano 与 1B 参数下的开放权重模型进行比较。 Hugging Face Open ASR 排行榜英语（7 个数据集平均值）、EdAcc（带有地方口音的会话英语）、Monsoon en-IN（印度会话英语）、长格式英语（6 个数据集平均值，如图 7 所示）、CHiME-6（使用远程麦克风录制的多说话者对话）和 Voices-in-the-Wild-Bench（八种声学条件下的英语）。 Transcribe 2 Nano 以逐字模式运行，具有自动语言检测功能（语言=自动）； Reson8 Rumble-2-Flash 以 5 分钟的块运行。错误率（%），越低越好。",
+      "para_uid": ""
+    },
+    {
+      "index": 65,
+      "en": "“I’ve been using the Nano variant in Handy for the past few days and I’m very impressed. It’s instant on my Mac and for day-to-day dictation I find it to be basically perfect.”",
+      "zh": "“过去几天我一直在使用 Handy 中的 Nano 版本，给我留下了深刻的印象。它在我的 Mac 上是即时的，对于日常听写我发现它基本上是完美的。”",
+      "para_uid": ""
+    },
+    {
+      "index": 66,
+      "en": "CJ Pais, Founder, Handy",
+      "zh": "CJ Pais，Handy 创始人",
+      "para_uid": ""
+    },
+    {
+      "index": 67,
+      "en": "“Cohere Transcribe 2 fixes the exact things people ask for in real-world dictation — strong multilingual accuracy, automatic language detection, and built-in clean vs. verbatim output, all under Apache 2.0. What surprised us most in testing was Transcribe 2 Nano: getting that level of accuracy at 450M parameters opens the door to fast, high-accuracy transcription on everyday laptops without needing a heavy setup.”",
+      "zh": "“Cohere Transcribe 2 准确地解决了人们在现实听写中所要求的问题 — 强大的多语言准确性、自动语言检测以及内置的干净与逐字输出，所有这些都在 Apache 2.0 下进行。测试中最令我们惊讶的是 Transcribe 2 Nano：在 450M 参数下获得如此高的准确性水平，为日常笔记本电脑上快速、高精度的转录打开了大门，而无需进行繁重的设置。”",
+      "para_uid": ""
+    },
+    {
+      "index": 68,
+      "en": "Gabriel Stein, Co-founder, OpenWhispr",
+      "zh": "Gabriel Stein，OpenWhispr 联合创始人",
+      "para_uid": ""
+    },
+    {
+      "index": 69,
+      "en": "Transcribe 2 and Transcribe 2 Nano set a new Pareto frontier for open-weight speech recognition: no open model we tested is both faster and more accurate than either. Transcribe 2 maintains the lowest English WER and runs at over 8,700× real time, more than 30× faster than the next most accurate model, Ishiki Labs’ Ishiki-ASR-1.0. Nano exceeds 20,000× real time, outpacing NVIDIA Parakeet TDT 0.6B v3 by more than 40% with 20% fewer errors. That means processing large audio archives on fewer GPUs without trading away accuracy.",
+      "zh": "Transcribe 2 和 Transcribe 2 Nano 为开放权重语音识别设定了新的帕累托前沿：我们测试的开放模型没有比这两者更快、更准确的。 Transcribe 2 保持最低的英语 WER，实时运行速度超过 8,700 倍，比第二准确的模型 Ishiki Labs 的 Ishiki-ASR-1.0 快 30 倍以上。 Nano 超过 20,000× 实时，比 NVIDIA Parakeet TDT 0.6B v3 快 40% 以上，错误减少 20%。这意味着在更少的 GPU 上处理大型音频档案，而不会牺牲准确性。",
+      "para_uid": ""
+    },
+    {
+      "index": 70,
+      "en": "![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/d5521797f7c825f25b60b7c080e9a3f158b55193-3140x2044.png?auto=format&fit=max&q=80&w=800)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 71,
+      "en": "For online serving, where models must handle multiple concurrent requests, we implemented and optimized the cohere-transcribe-2.0 architecture in vLLM, the most widely used open-source inference server.",
+      "zh": "对于在线服务，模型必须处理多个并发请求，我们在 vLLM（使用最广泛的开源推理服务器）中实现并优化了 cohere-transcribe-2.0 架构。",
+      "para_uid": ""
+    },
+    {
+      "index": 72,
+      "en": "Here, we successfully boosted vLLM throughput on long audio 2.5× over our starting point with no loss in accuracy. Transcribe 2 Nano serves at 8,120× real time on a single H100 and Transcribe 2 at 4,310×, ahead of every other model we tested. Transcribe 2 is faster than OpenAI Whisper large-v3-turbo (3,479×), nearly five times faster than NVIDIA Nemotron 3.5 Transcribe (880× at FP8), and 1.56× faster than the previous Cohere Transcribe (03-2026) on roughly the same number of parameters. For customers, that means serving more users on fewer GPUs, at a lower cost per audio-hour.",
+      "zh": "在这里，我们成功地将长音频上的 vLLM 吞吐量提高了 2.5 倍，且精度没有损失。 Transcribe 2 Nano 在单个 H100 上的实时速度为 8,120×，Transcribe 2 的实时速度为 4,310×，领先于我们测试的所有其他型号。 Transcribe 2 比 OpenAI Whisper large-v3-turbo (3,479 倍) 快，比 NVIDIA Nemotron 3.5 Transcribe (FP8 时 880 倍) 快近五倍，比之前的 Cohere Transcribe (03-2026) 快 1.56 倍，参数数量大致相同。对于客户而言，这意味着以更少的 GPU 为更多的用户提供服务，并以更低的每音频小时成本。",
+      "para_uid": ""
+    },
+    {
+      "index": 73,
+      "en": "We also brought forced-alignment word-level timestamps to vLLM (see below), which had no native support for them. Enabling timestamps reduces throughput by just 8% for Transcribe 2 and 20% for Nano, remaining several times more efficient than the next best open models without timestamps.",
+      "zh": "我们还将强制对齐字级时间戳引入了 vLLM（见下文），但 vLLM 本身不支持它们。启用时间戳使 Transcribe 2 的吞吐量仅降低 8%，Nano 的吞吐量降低 20%，但与不带时间戳的次佳开放模型相比，效率仍高出数倍。",
+      "para_uid": ""
+    },
+    {
+      "index": 74,
+      "en": "![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/11638e830e0c08093addca625307621b5ea93229-3140x1444.png?auto=format&fit=max&q=80&w=800)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 75,
+      "en": "Word-level timestamps, one of our most requested features, are now built into Transcribe 2 and Transcribe 2 Nano. Both models outperform every other system on the public FA-Bench leaderboards, open-weight and commercial, for both forced alignment and ASR with timestamps.",
+      "zh": "字级时间戳是我们最需要的功能之一，现已内置到 Transcribe 2 和 Transcribe 2 Nano 中。在强制对齐和带有时间戳的 ASR 方面，这两种模型都优于公共 FA-Bench 排行榜上的所有其他系统（无论是开放重量还是商业）。",
+      "para_uid": ""
+    },
+    {
+      "index": 76,
+      "en": "Timestamps make audio and video searchable. Video Intelligence in Cohere Compass now lets teams index their video archives and jump straight to the moments that matter.",
+      "zh": "时间戳使音频和视频可搜索。 Cohere Compass 中的视频智能现在可以让团队索引他们的视频档案并直接跳转到重要时刻。",
+      "para_uid": ""
+    },
+    {
+      "index": 77,
+      "en": "![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/b7df2eca963e76a8b47a14e31d143187b0cb25c9-3140x1804.png?auto=format&fit=max&q=80&w=800)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 78,
+      "en": "![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/a75b4e4f6eebb20aac422ad62cf14fc65b430f2c-3140x1804.png?auto=format&fit=max&q=80&w=800)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 79,
+      "en": "Figure 15. Video Intelligence. Compass uses Transcribe to turn recorded meetings into a searchable record of decisions, returning just the minute where something was agreed so anyone can check it against the source.",
+      "zh": "图 15. 视频智能。 Compass 使用 Transcribe 将录制的会议转变为可搜索的决策记录，仅返回达成一致的那一刻，以便任何人都可以根据来源进行检查。",
+      "para_uid": ""
+    },
+    {
+      "index": 80,
+      "en": "Transcribe 2 identifies the spoken language automatically, so users don’t need to specify it upfront. Turning on language detection changes WER by no more than 0.37 percentage points on any multilingual benchmark we tested, making for simpler model deployment without forgoing accuracy.",
+      "zh": "Transcribe 2 会自动识别口语，因此用户无需预先指定。在我们测试的任何多语言基准上，启用语言检测会使 WER 变化不超过 0.37 个百分点，从而在不牺牲准确性的情况下简化模型部署。",
+      "para_uid": ""
+    },
+    {
+      "index": 81,
+      "en": "| Benchmark | Language ID specified | Not specified | % Δ |",
+      "zh": "|基准|指定语言 ID |未指定 | % Δ |",
+      "para_uid": ""
+    },
+    {
+      "index": 82,
+      "en": "| Hugging Face Open ASR Leaderboard (English) | 4.40 | 4.38 | +0.02% |",
+      "zh": "|拥抱开放 ASR 排行榜（英文）| 4.40 | 4.40 4.38 | 4.38 +0.02% |",
+      "para_uid": ""
+    },
+    {
+      "index": 83,
+      "en": "| Open Universal Arabic ASR Leaderboard | 20.93 | 20.80 | -0.13% |",
+      "zh": "|打开通用阿拉伯语 ASR 排行榜 | 20.93 | 20.93 20.80 | 20.80 -0.13% |",
+      "para_uid": ""
+    },
+    {
+      "index": 84,
+      "en": "Figure 16. Transcription accuracy with and without automatic language detection. Word error rate (%) for Cohere Transcribe 2 where the language is specified in the request, versus where it is not. FLEURS reflects the average across 14 languages supported by Cohere Transcribe 2. SwitchLingua is the average of eight languages paired with English. Long-form is the average across the same six datasets specified in Figure 7. Lower WER is better.",
+      "zh": "图 16. 使用和不使用自动语言检测的转录准确性。在请求中指定语言的情况下与未指定语言的情况下，Cohere Transcribe 2 的字错误率 (%)。 FLEURS 反映了 Cohere Transcribe 2 支持的 14 种语言的平均值。SwitchLingua 是与英语配对的 8 种语言的平均值。长格式是图 7 中指定的相同六个数据集的平均值。WER 越低越好。",
+      "para_uid": ""
+    },
+    {
+      "index": 85,
+      "en": "“Clean mode is a big reason Cohere Transcribe 2 looks like the best local model for English dictation today. It will be Spokenly’s default offline pick.”",
+      "zh": "“清洁模式是 Cohere Transcribe 2 看起来是当今英语听写的最佳本地模型的一个重要原因。它将成为 Spokenly 的默认离线选择。”",
+      "para_uid": ""
+    },
+    {
+      "index": 86,
+      "en": "Vadim Ahmerov, Founder, Spokenly",
+      "zh": "Vadim Ahmerov，口语创始人",
+      "para_uid": ""
+    },
+    {
+      "index": 87,
+      "en": "Transcribe 2 and Transcribe 2 Nano are available today for local on-device use and enterprise-scale cloud deployments, and to North and Compass customers.",
+      "zh": "Transcribe 2 和 Transcribe 2 Nano 现已可供本地设备使用和企业级云部署，并可供 North 和 Compass 客户使用。",
+      "para_uid": ""
+    },
+    {
+      "index": 88,
+      "en": "Try the models. Experience both models for free in our interactive Hugging Face Space.",
+      "zh": "尝试模型。在我们的互动拥抱空间免费体验这两种模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 89,
+      "en": "Deploy on your own infrastructure. Download the open weights from Hugging Face and follow our Transformers quickstart.",
+      "zh": "部署在您自己的基础设施上。从 Hugging Face 下载开放重量并按照我们的变形金刚快速入门进行操作。",
+      "para_uid": ""
+    },
+    {
+      "index": 90,
+      "en": "Build with our API. Get started with a free, rate-limited trial API key or provision a dedicated Model Vault for secure production workloads. Generate your first transcription with the code block below:",
+      "zh": "使用我们的 API 进行构建。开始使用免费的、限速的试用 API 密钥，或为安全生产工作负载配置专用的 Model Vault。使用下面的代码块生成您的第一个转录：",
+      "para_uid": ""
+    },
+    {
+      "index": 91,
+      "en": "Use Transcribe in your favorite applications. Transcribe 2 is also featured in popular voice dictation applications. See the full list of supported applications.",
+      "zh": "在您喜爱的应用程序中使用转录。 Transcribe 2 也是流行语音听写应用程序的特色。查看支持的应用程序的完整列表。",
+      "para_uid": ""
+    },
+    {
+      "index": 92,
+      "en": "Learn more and build with us",
+      "zh": "了解更多信息并与我们一起构建",
+      "para_uid": ""
+    },
+    {
+      "index": 93,
+      "en": "You can download the technical report for detailed benchmark results and methodology, or visit our documentation for implementation and deployment guides.",
+      "zh": "您可以下载技术报告以获取详细的基准测试结果和方法，或访问我们的文档以获取实施和部署指南。",
+      "para_uid": ""
+    },
+    {
+      "index": 94,
+      "en": "We’ll be hosting a live Twitch Q&A on December 14, 2026 with our multimodal team, covering model training, deployment and what’s next for audio at Cohere. Get notified.",
+      "zh": "我们将于 2026 年 12 月 14 日与我们的多模式团队举办现场 Twitch 问答，内容涵盖模型训练、部署以及 Cohere 音频的下一步发展。收到通知。",
+      "para_uid": ""
+    },
+    {
+      "index": 95,
+      "en": "Julian Mack, Ekagra Ranjan, Shaun Cassini, Bharat Venkitesh, Dhruti Joshi, Lawrence Rogers, Timothy Ang, Pierre Richemond, and Acyr Locatelli.",
+      "zh": "朱利安·麦克、埃卡格拉·兰詹、肖恩·卡西尼、巴拉特·文基泰什、德鲁蒂·乔希、劳伦斯·罗杰斯、蒂莫西·昂、皮埃尔·里奇蒙德和阿西尔·洛卡特利。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "recognition",
+      "surface": "recognition",
+      "context_en": "The next frontier in automatic speech recognition (ASR) is accuracy in real-world conditions — where people speak across languages, accents and variable acoustic environments.",
+      "phonetic": "/ˌɹɛkəɡˈnɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "识别的行为或被识别的条件（将当前观察与对同一实体的先前观察的记忆进行匹配）",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "real-world",
+      "surface": "real-world",
+      "context_en": "The next frontier in automatic speech recognition (ASR) is accuracy in real-world conditions — where people speak across languages, accents and variable acoustic environments.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "现实世界",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "conditions",
+      "surface": "conditions",
+      "context_en": "The next frontier in automatic speech recognition (ASR) is accuracy in real-world conditions — where people speak across languages, accents and variable acoustic environments.",
+      "phonetic": "/kənˈdɪʃənz/",
+      "pos": "noun",
+      "meaning_zh": "条件语句使用的逻辑子句或短语。该短语可以是真也可以是假。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "environments",
+      "surface": "environments",
+      "context_en": "The next frontier in automatic speech recognition (ASR) is accuracy in real-world conditions — where people speak across languages, accents and variable acoustic environments.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "特定感兴趣项目的周围环境及其影响。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "transcribe",
+      "surface": "Transcribe",
+      "context_en": "Today, we’re releasing Cohere Transcribe 2 and Transcribe 2 Nano, two open-weight models that set a new standard for transcription accuracy and efficiency.",
+      "phonetic": "/trænˈskɹaɪb/",
+      "pos": "verb",
+      "meaning_zh": "将语言的表示形式（通常是语音，也包括手语等）转换为另一种表示形式。该术语现在通常意味着人类转录员在计算机的帮助下将语音转换为文本，以进行文字处理，有时也用于语音识别，即计算机解释语音并将其转换为文本的过程。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "open-weight",
+      "surface": "open-weight",
+      "context_en": "Today, we’re releasing Cohere Transcribe 2 and Transcribe 2 Nano, two open-weight models that set a new standard for transcription accuracy and efficiency.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "开放重量",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "transcription",
+      "surface": "transcription",
+      "context_en": "Today, we’re releasing Cohere Transcribe 2 and Transcribe 2 Nano, two open-weight models that set a new standard for transcription accuracy and efficiency.",
+      "phonetic": "/tɹænˈskɹɪpʃən/",
+      "pos": "n.",
+      "meaning_zh": "转录的行为或过程。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "efficiency",
+      "surface": "efficiency",
+      "context_en": "Today, we’re releasing Cohere Transcribe 2 and Transcribe 2 Nano, two open-weight models that set a new standard for transcription accuracy and efficiency.",
+      "phonetic": "/ɪˈfɪʃn̩si/",
+      "pos": "noun",
+      "meaning_zh": "时间在多大程度上被很好地用于预期任务。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "multilingual",
+      "surface": "multilingual",
+      "context_en": "- Transcribe 2 achieves the lowest word error rate (WER) of any open model across English and multilingual benchmarks, including evaluations of far-field audio, long-form transcription, accented English and code-switching.",
+      "phonetic": "/ˌmʌltiˈlɪŋɡwəl/",
+      "pos": "adj.",
+      "meaning_zh": "通晓多种语言",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "benchmarks",
+      "surface": "benchmarks",
+      "context_en": "- Transcribe 2 achieves the lowest word error rate (WER) of any open model across English and multilingual benchmarks, including evaluations of far-field audio, long-form transcription, accented English and code-switching.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "评估或测量某事物的标准。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "evaluations",
+      "surface": "evaluations",
+      "context_en": "- Transcribe 2 achieves the lowest word error rate (WER) of any open model across English and multilingual benchmarks, including evaluations of far-field audio, long-form transcription, accented English and code-switching.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "评估，例如用作加薪或奖金基础的年度人员绩效审查，或特定情况的总结。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "code-switching",
+      "surface": "code-switching",
+      "context_en": "- Transcribe 2 achieves the lowest word error rate (WER) of any open model across English and multilingual benchmarks, including evaluations of far-field audio, long-form transcription, accented English and code-switching.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "在两种或多种语言之间交替，通常是在口语对话中。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 2,
+      "en": "- Transcribe 2 achieves the lowest word error rate (WER) of any open model across English and multilingual benchmarks, including evaluations of far-field audio, long-form transcription, accented English and code-switching.",
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "- Transcribe 2 在英语和多语言基准测试中实现了所有开放模型中最低的单词错误率 (WER)，包括远场音频、长格式转录、重音英语和语码转换的评估。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "Both models deliver significant throughput improvements and introduce several features requested by our community and enterprise partners: best-in-class word-level timestamps, automatic language detection and configurable verbatim and clean transcription modes.",
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "这两种模型都提供了显着的吞吐量改进，并引入了我们的社区和企业合作伙伴要求的多项功能：一流的字级时间戳、自动语言检测以及可配置的逐字和干净转录模式。"
+    },
+    {
+      "id": "s3",
+      "para_index": 16,
+      "en": "On the seven public English datasets, Transcribe 2 achieves a WER of 4.39% — a 1.87 percentage point reduction from the original Cohere Transcribe (03-2026) and 3.45 percentage points from open-source heavyweights like OpenAI Whisper large-v3.",
+      "structure": "并列/分句结构 · 共 36 词",
+      "zh": "在七个公共英语数据集上，Transcribe 2 的 WER 为 4.39%，比原始 Cohere Transcribe (03-2026) 降低了 1.87 个百分点，比 OpenAI Whisper large-v3 等开源重量级产品降低了 3.45 个百分点。"
+    },
+    {
+      "id": "s4",
+      "para_index": 18,
+      "en": "![](https://cdn.sanity.io/images/rjtqmwfu/web3-prod/ed2f75b4818e78c8666de2efb078d3a993831560-3140x1804.png?auto=format&fit=max&q=80&w=800)",
+      "structure": "简单句结构 · 共 1 词",
+      "zh": ""
+    }
+  ],
+  "translation_backend": "google_free"
+}

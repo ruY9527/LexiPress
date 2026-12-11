@@ -1,0 +1,339 @@
+{
+  "id": "2026-12-09-the-verge-just-how-shady-is-trumps-nvidia-stock",
+  "url_hash": "dbc7803a362370d6a00cd4c7a7bc38e7b8a3c5cf8729a442cb82a54125f641cd",
+  "title": "Just how shady is Trump’s Nvidia stock?",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Gaby Del Valle",
+  "published_at": "2026-12-09",
+  "original_url": "https://www.theverge.com/report/1053267/trump-grift-huang-market-manipulation-nvidia",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK466_ELECTION_2024_CVirginia_F.webp?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "local_cover": "media/2026-12-09-the-verge-just-how-shady-is-trumps-nvidia-stock/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK466_ELECTION_2024_CVirginia_F.webp?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200": "media/2026-12-09-the-verge-just-how-shady-is-trumps-nvidia-stock/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK466_ELECTION_2024_CVirginia_F.webp?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-09-the-verge-just-how-shady-is-trumps-nvidia-stock/img_8baed28d.webp"
+  },
+  "tags": [
+    "Analysis",
+    "Policy",
+    "Report",
+    "Tech"
+  ],
+  "primary_category": "society-policy",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 1216,
+  "read_time_min": 7,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-11T13:04:56+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "In late November, the stock market rallied immediately after Jensen Huang was reappointed as CEO of Nvidia — and so, likely, did President Donald Trump’s portfolio. Trump reportedly faced up to $104 million in losses fr…",
+    "takeaways": [
+      "In late November, the stock market rallied immediately after Jensen Huang was reappointed as CEO of Nvidia — and so, li…",
+      "Those who can’t afford a $100,000-a-month subscription to Truth Social may still have ways of benefiting from the presi…",
+      "For now, the market has seemingly soured on Nvidia after Huang’s baffling congressional testimony, during which he said…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-09。",
+    "structure": "全文 17 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "In late November, the stock market rallied immediately after Jensen Huang was reappointed as CEO of Nvidia — and so, likely, did President Donald Trump’s portfolio. Trump reportedly faced up to $104 million in losses from the volatility that followed Huang’s departure. When he pushed the board into bringing Huang back, the move fit a longtime pattern: the president, and those in his orbit, making decisions that benefited themselves in the name of national interest. And, worse, Trump’s foreknowledge Huang was returning gave him (or anyone who knew what he was doing) a potential chance to cash in early on the news. There’s no information yet indicating whether he did so, and that kind of knowledge wouldn’t typically be concerning for a president — except that under the Trump administration, a level of self-enrichment that was once unthinkable or scandalous has quickly become the new normal.",
+      "zh": "11 月底，黄仁勋再次被任命为 Nvidia 首席执行官后，股市立即上涨，唐纳德·特朗普总统的投资组合也可能如此。据报道，特朗普因黄离开后的波动而面临高达 1.04 亿美元的损失。当他推动董事会让黄回来时，此举符合长期模式：总统和他身边的人以国家利益的名义做出对自己有利的决定。更糟糕的是，特朗普预知黄蜂即将回归，这给了他（或任何知道他在做什么的人）一个在新闻发布之初就获利的潜在机会。目前还没有信息表明他是否这样做了，而且这种知识通常不会引起总统的关注——除了在特朗普政府的领导下，曾经不可想象或可耻的自我致富的程度很快就成为新常态。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Just how shady is Trump’s Nvidia stock?",
+      "zh": "特朗普持有的英伟达股票究竟有多可疑？",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Donald Trump says Jensen Huang’s return is good for America, but it fits a long-standing pattern of self-enrichment.",
+      "zh": "唐纳德·特朗普表示，黄仁勋的回归对美国有利，但它符合长期以来自我致富的模式。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![STK466_ELECTION_2024_CVirginia_F](https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK466_ELECTION_2024_CVirginia_F.webp?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "While Trump has insisted Huang’s return was meant to save the US economy, several critics, including Hillary Clinton and Sen. Elizabeth Warren (D-MA), have raised concerns about insider trading related to the Nvidia fallout. “People are sick of a president, of a government, that is run by someone who just says, ‘Hey, as long as it makes Donald Trump, Donald Trump’s family, and Donald Trump’s friends richer, that’s okay,’” Warren said on CNN. Whether or not Trump was trading Nvidia stock, numerous reports indicate that he and his orbit have set a pattern of benefiting from privileged information.",
+      "zh": "尽管特朗普坚称黄的回归是为了拯救美国经济，但包括希拉里·克林顿和参议员伊丽莎白·沃伦在内的几位批评者对与英伟达影响相关的内幕交易表示担忧。沃伦在美国有线电视新闻网 (CNN) 上表示：“人们厌倦了一个总统、一个政府，这个政府的领导者只是说，‘嘿，只要它能让唐纳德·特朗普、唐纳德·特朗普的家人和唐纳德·特朗普的朋友变得更富有，那就没问题了。’”无论特朗普是否交易英伟达股票，大量报道表明，他和他的圈子已经建立了一种从特权信息中受益的模式。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "There’s no way of knowing whether, on top of avoiding obvious losses by bringing Huang back, Trump cashed in on the Nvidia news — at least not yet. Trump’s latest financial disclosure dates back to September 24th, and the White House has repeatedly asserted that Trump’s investments are independently managed. But since returning to office in 2025, Trump has blatantly engaged in what could generously be called market manipulation.",
+      "zh": "我们无法知道，除了通过让黄回来避免明显损失之外，特朗普是否还从英伟达的消息中获利——至少目前还没有。特朗普最新的财务披露可以追溯到9月24日，白宫多次坚称特朗普的投资是独立管理的。但自 2025 年重返办公室以来，特朗普公然从事可以大方地称为市场操纵的行为。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Last August, Trump bought somewhere between $250,000 and $500,000 of stock in Intel — just four days before the administration announced the federal government was taking a 10 percent stake in Intel. What fortuitous timing! Critics have also pointed out that Trump’s announcements related to the Iran war have tended to coincide with the opening or closing of financial markets.",
+      "zh": "去年 8 月，特朗普购买了价值 25 万至 50 万美元的英特尔股票——就在四天前，政府宣布联邦政府将持有英特尔 10% 的股份。多么偶然的时机啊！批评人士还指出，特朗普有关伊朗战争的声明往往与金融市场的开放或关闭同时发生。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "By far the most egregious example happened in April 2025, when Trump posted “THIS IS A GREAT TIME TO BUY!!!” on Truth Social hours before announcing a 90-day pause on most of the tariffs he had imposed. Trump certainly took his own advice. He made 327 stock purchases, worth up to $12.8 million, the day before the tariff pause was announced. After his announcement, the S&P rose by nearly 10 percent in a single day. One could argue he’s trying to spread the wealth, or hint to those of us not lucky enough to be in the Situation Room that something big is about to happen. Yet this valuable information no longer comes cheap. In August, the Trump Media & Technology Group, the company that owns Truth Social, started selling priority access to the most influential accounts on the social media platform — including Trump’s. Truth Social’s API reportedly costs as much as $100,000 per month. And since Truth Social has a six-hour exclusivity window on Trump’s posts, the API access means subscribers will have near-instant access to market-moving information. San Francisco sued Trump Media, alleging that the Truth API feed violates insider trading laws.",
+      "zh": "迄今为止，最令人震惊的例子发生在 2025 年 4 月，当时特朗普发布了“这是买入的好时机！！！”在宣布暂停征收大部分关税 90 天之前，他在《真相社会》节目中表示。特朗普当然采纳了他自己的建议。在宣布暂停关税的前一天，他购买了 327 只股票，价值高达 1280 万美元。在他宣布这一消息后，标准普尔指数单日上涨近 10%。人们可能会说他是在试图传播财富，或者暗示我们这些没有足够幸运进入战情室的人即将发生大事。然而，这些有价值的信息不再便宜。 8 月，Truth Social 的母公司特朗普媒体与科技集团 (Trump Media & Technology Group) 开始出售对该社交媒体平台上最有影响力的账户（包括特朗普账户）的优先访问权。据报道，Truth Social 的 API 每月费用高达 10 万美元。由于 Truth Social 对特朗普的帖子有六小时的独家窗口期，因此 API 访问意味着订阅者将几乎可以即时访问市场动态信息。旧金山起诉特朗普媒体，指控 Truth API feed 违反内幕交易法。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Those who can’t afford a $100,000-a-month subscription to Truth Social may still have ways of benefiting from the president’s insider information. Administration officials have apparently made oddly well-timed investments since taking office. Among them is Kirsten Davies, the chief information officer of the Department of Defense, who reportedly bought shares in Oracle months before the Pentagon announced a contract with... you guessed it, Oracle. Davies, who was named White House cyber director in late November, made around 160 stock trades between March and September, according to an investigation by Al Jazeera. Several of the companies Davies invested in later went on to win Pentagon contracts.",
+      "zh": "那些无力支付每月 10 万美元订阅 Truth Social 的人可能仍然有办法从总统的内幕信息中受益。政府官员自上任以来显然做出了奇怪且适时的投资。其中包括国防部首席信息官克尔斯滕·戴维斯 (Kirsten Davies)，据报道，他在五角大楼宣布与……你猜对了，甲骨文公司签订合同的几个月前就购买了甲骨文公司的股票。根据半岛电视台的调查，戴维斯于 11 月底被任命为白宫网络主管，他在 3 月至 9 月期间进行了约 160 笔股票交易。戴维斯投资的几家公司后来赢得了五角大楼的合同。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "It goes far beyond any one official, and there appears to be an inverse relationship between accountability and proximity to the president.",
+      "zh": "它远远超出了任何一位官员的范围，而且责任感和与总统的亲近程度之间似乎存在反比关系。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "There appears to be an inverse relationship between accountability and proximity to the president",
+      "zh": "责任感和与总统的亲近程度之间似乎存在反比关系",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Brian Burch, the US ambassador to the Holy See, made tens of millions of dollars’ worth of financial trades in the early days of the Iran war, The Washington Sun reports. Between $451,000 and $1 million of those trades involved ProShares UltraShort Bloomberg Crude Oil, a fund that trades against Bloomberg’s Commodity Balanced WTI Crude Oil Index. In July, the prediction market platform Kalshi flagged trades believed to be linked to Trump’s longtime teleprompter operator Gabriel Perez. Perez is accused of winning more than $100,000 on Kalshi with information he gleaned from Trump’s speeches. And in early January, a mysterious bettor made nearly half a million dollars on Polymarket after predicting that Venezuelan President Nicolás Maduro would be removed from power — a bet made shortly before US forces captured Maduro and brought him to the United States. Gannon Van Dyke, a special forces soldier who helped plan and execute the raid, is now on trial in connection to the bets. Prosecutors allege that Van Dyke used classified information to place 13 bets on Polymarket, netting him more than $400,000.",
+      "zh": "据《华盛顿太阳报》报道，美国驻罗马教廷大使布莱恩·伯奇在伊朗战争初期进行了价值数千万美元的金融交易。其中 451,000 美元至 100 万美元的交易涉及 ProShares UltraShort Bloomberg Crude Oil，该基金针对彭博商品平衡 WTI 原油指数进行交易。 7 月，预测市场平台 Kalshi 标记了据信与特朗普长期提词器操作员加布里埃尔·佩雷斯 (Gabriel Perez) 有关的交易。佩雷斯被指控利用从特朗普演讲中收集到的信息在卡尔希赢了超过 10 万美元。一月初，一位神秘的投注者在预测委内瑞拉总统尼古拉斯·马杜罗将被赶下台后，在 Polymarket 赚了近 50 万美元——这一赌注是在美军抓获马杜罗并将他带到美国之前不久做出的。帮助策划和执行这次突袭的特种部队士兵甘农·范·戴克 (Gannon Van Dyke) 目前正在因赌博而接受审判。检察官指控范戴克利用机密信息在 Polymarket 下注 13 次，净赚超过 40 万美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "It’s not just stocks and betting. The president and his family presided over a crypto rug-pull, the signs of which were present long before Trump’s memecoin lost most of its value. Several lawmakers have called for investigations into the World Liberty Financial debacle, though it’s unclear how independent or effective any federal oversight measures would be.",
+      "zh": "这不仅仅是股票和博彩。总统和他的家人主持了一场加密货币拉动，早在特朗普的模因币失去大部分价值之前，这种迹象就已经存在。一些立法者呼吁对世界自由金融崩溃进行调查，但目前尚不清楚任何联邦监督措施的独立性或有效性。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Members of Trump’s entourage are also enriching themselves. Last year, a contractor with ties to former Homeland Security Secretary Kristi Noem, for example, received more than $220 million in no-bid contracts for a series of TV ads featuring Noem. (The company’s CEO is married to Noem’s former spokesperson.) In one ad, the then-secretary, wearing chaps and a cowboy hat, sat atop a horse, Mount Rushmore in the background. Noem’s hair and makeup cost nearly $4,000 in taxpayer funds; the horse rental cost another $20,000.",
+      "zh": "特朗普的随从人员也在为自己谋取利益。例如，去年，与前国土安全部部长克里斯蒂·诺姆（Kristi Noem）有联系的承包商获得了价值超过 2.2 亿美元的无投标合同，拍摄一系列以诺姆为主角的电视广告。 （该公司的首席执行官与诺姆的前代言人结婚。）在一则广告中，当时的秘书穿着皮裤，戴着牛仔帽，坐在一匹马上，背景是拉什莫尔山。诺姆的发型和化妆花费了近 4,000 美元的纳税人资金；马匹租金又花费了 20,000 美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "And more recently, Vulcan Elements, a rare earth magnet company linked to Donald Trump Jr., got $35 million in CHIPS Act funds from the Commerce Department despite being unqualified for the money, according to an investigation by ProPublica.",
+      "zh": "最近，根据 ProPublica 的一项调查，与小唐纳德·特朗普有关联的稀土磁体公司 Vulcan Elements 从商务部获得了 3500 万美元的 CHIPS 法案资金，尽管该公司不具备获得这笔资金的资格。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "No matter what legislative or regulatory changes the incoming blue wave may bring, there are clearly plenty of ways for people aligned with Trump to keep profiting from the president’s policies — especially if they have insider knowledge. Now there are even more opportunities for them to do so. Starting this week, major US markets are open 23 hours a day, five days a week, giving investors plenty of opportunities for well-placed trades, assuming they’re lucky enough to have the right intel.",
+      "zh": "无论即将到来的蓝色浪潮可能带来什么立法或监管变化，与特朗普结盟的人显然有很多方法可以继续从总统的政策中获利——特别是如果他们掌握内幕知识的话。现在他们有更多这样做的机会。从本周开始，美国主要市场每周 5 天、每天 23 小时开放，为投资者提供了大量进行有利交易的机会，前提是他们足够幸运地掌握了正确的信息。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "For now, the market has seemingly soured on Nvidia after Huang’s baffling congressional testimony, during which he said he had no idea Trump and other administration officials had a financial stake in Nvidia. Whatever the case, Huang is undeniably entangled in Trump’s grift web now.",
+      "zh": "目前，在黄仁勋在国会作证时表示，他不知道特朗普和其他政府官员拥有英伟达的财务股份，这让市场似乎对英伟达产生了兴趣。不管怎样，黄现在无可否认地卷入了特朗普的欺诈网络。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "immediately",
+      "surface": "immediately",
+      "context_en": "In late November, the stock market rallied immediately after Jensen Huang was reappointed as CEO of Nvidia — and so, likely, did President Donald Trump’s portfolio.",
+      "phonetic": "/əˈmiːdi.ətli/",
+      "pos": "adv.",
+      "meaning_zh": "立即；立即或毫不延迟。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "reappointed",
+      "surface": "reappointed",
+      "context_en": "In late November, the stock market rallied immediately after Jensen Huang was reappointed as CEO of Nvidia — and so, likely, did President Donald Trump’s portfolio.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "再次预约",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "reportedly",
+      "surface": "reportedly",
+      "context_en": "Trump reportedly faced up to $104 million in losses from the volatility that followed Huang’s departure.",
+      "phonetic": "/ɹɪˈpɔːtɪdli/",
+      "pos": "adv.",
+      "meaning_zh": "根据报道或谣言；据推测。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "volatility",
+      "surface": "volatility",
+      "context_en": "Trump reportedly faced up to $104 million in losses from the volatility that followed Huang’s departure.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "不稳定的状态",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "themselves",
+      "surface": "themselves",
+      "context_en": "When he pushed the board into bringing Huang back, the move fit a longtime pattern: the president, and those in his orbit, making decisions that benefited themselves in the name of national interest.",
+      "phonetic": "/ðəmˈsɛlvz/",
+      "pos": "pronoun",
+      "meaning_zh": "他们的反身格，第三人称复数人称代词。前面提到的一群人、动物或物体，作为动词的宾语或跟随介词（也用于强调）。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "foreknowledge",
+      "surface": "foreknowledge",
+      "context_en": "And, worse, Trump’s foreknowledge Huang was returning gave him (or anyone who knew what he was doing) a potential chance to cash in early on the news.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "预知、先见之明、先见之明、预知",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "long-standing",
+      "surface": "long-standing",
+      "context_en": "Donald Trump says Jensen Huang’s return is good for America, but it fits a long-standing pattern of self-enrichment.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "已经存在很长时间了。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "self-enrichment",
+      "surface": "self-enrichment",
+      "context_en": "Donald Trump says Jensen Huang’s return is good for America, but it fits a long-standing pattern of self-enrichment.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "自我充实",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "wp-content",
+      "surface": "wp-content",
+      "context_en": "![STK466_ELECTION_2024_CVirginia_F](https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK466_ELECTION_2024_CVirginia_F.webp?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "wp 内容",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "government",
+      "surface": "government",
+      "context_en": "“People are sick of a president, of a government, that is run by someone who just says, ‘Hey, as long as it makes Donald Trump, Donald Trump’s family, and Donald Trump’s friends richer, that’s okay,’” Warren said on CNN.",
+      "phonetic": "/ˈɡʌvə(n)mənt/",
+      "pos": "n.",
+      "meaning_zh": "有权制定和/或执行法律以控制国家、土地、人民或组织的机构。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "benefiting",
+      "surface": "benefiting",
+      "context_en": "Whether or not Trump was trading Nvidia stock, numerous reports indicate that he and his orbit have set a pattern of benefiting from privileged information.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "成为或提供利益。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "privileged",
+      "surface": "privileged",
+      "context_en": "Whether or not Trump was trading Nvidia stock, numerous reports indicate that he and his orbit have set a pattern of benefiting from privileged information.",
+      "phonetic": "/ˈpɹɪv(ɪ)lɪdʒd/",
+      "pos": "verb",
+      "meaning_zh": "授予某些特定权利或豁免；以特殊权利或豁免权进行投资；授权",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "In late November, the stock market rallied immediately after Jensen Huang was reappointed as CEO of Nvidia — and so, likely, did President Donald Trump’s portfolio.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "11 月底，黄仁勋再次被任命为 Nvidia 首席执行官后，股市立即上涨，唐纳德·特朗普总统的投资组合也可能如此。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "When he pushed the board into bringing Huang back, the move fit a longtime pattern: the president, and those in his orbit, making decisions that benefited themselves in the name of national interest.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when, that) · 共 33 词",
+      "zh": "当他推动董事会让黄回来时，此举符合长期模式：总统和他身边的人以国家利益的名义做出对自己有利的决定。"
+    },
+    {
+      "id": "s3",
+      "para_index": 0,
+      "en": "And, worse, Trump’s foreknowledge Huang was returning gave him (or anyone who knew what he was doing) a potential chance to cash in early on the news.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (who) · 共 27 词",
+      "zh": "更糟糕的是，特朗普预知黄蜂即将回归，这给了他（或任何知道他在做什么的人）一个在新闻发布之初就获利的潜在机会。"
+    },
+    {
+      "id": "s4",
+      "para_index": 0,
+      "en": "There’s no information yet indicating whether he did so, and that kind of knowledge wouldn’t typically be concerning for a president — except that under the Trump administration, a level of self-enrichment that was once unthinkable or scandalous has quickly become the new normal.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 44 词",
+      "zh": "目前还没有信息表明他是否这样做了，而且这种知识通常不会引起总统的关注——除了在特朗普政府的领导下，曾经不可想象或可耻的自我致富的程度很快就成为新常态。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

@@ -1,0 +1,462 @@
+{
+  "id": "2026-12-07-hacker-news-top-so-all-software-is-free-as-in-money-now",
+  "url_hash": "5c2aa0368253d035dcf8ae344ad0357fca2d55a5a13d5c5dfd0ea4b3be75da2b",
+  "title": "So all software is free as in money now?",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "self",
+  "published_at": "2026-12-07",
+  "original_url": "https://matduggan.com/so-all-software-is-free-as-in-money-now",
+  "cover_image": "",
+  "local_cover": "",
+  "local_media": {
+    "https://matduggan.com/content/images/2026/11/image.png": "media/2026-12-07-hacker-news-top-so-all-software-is-free-as-in-money-now/img_0351c6dd.webp",
+    "https://matduggan.com/content/images/2026/11/image-1.png": "media/2026-12-07-hacker-news-top-so-all-software-is-free-as-in-money-now/img_8ca4f88d.webp",
+    "https://matduggan.com/content/images/2026/11/image-2.png": "media/2026-12-07-hacker-news-top-so-all-software-is-free-as-in-money-now/img_d916d615.webp"
+  },
+  "tags": [
+    "Software",
+    "Engineering"
+  ],
+  "primary_category": "engineering",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2446,
+  "read_time_min": 13,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-11T13:03:47+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "A few weeks ago I was up late in my kitchen. I've always been a bad sleeper, starting from when I was 10 and would spend whole nights reading books and watching the clock slowly wind it way to when I had to get up and g…",
+    "takeaways": [
+      "A few weeks ago I was up late in my kitchen. I've always been a bad sleeper, starting from when I was 10 and would spen…",
+      "Originally creative software worked like....buying anything else expensive. It was a shrink-wrapped box that cost like…",
+      "I don't know. Meanwhile, the launcher has told me there's another update to the LLM Lightroom somehow. Right now the ra…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-07。",
+    "structure": "全文 38 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "A few weeks ago I was up late in my kitchen. I've always been a bad sleeper, starting from when I was 10 and would spend whole nights reading books and watching the clock slowly wind it way to when I had to get up and go to school. Like most things, I hoped it would go away when I was older and instead has now become something I've just gotten used to. My friends all know this about me, so I'm typically who you call if you also can't sleep or have a sick baby and want to speak to another adult. It's whatever the opposite of a superpower is.",
+      "zh": "几周前，我在厨房熬夜到很晚。我一直睡不好，从十岁开始，我会整晚读书，看着时钟慢慢走，直到我不得不起床去学校。像大多数事情一样，我希望当我长大后它会消失，但现在它已经成为我刚刚习惯的东西。我的朋友们都知道我的这一点，所以如果您也无法入睡或婴儿生病并且想与另一个成年人交谈，那么您通常会打电话给我。这就是超级大国的反面。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "It was during this period I got a text message from a friend with the line \"someone has made the Adobe Suite with AI and it's free\". Without any additional thought I proclaimed to my empty kitchen with its too-small European refrigerator \"that's the stupidest fucking thing I've ever heard\". There is frankly nothing worse than the endless cycle in tech of \"we've cracked a hard problem in an easy low effort way\". Every single time there is always a giant asterisks, something it doesn't do, something where the illusion falls away. Obviously I hadn't yet actually tried the software before I uttered this confident proclamation to my picture of a corgi as a dictator that I keep hanging on my kitchen wall.",
+      "zh": "就在这段时间，我收到了朋友发来的一条短信，上面写着“有人用AI制作了Adobe Suite，而且是免费的”。没有多想，我就对着空荡荡的厨房和那台太小的欧式冰箱宣称“这是我听过的最愚蠢的事情”。坦率地说，没有什么比“我们以一种简单、省力的方式解决了一个难题”的无休止循环更糟糕的了。每一次总会有一个巨大的星号，一些它不做的事情，一些幻觉消失的事情。显然，在我对我一直挂在厨房墙上的柯基犬作为独裁者的照片说出这个自信的宣言之前，我还没有真正尝试过这个软件。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "There was no way you could recreate what Adobe had made, right?",
+      "zh": "您无法重新创建 Adob​​e 所做的事情，对吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "When I graduated from college in 2008 and I watched in horror as my friends all moved back in with their parents, I decided I'd rather freeze to death in Chicago than suffer that fate. So I got a job that my childhood spent in local PC repair stores and college IT department helpdesks didn't really prepare me for by basically acting confidently. I was a corporate Mac IT contractor who wandered from skyscraper to skyscraper with my Manhattan Portage Messenger bag that had cost way too much money and hurt my shoulder with all the tools and spare 3.5 in hard drives I had to carry.",
+      "zh": "2008 年，当我大学毕业时，我惊恐地看着我的朋友们都搬回父母身边，我决定宁愿在芝加哥冻死，也不愿遭受这样的命运。因此，我找到了一份童年时期在当地 PC 维修店和大学 IT 部门服务台度过的工作，但我并没有真正做好准备，因为基本上表现得很自信。我是一名 Mac IT 承包商，我带着我的曼哈顿 Portage 邮差包在摩天大楼之间徘徊，这个包花了太多钱，而且我必须携带的所有工具和备用 3.5 英寸硬盘都伤了我的肩膀。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "The primary market for Macs at that time was college students and creative departments. Frankly, nobody else wanted them or had the budget for them. Creative departments inside of large corporations are a strange place to work. Often I would get escorted by security past rows and rows of cubicles (god remember when we thought cubicles were dehumanizing? We hadn't seen the unending horror of the open office plan yet). The creative department was usually the only place where even an attempt had been made to make the place less depressing. They often had like real books on shelves, art on the walls and the only employees in the entire place you would describe as \"fashionable\".",
+      "zh": "当时 Mac 的主要市场是大学生和创意部门。坦率地说，没有其他人想要它们或有足够的预算。大公司内部的创意部门是一个奇怪的工作场所。我经常会在保安的护送下经过一排又一排的小隔间（天啊，还记得我们什么时候认为小隔间是非人性化的吗？我们还没有看到开放式办公室计划带来的无尽的恐怖）。创意部门通常是唯一一个甚至试图让这个地方不那么压抑的地方。他们的书架上经常放着真正的书籍，墙上挂着艺术品，整个地方只有你可以形容为“时尚”的员工。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "The spaces were dominated by giant printers that would produce the full-size examples of \"wraps\" for buses or other large-scale advertisements. There were often a bank of color-calibrated monitors with hoods on them in a special area, which was always a thankless job. Color calibration was me attempting to prove with my little device that we were exactly on target with the Pantone colors on these specific monitors while the creative director would wander by, dressed like a college professor and confidently explain to me that \"it's closer to Classic Green not Poison Green\". They'd go get the Pantone color cards out of their office.",
+      "zh": "The spaces were dominated by giant printers that would produce the full-size examples of \"wraps\" for buses or other large-scale advertisements. There were often a bank of color-calibrated monitors with hoods on them in a special area, which was always a thankless job.颜色校准是我试图用我的小设备证明我们在这些特定显示器上的彩通颜色完全符合目标，而创意总监会漫步经过，穿着像大学教授，并自信地向我解释“它更接近经典绿色而不是毒绿色”。 They'd go get the Pantone color cards out of their office.",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "![](https://matduggan.com/content/images/2026/11/image.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "![](https://matduggan.com/content/images/2026/11/image-1.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "From my perspective it seemed like a lot of people arguing a lot over whether to move rectangles in InDesign. There was no question that the tools they were using were Adobe tools. Nobody ever even asked if they really needed Adobe, in the same way that nobody ever asks \"is water pressure actually important\".",
+      "zh": "从我的角度来看，似乎很多人都在争论是否在 InDesign 中移动矩形。毫无疑问，他们使用的工具是 Adob​​e 工具。甚至没有人问过他们是否真的需要 Adob​​e，就像没有人问过“水压真的很重要”一样。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "The most reliable work I got was from a design studio in River North run by a woman named Donna. Donna was a life-long Chicagoan who seemed to liked me as an employee exclusively based on my willingness to walk and talk with her as she endlessly patrolled the upper level walkway. The pit area were all the designers and the upper ring was the senior staff. They did a lot of print advertisements and campaigns, which meant fonts.",
+      "zh": "我得到的最可靠的工作来自北河的一家设计工作室，由一位名叫唐娜的女士经营。唐娜是一个终生的芝加哥人，她似乎完全喜欢我作为一名员工，因为我愿意在她无休止地在上层走道上巡逻时与她散步和交谈。坑区全是设计师，上环则是资深工作人员。他们做了很多印刷广告和活动，这意味着字体。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Fonts, for those unaware, need to be licensed to be used. Default fonts, at least for Donna, were basically trash not to be trusted as even placeholders. She was the keeper of the font licenses and the font license software, ensuring everything was paid for and allocated correctly. She liked to issue threats and then pretend they were a joke. \"If a campaign ships with an unlicensed font, it'll be your ass! Anyway have a great day.\" She used to smoke in the alleyway behind the building in her pantsuits and a folded Wall Street Journal.",
+      "zh": "对于那些不知道的人来说，字体需要获得许可才能使用。默认字体，至少对于唐娜来说，基本上都是垃圾，甚至连占位符都不值得信任。她是字体许可证和字体许可证软件的保管人，确保所有费用均已支付并正确分配。她喜欢发出威胁，然后假装这是一个笑话。 “如果某个活动附带未经许可的字体，那你就完蛋了！无论如何，祝你有美好的一天。”她常常穿着裤装，拿着一本折叠起来的《华尔街日报》，在大楼后面的小巷里抽烟。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "I spent almost the rest of my time that wasn't spent on fonts troubleshooting problems with Adobe software. Teams would get legitimately nervous before updates to their core applications. Any changes to a shortcut would be met with a chorus of boos from the pit. The workflow was mostly ensuring that the local network share was up, backed up and performant. A lot of my day was ensuring the tape backups were working, shipping one set of backups to Iron Mountain for offsite storage which sounds cooler than it was.",
+      "zh": "我几乎把剩下的时间都花在了解决 Adob​​e 软件字体问题上。在更新核心应用程序之前，团队肯定会感到紧张。对捷径的任何改变都会引起维修区的一片嘘声。工作流程主要是确保本地网络共享正常运行、备份并保持高性能。我一天的大部分时间都在确保磁带备份正常工作，将一组备份运送到铁山进行异地存储，这听起来比实际更酷。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Visiting the Temple of Adobe",
+      "zh": "参观土坯神庙",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "I was invited out to the temple of Adobe out in San Jose to chat with the folks there once. I don't remember the exact chain of events, but it was basically a large Adobe customer who wanted to ensure that they got some face time and I tagged along. I was horrified when you walked up to the building because at the time (around 2011) it basically looked like a bank. The lobby smelled like sorta old fabric and the offices were surprisingly run-down. Like as it turns out the nerve center for Photoshop was not quite as lux as that price tag would lead you to believe.",
+      "zh": "有一次我被邀请去圣何塞的阿多比神庙与那里的人们聊天。我不记得具体的事件链，但基本上是一个 Adob​​e 的大客户，想要确保他们有一些会面时间，我也跟着一起。当你走向这座大楼时，我感到震惊，因为当时（2011 年左右）它基本上看起来像一家银行。大厅闻起来有股旧布料的味道，办公室也出奇地破旧。事实证明 Photoshop 的神经中枢并不像价格标签让您相信的那么奢华。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "It also didn't help that I never know how to dress for California weather. It's always colder than you think it would be? So after I tried and failed to find their parking garage, I ended up finding cheap(ish) parking like 5 blocks away and showed up to their office sweaty and flustered.",
+      "zh": "我从来不知道如何根据加州的天气着装，这也无济于事。天气总是比你想象的要冷？因此，在我尝试找到他们的停车场但失败后，我最终在 5 个街区外找到了便宜的停车场，然后满头大汗、心慌意乱地来到了他们的办公室。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "But after spending the day with the folks there it was hard not to walk away with the impression that they cared deeply and truly about the sorts of creative problems their customers were trying to solve. They looked like the designers I was working with back in Chicago, with the same earrings and cool rolled up shirts. The demo stuff they were showing, I didn't really care about the software but I did care a lot about \"is there maybe a way to shim a cheaper alternative to Adobe in there?\"",
+      "zh": "但在与那里的人们度过了一天之后，很难不留下这样的印象：他们深深而真正地关心客户试图解决的各种创造性问题。他们看起来就像我在芝加哥时一起工作的设计师，戴着同样的耳环和很酷的卷起的衬衫。他们展示的演示内容，我并不真正关心该软件，但我确实非常关心“是否有一种方法可以在那里提供比 Adob​​e 更便宜的替代品？”",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "In short the people I met were very impressive and the answer was no. They had answers to every question I could imagine and every question my users had come up with. The software looked amazing and had just endless seas of options nested under options. I walked away with the complete confidence that regardless of what happened, unless they made a series of just catastrophic mistakes, they were entrenched forever in the creative space.",
+      "zh": "简而言之，我遇到的人都非常令人印象深刻，但答案是否定的。他们对我能想到的每个问题以及我的用户提出的每个问题都有答案。该软件看起来很棒，并且选项下嵌套着无数的选项。我满怀信心地离开，无论发生什么，除非他们犯了一系列灾难性的错误，否则他们将永远在创意空间中根深蒂固。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Then they made a bunch of catastrophic mistakes.",
+      "zh": "然后他们犯了一系列灾难性的错误。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Software licenses and unlimited data",
+      "zh": "软件许可证和无限数据",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Originally creative software worked like....buying anything else expensive. It was a shrink-wrapped box that cost like an eye-watering amount, I think I remember $649 for Photoshop at some point. Then that turned into the Suite where it made sense to buy a license for the suite. This was kind of Adobe at the height of their powers, where it was cheaper to buy the whole rather than get the two parts you needed so then their file formats and patterns became just the default. Everyone needed one part of the suite so it was hard to kinda wedge yourself in there. If an upstart showed up they were typically acquired and then rolled into the Suite.",
+      "zh": "最初的创意软件就像……购买其他昂贵的东西。这是一个收缩包装的盒子，价格令人眼花缭乱，我记得 Photoshop 的价格是 649 美元。然后就变成了套件，购买该套件的许可证是有意义的。这就是 Adob​​e 的鼎盛时期，购买整个产品比购买所需的两个部分更便宜，因此他们的文件格式和模式就成为默认的。每个人都需要套房的一部分，所以很难把自己挤进去。如果有新贵出现，他们通常会被收购，然后进入套件。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Then Adobe watered down the value argument. I was still like vaguely involved with the entire ecosystem when the switch happened to Creative Cloud. It's kind of hard to...overstate how angry this made people. I don't think anyone has truly really measured the pure fucking fury that Adobe generated with this move. The combination of \"there is no such thing as a perpetual license\", the aggressive dark patterns for signup and the cancellation fees fundamentally changed the relationship Adobe had with its customers. Basically when Adobe retired perpetual license like a jersey, the vibes changed and the party was over.",
+      "zh": "然后 Adob​​e 淡化了价值论点。当转向 Creative Cloud 时，我仍然模糊地参与了整个生态系统。很难……夸大这让人们多么愤怒。我认为没有人真正衡量过 Adob​​e 这一举动所引发的纯粹的愤怒。 “不存在永久许可证这样的东西”、激进的黑暗模式注册和取消费用从根本上改变了 Adob​​e 与其客户的关系。基本上，当 Adob​​e 像球衣一样退役永久许可证时，氛围发生了变化，聚会就结束了。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The best way I can describe it: some companies rely on the perception by their user that they have their best interest at heart. Apple is sorta like this. Adobe, I'd argue, was like this. The Microsoft Office team is maybe a bit like this as well. If Amazon screws you over well that's just them being their natural selves. Some greed is tolerated because they're cool and its understood to be a premium product. But if you cross sort of an invisible line of greed, the product is ruined in the minds of the consumers.",
+      "zh": "我可以描述它的最好方式是：一些公司依赖于用户的看法，即他们将自己的最大利益放在心上。苹果就是这样。我认为 Adob​​e 就是这样。 Microsoft Office 团队可能也有点像这样。如果亚马逊把你搞得一团糟，那只是他们本性而已。有些贪婪是可以容忍的，因为它们很酷并且被认为是优质产品。但如果你跨越了某种无形的贪婪线，那么产品就会在消费者心目中被毁掉。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "For a lot of people, the butterfly keyboard Mac with no ports that broke a lot destroyed the entire concept of the Mac laptop for them. It was a shitty product that didn't work well that Apple didn't care enough to fix. There wasn't really a \"coming back\" for those users, because the illusion was shattered. Apple wasn't a cool group of creative California people they were assholes who were telling them to pound sand. Part of the mystique was killed and then you are left with a broken laptop and a trip to a dying strip mall.",
+      "zh": "对于很多人来说，没有端口的蝴蝶键盘 Mac 破坏了很多东西，破坏了他们对 Mac 笔记本电脑的整个概念。这是一款性能不佳的劣质产品，苹果公司并没有足够重视去修复。这些用户并没有真正“回归”，因为幻想破灭了。苹果公司并不是一群很酷、富有创意的加州人，他们是一群告诉他们去砸沙子的混蛋。部分神秘感消失了，然后你只剩下一台坏掉的笔记本电脑和去一家垂死的购物中心的旅程。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Microsoft Office was never the cheapest way to do a spreadsheet, word processing or slides, but it was pretty cheap and the file formats became the defacto standard.",
+      "zh": "Microsoft Office 从来都不是制作电子表格、文字处理或幻灯片的最便宜的方式，但它相当便宜，而且文件格式成为事实上的标准。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Then suddenly everyone collectively decided to cross the greed line at the same time.",
+      "zh": "然后突然大家集体决​​定同时跨越贪婪线。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "AI as the pushback",
+      "zh": "人工智能作为阻力",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "So I downloaded LightCraft as the primary Adobe software I use now is Lightroom. I've paid a subscription for...many moons for it. It works quite well, does exactly what I need. I had downloaded it expecting to hate it. Most LLM stuff looks nice and runs like shit, ending up being a giant waste of time. I also eye-rolled at \"rewritten in Rust\" which has become this new slang for \"I didn't write any of it myself\". At this rate nobody on earth will have ever hand-written Rust.",
+      "zh": "所以我下载了 LightCraft，因为我现在使用的主要 Adob​​e 软件是 Lightroom。我已经为它支付了……很多个月的订阅费用。它工作得很好，完全符合我的需要。我下载了它，以为会讨厌它。大多数法学硕士的东西看起来不错，但运行起来却很糟糕，最终变成了巨大的时间浪费。我还对“用 Rust 重写”翻了个白眼，它已经成为“我自己没有写任何东西”的新俚语。按照这个速度，地球上没有人会手写 Rust。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "The first sign something was good was how quickly it started. Adobe stuff opens slow, I assume to ensure that my paperwork is in order back at HQ. It also sipped RAM and CPU. As I went through my \"workflow\" which is a fancy way of saying \"I take phone photos that suck very much and then try to make them slightly better\", I was really impressed. The things weren't all in the same place, but more or less it worked as I expected it to.",
+      "zh": "某件事好坏的第一个迹象就是它开始得有多快。 Adobe 的东西打开速度很慢，我想确保我的文书工作在总部是井然有序的。它还消耗 RAM 和 CPU。当我经历我的“工作流程”时，这是一种奇特的说法，“我用手机拍的照片很糟糕，然后尝试让它们变得更好一点”，我真的印象深刻。这些东西并不都在同一个地方，但或多或​​少它按照我的预期工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "To be clear, I'm not suggesting these things are bulletproof. For instance, the Artcraft launcher is constantly telling me the launcher has an update. I'll hit update and it'll throw an error message. I'll quit the app and then it....seems to have applied the update?",
+      "zh": "需要明确的是，我并不是说这些东西是无懈可击的。例如，Artcraft 启动器不断告诉我启动器有更新。我会点击更新，它会抛出一条错误消息。我将退出该应用程序，然后它......似乎已经应用了更新？",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "![](https://matduggan.com/content/images/2026/11/image-2.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "I also spent a few hours with DesignCraft which is their Adobe InDesign alternative and like we're still pretty far from that replacing InDesign as of right now. Great if you have some straight-forward needs for InDesign, but I think the Adobe moat is pretty strong there. InDesign people live or die by impossibly hard to detect errors.",
+      "zh": "我还花了几个小时使用 DesignCraft，这是他们的 Adob​​e InDesign 替代品，目前我们距离取代 InDesign 还很远。如果您对 InDesign 有一些直接的需求，那就太好了，但我认为 Adob​​e 的护城河非常强大。 InDesign 人员的生死存亡都取决于极其难以发现的错误。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "All that said, I was surprised how close a lot of the features got. Especially considering this is an LLM written clean-room implementation. Now to be clear I'm not a lawyer and that explanation makes no sense to me. I don't know why a \"clean-room rewrite by an LLM\" would be better than you making a Lightroom knockoff by hand. Feels like the clean-room part is making this sound a lot more scientific than it is. But as I spent hours clicking around and trying things out, I started to get a pit in my stomach.",
+      "zh": "话虽如此，令我惊讶的是许多功能如此接近。特别是考虑到这是法学硕士编写的洁净室实施。现在要澄清的是，我不是律师，这种解释对我来说毫无意义。我不知道为什么“由法学硕士进行无尘室重写”会比你手工制作 Lightroom 仿制品更好。感觉洁净室部分让这听起来比实际更科学。但当我花了几个小时四处浏览并尝试各种东西时，我开始感到胃痛。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "The best and worst thing about tech is that everything is constantly changing all the time. We've now gone from the moat being the price, distribution and shelf space to file formats, enterprise sales team to now the last remaining trickle of water being muscle memory and intellectual property. I was reading the interview in Ars with the folks behind this and the quote that popped out to me was \"I one-shotted Photoshop. The whole thing\". https://arstechnica.com/ai/2026/10/software-is-over-bold-ai-developer-takes-aim-at-adobe-with-open-source-clones/",
+      "zh": "关于科技最好和最坏的事情是一切都在不断变化。我们现在已经从价格、分销和货架空间到文件格式、企业销售团队作为护城河，现在剩下的最后一滴水是肌肉记忆和知识产权。我正在读 Ars 上对这件事背后的人的采访，我突然想到的一句话是“我一次性使用了 Photoshop。整个事情”。 https://arstechnica.com/ai/2026/10/software-is-over-bold-ai-developer-takes-aim-at-adobe-with-open-source-clones/",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "That is a crazy sentence. If you aren't a developer, let me put it like this. Imagine if you read about the construction of Notre-Dame de Paris. Generations of workers, precise and hard to learn techniques, the whole thing. Some design elements we still don't fully understand today how they work. Then someone in Texas made a giant 3D printer that shot out a one to one copy in six months. Also there's a gift shop.",
+      "zh": "这是一句疯狂的话。如果您不是开发人员，让我这样说。想象一下，如果您读到巴黎圣母院的建设情况。一代又一代的工人，精确而难学的技术，这一切。有些设计元素今天我们仍然没有完全理解它们是如何工作的。然后，德克萨斯州的某人制造了一台巨型 3D 打印机，可以在六个月内打印出一对一的副本。还有一家礼品店。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "I increasingly think the way we think about moats and barriers in software was always wrong. I think the actual moat was the goodwill built up over decades, the trust that these were professional tools and the people behind them wanted the best for you. Plus the 15+ years of muscle memory and just comfort in this ecosystem. You can 3D print software but you cannot really clean-room generate trust.",
+      "zh": "我越来越认为我们对软件中护城河和障碍的思考方式总是错误的。我认为真正的护城河是几十年来建立的商誉，相信这些是专业工具，并且它们背后的人希望为您提供最好的服务。再加上超过 15 年的肌肉记忆和在这个生态系统中的舒适感。您可以使用 3D 打印软件，但无法真正在洁净室中产生信任。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "But right now you don't need to, because every incumbent keeps giving their trust away, one dark pattern at a time.",
+      "zh": "但现在你不需要这样做，因为每个现任者都在不断放弃他们的信任，一次一个黑暗的模式。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "So what does this mean for software, if Adobe and Microsoft cannot keep the moat going? What if CADCraft does get good enough to threaten AutoCAD, a product with muscle memory older than some nations? Are we ever going to sell desktop software again, or is the future just an endless series of clones, produced by LLMs, with what specific features you want?",
+      "zh": "那么，如果 Adob​​e 和 Microsoft 无法维持护城河，这对软件意味着什么呢？如果 CADCraft 确实变得足够好，足以威胁到 AutoCAD 这个具有比某些国家更古老的肌肉记忆产品，该怎么办？我们是否会再次销售桌面软件，或者未来只是法学硕士生产的一系列无穷无尽的克隆产品，具有您想要的特定功能？",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "I don't know. Meanwhile, the launcher has told me there's another update to the LLM Lightroom somehow. Right now the race feels weirdly inevitably, like watching a horse beat a car once and knowing in your heart that the car is gonna win in the end.",
+      "zh": "我不知道。与此同时，启动器告诉我 LLM Lightroom 又进行了一次更新。现在，比赛给人一种奇怪的不可避免的感觉，就像看着一匹马打败了一辆汽车，然后你心里就知道汽车最终会获胜。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "superpower",
+      "surface": "superpower",
+      "context_en": "It's whatever the opposite of a superpower is.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "权力过大或过大。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "additional",
+      "surface": "additional",
+      "context_en": "Without any additional thought I proclaimed to my empty kitchen with its too-small European refrigerator \"that's the stupidest fucking thing I've ever heard\".",
+      "phonetic": "/əˈdɪʃənəl/",
+      "pos": "adj.",
+      "meaning_zh": "添加了一些东西。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "proclaimed",
+      "surface": "proclaimed",
+      "context_en": "Without any additional thought I proclaimed to my empty kitchen with its too-small European refrigerator \"that's the stupidest fucking thing I've ever heard\".",
+      "phonetic": "/pɹoʊˈkleɪmd/",
+      "pos": "verb",
+      "meaning_zh": "宣布或宣告。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "refrigerator",
+      "surface": "refrigerator",
+      "context_en": "Without any additional thought I proclaimed to my empty kitchen with its too-small European refrigerator \"that's the stupidest fucking thing I've ever heard\".",
+      "phonetic": "/ɹɪˈfɹɪd͡ʒəˌɹeɪtə/",
+      "pos": "noun",
+      "meaning_zh": "用于通过冷藏来保持食物新鲜的家用电器（简称冰箱）。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "proclamation",
+      "surface": "proclamation",
+      "context_en": "Obviously I hadn't yet actually tried the software before I uttered this confident proclamation to my picture of a corgi as a dictator that I keep hanging on my kitchen wall.",
+      "phonetic": "/ˌpɹɒkləˈmeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "已宣布的声明；正式公开公告。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "department",
+      "surface": "department",
+      "context_en": "So I got a job that my childhood spent in local PC repair stores and college IT department helpdesks didn't really prepare me for by basically acting confidently.",
+      "phonetic": "/dɪˈpɑːtm(ə)nt/",
+      "pos": "n.",
+      "meaning_zh": "一部分、部分或细分部分。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "confidently",
+      "surface": "confidently",
+      "context_en": "So I got a job that my childhood spent in local PC repair stores and college IT department helpdesks didn't really prepare me for by basically acting confidently.",
+      "phonetic": "/ˈkɒnfɪdəntli/",
+      "pos": "adv.",
+      "meaning_zh": "充满自信地；充满信心；具有强有力的保证；积极地。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "contractor",
+      "surface": "contractor",
+      "context_en": "I was a corporate Mac IT contractor who wandered from skyscraper to skyscraper with my Manhattan Portage Messenger bag that had cost way too much money and hurt my shoulder with all the tools and spare 3.5 in hard drives I had to carry.",
+      "phonetic": "/ˈkɒnˌtɹæk.tə(ɹ)/",
+      "pos": "noun",
+      "meaning_zh": "建造或改进建筑物的个人或公司。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "skyscraper",
+      "surface": "skyscraper",
+      "context_en": "I was a corporate Mac IT contractor who wandered from skyscraper to skyscraper with my Manhattan Portage Messenger bag that had cost way too much money and hurt my shoulder with all the tools and spare 3.5 in hard drives I had to carry.",
+      "phonetic": "/ˈskaɪˌskɹeɪp.ə(ɹ)/",
+      "pos": "noun",
+      "meaning_zh": "一栋非常高的建筑，有很多层。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "departments",
+      "surface": "departments",
+      "context_en": "The primary market for Macs at that time was college students and creative departments.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一部分、部分或细分部分。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "corporations",
+      "surface": "corporations",
+      "context_en": "Creative departments inside of large corporations are a strange place to work.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "由法律或法律授权设立的法人团体，独立于其成员的存在而持续存在，并具有与其成员不同的权力和责任。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "dehumanizing",
+      "surface": "dehumanizing",
+      "context_en": "Often I would get escorted by security past rows and rows of cubicles (god remember when we thought cubicles were dehumanizing?",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "夺走人性；消除或否认人的品质、特征或属性；去个性化。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "I've always been a bad sleeper, starting from when I was 10 and would spend whole nights reading books and watching the clock slowly wind it way to when I had to get up and go to school.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when) · 共 38 词",
+      "zh": "我一直睡不好，从十岁开始，我会整晚读书，看着时钟慢慢走，直到我不得不起床去学校。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "Like most things, I hoped it would go away when I was older and instead has now become something I've just gotten used to.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when) · 共 24 词",
+      "zh": "像大多数事情一样，我希望当我长大后它会消失，但现在它已经成为我刚刚习惯的东西。"
+    },
+    {
+      "id": "s3",
+      "para_index": 0,
+      "en": "My friends all know this about me, so I'm typically who you call if you also can't sleep or have a sick baby and want to speak to another adult.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, who) · 共 30 词",
+      "zh": "我的朋友们都知道我的这一点，所以如果您也无法入睡或婴儿生病并且想与另一个成年人交谈，那么您通常会打电话给我。"
+    },
+    {
+      "id": "s4",
+      "para_index": 1,
+      "en": "It was during this period I got a text message from a friend with the line \"someone has made the Adobe Suite with AI and it's free\".",
+      "structure": "简单句结构 · 共 27 词",
+      "zh": "就在这段时间，我收到了朋友发来的一条短信，上面写着“有人用AI制作了Adobe Suite，而且是免费的”。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
