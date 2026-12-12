@@ -432,3 +432,59 @@ def test_indented_imports_are_accepted_as_lazy(sandbox):
     items = _by_key(run_doctor(root=sandbox["root"]))
     assert items["desktop_lazy_import"]["status"] == "pass"
     assert items["creator_pack_lazy_import"]["status"] == "pass"
+
+
+# ---------------------------------------------------------------------------
+# v3.0.0 · 社媒草稿桥接惰性导入守卫
+# ---------------------------------------------------------------------------
+
+
+def test_social_bridge_lazy_import_guard(sandbox):
+    target = sandbox["root"] / "src" / "social_bridge.py"
+    target.write_text("from __future__ import annotations\nimport win32gui\n", encoding="utf-8")
+    report = run_doctor(root=sandbox["root"])
+    assert _by_key(report)["social_bridge_lazy_import"]["status"] == "fail"
+
+    target.write_text(
+        '"""probe"""\nfrom __future__ import annotations\n\nimport json\n\n\ndef probe():\n'
+        "    import ctypes\n    import win32gui\n    return ctypes, win32gui, json\n",
+        encoding="utf-8",
+    )
+    report = run_doctor(root=sandbox["root"])
+    assert _by_key(report)["social_bridge_lazy_import"]["status"] == "pass"
+
+
+def test_repo_gitignore_covers_social_local_data():
+    """仓库 .gitignore 必须覆盖社媒台账与坐标（本机私有数据）。"""
+
+    text = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert "data/publish_ledger.json" in text
+    assert "data/draft_coords.json" in text
+
+
+# ---------------------------------------------------------------------------
+# v3.0.0 · 社媒草稿桥接惰性导入守卫
+# ---------------------------------------------------------------------------
+
+
+def test_social_bridge_lazy_import_guard(sandbox):
+    target = sandbox["root"] / "src" / "social_bridge.py"
+    target.write_text("from __future__ import annotations\nimport win32gui\n", encoding="utf-8")
+    report = run_doctor(root=sandbox["root"])
+    assert _by_key(report)["social_bridge_lazy_import"]["status"] == "fail"
+
+    target.write_text(
+        '"""probe"""\nfrom __future__ import annotations\n\nimport json\n\n\ndef probe():\n'
+        "    import ctypes\n    import win32gui\n    return ctypes, win32gui, json\n",
+        encoding="utf-8",
+    )
+    report = run_doctor(root=sandbox["root"])
+    assert _by_key(report)["social_bridge_lazy_import"]["status"] == "pass"
+
+
+def test_repo_gitignore_covers_social_local_data():
+    """仓库 .gitignore 必须覆盖社媒台账与坐标（本机私有数据）。"""
+
+    text = (ROOT / ".gitignore").read_text(encoding="utf-8")
+    assert "data/publish_ledger.json" in text
+    assert "data/draft_coords.json" in text

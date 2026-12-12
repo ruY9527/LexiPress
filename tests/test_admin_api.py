@@ -813,3 +813,419 @@ def test_creator_page_lists_article_options(client):
     html = client.get("/creator").text
     assert "自动挑今日最优 1 篇" in html
     assert "window.CREATOR_PAGE" in html
+
+
+# ---------------------------------------------------------------------------
+# v3.0.0 · SocialDraftBridge API
+# ---------------------------------------------------------------------------
+
+
+def _write_png(path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * 32)
+
+
+def _social_pack(tmp_path: Path) -> Path:
+    """在临时 output/creator 下构造 1 个含卡片与文案的素材包。"""
+
+    root = tmp_path / "creator"
+    pack = root / "2026-12-12_social-pack"
+    (pack / "cards").mkdir(parents=True)
+    for name in ("01_cover.png", "02_card.png", "03_card.png"):
+        _write_png(pack / "cards" / name)
+    (pack / "copywriting").mkdir()
+    (pack / "copywriting" / "article_bilingual.md").write_text("# 双语长文\n\nBody.", encoding="utf-8")
+    manifest = {
+        "generated_at": "2026-12-12T12:00:00",
+        "date": "2026-12-12",
+        "article_id": "2026-12-11-demo",
+        "title": "The AI Avalanche Continues to Sweep Over Math",
+        "cards": {
+            "card_files": [
+                str(pack / "cards" / "01_cover.png"),
+                str(pack / "cards" / "02_card.png"),
+                str(pack / "cards" / "03_card.png"),
+            ],
+            "card_count": 3,
+        },
+        "copywriting": {"article_bilingual": str(pack / "copywriting" / "article_bilingual.md")},
+        "xhs_payload": {
+            "title": "外刊精读｜一场正在发生的 AI 雪崩还在加速，数学界几乎无法招架",
+            "body": "今日精选外刊精读。\n\n#外刊精读 #英语学习",
+            "tags": ["#外刊精读", "英语学习", "每日英语", "AI 前沿科技", "深度长文"],
+        },
+        "ximalaya_payload": {"title": "数学世界的 AI 雪崩", "description": "本期导读", "tags": ["外刊精读"]},
+    }
+    (pack / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+    return root
+
+
+def _patch_social_paths(monkeypatch, tmp_path: Path) -> Path:
+    import src.admin.routes_api as api
+
+    root = _social_pack(tmp_path)
+    monkeypatch.setattr(api, "CREATOR_OUTPUT_DIR", root)
+    monkeypatch.setattr(api, "SOCIAL_LEDGER_FILE", tmp_path / "publish_ledger.json")
+    monkeypatch.setattr(api, "SOCIAL_COORDS_FILE", tmp_path / "draft_coords.json")
+    return root
+
+
+def _mock_runner(tmp_path: Path, *, draft_ok: bool = True, windows: str | None = None):
+    from src import social_bridge as social
+
+    script = tmp_path / "publish_draft.py"
+    script.write_text("# fake\n", encoding="utf-8")
+    window_line = windows if windows is not None else "11\t(0, 0, 2560, 1440)\t小红书创作服务平台 - Google Chrome"
+
+    def fake(argv, timeout):
+        if "--list-windows" in argv:
+            return 0, window_line, ""
+        shot_dir = Path(argv[argv.index("--shot-dir") + 1])
+        shot_dir.mkdir(parents=True, exist_ok=True)
+        if draft_ok:
+            _write_png(shot_dir / "_xhs_07_saved.png")
+            return 0, "[6/6 save draft — NEVER clicking Publish]\n", ""
+        return 1, "[4/6 body]\n", "RuntimeError: paste failed"
+
+    return social.Win32DraftRunner(
+        script_path=script,
+        exec_runner=fake,
+        output_root=tmp_path / "creator",
+        coords_store=social.CoordStore(
+            coords_path=tmp_path / "draft_coords.json", resolution="2560x1440"
+        ),
+    )
+
+
+def test_social_status_reports_platforms_and_overview(client, monkeypatch):
+    import src.admin.routes_api as api
+
+    payload = {
+        "available": True,
+        "script_found": True,
+        "script_path": "x/publish_draft.py",
+        "windows": [{"hwnd": "1", "rect": "", "title": "小红书创作服务平台"}],
+        "platforms": {
+            "xhs": {"ready": True, "url": "https://creator.xiaohongshu.com", "window_title": "小红书创作服务平台"},
+            "douyin": {"ready": False, "url": "https://creator.douyin.com", "window_title": ""},
+        },
+        "coords": {"xhs": {"platform": "xhs", "resolution": "2560x1440", "coords": {"save": [1066, 1342]}}},
+        "overview": {"packs": 1, "counts": {"pending": 4, "draft_saved": 0, "published": 0, "skipped": 0}},
+    }
+    monkeypatch.setattr(api, "_social_status_payload", lambda: payload)
+    body = client.get("/api/social/status").json()
+    assert body["ok"] is True
+    assert body["data"]["platforms"]["xhs"]["ready"] is True
+    assert body["data"]["platforms"]["douyin"]["ready"] is False
+    assert body["data"]["overview"]["packs"] == 1
+
+
+def test_draft_preview_returns_clipped_payload(client, tmp_path, monkeypatch):
+    _patch_social_paths(monkeypatch, tmp_path)
+    body = client.get("/api/creator/packs/2026-12-12_social-pack/draft-preview?platform=xhs").json()
+    data = body["data"]
+    assert body["ok"] is True
+    assert len(data["title"]) <= 18
+    assert len(data["tags"]) <= 4
+    assert data["char_counts"]["total_with_tags"] <= 1000
+    assert len(data["image_urls"]) == 3
+    assert data["publish_status"]["xiaohongshu"]["status"] == "pending"
+
+
+def test_draft_preview_douyin_strips_decorators(client, tmp_path, monkeypatch):
+    _patch_social_paths(monkeypatch, tmp_path)
+    data = client.get("/api/creator/packs/2026-12-12_social-pack/draft-preview?platform=douyin").json()["data"]
+    assert len(data["title"]) <= 16
+    assert "《" not in data["title"] and "｜" not in data["title"]
+    assert data["platform"] == "douyin"
+    assert data["image_urls"]
+
+
+def test_draft_preview_rejects_unknown_pack_and_platform(client, tmp_path, monkeypatch):
+    _patch_social_paths(monkeypatch, tmp_path)
+    assert client.get("/api/creator/packs/nope/draft-preview?platform=xhs").status_code == 422
+    assert client.get("/api/creator/packs/2026-12-12_social-pack/draft-preview?platform=tiktok").status_code == 422
+
+
+def test_publish_status_patch_updates_ledger(client, tmp_path, monkeypatch):
+    _patch_social_paths(monkeypatch, tmp_path)
+    res = client.patch(
+        "/api/creator/packs/2026-12-12_social-pack/publish-status",
+        json={"platform": "xiaohongshu", "status": "published", "post_url": "https://xhs.example/p/1", "note": "已发"},
+    )
+    assert res.status_code == 200
+    state = res.json()["data"]["state"]
+    assert state["status"] == "published"
+    assert state["post_url"] == "https://xhs.example/p/1"
+    assert state["note"] == "已发"
+
+    # 双写落盘：manifest + 全局索引
+    root = tmp_path / "creator"
+    manifest = json.loads((root / "2026-12-12_social-pack" / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["publish_status"]["xiaohongshu"]["status"] == "published"
+    ledger = json.loads((tmp_path / "publish_ledger.json").read_text(encoding="utf-8"))
+    assert ledger["packs"]["2026-12-12_social-pack"]["publish_status"]["xiaohongshu"]["post_url"].endswith("/1")
+
+    # 省略字段不覆盖既有值
+    res = client.patch(
+        "/api/creator/packs/2026-12-12_social-pack/publish-status",
+        json={"platform": "douyin", "status": "skipped"},
+    )
+    assert res.json()["data"]["state"]["status"] == "skipped"
+    assert res.json()["data"]["publish_status"]["xiaohongshu"]["post_url"].endswith("/1")
+
+
+def test_publish_status_patch_rejects_invalid_values(client, tmp_path, monkeypatch):
+    _patch_social_paths(monkeypatch, tmp_path)
+    assert (
+        client.patch(
+            "/api/creator/packs/2026-12-12_social-pack/publish-status",
+            json={"platform": "xiaohongshu", "status": "uploading"},
+        ).status_code
+        == 422
+    )
+    assert (
+        client.patch(
+            "/api/creator/packs/2026-12-12_social-pack/publish-status",
+            json={"platform": "bilibili", "status": "pending"},
+        ).status_code
+        == 422
+    )
+    assert (
+        client.patch(
+            "/api/creator/packs/..%2F..%2Fetc/publish-status",
+            json={"platform": "xiaohongshu", "status": "pending"},
+        ).status_code
+        in (404, 422)
+    )
+
+
+def test_save_draft_success_marks_draft_saved(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    _patch_social_paths(monkeypatch, tmp_path)
+    monkeypatch.setattr(api, "_social_runner", lambda: _mock_runner(tmp_path))
+    res = client.post(
+        "/api/creator/packs/2026-12-12_social-pack/save-draft",
+        json={"platform": "xhs", "title": "微调后的标题", "start_from": "nav"},
+    )
+    assert res.status_code == 200
+    body = res.json()
+    assert body["ok"] is True
+    data = body["data"]
+    assert data["ok"] is True
+    assert data["status"] == "draft_saved"
+    assert data["shots"] and data["shots"][0].endswith("_xhs_07_saved.png")
+    assert data["shot_urls"][0].startswith("/api/social/shot?path=")
+    assert data["payload"]["title"] == "微调后的标题"
+    assert data["publish_status"]["xiaohongshu"]["status"] == "draft_saved"
+
+
+def test_save_draft_failure_keeps_pending_and_reports_step(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    _patch_social_paths(monkeypatch, tmp_path)
+    monkeypatch.setattr(api, "_social_runner", lambda: _mock_runner(tmp_path, draft_ok=False))
+    body = client.post(
+        "/api/creator/packs/2026-12-12_social-pack/save-draft",
+        json={"platform": "xhs"},
+    ).json()
+    assert body["ok"] is True
+    assert body["data"]["ok"] is False
+    assert body["data"]["failed_step"] == "body"
+    assert "paste failed" in body["data"]["error"]
+    assert body["data"]["publish_status"]["xiaohongshu"]["status"] == "pending"
+
+
+def test_save_draft_preflight_blocks_without_window(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    _patch_social_paths(monkeypatch, tmp_path)
+    monkeypatch.setattr(api, "_social_runner", lambda: _mock_runner(tmp_path, windows="1\t(0,0,1,1)\tBilibili"))
+    data = client.post(
+        "/api/creator/packs/2026-12-12_social-pack/save-draft", json={"platform": "xhs"}
+    ).json()["data"]
+    assert data["ok"] is False
+    assert data["failed_step"] == "preflight"
+
+
+def test_save_draft_conflicts_when_reserved(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    _patch_social_paths(monkeypatch, tmp_path)
+    monkeypatch.setattr(api, "_social_runner", lambda: _mock_runner(tmp_path))
+    api.TASKS.reserve("social_draft", "测试占位")
+    try:
+        res = client.post(
+            "/api/creator/packs/2026-12-12_social-pack/save-draft",
+            json={"platform": "xhs"},
+        )
+        assert res.status_code == 409
+    finally:
+        api.TASKS.release("social_draft")
+
+
+def test_save_draft_rejects_traversal_and_bad_step(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    _patch_social_paths(monkeypatch, tmp_path)
+    monkeypatch.setattr(api, "_social_runner", lambda: _mock_runner(tmp_path))
+    assert (
+        client.post(
+            "/api/creator/packs/..%2F..%2Fwindows/save-draft", json={"platform": "xhs"}
+        ).status_code
+        in (404, 422)
+    )
+    assert (
+        client.post(
+            "/api/creator/packs/2026-12-12_social-pack/save-draft",
+            json={"platform": "xhs", "start_from": "publish"},
+        ).status_code
+        == 422
+    )
+
+
+def test_social_shot_serves_png_and_blocks_traversal(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    root = _patch_social_paths(monkeypatch, tmp_path)
+    shot = root / "2026-12-12_social-pack" / "draft_shots" / "xhs" / "_07_saved.png"
+    _write_png(shot)
+
+    res = client.get("/api/social/shot", params={"path": "2026-12-12_social-pack/draft_shots/xhs/_07_saved.png"})
+    assert res.status_code == 200
+    assert res.headers["content-type"].startswith("image/png")
+
+    for bad in ("../secret.png", "..\\..\\windows\\a.png", "C:/Windows/win.ini.png"):
+        assert client.get("/api/social/shot", params={"path": bad}).status_code == 422, bad
+
+    txt = root / "2026-12-12_social-pack" / "draft_shots" / "xhs" / "note.txt"
+    txt.write_text("x", encoding="utf-8")
+    assert client.get("/api/social/shot", params={"path": str(txt)}).status_code == 422
+    assert client.get("/api/social/shot", params={"path": "no/such.png"}).status_code == 404
+
+
+def test_social_coords_put_persists_user_calibration(client, tmp_path, monkeypatch):
+    _patch_social_paths(monkeypatch, tmp_path)
+    res = client.put(
+        "/api/social/coords",
+        json={"platform": "xhs", "coords": {"save": [1000, 1300], "title": [880, 400]}, "resolution": "2560x1440"},
+    )
+    assert res.status_code == 200
+    data = res.json()["data"]
+    assert data["coords"]["save"] == [1000, 1300]
+    assert data["coords"]["upload"] == [790, 500]
+    saved = json.loads((tmp_path / "draft_coords.json").read_text(encoding="utf-8"))
+    assert saved["platforms"]["xhs"]["coords"]["save"] == [1000, 1300]
+    assert client.put("/api/social/coords", json={"platform": "xhs", "coords": {"save": [1]}}).status_code == 422
+
+
+def test_social_calibrate_returns_preview_url(client, tmp_path, monkeypatch):
+    import src.admin.routes_api as api
+
+    root = _patch_social_paths(monkeypatch, tmp_path)
+    runner = _mock_runner(tmp_path)
+
+    def fake_capture(platform, out_png):
+        _write_png(Path(out_png))
+        return {"ok": True, "platform": platform, "path": str(out_png), "error": ""}
+
+    monkeypatch.setattr(runner, "capture_calibration", fake_capture)
+    monkeypatch.setattr(api, "_social_runner", lambda: runner)
+    body = client.post("/api/social/calibrate", json={"platform": "xhs"}).json()
+    assert body["ok"] is True
+    assert body["data"]["url"].startswith("/api/social/shot?path=_calibration/xhs.png")
+    assert (root / "_calibration" / "xhs.png").is_file()
+
+
+def test_social_calibrate_rejects_non_loopback(client, monkeypatch):
+    from fastapi import HTTPException
+
+    import src.admin.routes_api as api
+
+    def deny(_request):
+        raise HTTPException(status_code=403, detail="仅允许本机回环访问该接口")
+
+    monkeypatch.setattr(api, "_assert_loopback", deny)
+    assert client.post("/api/social/calibrate", json={"platform": "xhs"}).status_code == 403
+    assert client.post(
+        "/api/creator/packs/2026-12-12_social-pack/save-draft", json={"platform": "xhs"}
+    ).status_code == 403
+
+
+# ---------------------------------------------------------------------------
+# v3.0.0 · 素材工厂 UI 钩子与复制片段
+# ---------------------------------------------------------------------------
+
+WEB_ROOT = Path(__file__).resolve().parent.parent
+
+
+def test_copy_snippet_ximalaya_and_wechat(client, tmp_path, monkeypatch):
+    _patch_social_paths(monkeypatch, tmp_path)
+    xima = client.get("/api/creator/packs/2026-12-12_social-pack/copy-snippet?platform=ximalaya").json()["data"]
+    assert xima["label"] == "喜马拉雅"
+    assert xima["title"]
+    assert xima["body"].startswith("本期导读")
+    assert xima["audio_dir"] == ""
+    assert xima["publish_status"]["ximalaya"]["status"] == "pending"
+
+    wechat = client.get("/api/creator/packs/2026-12-12_social-pack/copy-snippet?platform=wechat").json()["data"]
+    assert "双语长文" in wechat["body"]
+    assert wechat["images"]
+
+    assert (
+        client.get("/api/creator/packs/2026-12-12_social-pack/copy-snippet?platform=xhs").status_code == 422
+    )
+    assert client.get("/api/creator/packs/missing-pack/copy-snippet?platform=wechat").status_code == 422
+
+
+def test_creator_page_renders_social_draft_hooks(client):
+    html = client.get("/creator").text
+    for hook in (
+        'data-role="social-bar"',
+        'data-role="social-refresh"',
+        'data-role="social-calibrate"',
+        'data-light-platform="xhs"',
+        'data-light-platform="douyin"',
+        'data-role="pack-filters"',
+        'data-pack-filter="pending"',
+        'data-pack-filter="done"',
+        'data-role="pack-summary"',
+        'data-role="draft-modal"',
+        'data-role="draft-title-count"',
+        'data-role="draft-body-count"',
+        'data-role="draft-tag-count"',
+        'data-role="draft-confirm"',
+        'data-role="draft-countdown"',
+        'data-role="calib-modal"',
+        'data-role="calib-capture"',
+        'data-role="calib-save"',
+        "暂存离开",
+        "绝不会自动发布",
+    ):
+        assert hook in html, hook
+
+
+def test_creator_js_wires_social_endpoints():
+    js = (WEB_ROOT / "templates" / "admin" / "static" / "creator.js").read_text(encoding="utf-8")
+    for token in (
+        "/api/social/status",
+        "/api/social/calibrate",
+        "/api/social/coords",
+        "/api/creator/packs/",
+        "draft-preview",
+        "save-draft",
+        "publish-status",
+        "copy-snippet",
+        "startCountdown",
+    ):
+        assert token in js, token
+    # 红线：前端不得出现任何「发布」按钮调用
+    assert "publish-article" not in js
+    assert "/api/articles/" not in js
+
+
+def test_creator_css_defines_social_components():
+    css = (WEB_ROOT / "templates" / "admin" / "static" / "admin.css").read_text(encoding="utf-8")
+    for selector in (".social-lights", ".platform-row", ".draft-safety", ".draft-countdown", ".calib-grid", ".pill.is-active"):
+        assert selector in css, selector

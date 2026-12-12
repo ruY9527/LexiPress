@@ -20,6 +20,9 @@ data/parsed/*.tmp
 data/.cache/
 data/dict_cache.json
 data/creator_history.json
+# v3.0 社媒草稿桥接：多平台发布台账与坐标校准（本机私有，不入库）
+data/publish_ledger.json
+data/draft_coords.json
 # v2.7 Desktop：WebView2 独立持久化目录（IndexedDB 学习库、主题偏好等运行时数据）
 data/.webview2_profile/
 # v2.6 Phase 1：本地化图片必须随仓库分发，供 GitHub Pages --build-only 打包

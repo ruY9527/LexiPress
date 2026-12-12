@@ -634,6 +634,26 @@ class Doctor:
         ):
             self._check_module_lazy_imports(rel_path, key, title)
 
+        # v3.0 Phase 2：社媒草稿桥接顶层只允许标准库 + 轻量配置，
+        # Win32 / GUI / 键鼠库必须惰性加载，保证 --build-only 与 --doctor 纯净。
+        self._check_module_lazy_imports(
+            "src/social_bridge.py",
+            "social_bridge_lazy_import",
+            "src/social_bridge.py 惰性导入 Win32/GUI 依赖",
+            extra_modules=(
+                "win32",
+                "win32gui",
+                "win32ui",
+                "win32api",
+                "pywin32",
+                "pyautogui",
+                "pynput",
+                "keyboard",
+                "mouse",
+                "ctypes",
+            ),
+        )
+
     # ------------------------------------------------------------------
     # 5b. 单文件惰性导入守卫（v2.7）
     # ------------------------------------------------------------------
@@ -647,7 +667,13 @@ class Doctor:
         "PIL",
     )
 
-    def _check_module_lazy_imports(self, rel_path: str, key: str, title: str) -> None:
+    def _check_module_lazy_imports(
+        self,
+        rel_path: str,
+        key: str,
+        title: str,
+        extra_modules: tuple[str, ...] = (),
+    ) -> None:
         """检查某模块顶层（无缩进行）没有直接 import 桌面/后端重依赖。"""
 
         target = self.root / rel_path
@@ -657,13 +683,14 @@ class Doctor:
         offenders: list[str] = []
         import re as _re
 
+        modules = tuple(self.LAZY_ONLY_MODULES) + tuple(extra_modules)
         for line in target.read_text(encoding="utf-8", errors="replace").splitlines():
             if line.startswith((" ", "\t")):
                 continue  # 缩进行 = 函数/类内部，属于惰性导入
             stripped = line.strip()
             if not stripped.startswith(("import ", "from ")):
                 continue
-            for module in self.LAZY_ONLY_MODULES:
+            for module in modules:
                 pattern = rf"^(?:import|from)\s+{_re.escape(module)}(?:[.\s]|$)"
                 if _re.match(pattern, stripped):
                     offenders.append(stripped)
@@ -736,15 +763,17 @@ class Doctor:
             self.add("gitignore", "Git", ".gitignore 存在", FAIL, "缺失")
             return
         text = gitignore.read_text(encoding="utf-8", errors="replace")
-        required = ["dist/", "logs/", ".env"]
+        required = ["dist/", "logs/", ".env", "data/publish_ledger.json", "data/draft_coords.json"]
         missing = [pat for pat in required if pat not in text]
         self.add(
             "gitignore",
             "Git",
             ".gitignore 覆盖关键产物",
             PASS if not missing else WARN,
-            "已覆盖 dist/、logs/、.env" if not missing else f"缺 {', '.join(missing)}",
-            hint="" if not missing else "把 dist/、logs/、.env 加进 .gitignore",
+            "已覆盖 dist/、logs/、.env、社媒台账与坐标"
+            if not missing
+            else f"缺 {', '.join(missing)}",
+            hint="" if not missing else "把缺失的产物/本地数据补进 .gitignore",
         )
 
         audio_dir = DATA_DIR / "audio"

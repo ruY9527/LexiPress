@@ -56,7 +56,9 @@ class TaskManager:
     """三类长任务的并发闸门。"""
 
     # v2.7：新增 "creator"（每日自媒体素材工厂）任务位，与其它长任务共享同一并发闸门。
-    NAMES = ("crawl", "parse", "build", "publish", "tts", "media", "creator")
+    # v3.0：新增 "social_draft"（社媒草稿桥接）独立任务位：与素材包生成互不阻塞，
+    #       但同一个 social_draft 槽位同一时刻只允许一个任务（并发返回 409）。
+    NAMES = ("crawl", "parse", "build", "publish", "tts", "media", "creator", "social_draft")
 
     def __init__(self) -> None:
         self._locks: dict[str, asyncio.Lock] = {name: asyncio.Lock() for name in self.NAMES}

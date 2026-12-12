@@ -11,6 +11,7 @@
     python main.py --localize-media        # 一键本地化已上线文章的封面/正文图片并重建
     python main.py --autopublish --top 5   # 无头全流程：采集→多样性精选→解析→本地化→门禁→构建
     python main.py --desktop               # 启动原生桌面应用（WebView2 窗口 + 内置后台）
+    python main.py --save-draft            # v3.0 把最新素材包存入社媒草稿箱（只存草稿，绝不发布）
     python main.py --doctor                # 上线体检（配置/密钥/资产/dist/纯净性/Git/外刊源）
 
 可选参数：
@@ -461,6 +462,100 @@ async def cmd_creator_pack(args: argparse.Namespace) -> int:
     return 0 if result.get("ok") else 1
 
 
+def cmd_save_draft(args: argparse.Namespace) -> int:
+    """v3.0：把素材包安全存入小红书 / 抖音草稿箱（只存草稿，绝不发布）。
+
+    ``--check-only`` 只做只读体检：探测 Chrome 窗口 + 打印合规文案预览，
+    完全不操作鼠标键盘。
+    """
+
+    from src import social_bridge as social  # 顶层零重依赖：stdlib + 轻量配置
+
+    _banner("LexiPress · 社媒草稿桥接（只存草稿，绝不发布）")
+    ensure_dirs()
+    output_root = social.CREATOR_OUTPUT_DIR
+
+    pack_name = str(getattr(args, "pack", "") or "").strip()
+    if not pack_name:
+        packs = social.list_pack_dirs(output_root)
+        if not packs:
+            print("  ✗ 还没有任何素材包，请先执行：python main.py --creator-pack")
+            return 1
+        pack_name = packs[0].name
+        print(f"  自动选中最新素材包：{pack_name}")
+
+    try:
+        platform = social.normalize_draft_platform(getattr(args, "platform", "xhs") or "xhs")
+        pack_dir = social.resolve_pack_dir(pack_name, output_root)
+    except ValueError as exc:
+        print(f"  ✗ {exc}")
+        return 1
+
+    manifest = json.loads((pack_dir / "manifest.json").read_text(encoding="utf-8"))
+    payload = social.build_draft_payload(manifest, platform)
+    counts = payload["char_counts"]
+
+    print(f"  平台       : {platform} · {social.PLATFORM_LABELS[social.canonical_platform(platform)]}")
+    print(f"  素材包     : {pack_dir.name}")
+    print(f"  标题       : {payload['title']}  （{counts['title']} 字 / 硬上限 20）")
+    print(f"  标签       : {' '.join('#' + tag for tag in payload['tags']) or '（无）'}")
+    print(f"  正文       : {counts['body']} 字 · 正文+标签 {counts['total_with_tags']} 字 / 硬上限 1000")
+    print(f"  待传图片   : {len(payload['images'])} 张")
+
+    if getattr(args, "check_only", False):
+        probe = social.probe_environment(output_root=output_root)
+        print()
+        print("  ▸ Chrome 窗口体检（只读，不点击）：")
+        if not probe.get("script_found"):
+            print("    ○ 未找到草稿脚本 publish_draft.py")
+            print(f"      请设置环境变量 {social.DRAFT_SCRIPT_ENV} 指向工作区脚本后重试")
+        else:
+            print(f"    脚本：{probe.get('script_path')}")
+            for key in social.DRAFT_PLATFORMS:
+                state = probe["platforms"][key]
+                mark = "●" if state["ready"] else "○"
+                detail = state["window_title"] or "未检测到，请先在 Chrome 打开并登录"
+                print(f"    {mark} {key:<7} {detail}")
+        print()
+        print("  ✓ 仅体检完成：未操作鼠标键盘、未打开文件选择框。")
+        print("    下一步（确认窗口就绪后）：python main.py --save-draft --platform xhs")
+        return 0
+
+    start_from = str(getattr(args, "from_step", "nav") or "nav")
+    if start_from not in social.DRAFT_STEPS:
+        print(f"  ✗ --from-step 只能是 {', '.join(social.DRAFT_STEPS)} 之一")
+        return 1
+    no_nav = bool(getattr(args, "no_nav", False))
+
+    ledger = social.PublishingLedger(output_root=output_root)
+    result = social.save_draft(
+        pack_name,
+        platform,
+        start_from=start_from,
+        no_nav=no_nav,
+        ledger=ledger,
+        output_root=output_root,
+    )
+
+    print()
+    if result.get("ok"):
+        print(f"  ✓ 已存入草稿箱：{len(result.get('shots') or [])} 张验收截图")
+        for shot in result.get("shots") or []:
+            print(f"    · {shot}")
+        print("  提醒：请到创作者后台人工复核后再手动发布（本工具绝不点「发布」）。")
+        return 0
+
+    print(f"  ✗ 存草稿未完成（断点：{result.get('failed_step') or '未知'}）")
+    print(f"    原因：{result.get('error')}")
+    if result.get("shots"):
+        print("    已留证截图：")
+        for shot in result.get("shots") or []:
+            print(f"      · {shot}")
+    retry_from = result.get("failed_step") or start_from
+    print(f"    断点续传：python main.py --save-draft --pack {pack_name} --platform {platform} --from-step {retry_from}")
+    return 1
+
+
 def cmd_desktop(args: argparse.Namespace) -> int:
     """v2.7：启动 LexiPress Desktop（内置后台 + WebView2 原生窗口 / Edge --app= 兜底）。"""
 
@@ -529,6 +624,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="启动 LexiPress 原生桌面应用（内置后台 + WebView2 窗口，缺 pywebview 时自动回退 Edge --app=）",
     )
     mode.add_argument("--doctor", action="store_true", help="上线体检（配置/密钥/资产/dist/Git/外刊源）")
+    mode.add_argument(
+        "--save-draft",
+        action="store_true",
+        help="v3.0 社媒草稿桥接：把最新素材包存入小红书/抖音草稿箱（只存草稿，绝不发布）",
+    )
 
     parser.add_argument("--top", type=int, default=5, help="--autopublish 精选发布篇数（默认 5）")
     parser.add_argument("--max-per-source", type=int, default=2, help="--autopublish 单外刊源入选上限（默认 2）")
@@ -574,6 +674,28 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--json", action="store_true", help="--doctor 时以 JSON 输出体检结果")
     parser.add_argument("--check-feeds", action="store_true", help="--doctor 时探测外刊源真实连通性")
     parser.add_argument("--ping-llm", action="store_true", help="--doctor 时探测 LLM 端点连通性")
+    # ---- v3.0 社媒草稿桥接（--save-draft） ----
+    parser.add_argument("--pack", default="", help="--save-draft 指定素材包目录名（默认最新 1 个）")
+    parser.add_argument(
+        "--platform",
+        choices=["xhs", "douyin"],
+        default="xhs",
+        help="--save-draft 目标平台（默认 xhs）",
+    )
+    parser.add_argument(
+        "--from-step",
+        dest="from_step",
+        choices=["nav", "upload", "title", "body", "tags", "save"],
+        default="nav",
+        help="--save-draft 断点续传起始步骤（默认 nav）",
+    )
+    parser.add_argument("--no-nav", dest="no_nav", action="store_true", help="--save-draft 已在发布页时跳过地址栏导航")
+    parser.add_argument(
+        "--check-only",
+        dest="check_only",
+        action="store_true",
+        help="--save-draft 只检测 Chrome 窗口与合规文案，不操作鼠标键盘",
+    )
     return parser
 
 
@@ -600,6 +722,8 @@ def main(argv: list[str] | None = None) -> int:
             return asyncio.run(cmd_autopublish(args))
         if args.creator_pack:
             return asyncio.run(cmd_creator_pack(args))
+        if args.save_draft:
+            return cmd_save_draft(args)
         if args.desktop:
             return cmd_desktop(args)
         if args.doctor:

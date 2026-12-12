@@ -13,13 +13,16 @@ import subprocess
 import time
 from pathlib import Path
 from typing import Any, Literal
+from urllib.parse import quote
+
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from fastapi import APIRouter, Body, HTTPException, Query, Request
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
 
+from .. import social_bridge as social
 from ..builder import SiteBuilder
-from ..config import DIST_DIR, ROOT_DIR, atomic_write_json, load_feeds, load_settings, save_feeds
+from ..config import DATA_DIR, DIST_DIR, ROOT_DIR, atomic_write_json, load_feeds, load_settings, save_feeds
 from ..harvester.base import LOG_BUS, log
 from ..harvester.pipeline import HarvesterPipeline
 from ..models import ArticleStatus, SourceConfig, SourceType
@@ -1450,6 +1453,14 @@ def _creator_pack_summary(manifest_path: Path) -> dict[str, Any] | None:
         card_count = int(cards.get("card_count") or 0)
     except (TypeError, ValueError):
         card_count = 0
+    shots: dict[str, str] = {}
+    for draft_key in social.DRAFT_PLATFORMS:
+        shot_dir = manifest_path.parent / "draft_shots" / draft_key
+        candidates = sorted(shot_dir.glob("*.png")) if shot_dir.is_dir() else []
+        if candidates:
+            shots[draft_key] = (
+                f"{manifest_path.parent.name}/draft_shots/{draft_key}/{candidates[-1].name}"
+            )
     return {
         "pack_name": manifest_path.parent.name,
         "pack_dir": str(data.get("pack_dir") or manifest_path.parent),
@@ -1465,6 +1476,9 @@ def _creator_pack_summary(manifest_path: Path) -> dict[str, Any] | None:
         "xhs_body": str(xhs.get("body") or ""),
         "xhs_tags": [str(t) for t in (xhs.get("tags") or []) if str(t).strip()],
         "duration_sec": round(duration, 2),
+        # v3.0：4 平台发布台账（manifest 内嵌 publish_status，缺省补齐 pending）
+        "publish_status": social.PublishingLedger.status_map(data),
+        "draft_shots": shots,
     }
 
 
@@ -1612,6 +1626,292 @@ async def system_open_folder(request: Request, payload: dict[str, Any] = Body(de
         {"target": target, "path": str(resolved), "label": TARGET_LABELS.get(target, target)},
         "已在资源管理器中打开",
     )
+
+
+# ---------------------------------------------------------------------------
+# v3.0.0 · SocialDraftBridge：草稿桥接 / 坐标校准 / 多平台发布台账
+# ---------------------------------------------------------------------------
+
+SOCIAL_LEDGER_FILE = DATA_DIR / "publish_ledger.json"
+SOCIAL_COORDS_FILE = DATA_DIR / "draft_coords.json"
+CALIBRATION_DIRNAME = "_calibration"
+
+
+def _social_coords() -> social.CoordStore:
+    return social.CoordStore(coords_path=SOCIAL_COORDS_FILE)
+
+
+def _social_ledger() -> social.PublishingLedger:
+    return social.PublishingLedger(output_root=CREATOR_OUTPUT_DIR, ledger_path=SOCIAL_LEDGER_FILE)
+
+
+def _social_runner() -> social.Win32DraftRunner:
+    """默认执行器：真实 Windows Chrome 自动化（测试中由 monkeypatch 替换）。"""
+
+    return social.Win32DraftRunner(output_root=CREATOR_OUTPUT_DIR, coords_store=_social_coords())
+
+
+def _shot_url(path: Path | str) -> str:
+    return f"/api/social/shot?path={quote(social.relative_to_root(Path(path), CREATOR_OUTPUT_DIR))}"
+
+
+def _social_status_payload() -> dict[str, Any]:
+    """阻塞式探测（子进程 --list-windows），由路由丢到线程池执行。"""
+
+    probe = social.probe_environment(output_root=CREATOR_OUTPUT_DIR, coords_store=_social_coords())
+    probe["overview"] = _social_ledger().overview()
+    probe["platforms_order"] = list(social.DRAFT_PLATFORMS)
+    probe["status_labels"] = dict(social.STATUS_LABELS)
+    probe["platform_labels"] = dict(social.PLATFORM_LABELS)
+    probe["steps"] = list(social.DRAFT_STEPS)
+    return probe
+
+
+@router.get("/social/status")
+async def social_status() -> dict[str, Any]:
+    payload = await asyncio.to_thread(_social_status_payload)
+    return ok(payload)
+
+
+@router.post("/social/calibrate")
+async def social_calibrate(request: Request, payload: dict[str, Any] = Body(default={})) -> dict[str, Any]:
+    """截取当前创作者窗口校准图（只截屏，不点击）。"""
+
+    _assert_loopback(request)
+    try:
+        key = social.normalize_draft_platform(str(payload.get("platform") or "xhs"))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    target = Path(CREATOR_OUTPUT_DIR) / CALIBRATION_DIRNAME / f"{key}.png"
+    runner = _social_runner()
+    result = await asyncio.to_thread(runner.capture_calibration, key, target)
+    if not result.get("ok"):
+        message = str(result.get("error") or "校准截图失败")
+        LOG_BUS.emit("ERROR", f"坐标校准失败：{message}", scope="social_draft")
+        return fail(message)
+
+    LOG_BUS.emit("INFO", f"已生成 {key} 校准截图", scope="social_draft")
+    return ok(
+        {
+            "platform": key,
+            "path": str(target),
+            "url": _shot_url(target),
+            "coords": _social_coords().get(key),
+        },
+        "校准截图已生成",
+    )
+
+
+@router.put("/social/coords")
+async def social_save_coords(request: Request, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    """保存用户校准后的 5 个按钮坐标（原子写入 data/draft_coords.json）。"""
+
+    _assert_loopback(request)
+    try:
+        key = social.normalize_draft_platform(str(payload.get("platform") or "xhs"))
+        raw_coords = payload.get("coords")
+        if not isinstance(raw_coords, dict):
+            raw_coords = {name: payload.get(name) for name in social.ALL_COORD_KEYS if name in payload}
+        saved = await asyncio.to_thread(
+            _social_coords().save, key, dict(raw_coords), str(payload.get("resolution") or "")
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    LOG_BUS.emit("INFO", f"已保存 {key} 坐标校准：{saved['resolution']}", scope="social_draft")
+    return ok(saved, "坐标已保存")
+
+
+@router.get("/creator/packs/{pack_name}/draft-preview")
+async def creator_draft_preview(pack_name: str, platform: str = Query(default="xhs")) -> dict[str, Any]:
+    """返回经平台合规裁剪后的标题 / 正文 / 标签 / 图片与字数统计。"""
+
+    try:
+        key = social.normalize_draft_platform(platform)
+        pack_dir = social.resolve_pack_dir(pack_name, CREATOR_OUTPUT_DIR)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    try:
+        manifest = json.loads((pack_dir / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(status_code=422, detail=f"manifest.json 不可读：{exc}") from exc
+
+    payload = social.build_draft_payload(manifest, key)
+    payload["image_urls"] = [_shot_url(item) for item in payload["images"] if Path(item).suffix.lower() == ".png"]
+    payload["image_items"] = [
+        {
+            "path": item,
+            "name": Path(item).name,
+            "url": _shot_url(item) if Path(item).suffix.lower() == ".png" else "",
+        }
+        for item in payload["images"]
+    ]
+    payload["pack_name"] = pack_dir.name
+    payload["platform_key"] = key
+    payload["publish_status"] = _social_ledger().get(pack_dir.name)
+    payload["platform_state"] = payload["publish_status"][social.canonical_platform(key)]
+    return ok(payload)
+
+
+@router.get("/creator/packs/{pack_name}/copy-snippet")
+async def creator_copy_snippet(pack_name: str, platform: str = Query(default="ximalaya")) -> dict[str, Any]:
+    """喜马拉雅节目单 / 公众号双语长文的一键复制片段。"""
+
+    try:
+        key = social.canonical_platform(platform)
+        pack_dir = social.resolve_pack_dir(pack_name, CREATOR_OUTPUT_DIR)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    try:
+        manifest = json.loads((pack_dir / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(status_code=422, detail=f"manifest.json 不可读：{exc}") from exc
+
+    try:
+        snippet = social.build_copy_snippet(manifest, key)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    audio_dir = ""
+    for audio_path in snippet.get("audio") or []:
+        candidate = Path(audio_path)
+        if candidate.is_file():
+            audio_dir = social.relative_to_root(candidate.parent, CREATOR_OUTPUT_DIR)
+            break
+    snippet["pack_name"] = pack_dir.name
+    snippet["audio_dir"] = audio_dir
+    snippet["publish_status"] = _social_ledger().get(pack_dir.name)
+    return ok(snippet)
+
+
+@router.post("/creator/packs/{pack_name}/save-draft")
+async def creator_save_draft(
+    request: Request,
+    pack_name: str,
+    payload: dict[str, Any] = Body(default={}),
+) -> dict[str, Any]:
+    """执行「填表 → 截屏 → 暂存离开」（仅回环 + 互斥锁；并发 409）。"""
+
+    _assert_loopback(request)
+    try:
+        key = social.normalize_draft_platform(str(payload.get("platform") or "xhs"))
+        pack_dir = social.resolve_pack_dir(pack_name, CREATOR_OUTPUT_DIR)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    start_from = str(payload.get("start_from") or "nav").strip().lower()
+    if start_from not in social.DRAFT_STEPS:
+        raise HTTPException(
+            status_code=422,
+            detail=f"start_from 只能是 {', '.join(social.DRAFT_STEPS)} 之一",
+        )
+    no_nav = bool(payload.get("no_nav", False))
+    overrides = {
+        field: payload[field]
+        for field in ("title", "body", "tags")
+        if field in payload and payload[field] is not None
+    }
+
+    if TASKS.is_running("social_draft"):
+        raise HTTPException(
+            status_code=409,
+            detail="已有存草稿任务在运行，请等待完成（草稿桥接独占鼠标键盘）",
+        )
+
+    ledger = _social_ledger()
+    runner = _social_runner()
+
+    async def factory() -> dict[str, Any]:
+        LOG_BUS.emit(
+            "INFO",
+            f"存草稿启动：{pack_dir.name} · {key} · 断点={start_from} · 跳过导航={no_nav}",
+            scope="social_draft",
+        )
+        result = await asyncio.to_thread(
+            social.save_draft,
+            pack_dir.name,
+            key,
+            overrides,
+            start_from=start_from,
+            no_nav=no_nav,
+            runner=runner,
+            ledger=ledger,
+            output_root=CREATOR_OUTPUT_DIR,
+        )
+        result["shot_urls"] = [_shot_url(item) for item in result.get("shot_paths") or []]
+        if result.get("ok"):
+            LOG_BUS.emit(
+                "INFO",
+                f"草稿已存入：{pack_dir.name} · {key} · 截图 {len(result.get('shots') or [])} 张",
+                scope="social_draft",
+            )
+        else:
+            LOG_BUS.emit(
+                "ERROR",
+                f"存草稿失败（{result.get('failed_step')}）：{result.get('error')}",
+                scope="social_draft",
+            )
+        return result
+
+    try:
+        result = await TASKS.run("social_draft", factory, task_label="存入社媒草稿箱")
+    except TaskConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    message = (
+        f"已存入草稿箱（{len(result.get('shots') or [])} 张验收截图）"
+        if result.get("ok")
+        else f"存草稿未完成：{result.get('error')}"
+    )
+    return ok(result, message)
+
+
+@router.patch("/creator/packs/{pack_name}/publish-status")
+async def update_publish_status(pack_name: str, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
+    """手动更新发布台账（回填已发布链接 / 备注 / 跳过）。"""
+
+    try:
+        key = social.canonical_platform(str(payload.get("platform") or ""))
+        pack_dir = social.resolve_pack_dir(pack_name, CREATOR_OUTPUT_DIR)
+        status = payload.get("status")
+        status = str(status).strip().lower() if status is not None else None
+        ledger = _social_ledger()
+        state = await asyncio.to_thread(
+            ledger.update,
+            pack_dir.name,
+            key,
+            status=status,
+            post_url=payload.get("post_url") if "post_url" in payload else None,
+            note=payload.get("note") if "note" in payload else None,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    LOG_BUS.emit("INFO", f"发布台账更新：{pack_dir.name} · {key} → {state['status']}", scope="social_draft")
+    return ok(
+        {
+            "pack_name": pack_dir.name,
+            "platform": key,
+            "state": state,
+            "publish_status": ledger.get(pack_dir.name),
+        },
+        "发布台账已更新",
+    )
+
+
+@router.get("/social/shot")
+async def social_shot(path: str = Query(default="")) -> FileResponse:
+    """安全读取草稿验收截图 / 校准截图（仅 .png，且必须位于 output/creator/）。"""
+
+    try:
+        resolved = social.resolve_shot_path(path, CREATOR_OUTPUT_DIR)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    if not resolved.is_file():
+        raise HTTPException(status_code=404, detail="截图不存在")
+    return FileResponse(resolved, media_type="image/png")
 
 
 # ---------------------------------------------------------------------------

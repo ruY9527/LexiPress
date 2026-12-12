@@ -22,6 +22,7 @@
 | **本地可视化后台** | FastAPI + SSE 实时日志，仪表盘/候选池/分级熟词库/源管理/日志/发布中心/素材工厂七大页面 |
 | **原生桌面端（v2.7）** | 双击 `LexiPressDesktop.vbs` 零黑框秒开 WebView2 窗口；内置后台托管、端口复用、JS↔Python 桥、可选系统托盘，缺 `pywebview` 时自动回退 Edge `--app=` 独立窗口 |
 | **可视化素材工厂（v2.7）** | 后台一键产出小红书卡片、双语播客 MP3、喜马拉雅封面与 4 套开箱即用文案；仪表盘可直接编辑 `.env` 密钥（脱敏回显）并一键填入本机 Ollama |
+| **草稿箱一键直达（v3.0）** | 素材包卡片内置小红书 / 抖音图文 / 喜马拉雅 / 公众号 4 平台发布台账；存草稿前可在弹窗里微调标题正文与 4 个标签（实时字数红线），3 秒倒计时后由 Win32 自动化填入**已登录的 Chrome 创作者页**并停在「暂存离开」，截屏留证、失败可断点续传。**绝不自动发布**，不读 Cookie、不启远程调试端口 |
 | **轻量自动发布** | GitHub Actions 纯渲染：只跑 `--build-only`，全站 CSS/JS 注入 `?v={{ version_hash }}` 杜绝 PWA/浏览器缓存撕裂 |
 
 > **职责边界**：采集、LLM 解析、后台管理**只在本地运行**；GitHub Actions 仅负责把已就绪的博客源文件渲染成静态站并部署。
@@ -303,6 +304,39 @@ v2.9.0 按 [plan/22_2026-12-12_V2_9_Creator_Card_Quality_Overhaul_Spec.md](plan/
 - **零劈词**：`wrapLines()` 以「英文单词 + 紧邻标点」为不可拆分 token，只有单 token 本身超宽才退化为字符切分，行首自动丢弃前导空格。
 - **零硬截断**：`excerpt / sentence_analysis / vocab_context / review_cta` 在运营模式下均为 `mustStayWhole`；选摘阶段只挑估算 ≤16 行、能单页放下的段落；放不下就整块裁剪并重排，绝不出现半句结尾或 `09 / 13` 式页码错位。
 - **零回归**：`creator_mode` 缺省 `false`，精读卡工作室（单篇回顾 / 单篇全文 / 多篇专题）的字体、页眉页脚、主题色与 `review_cta` 全部不受影响。
+
+## v3.0.0 · 社媒草稿箱一键直达与多平台发布台账（SocialDraftBridge）
+
+v3.0.0 按 [plan/24_2026-12-12_V3_0_Social_Draft_Bridge_Spec.md](plan/24_2026-12-12_V3_0_Social_Draft_Bridge_Spec.md) 完成 5 个 Phase：把「素材包 → 平台后台」最后那段手工复制粘贴收敛成 **预览微调 → 3 秒倒计时 → 自动填表 → 暂存离开 → 截屏留证 → 台账收口**。核心红线是 **草稿只存不发（Draft-Only）**：整条链路只调用 `publish_draft.py` 的「暂存离开」步骤，**永不点击「发布」**。详细命令输出见 [plan/25_2026-12-12_V3_0_Delivery_Report.md](plan/25_2026-12-12_V3_0_Delivery_Report.md)。
+
+| Phase | 用户可见能力 | 关键入口 |
+| :--- | :--- | :--- |
+| **1 · 发布台账 + 合规文案** | 每个素材包自带 4 平台（小红书 / 抖音图文 / 喜马拉雅 / 公众号）状态机：`pending → draft_saved → published / skipped`；小红书标题自动裁到 ≤18 字、标签精选 4 个、正文+标签严格 ≤990；抖音标题去 `《》—【】｜` 且 ≤16 字、正文 ≤900。 | `src/social_bridge.py::PublishingLedger / build_draft_payload / build_copy_snippet / resolve_pack_dir` |
+| **2 · Win32 草稿桥接 + 坐标校准** | 复用工作区 `.agents/skills/xhs-douyin-draft-publisher/scripts/publish_draft.py`：先 `--list-windows` 确认已登录的创作者窗口，未就绪**立即拦在 preflight**；2560×1440 / 1920×1080 双分辨率默认坐标，用户可在后台校准并落盘。 | `src/social_bridge.py::CoordStore / Win32DraftRunner`、`data/draft_coords.json`（已 gitignore） |
+| **3 · REST API + CLI** | 后台 8 个新接口（状态 / 校准 / 坐标 / 预览 / 存草稿 / 台账 / 截图 / 复制片段）；CLI 新增 `--save-draft`，支持 `--pack / --platform / --from-step / --no-nav / --check-only` 断点续传与只读体检。 | `src/admin/routes_api.py`、`src/admin/tasks.py::social_draft`、`main.py::cmd_save_draft` |
+| **4 · 素材工厂 UI** | 顶部「🌐 平台草稿就绪检测」双状态灯 + 重新检测 + 坐标校准弹窗；每个素材包 4 平台发布条（状态徽章 / 状态下拉 / 存草稿 / 断点续传 / 复制节目单 / 复制双语长文）；存草稿预览弹窗展示 `01 → 0N` 图片顺序、`18 / 20` 标题红线、`575 / 1000` 总字数与 3 秒倒计时。 | `templates/admin/creator.html`、`static/creator.js`、`static/admin.css` |
+| **5 · 测试与守卫** | `test_social_bridge.py` 58 项 100% 离线 Mock（零真实键鼠）；`test_admin_api.py` 新增 19 项（预览 / 台账 / 存草稿 / 409 / 路径穿越 / 截图白名单）；`doctor.py` 新增 `src/social_bridge.py` 惰性导入守卫。 | `tests/`、`scripts/doctor.py`、`.gitignore` |
+
+### 五条安全红线
+
+- **只存不发**：`publish_draft.py` 的 `save` 步骤只点「暂存离开」；前端无任何「发布」按钮，API 也没有发布动作，成功与否都以 `_07_saved.png` 截屏留证。
+- **零 Cookie / 零 Token 窃取**：不读 Chrome `Cookies` 数据库、不克隆 Profile、不启 `--remote-debugging-port`；只通过 Win32 UI 自动化操作用户**已手动登录**的标签页。
+- **构建纯净**：`requirements-build.txt` 仍是 4 个轻量包；`src/social_bridge.py` 顶层只有标准库 + `.config`，Win32/键鼠/`ctypes` 全部惰性加载，`--doctor` 每次校验。
+- **路径与回环**：所有素材包与截图必须落在 `output/creator/` 内，`GET /api/social/shot` 只放行 `.png` 并拒绝 `..` / 盘符 / 外部绝对路径；触发桌面自动化的接口仅回环可调，且受 `TASKS.run("social_draft", …)` 互斥保护（并发 `409`）。
+- **100% 离线可测**：`Win32DraftRunner` 的执行器可注入，全部单测用 Mock 子进程跑通，绝不移动真实鼠标；`data/publish_ledger.json` 与 `data/draft_coords.json` 已加入 `.gitignore`。
+
+```bash
+# 只读体检：探测 Chrome 窗口 + 打印合规文案预览（不碰键鼠）
+python main.py --save-draft --check-only
+
+# 存入小红书草稿箱（默认最新素材包，自动停在「暂存离开」）
+python main.py --save-draft --platform xhs
+
+# 抖音图文 · 从失败断点 body 续传
+python main.py --save-draft --pack <pack_name> --platform douyin --from-step body
+```
+
+新增 API：`GET /api/social/status`、`POST /api/social/calibrate`、`PUT /api/social/coords`、`GET /api/creator/packs/{pack}/draft-preview`、`GET /api/creator/packs/{pack}/copy-snippet`、`POST /api/creator/packs/{pack}/save-draft`、`PATCH /api/creator/packs/{pack}/publish-status`、`GET /api/social/shot`。
 
 ## 🏗️ 架构
 
@@ -592,6 +626,9 @@ node tests/frontend_catalog_pager.test.js
 # 无头发布预演（不落盘、不推送）
 python main.py --autopublish --top 5 --skip-crawl --dry-run
 
+# 社媒草稿桥接只读体检（探测窗口 + 合规文案预览，不碰键鼠）
+python main.py --save-draft --check-only
+
 # 上线体检 + 构建与真实 Chromium
 python main.py --doctor
 python main.py --build-only
@@ -601,14 +638,14 @@ python scripts/e2e_learning_check.py --shots
 
 | 验收项 | 已执行结果 | 覆盖重点 |
 | :--- | :--- | :--- |
-| Python | **464 passed** | v2.1–v2.8 全部基线 + 媒体本地化、离线词典补强、素材工厂 API、可视化 `.env`、桌面壳、首屏切片与目录索引契约 |
-| Node | **98 checks**（9 + 25 + 22 + 3 + 14 + 25） | 状态、学习协议、社媒画幅/封面、纯前端 ZIP、学习复盘、v2.8 分页内核（含 1000 篇压测） |
+| Python | **551 passed** | v2.1–v2.9 全部基线 + v3.0 发布台账 / 合规文案 / 坐标存储 / Mock Runner / 存草稿 API / 路径穿越拦截 |
+| Node | **114 checks**（9 + 25 + 38 + 3 + 14 + 25） | 状态、学习协议、社媒画幅/封面、纯前端 ZIP、学习复盘、v2.8 分页内核（含 1000 篇压测） |
 | 浏览器 E2E | **127/127 passed** | 前台 / 后台 / 响应式 / 发布中心 / 候选池 + v2.8 真分页、URL 恢复、跨页筛选 |
 | 学习 E2E | **48/48 passed** | IndexedDB、WAL、双标签、Gist 分片、Tutor、三种卡片、PNG、手机 |
 | 桌面壳 | **45 项离线测试通过** | 目录白名单越界拦截、端口复用/换端口、Edge `--app=` 兜底、WebView2 持久化、纯 ASCII 脚本 |
-| 构建纯净性 | **0 failures** | `requirements-build.txt` 4 包；`desktop.py` / `creator_pack.py` 顶层零重依赖 |
-| `--doctor` | **✓ 29 / ⚠ 4 / ✗ 0 / – 0** | 配置、密钥、资产、产物（含 `articles-catalog.json`）、构建纯净性、Git、音频忽略策略 |
-| 构建 | **24 篇文章 / 67 页** | 全站 24 篇、首页 12 张首屏卡片 + 24.5 KB 目录索引、base_url、PWA 版本哈希、归档、专题、RSS、音频装配 |
+| 构建纯净性 | **0 failures** | `requirements-build.txt` 4 包；`desktop.py` / `creator_pack.py` / `social_bridge.py` 顶层零重依赖 |
+| `--doctor` | **✓ 30 / ⚠ 4 / ✗ 0 / – 0** | 配置、密钥、资产、产物（含 `articles-catalog.json`）、构建纯净性、`social_bridge.py` 惰性导入守卫、Git 与社媒本地数据忽略策略 |
+| 构建 | **30 篇文章 / 79 页** | 全站 30 篇、首页 12 张首屏卡片 + 目录索引、base_url、PWA 版本哈希、归档、专题、RSS、音频装配 |
 | PNG / QR | 回顾双宽度、全文分页、专题 QR | Pillow 解码与 OpenCV 二维码识别 |
 
 说明：

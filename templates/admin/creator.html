@@ -15,8 +15,46 @@
   <a class="btn btn--sm btn--ghost" href="/logs" style="margin-left:auto;">查看实时日志 →</a>
 </div>
 
+{# ---------------- v3.0 平台草稿就绪条 ---------------- #}
+<section class="card social-bar" data-role="social-bar">
+  <div class="social-bar__head">
+    <div>
+      <h2 class="card__title">🌐 平台草稿就绪检测</h2>
+      <p class="social-bar__hint" data-role="social-hint">正在检测 Chrome 创作者标签页…</p>
+    </div>
+    <div class="row row--tight" style="margin-left:auto;">
+      <button class="btn btn--sm btn--ghost" type="button" data-role="social-refresh">🔄 重新检测窗口</button>
+      <button class="btn btn--sm btn--ghost" type="button" data-role="social-calibrate">🎯 坐标校准</button>
+    </div>
+  </div>
+  <div class="social-lights">
+    <div class="social-light" data-light-platform="xhs">
+      <span class="dot dot--warn" data-role="social-light-dot"></span>
+      <div class="social-light__text">
+        <strong>小红书</strong>
+        <span class="mono" data-role="social-light-text">检测中…</span>
+      </div>
+      <a class="social-light__url mono" data-role="social-light-url"
+         href="https://creator.xiaohongshu.com/publish/publish?target=image" target="_blank" rel="noopener">打开创作中心 →</a>
+    </div>
+    <div class="social-light" data-light-platform="douyin">
+      <span class="dot dot--warn" data-role="social-light-dot"></span>
+      <div class="social-light__text">
+        <strong>抖音图文</strong>
+        <span class="mono" data-role="social-light-text">检测中…</span>
+      </div>
+      <a class="social-light__url mono" data-role="social-light-url"
+         href="https://creator.douyin.com/creator-micro/content/post/image" target="_blank" rel="noopener">打开创作中心 →</a>
+    </div>
+  </div>
+  <p class="social-bar__note">
+    🛡️ 只复用你已手动登录的 Chrome 标签页：不读取 Cookie、不克隆 Profile、不开启远程调试端口。<br>
+    自动化链路停在「暂存离开」（保存草稿）并截屏留证，<strong>绝不点击「发布」</strong>。
+  </p>
+</section>
+
 {# ---------------- 表单区 ---------------- #}
-<section class="card creator-form-card">
+<section class="card creator-form-card" style="margin-top:16px;">
   <div class="card__head">
     <h2 class="card__title">一键生成今日自媒体素材包</h2>
     <span class="mono" style="font-size:0.68rem;color:var(--text-muted);">自动采集 → 精读 → 卡片 → 语音 → 文案</span>
@@ -109,6 +147,12 @@
     </div>
   </div>
   <div class="card__body card__body--flush">
+    <div class="pack-filters" data-role="pack-filters">
+      <button class="pill is-active" type="button" data-pack-filter="all">全部</button>
+      <button class="pill" type="button" data-pack-filter="pending">待发布</button>
+      <button class="pill" type="button" data-pack-filter="done">已全部完成</button>
+      <span class="pack-filters__summary mono" data-role="pack-summary">—</span>
+    </div>
     <div class="pack-grid" data-role="pack-grid">
       <div class="empty">
         <strong>正在读取素材包…</strong>
@@ -117,6 +161,103 @@
     </div>
   </div>
 </section>
+
+{# ---------------- v3.0 存草稿预览与微调弹窗 ---------------- #}
+<div class="modal-overlay" data-role="draft-modal">
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="draft-modal-title">
+    <div class="modal__head">
+      <h2 class="modal__title" id="draft-modal-title" data-role="draft-modal-title">存草稿前预览与微调</h2>
+      <button class="icon-btn" type="button" data-role="draft-close" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="draft-safety">
+        🛡️ <strong>安全保证：</strong>本次操作仅点击「暂存离开」存入草稿箱，<strong>绝不会自动发布</strong>。
+        执行期间请勿移动鼠标或切换窗口。
+      </div>
+      <div class="draft-thumbs" data-role="draft-thumbs"></div>
+      <div class="field">
+        <label class="label" for="draft-title">
+          标题
+          <span class="draft-counter mono" data-role="draft-title-count">0 / 20</span>
+        </label>
+        <input class="input" id="draft-title" type="text" data-field="draft-title" maxlength="20" autocomplete="off">
+        <div class="draft-warn" data-role="draft-title-warn" hidden>已超过平台建议长度，建议再精简一些。</div>
+      </div>
+      <div class="field">
+        <label class="label" for="draft-body">
+          正文
+          <span class="draft-counter mono" data-role="draft-body-count">0 / 1000</span>
+        </label>
+        <textarea class="input textarea" id="draft-body" rows="9" data-field="draft-body"></textarea>
+      </div>
+      <div class="field">
+        <label class="label">
+          标签（不含 #，最多 4 个）
+          <span class="draft-counter mono" data-role="draft-tag-count">0 / 4</span>
+        </label>
+        <div class="draft-tags" data-role="draft-tags"></div>
+      </div>
+      <div class="draft-result" data-role="draft-result" hidden></div>
+      <div class="draft-countdown" data-role="draft-countdown" hidden></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" type="button" data-role="draft-cancel">取消</button>
+      <button class="btn btn--accent" type="button" data-role="draft-confirm">确认存入草稿</button>
+    </div>
+  </div>
+</div>
+
+{# ---------------- v3.0 坐标校准弹窗 ---------------- #}
+<div class="modal-overlay" data-role="calib-modal">
+  <div class="modal modal--wide" role="dialog" aria-modal="true" aria-labelledby="calib-modal-title">
+    <div class="modal__head">
+      <h2 class="modal__title" id="calib-modal-title">🎯 坐标校准</h2>
+      <button class="icon-btn" type="button" data-role="calib-close" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="seg" data-role="calib-platforms">
+        <label class="seg__item"><input type="radio" name="calib_platform" value="xhs" checked><span>小红书</span></label>
+        <label class="seg__item"><input type="radio" name="calib_platform" value="douyin"><span>抖音图文</span></label>
+      </div>
+      <div class="calib-shot">
+        <img data-role="calib-img" alt="创作者后台校准截图" hidden>
+        <div class="calib-shot__empty" data-role="calib-empty">
+          先点「📸 截取当前窗口」，再对照截图微调 5 个按钮坐标。
+        </div>
+      </div>
+      <div class="row row--tight" style="margin-bottom:12px;">
+        <button class="btn btn--sm" type="button" data-role="calib-capture">📸 截取当前窗口</button>
+        <span class="mono calib-resolution" data-role="calib-resolution">—</span>
+      </div>
+      <div class="calib-grid" data-role="calib-grid">
+        <div class="field"><label class="label">上传按钮 X / Y</label>
+          <div class="calib-pair"><input class="input" type="number" data-coord="upload" data-axis="x"><input class="input" type="number" data-coord="upload" data-axis="y"></div>
+        </div>
+        <div class="field"><label class="label">标题框 X / Y</label>
+          <div class="calib-pair"><input class="input" type="number" data-coord="title" data-axis="x"><input class="input" type="number" data-coord="title" data-axis="y"></div>
+        </div>
+        <div class="field"><label class="label">正文框 X / Y</label>
+          <div class="calib-pair"><input class="input" type="number" data-coord="body" data-axis="x"><input class="input" type="number" data-coord="body" data-axis="y"></div>
+        </div>
+        <div class="field"><label class="label">标签锚点 X / Y</label>
+          <div class="calib-pair"><input class="input" type="number" data-coord="tags_anchor" data-axis="x"><input class="input" type="number" data-coord="tags_anchor" data-axis="y"></div>
+        </div>
+        <div class="field"><label class="label">「暂存离开」X / Y</label>
+          <div class="calib-pair"><input class="input" type="number" data-coord="save" data-axis="x"><input class="input" type="number" data-coord="save" data-axis="y"></div>
+        </div>
+      </div>
+      <p class="creator-hint">提示：「暂存离开」通常位于浏览器可视区右下角；抖音发布页标题区请避开 y≈210 的「快速填写」浮层。</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" type="button" data-role="calib-cancel">取消</button>
+      <button class="btn btn--accent" type="button" data-role="calib-save">保存坐标</button>
+    </div>
+  </div>
+</div>
 
 <script>
   window.CREATOR_PAGE = {
