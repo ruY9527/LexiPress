@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T13:05:56+00:00",
-  "count": 24,
+  "generated_at": "2026-12-12T02:12:46+00:00",
+  "count": 29,
   "articles": [
     {
       "id": "2026-12-11-mit-technology-review-four-not-quite-breakthroughs-that-will-shape-2027",
@@ -50,6 +50,54 @@
       "primary_category": "ai-tech",
       "content_type": "deep-dive",
       "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/ivf-stepb.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-11-aeon-the-vindication-of-ernst-mach",
+      "url_hash": "6173939883f4e0280cf057d8104ba07602aeeaaf3ddca95079894b92d46beb2f",
+      "canonical_url": "https://aeon.co/essays/mach-vs-planck-the-feud-over-whether-reality-exists-without-us",
+      "title": "The vindication of Ernst Mach?",
+      "editorial_note": "",
+      "source": "Aeon",
+      "source_id": "aeon",
+      "published_at": "2026-12-11",
+      "updated_at": "2026-12-12T02:12:46+00:00",
+      "score": 9.25,
+      "difficulty": "B1",
+      "word_count": 3536,
+      "read_time_min": 18,
+      "tags": [
+        "Culture & Ideas",
+        "Essay"
+      ],
+      "primary_category": "culture-ideas",
+      "content_type": "essay",
+      "cover_image": "https://images.aeonmedia.co/images/00c6631c-525e-4c54-a014-98da6b217e46/essay-nn11553628.jpg?width=1200&quality=75&format=jpeg",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-11-quanta-magazine-the-ai-avalanche-continues-to-sweep-over-math",
+      "url_hash": "2eed11c94eb5fbfb21d8b1c3fccbcf1b67039ae08cfee40f71b6fa16b438e8f6",
+      "canonical_url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211",
+      "title": "The AI Avalanche Continues to Sweep Over Math",
+      "editorial_note": "",
+      "source": "Quanta Magazine",
+      "source_id": "quanta",
+      "published_at": "2026-12-11",
+      "updated_at": "2026-12-12T02:12:46+00:00",
+      "score": 9.2,
+      "difficulty": "B1",
+      "word_count": 2147,
+      "read_time_min": 11,
+      "tags": [
+        "Mathematics",
+        "AI"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "deep-dive",
+      "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Social.jpg",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -446,6 +494,54 @@
       "parser_mode": "rule"
     },
     {
+      "id": "2026-12-07-hacker-news-top-github-needs-collective-moderation-primitives",
+      "url_hash": "ab94efdc8b9d8e60419a21bb1f4b704338d633c54a4337bb465e73dc450bde6f",
+      "canonical_url": "https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives",
+      "title": "GitHub needs collective moderation primitives",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-07",
+      "updated_at": "2026-12-12T02:12:46+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 1059,
+      "read_time_min": 6,
+      "tags": [
+        "General",
+        "Long Read"
+      ],
+      "primary_category": "engineering",
+      "content_type": "deep-dive",
+      "cover_image": "https://blog.yossarian.net/assets/me.jpg",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-06-the-conversation-israel-looks-set-for-a-new-prime-minister-but-the-big-electi",
+      "url_hash": "4cbf65e4fb1a14ab00dd0bab6216115c0a36b5b07cb89d6ccb5a456664cd5242",
+      "canonical_url": "https://theconversation.com/israel-looks-set-for-a-new-prime-minister-but-the-big-election-story-is-still-the-sidelining-of-arabs-298099",
+      "title": "Israel looks set for a new prime minister – but the big election story is still the sidelining of Arabs",
+      "editorial_note": "",
+      "source": "The Conversation",
+      "source_id": "the-conversation",
+      "published_at": "2026-12-06",
+      "updated_at": "2026-12-12T02:12:46+00:00",
+      "score": 8.6,
+      "difficulty": "B1",
+      "word_count": 1472,
+      "read_time_min": 8,
+      "tags": [
+        "World Affairs",
+        "Long Read"
+      ],
+      "primary_category": "world-affairs",
+      "content_type": "deep-dive",
+      "cover_image": "https://images.theconversation.com/files/776294/original/file-20261204-62-5berzi.jpg?ixlib=rb-4.1.1&rect=0%2C85%2C1024%2C512&q=45&auto=format&w=1356&h=668&fit=crop",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
       "id": "2026-11-23-the-conversation-how-did-the-cop31-climate-agreement-fall-apart-and-what-happ",
       "url_hash": "427309178e0ec409a559e8e9e25f505c55e7b74e093b4332108d9de0713b13dd",
       "canonical_url": "https://theconversation.com/how-did-the-cop31-climate-agreement-fall-apart-and-what-happens-now-296994",
@@ -551,6 +647,30 @@
       "primary_category": "",
       "content_type": "",
       "cover_image": "https://www.gpupartner.com/blog/beginners-guide-local-ai-inkling-qwen-unsloth/opengraph-image-17m7t5?6653c98c6cd84ba6",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-11-22-hacker-news-top-the-birds-of-gta-6-a-field-guide-to-vice-city-and-leonida-s",
+      "url_hash": "7279785142919f7cb1decc305c5ae841a42f4f82ed2e6614a1bf6c84b7fd8f18",
+      "canonical_url": "https://www.audubon.org/magazine/birds-of-gta-6-field-guide-vice-city-wildlife",
+      "title": "The Birds of GTA 6: A Field Guide to Vice City and Leonida's Wildlife",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-11-22",
+      "updated_at": "2026-12-12T02:12:46+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 1688,
+      "read_time_min": 9,
+      "tags": [
+        "Society & Policy",
+        "Explainer"
+      ],
+      "primary_category": "society-policy",
+      "content_type": "explainer",
+      "cover_image": "https://media.audubon.org/2026-11/gta-still.jpg?width=1200&height=630&auto=webp&quality=90&fit=crop&enable=upscale",
       "vocab_count": 12,
       "parser_mode": "rule"
     },

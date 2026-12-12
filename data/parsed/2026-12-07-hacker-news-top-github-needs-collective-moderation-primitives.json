@@ -1,0 +1,452 @@
+{
+  "id": "2026-12-07-hacker-news-top-github-needs-collective-moderation-primitives",
+  "url_hash": "ab94efdc8b9d8e60419a21bb1f4b704338d633c54a4337bb465e73dc450bde6f",
+  "title": "GitHub needs collective moderation primitives",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "woodruffw",
+  "published_at": "2026-12-07",
+  "original_url": "https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives",
+  "cover_image": "https://blog.yossarian.net/assets/me.jpg",
+  "local_cover": "media/2026-12-07-hacker-news-top-github-needs-collective-moderation-primitives/cover.webp",
+  "local_media": {
+    "https://blog.yossarian.net/assets/me.jpg": "media/2026-12-07-hacker-news-top-github-needs-collective-moderation-primitives/cover.webp",
+    "https://blog.yossarian.net/assets/slop-spammers.png": "media/2026-12-07-hacker-news-top-github-needs-collective-moderation-primitives/img_158b051a.webp"
+  },
+  "tags": [
+    "General",
+    "Long Read"
+  ],
+  "primary_category": "engineering",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1059,
+  "read_time_min": 6,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-12T02:10:26+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Dec 7, 2026 Tags: dear-github, oss",
+    "takeaways": [
+      "Dec 7, 2026 Tags: dear-github, oss",
+      "GitHub already provides each of the moving parts for this6, just not in a shape or configuration that makes collaborati…",
+      "In short: being a noob in open source is now much more of an instant “death sentence” than it was in years past. I, and…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-07。",
+    "structure": "全文 34 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Dec 7, 2026 Tags: dear-github, oss",
+      "zh": "2026 年 12 月 7 日 标签： Dear-github, oss",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "TL;DR: GitHub currently makes it difficult for open source maintainers to collectively moderate (and thus heal) the open source commons, in part because GitHub’s moderation primitives operate at the scope of individual accounts and organizations. To strengthen the commons, GitHub can provide better primitives for allowing open source maintainers to collaborate on and mass-apply moderation decisions.",
+      "zh": "TL;DR：GitHub 目前使开源维护者很难集体调节（从而治愈）开源公共资源，部分原因是 GitHub 的调节原语在个人帐户和组织的范围内运作。为了加强公共性，GitHub 可以提供更好的原语，让开源维护者能够协作并大规模应用审核决策。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "GitHub is in the midst of a significant spam problem.",
+      "zh": "GitHub 正面临严重的垃圾邮件问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "If you’re like me, this is what the recent PR history on some of your repositories looks like1:",
+      "zh": "如果您像我一样，这就是您的一些存储库最近的 PR 历史记录：",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "![Recently closed, unmerged PRs on pip-audit](https://blog.yossarian.net/assets/slop-spammers.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "I find these interesting because they’re not the kind of spam I was used to, circa 18 months ago. In particular, many of these aren’t bad per se: if I knew a human was working on them, I’d probably help them finish their contribution.",
+      "zh": "我觉得这些很有趣，因为它们不是我大约 18 个月前所习惯的那种垃圾邮件。特别是，其中许多本身并不坏：如果我知道有人正在研究它们，我可能会帮助他们完成他们的贡献。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "However, because I know that the only human involved is playing telephone through an LLM, I don’t see any reason to do one or two rounds of iteration on something that I can just do locally (with my own LLM, as needed).",
+      "zh": "然而，因为我知道唯一参与的人是通过法学硕士打电话，所以我认为没有任何理由对我可以在本地完成的事情进行一两轮迭代（根据需要使用我自己的法学硕士）。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Another way to say this is that the spammers here serve as a form of unncessary intermediation.",
+      "zh": "另一种说法是，这里的垃圾邮件发送者充当了一种不必要的中介形式。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Like a lot of people in this situation I ban spammers, usually after the first incident. Unfortunately, “ban” on GitHub is a tightly scoped concept: if I ban an account because of spam on (say) woodruffw/pyrage, they can (and will!) open spam PRs on other organizations I belong to.",
+      "zh": "像很多遇到这种情况的人一样，我通常会在第一次事件发生后禁止垃圾邮件发送者。不幸的是，GitHub 上的“禁止”是一个范围很窄的概念：如果我因为（比如）woodruffw/pyrage 上的垃圾邮件而禁止一个帐户，他们可以（并且将会！）在我所属的其他组织上打开垃圾邮件 PR。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Dealing with this is a frustrating exercise: in the best case I can manually copy bans between organizations, itself a tedious process. But this is the best case, and not the frequent one: in the more frequent case, I do not have moderation privileges on the organizations that I maintain repositories in. Consequently, I either:",
+      "zh": "处理这个问题是一项令人沮丧的工作：在最好的情况下，我可以在组织之间手动复制禁令，这本身就是一个乏味的过程。但这是最好的情况，而不是最常见的情况：在更常见的情况下，我对我维护存储库的组织没有审核权限。因此，我要么：",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Thus we should ask ourselves: what could GitHub do, or provide, that would be better for maintainers here?",
+      "zh": "因此，我们应该问自己：GitHub 可以做什么或提供什么，对这里的维护人员来说更好？",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Spam is a well-understood problem on the Internet, and GitHub would do well (in my opinion) to adopt techniques that have been effective against it elsewhere3.",
+      "zh": "垃圾邮件在互联网上是一个众所周知的问题，（在我看来）GitHub 应该很好地采用其他地方已经有效对抗垃圾邮件的技术3。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "One of those well-worn techniques is a shared blocklist: these get used by (for example) the DNS and by adblockers.",
+      "zh": "其中一种陈旧的技术是共享阻止列表：这些技术被（例如）DNS 和广告拦截器使用。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Shared blocklists are nice because they use collaboration primitives that open source maintainers are already familiar with: they can be as simple as plaintext metadata in a Git repository, can be reviewed like any other contribution, &c.",
+      "zh": "共享阻止列表很好，因为它们使用开源维护者已经熟悉的协作原语：它们可以像 Git 存储库中的纯文本元数据一样简单，可以像任何其他贡献一样进行审查，等等。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "And indeed, maintainers are already adopting this technique to deal with contribution spam: vouch is probably the best known example, and many projects have conceptually similar but bespoke solutions4.",
+      "zh": "事实上，维护者已经在采用这种技术来处理贡献垃圾邮件：vouch 可能是最著名的例子，许多项目都有概念上相似但定制的解决方案4。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "These solutions scale to a point: they help an individual project (or entire organization), but they don’t protect5 the open source commons writ large.",
+      "zh": "这些解决方案可以扩展到一定程度：它们可以帮助单个项目（或整个组织），但不能保护开源公共资源。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "This is precisely where I think GitHub is best equipped to help maintainers: instead of having to manually curate and propagate my own moderation decisions, I would love to federate my effort with other maintainers, whom I trust, and collectively improve the quality of engagement on all of our projects.",
+      "zh": "这正是我认为 GitHub 最适合帮助维护者的地方：我很乐意与我信任的其他维护者联合我的努力，并共同提高我们所有项目的参与质量，而不必手动策划和传播我自己的审核决策。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "GitHub already provides each of the moving parts for this6, just not in a shape or configuration that makes collaborative moderation presently feasible.",
+      "zh": "GitHub 已经提供了 this6 的每个移动部件，只是其形状或配置尚无法使协作审核目前可行。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "So, what would make it feasible? I can think of a few things:",
+      "zh": "那么，怎样才能让它变得可行呢？我可以想到一些事情：",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "In my opinion, this fits into a sweet spot that GitHub has already inhabited many times before with its products. In particular: GitHub has already shown that it’s capable of building first-party platforms (like GitHub Actions) whose underlying power is in their third-party extension (the actions ecosystem).",
+      "zh": "在我看来，这符合 GitHub 之前多次通过其产品占据的优势。特别是：GitHub 已经表明它有能力构建第一方平台（如 GitHub Actions），其底层功能在于其第三方扩展（actions 生态系统）。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "There is no such thing as a perfect moderation system, and there is especially no such thing as a perfect blocklist.",
+      "zh": "不存在完美的审核系统，更不存在完美的黑名单。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "In particular, moderation via blocklists is susceptible to two forms of abuse:",
+      "zh": "特别是，通过阻止列表进行的审核很容易受到两种形式的滥用：",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "A kind of “normalization of deviance,” where the blocklist’s original stated purpose morphs into a more general list of people the maintainers just don’t like.",
+      "zh": "一种“异常正常化”，阻止列表最初声明的目的演变成维护者不喜欢的人的更普遍的列表。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "A kind of ossificiation, where parties who lack recognition end up on the list because they have nobody to advocate for them.",
+      "zh": "这是一种僵化，缺乏认可的政党最终会出现在名单上，因为没有人为他们辩护。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "This latter risk is the one I fear the most: the open source commons is already hostile to newcomers in ways that are more difficult than ever to overcome8. With (widely adopted) blocklists, I fear that it will be too easy for newcomers to end up effectively excluded from projects that participate in collaborative moderation, in effect starving those projects of what could become valuable future contributors.",
+      "zh": "后一种风险是我最担心的：开源社区已经对新来者充满敌意，而且比以往任何时候都更难克服8。有了（广泛采用的）黑名单，我担心新来者最终很容易被有效地排除在参与协作审核的项目之外，实际上使这些项目缺乏可能成为未来有价值的贡献者的资源。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "This is a challenge, but not an insurmountable one. Surmounting it requires being intentional in moderation, and not allowing the act of blocklisting to effectively become a pre-versus-post AI death sentence for newcomers.",
+      "zh": "这是一个挑战，但并非不可克服的挑战。克服它需要有意识地适度，不要让屏蔽行为实际上成为对新来者的人工智能前后的死刑判决。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "To be clear, I don’t understand why this is. I would have thought that the economic value (in terms of “clout” and resume value) of contributing to OSS had already been largely evaporated, and that running even cheap LLMs to produce this stuff wouldn’t be worth the cost. Maybe, somewhere, people really are getting rewarded for this behavior. I would love to know! ↩",
+      "zh": "需要明确的是，我不明白这是为什么。我本以为为 OSS 做出贡献的经济价值（就“影响力”和简历价值而言）已经很大程度上蒸发了，而且即使是运行廉价的法学硕士来生产这些东西也不值得付出代价。也许，在某个地方，人们确实因为这种行为而得到了回报。我很想知道！ ↩",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Another term to describe this would be “federated moderation,” or something like that. I leave the choice to you, dear reader. ↩",
+      "zh": "描述这一点的另一个术语是“联合审核”或类似的术语。我把选择权留给你，亲爱的读者。 ↩",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "This should not be read to imply that GitHub is not already preventing a great deal of spam. I think a lot of this boils down to the eye of the beholder: GitHub almost certainly works hard to remove obvious scams and spams, and lets this kind of junk slide because it’s marginally legitimate platform behavior. This is why I want moderation primitives that I (and others) can apply our tastes to. ↩",
+      "zh": "这不应被理解为暗示 GitHub 尚未阻止大量垃圾邮件。我认为这很大程度上取决于情人的眼睛：GitHub 几乎肯定会努力消除明显的诈骗和垃圾邮件，并让这种垃圾溜走，因为它是勉强合法的平台行为。这就是为什么我想要我（和其他人）可以应用我们的品味的适度原语。 ↩",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "For zizmor I have “nudnik”, which auto-closes and locks issues and PRs that fail\\ to properly engage with the project. It doesn’t yet fully ban offenders, however. ↩",
+      "zh": "对于 zizmor，我有“nudnik”，它会自动关闭并锁定无法正确参与项目的问题和 PR。然而，它还没有完全禁止违法者。 ↩",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "And do not claim to protect. ↩",
+      "zh": "并且不要声称要保护。 ↩",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Those parts being moderation records that include times and reasons, blocking APIs, and of course GitHub itself as a code forge for collaboration on blocklists. ↩",
+      "zh": "这些部分是审核记录，包括时间和原因、阻止 API，当然还有 GitHub 本身作为阻止列表上协作的代码锻造平台。 ↩",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "This could be something like a GitHub App, although I would hope for something more “natively” integrated. ↩",
+      "zh": "这可能类似于 GitHub 应用程序，尽管我希望有更“原生”集成的东西。 ↩",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "In short: being a noob in open source is now much more of an instant “death sentence” than it was in years past. I, and many other maintainers, have far less patience for what would previously pass as “bad, but learning” behavior, given that the learning aspect appears to have largely disappeared. ↩",
+      "zh": "简而言之：与过去几年相比，现在成为开源领域的菜鸟更像是立即“被判了死刑”。鉴于学习方面似乎已经基本消失，我和许多其他维护者对以前被视为“糟糕但学习”的行为缺乏耐心。 ↩",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "dear-github",
+      "surface": "dear-github",
+      "context_en": "Dec 7, 2026 Tags: dear-github, oss",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "亲爱的github",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "maintainers",
+      "surface": "maintainers",
+      "context_en": "TL;DR: GitHub currently makes it difficult for open source maintainers to collectively moderate (and thus heal) the open source commons, in part because GitHub’s moderation primitives operate at the scope of individual accounts and organizations.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "保留或维护某物的人；管家。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "collectively",
+      "surface": "collectively",
+      "context_en": "TL;DR: GitHub currently makes it difficult for open source maintainers to collectively moderate (and thus heal) the open source commons, in part because GitHub’s moderation primitives operate at the scope of individual accounts and organizations.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "以集体方式；一起看作为一个整体；被视为一个单一的单元，而不是单独组成集合的项目。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "moderation",
+      "surface": "moderation",
+      "context_en": "TL;DR: GitHub currently makes it difficult for open source maintainers to collectively moderate (and thus heal) the open source commons, in part because GitHub’s moderation primitives operate at the scope of individual accounts and organizations.",
+      "phonetic": "/ˌmɒdəˈɹeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "中等的状态或品质；避免极端",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "primitives",
+      "surface": "primitives",
+      "context_en": "TL;DR: GitHub currently makes it difficult for open source maintainers to collectively moderate (and thus heal) the open source commons, in part because GitHub’s moderation primitives operate at the scope of individual accounts and organizations.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "原始词或主要词；不是衍生自另一个词的词，与派生词相反。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "individual",
+      "surface": "individual",
+      "context_en": "TL;DR: GitHub currently makes it difficult for open source maintainers to collectively moderate (and thus heal) the open source commons, in part because GitHub’s moderation primitives operate at the scope of individual accounts and organizations.",
+      "phonetic": "/ˌɘndɘˈvɘd͡ʒɘl/",
+      "pos": "adj.",
+      "meaning_zh": "一个人被认为是孤独的，而不是属于一群人。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "organizations",
+      "surface": "organizations",
+      "context_en": "TL;DR: GitHub currently makes it difficult for open source maintainers to collectively moderate (and thus heal) the open source commons, in part because GitHub’s moderation primitives operate at the scope of individual accounts and organizations.",
+      "phonetic": "/ˌɔːɡənaɪˈzeɪʃənz/",
+      "pos": "noun",
+      "meaning_zh": "有组织的质量。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "significant",
+      "surface": "significant",
+      "context_en": "GitHub is in the midst of a significant spam problem.",
+      "phonetic": "/sɪɡˈnɪ.fɪ.kənt/",
+      "pos": "noun",
+      "meaning_zh": "具有重要意义的事物；一个标志；一个令牌；一个符号。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-6",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "repositories",
+      "surface": "repositories",
+      "context_en": "If you’re like me, this is what the recent PR history on some of your repositories looks like1:",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "存储位置，通常是为了安全或保存。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "slop-spammers",
+      "surface": "slop-spammers",
+      "context_en": "![Recently closed, unmerged PRs on pip-audit](https://blog.yossarian.net/assets/slop-spammers.png)",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "垃圾邮件发送者",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "interesting",
+      "surface": "interesting",
+      "context_en": "I find these interesting because they’re not the kind of spam I was used to, circa 18 months ago.",
+      "phonetic": "/ˈɪnt(ə)ɹɛstɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "吸引……的注意力；唤醒兴趣；代表某人或某事激发情感或激情。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "particular",
+      "surface": "particular",
+      "context_en": "In particular, many of these aren’t bad per se: if I knew a human was working on them, I’d probably help them finish their contribution.",
+      "phonetic": "/pəˈtɪkjələ/",
+      "pos": "noun",
+      "meaning_zh": "较大事物的一小部分；一个细节，一个点。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "高中"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "TL;DR: GitHub currently makes it difficult for open source maintainers to collectively moderate (and thus heal) the open source commons, in part because GitHub’s moderation primitives operate at the scope of individual accounts and organizations.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (because) · 共 35 词",
+      "zh": "TL;DR：GitHub 目前使开源维护者很难集体调节（从而治愈）开源公共资源，部分原因是 GitHub 的调节原语在个人帐户和组织的范围内运作。"
+    },
+    {
+      "id": "s2",
+      "para_index": 5,
+      "en": "In particular, many of these aren’t bad per se: if I knew a human was working on them, I’d probably help them finish their contribution.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 25 词",
+      "zh": "特别是，其中许多本身并不坏：如果我知道有人正在研究它们，我可能会帮助他们完成他们的贡献。"
+    },
+    {
+      "id": "s3",
+      "para_index": 6,
+      "en": "However, because I know that the only human involved is playing telephone through an LLM, I don’t see any reason to do one or two rounds of iteration on something that I can just do locally (with my own LLM, as needed).",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (because, that, however) · 共 42 词",
+      "zh": "然而，因为我知道唯一参与的人是通过法学硕士打电话，所以我认为没有任何理由对我可以在本地完成的事情进行一两轮迭代（根据需要使用我自己的法学硕士）。"
+    },
+    {
+      "id": "s4",
+      "para_index": 8,
+      "en": "Unfortunately, “ban” on GitHub is a tightly scoped concept: if I ban an account because of spam on (say) woodruffw/pyrage, they can (and will!) open spam PRs on other organizations I belong to.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (because, if) · 共 33 词",
+      "zh": "不幸的是，GitHub 上的“禁止”是一个范围很窄的概念：如果我因为（比如）woodruffw/pyrage 上的垃圾邮件而禁止一个帐户，他们可以（并且将会！）在我所属的其他组织上打开垃圾邮件 PR。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

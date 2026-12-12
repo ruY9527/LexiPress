@@ -3,7 +3,7 @@ site:
   subtitle: "Curated English Reading Studio"
   description: "外刊精读工坊 · 每日精选英文外刊，逐段双语对照、语境生词与长难句拆解"
   base_url: "/LexiPress"            # GitHub Pages 仓库子路径，无末尾斜杠；本地根路径预览可设为 ""
-  articles_per_page: 24
+  articles_per_page: 12            # 首屏真分页每页篇数（6..60；桌面 3 列 × 4 行）
   default_theme: "paper"            # paper | sepia | ink
   author: "LexiPress Studio"
   public_origin: "https://ruy9527.github.io"  # 可选公开 HTTPS origin；与 base_url、原刊网址分开

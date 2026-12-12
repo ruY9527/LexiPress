@@ -1,0 +1,550 @@
+{
+  "id": "2026-12-11-aeon-the-vindication-of-ernst-mach",
+  "url_hash": "6173939883f4e0280cf057d8104ba07602aeeaaf3ddca95079894b92d46beb2f",
+  "title": "The vindication of Ernst Mach?",
+  "editorial_note": "",
+  "source": "Aeon",
+  "source_id": "aeon",
+  "author": "Katharine Mullen",
+  "published_at": "2026-12-11",
+  "original_url": "https://aeon.co/essays/mach-vs-planck-the-feud-over-whether-reality-exists-without-us",
+  "cover_image": "https://images.aeonmedia.co/images/00c6631c-525e-4c54-a014-98da6b217e46/essay-nn11553628.jpg?width=1200&quality=75&format=jpeg",
+  "local_cover": "media/2026-12-11-aeon-the-vindication-of-ernst-mach/cover.webp",
+  "local_media": {
+    "https://images.aeonmedia.co/images/00c6631c-525e-4c54-a014-98da6b217e46/essay-nn11553628.jpg?width=1200&quality=75&format=jpeg": "media/2026-12-11-aeon-the-vindication-of-ernst-mach/cover.webp",
+    "https://images.aeonmedia.co/user_image_upload/ee989a0e-7748-4dad-a739-dfa8ef49e2af/inset-mach-web-lm-07000-default.jpg?width=3840&quality=75&format=auto": "media/2026-12-11-aeon-the-vindication-of-ernst-mach/img_e2cdee65.webp",
+    "https://images.aeonmedia.co/user_image_upload/03865b0b-b7c9-4b1c-aff6-70eb7c39bc0a/urn_cambridge_org_id_binary-alt_20240422120348-57252-optimisedimage-png-s1053837222000700_fig1.jpg?width=3840&quality=75&format=auto": "media/2026-12-11-aeon-the-vindication-of-ernst-mach/img_e8c7cda5.webp",
+    "https://images.aeonmedia.co/user_image_upload/7adc6a9b-646a-4391-9c02-3cb9f5fda334/inset-max_planck_1933.jpg?width=3840&quality=75&format=auto": "media/2026-12-11-aeon-the-vindication-of-ernst-mach/img_55ba3fb9.webp",
+    "https://images.aeonmedia.co/user_image_upload/9a585122-351b-4e57-b211-be495ebe108f/gustav-klimt-philosophie.jpg?width=3840&quality=75&format=auto": "media/2026-12-11-aeon-the-vindication-of-ernst-mach/img_086133cf.webp"
+  },
+  "tags": [
+    "Culture & Ideas",
+    "Essay"
+  ],
+  "primary_category": "culture-ideas",
+  "content_type": "essay",
+  "difficulty": "B1",
+  "word_count": 3536,
+  "read_time_min": 18,
+  "score": 9.25,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-12T02:08:40+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Listen to this essay",
+    "takeaways": [
+      "Listen to this essay",
+      "Planck was incensed. He wrote to his physicist friends Max von Laue and Wilhelm Wien that ‘until October I will allow h…",
+      "This was the unification that Mach fought for all along, since his days as a young lecturer. What’s new in our time is…"
+    ],
+    "background": "来自 Aeon，发布于 2026-12-11。",
+    "structure": "全文 51 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Listen to this essay",
+      "zh": "听听这篇文章",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "According to many people’s common sense, the material Universe is objective and ‘real’. They picture that its parts – atoms – make up the molecules of the body, and that these parts will persist long after their experience fades away, when the body dies. But this is not the only way to picture the mind-matter relationship.",
+      "zh": "根据许多人的常识，物质宇宙是客观的、“真实的”。他们想象它的各个部分——原子——组成了身体的分子，并且当身体死亡时，这些部分将在他们的经验消失很长一段时间内持续存在。但这并不是描绘心物关系的唯一方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Another possibility is that mind and matter relate as the sides of a coin, the one inseparable from the other. This latter picture has been repeatedly suggested by philosophers from the time of the ancient Indian Upanishads, which taught the maxim Tat tvam asi (‘You are that’): the self and ultimate reality are the same thing. The Anglican clergyman George Berkeley expressed a similar idea in 1710 when he wrote in Anglicised Latin that esse is percipi: to be is to be perceived. And the German philosopher Arthur Schopenhauer said it another way in 1818: ‘this whole world is only object in relation to subject, perception of a perceiver.’",
+      "zh": "另一种可能性是，心灵和物质就像硬币的两面一样相互联系，不可分割。古印度奥义书时代的哲学家们多次提出后一种说法，其中教导了格言 Tat tvam asi（“你就是那个”）：自我和终极现实是同一件事。英国圣公会牧师乔治·伯克利 (George Berkeley) 在 1710 年表达了类似的想法，当时他用英国化拉丁语写道 esse 是 percipi：存在就是被感知。德国哲学家阿瑟·叔本华 (Arthur Schopenhauer) 在 1818 年用另一种方式表示：“整个世界只是与主体、感知者的感知相关的客体。”",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "At the turn of the 20th century, the question entered the realm of physics, where our pictures can be tested by experiment. Two of the era’s leading physicists, Ernst Mach and Max Planck, clashed over whether science describes an objective reality separable from the perceiving mind. It was a bitter and personal dispute and, for a while, one of them appeared to have won decisively. Then quantum mechanics reopened the case. Even today, the answer that quantum mechanics provides is one that common sense struggles to accept.",
+      "zh": "在 20 世纪之交，这个问题进入了物理学领域，我们的图片可以通过实验来检验。这个时代的两位顶尖物理学家恩斯特·马赫和马克斯·普朗克在科学是否描述了与感知心灵相分离的客观现实问题上发生了冲突。这是一场激烈的个人纠纷，有一段时间，其中一个人似乎取得了决定性的胜利。然后量子力学重新打开了这个案子。即使在今天，量子力学提供的答案仍然是常识难以接受的。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "In 1853, when Mach was a boy of 15, he perused a book in his father’s library by the philosopher Immanuel Kant, who endorsed the idea of ‘the thing-in-itself’, the notion that any given thing, say a table, can be considered objectively, as if it has properties that are separable in principle from one’s experience. What nonsense, Mach thought. He realised, as he recalled, ‘that the thing-in-itself was a useless, metaphysical fabrication, a superfluous metaphysical illusion.’ Mach decided then and there that all a given thing can ever be is a collection of observations: how the table feels under one’s arm, how it looks in the evening light, how long and wide a yardstick tells us it measures. These observations are the table. The world is the world-as-experienced.",
+      "zh": "1853年，当马赫还是个15岁的男孩时，他在父亲的图书馆里仔细阅读了哲学家伊曼努尔·康德写的一本书，康德赞同“物自体”的概念，即任何给定的事物，比如一张桌子，都可以被客观地考虑，就好像它具有原则上与个人经验可分离的属性一样。真是胡说八道，马赫心想。正如他回忆的那样，他意识到，“物自体是无用的、形而上的捏造物，是多余的形而上学的幻象。”马赫当时就断定，所有给定的事物都可能是观察的集合：桌子在手臂下的感觉如何，它在傍晚的光线下看起来如何，米尺告诉我们它的尺寸是多少。这些观察结果就是表格。世界是经验的世界。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "![Sepia photo of a bearded man sitting at a desk with books in a library.](https://images.aeonmedia.co/user_image_upload/ee989a0e-7748-4dad-a739-dfa8ef49e2af/inset-mach-web-lm-07000-default.jpg?width=3840&quality=75&format=auto)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Ernst Mach, c1910, photographed by Charles Scolik. Courtesy the Leopold Museum, Vienna",
+      "zh": "恩斯特·马赫 (Ernst Mach)，约 1910 年，查尔斯·斯科利克 (Charles Scolik) 拍摄。由维也纳利奥波德博物馆提供",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "At 23, Mach became a lecturer in physics at the University of Vienna. His teenage epiphany matured into the conviction that physics should refer to a new domain. Instead of describing objective stuff, it should describe what an observer measures through ears, eyes, skin, scientific instruments and so forth. In a lecture given in Vienna in the summer of 1864, he argued that this would unify physics (the description of the material realm) and psychology (the description of experience). Physical laws would describe only observation, not ‘real’ stuff.",
+      "zh": "23 岁时，马赫成为维也纳大学物理学讲师。他青少年时期的顿悟逐渐成熟，坚信物理学应该涉及一个新领域。它不应该描述客观的东西，而应该描述观察者通过耳朵、眼睛、皮肤、科学仪器等测量到的东西。 1864 年夏天在维也纳的一次演讲中，他认为这将统一物理学（对物质领域的描述）和心理学（对经验的描述）。物理定律只能描述观察结果，而不是“真实”的东西。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Einstein read Mach as a student, and his inspiration for his theory of special relativity came at least in part from Mach",
+      "zh": "爱因斯坦在学生时代读过马赫的著作，他的狭义相对论的灵感至少部分来自于马赫",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Mach’s academic career took him to Graz, and then to Prague, where he remained for 28 years as a professor of physics at the Charles-Ferdinand University (where his own father had studied before becoming a tutor to the aristocracy). All the while, Mach developed his core idea that physics should describe observation and not some hypothetical ‘real’ world that is separable from experience. In his book The Analysis of Sensations and the Relation of the Physical to the Psychical (1886), he included a self-portrait depicting the world as seen by the observer, himself.",
+      "zh": "马赫的学术生涯将他带到了格拉茨，然后又去了布拉格，在那里他在查尔斯·费迪南德大学（他自己的父亲在成为贵族家庭教师之前曾在那里学习过）担任了 28 年的物理学教授。一直以来，马赫都发展了他的核心思想，即物理学应该描述观察，而不是描述一些与经验分离的假设“真实”世界。在他的著作《感觉的分析以及身体与心理的关系》（1886）中，他画了一幅自画像，描绘了观察者本人所看到的世界。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "![Illustration of a foreshortened view from a reclining position with bookshelves on the left and a window ahead.](https://images.aeonmedia.co/user_image_upload/03865b0b-b7c9-4b1c-aff6-70eb7c39bc0a/urn_cambridge_org_id_binary-alt_20240422120348-57252-optimisedimage-png-s1053837222000700_fig1.jpg?width=3840&quality=75&format=auto)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Self-portrait (1886) by Ernst Mach. Public domain",
+      "zh": "恩斯特·马赫的《自画像》（1886）。公共领域",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "He termed the basic building blocks of experience the ‘elements’, the ‘very simplest components of what we experience and live through which we do not know how to divide further’. Today we would call Mach’s elements ‘information’.",
+      "zh": "他将经验的基本组成部分称为“元素”，“我们所经历和生活的最简单的组成部分，我们不知道如何进一步划分”。今天我们将马赫元素称为“信息”。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Mach’s idea that physics ultimately describes the observer’s information became widely influential. Albert Einstein read Mach as a student, and his initial inspiration for his theory of special relativity, published in 1905, came at least in part from Mach’s book, The Science of Mechanics (1883), which stresses the description of nature from the observer’s perspective. Special relativity bases its definitions of length and time in the observer’s reference frame, the coordinate system in which she makes measurements – a very Machian approach.",
+      "zh": "马赫关于物理学最终描述观察者信息的观点产生了广泛的影响。阿尔伯特·爱因斯坦在学生时代就读过马赫的著作，他于 1905 年出版的狭义相对论的最初灵感至少部分来自于马赫的著作《力学的科学》（1883 年），该书强调从观察者的角度描述自然。狭义相对论将长度和时间的定义建立在观察者的参考系（观察者进行测量的坐标系）的基础上——这是一种非常马赫式的方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Some prominent physicists, however, refused to embrace Mach’s observer-centred worldview. One of the most influential was Max Planck, the foremost physicist in Prussia; he was 20 years Mach’s junior and occupied a chair in theoretical physics at the Friedrich Wilhelm University of Berlin. He believed fervently in the meaningfulness of the objective world, and that physics must aim to describe it. Planck’s defence of this belief drew him into a prolonged battle with Mach. Eventually, Planck’s mentee Einstein came to appreciate his position, and took his side in the fight.",
+      "zh": "然而，一些著名的物理学家拒绝接受马赫以观察者为中心的世界观。其中最有影响力的一位是马克斯·普朗克，他是普鲁士最重要的物理学家。他比马赫小 20 岁，并担任柏林弗里德里希·威廉大学理论物理学教授。他坚信客观世界的意义，并且物理学必须致力于描述它。普朗克对这一信念的捍卫使他陷入了与马赫的长期斗争。最终，普朗克的弟子爱因斯坦认识到了他的立场，并在战斗中站在了他一边。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Although a man of the establishment by temperament – he descended from a long line of academic theologians and jurists – Planck seeded a revolution nonetheless. In 1900, he discovered an improved description for the light energy radiated from a black body (a non-reflective object) heated to a given temperature. This new description was an equation that uses quanta, discrete chunks sized in multiples of a new constant of nature, h, now called Planck’s constant. This equation and Planck’s new constant kicked off quantum mechanics, which spelled fundamental changes for our picture of matter and understanding of our role in the Universe.",
+      "zh": "尽管普朗克是一位气质显赫的人物——他出身于学术神学家和法学家世系——但他仍然播下了一场革命的种子。 1900年，他发现了对加热到给定温度的黑体（非反射物体）辐射的光能的改进描述。这个新的描述是一个使用量子的方程，离散块的大小是新的自然常数 h 的倍数，h（现在称为普朗克常数）。这个方程和普朗克的新常数开启了量子力学，它为我们对物质的认识和对我们在宇宙中的作用的理解带来了根本性的变化。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "During a 1908 lecture in Leiden, Planck began to publicly attack Mach. He said that accepting Mach’s premise that physics merely describes observation ‘might well disturb the thought processes of leading minds, lame the flight of their imagination, and by such means interfere with the progress of science in disastrous ways.’ Planck told his audience that physics develops a description of the world that ‘reflects real natural processes which exist in complete independence from us’. The great physicists of the past did not aim to just describe observation but rather to understand how the world really is. He concluded with Biblical fury that he had ‘serene trust in the power of the Word which for over 1,900 years has taught us the ultimate indubitable sign of how to distinguish true from false prophets: By their fruits shall ye know them!’ Planck derided Mach as a false prophet leading physics astray, and the proof was that he had no fruits to show.",
+      "zh": "1908 年在莱顿的一次演讲中，普朗克开始公开攻击马赫。他说，接受马赫的物理学仅仅描述观察的前提“很可能会扰乱主要思想的思维过程，阻碍他们的想象力，并通过这种方式以灾难性的方式干扰科学的进步。”普朗克告诉他的听众，物理学发展了一种对世界的描述，“反映了完全独立于我们而存在的真实自然过程”。过去伟大的物理学家的目的不仅仅是描述观察，而是理解世界到底是什么样的。他带着《圣经》的愤怒得出结论，他“对圣言的力量有着平静的信任，1900多年来，圣言教会了我们如何区分真假先知的终极不容置疑的标志：凭着他们的果实，你们就可以认识他们！”普朗克嘲笑马赫是一个引导物理学误入歧途的假先知，而证据就是他没有任何果实可以展示。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "To conjure a hypothetical objective world made of ‘real’ parts like atoms was to Mach unjustifiable ‘metaphysics’",
+      "zh": "对马赫来说，想象一个由原子等“真实”部分组成的假设客观世界是不合理的“形而上学”",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Planck continued his broadside in the spring of 1909 in a lecture in New York. He explained that physics should aim for a picture of nature that is unified: the same for ‘physicists of all places, all times, all peoples, all cultures’, even for ‘the inhabitants of other heavenly bodies’. This would unify physics, not by bringing experience into the picture, as Mach wanted, but by moving toward an observer-independent description.",
+      "zh": "1909 年春天，普朗克在纽约的一次演讲中继续猛烈抨击。他解释说，物理学的目标应该是描绘一幅统一的自然图景：对于“所有地方、所有时代、所有民族、所有文化的物理学家”，甚至“其他天体的居民”来说，都是如此。这将统一物理学，不是像马赫想要的那样通过将经验带入图像中，而是通过走向独立于观察者的描述。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "As atomic theory became established, Mach continued to reject that the world is made of ‘real’ atoms. He insisted that atoms are only a means ‘of symbolising experience’. He stressed that ‘the atomic theory plays a part in physics similar to that of certain auxiliary concepts in mathematics; it is a mathematical model for facilitating the mental reproduction of facts.’ To go beyond the task of explaining observation, and to conjure a hypothetical objective world made of ‘real’ parts like atoms, was to Mach unjustifiable ‘metaphysics’ that fell back upon an ‘older, lower, and more limited point of view’.",
+      "zh": "随着原子理论的建立，马赫继续否认世界是由“真实的”原子组成的。他坚持认为原子只是“象征经验”的一种手段。他强调，“原子理论在物理学中的作用类似于数学中某些辅助概念的作用；”超越解释观察的任务，并想象一个由原子等“真实”部分组成的假设客观世界，对马赫来说是不合理的“形而上学”，它退回到“更古老、更低级和更有限的观点”。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "![Black and white photo of an older man with glasses and a moustache, wearing a suit and bow tie, against a dark background.](https://images.aeonmedia.co/user_image_upload/7adc6a9b-646a-4391-9c02-3cb9f5fda334/inset-max_planck_1933.jpg?width=3840&quality=75&format=auto)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Max Planck in 1933. Courtesy Wikipedia",
+      "zh": "马克斯·普朗克，1933 年。由维基百科提供",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Mach wrote a response directly to Planck in a leading physics journal, Physikalische Zeitschrift (which had also published Planck’s lectures against him). He explained: ‘Expressed in the briefest way, the task of scientific knowledge appears to be: Fitting thoughts to facts and thoughts to each other.’ Physical models are just thoughts – structured thoughts that reflect order, often using mathematics – which we endeavour to fit to observed facts, not to some hypothetical external world. Planck’s goal for physics to come nearer to objective description is preposterous, Mach wrote, because ‘in every observation, in every opinion, both the environment and the observer enter into the expression.’",
+      "zh": "马赫在领先的物理学期刊《Physikalische Zeitschrift》（该期刊还发表了普朗克反对他的演讲）上直接对普朗克做出了回应。他解释说：“用最简单的方式表达，科学知识的任务似乎是：使思想与事实相匹配，并使思想相互匹配。”物理模型只是思想——反映秩序的结构化思想，通常使用数学——我们努力将其与观察到的事实相适应，而不是与某些假设的外部世界相适应。马赫写道，普朗克让物理学更接近客观描述的目标是荒谬的，因为“在每一次观察中，在每一种观点中，环境和观察者都参与了表达。”",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "‘Concern for a physics valid for all times and all peoples including Martians’ is, he wrote, ‘almost comic, while so many everyday physical problems press upon us.’",
+      "zh": "他写道，“对包括火星人在内的所有时代、所有民族都有效的物理学的关注几乎是滑稽的，而我们却面临着如此多的日常物理问题。”",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Mach saw himself as part of a long line of Enlightenment thinkers unafraid to challenge orthodoxy. He much admired Voltaire, and was irritated by Planck’s Christian metaphors. He wrote in conclusion that ‘one sees that physicists are already on the best way to becoming a church and have already grasped the readiest means at hand. Let me answer plain and simple: if belief in the reality of atoms is so essential to you, then I will have nothing more to do with physical ways of thinking; I will no longer be a genuine physicist; I will give back my scientific reputation. In short, thank you so much for the community of believers, but for me freedom of thought is more precious.’ If calling out physicists’ faith in an unobservable ‘real’ world made him a heretic, so be it. Mach would not repent.",
+      "zh": "马赫将自己视为一长串不畏挑战正统的启蒙思想家中的一员。他非常崇拜伏尔泰，并对普朗克的基督教隐喻感到恼火。他在结论中写道：“人们看到物理学家已经走在成为教会的最佳道路上，并且已经掌握了手头最现成的手段。”让我简单明了地回答：如果相信原子的真实性对你来说如此重要，那么我就不再关心物理思维方式了；我将不再是一个真正的物理学家；我将归还我的科学声誉。简而言之，非常感谢信徒团体，但对我来说，思想自由更珍贵。”如果呼唤物理学家对不可观察的“真实”世界的信仰使他成为异教徒，那就这样吧。马赫不会悔改。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Planck was incensed. He wrote to his physicist friends Max von Laue and Wilhelm Wien that ‘until October I will allow him his pleasure in the article; later he will wish that he had never written it ... Naturally I should like to avoid everything that could wound the worthy old man personally, but now I must rise up against his “antimetaphysical” theory; I owe that to my own convictions.’",
+      "zh": "普朗克被激怒了。他写信给他的物理学家朋友马克斯·冯·劳厄（Max von Laue）和威廉·维恩（Wilhelm Wien），“直到十月，我都会让他对这篇文章感到满意；”后来他会希望他从来没有写过它……当然，我想避免一切可能伤害这位可敬的老人个人的事情，但现在我必须起来反对他的“反形而上学”理论；我把这归功于我自己的信念。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Later that year, Planck slapped back hard, also in Physikalische Zeitschrift. He tried to show Mach’s weak technical grasp of various physical principles, to destroy his credibility. He scorned that ‘at present, his “fruits” scarcely amount to much. But perhaps one day in the future? I would be happy at any time to let the facts correct me ... he doesn’t believe in the reality of atoms. Well, perhaps he or one of his followers will one day develop another theory which will be able to accomplish more. Let us wait.’",
+      "zh": "同年晚些时候，普朗克也在《物理学杂志》中猛烈回击。他试图展示马赫对各种物理原理的技术掌握薄弱，以破坏他的可信度。他嗤之以鼻，“目前，他的‘成果’还不算多。”但也许未来的某一天呢？我随时乐意让事实纠正我……他不相信原子的存在。好吧，也许他或他的追随者有一天会发展出另一种能够取得更多成就的理论。让我们等等吧。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "It appeared to most physicists that Planck won the argument, but Mach’s fruit was ripening on the vine. He died in 1916 and did not live to see his own vindication. It was the development and success of quantum mechanics – ironically enough, the theory that Planck himself seeded – that eventually proved Mach’s ideas regarding what physics ultimately describes – the observer’s information as opposed to ‘real’ stuff – unassailably correct.",
+      "zh": "在大多数物理学家看来，普朗克赢得了这场争论，但马赫的果实正在成熟。他于 1916 年去世，没能活着看到自己的平反。正是量子力学的发展和成功——讽刺的是，这个理论是普朗克自己播种的——最终证明了马赫关于物理学最终描述的思想——观察者的信息而不是“真实”的东西——无可辩驳地正确。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "In the summer of 1925, the young German physicist Werner Heisenberg published a paper that began modern quantum mechanics. The new theory was based, he explained, only on ‘quantities which in principle are observable’. Heisenberg had been oriented toward it, he later recalled, by debating Mach’s ideas with his friends Wolfgang Pauli and Otto Laporte on a bicycle tour around Walchensee in the Bavarian Alps. As they pedalled through the alpine scenery, Laporte strenuously endorsed Mach’s ideas, which, Heisenberg said, eventually helped set him on the path to his discovery.",
+      "zh": "1925年夏天，年轻的德国物理学家维尔纳·海森堡发表了一篇论文，开启了现代量子力学的先河。他解释说，新理论仅基于“原则上可观察的数量”。海森堡后来回忆道，他曾在巴伐利亚阿尔卑斯山的瓦尔兴湖 (Walchensee) 自行车之旅中与朋友沃尔夫冈·泡利 (Wolfgang Pauli) 和奥托·拉波特 (Otto Laporte) 讨论马赫的想法，以此为导向。当他们骑着自行车穿越阿尔卑斯山的风景时，拉波特极力赞同马赫的想法，海森堡说，这最终帮助他走上了发现之路。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Einstein followed his mentor Planck to worship the idea that physics should describe objective reality",
+      "zh": "爱因斯坦跟随他的导师普朗克崇拜物理应该描述客观现实的想法",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Heisenberg also recalled a conversation with Einstein in the spring of 1926. ‘But you don’t seriously believe,’ Einstein protested, ‘that none but observable magnitudes must go into a physical theory?’ Heisenberg replied to say: ‘The idea that a good theory is no more than a condensation of observation ... surely goes back to Mach, and it has, in fact, been said that your relativity theory makes decisive use of Machian concepts.’",
+      "zh": "海森堡还回忆起 1926 年春天与爱因斯坦的一次谈话。爱因斯坦抗议道，“但你并没有认真地相信，除了可观测的量值之外，没有任何东西必须进入物理理论？”海森堡回答说：“好的理论不过是观察的浓缩的想法……肯定可以追溯到马赫，事实上，据说你的相对论决定性地使用了马赫的概念。”",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "‘You are moving on very thin ice,’ Einstein warned. ‘For you are suddenly speaking about what we know about nature and no longer about what nature really does. In science we ought to be concerned solely about what nature does.’ Einstein had by then followed his mentor Planck to worship the idea that physics should describe objective reality.",
+      "zh": "爱因斯坦警告说：“你如履薄冰。” “因为你突然谈论我们对自然的了解，而不再谈论自然的真正作用。在科学中，我们应该只关心自然的行为。”当时，爱因斯坦追随他的导师普朗克，崇拜物理学应该描述客观现实的观点。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Modern quantum mechanics, however, describes only measurements made under well-defined conditions. It has nothing to say about what nature really does.",
+      "zh": "然而，现代量子力学仅描述在明确条件下进行的测量。它没有说明大自然的真正作用。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "In his last book, his Scientific Autobiography (1948), written just before his death, Planck castigated the idea that physical laws ultimately describe measurements, ‘since every measurement presupposes an observer’. This meant that ‘the real substance of a law of physics can never be detached from the observer, and it loses its meaning as soon as one attempts mentally to eliminate the observer and to see something more, something real, behind him and his measurement.’ The idea that physical theory refers to measurements, and not to reality independent of the observer, was the Machian garbage that Planck thought he had banished from physics. Heisenberg and the other pioneers of the modern theory had dragged it back in. And it would prove an immense success.",
+      "zh": "在他去世前不久写的最后一本书《科学自传》（Scientific Autobiography，1948）中，普朗克严厉批评了物理定律最终描述测量的观点，“因为每一次测量都以观察者为前提”。这意味着“物理定律的真正实质永远无法与观察者分离，一旦一个人试图在精神上消除观察者并看到他及其测量背后的更多真实的东西，它就失去了意义。”物理理论涉及测量而不是独立于观察者的现实的想法是普朗克认为他已经从物理学中消除的马赫式垃圾。海森堡和现代理论的其他先驱把它重新拉了回来。事实证明它取得了巨大的成功。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "As the 20th century unfolded, Planck’s dream of a physics that describes the ‘real’ world was destroyed. Modern quantum mechanics provides astonishingly accurate probabilistic predictions for what the observer measures when she runs a particular experiment. When a system like an atom is not measured, the theory describes it as not in a definite state but rather in a superposition of possibilities. Quantum superposition creates the possibility for new correlations between systems when they interact, called entanglement.",
+      "zh": "随着 20 世纪的到来，普朗克描述“真实”世界的物理学梦想破灭了。现代量子力学为观察者在进行特定实验时测量到的结果提供了极其准确的概率预测。当像原子这样的系统没有被测量时，该理论将其描述为不是处于确定的状态，而是处于可能性的叠加。当系统相互作用时，量子叠加创造了系统之间新的相关性的可能性，称为纠缠。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "For instance, consider particles with two possible states, each of which is measured with equal probability. When we make a single-particle measurement, the outcome is completely uncertain. Now consider that two of the particles are entangled. Their entanglement may entail a correlation so strong that, when we measure the first particle, all uncertainty in the second particle’s state is eliminated. The entangled particles may even be separated by a huge distance when the first is measured. It is as if measurement of the first particle changes the state of the second particle instantaneously, faster than the speed of light.",
+      "zh": "例如，考虑具有两种可能状态的粒子，每种状态都以相同的概率进行测量。当我们进行单粒子测量时，结果是完全不确定的。现在考虑两个粒子纠缠在一起。它们的纠缠可能会产生很强的相关性，以至于当我们测量第一个粒子时，第二个粒子状态的所有不确定性都被消除了。当第一次测量时，纠缠的粒子甚至可能分开很远的距离。就好像对第一个粒子的测量瞬间改变了第二个粒子的状态，速度比光速还要快。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "Physicists had become very used to quantum mechanics’ predictions being correct",
+      "zh": "物理学家已经非常习惯量子力学的预测是正确的",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "For this reason, Einstein considered entanglement to involve ‘spooky action-at-a-distance’. He would have preferred a theory – an alternative to quantum mechanics – in which there are no faster-than-light effects, and things like particles always have ‘real’ concrete properties and are never smeared in a superposition of possibilities. Things like particles would have definite properties all along, which we would only reveal by measurement. A model that imagines this kind of hidden quality is called a hidden variables model. A hidden variables model in which faster-than-light effects do not occur is called a local hidden variables model.",
+      "zh": "因此，爱因斯坦认为纠缠涉及“幽灵般的超距作用”。他更喜欢一种理论——量子力学的替代方案——其中不存在超光速效应，并且像粒子这样的东西总是具有“真实”的具体属性，并且永远不会被涂抹在可能性的叠加中。像粒子这样的东西一直都有确定的属性，我们只能通过测量来揭示这些属性。想象这种隐藏质量的模型称为隐藏变量模型。不发生超光速效应的隐变量模型称为局部隐变量模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "A way to test whether any local hidden variables model could replace quantum mechanics and restore physics to a description of the sort that Planck and Einstein desired was devised in 1964, by the Northern Irish physicist John Stewart Bell. Bell formulated a logical relationship, now called Bell’s Theorem, that would hold if things like particles really always have definite properties, and spooky action-at-a-distance is not allowed. In 1969, a young Californian named John Clauser and a few interested colleagues translated Bell’s Theorem into a proposed experiment, which Clauser and a graduate student, Stuart Freedman, ran in 1972. The results did not surprise physicists, who had become very used to quantum mechanics’ predictions being correct: Clauser and Freedman’s measurements showed that Bell’s Theorem is violated. They had experimentally proven that no local hidden variables model could explain actual observations. Unless we allow faster-than-light effects, Mach’s kind of picture, which is a description of the observer’s measurements, not the ‘real’ world, is here to stay.",
+      "zh": "北爱尔兰物理学家约翰·斯图尔特·贝尔 (John Stewart Bell) 于 1964 年设计了一种测试局部隐变量模型是否可以取代量子力学并将物理学恢复为普朗克和爱因斯坦所期望的那种描述的方法。贝尔提出了一个逻辑关系，现在称为贝尔定理，如果像粒子这样的东西确实总是具有确定的属性，并且不允许出现幽灵般的超距作用，那么该定理就成立。 1969 年，一位名叫约翰·克劳瑟 (John Clauser) 的年轻加利福尼亚人和几位感兴趣的同事将贝尔定理转化为一项提议的实验，克劳瑟和研究生斯图尔特·弗里德曼 (Stuart Freedman) 在 1972 年进行了这项实验。结果并不令物理学家感到惊讶，他们已经习惯了量子力学的预测是正确的：克劳瑟和弗里德曼的测量表明贝尔定理被违反。他们通过实验证明，没有局部隐变量模型可以解释实际的观察结果。除非我们允许超光速效应，否则马赫的图像（即对观察者测量结果的描述，而不是“真实”世界）将继续存在。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "‘Extraordinary claims require extraordinary evidence,’ as the saying goes, and so, since then, physicists have painstakingly tested whether this conclusion holds water. Starting in the 1980s, Alain Aspect and colleagues made experimental refinements. In the late 1990s, Anton Zeilinger and colleagues performed important corroborations. (Zeilinger’s book Dance of the Photons (2010) offers a wonderfully readable but still substantial discussion of the results.) For the next 20 years, ingenious teams of physicists from Boulder to Leiden to Urbana-Champaign to Innsbruck eliminated loopholes that could have allowed the conclusion to be avoided. The result has stood: no local hidden variables model can describe actual measurements.",
+      "zh": "俗话说，“非凡的主张需要非凡的证据”，因此，从那时起，物理学家就煞费苦心地检验了这一结论是否成立。从 20 世纪 80 年代开始，Alain Aspect 和同事进行了实验性改进。 20 世纪 90 年代末，Anton Zeilinger 及其同事进行了重要的佐证。 （蔡林格的《光子之舞》（2010）一书对结果进行了精彩的可读性但仍然是实质性的讨论。）在接下来的 20 年里，从博尔德到莱顿到厄巴纳-香槟再到因斯布鲁克的巧妙的物理学家团队消除了一些漏洞，这些漏洞本来可以避免结论。结果是：没有局部隐变量模型可以描述实际测量结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Mach would have raised his glass when Clauser, Zeilinger and Aspect received the 2022 Nobel Prize in physics for their hand in this work. As Clauser wrote in 2021: ‘Sadly, for those of us who had hoped to find a theory of real stuff in real space-time, we are left with the situation wherein quantum mechanics describes abstract, impossible-to-be-real stuff. Said stuff is described by an abstract mathematical framework ...’, which lines up with observation well. In other words, we have a mathematical model that describes the observer’s measurements and nothing more, just as Mach desired.",
+      "zh": "当克劳瑟、蔡林格和阿斯佩克特因这项工作而获得 2022 年诺贝尔物理学奖时，马赫一定会举起酒杯。正如克劳瑟在 2021 年所写的那样：“可悲的是，对于我们这些希望在真实时空中找到真实物质理论的人来说，我们面临的情况是量子力学描述抽象的、不可能是真实的东西。这些东西是用一个抽象的数学框架来描述的……”，这与观察结果很好地吻合。换句话说，我们有一个数学模型来描述观察者的测量结果，仅此而已，正如马赫所希望的那样。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "![Sepia-toned artwork with ethereal figures and abstract forms swirling in a dreamlike space.](https://images.aeonmedia.co/user_image_upload/9a585122-351b-4e57-b211-be495ebe108f/gustav-klimt-philosophie.jpg?width=3840&quality=75&format=auto)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "Philosophy (1900-07) by Gustav Klimt, painted for the ceiling of the Great Hall at the University of Vienna, an institution that was home to Ernst Mach and Erwin Schrödinger, and is home to Anton Zeilinger today. Courtesy Wikipedia",
+      "zh": "古斯塔夫·克里姆特 (Gustav Klimt) 为维也纳大学大厅的天花板绘制的《哲学》(1900-07)，该大学是恩斯特·马赫 (Ernst Mach) 和欧文·薛定谔 (Erwin Schrödinger) 的故乡，如今也是安东·蔡林格 (Anton Zeilinger) 的故乡。维基百科提供",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "Yet, even today, Mach’s vision still meets resistance. The idea that there is something apart from experience, something underneath or behind it, a hypothetical ‘real’ world, is still entrenched in many physicists’ common sense, so they continue Planck’s struggle.",
+      "zh": "然而，即使在今天，马赫的愿景仍然遇到阻力。许多物理学家的常识仍然根深蒂固地认为，除了经验之外，还存在某种东西，在经验之下或背后有某种东西，一个假设的“真实”世界，因此他们继续普朗克的斗争。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "For instance, Roger Penrose, a 2020 Nobel laureate in physics, has for decades championed a so-called objective-collapse theory, which aims to replace quantum mechanics with a theory of what really happens ‘out there’, apart from the observer’s measurements. Gerard ’t Hooft, a 1999 Nobel laureate in physics, recently said that: ‘I believe quantum mechanics is not the right way of ultimately saying what basic laws objects obey when they hit each other,’ and that ‘if you believe right from the beginning that quantum mechanics is a theory that gives you only statistical answers ... then I think you’re on the wrong track.’ He claims that ‘we must unwind quantum mechanics, so to speak, to see what happens underneath.’",
+      "zh": "例如，2020 年诺贝尔物理学奖获得者罗杰·彭罗斯 (Roger Penrose) 几十年来一直倡导所谓的客观崩溃理论，该理论旨在用一种理论来取代量子力学，该理论描述了除了观察者的测量之外，“外面”真正发生了什么。 1999 年诺贝尔物理学奖得主杰拉德·特·霍夫特 (Gerard ’t Hooft) 最近表示：“我相信量子力学并不是最终说明物体相互碰撞时所遵守的基本定律的正确方式”，并且“如果你从一开始就相信量子力学是一种只能给你统计答案的理论……那么我认为你走错了路。”他声称，“可以说，我们必须解开量子力学，看看背后会发生什么。”",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "Information makes up the world. The world is contained in the observer’s information",
+      "zh": "信息构成了世界。世界包含在观察者的信息中",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "But would-be reformers of quantum mechanics miss out on a major advantage of Mach’s kind of physical theory. Describing only the observer’s information dissolves a major pseudo-problem, what Mach called a Scheinproblem, a sham problem: how an organisation of matter creates a mind. The question turns out to be predicated on a wrong picture of the mind-matter relationship.",
+      "zh": "但量子力学的潜在改革者错过了马赫物理理论的一个主要优势。仅描述观察者的信息就解决了一个主要的伪问题，马赫称之为 Scheinproblem，一个虚假的问题：物质的组织如何创造心灵。事实证明，这个问题是基于对身心关系的错误认识。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "Erwin Schrödinger, a major developer of modern quantum mechanics, who coined the word entanglement, realised this. Schrödinger wrote that he followed Mach to conclude that the ‘same elements go to make up both the Self and the external world’. He saw that this position ‘does away with a whole mass of pseudo-problems’, in particular ‘how feeling and consciousness could arise from a movement of atoms’. Asking how matter’s organisation creates experience is not possible after one assimilates that the world only appears in experience. We accept that there is no world that is not mediated by the observer, and that matter and mind relate as the sides of a coin.",
+      "zh": "现代量子力学的主要创始人埃尔文·薛定谔（Erwin Schrödinger）意识到了这一点，他创造了“纠缠”一词。薛定谔写道，他跟随马赫得出的结论是“相同的元素构成了自我和外部世界”。他认为这个立场“消除了一大堆伪问题”，特别是“感觉和意识如何从原子的运动中产生”。当人们认识到世界只出现在经验中之后，就不可能询问物质的组织如何创造经验。我们承认，没有一个世界不是由观察者介导的，物质和心灵就像硬币的两面一样相互关联。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "Schrödinger said that this idea, which he traced to Mach, ‘comes as near to the orthodox dogma’ of the Indian Upanishads – the aforementioned Tat tvam asi (‘You are that’) – as it could possibly do without spelling it out. ‘The external world and consciousness,’ he wrote, ‘are one and the same thing, in so far as both are constituted by the same primitive elements.’ In modern parlance, information makes up the world. The world is contained in the observer’s information.",
+      "zh": "薛定谔说，他追溯到马赫的这个想法“非常接近印度奥义书的正统教条”——前面提到的 Tat tvam asi（“你就是那个”）——即使没有详细说明，它也可能做到这一点。他写道：“外部世界和意识是同一事物，因为两者都是由相同的原始元素构成的。”用现代用语来说，信息构成了世界。世界包含在观察者的信息中。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "In the present day, Zeilinger – one of Mach’s intellectual heirs – has been pushing forward this vision at the University of Vienna. This is especially fitting as both Mach and Schrödinger spent much of their careers there too. Zeilinger writes that ‘it is obvious that any property or feature of reality “out there” can only be based on information we receive. There cannot be any statement whatsoever about the world or about reality that is not based on such information.’ Since anything and everything ‘out there’ is based on information, ‘the distinction between information, that is knowledge, and reality is devoid of any meaning.’",
+      "zh": "如今，马赫的知识分子继承人之一蔡林格一直在维也纳大学推动这一愿景。这尤其合适，因为马赫和薛定谔也在那里度过了他们的大部分职业生涯。泽林格写道，“很明显，‘外面’现实的任何属性或特征只能基于我们收到的信息。”任何关于世界或现实的陈述都不能不基于这些信息。”由于“外面”的任何事物和一切都是基于信息，“信息（即知识）和现实之间的区别没有任何意义。”",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "This was the unification that Mach fought for all along, since his days as a young lecturer. What’s new in our time is that the opposite point of view, that the world consists of a reality independent of us, is at odds with an extremely well-tested physical theory: quantum mechanics. We have yet to absorb the consequences.",
+      "zh": "这是马赫从年轻讲师时代起就一直为之奋斗的统一。我们这个时代的新鲜事是，相反的观点，即世界是由独立于我们的现实组成的，与经过充分检验的物理理论：量子力学相矛盾。我们尚未承担后果。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "experience",
+      "surface": "experience",
+      "context_en": "They picture that its parts – atoms – make up the molecules of the body, and that these parts will persist long after their experience fades away, when the body dies.",
+      "phonetic": "/ɪkˈspɪə.ɹɪəns/",
+      "pos": "n.",
+      "meaning_zh": "任何事件（无论是目睹还是参与）对判断或感受产生的影响；与描述或幻想相比的个人和直接印象；个人认识；实际的享受或痛苦。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v2",
+      "term": "mind-matter",
+      "surface": "mind-matter",
+      "context_en": "But this is not the only way to picture the mind-matter relationship.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "精神与物质",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "relationship",
+      "surface": "relationship",
+      "context_en": "But this is not the only way to picture the mind-matter relationship.",
+      "phonetic": "/ɹɪˈleɪʃ(ə)nʃɪp/",
+      "pos": "noun",
+      "meaning_zh": "连接或关联；有关联的条件。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "possibility",
+      "surface": "possibility",
+      "context_en": "Another possibility is that mind and matter relate as the sides of a coin, the one inseparable from the other.",
+      "phonetic": "/ˌpɒsɪˈbɪliti/",
+      "pos": "n.",
+      "meaning_zh": "成为可能的品质。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "inseparable",
+      "surface": "inseparable",
+      "context_en": "Another possibility is that mind and matter relate as the sides of a coin, the one inseparable from the other.",
+      "phonetic": "/in.ˈsɛ.p(ə).ɹə.bl/",
+      "pos": "adj.",
+      "meaning_zh": "无法与其他事物分开的事物。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "repeatedly",
+      "surface": "repeatedly",
+      "context_en": "This latter picture has been repeatedly suggested by philosophers from the time of the ancient Indian Upanishads, which taught the maxim Tat tvam asi (‘You are that’): the self and ultimate reality are the same thing.",
+      "phonetic": "/ɹɪˈpiːtɪdli/",
+      "pos": "adv.",
+      "meaning_zh": "进行多次或重复进行。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "GRE"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "philosophers",
+      "surface": "philosophers",
+      "context_en": "This latter picture has been repeatedly suggested by philosophers from the time of the ancient Indian Upanishads, which taught the maxim Tat tvam asi (‘You are that’): the self and ultimate reality are the same thing.",
+      "phonetic": "/fɪˈlɒsəfəz/",
+      "pos": "noun",
+      "meaning_zh": "热爱智慧的人。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "upanishads",
+      "surface": "Upanishads",
+      "context_en": "This latter picture has been repeatedly suggested by philosophers from the time of the ancient Indian Upanishads, which taught the maxim Tat tvam asi (‘You are that’): the self and ultimate reality are the same thing.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "奥义书",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "anglicised",
+      "surface": "Anglicised",
+      "context_en": "The Anglican clergyman George Berkeley expressed a similar idea in 1710 when he wrote in Anglicised Latin that esse is percipi: to be is to be perceived.",
+      "phonetic": "/ˈæŋ.lɪ.saɪzd/",
+      "pos": "verb",
+      "meaning_zh": "制作英语，涉及习俗、文化、发音、拼写或风格。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "experiment",
+      "surface": "experiment",
+      "context_en": "At the turn of the 20th century, the question entered the realm of physics, where our pictures can be tested by experiment.",
+      "phonetic": "/ɛk.ˈspɛ.ɹɪ.mənt/",
+      "pos": "n.",
+      "meaning_zh": "在受控条件下进行的测试，旨在证明已知的事实、检验假设的有效性或确定以前未尝试过的事物的功效。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "physicists",
+      "surface": "physicists",
+      "context_en": "Two of the era’s leading physicists, Ernst Mach and Max Planck, clashed over whether science describes an objective reality separable from the perceiving mind.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "专门从事物理科学（尤其是专业水平）的人。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "perceiving",
+      "surface": "perceiving",
+      "context_en": "Two of the era’s leading physicists, Ernst Mach and Max Planck, clashed over whether science describes an objective reality separable from the perceiving mind.",
+      "phonetic": "/pəˈsiːvɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "通过身体感官或思维来意识到；查看;去理解。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "They picture that its parts – atoms – make up the molecules of the body, and that these parts will persist long after their experience fades away, when the body dies.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when, that) · 共 31 词",
+      "zh": "他们想象它的各个部分——原子——组成了身体的分子，并且当身体死亡时，这些部分将在他们的经验消失很长一段时间内持续存在。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "This latter picture has been repeatedly suggested by philosophers from the time of the ancient Indian Upanishads, which taught the maxim Tat tvam asi (‘You are that’): the self and ultimate reality are the same thing.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which, that) · 共 36 词",
+      "zh": "古印度奥义书时代的哲学家们多次提出后一种说法，其中教导了格言 Tat tvam asi（“你就是那个”）：自我和终极现实是同一件事。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "The Anglican clergyman George Berkeley expressed a similar idea in 1710 when he wrote in Anglicised Latin that esse is percipi: to be is to be perceived.",
+      "structure": "并列/分句结构 · 含定语/状语引导词 (when, that) · 共 27 词",
+      "zh": "英国圣公会牧师乔治·伯克利 (George Berkeley) 在 1710 年表达了类似的想法，当时他用英国化拉丁语写道 esse 是 percipi：存在就是被感知。"
+    },
+    {
+      "id": "s4",
+      "para_index": 2,
+      "en": "And the German philosopher Arthur Schopenhauer said it another way in 1818: ‘this whole world is only object in relation to subject, perception of a perceiver.’",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "德国哲学家阿瑟·叔本华 (Arthur Schopenhauer) 在 1818 年用另一种方式表示：“整个世界只是与主体、感知者的感知相关的客体。”"
+    }
+  ],
+  "translation_backend": "google_free"
+}

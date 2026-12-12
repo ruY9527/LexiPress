@@ -1,0 +1,405 @@
+{
+  "id": "2026-11-22-hacker-news-top-the-birds-of-gta-6-a-field-guide-to-vice-city-and-leonida-s",
+  "url_hash": "7279785142919f7cb1decc305c5ae841a42f4f82ed2e6614a1bf6c84b7fd8f18",
+  "title": "The Birds of GTA 6: A Field Guide to Vice City and Leonida's Wildlife",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "gaws",
+  "published_at": "2026-11-22",
+  "original_url": "https://www.audubon.org/magazine/birds-of-gta-6-field-guide-vice-city-wildlife",
+  "cover_image": "https://media.audubon.org/2026-11/gta-still.jpg?width=1200&height=630&auto=webp&quality=90&fit=crop&enable=upscale",
+  "local_cover": "media/2026-11-22-hacker-news-top-the-birds-of-gta-6-a-field-guide-to-vice-city-and-leonida-s/cover.webp",
+  "local_media": {
+    "https://media.audubon.org/2026-11/gta-still.jpg?width=1200&height=630&auto=webp&quality=90&fit=crop&enable=upscale": "media/2026-11-22-hacker-news-top-the-birds-of-gta-6-a-field-guide-to-vice-city-and-leonida-s/cover.webp",
+    "https://media.audubon.org/image/engagement-cards/rufous_hummingbird_boebatyapa_1200x657.jpg?width=345&height=219&auto=webp&quality=10&fit=crop&enable=upscale&blur=100": "media/2026-11-22-hacker-news-top-the-birds-of-gta-6-a-field-guide-to-vice-city-and-leonida-s/img_c937ad57.webp"
+  },
+  "tags": [
+    "Society & Policy",
+    "Explainer"
+  ],
+  "primary_category": "society-policy",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 1688,
+  "read_time_min": 9,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-12T02:11:08+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "![A male Rufous Hummingbird in profile perched on the tip of a budding branch.](https://media.audubon.org/image/engagement-cards/rufous_hummingbird_boebatyapa_1200x657.jpg?width=345&height=219&auto=webp&quality=10&fit=c…",
+    "takeaways": [
+      "![A male Rufous Hummingbird in profile perched on the tip of a budding branch.](https://media.audubon.org/image/engagem…",
+      "In fact, I found a number of avian inaccuracies in just my first few hours of playtime. Certain species like Whooping C…",
+      "I felt a wave of satisfaction, and while I’m not certain if I was the first one to find them all, when I posted about i…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-11-22。",
+    "structure": "全文 29 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "![A male Rufous Hummingbird in profile perched on the tip of a budding branch.](https://media.audubon.org/image/engagement-cards/rufous_hummingbird_boebatyapa_1200x657.jpg?width=345&height=219&auto=webp&quality=10&fit=crop&enable=upscale&blur=100)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "I finished collecting the bricks of cocaine and landed my bullet-ridden seaplane at the dock. It was time for birdwatching.",
+      "zh": "我收集完可卡因砖块，将我那架满是子弹的水上飞机降落在码头。正是观鸟时间。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "A few minutes after midnight on Thursday morning, I joined millions of other gamers for the release of Grand Theft Auto VI, the latest in the smash video game series from Rockstar Games. The new installment is already a worldwide sensation, earning more than $1.8 billion in revenue the day it was released.",
+      "zh": "周四早上午夜过后几分钟，我与数百万其他游戏玩家一起发布了《侠盗猎车手 VI》，这是 Rockstar Games 热门视频游戏系列的最新作品。新作已经轰动全球，发行当天收入超过 18 亿美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Grand Theft Auto, or GTA, games are famous for their “open worlds,” which allow players to explore massive, intricately detailed versions of America. Much of that exploration is focused on mayhem and chaos: The story missions usher players through criminal underworlds, and players are at any time free to steal cars, rob stores and pedestrians, and initiate anarchy.",
+      "zh": "侠盗猎车手 (GTA) 游戏以其“开放世界”而闻名，玩家可以探索规模庞大、细节错综复杂的美国。大部分探索都集中在混乱和混乱上：故事任务引导玩家穿越犯罪黑社会，玩家可以随时偷车、抢劫商店和行人，并引发无政府状态。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "But GTA 6 has more going on than just criminality—it’s also a world filled with wildlife. Previous GTA games were set in fictionalized versions of New York City and Hollywood, but the new one returns to Vice City, its version of Miami, which was also the setting for 2002’s installment. Unlike that game, however, GTA 6’s South Florida is complete with dozens of species of birds, reptiles, amphibians, fish, mammals, and other creatures. The in-game Progress menu tracks all kinds of items to find, including 338 vehicles, 205 weapons, and, of primary interest to me, at least 60 bird species.",
+      "zh": "但《侠盗猎车手 6》中不仅仅有犯罪活动，还有一个充满野生动物的世界。之前的《GTA》游戏以虚构的纽约市和好莱坞为背景，但新游戏回到了罪恶都市，即迈阿密，这也是 2002 年游戏的背景。然而，与该游戏不同的是，GTA 6 的南佛罗里达有数十种鸟类、爬行动物、两栖动物、鱼类、哺乳动物和其他生物。游戏中的“进度”菜单跟踪各种需要寻找的物品，包括 338 辆车辆、205 种武器，以及我最感兴趣的至少 60 种鸟类。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "I made it my mission to find them all as quickly as possible.",
+      "zh": "我的使命就是尽快找到他们。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "(Side note: Pre-release marketing for GTA 6 touted 62 bird species, but the official birds Progress screen only lists 60, with a handful of others listed on the hunting screen.)",
+      "zh": "（旁注：GTA 6 的预发布营销宣传了 62 种鸟类，但官方鸟类进度屏幕仅列出了 60 种，狩猎屏幕上还列出了其他几种。）",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "I am one hour in and I’ve found 16/60 birds https://t.co/81x42O1BuY",
+      "zh": "我进去一小时，发现了 16/60 只鸟 https://t.co/81x42O1BuY",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "— The Birdist (@TheBirdist) November 19, 2026",
+      "zh": "— 鸟类学家 (@TheBirdist) 2026 年 11 月 19 日",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "You begin the game as Jason, a low-level criminal working to raise money to support his young family. You’re equipped with zoom binoculars before the very first mission—tracking drug runners through a swamp and escaping with the seaplane—and I used them immediately, stopping mid-lurk to scan some Double-crested Cormorants on a dock. (Distracted from the job at hand to look at birds—just like real life!) They looked like Double-crested Cormorants!",
+      "zh": "你在游戏开始时扮演杰森，一名低级罪犯，致力于筹集资金来养活他年轻的家庭。在执行第一个任务之前，你就配备了变焦双筒望远镜——追踪毒贩穿过沼泽并乘坐水上飞机逃跑——我立即使用了它们，在潜伏中停下来扫描码头上的一些双冠鸬鹚。 （从手头的工作中分心去看鸟——就像现实生活一样！）它们看起来像双冠鸬鹚！",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "After the first mission the player is free to explore the entirety of the map, stealing cars, robbing stores, or just birding wherever they want. The game makes birding easy: Looking at any bird through the in-game binoculars gives players the option to hold a button to “study” it, thereby adding it to the Progress menu. Simply standing on the back deck of Jason’s first safehouse yields a bunch of species like Brown Pelican and Laughing Gull. It’s just like being in South Florida!",
+      "zh": "在第一个任务之后，玩家可以自由地探索整个地图，偷车，抢劫商店，或者只是去任何他们想去的地方观鸟。该游戏使观鸟变得容易：通过游戏中的双筒望远镜观察任何鸟类，玩家可以选择按住按钮来“研究”它，从而将其添加到“进度”菜单中。只要站在杰森第一个安全屋的后甲板上，就会发现一堆物种，比如棕鹈鹕和笑鸥。就像在南佛罗里达一样！",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Looking south from the back deck, I spotted another bird perched on an adjacent dock, with a few people gathered at the end. Looking through my binoculars I spotted my first Herring Gull—and noticed that the people, a woman and three men, were fully and visibly naked. Jason apparently lives next to a nudist resort. It’s just like being in South Florida!",
+      "zh": "从后甲板向南看，我发现另一只鸟栖息在邻近的码头上，码头尽头聚集着一些人。通过双筒望远镜，我发现了我的第一只银鸥，并注意到这些人，一个女人和三个男人，完全赤身裸体。杰森显然住在一个裸体度假村旁边。就像在南佛罗里达一样！",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Two down, 58 to go. I found a few more species right in Jason’s backyard, including American Crow, House Sparrow, and South Florida-appropriate Monk Parakeets, before venturing out into the huge map. My strategy for finding birds in GTA 6 was the same as finding birds in real life: look in as many habitats as I could find. I started by “borrowing” a fanboat off a nearby dock and heading back to the swampy areas near the seaplane mission. There were tons of birds across the open water and in the marsh: Caspian Terns, Mottled Ducks, Sanderlings, Spotted Sandpipers, Great Blue Herons, Glossy and White Ibis, and ... flocks of Whooping Cranes?",
+      "zh": "落后两场，还剩 58 场。在冒险进入巨大的地图之前，我在杰森的后院发现了更多物种，包括美国乌鸦、家麻雀和南佛罗里达州的僧侣鹦鹉。我在 GTA 6 中寻找鸟类的策略与在现实生活中寻找鸟类的策略相同：尽可能多地寻找栖息地。我首先从附近的码头“借”了一艘风扇船，然后返回水上飞机任务附近的沼泽地区。开阔的水域和沼泽地里有大量的鸟类：里海燕鸥、斑鸭、三鹬、斑鹬、大蓝鹭、光泽和白色宜必思，还有……成群的鸣鹤？",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "incredibly healthy populations of critically-endangered Whooping Cranes across Vice City. Huge if true. https://t.co/doe6oMOvBX",
+      "zh": "副城内极度濒危的鸣鹤数量极其健康。如果属实的话就很大了https://t.co/doe6oMOvBX",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "In fact, I found a number of avian inaccuracies in just my first few hours of playtime. Certain species like Whooping Crane and Red-cockaded Woodpecker are common throughout the map, despite being endangered and threatened, respectively, in real life. Golden Eagles are extremely rare in Florida, but I found one soaring over the Mt. Kalaga area (mountains, one may point out, aren’t found in Florida either). Some species have confusing naming quirks—the chickadee is Black-capped instead of Carolina, and there’s a “New World Oriole” instead of a Baltimore Oriole—but those changes are likely due to the fact that Carolina and Baltimore don’t exist in the GTA universe.",
+      "zh": "事实上，在我玩游戏的最初几个小时里，我就发现了许多鸟类的错误。某些物种，如鸣鹤和红冠啄木鸟，在地图上很常见，尽管它们在现实生活中分别处于濒危和威胁状态。金雕在佛罗里达州极为罕见，但我发现一只金雕在卡拉加山地区翱翔（有人可能会指出，佛罗里达州也没有发现山脉）。有些物种有令人困惑的命名怪癖——山雀是黑顶山雀而不是卡罗莱纳州，还有“新世界金莺”而不是巴尔的摩金莺——但这些变化很可能是因为《侠盗猎车手》宇宙中不存在卡罗莱纳州和巴尔的摩州。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Though some of the inaccuracies may feel like a letdown in a game that is being hailed as the Greatest of All Time, I think it’s important to remember that it’s also game where you can get a ride from a dog driving a jet ski. Grand Theft Auto games are meant to be fun, not science. Plus, despite some of the misfires, the avifauna feels well thought-out. The map is true to the ecological boundaries of South Florida, with herons, gulls, and other waterbirds in the south while birds like Red-bellied Woodpecker, Wood Stork, and American Robin are found farther north. Birders know that certain exotic species have made their home in tropical South Florida, including Spot-breasted Oriole and Red Junglefowl, both in the game.",
+      "zh": "虽然一些不准确的地方可能会让你对这款被誉为史上最伟大的游戏感到失望，但我认为重要的是要记住，在这款游戏中，你还可以乘坐一只驾驶摩托艇的狗。侠盗猎车手游戏的目的是为了好玩，而不是为了科学。另外，尽管出现了一些失误，但鸟类动物群感觉是经过深思熟虑的。该地图真实反映了南佛罗里达州的生态边界，苍鹭、海鸥和其他水鸟位于南部，而红腹啄木鸟、木鹳和美国知更鸟等鸟类则位于更北的地方。观鸟者知道，某些外来物种已在南佛罗里达州热带地区安家落户，其中包括游戏中的斑胸黄鹂和红原鸡。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "That geographic fidelity is the main tip for anyone looking to check off all the game’s birds: Find their habitat. The game doesn’t tell you what species to look for, so you’ll need to cover a lot of ground to find everything. Wading birds, shorebirds, and seabirds are common in the southern coastal part of the map. A number of smaller, open-country or forest birds are found up north. Owls come out at night. Birds in zoos and domestic farmyard birds count towards the 60, too, so don’t overlook those areas.",
+      "zh": "对于想要检查游戏中所有鸟类的人来说，这种地理保真度是主要提示：找到它们的栖息地。游戏不会告诉你要寻找什么物种，所以你需要覆盖很多地方才能找到所有东西。涉水鸟、滨鸟和海鸟在地图的南部沿海地区很常见。在北部发现了许多较小的、开阔的乡村或森林鸟类。猫头鹰晚上出来。动物园里的鸟类和家养农场鸟类也计入 60 种，所以不要忽视这些区域。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Wild Boar roadkill. It’s just like birding in Florida! https://t.co/gT84IticOK",
+      "zh": "野猪被路杀。就像在佛罗里达观鸟一样！ https://t.co/gT84IticOK",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "The most accurate aspect is the actual landscape. Having birded extensively across South Florida myself, the habitats are immediately recognizable, from the pebbly mangrove beaches at the Keys to the grassy swamps further north. The setting feels absolutely real, from the fonts on the roadside fruit stands to the roadkill alongside the highways. (I found dead wild boar and dead deer by the side of the road, and a Turkey Vulture somehow flew into a building I was in and died at my feet.)",
+      "zh": "最准确的方面是实际景观。我本人在南佛罗里达州广泛观鸟，从礁岛群的卵石红树林海滩到更北的长满青草的沼泽，这些栖息地都可以立即辨认出来。从路边水果摊上的字体到高速公路旁的道路杀戮，场景感觉绝对真实。 （我在路边发现了死野猪和死鹿，还有一只土耳其秃鹫不知何故飞进了我所在的建筑物并死在了我的脚下。）",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "So, if you’re up for the kind of funhouse-mirror version of Florida that the game presents, you can have a blast, and adding birdwatching into the insane free-for-all makes for some delightful moments. This guy just wanted to look at a gull but ended up chucking a woman off a pier. I’ve made myself laugh out loud by screeching to a halt in the middle of busy highways or intersections and jumping out of my car to look for birds while motorist behind me scream and swear. I love it.",
+      "zh": "因此，如果您喜欢游戏中的佛罗里达游乐场镜子版本，那么您一定会玩得很开心，并且在疯狂的自由混战中加入观鸟活动，会带来一些愉快的时刻。这家伙只是想看一只海鸥，结果却把一个女人从码头上扔了下去。我曾在繁忙的高速公路或十字路口中间急刹车并跳出车去寻找鸟类，而身后的司机尖叫着咒骂着，这让我自己笑出了声。我喜欢它。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "easily my favorite thing to do so far is just screech to a halt in the middle of a busy intersection and start birding https://t.co/QsDOLmNfYq",
+      "zh": "到目前为止，我最喜欢做的事情就是在繁忙的十字路口中间急刹车并开始观鸟 https://t.co/QsDOLmNfYq",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "As I was dodging dirt-biking rednecks to look for species in a northerly forest, I couldn’t help but compare birding in GTA 6 to birding in Red Dead Redemption 2 (RDR2), the latest installment in Rockstar’s other huge franchise. Birds and birding are presented quite similarly in both games, including the binocular “study” mechanic and many of the same species, but the experiences are totally different. RDR2 was set in the late 1800s, and players rode on horseback or locomotive through a comparatively wide-open and untrammeled version of America. There was mayhem in that game, too—outlaw gangs and marauders—but there were many peaceful moments, too, when a player could look out across wild landscape with nothing but nature as a soundtrack.",
+      "zh": "当我躲避骑着越野车的乡巴佬去北方森林寻找物种时，我忍不住将《侠盗猎车手 6》中的观鸟与《荒野大镖客：救赎 2》(RDR2) 中的观鸟进行了比较，后者是 Rockstar 另一部大型系列游戏的最新作品。两款游戏中的鸟类和观鸟的呈现方式非常相似，包括双目“研究”机制和许多相同的物种，但体验却完全不同。 《RDR2》以 1800 年代末为背景，玩家骑着马或机车穿越相对开阔、不受束缚的美国。游戏中也存在混乱——非法帮派和掠夺者——但也有很多平静的时刻，玩家可以在只有大自然作为配乐的情况下眺望荒野景观。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Not so in GTA 6. There’s plenty of birdsong on the soundtrack, but it competes with an endless racket of car radios, revving engines, swearing pedestrians, and blaring horns. There’s garbage almost everywhere, lapping the shorelines and blowing along the streets. There seems to be no inch of landscape in GTA 6 that hasn’t been lessened by the touch of humans. It is, I have to admit, a realistic depiction of birding in South Florida.",
+      "zh": "《GTA 6》则不然。配乐中有大量的鸟鸣声，但它与汽车收音机、引擎转速、咒骂的行人和喇叭声的无休无止的喧闹相竞争。几乎到处都是垃圾，它们拍打着海岸线，吹过街道。 《侠盗猎车手 6》中似乎没有一寸风景不被人类的接触所削弱。我不得不承认，这是对南佛罗里达州观鸟的真实描述。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Birders working to fill out their GTA VI wildlife checklists should know something I just found out: THERE’S A ZOO https://t.co/2xN0joPKcR",
+      "zh": "正在填写 GTA VI 野生动物清单的观鸟者应该知道我刚刚发现的一些事情：那里有一个动物园 https://t.co/2xN0joPKcR",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "— The Birdist (@TheBirdist) November 20, 2026",
+      "zh": "— 鸟学家 (@TheBirdist) 2026 年 11 月 20 日",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Though GTA 6 provides what feels the most accurate version of modern birding ever put to screen, obsessing over the realism misses the point of having fun. Birders can, and should, visit the real South Florida to find the actual birds depicted in the game (and many more), but they can’t do it while also jumping over broken highway bridges on a stolen motorcycle. Birding is a bonus in GTA 6; mayhem is the draw.",
+      "zh": "虽然《侠盗猎车手 6》提供了迄今为止银幕上最准确的现代观鸟版本，但过分追求真实感却失去了乐趣。观鸟者可以而且应该去真正的南佛罗里达州寻找游戏中描绘的真正的鸟类（以及更多），但他们不能同时骑着偷来的摩托车跳过破损的高速公路桥梁。观鸟是 GTA 6 中的一项奖励；混乱是吸引人的地方。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "I played for two hours after midnight, then about six straight hours Thursday before having to call it quits to write this column. In that time I found 50 of the 60 species listed in the “birds” compendium. I jumped back in this morning before work and found a huge chunk of species at a zoo (makes sense!) and on a farm, then found the 60th and final, an American Barn Owl, on a water tank in a town in the north of the map. Success!",
+      "zh": "我在午夜后玩了两个小时，周四连续玩了大约六个小时，然后才不得不停下来写这篇专栏。那时我发现了“鸟类”纲要中列出的 60 个物种中的 50 个。今天早上上班前我跳回来，在动物园（有道理！）和农场发现了一大堆物种，然后在地图北部小镇的水箱上发现了第 60 个也是最后一个，一只美国谷仓猫头鹰。成功！",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "The biggest thing I can confirm is that all 60 birds on this list are available immediately, without needing any story progression. In Red Dead Redemption 2, some bird species were only found in Guarma, only accessible later in the game",
+      "zh": "我可以确认的最重要的事情是，此列表中的所有 60 只鸟都可以立即使用，无需任何故事进展。在 Red Dead Redemption 2 中，某些鸟类仅在瓜马发现，只能在游戏后期才能找到",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "I felt a wave of satisfaction, and while I’m not certain if I was the first one to find them all, when I posted about it, a Rockstar designer replied with, “History!” I’d met my goal, and celebrated in a way that only Grand Theft Auto games allow: by driving my car full speed off a cliff into the ocean.",
+      "zh": "我感到一阵满足，虽然我不确定我是否是第一个找到它们的人，但当我发布相关信息时，一位 Rockstar 设计师回复道：“历史！”我实现了我的目标，并以只有侠盗猎车手游戏允许的方式庆祝：驾驶我的车全速冲下悬崖进入大海。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "hummingbird",
+      "surface": "Hummingbird",
+      "context_en": "![A male Rufous Hummingbird in profile perched on the tip of a budding branch.](https://media.audubon.org/image/engagement-cards/rufous_hummingbird_boebatyapa_1200x657.jpg?width=345&height=219&auto=webp&quality=10&fit=crop&enable=upscale&blur=100)",
+      "phonetic": "/ˈhʌmɪnˌbɜːd/",
+      "pos": "noun",
+      "meaning_zh": "一种美洲小型鸟类，属于特罗奇里达科，具有盘旋能力。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "engagement-cards",
+      "surface": "engagement-cards",
+      "context_en": "![A male Rufous Hummingbird in profile perched on the tip of a budding branch.](https://media.audubon.org/image/engagement-cards/rufous_hummingbird_boebatyapa_1200x657.jpg?width=345&height=219&auto=webp&quality=10&fit=crop&enable=upscale&blur=100)",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "订婚卡",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "boebatyapa",
+      "surface": "boebatyapa",
+      "context_en": "![A male Rufous Hummingbird in profile perched on the tip of a budding branch.](https://media.audubon.org/image/engagement-cards/rufous_hummingbird_boebatyapa_1200x657.jpg?width=345&height=219&auto=webp&quality=10&fit=crop&enable=upscale&blur=100)",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "博埃巴蒂亚帕",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "collecting",
+      "surface": "collecting",
+      "context_en": "I finished collecting the bricks of cocaine and landed my bullet-ridden seaplane at the dock.",
+      "phonetic": "/kəˈlɛktɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "聚集在一起；积累。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "bullet-ridden",
+      "surface": "bullet-ridden",
+      "context_en": "I finished collecting the bricks of cocaine and landed my bullet-ridden seaplane at the dock.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "弹痕累累",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "birdwatching",
+      "surface": "birdwatching",
+      "context_en": "It was time for birdwatching.",
+      "phonetic": "/ˈbɜː(ɹ)dˌwɒtʃ.ɪŋ/",
+      "pos": "noun",
+      "meaning_zh": "在自然环境中观察或识别野生鸟类。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "installment",
+      "surface": "installment",
+      "context_en": "The new installment is already a worldwide sensation, earning more than $1.8 billion in revenue the day it was released.",
+      "phonetic": "/ɪnˈstɔːlmənt/",
+      "pos": "n.",
+      "meaning_zh": "给定实体或给定过程的一系列部分中的一个部分，无论与该系列的其他部分相同还是不同，该部分呈现或以特定的预定时间间隔呈现。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "intricately",
+      "surface": "intricately",
+      "context_en": "Grand Theft Auto, or GTA, games are famous for their “open worlds,” which allow players to explore massive, intricately detailed versions of America.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "以一种复杂的方式；内卷或内折；带着困惑或错综复杂。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "exploration",
+      "surface": "exploration",
+      "context_en": "Much of that exploration is focused on mayhem and chaos: The story missions usher players through criminal underworlds, and players are at any time free to steal cars, rob stores and pedestrians, and initiate anarchy.",
+      "phonetic": "/ˌɛkspləˈɹeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "探索的过程。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "underworlds",
+      "surface": "underworlds",
+      "context_en": "Much of that exploration is focused on mayhem and chaos: The story missions usher players through criminal underworlds, and players are at any time free to steal cars, rob stores and pedestrians, and initiate anarchy.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "死者世界，位于生者世界之下；来世。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "pedestrians",
+      "surface": "pedestrians",
+      "context_en": "Much of that exploration is focused on mayhem and chaos: The story missions usher players through criminal underworlds, and players are at any time free to steal cars, rob stores and pedestrians, and initiate anarchy.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "步行者；步行或步行的人，尤其是相对于使用车辆的人。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "criminality",
+      "surface": "criminality",
+      "context_en": "But GTA 6 has more going on than just criminality—it’s also a world filled with wildlife.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "犯罪的状态。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "![A male Rufous Hummingbird in profile perched on the tip of a budding branch.](https://media.audubon.org/image/engagement-cards/rufous_hummingbird_boebatyapa_1200x657.jpg?width=345&height=219&auto=webp&quality=10&fit=crop&enable=upscale&blur=100)",
+      "structure": "简单句结构 · 共 14 词",
+      "zh": ""
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "A few minutes after midnight on Thursday morning, I joined millions of other gamers for the release of Grand Theft Auto VI, the latest in the smash video game series from Rockstar Games.",
+      "structure": "并列/分句结构 · 共 33 词",
+      "zh": "周四早上午夜过后几分钟，我与数百万其他游戏玩家一起发布了《侠盗猎车手 VI》，这是 Rockstar Games 热门视频游戏系列的最新作品。"
+    },
+    {
+      "id": "s3",
+      "para_index": 3,
+      "en": "Much of that exploration is focused on mayhem and chaos: The story missions usher players through criminal underworlds, and players are at any time free to steal cars, rob stores and pedestrians, and initiate anarchy.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 35 词",
+      "zh": "大部分探索都集中在混乱和混乱上：故事任务引导玩家穿越犯罪黑社会，玩家可以随时偷车、抢劫商店和行人，并引发无政府状态。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "Previous GTA games were set in fictionalized versions of New York City and Hollywood, but the new one returns to Vice City, its version of Miami, which was also the setting for 2002’s installment.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 34 词",
+      "zh": "之前的《GTA》游戏以虚构的纽约市和好莱坞为背景，但新游戏回到了罪恶都市，即迈阿密，这也是 2002 年游戏的背景。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

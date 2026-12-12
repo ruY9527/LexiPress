@@ -1,0 +1,483 @@
+{
+  "id": "2026-12-11-quanta-magazine-the-ai-avalanche-continues-to-sweep-over-math",
+  "url_hash": "2eed11c94eb5fbfb21d8b1c3fccbcf1b67039ae08cfee40f71b6fa16b438e8f6",
+  "title": "The AI Avalanche Continues to Sweep Over Math",
+  "editorial_note": "",
+  "source": "Quanta Magazine",
+  "source_id": "quanta",
+  "author": "Konstantin Kakaes",
+  "published_at": "2026-12-11",
+  "original_url": "https://www.quantamagazine.org/the-ai-avalanche-continues-to-sweep-over-math-20261211",
+  "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Social.jpg",
+  "local_cover": "media/2026-12-11-quanta-magazine-the-ai-avalanche-continues-to-sweep-over-math/cover.webp",
+  "local_media": {
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Social.jpg": "media/2026-12-11-quanta-magazine-the-ai-avalanche-continues-to-sweep-over-math/cover.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Lede-scaled.webp": "media/2026-12-11-quanta-magazine-the-ai-avalanche-continues-to-sweep-over-math/img_5df591e6.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/LeventApoge_cr.Archives-of-the-Mathematisches-Forschungsinstitut-Oberwolfach.webp": "media/2026-12-11-quanta-magazine-the-ai-avalanche-continues-to-sweep-over-math/img_47f6d875.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/YangMillsAI-crKristinaArmtiage-Default.webp": "media/2026-12-11-quanta-magazine-the-ai-avalanche-continues-to-sweep-over-math/img_c019051f.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/FairDivision-crKristinaArmitage-srcNicolasPoussin-Default.webp": "media/2026-12-11-quanta-magazine-the-ai-avalanche-continues-to-sweep-over-math/img_6009d19b.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2042/11/ImageGallery_EscherMath-crSEENOTES-Default.webp": "media/2026-12-11-quanta-magazine-the-ai-avalanche-continues-to-sweep-over-math/img_e7ca803e.webp"
+  },
+  "tags": [
+    "Mathematics",
+    "AI"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2147,
+  "read_time_min": 11,
+  "score": 9.2,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-12T02:09:38+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Lede-scaled.webp)",
+    "takeaways": [
+      "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Lede-scaled.webp)",
+      "By contrast, the 2-sphere (which consists of the surface of the ball but not its interior) is not homotopy equivalent t…",
+      "![](https://www.quantamagazine.org/wp-content/uploads/2042/11/ImageGallery_EscherMath-crSEENOTES-Default.webp)"
+    ],
+    "background": "来自 Quanta Magazine，发布于 2026-12-11。",
+    "structure": "全文 41 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Lede-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Mark Belan/Quanta Magazine",
+      "zh": "马克·贝兰/广达杂志",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "In the vast world of mathematics, it now feels as if anything could happen at any time. The pace of AI-generated discovery is so rapid that large companies are releasing significant results without ceremony. Instead of making announcements, both OpenAI and Anthropic frequently and quietly update online code repositories with new proofs. There are so many major results coming out in such quick succession that perhaps it feels foolish to make a big deal about any single one.",
+      "zh": "在广阔的数学世界里，现在感觉好像任何事情都可能随时发生。人工智能产生的发现速度如此之快，以至于大公司不经仪式就发布了重大成果。 OpenAI 和 Anthropic 都没有发布公告，而是经常悄悄地用新的证明更新在线代码存储库。如此之快的重大成果接连出现，以至于对任何一项成果小题大做也许都让人觉得愚蠢。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "The start of December has reflected this tumultuous state of affairs.",
+      "zh": "十二月初就反映了这种混乱的状况。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "On Wednesday, December 2, Anthropic found a counterexample that settled the so-called invariant subspace problem. On December 4, OpenAI found a four-dimensional structure that’s equivalent to a sphere in one way, but not in another, disproving the smooth Poincaré conjecture in four dimensions. Then, on December 6, two mathematicians at Princeton University announced that an anonymous person had sent them 4.5 million lines of Lean code that proved the “resolution of singularities” in several mathematical contexts, settling one of the most fundamental questions in algebraic geometry.",
+      "zh": "12 月 2 日星期三，Anthropic 发现了一个反例，解决了所谓的不变子空间问题。 12 月 4 日，OpenAI 发现了一种四维结构，在某种程度上相当于球体，但在另一种方面则不然，反驳了四维光滑庞加莱猜想。然后，在 12 月 6 日，普林斯顿大学的两位数学家宣布，一位匿名人士向他们发送了 450 万行 Lean 代码，这些代码在多个数学环境中证明了“奇点的解决”，解决了代数几何中最基本的问题之一。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "And a little past 6 p.m. EST on Monday, December 7, Levent Alpöge, the mathematician at Anthropic who obtained a proof of the Riemann hypothesis last month, announced a long series of other major results in number theory, including a proof of the famous (and controversial) “abc conjecture.” As this article went to press, Alpöge had not shared the actual proofs in question, just the statements he says he, an anonymous colleague, and the AI model Claude have proved. But given his track record, many mathematicians are taking him at his word. He said that many of these results depend on a new definition he uncovered. “It feels,” he wrote, “like finally being able to meet the integers for the first time.”",
+      "zh": "下午六点多一点。美国东部时间 12 月 7 日星期一，上个月获得黎曼猜想证明的 Anthropic 数学家 Levent Alpöge 宣布了数论中的一系列其他重大成果，其中包括著名的（且有争议的）“abc 猜想”的证明。截至本文付印时，Alpöge 尚未分享相关的实际证明，仅分享了他所说的、一位匿名同事和人工智能模型 Claude 已经证明的陈述。但考虑到他的记录，许多数学家相信他的话。他说，其中许多结果取决于他发现的新定义。 “感觉，”他写道，“就像终于能够第一次遇到整数一样。”",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "As Max Lieblich, a mathematician at the University of Washington, told me after the result on the resolution of singularities, “Humanity is witnessing the birth of something truly remarkable, something that feels to me like an alien oracle.”",
+      "zh": "正如华盛顿大学数学家马克斯·李布利希 (Max Lieblich) 在奇点解决结果出来后告诉我的那样，“人类正在见证一些真正非凡的事物的诞生，对我来说，这感觉就像是外星神谕。”",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "“The models are now continuously building the landscape for us to explore,” he added, “extending the maps we’ve built over the last several millennia to help us reach domains that were unimaginable even a year ago.” Lieblich believes that AI will enable people to “create things of much greater complexity and beauty with the tools we have now.”",
+      "zh": "“这些模型现在正在不断地构建供我们探索的景观，”他补充道，“扩展了我们在过去几千年中构建的地图，以帮助我们到达一年前难以想象的领域。”利布里希认为，人工智能将使人们能够“利用我们现有的工具创造出更加复杂和美丽的事物”。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Here are high-level explanations of some of the recent discoveries.",
+      "zh": "以下是对一些最近发现的高级解释。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "The invariant subspace problem, according to Terence Tao of the University of California, Los Angeles, was central in the analysis of infinite-dimensional spaces in the mid-20th century. “Although in recent years the subject has shifted away from this question,” Tao told me, “the problem holds considerable historical interest as one of the basic questions in functional analysis.”",
+      "zh": "加州大学洛杉矶分校的特伦斯·陶 (Terence Tao) 认为，不变子空间问题是 20 世纪中叶无限维空间分析的核心。 “尽管近年来主题已经偏离了这个问题，”陶告诉我，“但作为泛函分析的基本问题之一，这个问题仍然具有相当大的历史意义。”",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "In particular, the problem asks about how mathematical spaces can be transformed — for example, how they can be rotated, sheared, or reflected. These kinds of transformations, when they take place in a finite number of dimensions, can be represented by square arrays of numbers called matrices.",
+      "zh": "特别是，该问题询问如何变换数学空间——例如，如何旋转、剪切或反射它们。当这些类型的变换发生在有限维数中时，可以用称为矩阵的数字方阵来表示。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "5W Infographics for Quanta Magazine",
+      "zh": "广达杂志的 5W 信息图表",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "In the example above, the original vector (the red arrow) defines a one-dimensional subspace in the plane: the line the vector points along. The matrix stretches the vector, but the new vector still lives in the same subspace. In other words, the subspace is “preserved” by the matrix.",
+      "zh": "在上面的示例中，原始向量（红色箭头）定义了平面中的一维子空间：向量所指向的线。矩阵拉伸向量，但新向量仍然位于相同的子空间中。换句话说，子空间被矩阵“保留”。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "That isn’t generally the case — as you consider matrices that define arbitrary transformations, most subspaces are not preserved. However, it’s long been known that even high-dimensional spaces always have some subspace (like a line or a plane) that a given matrix leaves invariant, or unchanged. As Tao put it, “Every large matrix had a simpler component buried inside of it.” (This fact is enormously useful in data analysis; a related phenomenon is what made Google’s original PageRank algorithm work.)",
+      "zh": "通常情况并非如此——当您考虑定义任意变换的矩阵时，大多数子空间都不会被保留。然而，众所周知，即使是高维空间也总是有一些给定矩阵保持不变或不变的子空间（如直线或平面）。正如陶所说，“每个大矩阵都埋藏着一个更简单的组件。” （这一事实在数据分析中非常有用；一个相关的现象就是 Google 最初的 PageRank 算法发挥作用的原因。）",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "But what’s true in a finite number of dimensions doesn’t always hold when there are infinitely many. Mathematicians have wanted to know if analogous transformations, when applied to infinite-dimensional spaces, still leave a subspace invariant. Anthropic has now found an infinite-dimensional counterexample — a space and an operator for which no such subspace exists (except the trivial point zero, which every transformation leaves unchanged). As Tao explained, “In the end, the Anthropic-generated counterexample is surprisingly elementary; I’m still digging through the proof to fully understand it, but it seems to be a construction that does not require any advanced machinery, just a lot of persistence and experimentation with different ways to construct a potential counterexample.”",
+      "zh": "但是，在有限维数中正确的情况在无限多维数中并不总是成立。数学家们想知道，当类似变换应用于无限维空间时，是否仍会留下子空间不变量。 Anthropic 现在找到了一个无限维的反例——一个空间和一个不存在这样的子空间的算子（除了平凡的零点，每个变换都保持不变）。正如陶解释的那样，“最后，人类生成的反例出人意料地简单；我仍在挖掘证明以充分理解它，但这似乎是一种不需要任何先进机械的构造，只需要大量的坚持和用不同方式进行的实验来构造一个潜在的反例。”",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The Smooth Poincaré Conjecture in 4D",
+      "zh": "4D 中的平滑庞加莱猜想",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "This problem asks about the nature of spheres.",
+      "zh": "该问题询问球体的性质。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "There is a lot of confusion around what mathematicians mean by spheres. Let’s dispel some of it. Most people think of a sphere as the set of all points in three dimensions that are equidistant from some central point. This is what an idealized version of the surface of the Earth or a kickball looks like. Mathematicians call it the 2-sphere because, although it “lives” in three dimensions, the surface itself has two dimensions. You can define a similar object in fewer dimensions (the 1-sphere is just a circle) or in higher dimensions (where you get 3-spheres, 4-spheres, and so on).",
+      "zh": "对于数学家所说的球体的含义存在很多困惑。让我们消除其中一些。大多数人认为球体是三个维度中与某个中心点等距的所有点的集合。这就是理想化版本的地球表面或踢球的样子。数学家将其称为 2 球体，因为虽然它“生活”在三维空间中，但表面本身却具有二维空间。您可以在更少的维度（1 球体只是一个圆）或更高的维度（其中您可以得到 3 球体、4 球体等）定义类似的对象。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "But mathematicians have also long thought about spheres in terms of topology, which allows you to deform objects by stretching and compressing them. In this sense, a cube or an American football is still a “sphere,” because you can squish it into a spherical shape. A doughnut is not a sphere because no matter how much you stretch or squish it, the hole at its center prevents it from looking like a sphere.",
+      "zh": "但数学家长期以来也从拓扑的角度思考球体，这允许您通过拉伸和压缩来使物体变形。从这个意义上说，一个立方体或一个美式足球仍然是一个“球体”，因为你可以将它压扁成球形。甜甜圈不是球体，因为无论你如何拉伸或挤压它，其中心的孔都会阻止它看起来像球体。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Topologists use a tool called homotopy to, in essence, count the number of holes a given shape contains. A billiard ball (with a solid interior) is “homotopy equivalent” to a point because you can squeeze the ball down to a point.",
+      "zh": "拓扑学家使用一种称为同伦的工具，本质上是计算给定形状包含的孔的数量。台球（具有实心内部）与一个点“同伦等价”，因为您可以将球挤压到一个点。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "By contrast, the 2-sphere (which consists of the surface of the ball but not its interior) is not homotopy equivalent to a point, because however much you squeeze it, you always have to leave room for a hole in the center, and a point has no room for such a hole.",
+      "zh": "相比之下，2-球体（由球的表面组成，而不是其内部）并不与点同伦，因为无论你如何挤压它，你总是必须在中心留出空间来容纳孔，而点没有空间容纳这样的孔。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "When Henri Poincaré first formulated the conjecture named after him in 1904, he posited that any four-dimensional shape that is homotopy equivalent to a 3-sphere must also be equivalent to it in another way called homeomorphic equivalence, a condition that’s tougher to satisfy.",
+      "zh": "当亨利·庞加莱 (Henri Poincaré) 于 1904 年首次提出以他的名字命名的猜想时，他假设任何与 3 球体同伦等价的四维形状也必须以另一种称为同胚等价的方式与其等价，这是一个更难满足的条件。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Homeomorphic equivalence requires a consistent mathematical way of pairing points between two objects (while homotopy equivalence is more relaxed about this).",
+      "zh": "同态等价需要两个对象之间的配对点采用一致的数学方法（而同伦等价对此更宽松）。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Poincaré’s original conjecture turned out to be easier to prove in higher dimensions. In 1961, Stephen Smale proved it was true for 5-spheres and above. Michael Freedman, a mathematician now at the math-AI startup Logical Intelligence, proved it for 4-spheres in 1981. But the original conjecture wasn’t settled until Grigori Perelman proved it for 3-spheres in 2003, making it the first Millennium Prize Problem to be solved.",
+      "zh": "事实证明，庞加莱最初的猜想在更高维度更容易得到证明。 1961 年，Stephen Smale 证明了对于 5 球及以上球体来说这是正确的。现供职于数学人工智能初创公司 Logical Intelligence 的数学家迈克尔·弗里德曼 (Michael Freedman) 在 1981 年证明了 4 球体的猜想。但直到 2003 年 Grigori Perelman 证明了 3 球体的猜想才得到解决，使其成为第一个被解决的千年奖问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Mathematicians are also interested in what happens if you put an additional requirement on your definition of equivalence: that the mapping from one shape to the other must be, in a mathematical sense, smooth. (We’ll gloss over precisely how this is defined, but it lines up with the ordinary meaning of the word.)",
+      "zh": "数学家还对如果对等价定义提出额外要求会发生什么感兴趣：从一种形状到另一种形状的映射在数学意义上必须是平滑的。 （我们将精确地解释它是如何定义的，但它与这个词的普通含义一致。）",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "With this additional constraint, it turns out that in some dimensions, it’s possible to come up with shapes that are topologically equivalent to a sphere but that can’t be smoothly deformed into one. In other dimensions, it’s known that no such shapes exist. Mathematicians particularly wanted to know the answer for four-dimensional spheres, but it remained a mystery — until a few days ago.",
+      "zh": "有了这个额外的约束，事实证明，在某些维度上，可以想出在拓扑上等价于球体的形状，但不能平滑地变形为球体。众所周知，在另外的空间里，不存在这样的形状。数学家特别想知道四维球体的答案，但直到几天前它仍然是一个谜。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "OpenAI’s result disproves the smooth version of the Poincaré conjecture in four dimensions. It shows that there exists an exotic four-dimensional shape that is homotopy equivalent to a 4-sphere but that cannot be smoothly deformed into it. In the process of coming up with multiple proofs of this shape’s existence, the tech firm also obtained a formal proof of Freedman’s 1981 result, which reduces the proof to logical steps that can be checked by a computer. As Kim Morrison of the Lean Focused Research Organization wrote to me in an email: “Wow. If I’d have to pick something that I expected to be hardest to formalize in all existing maths, it might have been this.”",
+      "zh": "OpenAI 的结果反驳了四维庞加莱猜想的平滑版本。它表明存在一种奇特的四维形状，它与 4 球体同伦等价，但不能平滑地变形为 4 球体。在提出这种形状存在的多种证明的过程中，该科技公司还获得了 Freedman 1981 年结果的形式证明，该证明将证明简化为可以由计算机检查的逻辑步骤。正如精益研究组织的 Kim Morrison 在一封电子邮件中写给我的那样：“哇。如果我必须选择一个我认为在所有现有数学中最难形式化的东西，它可能就是这个。”",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "In a broad mathematical sense, a singularity is what happens if you try and divide by zero. Consider the absolute value function, which, when graphed, looks like a V that comes to a sharp corner at zero. That means the function is, in a sense, changing infinitely fast right at zero. Such singularities are, to use a technical term, pesky. Mathematicians are interested in studying them, and even more interested in finding ways to get rid of them.",
+      "zh": "从广义的数学意义上来说，奇点是当你尝试除以零时会发生的情况。考虑绝对值函数，在绘制图形时，它看起来像一个在零处出现尖角的 V。从某种意义上说，这意味着该函数在零处无限快地变化。用专业术语来说，这种奇点是令人讨厌的。数学家有兴趣研究它们，更有兴趣找到摆脱它们的方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "One way is to look at a curve that has a singularity as a “shadow” of some higher-dimensional curve that doesn’t have one. (This is meant quite literally — it’s possible, for example, to draw a smooth curve in 3D that, when flattened down to two dimensions, looks like the absolute value function.)",
+      "zh": "一种方法是将具有奇点的曲线视为某些不具有奇点的高维曲线的“阴影”。 （这就是字面上的意思——例如，可以在 3D 中绘制一条平滑曲线，当它展平到二维时，看起来就像绝对值函数。）",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "In 1964, Heisuke Hironaka proved that it’s possible to find such smooth higher-dimensional curves over the real numbers and related number systems. But algebraic geometers have long sought to generalize Hironaka’s result to other mathematical settings. This problem, in its general form, Lieblich said, “was one of the biggest unsolved problems in algebraic geometry. A solution is a truly epic achievement. I thought that maybe someone would solve this during my lifetime, but I wasn’t holding my breath.”",
+      "zh": "1964 年，Heisuke Hironaka 证明了在实数和相关数字系统上找到如此平滑的高维曲线是可能的。但代数几何学家长期以来一直试图将 Hironaka 的结果推广到其他数学环境。李布里希说，这个问题的一般形式是“代数几何中最大的未解决问题之一。解决方案是真正史诗般的成就。我以为也许有人会在我有生之年解决这个问题，但我并没有屏住呼吸。”",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "For now, almost nobody knows who found the solution. On December 6, János Kollár and Bhargav Bhatt announced that an “anonymous person” had sent them 4.5 million lines of Lean code proving that singularities can always be resolved in an enormously general context, along with a number of other related results. It took them two days to compile the code; they then released the results, along with some LLM-written papers that reverse engineer some of the mathematical arguments from the Lean code. Kollár and Bhatt know who this person is. Kollár wrote to me: “I do not understand why the anonymity, but I agreed to it, so will try to keep it.”",
+      "zh": "目前，几乎没有人知道是谁找到了解决方案。 12 月 6 日，János Kollár 和 Bhargav Bhatt 宣布，一位“匿名人士”向他们发送了 450 万行精益代码，证明奇点始终可以在极其普遍的背景下得到解决，同时还提供了许多其他相关结果。他们花了两天时间编译代码；然后，他们发布了结果，以及一些法学硕士撰写的论文，这些论文对精益代码中的一些数学参数进行了逆向工程。科拉尔和巴特知道这个人是谁。科拉尔写信给我：“我不明白为什么要匿名，但我同意了，所以会尽力保留它。”",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "One Ring To Rule Them All",
+      "zh": "一环主宰一切",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "In a tweet on December 7, Alpöge announced that he and an anonymous colleague had solved at least eight important problems in number theory. He said that, “heavily using Claude,” they had found a new definition that unlocked all these results: “in number theory we all felt some such thing must be behind the scenes somewhere, but i think it’s reasonable to say it’s quite sci-fi to actually have in hand.”",
+      "zh": "在 12 月 7 日的一条推文中，Alpöge 宣布他和一位匿名同事已经解决了数论中的至少八个重要问题。他说，“大量使用克劳德”，他们找到了一个新的定义来解锁所有这些结果：“在数论中，我们都觉得这样的东西一定在幕后的某个地方，但我认为可以合理地说，它实际上是非常科幻的。”",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "![Man in a T-shirt with the emblem of the Turkish flag.](https://www.quantamagazine.org/wp-content/uploads/2026/12/LeventApoge_cr.Archives-of-the-Mathematisches-Forschungsinstitut-Oberwolfach.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Shortly after using AI to prove the storied Riemann hypothesis, Levent Alpöge announced that he’d also resolved a slew of other important problems in number theory.",
+      "zh": "在使用人工智能证明著名的黎曼假设后不久，Levent Alpöge 宣布他还解决了数论中的许多其他重要问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "Archives of the Mathematisches Forschungsinstitut Oberwolfach",
+      "zh": "奥伯沃尔法赫数学研究所档案",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "As of this writing, he has released 41 formal statements of theorems on his website, but not the corresponding proofs. Among them is the abc conjecture, which says (in a mathematically precise way) that if three integers a, b, and c (without common factors) satisfy the equation a + b = c, then it’s vanishingly rare for the product of their distinct prime factors to be small relative to c. The conjecture is notable for both its (relative) simplicity and its controversy. In 2012, a prominent mathematician named Shinichi Mochizuki posted an impenetrable series of papers claiming to prove the conjecture; when experts found holes in his logic, he refused to back down, claiming that they didn’t understand his argument. If Alpöge has indeed succeeded in finding a proof, it will close one of the more acrimonious chapters in modern number theory.",
+      "zh": "截至撰写本文时，他已在其网站上发布了 41 条正式定理陈述，但没有相应的证明。其中包括 abc 猜想（以数学上精确的方式），如果三个整数 a、b 和 c（没有公因数）满足方程 a + b = c，那么它们不同质因数的乘积相对于 c 来说很小的情况是微乎其微的。该猜想以其（相对）简单性和争议性而著称。 2012 年，一位名叫望月新一 (Shinichi Mochizuki) 的著名数学家发表了一系列令人费解的论文，声称证明了这一猜想；当专家发现他的逻辑存在漏洞时，他拒绝让步，声称他们不理解他的论点。如果 Alpöge 确实成功地找到了证明，那么现代数论中最激烈的一章就将结束。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "This is just one among many results Alpöge has announced. His somewhat frenetic pace has unnerved many mathematicians. Others find it inspiring. It is indisputable that math is changing. If pessimists worry that rapid-fire algorithmic brute force is displacing hard-won human mathematical insight, the optimistic case for assessing the changes is perhaps best summed up by Lieblich, who wrote to me: “In some sense, everything we see happening with AI is a triumph of mathematics itself. While it’s natural to be shocked by and afraid of the magnitude of what we are experiencing, I draw solace from the undeniable fact that the flame of human curiosity and creativity will never be extinguished.”",
+      "zh": "这只是 Alpöge 宣布的众多结果之一。他有点疯狂的步伐让许多数学家感到不安。其他人则觉得它鼓舞人心。毫无疑问，数学正在发生变化。如果悲观主义者担心快速算法的蛮力正在取代人类来之不易的数学洞察力，那么评估这些变化的乐观案例也许是利布利希最好的总结，他写信给我：“从某种意义上说，我们看到人工智能所发生的一切都是数学本身的胜利。虽然对我们正在经历的事情的规模感到震惊和恐惧是很自然的，但我从一个不可否认的事实中得到安慰，即人类好奇心和创造力的火焰永远不会消失。”熄灭了。”",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "![Illustration of a field with a peak and a trough with equations and diagrams in the background](https://www.quantamagazine.org/wp-content/uploads/2026/12/YangMillsAI-crKristinaArmtiage-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/FairDivision-crKristinaArmitage-srcNicolasPoussin-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2042/11/ImageGallery_EscherMath-crSEENOTES-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "quantamagazine",
+      "surface": "quantamagazine",
+      "context_en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Lede-scaled.webp)",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "量子杂志",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "wp-content",
+      "surface": "wp-content",
+      "context_en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Lede-scaled.webp)",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "wp 内容",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "math-dominoes-cr",
+      "surface": "Math-dominoes-cr",
+      "context_en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Lede-scaled.webp)",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "数学多米诺骨牌cr",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "mark-belan-lede-scaled",
+      "surface": "Mark-Belan-Lede-scaled",
+      "context_en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Lede-scaled.webp)",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "马克贝兰莱德规模",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "mathematics",
+      "surface": "mathematics",
+      "context_en": "In the vast world of mathematics, it now feels as if anything could happen at any time.",
+      "phonetic": "/mæθ(ə)ˈmætɪks/",
+      "pos": "noun",
+      "meaning_zh": "用于研究数字、形状、结构、变化以及这些概念之间的关系的抽象表征系统。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "ai-generated",
+      "surface": "AI-generated",
+      "context_en": "The pace of AI-generated discovery is so rapid that large companies are releasing significant results without ceremony.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "人工智能生成的",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "significant",
+      "surface": "significant",
+      "context_en": "The pace of AI-generated discovery is so rapid that large companies are releasing significant results without ceremony.",
+      "phonetic": "/sɪɡˈnɪ.fɪ.kənt/",
+      "pos": "noun",
+      "meaning_zh": "具有重要意义的事物；一个标志；一个令牌；一个符号。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-6",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "announcements",
+      "surface": "announcements",
+      "context_en": "Instead of making announcements, both OpenAI and Anthropic frequently and quietly update online code repositories with new proofs.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "宣布或发出通知的行为。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "frequently",
+      "surface": "frequently",
+      "context_en": "Instead of making announcements, both OpenAI and Anthropic frequently and quietly update online code repositories with new proofs.",
+      "phonetic": "/ˈfɹiː.kwənt.li/",
+      "pos": "adv.",
+      "meaning_zh": "经常间隔。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "repositories",
+      "surface": "repositories",
+      "context_en": "Instead of making announcements, both OpenAI and Anthropic frequently and quietly update online code repositories with new proofs.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "存储位置，通常是为了安全或保存。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "tumultuous",
+      "surface": "tumultuous",
+      "context_en": "The start of December has reflected this tumultuous state of affairs.",
+      "phonetic": "/tjʊˈmʌl.tjʊ.əs/",
+      "pos": "adj.",
+      "meaning_zh": "其特点是大声、混乱的噪音。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "counterexample",
+      "surface": "counterexample",
+      "context_en": "On Wednesday, December 2, Anthropic found a counterexample that settled the so-called invariant subspace problem.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "拟议一般规则的例外情况；普遍量化陈述的虚假性的具体实例。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 2,
+      "en": "There are so many major results coming out in such quick succession that perhaps it feels foolish to make a big deal about any single one.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 26 词",
+      "zh": "如此之快的重大成果接连出现，以至于对任何一项成果小题大做也许都让人觉得愚蠢。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "On December 4, OpenAI found a four-dimensional structure that’s equivalent to a sphere in one way, but not in another, disproving the smooth Poincaré conjecture in four dimensions.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 28 词",
+      "zh": "12 月 4 日，OpenAI 发现了一种四维结构，在某种程度上相当于球体，但在另一种方面则不然，反驳了四维光滑庞加莱猜想。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "Then, on December 6, two mathematicians at Princeton University announced that an anonymous person had sent them 4.5 million lines of Lean code that proved the “resolution of singularities” in several mathematical contexts, settling one of the most fundamental questions in algebraic geometry.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 43 词",
+      "zh": "然后，在 12 月 6 日，普林斯顿大学的两位数学家宣布，一位匿名人士向他们发送了 450 万行 Lean 代码，这些代码在多个数学环境中证明了“奇点的解决”，解决了代数几何中最基本的问题之一。"
+    },
+    {
+      "id": "s4",
+      "para_index": 6,
+      "en": "As Max Lieblich, a mathematician at the University of Washington, told me after the result on the resolution of singularities, “Humanity is witnessing the birth of something truly remarkable, something that feels to me like an alien oracle.”",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 38 词",
+      "zh": "正如华盛顿大学数学家马克斯·李布利希 (Max Lieblich) 在奇点解决结果出来后告诉我的那样，“人类正在见证一些真正非凡的事物的诞生，对我来说，这感觉就像是外星神谕。”"
+    }
+  ],
+  "translation_backend": "google_free"
+}
