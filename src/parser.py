@@ -51,8 +51,11 @@ from .utils import (
     clean_text,
     count_words,
     estimate_difficulty,
+    is_image_or_noise_paragraph,
+    is_valid_study_vocab,
     iso_now,
     read_time_minutes,
+    sanitize_prose_text,
     split_sentences,
     truncate,
 )
@@ -271,8 +274,16 @@ class RuleOnlyParser:
         for idx, para in enumerate(paragraphs):
             if len(items) >= limit:
                 break
-            for term in advanced_candidates(para, limit=6):
+            if is_image_or_noise_paragraph(para):
+                continue
+            clean_para = sanitize_prose_text(para)
+            if not clean_para:
+                continue
+            for term in advanced_candidates(clean_para, limit=6):
                 if term in used or len(items) >= limit:
+                    continue
+                # 只放行自然英语词形：URL 片段 / 扩展名 / 技术串一律拦截
+                if not is_valid_study_vocab(term):
                     continue
                 # i+1 过滤：熟词（含常见词形）不进入生词表，但继续补位到 limit
                 if _lemma_candidates_word(term) & self.known_words:
@@ -294,7 +305,12 @@ class RuleOnlyParser:
     def _build_sentences(self, paragraphs: list[str], limit: int) -> list[SentenceAnalysis]:
         picked: list[SentenceAnalysis] = []
         for para in paragraphs:
-            for sent in split_sentences(para):
+            if is_image_or_noise_paragraph(para):
+                continue
+            clean_para = sanitize_prose_text(para)
+            for sent in split_sentences(clean_para):
+                if _looks_dirty(sent):
+                    continue
                 words = count_words(sent)
                 if words < 24 or words > 70:
                     continue
@@ -310,17 +326,26 @@ class RuleOnlyParser:
         return picked
 
     def _build_overview(self, raw: RawArticle, word_count: int, difficulty: Difficulty) -> ArticleOverview:
-        first = raw.paragraphs[0] if raw.paragraphs else ""
-        summary = truncate(clean_text(raw.summary_hint or first), 220)
+        # v2.9：先剔除 Markdown 图片/纯 URL/署名段，再净化正文，绝不让 ![](https://…) 变成导读
+        clean_paras = [
+            sanitize_prose_text(p) for p in raw.paragraphs if not is_image_or_noise_paragraph(p)
+        ]
+        clean_paras = [p for p in clean_paras if p]
+        source_hint = sanitize_prose_text(raw.summary_hint or "")
+        first = clean_paras[0] if clean_paras else ""
+        summary = truncate(clean_text(source_hint or first), 220)
         if not summary:
-            summary = f"{raw.source_name} 文章，共 {word_count} 词，难度约 {difficulty.value}。"
+            summary = truncate(
+                f"{raw.title}。{raw.source_name} 文章，共 {word_count} 词，难度约 {difficulty.value}。", 220
+            )
         takeaways: list[str] = []
-        if raw.paragraphs:
-            takeaways.append(truncate(raw.paragraphs[0], 120))
-            if len(raw.paragraphs) > 1:
-                takeaways.append(truncate(raw.paragraphs[len(raw.paragraphs) // 2], 120))
-            if len(raw.paragraphs) > 2:
-                takeaways.append(truncate(raw.paragraphs[-1], 120))
+        if clean_paras:
+            picks = [clean_paras[0]]
+            if len(clean_paras) > 1:
+                picks.append(clean_paras[len(clean_paras) // 2])
+            if len(clean_paras) > 2:
+                picks.append(clean_paras[-1])
+            takeaways = [truncate(p, 120) for p in picks]
         return ArticleOverview(
             summary_zh=summary,
             takeaways=[t for t in takeaways if t][:3],
@@ -861,6 +886,35 @@ def _guess_pos(term: str) -> str:
     return ""
 
 
+_DIRTY_SENTENCE_RE = re.compile(
+    r"https?://|www\.|!\[|\]\(|wp-content|\.webp|\.jpe?g|\.png|\.svg|\.gif", re.IGNORECASE
+)
+
+
+def _looks_dirty(text: str) -> bool:
+    """例句 / 长难句里是否残留 URL、Markdown 图片或技术串。"""
+
+    return bool(_DIRTY_SENTENCE_RE.search(str(text or "")))
+
+
+def _trim_exemplar(sentence: str, max_words: int = 38) -> str:
+    """把超过 38 词的超长例句在自然标点处优雅截断，避免半句悬空。"""
+
+    text = (sentence or "").strip()
+    if not text or count_words(text) <= max_words:
+        return text
+    pieces = re.split(r"(?<=[,;:])\s+", text)
+    kept = ""
+    for piece in pieces:
+        candidate = f"{kept} {piece}".strip() if kept else piece
+        if count_words(candidate) > max_words:
+            break
+        kept = candidate
+    if not kept:
+        kept = " ".join(text.split()[:max_words])
+    return kept.rstrip(",;: ") + " …"
+
+
 def _build_inflection_regex(word: str) -> str:
     """Conservative bounded forms; phrases and short words remain literal."""
     word = word.strip()
@@ -888,12 +942,20 @@ def _populate_vocab_context(vocab: list[VocabItem], paragraphs: list[str]) -> No
         if not 0 <= item.para_index < len(paragraphs):
             item.context_en = ""
             continue
+        if is_image_or_noise_paragraph(paragraphs[item.para_index]):
+            # 目标段本身是图片/URL 噪音：宁可不给例句，也绝不把 URL 画进卡片
+            item.context_en = ""
+            continue
+        clean_para = sanitize_prose_text(paragraphs[item.para_index])
         pattern = vocab_regex(item.term, item.surface)
-        para = paragraphs[item.para_index]
-        match = pattern.search(para)
+        match = pattern.search(clean_para)
         if match:
             item.surface = match.group(0)
-        item.context_en = next((s for s in split_sentences(para) if pattern.search(s)), "")
+        exemplar = next(
+            (s for s in split_sentences(clean_para) if pattern.search(s) and not _looks_dirty(s)),
+            "",
+        )
+        item.context_en = _trim_exemplar(exemplar)
 
 
 def _locate_sentences(sentences: list[SentenceAnalysis], paragraphs: list[str]) -> None:

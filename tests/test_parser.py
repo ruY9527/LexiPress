@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 
 import pytest
 
@@ -332,3 +333,96 @@ def test_translate_paragraphs_retries_missing_items():
     result = asyncio.run(parser._translate_paragraphs(paras))
     assert calls == 2
     assert result == ["甲", "乙", "丙"]
+
+
+# ---------------------------------------------------------------------------
+# v2.9 Phase 1 · 源头净化：URL / Markdown 图片 / 技术串绝不进入导读、生词与长难句
+# ---------------------------------------------------------------------------
+
+_DIRTY_LEAD = (
+    "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/"
+    "Math-dominoes-cr.Mark-Belan-Lede-scaled.webp)"
+)
+_DIRTY_CREDIT = "Mark Belan/Quanta Magazine"
+
+
+def _dirty_raw() -> RawArticle:
+    paras = [
+        _DIRTY_LEAD,
+        _DIRTY_CREDIT,
+        "In the vast world of mathematics, it now feels as if anything could happen at any time.",
+        "![](https://www.quantamagazine.org/wp-content/uploads/2042/11/ImageGallery_EscherMath-cr.webp)",
+        "On Wednesday, December 2, Anthropic found a counterexample that settled the so-called conjecture "
+        "after weeks of quiet work behind the scenes, which surprised nearly everyone in the field.",
+        "Instead of making announcements, both OpenAI and Anthropic frequently and quietly pushed "
+        "tumultuous updates into public repositories late in the night.",
+    ]
+    return RawArticle(
+        id="2026-12-11-quanta-dirty",
+        url_hash=url_hash("https://www.quantamagazine.org/the-ai-avalanche"),
+        canonical_url="https://www.quantamagazine.org/the-ai-avalanche",
+        source_id="quanta",
+        source_name="Quanta Magazine",
+        title="The AI Avalanche Continues to Sweep Over Math",
+        author="Konstantin Kakaes",
+        published_at="2026-12-11",
+        fetched_at=iso_now(),
+        paragraphs=paras,
+        word_count=sum(len(p.split()) for p in paras),
+        read_time_min=3,
+        score=9.0,
+    )
+
+
+def test_rule_parser_overview_excludes_markdown_images_and_urls():
+    parsed = RuleOnlyParser().parse(_dirty_raw())
+    joined = " ".join([parsed.overview.summary_zh, *parsed.overview.takeaways])
+
+    assert "http" not in joined.lower()
+    assert "![" not in joined
+    assert "webp" not in joined.lower()
+    assert "wp-content" not in joined.lower()
+    assert parsed.overview.summary_zh.strip()
+    assert parsed.overview.takeaways
+
+
+def test_rule_parser_vocab_rejects_url_fragments_and_tech_noise():
+    parsed = RuleOnlyParser().parse(_dirty_raw(), vocab_limit=12)
+    terms = [v.term.lower() for v in parsed.vocab]
+
+    for banned in ("wp-content", "math-dominoes-cr", "uploads", "webp", "quantamagazine", "mark-belan-lede-scaled"):
+        assert banned not in terms
+    assert all(re.fullmatch(r"[A-Za-z][A-Za-z'’\-]*", t) for t in terms if t)
+    assert all(len(t) >= 4 for t in terms)
+
+
+def test_rule_parser_sentences_and_contexts_are_url_free():
+    parsed = RuleOnlyParser().parse(_dirty_raw())
+
+    assert parsed.sentences, "干净长句应仍能抽出"
+    for sentence in parsed.sentences:
+        assert "http" not in sentence.en.lower()
+        assert "![" not in sentence.en
+        assert "wp-content" not in sentence.en.lower()
+    for item in parsed.vocab:
+        assert "http" not in (item.context_en or "").lower()
+        assert "![" not in (item.context_en or "")
+
+
+def test_sanitize_helpers_detect_noise_and_keep_prose():
+    from src.utils import is_image_or_noise_paragraph, is_valid_study_vocab, sanitize_prose_text
+
+    assert is_image_or_noise_paragraph(_DIRTY_LEAD)
+    assert is_image_or_noise_paragraph("https://example.org/a/b")
+    assert is_image_or_noise_paragraph(_DIRTY_CREDIT)
+    assert is_image_or_noise_paragraph("Photo: MIT Technology Review")
+    assert not is_image_or_noise_paragraph("In the vast world of mathematics, anything could happen.")
+
+    assert sanitize_prose_text(f"导读 {_DIRTY_LEAD} 正文") == "导读 正文"
+    assert sanitize_prose_text("see [Quanta](https://example.org/x) now") == "see Quanta now"
+    assert "http" not in sanitize_prose_text("链接 https://example.org/x 结束")
+
+    for good in ("counterexample", "tumultuous", "long-term", "state-of-the-art", "ai-generated"):
+        assert is_valid_study_vocab(good)
+    for bad in ("wp-content", "uploads", "webp", "math-dominoes-cr", "https", "a1", "word_content", "x.webp", "odd"):
+        assert not is_valid_study_vocab(bad)

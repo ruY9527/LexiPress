@@ -50,4 +50,73 @@ check('cover source metadata survives normalization', layout.normalizeCardDocume
 const noCoverModel = layout.layoutDocument(layout.normalizeCardDocument(doc([block('excerpt', { en: 'plain', zh: '' })])), ctx);
 check('default export keeps the original page count', !noCoverModel.pages.some(p => p.cover));
 
+// ---------------------------------------------------------------------------
+// v2.9 · 运营卡片（creator_mode）专属能力
+// ---------------------------------------------------------------------------
+check('creator_mode defaults to false for legacy drafts', layout.normalizeCardDocument(doc([])).layout.creator_mode === false);
+check('cover_title_zh defaults to empty string', layout.normalizeCardDocument(doc([])).cover_title_zh === '');
+
+const creatorDoc = doc([
+  block('overview', { summary_zh: '中文导读正文，绝不含链接。', takeaways: ['要点一', '要点二'] }),
+  block('vocab_context', { lemma: 'counterexample', meaning_zh: '反例', context_en: 'Anthropic found a counterexample that settled it.' }),
+  block('excerpt', { en: 'Clean paragraph body.', zh: '干净段落。' }),
+  block('review_cta', { title: '今日复习 · 遮住中文，你还记得几个？', words: ['counterexample 反例', 'tumultuous 混乱的'], prompt: '任选 3 个词造句。', footer_tip: '收藏反复磨耳朵 · 配套中英双语播客已同步' })
+]);
+creatorDoc.layout.creator_mode = true;
+creatorDoc.cover_title_zh = 'AI 正在改写数学：一个月内连破三个猜想';
+creatorDoc.layout.cover_slide = true;
+const creatorModel = layout.layoutDocument(layout.normalizeCardDocument(creatorDoc), ctx);
+check('creator_mode survives normalization', layout.normalizeCardDocument(creatorDoc).layout.creator_mode === true);
+check('review_cta block renders title, words, prompt and footer tip',
+  creatorModel.text.includes('遮住中文') && creatorModel.text.includes('counterexample 反例') && creatorModel.text.includes('配套中英双语播客已同步'));
+check('review_cta is treated as a card container',
+  creatorModel.blocks.some(b => b.type === 'review_cta' && b.boxed === true));
+
+const vocabDoc = doc([block('vocab_context', { lemma: 'counterexample', meaning_zh: '反例', context_en: 'A clean sentence.', article_title: 'The Long Article Title' })]);
+const withSource = layout.layoutDocument(vocabDoc, ctx).text;
+vocabDoc.blocks[0].display = { show_source: false };
+const withoutSource = layout.layoutDocument(vocabDoc, ctx).text;
+check('show_source=false hides the duplicated article title', withSource.includes('The Long Article Title') && !withoutSource.includes('The Long Article Title'));
+
+const dirtyDoc = doc([
+  block('overview', { summary_zh: '导读 ![img](https://example.org/wp-content/uploads/a.webp) 正文 https://example.org/x', takeaways: ['要点 ![](https://example.org/i.webp)'] }),
+  block('excerpt', { en: 'Inline ![pic](https://example.org/wp-content/uploads/b.webp) paragraph with https://example.org/y inside.', zh: '含 ![](https://example.org/z.webp) 的译文' }),
+  block('sentence_analysis', { en: 'A sentence [anchor](https://example.org/s) here.', structure: '主干', zh: '译文' })
+]);
+const dirtyText = layout.layoutDocument(dirtyDoc, ctx).text;
+check('residual markdown images and bare URLs are scrubbed from every block',
+  !/https?:\/\//.test(dirtyText) && !dirtyText.includes('![') && !dirtyText.includes('wp-content') && dirtyText.includes('正文') && dirtyText.includes('anchor'));
+
+// v2.9 · 英文词边界折行：绝不把 to / Sweep 拆到两行
+const measureEn = text => Array.from(text).reduce((n, c) => n + (/[\u4e00-\u9fff]/.test(c) ? 16 : 8.5), 0);
+const wrapped = layout.wrapLines('The AI Avalanche Continues to Sweep Over Math and Beyond', measureEn, 120);
+const nonSpaceTokens = layout.tokens('The AI Avalanche Continues to Sweep Over Math and Beyond').filter(t => !/^\s+$/.test(t));
+check('word-boundary wrapping keeps "to" and "Sweep" intact',
+  wrapped.every(line => !/(^|\s)t$/.test(line) && !/(^|\s)o(\s|$)/.test(line)) &&
+  wrapped.some(line => /\bto\b/.test(line)) && wrapped.some(line => /\bSweep\b/.test(line)));
+check('wrapped english lines never break inside a word',
+  wrapped.every(line => line.split(/\s+/).every(word => nonSpaceTokens.some(t => t.includes(word.replace(/[.,;:]$/, ''))))));
+check('every wrapped line fits the measured width', wrapped.every(line => measureEn(line) <= 120));
+check('overlong single token still degrades to character splitting',
+  layout.wrapLines('x'.repeat(60), measureEn, 100).length > 1);
+
+// v2.9 · 页数预算裁剪优先级：excerpt → sentence_analysis → vocab_context（且至少留 1 词）
+const trimBlocks = [
+  { type: 'overview' },
+  { type: 'vocab_context' }, { type: 'vocab_context' },
+  { type: 'sentence_analysis' },
+  { type: 'excerpt' }, { type: 'excerpt' },
+  { type: 'review_cta' }
+];
+const trimIdx = layout.nextTrimIndex(trimBlocks);
+check('trim priority removes the trailing excerpt first', trimIdx === 5 && trimBlocks[trimIdx].type === 'excerpt');
+trimBlocks.splice(trimIdx, 1);
+check('second trim still targets excerpts', trimBlocks[layout.nextTrimIndex(trimBlocks)].type === 'excerpt');
+trimBlocks.splice(layout.nextTrimIndex(trimBlocks), 1);
+check('after excerpts, sentences are trimmed next', trimBlocks[layout.nextTrimIndex(trimBlocks)].type === 'sentence_analysis');
+trimBlocks.splice(layout.nextTrimIndex(trimBlocks), 1);
+check('vocab is trimmed only after sentences', trimBlocks[layout.nextTrimIndex(trimBlocks)].type === 'vocab_context');
+trimBlocks.splice(layout.nextTrimIndex(trimBlocks), 1);
+check('the last remaining vocab block is never trimmed', layout.nextTrimIndex(trimBlocks) === -1);
+
 console.log(`\n${checks} card layout checks passed`);

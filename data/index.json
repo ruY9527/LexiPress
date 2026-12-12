@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T02:12:46+00:00",
-  "count": 29,
+  "generated_at": "2026-12-12T06:23:49+00:00",
+  "count": 30,
   "articles": [
     {
       "id": "2026-12-11-mit-technology-review-four-not-quite-breakthroughs-that-will-shape-2027",
@@ -98,6 +98,31 @@
       "primary_category": "ai-tech",
       "content_type": "deep-dive",
       "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Social.jpg",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-11-mit-technology-review-why-dim-software-factories-are-the-way-forward",
+      "url_hash": "fb5d9aea37053c8c60b6f1269fe2981ba7803f332b426bd3a56a4d75f039b82b",
+      "canonical_url": "https://www.technologyreview.com/2026/12/11/1152208/why-dim-software-factories-are-the-way-forward",
+      "title": "Why dim software factories are the way forward",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-11",
+      "updated_at": "2026-12-12T06:23:49+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 1030,
+      "read_time_min": 6,
+      "tags": [
+        "AI",
+        "Sponsored",
+        "Software"
+      ],
+      "primary_category": "engineering",
+      "content_type": "explainer",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/iStock-1026914886.jpg?resize=1200,600",
       "vocab_count": 12,
       "parser_mode": "rule"
     },

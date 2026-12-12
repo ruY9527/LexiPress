@@ -21,6 +21,7 @@ import functools
 import http.server
 import inspect
 import json
+import math
 import re
 import socketserver
 import threading
@@ -43,10 +44,24 @@ from .config import (
 from .models import ParsedArticle
 from .storage import Storage
 from .taxonomy import get_category_meta, get_content_type_meta
+from .utils import (
+    first_sentence_zh,
+    has_cjk,
+    is_advanced_word,
+    is_image_or_noise_paragraph,
+    is_valid_study_vocab,
+    sanitize_prose_text,
+)
 
 CREATOR_OUTPUT_DIR = ROOT_DIR / "output" / "creator"
 CREATOR_HISTORY_FILE = DATA_DIR / "creator_history.json"
 _MD_IMAGE_RE = re.compile(r"^!\[[^\]]*\]\([^)]+\)$")
+
+# v2.9 质量门禁：任何 URL / Markdown 图片语法 / 技术串都不允许出现在卡片上
+_DIRTY_CARD_RE = re.compile(
+    r"https?://|www\.|!\[|\]\(|wp-content|\.webp|\.jpe?g|\.png|\.svg|\.gif", re.IGNORECASE
+)
+_ZH_PLACEHOLDER = "本文为规则模式"
 
 RATIO_PRESETS: dict[str, tuple[int, int]] = {
     "xhs": (1080, 1440),
@@ -181,15 +196,145 @@ def pick_best_article_for_date(
 
 
 def _text_paragraphs(article: ParsedArticle) -> list[tuple[int, str, str]]:
-    """提取非空且非纯 Markdown 图片行的 `(index, en, zh)` 段落列表。"""
+    """提取非空、非噪音（图片/URL/署名）且已净化的 `(index, en, zh)` 段落列表。"""
 
     out: list[tuple[int, str, str]] = []
     for p in article.paragraphs:
-        en = (p.en or "").strip()
-        if not en or _MD_IMAGE_RE.fullmatch(en):
+        en_raw = (p.en or "").strip()
+        if not en_raw or is_image_or_noise_paragraph(en_raw):
             continue
-        out.append((int(p.index), en, (p.zh or "").strip()))
+        en = sanitize_prose_text(en_raw)
+        if not en:
+            continue
+        out.append((int(p.index), en, sanitize_prose_text(p.zh or "")))
     return out
+
+
+def _clip_zh(text: str, limit: int) -> str:
+    """中文短句截断：优先在标点处收口，不退化成半句 + 省略号。"""
+
+    cleaned = sanitize_prose_text(text)
+    if len(cleaned) <= limit:
+        return cleaned
+    head = cleaned[:limit]
+    for mark in ("，", "、", "；", "：", "。", "！", "？", ",", ";"):
+        idx = head.rfind(mark)
+        if idx >= max(6, limit // 2):
+            return head[:idx].rstrip("，、；：,; ")
+    return head.rstrip("，、；：,; ") + "…"
+
+
+def _zh_paragraph_pairs(article_or_pairs) -> list[tuple[str, str]]:
+    """归一化输入：既支持 `ParsedArticle`，也支持 `(en, zh)` 元组列表。"""
+
+    if hasattr(article_or_pairs, "paragraphs"):
+        return [(en, zh) for _idx, en, zh in _text_paragraphs(article_or_pairs)]
+    return [(sanitize_prose_text(en), sanitize_prose_text(zh)) for en, zh in article_or_pairs]
+
+
+def _usable_summary(summary_zh: str) -> str:
+    """判断原始导读是否可直接复用：必须含中文、无 URL/图片语法、不是占位文案。"""
+
+    cleaned = sanitize_prose_text(summary_zh or "")
+    if not cleaned or len(cleaned) < 18:
+        return ""
+    if not has_cjk(cleaned) or _DIRTY_CARD_RE.search(cleaned):
+        return ""
+    if cleaned.startswith(_ZH_PLACEHOLDER):
+        return ""
+    return cleaned
+
+
+_SCENE_LINE_RE = re.compile(
+    r"^(\d|[上下]午|当天|次日|同一天|周[一二三四五六日]|星期|\d{1,2}\s*月|“|\")"
+)
+
+
+def _bullet_from_zh(text: str, limit: int = 45) -> str:
+    """从中文段落里挑「首句足够长、又不是场景/时间句」的句子做核心要点。"""
+
+    zh = sanitize_prose_text(text)
+    if not zh:
+        return ""
+    sentences = [piece.strip() for piece in re.split(r"(?<=[。！？])", zh) if piece.strip()]
+    if not sentences:
+        return ""
+    head = sentences[0]
+    if len(head) < 14 or _SCENE_LINE_RE.match(head):
+        return ""
+    return _clip_zh(head, limit)
+
+
+def _compose_zh_overview(
+    summary_zh: str,
+    takeaways: list[str],
+    pairs: list[tuple[str, str]],
+    *,
+    title: str,
+    source: str,
+) -> tuple[str, list[str]]:
+    """无 LLM 场景下的中文导读提炼（纯函数，供卡片与文案共用）。"""
+
+    summary = _usable_summary(summary_zh)
+    # 优先使用「干净且确有中文译文」的段落：译文过短的多半是图片署名或残句
+    rich = [(en, zh) for en, zh in pairs if has_cjk(zh) and len(zh) >= 34 and len(en.split()) >= 12]
+    if not rich:
+        rich = [(en, zh) for en, zh in pairs if has_cjk(zh) and len(zh) >= 12]
+
+    if not summary and rich:
+        chunks: list[str] = []
+        total = 0
+        for _en, zh in rich[:3]:
+            piece = first_sentence_zh(zh)
+            if not piece or piece in chunks:
+                continue
+            chunks.append(piece)
+            total += len(piece)
+            if total >= 60:
+                break
+        summary = "".join(chunk if chunk.endswith("。") else chunk + "。" for chunk in chunks)
+    if not summary:
+        summary = f"《{title}》来自 {source}，本期精读拆解其中最关键的观点与地道表达。"
+
+    bullets: list[str] = []
+    for item in takeaways or []:
+        cleaned = _clip_zh(item, 45)
+        if cleaned and has_cjk(cleaned) and len(cleaned) >= 10 and cleaned not in bullets:
+            bullets.append(cleaned)
+    if len(bullets) < 2:
+        # 要点只取「信息量足够」的段落：按中文译文长度取最长的若干段，再按原文顺序排列，
+        # 这样时间戳/过渡句（往往极短）不会被误当成核心观点。
+        def _overlaps(piece: str, reference: str) -> bool:
+            head = piece[:16]
+            return bool(head) and head in reference
+
+        ranked = sorted(
+            [(pos, zh) for pos, (_en, zh) in enumerate(pairs) if has_cjk(zh) and len(zh) >= 55],
+            key=lambda item: len(item[1]),
+            reverse=True,
+        )[:6]
+        ranked.sort(key=lambda item: item[0])
+        for _pos, zh in ranked:
+            piece = _bullet_from_zh(zh, 45)
+            if len(piece) < 16 or piece in bullets or _overlaps(piece, summary):
+                continue
+            bullets.append(piece)
+            if len(bullets) >= 3:
+                break
+    if not bullets and summary:
+        bullets = [_clip_zh(summary, 45)]
+    return _clip_zh(summary, 220) if len(summary) > 220 else summary, bullets[:3]
+
+def build_clean_zh_overview(article: ParsedArticle) -> tuple[str, list[str]]:
+    """返回 100% 干净的中文导读与 2~3 条中文要点（绝无 URL / Markdown 图片）。"""
+
+    return _compose_zh_overview(
+        article.overview.summary_zh,
+        list(article.overview.takeaways or []),
+        _zh_paragraph_pairs(article),
+        title=article.title,
+        source=article.source,
+    )
 
 
 def _trim_title(text: str, limit: int = 20) -> str:
@@ -200,16 +345,18 @@ def _trim_title(text: str, limit: int = 20) -> str:
 
 
 def _short_zh_hook(article: ParsedArticle) -> str:
-    summary = (article.overview.summary_zh or "").strip()
-    if summary and not summary.startswith("本文为规则模式"):
-        first = re.split(r"[。！？\n]", summary)[0].strip()
-        if first:
-            return first
+    """一句话钩子：只从中文化、已净化的导读里取，绝不回落到英文原文或 URL。"""
+
+    summary, _bullets = build_clean_zh_overview(article)
+    first = first_sentence_zh(summary)
+    if first:
+        return first
     paras = _text_paragraphs(article)
-    if paras and paras[0][2]:
-        first = re.split(r"[。！？\n]", paras[0][2])[0].strip()
-        if first:
-            return first
+    for _idx, _en, zh in paras:
+        if has_cjk(zh):
+            first = first_sentence_zh(zh)
+            if first:
+                return first
     return article.title
 
 
@@ -372,8 +519,8 @@ def generate_creator_copywriting(
             xhs_tags.append(t)
     xhs_tags = xhs_tags[:10]
 
-    # 小红书正文
-    takeaways = [t.strip() for t in (article.overview.takeaways or []) if t.strip()][:3]
+    # 小红书正文（导读与要点全部走净化后的中文，绝无 URL / Markdown 图片）
+    takeaways = build_clean_zh_overview(article)[1][:3]
     if not takeaways and paras:
         takeaways = [p[2] or p[1] for p in paras[:2]]
     vocab_lines = [
@@ -501,6 +648,189 @@ def generate_creator_copywriting(
 # ---------------------------------------------------------------------------
 
 
+def _meta_label_pair(meta: dict[str, Any]) -> tuple[str, str]:
+    """中文领域 / 体裁胶囊文案：优先用构建期已带出的 label，缺字段时即时推导。"""
+
+    cat_label = str(meta.get("category_label") or "").strip()
+    if not cat_label:
+        cat_label = get_category_meta(str(meta.get("primary_category") or ""))["label_zh"]
+    type_label = str(meta.get("content_type_label") or "").strip()
+    if not type_label:
+        type_label = get_content_type_meta(str(meta.get("content_type") or ""))["label_zh"]
+    return cat_label, type_label
+
+
+def _clean_para_pairs(study_data: dict[str, Any]) -> list[tuple[str, str]]:
+    """study_data 段落 → 已净化的 `(en, zh)` 列表（跳过图片/URL/署名噪音段）。"""
+
+    pairs: list[tuple[str, str]] = []
+    for p in study_data.get("paragraphs") or []:
+        en_raw = str(p.get("en") or "").strip()
+        if not en_raw or is_image_or_noise_paragraph(en_raw):
+            continue
+        en = sanitize_prose_text(en_raw)
+        if not en:
+            continue
+        pairs.append((en, sanitize_prose_text(p.get("zh") or "")))
+    return pairs
+
+
+def _derive_cover_title_zh(summary: str, *, cat_label: str, type_label: str, difficulty: str, limit: int = 30) -> str:
+    """封面中文吸睛主标题：优先取净化后中文导读首句，纯英文场景退化到中文栏目式标题。"""
+
+    first = first_sentence_zh(summary)
+    candidate = first or summary
+    non_space = re.sub(r"\s+", "", candidate)
+    cjk = len(re.findall(r"[\u4e00-\u9fff]", non_space))
+    if non_space and cjk >= 8 and cjk / max(1, len(non_space)) >= 0.5:
+        return _clip_zh(candidate, limit)
+    parts = [cat_label or "外刊精读", type_label, f"{difficulty} 精读" if difficulty else "精读"]
+    return " · ".join(part for part in parts if part)
+
+
+def _trim_example_sentence(sentence: str, max_words: int = 16) -> str:
+    """例句超过 16 词时按词数收口并加省略号：既保住 2 行高度，也不把从句切碎。"""
+
+    text = " ".join((sentence or "").split())
+    words = text.split()
+    if not text or len(words) <= max_words:
+        return text
+    head = words[:max_words]
+    # 尽量停在自然标点后，避免以 and / the 这类功能词生硬结尾
+    for cut in range(len(head), max(6, len(head) - 5), -1):
+        if head[cut - 1].endswith((",", ";", ":")):
+            head = head[:cut]
+            return " ".join(head) + " …"
+    # 无标点可停时，剥掉结尾悬空的虚词，别留下 "... at any …" 这种半截表达
+    dangling = {
+        "a", "an", "the", "and", "or", "but", "of", "to", "in", "on", "at", "by",
+        "with", "without", "for", "from", "as", "that", "which", "than", "into", "over",
+        "any", "some", "every", "each", "this", "these", "those", "such", "very",
+        "more", "most", "no", "not", "its", "their", "his", "her", "our", "your",
+    }
+    while len(head) > 10 and head[-1].strip(",;:").lower() in dangling:
+        head = head[:-1]
+    return " ".join(head).rstrip(",;:") + " …"
+
+
+def _concise_meaning(text: str, limit: int = 26) -> str:
+    """把词典式长释义压成卡片可读的一句：优先取第一个义项，再按标点收口。"""
+
+    cleaned = sanitize_prose_text(text)
+    if not cleaned:
+        return ""
+    head = re.split(r"[；;。]", cleaned)[0].strip()
+    return _clip_zh(head or cleaned, limit)
+
+
+def select_creator_vocab(study_data: dict[str, Any], limit: int = 6) -> list[dict[str, Any]]:
+    """严格过滤后的高阶英语词：0 URL 片段、0 技术串、0 脏例句，按价值排序取前 N。"""
+
+    pairs = _clean_para_pairs(study_data)
+
+    def _locate_context(term: str, hint: str) -> str:
+        """确保例句里真的出现该词，否则回到干净正文里重新定位一句。"""
+
+        pattern = re.compile(r"(?<![A-Za-z])" + re.escape(term) + r"(?![A-Za-z])", re.IGNORECASE)
+        candidate = sanitize_prose_text(hint)
+        if candidate and pattern.search(candidate) and not _DIRTY_CARD_RE.search(candidate):
+            return _trim_example_sentence(candidate)
+        for en, _zh in pairs:
+            for sentence in re.split(r"(?<=[.!?])\s+", en):
+                if pattern.search(sentence) and not _DIRTY_CARD_RE.search(sentence):
+                    return _trim_example_sentence(sentence.strip())
+        return ""
+
+    picked: list[tuple[int, int, dict[str, Any]]] = []
+    for idx, raw in enumerate(study_data.get("vocab") or []):
+        term = sanitize_prose_text(raw.get("term") or "").strip()
+        if not term or not is_valid_study_vocab(term):
+            continue
+        meaning = _concise_meaning(raw.get("meaning_zh") or "", 26)
+        if not meaning or not has_cjk(meaning):
+            continue
+        raw_context = str(raw.get("context_en") or "")
+        # 例句本身就来自图片/URL 段 → 该词大概率是 URL 残片，整条剔除
+        if raw_context and _DIRTY_CARD_RE.search(raw_context) and not sanitize_prose_text(raw_context):
+            continue
+        context = _locate_context(term, raw_context)
+        if not context:
+            continue
+        phonetic = str(raw.get("phonetic") or "").strip()
+        if phonetic and not re.fullmatch(r"/[^/\s]{1,40}/", phonetic):
+            phonetic = ""
+        pos = sanitize_prose_text(raw.get("pos") or "")
+        score = (2 if is_advanced_word(term) else 0) + (1 if len(term) >= 9 else 0)
+        picked.append(
+            (
+                score,
+                idx,
+                {
+                    "lemma": term,
+                    "term": term,
+                    "surface": sanitize_prose_text(raw.get("surface") or "") or term,
+                    "phonetic": phonetic,
+                    "pos": pos,
+                    "meaning_zh": meaning,
+                    "context_en": context,
+                    "note": sanitize_prose_text(raw.get("note") or ""),
+                },
+            )
+        )
+    ranked = sorted(picked, key=lambda item: (-item[0], -len(item[2]["term"]), item[1]))[:limit]
+    ranked.sort(key=lambda item: item[1])
+    return [item[2] for item in ranked]
+
+
+def _estimate_excerpt_lines(en: str, zh: str) -> int:
+    """粗估一段双语摘录占用的行数（用于挑选「一页放得下」的完整段落）。"""
+
+    en_lines = math.ceil(len(en) / 52) if en else 0
+    zh_lines = math.ceil(len(zh) / 26) if zh else 0
+    return en_lines + zh_lines + 1  # +1 为「¶ NN」标签行
+
+
+def _select_creator_paragraphs(
+    study_data: dict[str, Any], *, fulltext: bool, limit: int = 3
+) -> list[dict[str, Any]]:
+    """精选 2~3 段最有信息量的完整段落（跳过图片/URL 段；fulltext 仍支持全文）。"""
+
+    clean: list[dict[str, Any]] = []
+    for p in study_data.get("paragraphs") or []:
+        en_raw = str(p.get("en") or "").strip()
+        if not en_raw or is_image_or_noise_paragraph(en_raw):
+            continue
+        en = sanitize_prose_text(en_raw)
+        zh = sanitize_prose_text(p.get("zh") or "")
+        words = len(en.split())
+        if not words:
+            continue
+        clean.append(
+            {
+                "en": en,
+                "zh": zh,
+                "para_index": int(p.get("index") or 0),
+                "words": words,
+                "lines": _estimate_excerpt_lines(en, zh),
+            }
+        )
+    if fulltext:
+        return [{k: v for k, v in item.items() if k not in ("words", "lines")} for item in clean]
+    # 默认精选：只挑「一页绝对放得下」的完整段落（≤16 行），保证整段完整收尾、绝不腰斩
+    fitting = [item for item in clean if item["lines"] <= 16 and item["words"] >= 15]
+    if len(fitting) < limit:
+        extra = sorted(
+            (item for item in clean if item not in fitting),
+            key=lambda item: (abs(item["lines"] - 14), -item["words"]),
+        )
+        fitting = fitting + [item for item in extra if item["lines"] <= 16]
+    chosen = fitting[: max(1, limit)]
+    if not chosen:
+        chosen = sorted(clean, key=lambda item: item["lines"])[: max(1, limit)]
+        chosen.sort(key=lambda item: item["para_index"])
+    return [{k: v for k, v in item.items() if k not in ("words", "lines")} for item in chosen]
+
+
 def build_card_document(
     study_data: dict[str, Any],
     *,
@@ -508,106 +838,138 @@ def build_card_document(
     fulltext: bool = False,
     template: str = "editorial-paper",
     cover_only: bool = False,
+    creator_mode: bool = True,
 ) -> dict[str, Any]:
-    """构造与前端 card-layout.js / card-renderer.js 100% 兼容的 CardDocument。"""
+    """构造与前端 card-layout.js / card-renderer.js 100% 兼容的 CardDocument。
+
+    `creator_mode=True`（默认，仅运营素材包使用）激活小红书运营排版：双语封面标题、
+    中文领域/体裁胶囊、去除冗余标题块、生词隐藏重复来源、尾页复习互动卡。
+    """
 
     meta = study_data.get("metadata") or {}
-    overview = study_data.get("overview") or {}
+    overview_raw = study_data.get("overview") or {}
     width, height = RATIO_PRESETS.get(ratio, RATIO_PRESETS["xhs"])
+    cat_label, type_label = _meta_label_pair(meta)
+    title_en = sanitize_prose_text(meta.get("title") or "")
+    source = sanitize_prose_text(meta.get("source") or "")
+    difficulty = str(meta.get("difficulty") or "")
+
+    pairs = _clean_para_pairs(study_data)
+    clean_summary, clean_takeaways = _compose_zh_overview(
+        overview_raw.get("summary_zh") or "",
+        [str(t) for t in (overview_raw.get("takeaways") or [])],
+        pairs,
+        title=title_en or "本期精读",
+        source=source or "外刊",
+    )
+    cover_title_zh = _derive_cover_title_zh(
+        clean_summary, cat_label=cat_label, type_label=type_label, difficulty=difficulty
+    )
+
     article_snap = {
         "article_id": study_data.get("article_id") or "",
         "article_revision": study_data.get("article_revision") or "",
         "asset_revision": study_data.get("asset_revision") or "",
-        "title": meta.get("title") or "",
-        "source": meta.get("source") or "",
-        "author": meta.get("author") or "",
-        "published_at": meta.get("published_at") or "",
-        "difficulty": meta.get("difficulty") or "",
-        "original_url": meta.get("original_url") or "",
+        "title": title_en,
+        "source": source,
+        "author": sanitize_prose_text(meta.get("author") or ""),
+        "published_at": str(meta.get("published_at") or ""),
+        "difficulty": difficulty,
+        "original_url": str(meta.get("original_url") or ""),
         "cover_src": meta.get("cover_src") or "",
-        "category_label": meta.get("category_label") or "",
-        "content_type_label": meta.get("content_type_label") or "",
-        "overview": overview,
+        "primary_category": str(meta.get("primary_category") or ""),
+        "content_type": str(meta.get("content_type") or ""),
+        "category_label": cat_label,
+        "content_type_label": type_label,
+        "overview": {"summary_zh": clean_summary, "takeaways": list(clean_takeaways)},
     }
 
-    def _blk(btype: str, snap: dict[str, Any], auto: bool = False) -> dict[str, Any]:
+    def _blk(btype: str, snap: dict[str, Any], auto: bool = False, display: dict[str, Any] | None = None) -> dict[str, Any]:
         return {
             "id": str(uuid.uuid4()),
             "type": btype,
             "article_id": article_snap["article_id"],
             "source_ref": {"article_id": article_snap["article_id"]},
             "snapshot": snap,
-            "display": {},
+            "display": dict(display or {}),
             "enabled": True,
             "auto": auto,
         }
 
-    blocks: list[dict[str, Any]] = [
-        _blk("masthead", {"label": "LexiPress · 每日外刊精读"}),
-        _blk("article_header", article_snap),
-    ]
-
-    if not cover_only:
-        if overview.get("summary_zh") or overview.get("takeaways"):
-            blocks.append(_blk("overview", overview))
-
-        # 精选生词（最多 6 个有释义的词）
-        vocabs = [v for v in (study_data.get("vocab") or []) if (v.get("term") or "").strip()]
-        vocabs_with_zh = [v for v in vocabs if (v.get("meaning_zh") or "").strip()] or vocabs
-        for v in vocabs_with_zh[:6]:
+    blocks: list[dict[str, Any]] = []
+    if creator_mode:
+        # P1 封面已承担刊头与标题，正文不再重复插入 masthead / article_header
+        if not cover_only:
             blocks.append(
-                _blk(
-                    "vocab_context",
-                    {
-                        "lemma": v.get("term") or "",
-                        "term": v.get("term") or "",
-                        "surface": v.get("surface") or "",
-                        "phonetic": v.get("phonetic") or "",
-                        "pos": v.get("pos") or "",
-                        "meaning_zh": v.get("meaning_zh") or "",
-                        "context_en": v.get("context_en") or "",
-                        "note": v.get("note") or "",
-                        "article_title": article_snap["title"],
-                        "article_id": article_snap["article_id"],
-                    },
-                )
+                _blk("overview", {"summary_zh": clean_summary, "takeaways": list(clean_takeaways)})
             )
-
-        # 精选长难句（最多 3 句）
-        for s in (study_data.get("sentences") or [])[:3]:
-            if (s.get("en") or "").strip():
+            vocab_items = select_creator_vocab(study_data, limit=6)
+            for item in vocab_items:
+                blocks.append(
+                    _blk(
+                        "vocab_context",
+                        {**item, "article_title": title_en, "article_id": article_snap["article_id"]},
+                        display={"show_source": False},
+                    )
+                )
+            for s in (study_data.get("sentences") or [])[:2]:
+                en = sanitize_prose_text(s.get("en") or "")
+                zh = sanitize_prose_text(s.get("zh") or "")
+                if not en or _DIRTY_CARD_RE.search(en):
+                    continue
                 blocks.append(
                     _blk(
                         "sentence_analysis",
+                        {"en": en, "structure": sanitize_prose_text(s.get("structure") or ""), "zh": zh},
+                    )
+                )
+            for p in _select_creator_paragraphs(study_data, fulltext=fulltext, limit=2):
+                blocks.append(_blk("excerpt", {**p, "auto_fulltext": True}, auto=True))
+            cta_words = [f"{item['term']} {item['meaning_zh']}" for item in vocab_items][:6]
+            if cta_words:
+                blocks.append(
+                    _blk(
+                        "review_cta",
                         {
-                            "en": s.get("en") or "",
-                            "structure": s.get("structure") or "",
-                            "zh": s.get("zh") or "",
+                            "title": "今日复习 · 遮住中文，你还记得几个？",
+                            "words": cta_words,
+                            "prompt": "任选 3 个词，用英文各造一句；能说出释义就算过关。",
+                            "footer_tip": "收藏反复磨耳朵 · 配套中英双语播客已同步",
                         },
                     )
                 )
-
-        # 精选双语段落摘录（默认前 6 段；fulltext=True 时全部段落）
-        paras = [
-            p for p in (study_data.get("paragraphs") or [])
-            if (p.get("en") or "").strip() and not _MD_IMAGE_RE.fullmatch((p.get("en") or "").strip())
-        ]
-        chosen_paras = paras if fulltext else paras[:6]
-        for p in chosen_paras:
-            blocks.append(
-                _blk(
-                    "excerpt",
-                    {
-                        "en": p.get("en") or "",
-                        "zh": p.get("zh") or "",
-                        "para_index": int(p.get("index") or 0),
-                        "auto_fulltext": True,
-                    },
-                    auto=True,
+    else:
+        blocks.append(_blk("masthead", {"label": "LexiPress · 每日外刊精读"}))
+        blocks.append(_blk("article_header", article_snap))
+        if not cover_only:
+            if clean_summary or clean_takeaways:
+                blocks.append(
+                    _blk("overview", {"summary_zh": clean_summary, "takeaways": list(clean_takeaways)})
                 )
-            )
+            for item in select_creator_vocab(study_data, limit=6):
+                blocks.append(_blk("vocab_context", {**item, "article_title": title_en}))
+            for s in (study_data.get("sentences") or [])[:3]:
+                en = sanitize_prose_text(s.get("en") or "")
+                if not en:
+                    continue
+                blocks.append(
+                    _blk(
+                        "sentence_analysis",
+                        {"en": en, "structure": sanitize_prose_text(s.get("structure") or ""), "zh": sanitize_prose_text(s.get("zh") or "")},
+                    )
+                )
+            for p in _select_creator_paragraphs(study_data, fulltext=fulltext, limit=6):
+                blocks.append(_blk("excerpt", {**p, "auto_fulltext": True}, auto=True))
 
-    blocks.append(_blk("source_footer", article_snap))
+    layout: dict[str, Any] = {
+        "logical_width": 540,
+        "export_width": width,
+        "font_size": "m",
+        "language": "bilingual",
+        "page_height": height,
+        "cover_slide": True,
+        "creator_mode": bool(creator_mode),
+    }
 
     stamp = datetime.now().replace(microsecond=0).isoformat()
     return {
@@ -615,19 +977,13 @@ def build_card_document(
         "id": str(uuid.uuid4()),
         "renderer_version": "canvas-v1",
         "mode": "fulltext" if fulltext else "recap",
-        "title": article_snap["title"],
-        "subtitle": _trim_title(str(overview.get("summary_zh") or ""), 80),
+        "title": title_en,
+        "subtitle": _clip_zh(clean_summary, 80),
+        "cover_title_zh": cover_title_zh if creator_mode else "",
         "articles": [article_snap],
         "blocks": blocks,
         "template": template,
-        "layout": {
-            "logical_width": 540,
-            "export_width": width,
-            "font_size": "m",
-            "language": "bilingual",
-            "page_height": height,
-            "cover_slide": True,
-        },
+        "layout": layout,
         "privacy": {"include_reflection": False, "include_full_chat": False},
         "qr": {"enabled": False, "source": "original"},
         "created_at": stamp,
@@ -664,6 +1020,104 @@ def _start_static_server(dist_dir: Path, base_url: str) -> tuple[socketserver.TC
     return server, port
 
 
+# ---------------------------------------------------------------------------
+# 生成前质量门禁：0 URL / 0 Markdown 图片 / 0 技术串落盘
+# ---------------------------------------------------------------------------
+
+_BLOCK_TEXT_FIELDS = (
+    "title",
+    "label",
+    "summary_zh",
+    "en",
+    "text",
+    "zh",
+    "structure",
+    "context_en",
+    "meaning_zh",
+    "note",
+    "prompt",
+    "footer_tip",
+    "article_title",
+)
+_BLOCK_LIST_FIELDS = ("takeaways", "words")
+
+
+def _clean_card_text(value: str) -> str:
+    """把任意展示文本清成可印刷内容；清完仍脏则直接丢弃。"""
+
+    raw = str(value or "")
+    cleaned = sanitize_prose_text(raw)
+    if _DIRTY_CARD_RE.search(cleaned):
+        return ""
+    return cleaned
+
+
+def sanitize_and_verify_card_doc(doc: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
+    """送渲染前的最后一道门禁：清洗全部展示文本，剔除非法词块，返回 `(doc, warnings)`。"""
+
+    warnings: list[str] = []
+
+    def _fix(holder: dict[str, Any], key: str) -> None:
+        value = holder.get(key)
+        if not isinstance(value, str):
+            return
+        cleaned = _clean_card_text(value)
+        if cleaned != value:
+            warnings.append(f"card_text_sanitized:{key}")
+            holder[key] = cleaned
+
+    for key in ("title", "subtitle", "cover_title_zh"):
+        _fix(doc, key)
+    for article in doc.get("articles") or []:
+        for key in ("title", "source", "author", "category_label", "content_type_label", "difficulty"):
+            _fix(article, key)
+        overview = article.get("overview")
+        if isinstance(overview, dict):
+            _fix(overview, "summary_zh")
+            if isinstance(overview.get("takeaways"), list):
+                overview["takeaways"] = [
+                    cleaned for cleaned in (_clean_card_text(t) for t in overview["takeaways"]) if cleaned
+                ]
+
+    kept_blocks: list[dict[str, Any]] = []
+    dropped_vocab = 0
+    for block in doc.get("blocks") or []:
+        snapshot = block.get("snapshot")
+        if not isinstance(snapshot, dict):
+            snapshot = {}
+            block["snapshot"] = snapshot
+        if block.get("type") == "vocab_context":
+            term = _clean_card_text(snapshot.get("term") or snapshot.get("lemma") or "")
+            context = str(snapshot.get("context_en") or "")
+            if not is_valid_study_vocab(term) or _DIRTY_CARD_RE.search(context):
+                dropped_vocab += 1
+                continue
+            snapshot["term"] = term
+            snapshot["lemma"] = term
+        for key in _BLOCK_TEXT_FIELDS:
+            _fix(snapshot, key)
+        for key in _BLOCK_LIST_FIELDS:
+            if isinstance(snapshot.get(key), list):
+                snapshot[key] = [
+                    cleaned for cleaned in (_clean_card_text(item) for item in snapshot[key]) if cleaned
+                ]
+        kept_blocks.append(block)
+    if dropped_vocab:
+        warnings.append(f"card_vocab_dropped:{dropped_vocab}")
+    doc["blocks"] = kept_blocks
+
+    # 最终扫描：任何残留脏串都视为门禁失败信号（仅在日志中告警，卡片已无可显示内容）
+    leftovers = 0
+    for block in doc["blocks"]:
+        for key in _BLOCK_TEXT_FIELDS:
+            value = block["snapshot"].get(key)
+            if isinstance(value, str) and _DIRTY_CARD_RE.search(value):
+                leftovers += 1
+    if leftovers:
+        warnings.append(f"card_text_dirty_left:{leftovers}")
+    return doc, warnings
+
+
 async def render_creator_cards(
     study_data: dict[str, Any],
     *,
@@ -682,9 +1136,22 @@ async def render_creator_cards(
 
     cards_dir.mkdir(parents=True, exist_ok=True)
     cover_dir.mkdir(parents=True, exist_ok=True)
+    # 复用同一输出目录时必须先清掉上一轮的旧卡片，否则会出现「09 / 08」式残留脏文件
+    for stale in list(cards_dir.glob("*_card.png")) + [cards_dir / "01_cover.png", cards_dir / "cards_all.zip"]:
+        try:
+            if stale.exists():
+                stale.unlink()
+        except OSError:
+            pass
 
-    social_doc = build_card_document(study_data, ratio=ratio, fulltext=fulltext, template=template)
-    square_doc = build_card_document(study_data, ratio="square", fulltext=False, template=template, cover_only=True)
+    social_doc, gate_warnings = sanitize_and_verify_card_doc(
+        build_card_document(study_data, ratio=ratio, fulltext=fulltext, template=template)
+    )
+    square_doc, square_warnings = sanitize_and_verify_card_doc(
+        build_card_document(study_data, ratio="square", fulltext=False, template=template, cover_only=True)
+    )
+    for message in sorted(set(gate_warnings + square_warnings)):
+        print(f"  ⚠ 质量门禁：{message}", flush=True)
 
     server, port = _start_static_server(dist_dir, base_url)
     prefix = (base_url or "").rstrip("/")
@@ -700,18 +1167,36 @@ async def render_creator_cards(
             await page.goto(studio_url, wait_until="domcontentloaded", timeout=30000)
             await page.wait_for_function("() => Boolean(window.LEXIPRESS && window.LEXIPRESS.cardRenderer)", timeout=15000)
 
+            # v2.9 · 零截断动态预算：先 measure，超预算就整块裁剪 + 重新 measure，
+            # 直到真实页数 <= maxPages，页码 N/N 与实际 PNG 张数 100% 一致。
             render_js = """async ({ doc, maxPages }) => {
                 const LP = window.LEXIPRESS;
                 if (doc.layout && doc.layout.cover_slide) {
                     await LP.cardRenderer.prepareCoverImage(doc);
                 }
-                const layout = await LP.cardRenderer.measure(doc);
-                const total = maxPages > 0 ? Math.min(layout.pages.length, maxPages) : layout.pages.length;
+                const trimOnce = () => {
+                    const index = LP.cardLayout.nextTrimIndex(doc.blocks);
+                    if (index < 0) return '';
+                    const type = doc.blocks[index].type;
+                    doc.blocks.splice(index, 1);
+                    return type;
+                };
+                let layout = await LP.cardRenderer.measure(doc);
+                const trimmed = [];
+                let guard = 0;
+                while (maxPages > 0 && layout.pages.length > maxPages && guard < 40) {
+                    const removed = trimOnce();
+                    if (!removed) break;
+                    trimmed.push(removed);
+                    guard += 1;
+                    layout = await LP.cardRenderer.measure(doc);
+                }
                 const out = [];
-                for (let i = 0; i < total; i++) {
+                for (let i = 0; i < layout.pages.length; i++) {
                     const canvas = LP.cardRenderer.renderPage(layout, i);
                     out.push({
                         page: i + 1,
+                        total: layout.pages.length,
                         width: canvas.width,
                         height: canvas.height,
                         dataUrl: canvas.toDataURL('image/png')
@@ -719,11 +1204,14 @@ async def render_creator_cards(
                     canvas.width = 1;
                     canvas.height = 1;
                 }
-                return { totalMeasured: layout.pages.length, pages: out };
+                return { totalMeasured: layout.pages.length, pages: out, trimmed };
             }"""
 
             cap = 0 if fulltext else max(1, int(max_cards))
             social_res = await page.evaluate(render_js, {"doc": social_doc, "maxPages": cap})
+            if social_res.get("trimmed"):
+                kinds = ", ".join(sorted(set(social_res["trimmed"])))
+                print(f"  · 页数预算裁剪：移除 {len(social_res['trimmed'])} 个块（{kinds}）", flush=True)
             for item in social_res["pages"]:
                 raw_b64 = item["dataUrl"].split(",", 1)[1]
                 png_bytes = base64.b64decode(raw_b64)
@@ -759,6 +1247,8 @@ async def render_creator_cards(
         "zip_path": str(zip_path) if card_files else "",
         "ximalaya_cover": ximalaya_cover,
         "card_count": len(card_files),
+        "total_pages": len(card_files),
+        "quality_warnings": sorted(set(gate_warnings + square_warnings)),
     }
 
 
@@ -896,6 +1386,13 @@ async def run_creator_pack(
     builder.build(DIST_DIR)
     study_data_path = DIST_DIR / "articles" / aid / "study-data.json"
     study_data = json.loads(study_data_path.read_text(encoding="utf-8"))
+    # study-data.json 只承载学习数据，运营卡片所需的中文领域/体裁胶囊在此补齐（不回写公开产物）
+    study_meta = study_data.setdefault("metadata", {})
+    study_meta["primary_category"] = study_meta.get("primary_category") or parsed.primary_category
+    study_meta["content_type"] = study_meta.get("content_type") or parsed.content_type
+    study_meta["category_label"] = get_category_meta(parsed.primary_category)["label_zh"]
+    study_meta["content_type_label"] = get_content_type_meta(parsed.content_type)["label_zh"]
+    study_meta["difficulty"] = study_meta.get("difficulty") or parsed.difficulty.value
 
     # 3) 准备输出目录
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", aid).strip("-")[:64]

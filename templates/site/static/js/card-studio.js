@@ -13,6 +13,7 @@
     excerpt: '原文摘录',
     vocab_context: '生词语境',
     sentence_analysis: '长难句拆解',
+    review_cta: '复习互动卡',
     tutor_answer: '精读问答',
     reflection: '个人心得',
     source_footer: '来源落款'

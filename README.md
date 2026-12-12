@@ -17,6 +17,7 @@
 | **零 Key 省心翻译回退** | 未配置 `LLM_API_KEY` 时自动降级 `RuleOnlyParser` + **免密多引擎翻译链**（`DeepL` → `Microsoft Edge/Bing NMT` → `Google Free`），零额外依赖即可补齐逐段译文 |
 | **高端杂志风前台** | Editorial Luxury 美学，三套护眼主题、Hero 头版 + 自适应 Bento 网格、阅读页全模式单段点击/点「译」切换中文、插图 `<figure>` 语义渲染 |
 | **首页真分页（v2.8）** | 首屏恒定只渲染 Hero + 第 1 页 12 张真实卡片；真页码分页条 + URL 状态记忆（`?page=2&category=…&sort=score`）+ 跨全站筛选与三种排序，翻页时才惰性拉取 24.5 KB 级 `articles-catalog.json`（无筛选首页**零额外请求**） |
+| **运营卡片质量重构（v2.9）** | 社媒卡片改为「中文主标题 + 英文原标题」双语封面与黄金 6–8 页版式，按词边界换行杜绝英文劈词，渲染前整块裁剪保证右上角页码 `N / N` 与导出 PNG 数 100% 一致；导读/生词/例句零 URL、零 Markdown 图片串（仅 `creator_mode` 生效，精读卡工作室零回归） |
 | **精读卡工作室** | 单篇回顾 / 单篇全文 / 多篇专题三种模式，三套卡片主题（晨纸 / 羊皮纸 / 深夜墨），双层 Sticky 工具栏，长文分页批量导出 PNG |
 | **本地可视化后台** | FastAPI + SSE 实时日志，仪表盘/候选池/分级熟词库/源管理/日志/发布中心/素材工厂七大页面 |
 | **原生桌面端（v2.7）** | 双击 `LexiPressDesktop.vbs` 零黑框秒开 WebView2 窗口；内置后台托管、端口复用、JS↔Python 桥、可选系统托盘，缺 `pywebview` 时自动回退 Edge `--app=` 独立窗口 |
@@ -284,6 +285,24 @@ v2.8.0 按 [plan/20_2026-12-11_V2_8_Homepage_Pagination_And_Catalog_Spec.md](pla
 - **URL 即状态**：`?page=2&category=ai-tech&state=unread&sort=score&size=24` 与界面双向同步，默认值全部省略（第 1 页无筛选时 URL 保持干净的 `/LexiPress/`），`popstate` 精准恢复历史位置，页码越界自动 clamp 并回写 URL。
 
 > **Hero 联动**：第 1 页 + 无筛选 + 默认排序时展示 Hero 并从网格中排除该篇；翻页/筛选/排序时 Hero 自动收起。一旦开启筛选或非默认排序，**Hero 文章本身也参与全站筛选**（绝不漏掉头条）。
+
+## v2.9.0 · 社媒运营卡片质量重构（CreatorCardOverhaul）
+
+v2.9.0 按 [plan/22_2026-12-12_V2_9_Creator_Card_Quality_Overhaul_Spec.md](plan/22_2026-12-12_V2_9_Creator_Card_Quality_Overhaul_Spec.md) 完成 4 个 Phase，**只改合成链路与运营卡片外观，默认全站行为零变化**：全部新样式与双语封面层级均挂在 `cardDoc.layout.creator_mode === true` 之下（缺省 `false`），精读卡工作室三种模式与既有 E2E 断言完全不受影响。详细命令输出见 [plan/23_2026-12-12_V2_9_Delivery_Report.md](plan/23_2026-12-12_V2_9_Delivery_Report.md)。
+
+| Phase | 用户可见能力 | 关键入口 |
+| :--- | :--- | :--- |
+| **1 · 数据源头净化** | `RuleOnlyParser` 不再把 Markdown 图片行当正文：导读、生词、例句、长难句、词境四处全部过滤 `![](https://…)` 与 URL；生词表从 `['quantamagazine','wp-content','math-dominoes-cr',…]` 变为 `['mathematics','ai-generated','significant','announcements','frequently','repositories','counterexample',…]`。 | `src/utils.py::is_valid_study_vocab / sanitize_prose_text / is_image_or_noise_paragraph`、`src/parser.py::_build_overview / _build_vocab / _build_sentences / _populate_vocab_context` |
+| **2 · 按词边界换行 + 双语封面** | 彻底消灭 `Continues t / o Sweep` 类劈词；运营封面升级为「中文吸睛主标题（28px，≤2 行）+ 英文原标题（17px 衬线，≤2 行）+ 中文导读钩子 + `左滑看核心词汇与精读 →` 胶囊」，徽章读取中文领域/体裁（`AI 与前沿科技 · 深度长文 · B1`）。 | `templates/site/static/js/card-layout.js::wrapLines / cleanDisplayText`、`card-renderer.js::drawWrapped / coverBadges / drawCover` |
+| **3 · 黄金 6–8 页版式 + 页码自洽** | 卡片固定走 `封面 → 导读 → ≤6 生词 → ≤2 句法 → 2 段摘录 → 复习互动卡`；渲染前按「摘录 → 句法 → 生词」优先序整块裁剪并重新 `measure`，页数与右上角 `N / N` 和导出 PNG 数 100% 一致（实测 8 页 `01/08 … 08/08`，`continuations: 0`）。 | `src/creator_pack.py::build_card_document / sanitize_and_verify_card_doc / render_creator_cards`、`card-layout.js::nextTrimIndex` |
+| **4 · 测试与真实重跑** | pytest 472 passed；6 个前端 node 测试 9 / 25 / 38 / 3 / 14 / 25 全绿；E2E 48/48；Quanta 那篇历史脏文章重跑后 8 张 PNG、`quality_warnings: []`、0 条 URL / `wp-content` / `.webp`。 | `tests/test_parser.py`、`tests/test_creator_pack.py`、`tests/frontend_card_layout.test.js` |
+
+### 运营卡片的四条质量红线
+
+- **零脏内容**：从 `RuleOnlyParser` 到 `card-layout.js::cleanDisplayText` 三层兜底，任何 `http://`、`https://`、`![`、`](`、`.webp`、`wp-content` 都不得出现在导读、生词、例句、句法、摘录与 `layout` 文本中；质量闸门 `sanitize_and_verify_card_doc()` 会在渲染前再次清洗，并把不合格的 `vocab_context` 整块丢弃（返回 `card_vocab_dropped:N` 告警）。
+- **零劈词**：`wrapLines()` 以「英文单词 + 紧邻标点」为不可拆分 token，只有单 token 本身超宽才退化为字符切分，行首自动丢弃前导空格。
+- **零硬截断**：`excerpt / sentence_analysis / vocab_context / review_cta` 在运营模式下均为 `mustStayWhole`；选摘阶段只挑估算 ≤16 行、能单页放下的段落；放不下就整块裁剪并重排，绝不出现半句结尾或 `09 / 13` 式页码错位。
+- **零回归**：`creator_mode` 缺省 `false`，精读卡工作室（单篇回顾 / 单篇全文 / 多篇专题）的字体、页眉页脚、主题色与 `review_cta` 全部不受影响。
 
 ## 🏗️ 架构
 

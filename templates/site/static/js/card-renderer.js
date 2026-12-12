@@ -186,23 +186,49 @@
     });
   }
 
+  // v2.9 · 按英文词边界折行：连续单词/数字+紧邻标点不可拆分，彻底消灭 "t / o" 劈词
+  function ellipsize(ctx, line, maxWidth) {
+    var chars = Array.from(String(line || ''));
+    while (chars.length && ctx.measureText(chars.join('') + '…').width > maxWidth) chars.pop();
+    return chars.join('').replace(/[\s,;:，；：、-]+$/u, '') + '…';
+  }
+
   function drawWrapped(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
-    var chars = Array.from(String(text || ''));
-    var line = '', lines = [];
-    chars.forEach(function (ch) {
-      if (ctx.measureText(line + ch).width > maxWidth && line) { lines.push(line); line = ch; }
-      else line += ch;
-    });
-    if (line) lines.push(line);
-    lines.slice(0, maxLines).forEach(function (value, i) {
-      var display = (i === maxLines - 1 && lines.length > maxLines && value.length > 1)
-        ? value.slice(0, -1) + '…' : value;
-      ctx.fillText(display, x, y + i * lineHeight);
-    });
-    return Math.min(lines.length, maxLines);
+    var measure = function (value) { return ctx.measureText(value).width; };
+    var lines = [];
+    if (LP.cardLayout && LP.cardLayout.wrapLines) {
+      lines = LP.cardLayout.wrapLines(text, measure, maxWidth);
+    } else {
+      // 极端兜底：Layout 未加载时按字符切分，仅保证不出错
+      var chars = Array.from(String(text || '')), line = '';
+      chars.forEach(function (ch) {
+        if (ctx.measureText(line + ch).width > maxWidth && line) { lines.push(line); line = ch; }
+        else line += ch;
+      });
+      if (line) lines.push(line);
+    }
+    var limit = maxLines > 0 ? Math.min(lines.length, maxLines) : lines.length;
+    for (var i = 0; i < limit; i++) {
+      var value = lines[i];
+      if (maxLines > 0 && i === maxLines - 1 && lines.length > maxLines) {
+        value = ellipsize(ctx, value, maxWidth);
+      }
+      ctx.fillText(value, x, y + i * lineHeight);
+    }
+    return limit;
+  }
+
+  function coverBadges(first) {
+    // 运营卡片优先中文领域/体裁胶囊，缺字段时才回退英文分类 ID
+    return [
+      first.category_label || first.primary_category,
+      first.content_type_label || first.content_type,
+      first.difficulty
+    ].filter(Boolean).slice(0, 3);
   }
 
   function drawCover(ctx, cardDoc, theme, logicalH) {
+    var creator = cardDoc.layout && cardDoc.layout.creator_mode === true;
     ctx.fillStyle = theme.bg;
     ctx.fillRect(0, 0, 540, logicalH);
     ctx.fillStyle = theme.accent;
@@ -210,10 +236,10 @@
 
     ctx.font = '600 12px "Inter", "Microsoft YaHei", sans-serif';
     ctx.fillStyle = theme.accent;
-    ctx.fillText('LEXIPRESS  ·  COVER STORY', 32, 34);
+    ctx.fillText(creator ? '今日外刊精读  ·  LEXIPRESS' : 'LEXIPRESS  ·  COVER STORY', 32, 34);
 
     var first = (cardDoc.articles || [])[0] || {};
-    var badges = [first.primary_category, first.content_type, first.difficulty].filter(Boolean).slice(0, 3);
+    var badges = coverBadges(first);
     var badgeX = 32;
     ctx.font = '600 10.5px "Inter", "Microsoft YaHei", sans-serif';
     badges.forEach(function (label) {
@@ -227,7 +253,8 @@
     });
 
     var boxY = 88;
-    var boxH = Math.max(120, Math.min(250, logicalH * 0.34));
+    var boxRatio = creator ? 0.40 : 0.34;
+    var boxH = Math.max(120, Math.min(creator ? 294 : 250, logicalH * boxRatio));
     ctx.save();
     roundRectPath(ctx, 32, boxY, 476, boxH, 12);
     ctx.clip();
@@ -256,20 +283,64 @@
     ctx.lineWidth = 0.8;
     ctx.stroke();
 
-    var titleY = boxY + boxH + 52;
-    ctx.fillStyle = theme.ink;
-    ctx.font = '700 31px Georgia, "Songti SC", "Microsoft YaHei", serif';
-    var titleLines = drawWrapped(ctx, cardDoc.title || '', 32, titleY, 476, 42, 3);
-    var subY = titleY + titleLines * 42 + 12;
-    var lead = cardDoc.subtitle || (first.overview && first.overview.summary_zh) || '';
-    if (lead && subY < logicalH - 74) {
-      ctx.fillStyle = theme.secondary;
-      ctx.font = '400 15px "Inter", "Microsoft YaHei", sans-serif';
-      drawWrapped(ctx, lead, 32, subY, 476, 25, 3);
+    var footerLineY = logicalH - 52;
+    var titleY = boxY + boxH + (creator ? 44 : 52);
+
+    if (creator) {
+      var zhTitle = String(cardDoc.cover_title_zh || '').trim();
+      var enTitle = String(cardDoc.title || '').trim();
+      var cursor = titleY;
+      var zhLines = 0, enLines = 0;
+      if (zhTitle) {
+        ctx.fillStyle = theme.ink;
+        ctx.font = '700 28px "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif';
+        zhLines = drawWrapped(ctx, zhTitle, 32, cursor, 476, 38, 2);
+        cursor += zhLines * 38 + 10;
+      }
+      if (enTitle) {
+        ctx.fillStyle = theme.secondary;
+        ctx.font = '400 17px "Newsreader", Georgia, "Noto Serif SC", serif';
+        enLines = drawWrapped(ctx, enTitle, 32, cursor, 476, 24, 2);
+        cursor += enLines * 24 + 12;
+      }
+      var lead = String(cardDoc.subtitle || (first.overview && first.overview.summary_zh) || '').trim();
+      if (lead && cursor + 26 <= footerLineY - 18) {
+        ctx.fillStyle = theme.muted;
+        ctx.font = '400 14.5px "PingFang SC", "Microsoft YaHei", sans-serif';
+        drawWrapped(ctx, lead, 32, cursor, 476, 23, Math.min(2, Math.floor((footerLineY - 18 - cursor) / 23) || 1));
+      }
+    } else {
+      ctx.fillStyle = theme.ink;
+      ctx.font = '700 31px Georgia, "Songti SC", "Microsoft YaHei", serif';
+      var titleLines = drawWrapped(ctx, cardDoc.title || '', 32, titleY, 476, 42, 3);
+      var subY = titleY + titleLines * 42 + 12;
+      var lead2 = cardDoc.subtitle || (first.overview && first.overview.summary_zh) || '';
+      if (lead2 && subY < logicalH - 74) {
+        ctx.fillStyle = theme.secondary;
+        ctx.font = '400 15px "Inter", "Microsoft YaHei", sans-serif';
+        drawWrapped(ctx, lead2, 32, subY, 476, 25, 3);
+      }
     }
 
     ctx.strokeStyle = theme.border;
-    ctx.beginPath(); ctx.moveTo(32, logicalH - 52); ctx.lineTo(508, logicalH - 52); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(32, footerLineY); ctx.lineTo(508, footerLineY); ctx.stroke();
+
+    if (creator) {
+      ctx.font = '500 11px "Inter", "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = theme.muted;
+      var metaLine = [first.source, first.published_at].filter(Boolean).join(' · ');
+      ctx.fillText(metaLine.slice(0, 46), 32, logicalH - 28);
+      var cta = '左滑看核心词汇与精读 →';
+      ctx.font = '600 11px "Inter", "Microsoft YaHei", sans-serif';
+      var ctaW = ctx.measureText(cta).width;
+      roundRectPath(ctx, 508 - ctaW - 22, logicalH - 44, ctaW + 22, 24, 12);
+      ctx.fillStyle = theme.soft;
+      ctx.fill();
+      ctx.fillStyle = theme.accent;
+      ctx.fillText(cta, 508 - ctaW - 11, logicalH - 28);
+      return;
+    }
+
     ctx.font = '500 11px "Inter", "Microsoft YaHei", sans-serif';
     ctx.fillStyle = theme.muted;
     var meta = [first.source, first.published_at, first.author].filter(Boolean).join(' · ');
@@ -305,16 +376,29 @@
     ctx.fillStyle = theme.accent;
     ctx.fillRect(0, 0, 540, 5);
 
-    // 2. 顶部页眉（单次清爽呈现，不再与 masthead 重复）
+    var creator = layout.document.layout && layout.document.layout.creator_mode === true;
+    var firstArticle = (layout.document.articles || [])[0] || {};
+
+    // 2. 顶部页眉（运营模式：中文刊头 + 真实总页数；预览/学习模式：保持原工程风）
     var modeLabel = layout.document.mode === 'fulltext' ? 'FULL-TEXT STUDY' : layout.document.mode === 'collection' ? 'THEMED COLLECTION' : 'READING RECAP';
     ctx.font = '600 11px "Inter", "Microsoft YaHei", sans-serif';
     ctx.fillStyle = theme.accent;
-    ctx.fillText('LEXIPRESS', 32, 30);
+    if (creator) {
+      var headZh = '今日外刊精读';
+      ctx.fillText(headZh, 32, 30);
+      var headZhW = ctx.measureText(headZh).width;
+      ctx.font = '400 11px "Inter", "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = theme.muted;
+      var headSource = String(firstArticle.source || '').trim();
+      ctx.fillText('  ·  ' + (headSource || modeLabel), 32 + headZhW, 30);
+    } else {
+      ctx.fillText('LEXIPRESS', 32, 30);
 
-    var brandW = ctx.measureText('LEXIPRESS').width;
-    ctx.font = '400 11px "Inter", "Microsoft YaHei", sans-serif';
-    ctx.fillStyle = theme.muted;
-    ctx.fillText('  ·  ' + modeLabel, 32 + brandW, 30);
+      var brandW = ctx.measureText('LEXIPRESS').width;
+      ctx.font = '400 11px "Inter", "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = theme.muted;
+      ctx.fillText('  ·  ' + modeLabel, 32 + brandW, 30);
+    }
 
     // 页码胶囊
     var pageText = String(page.index + 1).padStart(2, '0') + ' / ' + String(page.total).padStart(2, '0');
@@ -336,6 +420,11 @@
 
     // 3. 正文模块绘制
     var y = 58;
+    // 运营卡片：整页只有一个模块（摘录 / 复习互动卡）时纵向居中，避免半屏留白
+    var sole = page.items.length === 1 ? page.items[0] : null;
+    if (creator && sole && sole.height < logicalH - 150) {
+      y = Math.max(58, Math.round((logicalH - sole.height) / 2) + 8);
+    }
     page.items.forEach(function (block) {
       var boxed = !!block.boxed;
       var cardX = 32;
@@ -451,14 +540,28 @@
 
     ctx.font = '500 10.5px "Inter", "Microsoft YaHei", sans-serif';
     ctx.fillStyle = theme.muted;
-    var sources = layout.document.articles.map(function (a) { return a.source || a.title; }).join(' · ');
-    ctx.fillText(sources.slice(0, 56), 32, footerY + 8);
+    if (creator) {
+      var footLeft = [firstArticle.source, firstArticle.difficulty ? firstArticle.difficulty + ' 精读' : '']
+        .filter(Boolean)
+        .join(' · ');
+      ctx.fillText(footLeft.slice(0, 48), 32, footerY + 8);
 
-    ctx.font = '400 10px "Inter", sans-serif';
-    ctx.fillStyle = theme.muted;
-    var colophon = 'Curated with LexiPress';
-    var cw = ctx.measureText(colophon).width;
-    ctx.fillText(colophon, 508 - cw, footerY + 8);
+      var isLast = page.index >= page.total - 1;
+      var footRight = isLast ? '完 · 收藏反复磨耳朵' : '左滑继续阅读 →';
+      ctx.font = '600 10.5px "Inter", "Microsoft YaHei", sans-serif';
+      ctx.fillStyle = isLast ? theme.accent : theme.muted;
+      var frW = ctx.measureText(footRight).width;
+      ctx.fillText(footRight, 508 - frW, footerY + 8);
+    } else {
+      var sources = layout.document.articles.map(function (a) { return a.source || a.title; }).join(' · ');
+      ctx.fillText(sources.slice(0, 56), 32, footerY + 8);
+
+      ctx.font = '400 10px "Inter", sans-serif';
+      ctx.fillStyle = theme.muted;
+      var colophon = 'Curated with LexiPress';
+      var cw = ctx.measureText(colophon).width;
+      ctx.fillText(colophon, 508 - cw, footerY + 8);
+    }
 
     var qr = qrText(layout.document);
     if (qr) {

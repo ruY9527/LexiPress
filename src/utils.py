@@ -404,6 +404,140 @@ def is_stopword(word: str) -> bool:
     return word.lower() in _COMMON_WORDS
 
 
+def is_advanced_word(word: str) -> bool:
+    """是否为高价值 CEFR B2+ 词表词（用于卡片选词排序）。"""
+
+    return str(word or "").strip().lower() in _ADVANCED_WORDS
+
+
+# ---------------------------------------------------------------------------
+# 正文净化（v2.9）：Markdown 图片 / 裸 URL / 图片署名 一律不进导读、生词与卡片
+# ---------------------------------------------------------------------------
+
+_MD_IMAGE_LINE_RE = re.compile(r"^!\[[^\]]*\]\([^)]+\)$")
+_RAW_URL_LINE_RE = re.compile(r"^https?://\S+$")
+_CREDIT_PREFIX_RE = re.compile(r"^(Credit|Photo|Image|Illustration|Source|Caption)\s*[:：]", re.IGNORECASE)
+# 图片署名常见形如 `Mark Belan/Quanta Magazine`（人名 / 刊名），无句读、词数很少
+_CREDIT_BYLINE_RE = re.compile(
+    r"^[A-Z][A-Za-z.'’\-]*(?:\s+[A-Z][A-Za-z.'’\-]*){0,3}\s*/\s*[A-Z][A-Za-z.'’&]*(?:\s+[A-Z][A-Za-z.'’&]*){0,3}$"
+)
+_INLINE_MD_IMAGE_RE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
+_INLINE_MD_LINK_RE = re.compile(r"\[([^\]]*)\]\(\s*<?(?:[a-zA-Z][a-zA-Z0-9+.\-]*:)?//?[^)\s]*>?\)")
+_INLINE_MD_LINK_ANY_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
+_BARE_URL_RE = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
+_MD_LEFTOVER_RE = re.compile(r"!\[|\]\(|\)\s*$")
+
+# 技术噪音 / URL 片段词黑名单（绝不允许进入生词表或卡片）
+_VOCAB_NOISE_TERMS: frozenset[str] = frozenset(
+    """
+    http https www html htm webp jpeg jpg png svg gif pdf uploads content wp-content scaled
+    original ixlib utm cdn com org net gov edu amp nbsp json xml css js
+    """.split()
+)
+
+_SPLIT_MULTI_SPACE_RE = re.compile(r"[ \t\u00a0]{2,}")
+_PUNCT_END = "。！？!?."
+
+
+def is_image_or_noise_paragraph(text: str) -> bool:
+    """判断段落是否为「纯图片 / 纯 URL / 图片署名」等不可读噪音。
+
+    供 `RuleOnlyParser`、`SiteBuilder` 与 `creator_pack` 统一过滤，避免
+    `![](https://...wp-content/uploads/xxx.webp)` 这类采集残留混进导读与生词。
+    """
+
+    stripped = (text or "").strip()
+    if not stripped:
+        return True
+    if _MD_IMAGE_LINE_RE.match(stripped) or _RAW_URL_LINE_RE.match(stripped):
+        return True
+    # 纯 Markdown 图片行即便已损坏（缺右括号）也一律判为噪音
+    if stripped.startswith("![") and "http" in stripped.lower():
+        return True
+    if _CREDIT_PREFIX_RE.match(stripped) and count_words(stripped) < 18:
+        return True
+    if _CREDIT_BYLINE_RE.match(stripped) and count_words(stripped) <= 6:
+        return True
+    return False
+
+
+def sanitize_prose_text(text: str) -> str:
+    """净化展示型文本：去行内 Markdown 图片、链接还原为锚文本、去裸 URL。"""
+
+    raw = str(text or "")
+    if not raw:
+        return ""
+    raw = _INLINE_MD_IMAGE_RE.sub(" ", raw)
+    raw = _INLINE_MD_LINK_RE.sub(r"\1", raw)
+    raw = _INLINE_MD_LINK_ANY_RE.sub(r"\1", raw)
+    raw = _BARE_URL_RE.sub(" ", raw)
+    raw = _MD_LEFTOVER_RE.sub(" ", raw)
+    raw = raw.replace("**", "").replace("__", "")
+    raw = _SPLIT_MULTI_SPACE_RE.sub(" ", raw)
+    raw = re.sub(r"\s*\n\s*", " ", raw)
+    return raw.strip(" \t\u00a0·-—")
+
+
+# 连字符复合词里允许出现的 2 字母自然功能词/常见缩写（其余 2 字母片段多为 URL 残片）
+_HYPHEN_SHORT_PARTS: frozenset[str] = frozenset(
+    "ai of to in on at by up or an as be do go if is it my no so we us me he id ex".split()
+)
+
+
+def is_valid_study_vocab(term: str) -> bool:
+    """只放行自然英语学习词汇/短语，拦掉 URL 片段、文件扩展名与技术串。"""
+
+    raw = str(term or "").strip()
+    if not raw or len(raw) > 40:
+        return False
+    low = raw.lower()
+    if low.startswith("wp-"):
+        return False
+    for noise in _VOCAB_NOISE_TERMS:
+        if low == noise:
+            return False
+    words = [w for w in re.split(r"\s+", raw) if w]
+    if not words or len(words) > 3:
+        return False
+    for word in words:
+        if not re.fullmatch(r"[A-Za-z][A-Za-z'’\-]*", word):
+            return False
+        parts = [p for p in re.split(r"[-'’]", word) if p]
+        if not parts or len(parts) > 4:
+            return False
+        if len("".join(parts)) < 4:
+            return False
+        for part in parts:
+            if len(part) > 22:
+                return False
+            if len(part) < 2:
+                return False
+            if len(part) == 2 and part.lower() not in _HYPHEN_SHORT_PARTS:
+                return False
+            if part.lower() in _VOCAB_NOISE_TERMS:
+                return False
+    if len(words) == 1 and len(words[0]) < 4:
+        return False
+    return True
+
+
+def first_sentence_zh(text: str) -> str:
+    """取中文文本首句（不含句末标点），用于导读钩子与卡片主标题。"""
+
+    cleaned = sanitize_prose_text(text)
+    if not cleaned:
+        return ""
+    match = re.match(r"(.+?)([。！？!?]|$)", cleaned)
+    sentence = (match.group(1) if match else cleaned).strip()
+    return sentence.rstrip("，、；：,;: ")
+
+
+def has_cjk(text: str) -> bool:
+    """文本中是否含中文（用于判断导读是否真的被本地化）。"""
+
+    return bool(re.search(r"[\u4e00-\u9fff]", str(text or "")))
+
+
 def advanced_candidates(text: str, limit: int = 40) -> list[str]:
     """从文本中挑出高阶词候选（按出现顺序去重）。"""
 

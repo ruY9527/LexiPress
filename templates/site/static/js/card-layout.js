@@ -102,13 +102,16 @@
     doc = LP.learningCore.safeCardDocument(JSON.parse(JSON.stringify(doc)));
     doc.renderer_version = 'canvas-v1';
     doc.layout = Object.assign(
-      { logical_width: 540, export_width: 1080, font_size: 'm', language: 'bilingual', page_height: 3072, cover_slide: false },
+      { logical_width: 540, export_width: 1080, font_size: 'm', language: 'bilingual', page_height: 3072, cover_slide: false, creator_mode: false },
       doc.layout || {}
     );
     if ([720, 1080].indexOf(Number(doc.layout.export_width)) < 0) throw new Error('invalid export width');
     // 旧草稿的 3072 / 6000 与新增社媒画幅都合法，历史数据零迁移。
     if (ALLOWED_HEIGHTS.indexOf(Number(doc.layout.page_height)) < 0) throw new Error('invalid page height');
     doc.layout.cover_slide = !!doc.layout.cover_slide;
+    // v2.9：运营卡片专属排版必须显式开启，缺省 false 以 100% 保留精读卡工作室原样式
+    doc.layout.creator_mode = doc.layout.creator_mode === true;
+    doc.cover_title_zh = typeof doc.cover_title_zh === 'string' ? doc.cover_title_zh : '';
     if (doc.metadata && typeof doc.metadata === 'object') {
       doc.metadata.cover_src = String(doc.metadata.cover_src || '');
     }
@@ -119,6 +122,52 @@
       b.display = b.display || {};
     });
     return doc;
+  }
+
+  // v2.9 兜底清洗：即便有人手动导入旧脏草稿，也绝不让 URL / Markdown 图片画上卡片
+  function cleanDisplayText(value) {
+    var text = String(value == null ? '' : value);
+    if (!text) return '';
+    text = text.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ');
+    text = text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1');
+    text = text.replace(/(?:https?:\/\/|www\.)\S+/gi, ' ');
+    text = text.replace(/!\[|\]\(/g, ' ');
+    text = text.replace(/[ \t]{2,}/g, ' ');
+    text = text.replace(/\s*\n\s*/g, ' ');
+    return text.trim();
+  }
+
+  // v2.9 · 按英文词边界折行的纯函数（canvas 与单测共用）。
+  // 连续 ASCII 单词/数字 + 紧邻标点视为不可拆分 token；CJK 与空格按字符独立，
+  // 仅当单个 token 本身宽于整行时才退化为字符切分，彻底消灭 "to" 被劈成 t / o 的事故。
+  function wrapLines(text, measure, maxWidth) {
+    var lines = [], line = '', width = 0;
+    var limit = Math.max(1, Number(maxWidth) || 1);
+    function push() {
+      if (line) lines.push(line.replace(/\s+$/u, ''));
+      line = '';
+      width = 0;
+    }
+    tokens(text).forEach(function (tok) {
+      var w = Number(measure(tok)) || 0;
+      if (/^\s+$/u.test(tok)) {
+        if (!line) return;                 // 行首丢弃前导空格
+        if (width + w > limit) { push(); return; }
+        line += tok; width += w; return;
+      }
+      if (width + w > limit && line) push();
+      if (w > limit) {                     // 超长复合词才退化为字符切分
+        Array.from(tok).forEach(function (g) {
+          var gw = measure(g);
+          if (width + gw > limit && line) push();
+          line += g; width += gw;
+        });
+        return;
+      }
+      line += tok; width += w;
+    });
+    push();
+    return lines;
   }
 
   function para(text, style, runs, gapAfter) {
@@ -153,18 +202,20 @@
     var s = block.snapshot || {}, p = [], lang = doc.layout.language;
     switch (block.type) {
       case 'masthead':
-        p.push(para(doc.title, 'title', null, doc.subtitle ? 6 : 2));
-        if (doc.subtitle) p.push(para(doc.subtitle, 'subtitle', null, 2));
+        p.push(para(cleanDisplayText(doc.title), 'title', null, doc.subtitle ? 6 : 2));
+        if (doc.subtitle) p.push(para(cleanDisplayText(doc.subtitle), 'subtitle', null, 2));
         break;
       case 'article_header':
-        p.push(para(s.title || doc.title, 'heading', null, 4));
+        p.push(para(cleanDisplayText(s.title || doc.title), 'heading', null, 4));
         var metaLine = [s.source, s.author, s.published_at, s.difficulty].filter(Boolean).join(' · ');
         if (metaLine) p.push(para(metaLine, 'meta', null, 0));
         break;
       case 'overview':
         p.push(para('导读 · OVERVIEW', 'label', null, 6));
-        if (s.summary_zh) p.push(para(s.summary_zh, 'body', null, (s.takeaways && s.takeaways.length) ? 8 : 0));
-        (s.takeaways || []).forEach(function (t, idx, arr) {
+        var summary = cleanDisplayText(s.summary_zh);
+        var takeaways = (s.takeaways || []).map(cleanDisplayText).filter(Boolean);
+        if (summary) p.push(para(summary, 'body', null, takeaways.length ? 8 : 0));
+        takeaways.forEach(function (t, idx, arr) {
           p.push(para('• ' + t, 'bullet', null, idx < arr.length - 1 ? 4 : 0));
         });
         break;
@@ -172,6 +223,8 @@
         var rawEn = String(s.en || s.text || '').trim();
         // 过滤 trafilatura 遗留的纯 Markdown 图片行 ![alt](url)，避免丑陋 URL 进入精读卡片
         if (/^!\[[^\]]*\]\([^)]+\)$/.test(rawEn)) break;
+        rawEn = cleanDisplayText(rawEn);
+        if (!rawEn) break;
         var excerptLabel = s.provenance === 'personal_paraphrase'
           ? '个人改写 · PARAPHRASE'
           : s.auto_fulltext
@@ -189,22 +242,23 @@
             { text: chars.slice(b).join('') }
           ];
         }
-        var rawZh = String(s.zh || '').trim();
+        var rawZh = cleanDisplayText(s.zh);
         var hasAnyZh = (doc.blocks || []).some(function (blk) {
-          return blk && blk.enabled !== false && blk.type === 'excerpt' && String((blk.snapshot || {}).zh || '').trim();
+          return blk && blk.enabled !== false && blk.type === 'excerpt' && cleanDisplayText((blk.snapshot || {}).zh);
         });
         var zhText = rawZh || (hasAnyZh ? '本段暂无译文' : '');
         p.push(para(rawEn, 'quote', runs, lang === 'bilingual' && rawEn && zhText ? 8 : 0));
         if (lang === 'bilingual' && rawEn && zhText) p.push(para(zhText, 'translation', null, 0));
         break;
       case 'vocab_context':
-        p.push(para(s.lemma || s.term || '', 'vocab', null, 4));
-        var meaningLine = [s.pos, block.display.show_phonetic === false ? '' : s.phonetic, s.meaning_zh].filter(Boolean).join(' · ');
+        p.push(para(cleanDisplayText(s.lemma || s.term || ''), 'vocab', null, 4));
+        var meaningLine = [cleanDisplayText(s.pos), block.display.show_phonetic === false ? '' : s.phonetic, cleanDisplayText(s.meaning_zh)].filter(Boolean).join(' · ');
         if (meaningLine) p.push(para(meaningLine, 'meaning', null, 8));
-        if (block.display.show_context !== false && s.context_en) {
+        var contextEn = cleanDisplayText(s.context_en);
+        if (block.display.show_context !== false && contextEn) {
           var vr = null;
           if (s.target_span && s.source_anchor) {
-            var vc = Array.from(s.context_en),
+            var vc = Array.from(contextEn),
               va = Math.max(0, s.target_span.start - s.source_anchor.start),
               vb = Math.max(va, s.target_span.end - s.source_anchor.start);
             vr = [
@@ -213,34 +267,47 @@
               { text: vc.slice(vb).join('') }
             ];
           } else {
-            vr = autoHighlightRuns(s.context_en, s.lemma || s.term, s.surface);
+            vr = autoHighlightRuns(contextEn, s.lemma || s.term, s.surface);
           }
-          p.push(para(s.context_en, 'quote', vr, 6));
+          p.push(para(contextEn, 'quote', vr, 6));
         }
-        if (s.note) p.push(para(s.note, 'note', null, 6));
-        p.push(para(s.anchor_status === 'unanchored' ? '旧例句，位置待确认' : (s.article_title || s.article_id || '来源待确认'), 'meta', null, 0));
+        if (s.note) p.push(para(cleanDisplayText(s.note), 'note', null, 6));
+        // 运营卡片隐藏每条词下重复的长文章标题，信息密度更高（一页可排 3~4 词）
+        if (block.display.show_source !== false) {
+          p.push(para(s.anchor_status === 'unanchored' ? '旧例句，位置待确认' : (cleanDisplayText(s.article_title) || s.article_id || '来源待确认'), 'meta', null, 0));
+        }
         break;
       case 'sentence_analysis':
         p.push(para('句法拆解 · SYNTAX', 'label', null, 6));
-        p.push(para(s.en || '', 'quote', null, 8));
-        if (s.structure) p.push(para(s.structure, 'note', null, lang === 'bilingual' && s.zh ? 6 : 0));
-        if (lang === 'bilingual' && s.zh) p.push(para(s.zh, 'translation', null, 0));
+        p.push(para(cleanDisplayText(s.en), 'quote', null, 8));
+        if (s.structure) p.push(para(cleanDisplayText(s.structure), 'note', null, lang === 'bilingual' && s.zh ? 6 : 0));
+        if (lang === 'bilingual' && s.zh) p.push(para(cleanDisplayText(s.zh), 'translation', null, 0));
+        break;
+      case 'review_cta':
+        p.push(para('自测 · SELF CHECK', 'label', null, 6));
+        if (s.title) p.push(para(cleanDisplayText(s.title), 'heading', null, 8));
+        var ctaWords = (s.words || []).map(cleanDisplayText).filter(Boolean);
+        ctaWords.forEach(function (w, idx, arr) {
+          p.push(para('• ' + w, 'bullet', null, idx < arr.length - 1 ? 4 : 0));
+        });
+        if (s.prompt) p.push(para(cleanDisplayText(s.prompt), 'note', null, ctaWords.length ? 6 : 0));
+        if (s.footer_tip) p.push(para(cleanDisplayText(s.footer_tip), 'meta', null, 0));
         break;
       case 'tutor_answer':
         p.push(para('精读解释 · ' + (s.kind || 'ANALYSIS'), 'label', null, 6));
-        p.push(para(s.text || '', 'body', null, (s.evidence && s.evidence.length) ? 8 : 0));
+        p.push(para(cleanDisplayText(s.text), 'body', null, (s.evidence && s.evidence.length) ? 8 : 0));
         (s.evidence || []).forEach(function (e, idx, arr) {
-          p.push(para('出处：' + e.quote, 'quote', null, idx < arr.length - 1 ? 4 : 0));
+          p.push(para('出处：' + cleanDisplayText(e.quote), 'quote', null, idx < arr.length - 1 ? 4 : 0));
         });
         break;
       case 'reflection':
         if (doc.privacy.include_reflection) {
           p.push(para('个人心得 · REFLECTION', 'label', null, 6));
-          p.push(para(s.text || '', 'body', null, 0));
+          p.push(para(cleanDisplayText(s.text), 'body', null, 0));
         }
         break;
       case 'source_footer':
-        p.push(para('来源 · ' + (s.source || ''), 'label', null, 4));
+        p.push(para('来源 · ' + cleanDisplayText(s.source || ''), 'label', null, 4));
         p.push(para(s.original_url || '来源待确认', 'meta', null, 0));
         break;
       default:
@@ -250,7 +317,7 @@
   }
 
   function isCardContainer(type) {
-    return ['overview', 'excerpt', 'vocab_context', 'sentence_analysis', 'tutor_answer', 'reflection'].indexOf(type) >= 0;
+    return ['overview', 'excerpt', 'vocab_context', 'sentence_analysis', 'review_cta', 'tutor_answer', 'reflection'].indexOf(type) >= 0;
   }
 
   function buildRenderBlocks(document) {
@@ -429,6 +496,7 @@
   function paginate(measured, doc) {
     var scale = Number(doc.layout.export_width) / WIDTH;
     var pageLogical = Number(doc.layout.page_height) / scale;
+    var creatorMode = doc.layout.creator_mode === true;
     var headerTop = 58;
     var reservedBottom = doc.qr && doc.qr.enabled ? 128 : 68;
     var budget = pageLogical - headerTop - reservedBottom;
@@ -448,6 +516,9 @@
         throw new Error('单行高度超过页面预算，请减小字号');
       }
 
+      // 尾页复习互动卡独占一页：绝不与正文续页挤在一起
+      if (block.type === 'review_cta' && current.length) newPage();
+
       // 防孤儿切分：若整块本身能放进一页，但当前页只够放不足 3 行，则整块顺延下一页
       if (current.length && block.height <= budget && (used + block.height > budget)) {
         var availHere = budget - used - padTotal;
@@ -457,7 +528,10 @@
           accH += block.lines[k].height;
           fitLines++;
         }
-        if (fitLines < 3 || (block.type === 'vocab_context' && fitLines < block.lines.length)) {
+        // 生词卡 / 长难句卡一旦被腰斩就会留下「半句话」；运营卡片还要求段落摘录整段收尾
+        var mustStayWhole = ['vocab_context', 'sentence_analysis', 'review_cta'].indexOf(block.type) >= 0;
+        if (creatorMode && block.type === 'excerpt') mustStayWhole = true;
+        if (fitLines < 3 || (mustStayWhole && fitLines < block.lines.length)) {
           newPage();
         }
       }
@@ -510,6 +584,25 @@
     });
   }
 
+  // v2.9 · 页数预算裁剪：按优先级返回下一个应整块移除的块下标（-1 表示无可裁剪）
+  var TRIM_ORDER = ['excerpt', 'sentence_analysis', 'vocab_context'];
+
+  function nextTrimIndex(blocks, order) {
+    var list = blocks || [];
+    var plan = order || TRIM_ORDER;
+    for (var o = 0; o < plan.length; o++) {
+      var type = plan[o];
+      var count = list.filter(function (b) { return b && b.enabled !== false && b.type === type; }).length;
+      if (type === 'vocab_context' && count <= 1) continue; // 至少保留一个核心词
+      for (var i = list.length - 1; i >= 0; i--) {
+        var b = list[i];
+        if (!b || b.enabled === false || b.type !== type) continue;
+        return i;
+      }
+    }
+    return -1;
+  }
+
   function layoutDocument(document, ctx) {
     var model = buildRenderBlocks(document);
     var measured = measureBlocks(model, ctx);
@@ -541,6 +634,10 @@
   LP.cardLayout = {
     graphemes: graphemes,
     tokens: tokens,
+    wrapLines: wrapLines,
+    cleanDisplayText: cleanDisplayText,
+    nextTrimIndex: nextTrimIndex,
+    trimOrder: TRIM_ORDER,
     normalizeCardDocument: normalize,
     buildRenderBlocks: buildRenderBlocks,
     measureBlocks: measureBlocks,
