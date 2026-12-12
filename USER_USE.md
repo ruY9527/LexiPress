@@ -915,7 +915,7 @@ pwsh -File scripts/register_task.ps1 -Action uninstall
 - `/archive/`：按月时间轴倒序，每段显示该月篇数、总词数、难度分布，顶部有年月锚点跳转；已读文章标点。
 - `/topics/`：标签大小写归一聚合出的专题总览；点进 `/topics/<slug>/` 看单专题文章。
 - `/feed.xml`：标准 RSS 2.0，最多 30 条；配置了 `site.public_origin` 时输出绝对链接，否则用站内相对地址。
-- 首页「加载更多」：每次按 `site.articles_per_page` 展开一页；筛选按钮对还没展开的卡片同样生效（不会出现「筛完一片空白」）。
+- 首页「真页码分页」（v2.8）：首屏只渲染第 1 页（默认 12 篇）；翻页、筛选、排序或切换每页条数时才惰性拉取一次 `articles-catalog.json` 并在内存缓存，无筛选访问第 1 页**不产生额外请求**。页码/筛选/排序同步到 URL（如 `?page=2&category=ai-tech&sort=score`），浏览器前进/后退可精准恢复。
 
 顶栏导航固定为 `Issues · Archive · Topics · Cards · About`。
 

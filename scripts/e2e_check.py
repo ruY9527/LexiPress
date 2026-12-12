@@ -104,6 +104,13 @@ def main() -> int:
         console_msgs: list[str] = []
         collect_console(page, console_msgs)
 
+        # v2.8：记录 articles-catalog.json 的拉取次数（首屏零请求 / 惰性缓存断言）
+        catalog_requests: list[str] = []
+        page.on(
+            "request",
+            lambda req: catalog_requests.append(req.url) if "articles-catalog.json" in req.url else None,
+        )
+
         failed_requests: list[str] = []
         page.on("requestfailed", lambda req: failed_requests.append(f"{req.url} :: {req.failure}"))
         page.on(
@@ -128,9 +135,109 @@ def main() -> int:
         rep.add("Hero 封面（图片或艺术封面兜底）", has_art_cover or has_img_cover, f"art={has_art_cover} img={has_img_cover}")
         rep.add("Bento 卡片", page.locator(".card[data-article-id]").count() >= 2)
         rep.add("筛选胶囊", page.locator(".pill[data-filter]").count() >= 6)
+        rep.add("排序胶囊组", page.locator('.pill[data-filter="sort"]').count() == 3)
 
         if args.shots:
             page.screenshot(path=str(SHOT_DIR / "01-home-paper.png"), full_page=True)
+
+        # ---------------- v2.8 · 首屏零请求 / 真页码分页 / URL 状态恢复 ----------------
+        print("\n▸ v2.8 首页真分页")
+        catalog_requests.clear()
+        page.goto(site + "/", wait_until="networkidle")
+        page.wait_for_timeout(300)
+
+        grid = page.locator('[data-role="grid"]')
+        page_size = int(grid.get_attribute("data-page-size") or "12")
+        total_pages = int(grid.get_attribute("data-total-pages") or "1")
+        total_articles = int(grid.get_attribute("data-total-articles") or "0")
+        first_cards = page.locator(".card[data-article-id]").count()
+
+        rep.add("首屏无筛选不请求目录索引", not catalog_requests, f"{len(catalog_requests)} 次")
+        rep.add("分页条渲染", page.locator('[data-role="pagination"]').count() == 1)
+        rep.add("首屏卡片数不超过每页条数", 0 < first_cards <= page_size, f"{first_cards}/{page_size}")
+        rep.add(
+            "分页状态文案",
+            "共" in page.locator('[data-role="page-status"]').inner_text()
+            and str(total_articles) in page.locator('[data-role="page-status"]').inner_text(),
+            page.locator('[data-role="page-status"]').inner_text(),
+        )
+
+        if total_pages > 1:
+            page.click('[data-action="page-goto"][data-page="2"]')
+            page.wait_for_timeout(700)
+            rep.add("点击第 2 页写入 URL", "page=2" in page.url, page.url)
+            rep.add("翻页惰性拉取目录一次", len(catalog_requests) == 1, f"{len(catalog_requests)} 次")
+            rep.add("第 2 页 Hero 自动收起", page.locator('[data-role="hero"].is-hidden').count() == 1)
+            rep.add(
+                "第 2 页页码高亮",
+                page.locator(".pagination__page.is-active").inner_text().strip() == "2",
+            )
+            rep.add(
+                "第 2 页仍只渲染一页卡片",
+                0 < page.locator(".card[data-article-id]").count() <= page_size,
+                str(page.locator(".card[data-article-id]").count()),
+            )
+
+            page.go_back()
+            page.wait_for_timeout(700)
+            rep.add("浏览器后退恢复第 1 页", "page=" not in page.url, page.url)
+            rep.add("后退后 Hero 回归", page.locator('[data-role="hero"]:not(.is-hidden)').count() == 1)
+            rep.add("后退复用内存缓存不重复请求", len(catalog_requests) == 1, f"{len(catalog_requests)} 次")
+
+            # 跨页筛选：第 2 页点筛选胶囊 → 回到第 1 页且结果全部匹配
+            target_level = page.locator(".card[data-article-id]").first.get_attribute("data-level")
+            page.click('[data-action="page-goto"][data-page="2"]')
+            page.wait_for_timeout(500)
+            page.click(f'.pill[data-filter="level"][data-value="{target_level}"]')
+            page.wait_for_timeout(650)
+            levels = page.locator(".card[data-article-id]").evaluate_all(
+                "els => els.map(e => e.getAttribute('data-level'))"
+            )
+            rep.add(
+                "跨页筛选回到第 1 页并保留参数",
+                "page=" not in page.url and f"level={target_level}" in page.url,
+                page.url,
+            )
+            rep.add(
+                "跨页筛选结果全部匹配",
+                bool(levels) and set(levels) == {target_level},
+                f"{target_level}: {levels[:4]}",
+            )
+            rep.add("筛选后 Hero 保持收起", page.locator('[data-role="hero"].is-hidden').count() == 1)
+
+            # 排序胶囊：编辑高分 / 短篇快读
+            page.click('.pill[data-filter="sort"][data-value="score"]')
+            page.wait_for_timeout(600)
+            rep.add("排序胶囊写入 URL", "sort=score" in page.url, page.url)
+            scores = page.locator(".card[data-article-id]").evaluate_all(
+                "els => els.map(e => e.querySelector('.card__bottom .badge-level') ? 1 : 0)"
+            )
+            rep.add("排序后卡片结构完整", bool(scores) and all(scores), str(len(scores)))
+
+            # 每页条数切换
+            page.click('[data-action="page-size"][data-size="24"]')
+            page.wait_for_timeout(650)
+            rep.add("切换每页 24 篇生效", "size=24" in page.url, page.url)
+            rep.add(
+                "每页 24 篇时卡片不超过 24",
+                0 < page.locator(".card[data-article-id]").count() <= 24,
+                str(page.locator(".card[data-article-id]").count()),
+            )
+
+            page.click('[data-action="reset-filters"]')
+            page.wait_for_timeout(650)
+            rep.add("重置筛选回到干净 URL", page.url.rstrip("/").endswith("/LexiPress"), page.url)
+            rep.add("重置后 Hero 回归", page.locator('[data-role="hero"]:not(.is-hidden)').count() == 1)
+        else:
+            rep.add("单页时隐藏页码按钮区", page.locator('[data-role="page-controls"]').is_hidden())
+            page.click('.pill[data-filter="sort"][data-value="score"]')
+            page.wait_for_timeout(650)
+            rep.add("排序触发目录惰性拉取", len(catalog_requests) == 1, f"{len(catalog_requests)} 次")
+            rep.add("排序后 Hero 收起", page.locator('[data-role="hero"].is-hidden').count() == 1)
+            page.click('[data-action="reset-filters"]')
+            page.wait_for_timeout(500)
+
+        page.goto(site + "/", wait_until="networkidle")
 
         # 主题循环
         themes = []
@@ -159,36 +266,36 @@ def main() -> int:
         page.wait_for_timeout(260)
         rep.add("Esc 关闭搜索", page.locator(".palette.is-open").count() == 0)
 
-        # 筛选
+        # 筛选（v2.8：筛选结果是重新渲染的当前页卡片，基准改为默认首屏卡片数）
+        default_cards = page.locator(".card[data-article-id]").count()
         page.click('.pill[data-filter="level"][data-value="C1"]')
-        page.wait_for_timeout(320)
+        page.wait_for_timeout(600)
         visible = page.locator(".card[data-article-id]:not(.is-hidden)").count()
-        total = page.locator(".card[data-article-id]").count()
-        rep.add("难度筛选生效", visible <= total, f"{visible}/{total} 可见")
+        rep.add("难度筛选生效", 0 < visible <= default_cards, f"{visible}/{default_cards} 可见")
         page.click('.pill[data-filter="level"][data-value="all"]')
-        page.wait_for_timeout(260)
+        page.wait_for_timeout(600)
         rep.add(
             "重置筛选恢复全部",
-            page.locator(".card[data-article-id]:not(.is-hidden)").count() == total,
+            page.locator(".card[data-article-id]:not(.is-hidden)").count() == default_cards,
         )
 
         # 空态与重置按钮：筛一个必无结果的组合
         page.click('.pill[data-filter="level"][data-value="C2"]')
         page.click('.pill[data-filter="state"][data-value="read"]')
-        page.wait_for_timeout(300)
+        page.wait_for_timeout(600)
         empty_visible = page.locator('[data-role="empty-state"]').is_visible()
         rep.add("空筛选结果展示空态", empty_visible)
         if empty_visible:
             page.click('[data-action="reset-filters"]')
-            page.wait_for_timeout(300)
+            page.wait_for_timeout(600)
             rep.add(
                 "空态重置按钮可用",
-                page.locator(".card[data-article-id]:not(.is-hidden)").count() == total,
+                page.locator(".card[data-article-id]:not(.is-hidden)").count() == default_cards,
             )
         else:
             page.click('.pill[data-filter="level"][data-value="all"]')
             page.click('.pill[data-filter="state"][data-value="all"]')
-            page.wait_for_timeout(200)
+            page.wait_for_timeout(400)
 
         # 生词本抽屉空态
         page.click('[data-action="open-drawer"]')
@@ -222,11 +329,29 @@ def main() -> int:
                     note_ids.add(parsed_file.stem)
             except (OSError, json.JSONDecodeError):
                 continue
+        # v2.8：首屏只渲染第 1 页，可见卡片未必含「主编按」。
+        # 用已发布目录（dist/articles-catalog.json）收窄候选，再退化为按 id 直连，避免 404。
+        catalog_file = ROOT / "dist" / "articles-catalog.json"
+        if catalog_file.exists():
+            try:
+                published_ids = {
+                    str(item.get("id"))
+                    for item in json.loads(catalog_file.read_text(encoding="utf-8")).get("items", [])
+                    if item.get("id")
+                }
+                if published_ids:
+                    note_ids = {i for i in note_ids if i in published_ids}
+            except (OSError, json.JSONDecodeError):
+                pass
         first_link = ""
-        for href in page.locator('.card__title a').evaluate_all("els => els.map(e => e.getAttribute('href') || '')"):
+        for href in page.locator('.hero__title a, .card__title a').evaluate_all(
+            "els => els.map(e => e.getAttribute('href') || '')"
+        ):
             if note_ids and any(article_id in href for article_id in note_ids):
                 first_link = href
                 break
+        if not first_link and note_ids:
+            first_link = "/LexiPress/articles/" + sorted(note_ids)[0] + "/"
         if not first_link:
             first_link = page.locator('.card__title a').first.get_attribute("href")
         if first_link.startswith("/"):

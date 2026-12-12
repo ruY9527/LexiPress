@@ -645,6 +645,42 @@ input {
   display: none;
 }
 
+/* v2.8 · 移动端筛选栏防膨胀：每组独占一行并横向顺滑滚动，
+   避免外刊源 / 分类增多后把正文挤出屏幕。 */
+@media (max-width: 640px) {
+  .filter-bar {
+    gap: var(--space-2);
+    padding: var(--space-4) 0 var(--space-3);
+    align-items: flex-start;
+  }
+
+  .filter-group {
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .filter-group::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-group__label {
+    flex: 0 0 auto;
+  }
+
+  .pill {
+    flex: 0 0 auto;
+  }
+
+  .filter-meta {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
 /* --------------------------------------------------------------------------
    Bento 网格
    -------------------------------------------------------------------------- */
@@ -661,6 +697,15 @@ input {
   }
 
   .grid[data-visible-count="1"] {
+    grid-template-columns: minmax(0, 680px);
+  }
+
+  /* v2.8：页码切换后由 JS 显式标记列数，避免 data-visible-count 语义漂移 */
+  .grid.grid--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid.grid--single {
     grid-template-columns: minmax(0, 680px);
   }
 }
@@ -2837,11 +2882,147 @@ input {
 .topic-card__rep { font: 0.82rem/1.6 var(--font-sans); color: var(--text-secondary); margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .topic-card__meta { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: var(--space-2); font: 0.7rem/1 var(--font-mono); color: var(--text-muted); }
 
-/* ---- 首页渐进加载 ---- */
-.card.is-deferred { display: none !important; }
-.load-more { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding: var(--space-6) 0 var(--space-8); }
-.load-more .btn-ghost { min-width: 220px; }
-.load-more__hint { font: 0.72rem/1.5 var(--font-mono); color: var(--text-muted); letter-spacing: 0.05em; }
+/* ---- v2.8 · 真页码分页条（Editorial Luxury 三主题统一） ---- */
+.pagination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-7);
+  padding: var(--space-6) 0 var(--space-7);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pagination__pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.pagination__pages[hidden] { display: none; }
+
+.pagination__numbers {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination__page,
+.pagination__arrow {
+  min-width: 38px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial),
+    background-color var(--dur-fast) var(--ease-editorial);
+}
+
+.pagination__page:hover,
+.pagination__arrow:hover:not(:disabled) {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.pagination__page.is-active {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--bg-page);
+  font-weight: 600;
+}
+
+.pagination__arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.pagination__gap {
+  min-width: 22px;
+  text-align: center;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  user-select: none;
+}
+
+.pagination__meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  color: var(--text-muted);
+}
+
+.pagination__status {
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pagination__size {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination__size-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pagination__size-btn {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.pagination__size-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+
+.pagination__size-btn.is-active {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pagination__link {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 1px;
+  transition: color var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast) var(--ease-editorial);
+}
+
+.pagination__link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .pagination { gap: var(--space-3); padding: var(--space-5) 0 var(--space-6); }
+  .pagination__page,
+  .pagination__arrow { min-width: 32px; height: 32px; padding: 0 8px; font-size: 0.7rem; }
+  .pagination__numbers { gap: 3px; }
+  .pagination__meta { flex-direction: column; gap: var(--space-2); }
+}
 
 /* ---- 离线状态条 ---- */
 .offline-bar {

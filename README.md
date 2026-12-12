@@ -16,6 +16,7 @@
 | **LLM 精读解析** | 两阶段结构化调用：分批带 `index` 翻译（防相对序号覆盖 + 跳过图片行 + 漏翻自动拆批补翻）+ 全篇导读/生词/长难句，Pydantic 强校验重试 |
 | **零 Key 省心翻译回退** | 未配置 `LLM_API_KEY` 时自动降级 `RuleOnlyParser` + **免密多引擎翻译链**（`DeepL` → `Microsoft Edge/Bing NMT` → `Google Free`），零额外依赖即可补齐逐段译文 |
 | **高端杂志风前台** | Editorial Luxury 美学，三套护眼主题、Hero 头版 + 自适应 Bento 网格、阅读页全模式单段点击/点「译」切换中文、插图 `<figure>` 语义渲染 |
+| **首页真分页（v2.8）** | 首屏恒定只渲染 Hero + 第 1 页 12 张真实卡片；真页码分页条 + URL 状态记忆（`?page=2&category=…&sort=score`）+ 跨全站筛选与三种排序，翻页时才惰性拉取 24.5 KB 级 `articles-catalog.json`（无筛选首页**零额外请求**） |
 | **精读卡工作室** | 单篇回顾 / 单篇全文 / 多篇专题三种模式，三套卡片主题（晨纸 / 羊皮纸 / 深夜墨），双层 Sticky 工具栏，长文分页批量导出 PNG |
 | **本地可视化后台** | FastAPI + SSE 实时日志，仪表盘/候选池/分级熟词库/源管理/日志/发布中心/素材工厂七大页面 |
 | **原生桌面端（v2.7）** | 双击 `LexiPressDesktop.vbs` 零黑框秒开 WebView2 窗口；内置后台托管、端口复用、JS↔Python 桥、可选系统托盘，缺 `pywebview` 时自动回退 Edge `--app=` 独立窗口 |
@@ -199,7 +200,7 @@ v2.2 不改动 v1.0 / v2.0 / v2.1 的任何既有契约：`data/parsed/*.json`�
 | **PublishCenterUX** | `/publish` 按最近解析时间展示每篇 `parsed_at / 译文段数 / 生词数 / 长难句 / 语音 / 构建生效状态`，提供状态漏斗胶囊、排序、「全部待上线一键上线」与待构建提醒条。 |
 | **WorkbenchDirectPublish** | `/articles` 行内「🚀 上线 / 下线 / 预览博客 ↗」、预览抽屉底部上线入口与「批量上线」；`publish=False` 解析只写 `data/parsed/`，上线才写 `data/index.json`。 |
 | **ArticleTaxonomyEngine** | `src/taxonomy.py`（仅标准库）：10 大领域 + 6 大体裁 + 2~4 个规范化主题标签。采集期用 URL/RSS Meta 原生标签/标题摘要正文关键词/篇幅源先验零成本打标；LLM 解析期合法值覆盖、非法值回退；SQLite 幂等新增 `primary_category` / `content_type` 列与索引；`/articles` 支持领域/体裁筛选、微徽章、人工编辑与「🏷️ 补全分类」；前台首页/精读页/归档页/搜索索引全链路展示并支持中文领域与体裁搜索。 |
-| **ArchiveAndTopicHub** | 首页 Bento 网格按 `site.articles_per_page` 渐进加载（筛选对未展开卡片同样生效）；`/archive/` 按月时间轴 + 年月锚点跳转；`/topics/` 专题总览 + `/topics/<slug>/` 单专题页（标签大小写归一聚合）；`/feed.xml` 标准 RSS 2.0（≤30 条，配置 `public_origin` 时输出绝对链接）。顶栏整合 `Issues · Archive · Topics · Cards · About`。 |
+| **ArchiveAndTopicHub** | 首页 Bento 网格按 `site.articles_per_page`（默认 12）**真分页**（v2.8：首屏只渲染第 1 页，翻页/筛选惰性拉取 `articles-catalog.json`）；`/archive/` 按月时间轴 + 年月锚点跳转；`/topics/` 专题总览 + `/topics/<slug>/` 单专题页（标签大小写归一聚合）；`/feed.xml` 标准 RSS 2.0（≤30 条，配置 `public_origin` 时输出绝对链接）。顶栏整合 `Issues · Archive · Topics · Cards · About`。 |
 
 ### Track B · 移动端离线 PWA 与播客级神经语音
 
@@ -263,6 +264,26 @@ v2.7.0 按 [plan/18_2026-12-10_V2_7_Desktop_App_Spec.md](plan/18_2026-12-10_V2_7
 - **WebView2 数据持久化**：桌面窗口使用独立 profile 目录 `data/.webview2_profile/`（已加入 `.gitignore`），IndexedDB 学习库、暗色主题重启后不丢。
 - **零依赖兜底**：本机未装 `pywebview`（或显式 `--fallback-browser`）时自动用本机 `msedge.exe` / `chrome.exe` 以 `--app=<url> --window-size=1380,880` 独立窗口运行，并提示 `pip install pywebview`，**绝不崩溃**。
 - **构建纯净性不变**：`requirements-build.txt` 仍严格保持 `Jinja2 / pydantic / PyYAML / python-dotenv` 四包；`src/desktop.py` 顶层只导入标准库，`webview` / `pystray` / `uvicorn` 全部在函数内惰性导入。
+
+## v2.8.0 · 官网首页真分页与轻量目录索引（HybridPaginationEngine）
+
+v2.8.0 按 [plan/20_2026-12-11_V2_8_Homepage_Pagination_And_Catalog_Spec.md](plan/20_2026-12-11_V2_8_Homepage_Pagination_And_Catalog_Spec.md) 完成 4 个 Phase，把首页从「全量 DOM 塞进 HTML + 隐藏折叠」升级为**「首屏真静态 SSR（恒定 12 篇）+ 轻量全量目录 `articles-catalog.json` + 真页码分页 + URL 状态记忆 + 跨全站筛选排序」**。详细变更与实测数字见 [plan/21_2026-12-11_V2_8_Delivery_Report.md](plan/21_2026-12-11_V2_8_Delivery_Report.md)。
+
+| Phase | 用户可见能力 | 关键入口 |
+| :--- | :--- | :--- |
+| **1 · 构建期瘦身** | 首页 `index.html` 永远只有 1 个 Hero + 第 1 页 12 张真实卡片 DOM（24 篇时首页 **57.8 KB → 41.7 KB**，卡片节点 23 → 12）；新增 24.5 KB 级 `dist/articles-catalog.json` 作为翻页/筛选的唯一惰性数据源。 | `src/builder.py::_articles_catalog`、`config/settings.yaml::site.articles_per_page` |
+| **2 · 纯函数内核** | 筛选 / 排序 / 分页 / 页码省略号窗口 / URL 编解码全部抽成零依赖 UMD 模块，浏览器与 Node 共用同一份逻辑。 | `templates/site/static/js/catalog-pager.js` |
+| **3 · 真分页 UI** | `‹ 上一页 1 2 … 12 下一页 ›` 杂志风分页条 + 「第 1 / N 页 · 共 M 篇」状态 + `12 / 24 篇` 每页切换 + 按月归档入口；新增 **Sort 排序胶囊组**（最新刊期 / 编辑高分 / 短篇快读）。 | `templates/site/index.html`、`static/js/app.js::initHome`、`static/css/site.css` |
+| **4 · 测试与守卫** | 新增 `tests/frontend_catalog_pager.test.js`（25 项纯函数单测，含 1000 篇压测 0.2ms/轮）；`test_builder.py` 扩到首屏切片与目录契约；E2E 新增 21 项真分页 / URL 恢复 / 跨页筛选断言。 | `node tests/frontend_catalog_pager.test.js`、`python scripts/e2e_check.py --in-process` |
+
+### 分页引擎的四条红线
+
+- **首屏零额外请求**：无筛选访问第 1 页时**不发起** `articles-catalog.json` 请求（E2E 实测 0 次），完全复用 SSR DOM；只有翻页、筛选、排序或切换每页条数时才惰性拉取一次并缓存在内存 `catalog`，后退/前进复用缓存不重复请求。
+- **真分页而非隐藏折叠**：HTML 中不存在全量卡片，`is-deferred` / `.load-more` 机制已移除；`index.html` 的 `<article class="card">` 数量恒等于 `min(page_size, 剩余篇数)`。
+- **DOM 安全**：所有动态卡片由 `document.createElement` + `textContent` 组装（`renderCardNode`），**不使用** `innerHTML` 拼接，杜绝目录数据带来的 XSS。
+- **URL 即状态**：`?page=2&category=ai-tech&state=unread&sort=score&size=24` 与界面双向同步，默认值全部省略（第 1 页无筛选时 URL 保持干净的 `/LexiPress/`），`popstate` 精准恢复历史位置，页码越界自动 clamp 并回写 URL。
+
+> **Hero 联动**：第 1 页 + 无筛选 + 默认排序时展示 Hero 并从网格中排除该篇；翻页/筛选/排序时 Hero 自动收起。一旦开启筛选或非默认排序，**Hero 文章本身也参与全站筛选**（绝不漏掉头条）。
 
 ## 🏗️ 架构
 
@@ -541,12 +562,13 @@ python -m pip install "edge-tts>=6.1.12"
 # Python：模型、解析、后台、SourceRefs、Tutor API、doctor、成本账本、熟词表、TTS、媒体、词典、无头发布、桌面壳
 python -m pytest tests -q
 
-# Node：旧兼容状态、v2.1 学习协议、Canvas 布局、零依赖 ZIP、学习复盘
+# Node：旧兼容状态、v2.1 学习协议、Canvas 布局、零依赖 ZIP、学习复盘、v2.8 分页内核
 node tests/frontend_state.test.js
 node tests/frontend_learning.test.js
 node tests/frontend_card_layout.test.js
 node tests/frontend_mini_zip.test.js
 node tests/frontend_insights.test.js
+node tests/frontend_catalog_pager.test.js
 
 # 无头发布预演（不落盘、不推送）
 python main.py --autopublish --top 5 --skip-crawl --dry-run
@@ -560,14 +582,14 @@ python scripts/e2e_learning_check.py --shots
 
 | 验收项 | 已执行结果 | 覆盖重点 |
 | :--- | :--- | :--- |
-| Python | **461 passed** | v2.1–v2.7 全部基线 + 媒体本地化、离线词典补强、素材工厂 API、可视化 `.env`、桌面壳 |
-| Node | **73 checks**（9 + 25 + 22 + 3 + 14） | 状态、学习协议、社媒画幅/封面、纯前端 ZIP、学习复盘 |
-| 浏览器 E2E | **105/105 passed** | 前台 / 后台 / 响应式 / 发布中心 / 候选池全链路 |
+| Python | **464 passed** | v2.1–v2.8 全部基线 + 媒体本地化、离线词典补强、素材工厂 API、可视化 `.env`、桌面壳、首屏切片与目录索引契约 |
+| Node | **98 checks**（9 + 25 + 22 + 3 + 14 + 25） | 状态、学习协议、社媒画幅/封面、纯前端 ZIP、学习复盘、v2.8 分页内核（含 1000 篇压测） |
+| 浏览器 E2E | **127/127 passed** | 前台 / 后台 / 响应式 / 发布中心 / 候选池 + v2.8 真分页、URL 恢复、跨页筛选 |
 | 学习 E2E | **48/48 passed** | IndexedDB、WAL、双标签、Gist 分片、Tutor、三种卡片、PNG、手机 |
 | 桌面壳 | **45 项离线测试通过** | 目录白名单越界拦截、端口复用/换端口、Edge `--app=` 兜底、WebView2 持久化、纯 ASCII 脚本 |
 | 构建纯净性 | **0 failures** | `requirements-build.txt` 4 包；`desktop.py` / `creator_pack.py` 顶层零重依赖 |
-| `--doctor` | **✓ 26 / ⚠ 5 / ✗ 0 / – 0** | 配置、密钥、资产、产物、构建纯净性、Git、音频忽略策略 |
-| 构建 | **8 篇文章 / 25 页** | 全站 8 篇 100% 本地中文译文覆盖、base_url、PWA 版本哈希、归档、专题、RSS、音频装配 |
+| `--doctor` | **✓ 29 / ⚠ 4 / ✗ 0 / – 0** | 配置、密钥、资产、产物（含 `articles-catalog.json`）、构建纯净性、Git、音频忽略策略 |
+| 构建 | **24 篇文章 / 67 页** | 全站 24 篇、首页 12 张首屏卡片 + 24.5 KB 目录索引、base_url、PWA 版本哈希、归档、专题、RSS、音频装配 |
 | PNG / QR | 回顾双宽度、全文分页、专题 QR | Pillow 解码与 OpenCV 二维码识别 |
 
 说明：

@@ -64,7 +64,7 @@ class SiteConfig:
     subtitle: str = "Curated English Reading Studio"
     description: str = ""
     base_url: str = "/LexiPress"
-    articles_per_page: int = 24
+    articles_per_page: int = 12
     default_theme: str = "paper"
     author: str = "LexiPress Studio"
     public_origin: str = ""
@@ -237,6 +237,13 @@ def _as_int(value: Any, default: int) -> int:
         return default
 
 
+def _clamp_int(value: Any, default: int, *, low: int, high: int) -> int:
+    """整型配置读取 + 区间夹取：非法值回退默认值，越界值收敛到 `[low, high]`。"""
+
+    parsed = _as_int(value, default)
+    return max(low, min(high, parsed))
+
+
 def _as_float(value: Any, default: float) -> float:
     try:
         return float(value)
@@ -267,7 +274,7 @@ def load_settings(reload: bool = False) -> Settings:
         subtitle=str(site_raw.get("subtitle", "Curated English Reading Studio")),
         description=str(site_raw.get("description", "")),
         base_url=str(site_raw.get("base_url", "/LexiPress") or ""),
-        articles_per_page=_as_int(site_raw.get("articles_per_page"), 24),
+        articles_per_page=_clamp_int(site_raw.get("articles_per_page"), 12, low=6, high=60),
         default_theme=str(site_raw.get("default_theme", "paper")),
         author=str(site_raw.get("author", "LexiPress Studio")),
         public_origin=str(site_raw.get("public_origin", "") or "").rstrip("/"),

@@ -14,7 +14,7 @@
       <span class="mono">{{ total_count }} Issues</span>
     </div>
     <div class="progress-badge" title="已读进度">
-      <span>已精读 <span data-role="read-count">0</span> / {{ total_count }}</span>
+      <span>已精读 <span data-role="read-count">0</span> / <span data-role="read-total" data-total="{{ total_count }}">{{ total_count }}</span></span>
       <span class="progress-badge__bar"><span class="progress-badge__fill" data-role="read-fill"></span></span>
     </div>
   </div>
@@ -118,16 +118,32 @@
       <button class="pill" type="button" data-filter="state" data-value="unread">未读</button>
       <button class="pill" type="button" data-filter="state" data-value="read">已读</button>
     </div>
+    {# v2.8 · 排序胶囊组：最新刊期（默认）/ 编辑高分 / 短篇快读 #}
+    <div class="filter-group" data-filter-group="sort">
+      <span class="filter-group__label">Sort</span>
+      <button class="pill is-active" type="button" data-filter="sort" data-value="latest">最新刊期</button>
+      <button class="pill" type="button" data-filter="sort" data-value="score">编辑高分</button>
+      <button class="pill" type="button" data-filter="sort" data-value="quick">短篇快读</button>
+    </div>
     <div class="filter-meta" data-role="filter-meta">
       <span class="mono" data-role="filter-summary"></span>
       <button class="filter-reset" type="button" data-action="reset-filters" data-role="filter-reset" hidden>重置筛选</button>
     </div>
   </section>
 
-  {# ---------------- Bento 网格 ---------------- #}
-  <section class="grid" data-role="grid" data-page-size="{{ page_size }}" data-visible-count="{{ articles|length }}" aria-label="精选刊物">
+  {# ---------------- Bento 网格（v2.8：只渲染首屏第一页真实卡片） ---------------- #}
+  <section class="grid"
+           data-role="grid"
+           data-page-size="{{ page_size }}"
+           data-total-grid="{{ total_grid_count }}"
+           data-total-articles="{{ total_count }}"
+           data-total-pages="{{ total_pages }}"
+           data-featured-id="{{ featured.id if featured else '' }}"
+           data-catalog-url="{{ base_url }}/articles-catalog.json?v={{ version_hash }}"
+           data-visible-count="{{ articles|length }}"
+           aria-label="精选刊物">
     {% for a in articles %}
-    <article class="card{% if loop.index0 >= page_size %} is-deferred{% endif %}"
+    <article class="card"
              data-article-id="{{ a.id }}"
              data-card-index="{{ loop.index0 }}"
              data-source="{{ a.source_id or a.source }}"
@@ -171,14 +187,32 @@
     </div>
   </section>
 
-  {% if articles|length > page_size %}
-  <div class="load-more" data-role="load-more-bar">
-    <button class="btn-ghost" type="button" data-action="load-more" data-role="load-more">
-      加载更多 <span data-role="load-more-count">{{ articles|length - page_size }}</span> 篇
-    </button>
-    <p class="load-more__hint" data-role="load-more-hint">每页 {{ page_size }} 篇 · 筛选对未展开的卡片同样生效</p>
-  </div>
-  {% endif %}
+  {# ---------------- v2.8 · 真页码分页条 ---------------- #}
+  <nav class="pagination" data-role="pagination" aria-label="文章分页">
+    <div class="pagination__pages" data-role="page-controls"{% if total_pages <= 1 %} hidden{% endif %}>
+      <button class="pagination__arrow" type="button" data-action="page-prev" data-role="page-prev" aria-label="上一页">
+        <span aria-hidden="true">‹</span> 上一页
+      </button>
+      <div class="pagination__numbers" data-role="page-numbers"></div>
+      <button class="pagination__arrow" type="button" data-action="page-next" data-role="page-next" aria-label="下一页">
+        下一页 <span aria-hidden="true">›</span>
+      </button>
+    </div>
+    <div class="pagination__meta">
+      <span class="pagination__status mono" data-role="page-status">第 1 / {{ total_pages }} 页 · 共 {{ total_count }} 篇</span>
+      <span class="pagination__size" data-role="page-size-group" role="group" aria-label="每页显示篇数">
+        <span class="pagination__size-label mono">每页</span>
+        {% for size in ([12, 24] if page_size in [12, 24] else [12, 24, page_size]) %}
+        <button class="pagination__size-btn{% if size == page_size %} is-active{% endif %}"
+                type="button"
+                data-action="page-size"
+                data-size="{{ size }}"
+                aria-pressed="{{ 'true' if size == page_size else 'false' }}">{{ size }} 篇</button>
+        {% endfor %}
+      </span>
+      <a class="pagination__link" href="{{ base_url }}/archive/">按月归档 →</a>
+    </div>
+  </nav>
   {% else %}
   <section class="blank-slate">
     <h2>第一期正在排版中</h2>
@@ -190,5 +224,6 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ base_url }}/static/js/catalog-pager.js?v={{ version_hash }}" defer></script>
 <script src="{{ base_url }}/static/js/search.js?v={{ version_hash }}" defer></script>
 {% endblock %}

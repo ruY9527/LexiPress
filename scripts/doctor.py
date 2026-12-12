@@ -40,12 +40,13 @@ from src.config import (  # noqa: E402
     load_settings,
 )
 
-# dist/ 必须具备的产物（v2.2 加入 PWA 与订阅源）
+# dist/ 必须具备的产物（v2.2 加入 PWA 与订阅源；v2.8 加入首页真分页目录索引）
 REQUIRED_DIST_FILES: tuple[str, ...] = (
     ".nojekyll",
     "index.html",
     "404.html",
     "search-index.json",
+    "articles-catalog.json",
     "manifest.webmanifest",
     "sw.js",
     "feed.xml",

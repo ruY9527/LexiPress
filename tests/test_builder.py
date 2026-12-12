@@ -466,11 +466,46 @@ def test_rss_item_limit_is_capped(tmp_path):
 
 
 # ---------------------------------------------------------------------------
-# v2.2 · 首页渐进加载
+# v2.8 · HybridPaginationEngine：首屏切片渲染 + 轻量目录索引
 # ---------------------------------------------------------------------------
 
 
-def test_home_defers_cards_beyond_page_size(tmp_path):
+def test_home_renders_only_first_page_of_cards(tmp_path):
+    """首屏恒定 DOM：25 篇文章、page_size=12 时 index.html 只含 12 张真实卡片。"""
+
+    from src.config import Settings, SiteConfig
+
+    storage = Storage(db_path=tmp_path / "t.db", index_path=tmp_path / "index.json", parsed_dir=tmp_path / "parsed")
+    for i in range(1, 26):
+        article = _make_article(1)
+        article.id = f"2026-12-{i:02d}-test-bulk-{i}"
+        article.title = f"Bulk Article {i}"
+        article.published_at = f"2026-12-{i:02d}"
+        article.score = 8.0 + i * 0.01
+        article.original_url = f"https://example.com/bulk-{i}"
+        article.url_hash = url_hash(article.original_url)
+        storage.export_parsed_article(article)
+    settings = Settings(site=SiteConfig(base_url="/LexiPress", articles_per_page=12))
+    out = tmp_path / "dist"
+    summary = SiteBuilder(storage=storage, settings=settings).build(out)
+    assert summary.article_count == 25
+
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert html.count('<article class="card') == 12
+    assert 'data-page-size="12"' in html
+    # hero 占掉最新一篇，网格池 = 24 篇
+    assert 'data-total-grid="24"' in html
+    assert 'data-featured-id="' in html
+    assert "is-deferred" not in html
+    assert 'data-role="pagination"' in html
+    assert 'data-role="load-more"' not in html
+
+    catalog = json.loads((out / "articles-catalog.json").read_text(encoding="utf-8"))
+    assert catalog["total"] == 25
+    assert len(catalog["items"]) == 25
+
+
+def test_home_first_page_follows_configured_page_size(tmp_path):
     from src.config import Settings, SiteConfig
 
     storage = Storage(db_path=tmp_path / "t.db", index_path=tmp_path / "index.json", parsed_dir=tmp_path / "parsed")
@@ -482,10 +517,73 @@ def test_home_defers_cards_beyond_page_size(tmp_path):
     html = (out / "index.html").read_text(encoding="utf-8")
 
     assert 'data-page-size="2"' in html
-    # hero 占掉最新一篇，网格剩 4 篇；page_size=2 → 后 2 篇延后加载
-    assert html.count("is-deferred") == 2
-    assert 'data-action="load-more"' in html
-    assert 'data-role="load-more-count">2<' in html
+    # hero 占掉最新一篇，网格剩 4 篇；首屏只渲染 2 张
+    assert html.count('<article class="card') == 2
+    assert 'data-total-grid="4"' in html
+    assert "is-deferred" not in html
+
+
+def test_articles_catalog_contract(built):
+    out, _ = built
+    catalog = json.loads((out / "articles-catalog.json").read_text(encoding="utf-8"))
+    assert catalog["total"] == 3
+    assert catalog["version_hash"]
+    assert catalog["featured_id"] == "2026-11-23-test-article-3"
+    assert len(catalog["items"]) == 3
+    item = catalog["items"][0]
+    for key in (
+        "id",
+        "url",
+        "title",
+        "source",
+        "source_id",
+        "published_at",
+        "published_display",
+        "score",
+        "excerpt",
+        "editorial_note",
+        "primary_category",
+        "category_label",
+        "content_type",
+        "content_type_label",
+        "tags",
+        "difficulty",
+        "word_count",
+        "read_time_min",
+        "vocab_count",
+    ):
+        assert key in item, key
+    assert item["url"] == f"/LexiPress/articles/{item['id']}/"
+    # 目录包含 Hero 本身（客户端仅在默认视图按 featured_id 去重），顺序与构建期一致
+    ids = [i["id"] for i in catalog["items"]]
+    assert catalog["featured_id"] in ids
+    assert ids[0] == catalog["featured_id"]
+    published = [i["published_at"] for i in catalog["items"]]
+    assert published == sorted(published, reverse=True)  # 构建期默认顺序：日期降序
+    # 目录索引不得污染既有 search-index.json 契约
+    index = json.loads((out / "search-index.json").read_text(encoding="utf-8"))
+    assert len(index) == 3
+
+
+def test_catalog_and_pager_asset_respect_base_url(tmp_path):
+    from src.config import Settings, SiteConfig
+
+    storage = Storage(db_path=tmp_path / "t.db", index_path=tmp_path / "index.json", parsed_dir=tmp_path / "parsed")
+    storage.export_parsed_article(_make_article(1))
+    for base_url in ("/LexiPress", ""):
+        settings = Settings(site=SiteConfig(base_url=base_url))
+        out = tmp_path / f"dist{base_url.replace('/', '_') or '_root'}"
+        SiteBuilder(storage=storage, settings=settings).build(out)
+
+        catalog = json.loads((out / "articles-catalog.json").read_text(encoding="utf-8"))
+        assert catalog["items"][0]["url"] == f"{base_url}/articles/2026-11-21-test-article-1/"
+
+        html = (out / "index.html").read_text(encoding="utf-8")
+        assert f'src="{base_url}/static/js/catalog-pager.js?v=' in html
+        assert f'data-catalog-url="{base_url}/articles-catalog.json?v=' in html
+        for match in re.finditer(r'(?:href|src)="(/[^"]*)"', html):
+            if base_url:
+                assert match.group(1).startswith(base_url)
 
 
 def test_home_and_topics_pages_use_base_url(tmp_path):

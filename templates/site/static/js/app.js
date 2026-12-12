@@ -280,18 +280,18 @@
     var vocabEl = document.querySelector('[data-role="stat-vocab"]');
     if (vocabEl) vocabEl.textContent = String(stats.vocabCount);
 
-    var homeItems = Array.prototype.slice.call(document.querySelectorAll('[data-role="hero"][data-article-id], .card[data-article-id]'));
-    var homeTotal = homeItems.length;
-    var homeRead = stats.readCount;
-    if (homeTotal > 0) {
-      homeRead = homeItems.filter(function (el) { return isRead(el.getAttribute('data-article-id')); }).length;
-    }
+    // v2.8：首页首屏只渲染第 1 页，已读进度不能再按 DOM 卡片数统计，
+    // 改为「已读总数 / 全站已发布总数」，分母由服务端写入 data-total。
     var readCount = document.querySelector('[data-role="read-count"]');
-    if (readCount) readCount.textContent = String(homeRead);
+    var readTotal = document.querySelector('[data-role="read-total"]');
     var fill = document.querySelector('[data-role="read-fill"]');
-    if (fill && homeTotal > 0) {
-      var pct = Math.min(100, (homeRead / homeTotal) * 100);
-      fill.style.width = pct + '%';
+    if (readCount && readTotal) {
+      var homeTotal = parseInt(readTotal.getAttribute('data-total') || '0', 10) || 0;
+      var homeRead = homeTotal > 0 ? Math.min(stats.readCount, homeTotal) : 0;
+      readCount.textContent = String(homeRead);
+      if (fill && homeTotal > 0) {
+        fill.style.width = Math.min(100, (homeRead / homeTotal) * 100) + '%';
+      }
     }
     renderVocabList();
     updateDueCount();
@@ -628,158 +628,410 @@
   }
 
   /* ----------------------------------------------------------------------
-     首页：筛选 + Hero 联动 + 已读标记 + 自适应列数 + 渐进加载
+     首页：v2.8 HybridPaginationEngine
+     首屏真静态（SSR 12 篇）+ 惰性全量目录 + 真页码分页 + URL 状态记忆
+     - 默认状态（第 1 页 / 无筛选 / 默认排序 / 默认每页）零额外请求；
+     - 翻页、筛选、排序、切换每页条数才惰性拉取 articles-catalog.json 一次并内存缓存；
+     - 动态卡片一律 createElement + textContent，杜绝 innerHTML 拼接。
      ---------------------------------------------------------------------- */
   function initHome() {
     var grid = document.querySelector('[data-role="grid"]');
     if (!grid) return;
+    var pager = LP.catalogPager;
     var hero = document.querySelector('[data-role="hero"][data-article-id]');
-    var filters = { source: 'all', category: 'all', level: 'all', state: 'all' };
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.card[data-article-id]'));
-    var pageSize = parseInt(grid.getAttribute('data-page-size') || '0', 10) || cards.length || 1;
-    var loadBtn = document.querySelector('[data-action="load-more"]');
-    var loadCount = document.querySelector('[data-role="load-more-count"]');
-    var loadBar = document.querySelector('[data-role="load-more-bar"]');
+    var heroId = grid.getAttribute('data-featured-id') || (hero ? hero.getAttribute('data-article-id') : '');
+    var ssrCards = Array.prototype.slice.call(grid.querySelectorAll('.card[data-article-id]'));
+    var ssrTotal = parseInt(grid.getAttribute('data-total-grid') || '0', 10) || ssrCards.length;
+    var totalArticles = parseInt(grid.getAttribute('data-total-articles') || '0', 10) || ssrTotal;
+    var catalogUrl = grid.getAttribute('data-catalog-url') || ((LP.baseUrl || '') + '/articles-catalog.json');
     var filterSummary = document.querySelector('[data-role="filter-summary"]');
     var filterReset = document.querySelector('[data-role="filter-reset"]');
-    var totalAll = cards.length + (hero ? 1 : 0);
+    var emptyState = document.querySelector('[data-role="empty-state"]');
+    var pageControls = document.querySelector('[data-role="page-controls"]');
+    var pageNumbers = document.querySelector('[data-role="page-numbers"]');
+    var pagePrev = document.querySelector('[data-role="page-prev"]');
+    var pageNext = document.querySelector('[data-role="page-next"]');
+    var pageStatus = document.querySelector('[data-role="page-status"]');
 
-    // 渐进加载：初始只展开 pageSize 张，其余进入 is-deferred（display:none）
-    var revealed = pageSize;
-    cards.forEach(function (card, index) {
+    // 分页内核缺失时（极端缓存错配）退化为只同步已读态，不阻塞页面。
+    if (!pager) {
+      ssrCards.forEach(function (card) { syncCardRead(card); });
+      return;
+    }
+
+    var defaultPageSize = pager.normalizePageSize(grid.getAttribute('data-page-size'));
+    var DEFAULTS = {
+      page: 1,
+      source: 'all',
+      category: 'all',
+      level: 'all',
+      state: 'all',
+      sort: 'latest',
+      size: defaultPageSize
+    };
+
+    var state = pager.parseQueryState(window.location.search, DEFAULTS);
+    var catalog = null;        // { items, featuredId, total }
+    var catalogPromise = null;
+    var renderToken = 0;
+
+    /* --------------------------- 已读态同步 --------------------------- */
+    function readIds() {
+      var history = getHistory();
+      return history.readIds || [];
+    }
+
+    function hasFilter() {
+      return (
+        state.source !== 'all' || state.category !== 'all' || state.level !== 'all' || state.state !== 'all'
+      );
+    }
+
+    // Hero 只在「第 1 页 + 无筛选 + 默认排序」时展示；其余情况收起，让用户聚焦列表。
+    function heroVisible() {
+      return state.page === 1 && !hasFilter() && state.sort === 'latest';
+    }
+
+    // Hero 展示期间网格排除头条文章（避免同一屏重复）；Hero 收起且「无筛选 + 默认排序」时
+    // 仍排除它——头条已作为 Hero 占据第 1 页首屏，后续页无需再重复。
+    // 一旦开启筛选或非默认排序，Hero 文章必须参与全站筛选/排序，绝不漏掉头条。
+    function excludeFeatured() {
+      return !hasFilter() && state.sort === 'latest';
+    }
+
+    function syncCardRead(card) {
+      var read = isRead(card.getAttribute('data-article-id'));
+      card.setAttribute('data-read', read ? '1' : '0');
+      card.classList.toggle('is-read', read);
+      var dot = card.querySelector('[data-role="read-dot"]');
+      if (dot) dot.setAttribute('title', read ? '已精读' : '未读');
+    }
+
+    function syncHero() {
+      if (!hero) return;
+      hero.classList.toggle('is-hidden', !heroVisible());
+      var read = isRead(hero.getAttribute('data-article-id'));
+      hero.setAttribute('data-read', read ? '1' : '0');
+      hero.classList.toggle('is-read', read);
+      var badge = hero.querySelector('[data-role="hero-read-badge"]');
+      if (badge) badge.hidden = !read;
+    }
+
+    /* --------------------- 安全 DOM 卡片渲染（零 innerHTML） --------------------- */
+    function el(tag, className, value) {
+      var node = document.createElement(tag);
+      if (className) node.className = className;
+      if (value != null && value !== '') node.textContent = String(value);
+      return node;
+    }
+
+    function renderCardNode(item, index) {
+      var card = document.createElement('article');
+      card.className = 'card';
+      card.setAttribute('data-article-id', item.id);
       card.setAttribute('data-card-index', String(index));
-      card.classList.toggle('is-deferred', index >= revealed);
-    });
+      card.setAttribute('data-source', item.source_id || item.source || '');
+      card.setAttribute('data-category', item.primary_category || '');
+      card.setAttribute('data-content-type', item.content_type || '');
+      card.setAttribute('data-level', item.difficulty || '');
+      card.setAttribute('data-read', '0');
 
-    function hasActiveFilter() {
-      return filters.source !== 'all' || filters.category !== 'all' || filters.level !== 'all' || filters.state !== 'all';
-    }
+      var top = el('div', 'card__top');
+      top.appendChild(el('span', 'card__source', item.source));
+      top.appendChild(el('span', 'card__date', item.published_display));
+      var dot = el('span', 'card__read-dot');
+      dot.setAttribute('data-role', 'read-dot');
+      dot.setAttribute('title', '阅读状态');
+      dot.setAttribute('aria-hidden', 'true');
+      top.appendChild(dot);
+      card.appendChild(top);
 
-    function syncReadStates() {
-      if (hero) {
-        var heroRead = isRead(hero.getAttribute('data-article-id'));
-        hero.setAttribute('data-read', heroRead ? '1' : '0');
-        hero.classList.toggle('is-read', heroRead);
-        var heroBadge = hero.querySelector('[data-role="hero-read-badge"]');
-        if (heroBadge) heroBadge.hidden = !heroRead;
-      }
-      cards.forEach(function (card) {
-        var read = isRead(card.getAttribute('data-article-id'));
-        card.setAttribute('data-read', read ? '1' : '0');
-        card.classList.toggle('is-read', read);
-        var dot = card.querySelector('[data-role="read-dot"]');
-        if (dot) dot.setAttribute('title', read ? '已精读' : '未读');
-      });
-    }
+      var title = el('h2', 'card__title');
+      var link = document.createElement('a');
+      link.setAttribute('href', articleHref(item.id));
+      link.textContent = item.title || '';
+      title.appendChild(link);
+      card.appendChild(title);
 
-    function matches(el) {
-      if (!el) return false;
-      if (filters.source !== 'all' && el.getAttribute('data-source') !== filters.source) return false;
-      if (filters.category !== 'all' && el.getAttribute('data-category') !== filters.category) return false;
-      if (filters.level !== 'all' && el.getAttribute('data-level') !== filters.level) return false;
-      var read = el.getAttribute('data-read') === '1';
-      if (filters.state === 'read' && !read) return false;
-      if (filters.state === 'unread' && read) return false;
-      return true;
-    }
+      if (item.editorial_note) card.appendChild(el('p', 'card__note', '✦ ' + item.editorial_note));
+      card.appendChild(el('p', 'card__excerpt', item.excerpt));
 
-    function syncLoadBar(visibleCards) {
-      if (!loadBtn) return;
-      var hiddenMatched = 0;
-      cards.forEach(function (card, index) {
-        if (index >= revealed && matches(card)) hiddenMatched++;
-      });
-      if (loadCount) loadCount.textContent = String(hiddenMatched);
-      var show = hiddenMatched > 0;
-      if (loadBar) loadBar.hidden = !show;
-      loadBtn.hidden = !show;
-      if (!show && visibleCards === 0) {
-        loadBtn.hidden = true;
-      }
-    }
-
-    function applyFilters() {
-      syncReadStates();
-      var active = hasActiveFilter();
-      var heroVisible = false;
-      if (hero) {
-        heroVisible = !active || matches(hero);
-        hero.classList.toggle('is-hidden', !heroVisible);
+      if (item.primary_category || item.content_type) {
+        var taxonomy = el('div', 'card__taxonomy');
+        if (item.primary_category) taxonomy.appendChild(el('span', 'tax-badge tax-badge--category', item.category_label));
+        if (item.content_type) taxonomy.appendChild(el('span', 'tax-badge tax-badge--type', item.content_type_label));
+        card.appendChild(taxonomy);
       }
 
-      var visibleCards = 0;
-      var totalMatchedCards = 0;
-      cards.forEach(function (card, index) {
-        var ok = matches(card);
-        if (ok) totalMatchedCards++;
-        var inReveal = index < revealed;
-        card.classList.toggle('is-hidden', !ok);
-        card.classList.toggle('is-deferred', !inReveal);
-        if (ok && inReveal) visibleCards++;
-      });
+      if (item.tags && item.tags.length) {
+        var tags = el('div', 'card__tags');
+        item.tags.slice(0, 3).forEach(function (tag) {
+          tags.appendChild(el('span', 'card__tag', tag));
+        });
+        card.appendChild(tags);
+      }
 
-      grid.setAttribute('data-visible-count', String(visibleCards));
-      var totalMatched = totalMatchedCards + (heroVisible ? 1 : 0);
-      var totalVisible = visibleCards + (heroVisible ? 1 : 0);
+      var bottom = el('div', 'card__bottom');
+      bottom.appendChild(el('span', 'badge-level', item.difficulty));
+      bottom.appendChild(el('span', null, (item.word_count || 0) + ' words'));
+      bottom.appendChild(el('span', null, (item.read_time_min || 0) + ' min'));
+      if (item.vocab_count) bottom.appendChild(el('span', null, item.vocab_count + ' vocab'));
+      var arrow = el('span', 'card__arrow', '→');
+      arrow.setAttribute('aria-hidden', 'true');
+      bottom.appendChild(arrow);
+      card.appendChild(bottom);
 
-      var empty = document.querySelector('[data-role="empty-state"]');
-      if (empty) empty.hidden = totalVisible > 0;
+      syncCardRead(card);
+      return card;
+    }
 
+    /* --------------------------- 分页条渲染 --------------------------- */
+    function renderPagination(pageInfo) {
+      if (pageNumbers) {
+        pageNumbers.replaceChildren();
+        pager.buildPageNumbers(pageInfo.page, pageInfo.totalPages).forEach(function (value) {
+          if (value === pager.ELLIPSIS) {
+            var gap = el('span', 'pagination__gap', '…');
+            gap.setAttribute('aria-hidden', 'true');
+            pageNumbers.appendChild(gap);
+            return;
+          }
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pagination__page' + (value === pageInfo.page ? ' is-active' : '');
+          btn.setAttribute('data-action', 'page-goto');
+          btn.setAttribute('data-page', String(value));
+          btn.setAttribute('aria-label', '第 ' + value + ' 页');
+          if (value === pageInfo.page) btn.setAttribute('aria-current', 'page');
+          btn.textContent = String(value);
+          pageNumbers.appendChild(btn);
+        });
+      }
+      if (pageControls) pageControls.hidden = pageInfo.totalPages <= 1;
+      if (pagePrev) pagePrev.disabled = pageInfo.page <= 1;
+      if (pageNext) pageNext.disabled = pageInfo.page >= pageInfo.totalPages;
+      if (pageStatus) {
+        pageStatus.textContent =
+          '第 ' + pageInfo.page + ' / ' + pageInfo.totalPages + ' 页 · 共 ' + displayTotal(pageInfo) + ' 篇';
+      }
+    }
+
+    function syncSummary(pageInfo) {
+      var active = !pager.isDefaultState(state, DEFAULTS);
       if (filterSummary) {
         filterSummary.textContent = active
-          ? '匹配 ' + totalMatched + ' / ' + totalAll + ' 篇'
-          : '共 ' + totalAll + ' 篇';
+          ? '匹配 ' + pageInfo.total + ' / ' + totalArticles + ' 篇'
+          : '共 ' + totalArticles + ' 篇';
       }
       if (filterReset) filterReset.hidden = !active;
-
-      syncLoadBar(visibleCards);
-      return totalVisible;
     }
 
-    // 筛选后若当前页全被过滤掉，自动再展开一批，避免“筛选后一片空白”
-    function ensureVisible() {
-      var guard = 0;
-      while (applyFilters() === 0 && revealed < cards.length && guard < 50) {
-        revealed = Math.min(cards.length, revealed + pageSize);
-        guard++;
-      }
-      applyFilters();
-    }
-
-    if (loadBtn) {
-      loadBtn.addEventListener('click', function () {
-        var prevRevealed = revealed;
-        revealed = Math.min(cards.length, revealed + pageSize);
-        applyFilters();
-        var next = cards[prevRevealed];
-        if (next && next.scrollIntoView) next.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    function syncPills() {
+      ['source', 'category', 'level', 'state', 'sort'].forEach(function (group) {
+        var current = String(state[group] || 'all');
+        document.querySelectorAll('.pill[data-filter="' + group + '"]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-value') === current);
+        });
       });
     }
 
+    function syncSizeButtons() {
+      document.querySelectorAll('[data-action="page-size"]').forEach(function (btn) {
+        var active = parseInt(btn.getAttribute('data-size'), 10) === state.size;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    /* --------------------------- URL 状态 --------------------------- */
+    function syncUrl(mode) {
+      var query = pager.serializeQueryState(state, DEFAULTS);
+      var next = window.location.pathname + (query ? '?' + query : '') + (window.location.hash || '');
+      var currentUrl = window.location.pathname + window.location.search + (window.location.hash || '');
+      if (next === currentUrl) return;
+      if (mode === 'push') window.history.pushState({ lpPage: state.page }, '', next);
+      else if (mode === 'replace') window.history.replaceState({ lpPage: state.page }, '', next);
+    }
+
+    function scrollToFilterBar() {
+      var anchor = document.querySelector('.filter-bar') || grid;
+      if (!anchor || typeof anchor.scrollIntoView !== 'function') return;
+      var reduce = false;
+      try {
+        reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      } catch (e) {
+        reduce = false;
+      }
+      anchor.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    /* --------------------------- 惰性目录 --------------------------- */
+    function loadCatalog() {
+      if (catalog) return Promise.resolve(catalog);
+      if (catalogPromise) return catalogPromise;
+      catalogPromise = fetch(catalogUrl, { credentials: 'same-origin' })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          catalog = {
+            items: data && Array.isArray(data.items) ? data.items : [],
+            featuredId: (data && data.featured_id) || heroId || '',
+            total: (data && data.total) || 0
+          };
+          return catalog;
+        })
+        .catch(function (error) {
+          catalogPromise = null;
+          throw error;
+        });
+      return catalogPromise;
+    }
+
+    function filteredPool() {
+      var items = pager.filterCatalog(catalog.items, {
+        source: state.source,
+        category: state.category,
+        level: state.level,
+        state: state.state,
+        readIds: readIds(),
+        excludeId: excludeFeatured() ? catalog.featuredId || heroId : ''
+      });
+      return pager.sortCatalog(items, state.sort);
+    }
+
+    // 状态栏总篇数：无筛选时按全站已发布数计（Hero 也算一篇），
+    // 有筛选时按实际匹配数计，避免「23 / 24」的口径撕裂。
+    function displayTotal(pageInfo) {
+      return hasFilter() ? pageInfo.total : Math.max(totalArticles, pageInfo.total);
+    }
+
+    function renderPool(pool, pageInfo) {
+      var fragment = document.createDocumentFragment();
+      pageInfo.items.forEach(function (item, index) {
+        fragment.appendChild(renderCardNode(item, pageInfo.startIndex + index));
+      });
+      Array.prototype.slice.call(grid.querySelectorAll('.card[data-article-id]')).forEach(function (node) {
+        node.remove();
+      });
+      grid.insertBefore(fragment, grid.firstChild);
+      grid.setAttribute('data-visible-count', String(pageInfo.items.length));
+      grid.classList.toggle('grid--two', pageInfo.items.length === 2);
+      grid.classList.toggle('grid--single', pageInfo.items.length === 1);
+      if (emptyState) emptyState.hidden = pageInfo.total > 0;
+      renderPagination(pageInfo);
+      syncSummary(pageInfo);
+    }
+
+    /* --------------------------- 状态落地 --------------------------- */
+    function applyState(options) {
+      var opts = options || {};
+      var token = ++renderToken;
+
+      // 首屏默认视图：完全沿用 SSR HTML，零 fetch、零闪烁
+      if (!catalog && pager.isDefaultState(state, DEFAULTS)) {
+        ssrCards.forEach(syncCardRead);
+        var ssrInfo = {
+          page: 1,
+          pageSize: state.size,
+          total: ssrTotal,
+          totalPages: Math.max(1, Math.ceil(ssrTotal / state.size)),
+          startIndex: 0,
+          endIndex: ssrCards.length
+        };
+        grid.setAttribute('data-visible-count', String(ssrCards.length));
+        grid.classList.remove('grid--two', 'grid--single');
+        if (emptyState) emptyState.hidden = ssrTotal > 0;
+        renderPagination(ssrInfo);
+        syncSummary(ssrInfo);
+        syncHero();
+        syncPills();
+        syncSizeButtons();
+        updateBadges();
+        if (opts.url) syncUrl(opts.url);
+        return;
+      }
+
+      loadCatalog().then(function () {
+        if (token !== renderToken) return;
+        var pool = filteredPool();
+        var pageInfo = pager.paginateItems(pool, state.page, state.size);
+        if (pageInfo.page !== state.page) state.page = pageInfo.page; // 越界页码回写
+        renderPool(pool, pageInfo);
+        syncHero();
+        syncPills();
+        syncSizeButtons();
+        updateBadges();
+        if (opts.url) syncUrl(opts.url);
+        if (opts.scroll) scrollToFilterBar();
+      }).catch(function () {
+        if (token !== renderToken) return;
+        toast('文章目录加载失败，已保留首屏内容');
+      });
+    }
+
+    /* --------------------------- 事件绑定 --------------------------- */
     document.querySelectorAll('.pill[data-filter]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var group = btn.getAttribute('data-filter');
-        filters[group] = btn.getAttribute('data-value');
-        document.querySelectorAll('.pill[data-filter="' + group + '"]').forEach(function (peer) {
-          peer.classList.toggle('is-active', peer === btn);
-        });
-        ensureVisible();
+        var value = btn.getAttribute('data-value');
+        if (!group || state[group] === value) return;
+        state[group] = value;
+        state.page = 1; // 筛选 / 排序变更回到第 1 页
+        applyState({ url: 'push' });
       });
     });
 
-    window.lexipressResetFilters = function () {
-      filters = { source: 'all', category: 'all', level: 'all', state: 'all' };
-      document.querySelectorAll('.pill[data-filter]').forEach(function (btn) {
-        btn.classList.toggle('is-active', btn.getAttribute('data-value') === 'all');
+    document.querySelectorAll('[data-action="page-size"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var size = pager.normalizePageSize(btn.getAttribute('data-size'));
+        if (size === state.size) return;
+        state.size = size;
+        state.page = 1;
+        applyState({ url: 'push' });
       });
-      revealed = pageSize;
-      applyFilters();
+    });
+
+    document.addEventListener('click', function (event) {
+      var target = event.target && event.target.closest
+        ? event.target.closest('[data-action="page-goto"], [data-action="page-prev"], [data-action="page-next"]')
+        : null;
+      if (!target) return;
+      var action = target.getAttribute('data-action');
+      var next = state.page;
+      if (action === 'page-goto') next = parseInt(target.getAttribute('data-page'), 10);
+      else if (action === 'page-prev') next = state.page - 1;
+      else next = state.page + 1;
+      if (!next || next === state.page) return;
+      state.page = next;
+      applyState({ url: 'push', scroll: true });
+    });
+
+    window.addEventListener('popstate', function () {
+      state = pager.parseQueryState(window.location.search, DEFAULTS);
+      applyState({ url: 'replace' });
+    });
+
+    window.lexipressResetFilters = function () {
+      state = {
+        page: 1,
+        source: 'all',
+        category: 'all',
+        level: 'all',
+        state: 'all',
+        sort: 'latest',
+        size: defaultPageSize
+      };
+      applyState({ url: 'push' });
     };
 
     // 已读状态变化时（同页其他脚本写入）重新分流
-    window.lexipressRefreshHome = applyFilters;
+    window.lexipressRefreshHome = function () {
+      applyState({});
+    };
 
-    applyFilters();
+    applyState({ url: 'replace' });
   }
 
   /* ----------------------------------------------------------------------
@@ -934,7 +1186,14 @@
     applyTheme(currentTheme(), false);
     bindGlobal();
     bindThemeDots();
-    initHome();
+    // v2.8：catalog-pager.js 是本页 defer 脚本、在 app.js 之后执行，
+    // 而 defer 阶段 readyState 已是 interactive（早于 DOMContentLoaded），
+    // 因此分页内核未就绪时把首页初始化推迟到 DOMContentLoaded（所有 defer 脚本之后）。
+    if (LP.catalogPager || document.readyState === 'complete') {
+      initHome();
+    } else {
+      document.addEventListener('DOMContentLoaded', initHome);
+    }
     initPWA();
     updateBadges();
 

@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import html
 import json
+import math
 import re
 import shutil
 import time
@@ -299,20 +300,26 @@ class SiteBuilder:
         self._clean_article_dirs(out, {a["id"] for a in articles})
 
         featured, rest = self._split_featured(articles)
-        page_size = max(1, int(self.settings.site.articles_per_page or 24))
+        # v2.8 · HybridPaginationEngine：首屏恒定 DOM，只渲染第 1 页真实卡片。
+        page_size = max(1, min(60, int(self.settings.site.articles_per_page or 12)))
+        total_grid_count = len(rest)
+        total_pages = max(1, math.ceil(total_grid_count / page_size)) if total_grid_count else 1
+        first_page = rest[:page_size]
         page_count = 0
         asset_count = 0
 
         # 首页
         html_text = self.env.get_template("index.html").render(
             featured=featured,
-            articles=rest,
+            articles=first_page,
             all_articles=articles,
             sources=self._source_facets(articles),
             categories=self._category_facets(articles),
             difficulties=self._difficulty_facets(articles),
             issue_label=self._issue_label(articles),
             total_count=len(articles),
+            total_grid_count=total_grid_count,
+            total_pages=total_pages,
             page_size=page_size,
             page="home",
             build_time=datetime.now().strftime("%Y-%m-%d %H:%M"),
@@ -455,8 +462,15 @@ class SiteBuilder:
         # .nojekyll（GitHub Pages 必须）
         atomic_write_text(out / ".nojekyll", "")
 
-        # search-index.json
+        # search-index.json（Cmd+K 全局搜索，字段契约保持不变）
         atomic_write_json(out / "search-index.json", self._search_index(articles))
+
+        # v2.8 · 轻量全量目录索引（首页真分页 / 跨页筛选排序的惰性数据源）
+        # 与 search-index.json 一样属于「数据产物」，不计入 asset_count（媒体/音频/订阅源口径）。
+        atomic_write_json(
+            out / "articles-catalog.json",
+            self._articles_catalog(articles, featured["id"] if featured else "", version_hash),
+        )
 
         # 静态资源
         self._copy_static(out)
@@ -719,6 +733,47 @@ class SiteBuilder:
         for child in root.glob("*.mp3"):
             if child.is_file() and child.name not in keep_filenames:
                 child.unlink(missing_ok=True)
+
+    def _articles_catalog(
+        self, articles: list[dict[str, Any]], featured_id: str, version_hash: str
+    ) -> dict[str, Any]:
+        """v2.8 · 生成 `dist/articles-catalog.json`：首页翻页 / 筛选 / 排序的唯一惰性数据源。
+
+        只保留卡片渲染与筛选所需的轻量字段（不含正文、生词、长难句），
+        保证 1000 篇文章的目录仍在数百 KB 量级，且与 `search-index.json` 契约互不影响。
+        """
+
+        items: list[dict[str, Any]] = []
+        for a in articles:
+            items.append(
+                {
+                    "id": a["id"],
+                    "url": a["url"],
+                    "title": a["title"],
+                    "source": a.get("source") or "",
+                    "source_id": a.get("source_id") or "",
+                    "published_at": a.get("published_at") or "",
+                    "published_display": a.get("published_display") or "",
+                    "score": round(float(a.get("score") or 0.0), 2),
+                    "excerpt": truncate(a.get("excerpt") or "", 140),
+                    "editorial_note": (a.get("editorial_note") or "").strip(),
+                    "primary_category": a.get("primary_category") or "",
+                    "category_label": a.get("category_label") or "",
+                    "content_type": a.get("content_type") or "",
+                    "content_type_label": a.get("content_type_label") or "",
+                    "tags": [str(t) for t in (a.get("tags") or [])][:6],
+                    "difficulty": a.get("difficulty") or "",
+                    "word_count": int(a.get("word_count") or 0),
+                    "read_time_min": int(a.get("read_time_min") or 0),
+                    "vocab_count": int(a.get("vocab_count") or 0),
+                }
+            )
+        return {
+            "version_hash": version_hash,
+            "featured_id": featured_id,
+            "total": len(items),
+            "items": items,
+        }
 
     def _search_index(self, articles: list[dict[str, Any]]) -> list[dict[str, Any]]:
         index: list[dict[str, Any]] = []
@@ -1005,6 +1060,7 @@ class SiteBuilder:
             f"{base}/",
             f"{base}/404.html",
             f"{base}/search-index.json",
+            f"{base}/articles-catalog.json",
             f"{base}/static/css/tokens.css",
             f"{base}/static/css/site.css",
             f"{base}/static/js/app.js",
