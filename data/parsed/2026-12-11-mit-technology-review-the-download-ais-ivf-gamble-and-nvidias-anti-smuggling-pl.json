@@ -1,0 +1,602 @@
+{
+  "id": "2026-12-11-mit-technology-review-the-download-ais-ivf-gamble-and-nvidias-anti-smuggling-pl",
+  "url_hash": "1cf2121ae87bd13a467b372f1df07c6d46d2d3c4da81353546a976a4f7c9a037",
+  "title": "The Download: AI’s IVF gamble and Nvidia’s anti-smuggling plan",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Thomas Macaulay",
+  "published_at": "2026-12-11",
+  "original_url": "https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/ivf-stepb.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-11-mit-technology-review-the-download-ais-ivf-gamble-and-nvidias-anti-smuggling-pl/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/ivf-stepb.jpg?resize=1200,600": "media/2026-12-11-mit-technology-review-the-download-ais-ivf-gamble-and-nvidias-anti-smuggling-pl/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/03/Clones-3.jpg?w=840": "media/2026-12-11-mit-technology-review-the-download-ais-ivf-gamble-and-nvidias-anti-smuggling-pl/img_9b2ed186.webp"
+  },
+  "tags": [
+    "The download: ai&#039",
+    "S ivf gamble and",
+    "S anti-smuggling plan",
+    "The download"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 859,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-12T09:45:58+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+    "takeaways": [
+      "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the wo…",
+      "+ A Chinese space weapons test has alarmed US officials. (Axios",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-11。",
+    "structure": "全文 60 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "AI is infiltrating IVF. We don’t know if it’s actually helping.",
+      "zh": "人工智能正在渗透IVF。我们不知道它是否真的有帮助。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Artificial intelligence is rapidly infiltrating medicine—and it might even be able to help people have babies.",
+      "zh": "人工智能正在迅速渗透到医学领域，甚至可能帮助人们生孩子。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "That’s the hope of doctors and scientists exploring ways to improve IVF using AI and automation, from screening sperm to aiding fertilization. Babies “conceived via robot” have already been born, and one company is attempting to automate almost the entire IVF process.",
+      "zh": "这是医生和科学家探索利用人工智能和自动化改善体外受精（从筛选精子到辅助受精）的方法的希望。 “通过机器人受孕”的婴儿已经出生，一家公司正在尝试实现几乎整个试管受精过程的自动化。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Supporters want AI to make IVF more effective, cheaper, and more consistent. The problem is that, as things stand, we don’t really know if AI does improve things. It might even be making them worse, partly because of a phenomenon known as “biocreep.”",
+      "zh": "支持者希望人工智能使 IVF 更有效、更便宜、更一致。问题在于，就目前情况而言，我们并不真正知道人工智能是否确实能改善事情。它甚至可能使情况变得更糟，部分原因是一种被称为“生物蠕变”的现象。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "This story is from The Checkup, our weekly biotech newsletter. Sign up to receive it in your inbox every Thursday.",
+      "zh": "这个故事来自我们的每周生物技术通讯《The Checkup》。注册后每周四都会在您的收件箱中收到它。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Our Roundtables on what happened in 2026 and what's ahead in 2027 is now available on demand",
+      "zh": "我们关于 2026 年发生的事情和 2027 年未来的圆桌会议现已按需提供",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "What were the biggest storylines in AI and climate tech in 2026? And what should we expect in the year ahead? Our reporters explored these questions at an exclusive MIT Technology Review Roundtables event yesterday—and subscribers can now watch it on demand.",
+      "zh": "2026 年人工智能和气候技术领域最大的故事情节是什么？未来一年我们应该期待什么？我们的记者昨天在麻省理工学院技术评论圆桌会议独家活动中探讨了这些问题，订阅者现在可以点播观看。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Want to join the conversation? Subscribe to MIT Technology Review for exclusive access to all our Roundtables.",
+      "zh": "想加入对话吗？订阅《麻省理工学院技术评论》，独家访问我们所有的圆桌会议。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "I’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.",
+      "zh": "我梳理了互联网，为您找到当今最有趣/最重要/最可怕/最迷人的技术故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "1 Nvidia has unveiled a sweeping plan to combat chip diversion",
+      "zh": "1 Nvidia 公布了一项打击芯片转移的全面计划",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "It will retain ownership of its AI systems and track them. (Axios)",
+      "zh": "它将保留其人工智能系统的所有权并对其进行跟踪。 （阿克西奥斯）",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "+ Nvidia has been forced to reshape its business model. (Wired $)",
+      "zh": "+ 英伟达被迫重塑其商业模式。 （有线$）",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "+ But lawmakers from both parties remain alarmed. (NBC News)",
+      "zh": "+ 但两党立法者仍然感到震惊。 （全国广播公司新闻）",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "+ Kash Patel bought into Nvidia as the FBI probed smuggling. (Gizmodo)",
+      "zh": "+ 随着联邦调查局 (FBI) 调查走私案，卡什·帕特尔 (Kash Patel) 买入了英伟达 (Nvidia) 股票。 （小发明）",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "+ Nvidia privately said it can track chips to China. (MIT Technology Review)",
+      "zh": "+ 英伟达私下表示可以追踪芯片运往中国。 （麻省理工科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "2 Hackers have breached the US military's own cyber command",
+      "zh": "2 黑客突破了美军自己的网络指挥",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "It's the latest in a string of attacks on federal agencies. (NBC News $)",
+      "zh": "这是针对联邦机构的一系列攻击中的最新一起。 （全国广播公司新闻$）",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "+ The hackers also targeted platforms the Pentagon uses. (Gizmodo)",
+      "zh": "+ 黑客还针对五角大楼使用的平台。 （小发明）",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "+ A massive wave of cyberattacks has hit Australia. (Guardian)",
+      "zh": "+ 大规模网络攻击袭击了澳大利亚。 （监护人）",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "+ AI is rapidly increasing the threats. (MIT Technology Review)",
+      "zh": "+ 人工智能正在迅速增加威胁。 （麻省理工科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "3 2027 is set to smash global heat records",
+      "zh": "3 2027 年将打破全球高温记录",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "It could beat the old record by 10 times the usual margin. (BBC)",
+      "zh": "它可能比平常的利润高 10 倍。 （英国广播公司）",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "+ El Niño is supercharging global warming. (MIT Technology Review)",
+      "zh": "+ 厄尔尼诺现象加剧了全球变暖。 （麻省理工科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "4 The US Air Force restricted a platform after finding Chinese code",
+      "zh": "4 美国空军发现中国代码后限制某平台",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "An AI firm flagged the code to the military last month. (Reuters $)",
+      "zh": "一家人工智能公司上个月向军方报告了该代码。 （路透社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "+ China is said to have hacked several US agencies. (NYT $)",
+      "zh": "+ 据称中国对数个美国机构进行了黑客攻击。 （纽约时报美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "5 A US general says China's space weapons arsenal is growing",
+      "zh": "5 美国将军称中国太空武器库正在增长",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "It includes lasers and robot arms that can grab satellites. (Bloomberg $)",
+      "zh": "它包括激光器和可以抓取卫星的机械臂。 （彭博社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "+ A Chinese space weapons test has alarmed US officials. (Axios)",
+      "zh": "+ 中国的一次太空武器试验引起了美国官员的警惕。 （阿克西奥斯）",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "6 Putin wants to turn Arctic coal mines into data centers",
+      "zh": "6 普京希望将北极煤矿变成数据中心",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "He's inviting US tech firms to build them with Russia. (Reuters $)",
+      "zh": "他邀请美国科技公司与俄罗斯合作建造它们。 （路透社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "+ Underground, they'd be out of reach of Ukrainian drones. (Gizmodo)",
+      "zh": "+ 在地下，乌克兰无人机无法攻击它们。 （小发明）",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "7 The largest ozone hole in a decade has suddenly closed",
+      "zh": "7 十年来最大的臭氧空洞突然闭合",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "A weakening polar vortex let it fill back in. (Gizmodo)",
+      "zh": "减弱的极地涡旋让它重新填充。（Gizmodo）",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "8 Anthropic CEO Dario Amodei is Time's “Person of the Year”",
+      "zh": "8 Anthropic 首席执行官达里奥·阿莫代 (Dario Amodei) 被《时代》杂志评选为“年度人物”",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "It called Amodei the “author of this dizzying moment\" in AI. (Time)",
+      "zh": "它将阿莫代称为人工智能领域“这个令人眼花缭乱的时刻的创造者”。 （时间）",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "9 Scientists have studied what ;) and :3 really mean",
+      "zh": "9 科学家研究了 ;) 和 :3 的真正含义",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "The mouths matter far more than you might think. (404 Media)",
+      "zh": "嘴巴的重要性远比你想象的要重要。 （404媒体）",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "10 The Milky Way might not collide with Andromeda after all",
+      "zh": "10 银河系最终可能不会与仙女座星系相撞",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Andromeda seems to be drifting sideways too fast. (New Scientist $)",
+      "zh": "仙女座似乎横向漂移得太快了。 （新科学家$）",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "Quote of the day",
+      "zh": "当日报价",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "“From start to finish, this is a counterintelligence catastrophe.”",
+      "zh": "“从开始到结束，这都是一场反情报灾难。”",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "—Representative Jim Himes, the top Democrat on the House Intelligence Committee, slams Jensen Huang's closed-door testimony about Nvidia chips being smuggled into China, Reuters reports.",
+      "zh": "据路透社报道，众议院情报委员会民主党领袖吉姆·海姆斯 (Jim Himes) 猛烈抨击黄仁勋关于 Nvidia 芯片被走私到中国的闭门证词。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "![An older man with the top of his head removed placing a glowing brain into a younger version of himself sitting in a wheelchair in a mock coronation.](https://wp.technologyreview.com/wp-content/uploads/2026/03/Clones-3.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "Inside the stealthy startup that pitched brainless human clones",
+      "zh": "秘密初创公司推销无脑克隆人的内部",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "After operating in secrecy for years, R3 Bio, a California-based startup, suddenly revealed last week that it had raised money to create nonsentient monkey “organ sacks” as an alternative to animal testing. But there is more to the story. And R3 doesn’t want that story told.",
+      "zh": "总部位于加州的初创公司 R3 Bio 在秘密运营多年后，上周突然透露，它已筹集资金制造无知觉的猴子“器官袋”，作为动物试验的替代方案。但这个故事还有更多内容。 R3 不想让这个故事被讲述。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "MIT Technology Review discovered that founder John Schloendorn also pitched a startling, ethically charged vision: “brainless clones” that serve as backup human bodies.",
+      "zh": "《麻省理工科技评论》发现，创始人约翰·施洛恩多恩 (John Schloendorn) 还提出了一个令人震惊的、充满道德色彩的愿景：作为备用人体的“无脑克隆”。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "We can still have nice things",
+      "zh": "我们仍然可以拥有美好的事物",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "A place for comfort, fun, and distraction to brighten up your day. (Got any ideas? Drop me a line.)",
+      "zh": "一个舒适、有趣、分散注意力的地方，让您的一天充满活力。 （有什么想法吗？给我留言。）",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "+ Star Trek has been lovingly reimagined as a classic Italian comedy film.",
+      "zh": "+ 《星际迷航》经过精心重新演绎，成为一部经典的意大利喜剧电影。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "+ How is a computer chip made? This virtual factory tour shows you every step.",
+      "zh": "+ 计算机芯片是如何制造的？这个虚拟工厂参观向您展示了每一步。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "+ Artist Michał Ryszkiewicz makes dazzling animated music videos entirely out of light painting.",
+      "zh": "+ 艺术家 Michał Ryszkiewicz 完全用光画制作令人眼花缭乱的动画音乐视频。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "+ From epic mountain escapes to trails close to home, Komoot makes it easy to discover outdoor adventures that fit your style.",
+      "zh": "+ 从史诗般的山间逃生到离家较近的小径，Komoot 让您轻松发现适合您风格的户外探险活动。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "The Download: the agentic web arrives and the drive for safer roads",
+      "zh": "下载：代理网络到来并推动道路更安全",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "Plus: A $1 trillion tech selloff has deepened fears of an AI bubble.",
+      "zh": "另外：1万亿美元的科技股抛售加深了人们对人工智能泡沫的担忧。",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "The Download: OpenAI’s chief scientist has an AI slowdown plan",
+      "zh": "下载：OpenAI 首席科学家制定了人工智能减速计划",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "Plus: China-linked hackers reportedly used AI to breach US agencies.",
+      "zh": "另外：据报道，与中国有关的黑客利用人工智能入侵美国机构。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "newsletter",
+      "surface": "newsletter",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/ˈnjuːzˌlɛtə/",
+      "pos": "noun",
+      "meaning_zh": "定期发送的出版物，包含当前事件等，通常针对特定主题或面向有限的受众。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v3",
+      "term": "infiltrating",
+      "surface": "infiltrating",
+      "context_en": "AI is infiltrating IVF.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "秘密地渗透、进入或进入。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "artificial",
+      "surface": "Artificial",
+      "context_en": "Artificial intelligence is rapidly infiltrating medicine—and it might even be able to help people have babies.",
+      "phonetic": "/ɑː(ɹ)təˈfɪʃəl/",
+      "pos": "adj.",
+      "meaning_zh": "人造;的技巧。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "intelligence",
+      "surface": "intelligence",
+      "context_en": "Artificial intelligence is rapidly infiltrating medicine—and it might even be able to help people have babies.",
+      "phonetic": "/ɪnˈtɛl.ɪ.d͡ʒəns/",
+      "pos": "n.",
+      "meaning_zh": "思维能力，特别是理解原理、真理、事实或意义、获取知识并将其应用于实践的能力；理解和学习的能力。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "scientists",
+      "surface": "scientists",
+      "context_en": "That’s the hope of doctors and scientists exploring ways to improve IVF using AI and automation, from screening sperm to aiding fertilization.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "其活动利用科学方法来回答有关可测量宇宙的问题。科学家可能参与原创研究，或利用他人的研究结果。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "automation",
+      "surface": "automation",
+      "context_en": "That’s the hope of doctors and scientists exploring ways to improve IVF using AI and automation, from screening sperm to aiding fertilization.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "将机器或设备的控制转换为更自动化的系统（例如计算机或电子控制）的行为或过程。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "fertilization",
+      "surface": "fertilization",
+      "context_en": "That’s the hope of doctors and scientists exploring ways to improve IVF using AI and automation, from screening sperm to aiding fertilization.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "使受孕的行为或过程。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "attempting",
+      "surface": "attempting",
+      "context_en": "Babies “conceived via robot” have already been born, and one company is attempting to automate almost the entire IVF process.",
+      "phonetic": "/əˈtɛmp.tɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "去尝试。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "supporters",
+      "surface": "Supporters",
+      "context_en": "Supporters want AI to make IVF more effective, cheaper, and more consistent.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "【英】A person who gives support to someone or something.（机翻暂不可用）",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "consistent",
+      "surface": "consistent",
+      "context_en": "Supporters want AI to make IVF more effective, cheaper, and more consistent.",
+      "phonetic": "/kənˈsɪstənt/",
+      "pos": "noun",
+      "meaning_zh": "（复数）共存或彼此一致的物体或事实。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "phenomenon",
+      "surface": "phenomenon",
+      "context_en": "It might even be making them worse, partly because of a phenomenon known as “biocreep.”",
+      "phonetic": "/fɪˈnɒmənɒn/",
+      "pos": "noun",
+      "meaning_zh": "可通过感官感知的事物或存在、事件或过程；或事实或事件的发生。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "考研",
+        "TOEFL"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 24 词",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。"
+    },
+    {
+      "id": "s2",
+      "para_index": 43,
+      "en": "Representative Jim Himes, the top Democrat on the House Intelligence Committee, slams Jensen Huang's closed-door testimony about Nvidia chips being smuggled into China, Reuters reports.",
+      "structure": "并列/分句结构 · 共 25 词",
+      "zh": "据路透社报道，众议院情报委员会民主党领袖吉姆·海姆斯 (Jim Himes) 猛烈抨击黄仁勋关于英伟达芯片被走私到中国的闭门证词。"
+    },
+    {
+      "id": "s3",
+      "para_index": 46,
+      "en": "After operating in secrecy for years, R3 Bio, a California-based startup, suddenly revealed last week that it had raised money to create nonsentient monkey “organ sacks” as an alternative to animal testing.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 32 词",
+      "zh": "总部位于加州的初创公司 R3 Bio 在秘密运营多年后，上周突然透露，它已筹集资金制造无知觉的猴子“器官袋”，作为动物试验的替代方案。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

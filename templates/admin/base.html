@@ -86,6 +86,13 @@
       </nav>
 
       <div class="topbar__actions">
+        {# v3.1 · 运行形态徽标 + 一键打开用户数据目录（安装模式下直达 %LOCALAPPDATA%\LexiPress） #}
+        <span class="badge badge--runtime mono" data-role="runtime-mode-badge"
+              data-runtime-mode="{{ runtime_mode or 'source' }}"
+              title="运行模式：{{ runtime_mode_label or '源码模式' }} · 数据目录：{{ user_data_root or '' }}"
+              style="font-size:0.66rem;">{{ runtime_mode_label or '源码模式' }} · v{{ app_version or '3.1.0' }}</span>
+        <button class="btn btn--sm btn--ghost" type="button" data-role="open-data-folder"
+                title="打开用户数据目录（.env / 数据库 / 素材包 / 日志）">📁 数据目录</button>
         {% block topbar_actions %}{% endblock %}
         <span class="badge" data-role="global-task-badge" {{ '' if any_running else 'hidden' }}>
           <span class="dot dot--running"></span><span data-role="global-task-text">运行中</span>

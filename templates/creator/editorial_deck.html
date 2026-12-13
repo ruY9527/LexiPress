@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>{{ deck.cover_title_zh or deck.title_en }} · LexiPress</title>
+  <style>{{ inline_css | safe }}</style>
+</head>
+<body class="theme--{{ theme }}" style="--slide-w: {{ width }}px; --slide-h: {{ height }}px;">
+<div class="deck-stage">
+
+  {% for slide in deck.slides %}
+    {% set page_str = "%02d / %02d" | format(loop.index, deck.slides | length) %}
+
+    {% if slide.kind == 'cover' %}
+    <section class="slide slide--cover" data-slide-kind="cover" data-slide-index="{{ loop.index }}">
+      <div class="cover-hero">
+        {% if slide.cover_src %}
+        <img class="cover-hero__img" src="{{ slide.cover_src }}" alt="">
+        {% else %}
+        <div class="cover-hero__art">
+          <span class="cover-hero__monogram">{{ (deck.title_en[:1] or 'L') | upper }}</span>
+        </div>
+        {% endif %}
+        <div class="cover-hero__fade"></div>
+        <div class="cover-top-bar">
+          <span class="cover-brand">今日外刊精读</span>
+          <div class="cover-badges">
+            {% if deck.category_label %}<span class="cover-badge">{{ deck.category_label }}</span>{% endif %}
+            {% if deck.content_type_label %}<span class="cover-badge">{{ deck.content_type_label }}</span>{% endif %}
+            {% if deck.difficulty %}<span class="cover-badge cover-badge--accent">{{ deck.difficulty }}</span>{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="cover-content">
+        <div class="cover-titles">
+          <div class="cover-accent-bar"></div>
+          <h1 class="cover-title-zh">{{ slide.title_zh }}</h1>
+          <p class="cover-title-en">{{ slide.title_en }}</p>
+          {% if slide.lead_zh %}<p class="cover-lead">{{ slide.lead_zh }}</p>{% endif %}
+        </div>
+        <div class="cover-footer">
+          <span class="cover-meta">{{ deck.source }}{% if deck.published_at %} · {{ deck.published_at }}{% endif %}</span>
+          <span class="cover-swipe">左滑阅读全文 →</span>
+        </div>
+      </div>
+    </section>
+
+    {% elif slide.kind == 'overview' %}
+    <section class="slide slide--overview" data-slide-kind="overview" data-slide-index="{{ loop.index }}">
+      <header class="slide-head">
+        <div class="slide-kicker"><span class="slide-kicker__num">01</span><span>30秒看懂全文</span></div>
+        <span class="slide-page">{{ page_str }}</span>
+      </header>
+      <div class="slide-body">
+        <div class="overview-lead-card">
+          <div class="overview-quote-mark">“</div>
+          <p class="overview-summary">{{ slide.summary_zh }}</p>
+        </div>
+        <div class="takeaway-list">
+          {% for tk in slide.takeaways %}
+          <div class="takeaway-item">
+            <span class="takeaway-num">{{ "%02d" | format(loop.index) }}</span>
+            <p class="takeaway-text">{{ tk }}</p>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="spec-bar">
+          <div class="spec-cell">
+            <div class="spec-cell__label">原刊来源</div>
+            <div class="spec-cell__val">{{ deck.source }}</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-cell__label">精读难度</div>
+            <div class="spec-cell__val">{{ deck.difficulty }} · {{ deck.category_label or '精选' }}</div>
+          </div>
+          <div class="spec-cell">
+            <div class="spec-cell__label">全文篇幅</div>
+            <div class="spec-cell__val">{{ deck.word_count }} 词</div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-foot">
+        <span>{{ deck.source }} · 外刊精读</span>
+        <span class="slide-foot__cta">左滑看核心词汇 →</span>
+      </footer>
+    </section>
+
+    {% elif slide.kind == 'vocab' %}
+    <section class="slide slide--vocab" data-slide-kind="vocab" data-slide-index="{{ loop.index }}">
+      <header class="slide-head">
+        <div class="slide-kicker"><span class="slide-kicker__num">02</span><span>{{ slide.heading or '核心单词总结' }}</span></div>
+        <span class="slide-page">{{ page_str }}</span>
+      </header>
+      <div class="slide-body">
+        <div class="{{ 'vocab-grid' if (slide['items'] | length) > 3 else 'vocab-stack' }}">
+          {% for v in slide["items"] %}
+          <article class="vocab-card">
+            <div class="vocab-card__top">
+              <span class="vocab-term">{{ v.term }}</span>
+              {% if v.pos %}<span class="vocab-pos">{{ v.pos }}</span>{% endif %}
+              {% if v.phonetic %}<span class="vocab-ipa">{{ v.phonetic }}</span>{% endif %}
+            </div>
+            <p class="vocab-meaning">{{ v.meaning_zh }}</p>
+            {% if v.context_html %}
+            <p class="vocab-example">{{ v.context_html | safe }}</p>
+            {% endif %}
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      <footer class="slide-foot">
+        <span>{{ deck.source }} · {{ deck.difficulty }} 词汇总结</span>
+        <span class="slide-foot__cta">左滑自测复习 →</span>
+      </footer>
+    </section>
+
+    {% elif slide.kind == 'quote_dark' %}
+    <section class="slide slide--dark" data-slide-kind="quote_dark" data-slide-index="{{ loop.index }}">
+      <header class="slide-head">
+        <div class="slide-kicker"><span class="slide-kicker__num">03</span><span>黄金长难句精讲</span></div>
+        <span class="slide-page">{{ page_str }}</span>
+      </header>
+      <div class="slide-body">
+        <div class="quote-stack">
+          {% for s in slide["items"] %}
+          <article class="quote-card">
+            <div class="quote-glyph">“</div>
+            <p class="quote-en">{{ s.en }}</p>
+            {% if s.structure %}<span class="quote-structure">{{ s.structure }}</span>{% endif %}
+            {% if s.zh %}<p class="quote-zh">{{ s.zh }}</p>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      <footer class="slide-foot">
+        <span>{{ deck.source }} · 句法精析</span>
+        <span class="slide-foot__cta">左滑看原文精读 →</span>
+      </footer>
+    </section>
+
+    {% elif slide.kind == 'excerpt' %}
+    <section class="slide slide--excerpt" data-slide-kind="excerpt" data-slide-index="{{ loop.index }}">
+      <header class="slide-head">
+        <div class="slide-kicker"><span class="slide-kicker__num">01</span><span>全文双语精读</span></div>
+        <span class="slide-page">{{ page_str }}</span>
+      </header>
+      <div class="slide-body">
+        <div class="reading-sheet">
+          {% for p in slide["items"] %}
+          <article class="reading-para">
+            <p class="reading-para__en"><span class="reading-para__num">{{ p.para_label or ('%02d' | format(p.para_num)) }}</span>{{ p.en }}</p>
+            {% if p.zh %}<p class="reading-para__zh">{{ p.zh }}</p>{% endif %}
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      <footer class="slide-foot">
+        <span>{{ deck.source }} · 全文双语对照</span>
+        <span class="slide-foot__cta">左滑继续阅读 →</span>
+      </footer>
+    </section>
+
+    {% elif slide.kind == 'selfcheck' %}
+    <section class="slide slide--selfcheck" data-slide-kind="selfcheck" data-slide-index="{{ loop.index }}">
+      <header class="slide-head">
+        <div class="slide-kicker"><span class="slide-kicker__num">03</span><span>遮住右边测一测</span></div>
+        <span class="slide-page">{{ page_str }}</span>
+      </header>
+      <div class="slide-body">
+        <div class="check-intro">
+          <h2 class="check-title">今日词汇速测清单</h2>
+          <p class="check-sub">右手拇指盖住右栏释义，看看今天记住了几个？</p>
+        </div>
+        <div class="check-table">
+          <div class="check-row check-row--head">
+            <div class="check-left">英文词元 · 音标</div>
+            <div class="check-right">中文释义（遮住自测）</div>
+          </div>
+          {% for v in slide["items"] %}
+          <div class="check-row">
+            <div class="check-left">
+              <span class="check-word">{{ v.term }}</span>
+              {% if v.phonetic %}<span class="check-ipa">{{ v.pos }} {{ v.phonetic }}</span>{% endif %}
+            </div>
+            <div class="check-right">{{ v.short_zh }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        <div class="check-cta-box">
+          <div>
+            <div class="check-cta-box__text">🎧 配套中英双语精读播客已同步</div>
+            <div class="check-cta-box__sub">点赞收藏，通勤路上反复磨耳朵</div>
+          </div>
+        </div>
+      </div>
+      <footer class="slide-foot">
+        <span>{{ deck.source }} · {{ deck.difficulty }} 精读</span>
+        <span class="slide-foot__cta">完 · 收藏复习</span>
+      </footer>
+    </section>
+    {% endif %}
+  {% endfor %}
+
+  {% if include_square_cover %}
+  <section class="slide slide--square" data-slide-kind="square_cover">
+    <div class="square-bg">
+      {% if deck.cover_src %}
+      <img class="square-bg__img" src="{{ deck.cover_src }}" alt="">
+      {% endif %}
+      <div class="square-bg__scrim"></div>
+      <div class="square-inner">
+        <span class="square-pill">外刊精读播客 · 双语精讲</span>
+        <div class="square-titles">
+          <h1 class="square-title-zh">{{ deck.cover_title_zh }}</h1>
+          <p class="square-title-en">{{ deck.title_en }}</p>
+        </div>
+        <div class="square-foot">
+          <span>{{ deck.source }} · {{ deck.difficulty }}</span>
+          <span>LexiPress 每日外刊</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+</div>
+<script id="fulltext-paragraphs-json" type="application/json">{{ deck.fulltext_paragraphs | tojson }}</script>
+<script id="deck-meta-json" type="application/json">{{ {"source": deck.source, "difficulty": deck.difficulty} | tojson }}</script>
+</body>
+</html>

@@ -22,7 +22,17 @@ from fastapi.responses import FileResponse, StreamingResponse
 
 from .. import social_bridge as social
 from ..builder import SiteBuilder
-from ..config import DATA_DIR, DIST_DIR, ROOT_DIR, atomic_write_json, load_feeds, load_settings, save_feeds
+from ..config import (
+    DATA_DIR,
+    DIST_DIR,
+    OUTPUT_DIR,
+    ROOT_DIR,
+    USER_DATA_ROOT,
+    atomic_write_json,
+    load_feeds,
+    load_settings,
+    save_feeds,
+)
 from ..harvester.base import LOG_BUS, log
 from ..harvester.pipeline import HarvesterPipeline
 from ..models import ArticleStatus, SourceConfig, SourceType
@@ -32,6 +42,7 @@ from ..harvester.pipeline import compute_score
 from ..models import RawArticle
 from ..models import ParsedArticle
 from ..parser import StudyParser, _populate_vocab_context, _locate_sentences
+from ..runtime_paths import describe_runtime
 from ..safepaths import TARGET_LABELS, TARGET_ORDER, UnsafePath, resolve_open_target
 from ..utils import normalize_url, url_hash, count_words, read_time_minutes, iso_now
 from ..storage import STATUS_LABELS, Storage
@@ -1409,12 +1420,13 @@ async def synthesize_article_tts(article_id: str, payload: dict[str, Any] = Body
 # v2.7 Phase 1 · 素材工厂（DailyCreatorKit）控制接口
 # ---------------------------------------------------------------------------
 
-CREATOR_OUTPUT_DIR = ROOT_DIR / "output" / "creator"
+CREATOR_OUTPUT_DIR = OUTPUT_DIR / "creator"
 CREATOR_PACK_LIMIT = 30
 
 CREATOR_RATIOS = ("xhs", "douyin", "square", "long")
 CREATOR_AUDIO_MODES = ("both", "bilingual", "en", "none")
-CREATOR_TEMPLATES = ("editorial-paper", "vocab-notes", "deep-ink")
+# v3.1：对外只暴露 4 套正式主题（deep-ink 作为旧别名仍可在 CLI 兼容使用）
+CREATOR_TEMPLATES = ("apple-minimal", "editorial-paper", "dark-gold", "vocab-notes")
 
 
 class CreatorRunRequest(BaseModel):
@@ -1425,12 +1437,48 @@ class CreatorRunRequest(BaseModel):
     article_id: str = ""
     ratio: Literal["xhs", "douyin", "square", "long"] = "xhs"
     audio_mode: Literal["both", "bilingual", "en", "none"] = "both"
-    max_cards: int = Field(default=9, ge=1, le=60)
-    fulltext: bool = False
+    max_cards: int = Field(default=0, ge=0, le=120)
+    fulltext: bool = True
     max_audio_paras: int = Field(default=12, ge=0, le=300)
-    card_template: Literal["editorial-paper", "vocab-notes", "deep-ink"] = "editorial-paper"
+    card_template: Literal["apple-minimal", "editorial-paper", "dark-gold", "vocab-notes", "deep-ink"] = "apple-minimal"
     skip_crawl: bool = False
     force: bool = False
+
+
+def _relative_posix(path: Path, base: Path) -> str:
+    """把 ``path`` 转成相对 ``base`` 的 POSIX 形式；越界时返回空串。"""
+
+    try:
+        return path.resolve().relative_to(base.resolve()).as_posix()
+    except (OSError, ValueError):
+        return ""
+
+
+def _creator_pack_pdf_fields(pack_dir: Path, data: dict[str, Any]) -> dict[str, Any]:
+    """从 manifest 抽取 2 份 A4 PDF 的相对路径（不存在则回退扫描 ``pdf/`` 目录）。"""
+
+    pdf = data.get("pdf") if isinstance(data.get("pdf"), dict) else {}
+    bilingual = str(pdf.get("bilingual_pdf") or "").strip()
+    en_only = str(pdf.get("en_only_pdf") or "").strip()
+
+    if not bilingual or not en_only:
+        pdf_dir = pack_dir / "pdf"
+        if pdf_dir.is_dir():
+            for candidate in sorted(pdf_dir.glob("*.pdf")):
+                name = candidate.name.lower()
+                if not bilingual and ("bilingual" in name or "双语" in candidate.name):
+                    bilingual = str(candidate)
+                elif not en_only and ("en_only" in name or "en-only" in name):
+                    en_only = str(candidate)
+
+    bi_rel = _relative_posix(Path(bilingual), pack_dir) if bilingual else ""
+    en_rel = _relative_posix(Path(en_only), pack_dir) if en_only else ""
+    return {
+        "pdf_bilingual": bi_rel,
+        "pdf_en_only": en_rel,
+        "has_bilingual_pdf": bool(bi_rel),
+        "has_en_only_pdf": bool(en_rel),
+    }
 
 
 def _creator_pack_summary(manifest_path: Path) -> dict[str, Any] | None:
@@ -1479,6 +1527,8 @@ def _creator_pack_summary(manifest_path: Path) -> dict[str, Any] | None:
         # v3.0：4 平台发布台账（manifest 内嵌 publish_status，缺省补齐 pending）
         "publish_status": social.PublishingLedger.status_map(data),
         "draft_shots": shots,
+        # v3.1：双 PDF（双语精读 / 纯英文阅读）相对素材包目录的路径
+        **_creator_pack_pdf_fields(manifest_path.parent, data),
     }
 
 
@@ -1509,6 +1559,62 @@ async def creator_packs(limit: int = Query(default=CREATOR_PACK_LIMIT, ge=1, le=
             "audio_modes": list(CREATOR_AUDIO_MODES),
             "templates": list(CREATOR_TEMPLATES),
         }
+    )
+
+
+#: v3.1 素材包双 PDF 的 kind 白名单 → manifest/summary 字段名
+CREATOR_PDF_FIELDS: dict[str, str] = {
+    "bilingual": "pdf_bilingual",
+    "en_only": "pdf_en_only",
+}
+CREATOR_PDF_LABELS: dict[str, str] = {
+    "bilingual": "双语精读 PDF（带翻译）",
+    "en_only": "纯英文阅读 PDF（无翻译）",
+}
+
+
+@router.get("/creator/packs/{pack_name}/file")
+async def creator_pack_file(
+    pack_name: str,
+    kind: str = Query(default="bilingual"),
+    download: bool = Query(default=False),
+) -> FileResponse:
+    """安全读取素材包内的 2 份 A4 PDF（只读，路径严格限制在素材包目录内）。"""
+
+    key = str(kind or "").strip().lower()
+    if key not in CREATOR_PDF_FIELDS:
+        raise HTTPException(status_code=422, detail=f"kind 只能是 {', '.join(CREATOR_PDF_FIELDS)} 之一")
+    try:
+        pack_dir = social.resolve_pack_dir(pack_name, CREATOR_OUTPUT_DIR)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    manifest_path = pack_dir / "manifest.json"
+    if not manifest_path.is_file():
+        raise HTTPException(status_code=404, detail="素材包缺少 manifest.json")
+    try:
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(status_code=422, detail=f"manifest.json 无法解析：{exc}") from exc
+    fields = _creator_pack_pdf_fields(pack_dir, data if isinstance(data, dict) else {})
+    relative = str(fields.get(CREATOR_PDF_FIELDS[key]) or "")
+    if not relative:
+        raise HTTPException(status_code=404, detail=f"该素材包未生成{CREATOR_PDF_LABELS[key]}")
+
+    try:
+        target = (pack_dir / relative).resolve()
+        pack_resolved = pack_dir.resolve()
+    except OSError as exc:
+        raise HTTPException(status_code=422, detail=f"路径无法解析：{exc}") from exc
+    if not target.is_relative_to(pack_resolved):
+        raise HTTPException(status_code=403, detail="PDF 路径越出素材包目录")
+    if not target.is_file():
+        raise HTTPException(status_code=404, detail="PDF 文件不存在")
+
+    return FileResponse(
+        target,
+        media_type="application/pdf",
+        filename=target.name if download else None,
     )
 
 
@@ -1626,6 +1732,23 @@ async def system_open_folder(request: Request, payload: dict[str, Any] = Body(de
         {"target": target, "path": str(resolved), "label": TARGET_LABELS.get(target, target)},
         "已在资源管理器中打开",
     )
+
+
+@router.get("/system/runtime")
+async def system_runtime() -> dict[str, Any]:
+    """v3.1：运行形态 / 数据目录 / 版本号（后台顶栏与设置抽屉展示）。"""
+
+    from .. import __version__
+
+    info = describe_runtime()
+    info["app_version"] = str(__version__)
+    info["env_exists"] = Path(ENV_FILE).is_file()
+    info["label"] = {
+        "source": "源码模式",
+        "portable": "便携免安装",
+        "installed": "安装版",
+    }.get(str(info.get("mode")), str(info.get("mode")))
+    return ok(info)
 
 
 # ---------------------------------------------------------------------------
@@ -1928,7 +2051,7 @@ ENV_ALLOWLIST: tuple[str, ...] = (
 )
 ENV_SECRET_KEYS: tuple[str, ...] = ("LLM_API_KEY", "DEEPL_API_KEY")
 ENV_UNCHANGED = "__UNCHANGED__"
-ENV_FILE = ROOT_DIR / ".env"
+ENV_FILE = USER_DATA_ROOT / ".env"
 
 MASKED_TAIL = 4
 MASKED_HEAD = 3

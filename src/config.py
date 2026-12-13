@@ -19,21 +19,48 @@ import yaml
 from dotenv import load_dotenv
 
 from .models import SourceConfig, SourceType
+from .runtime_paths import (
+    bootstrap_user_home,
+    get_bundle_root,
+    get_runtime_mode,
+    get_user_data_root,
+    is_frozen,
+)
 
 # ---------------------------------------------------------------------------
-# 路径
+# 路径（v3.1：只读程序资源 与 可写用户数据 彻底解耦）
+#
+# 源码态（未冻结且未设 LEXIPRESS_HOME）下：
+#     BUNDLE_ROOT == USER_DATA_ROOT == 项目根目录
+# 因此下方全部常量与 v3.0 的 `ROOT_DIR / subdir` 完全一致，100% 向后兼容。
+#
+# 冻结态（PyInstaller 安装包 / 便携版）下：
+#     BUNDLE_ROOT   = sys._MEIPASS（只读，随安装目录分发）
+#     USER_DATA_ROOT = %LOCALAPPDATA%\LexiPress 或 exe 同级目录（便携）
 # ---------------------------------------------------------------------------
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-CONFIG_DIR = ROOT_DIR / "config"
-DATA_DIR = ROOT_DIR / "data"
-PARSED_DIR = DATA_DIR / "parsed"
-TEMPLATES_DIR = ROOT_DIR / "templates"
+#: 只读程序资源根目录（templates / 默认 config / wordlists / assets）
+BUNDLE_ROOT = get_bundle_root()
+#: 可写用户数据根目录（配置副本 / 数据库 / 素材包 / 日志 / dist）
+USER_DATA_ROOT = get_user_data_root()
+#: 向后兼容别名：v3.0 及更早版本中的项目根目录语义（源码态恒等于源码根）
+ROOT_DIR = BUNDLE_ROOT
+
+# ---- 只读资源 ----
+TEMPLATES_DIR = BUNDLE_ROOT / "templates"
 SITE_TEMPLATES_DIR = TEMPLATES_DIR / "site"
 ADMIN_TEMPLATES_DIR = TEMPLATES_DIR / "admin"
 STATIC_SRC_DIR = TEMPLATES_DIR / "site" / "static"
-DIST_DIR = ROOT_DIR / "dist"
-LOG_DIR = ROOT_DIR / "logs"
+WORDLISTS_DIR = BUNDLE_ROOT / "data" / "wordlists"
+ASSETS_DIR = BUNDLE_ROOT / "assets"
+
+# ---- 可写用户数据 ----
+CONFIG_DIR = USER_DATA_ROOT / "config"
+DATA_DIR = USER_DATA_ROOT / "data"
+PARSED_DIR = DATA_DIR / "parsed"
+DIST_DIR = USER_DATA_ROOT / "dist"
+LOG_DIR = USER_DATA_ROOT / "logs"
+OUTPUT_DIR = USER_DATA_ROOT / "output"
 
 AUDIO_DIR = DATA_DIR / "audio"
 MEDIA_DIR = DATA_DIR / "media"
@@ -45,11 +72,16 @@ FEEDS_FILE = CONFIG_DIR / "feeds.yaml"
 INDEX_FILE = DATA_DIR / "index.json"
 DB_FILE = DATA_DIR / "lexipress.db"
 
+#: `.env` 搜索顺序（用户数据目录优先，源码目录兜底以兼容既有开发习惯）
+ENV_CANDIDATES: tuple[Path, ...] = tuple(
+    dict.fromkeys((USER_DATA_ROOT / ".env", BUNDLE_ROOT / ".env"))
+)
+
 
 def ensure_dirs() -> None:
-    """确保运行所需目录存在。"""
+    """确保运行所需的可写目录存在（安装态下写入 USER_DATA_ROOT，不碰 Program Files）。"""
 
-    for d in (DATA_DIR, PARSED_DIR, DIST_DIR, LOG_DIR, AUDIO_DIR, MEDIA_DIR):
+    for d in (CONFIG_DIR, DATA_DIR, PARSED_DIR, DIST_DIR, LOG_DIR, AUDIO_DIR, MEDIA_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
 
@@ -258,7 +290,10 @@ def load_settings(reload: bool = False) -> Settings:
     if reload:
         load_settings.cache_clear()
 
-    load_dotenv(ROOT_DIR / ".env", override=False)
+    # 用户数据目录的 .env 优先；源码目录 .env 作为兼容兜底（同一路径时只会实际加载一次）。
+    for env_file in ENV_CANDIDATES:
+        if env_file.is_file():
+            load_dotenv(env_file, override=False)
 
     raw = _read_yaml(SETTINGS_FILE)
     site_raw = raw.get("site") or {}

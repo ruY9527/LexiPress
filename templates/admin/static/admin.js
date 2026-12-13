@@ -406,6 +406,44 @@
   }
   A.openOutputFolder = openOutputFolder;
 
+  /* ----------------------------------------------------------------------
+     v3.1 · 「打开数据目录」：安装模式下直达 %LOCALAPPDATA%\LexiPress
+     （.env / 数据库 / 素材包 / 日志都在这里），浏览器模式走白名单 API。
+     ---------------------------------------------------------------------- */
+  async function openDataFolder(subpath) {
+    var sub = subpath || '';
+    var bridge = window.pywebview && window.pywebview.api;
+    if (bridge && typeof bridge.open_folder === 'function') {
+      try {
+        var res = await bridge.open_folder('user_data', sub);
+        toast((res && res.message) || '已打开数据目录', res && res.ok === false ? 'error' : 'ok');
+        return res;
+      } catch (e) {
+        toast('打开失败：' + (e && e.message ? e.message : e), 'error');
+        return null;
+      }
+    }
+    try {
+      var payload = await api('/api/system/open-folder', {
+        method: 'POST',
+        body: { target: 'user_data', subpath: sub }
+      });
+      toast(payload.message || '已打开数据目录', 'ok');
+      return payload;
+    } catch (e) {
+      toast('打开失败：' + e.message, 'error');
+      return null;
+    }
+  }
+  A.openDataFolder = openDataFolder;
+
+  document.addEventListener('click', function (event) {
+    var btn = event.target.closest('[data-role="open-data-folder"]');
+    if (!btn) return;
+    event.preventDefault();
+    openDataFolder('');
+  });
+
   function boot() {
     startTaskPolling();
     initDesktopMode();

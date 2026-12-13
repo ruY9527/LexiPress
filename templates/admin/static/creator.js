@@ -60,7 +60,7 @@
       article_id: '',
       ratio: 'xhs',
       audio_mode: 'both',
-      card_template: 'editorial-paper',
+      card_template: 'apple-minimal',
       max_cards: 9,
       max_audio_paras: 12,
       skip_crawl: false,
@@ -214,6 +214,55 @@
     );
   }
 
+  /* v3.1 · 双 PDF 入口：「双语精读 PDF（带翻译）」与「纯英文阅读 PDF（无翻译）」 */
+  function pdfButtons(pack) {
+    var html = '';
+    if (pack.has_bilingual_pdf) {
+      html +=
+        '<button class="btn btn--sm" type="button" data-pack-action="pdf" data-kind="bilingual" ' +
+        'title="A4 全文 + 逐段翻译 + 生词 + 长难句">📄 打开双语精读 PDF（带翻译）</button>';
+    }
+    if (pack.has_en_only_pdf) {
+      html +=
+        '<button class="btn btn--sm btn--ghost" type="button" data-pack-action="pdf" data-kind="en_only" ' +
+        'title="A4 纯英文全文，适合通读与打印">📄 打开纯英文阅读 PDF（无翻译）</button>';
+    }
+    return html;
+  }
+
+  /**
+   * 打开素材包内的 A4 PDF：
+   * - 桌面壳：优先 window.pywebview.api.open_path() 用系统默认 PDF 阅读器打开；
+   * - 浏览器：走 /api/creator/packs/<pack>/file?kind=... 预览（下载参数供手动另存）。
+   */
+  async function openPackPdf(pack, kind) {
+    var rel = kind === 'en_only' ? pack.pdf_en_only : pack.pdf_bilingual;
+    if (!rel) {
+      A.toast('该素材包未生成对应 PDF', 'error');
+      return;
+    }
+    var bridge = window.pywebview && window.pywebview.api;
+    var base = String(pack.pack_dir || '').replace(/\\/g, '/').replace(/\/+$/, '');
+    if (bridge && typeof bridge.open_path === 'function' && base) {
+      try {
+        var res = await bridge.open_path(base + '/' + rel);
+        if (res && res.ok) {
+          A.toast(res.message || '已用系统默认阅读器打开', 'ok');
+          return;
+        }
+        throw new Error((res && (res.message || res.error)) || '桌面桥拒绝该文件');
+      } catch (err) {
+        A.toast('打开失败：' + (err && err.message ? err.message : err), 'error');
+        return;
+      }
+    }
+    window.open(
+      '/api/creator/packs/' + encodeURIComponent(pack.pack_name) + '/file?kind=' + encodeURIComponent(kind),
+      '_blank',
+      'noopener'
+    );
+  }
+
   function cardHtml(pack) {
     var tags = (pack.audio_modes || [])
       .map(function (mode) {
@@ -245,6 +294,7 @@
       PLATFORM_ROWS.map(function (row) { return platformRowHtml(pack, row); }).join('') +
       '</div>' +
       '<div class="pack-card__actions">' +
+      pdfButtons(pack) +
       '<button class="btn btn--sm btn--ghost" type="button" data-pack-action="open">📂 打开素材文件夹</button>' +
       '</div>' +
       '</article>'
@@ -808,6 +858,10 @@
     var action = btn.getAttribute('data-pack-action');
     if (action === 'open') {
       openFolder('creator_output', pack.pack_name);
+      return;
+    }
+    if (action === 'pdf') {
+      openPackPdf(pack, btn.getAttribute('data-kind') || 'bilingual');
       return;
     }
     if (action === 'draft') {

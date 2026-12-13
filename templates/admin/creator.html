@@ -53,6 +53,24 @@
   </p>
 </section>
 
+{# ---------------- v3.1 运行形态与数据目录 ---------------- #}
+<section class="card creator-runtime" data-role="creator-runtime" style="margin-top:12px;">
+  <div class="card__body" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+    <span class="badge mono" data-role="creator-runtime-mode" style="font-size:0.68rem;">
+      {{ runtime_mode_label or '源码模式' }} · v{{ app_version or '3.1.0' }}
+    </span>
+    <span class="mono" style="font-size:0.7rem;color:var(--text-muted);word-break:break-all;">
+      数据目录：{{ user_data_root or '' }}
+    </span>
+    <span class="mono" style="font-size:0.7rem;color:var(--text-muted);">
+      .env / 数据库 / 素材包 / 双 PDF 全在这里
+    </span>
+    <button class="btn btn--sm btn--ghost" type="button" data-role="open-data-folder" style="margin-left:auto;">
+      📁 打开数据目录
+    </button>
+  </div>
+</section>
+
 {# ---------------- 表单区 ---------------- #}
 <section class="card creator-form-card" style="margin-top:16px;">
   <div class="card__head">
@@ -93,18 +111,20 @@
       </fieldset>
 
       <fieldset class="creator-group">
-        <legend class="label">卡片主题</legend>
+        <legend class="label">卡片风格（4 套主题，默认苹果极简）</legend>
         <div class="seg" data-group="card_template">
-          <label class="seg__item"><input type="radio" name="card_template" value="editorial-paper" checked><span>晨纸</span></label>
-          <label class="seg__item"><input type="radio" name="card_template" value="vocab-notes"><span>羊皮纸</span></label>
-          <label class="seg__item"><input type="radio" name="card_template" value="deep-ink"><span>深夜墨</span></label>
+          <label class="seg__item"><input type="radio" name="card_template" value="apple-minimal" checked><span>苹果极简</span></label>
+          <label class="seg__item"><input type="radio" name="card_template" value="editorial-paper"><span>暖纸杂志</span></label>
+          <label class="seg__item"><input type="radio" name="card_template" value="dark-gold"><span>黑金科技</span></label>
+          <label class="seg__item"><input type="radio" name="card_template" value="vocab-notes"><span>羊皮纸手账</span></label>
         </div>
+        <div class="creator-hint">素材包同时产出「双语精读 PDF（带翻译）」与「纯英文阅读 PDF（无翻译）」两份 A4 文档。</div>
       </fieldset>
 
       <div class="creator-numbers">
         <div class="field">
-          <label class="label" for="creator-max-cards">卡片上限</label>
-          <input class="input" id="creator-max-cards" type="number" min="1" max="60" step="1" value="9" data-field="max_cards">
+          <label class="label" for="creator-max-cards">卡片上限（0 = 全文不截断）</label>
+          <input class="input" id="creator-max-cards" type="number" min="0" max="120" step="1" value="0" data-field="max_cards">
         </div>
         <div class="field">
           <label class="label" for="creator-max-audio">双语朗读段数（0 = 全文）</label>
@@ -120,8 +140,8 @@
             <span>允许重复出包（忽略历史记录）</span>
           </label>
           <label class="check-row">
-            <input class="checkbox" type="checkbox" data-field="fulltext">
-            <span>生成全文全部段落卡片（不截断）</span>
+            <input class="checkbox" type="checkbox" data-field="fulltext" checked>
+            <span>生成整篇全文双语卡片（默认开启，逐段完整不截断）</span>
           </label>
         </div>
       </div>

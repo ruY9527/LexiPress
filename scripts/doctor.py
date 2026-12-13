@@ -36,9 +36,11 @@ from src.config import (  # noqa: E402
     PARSED_DIR,
     ROOT_DIR,
     SETTINGS_FILE,
+    USER_DATA_ROOT,
     load_feeds,
     load_settings,
 )
+from src.runtime_paths import get_runtime_mode, is_frozen  # noqa: E402
 
 # dist/ 必须具备的产物（v2.2 加入 PWA 与订阅源；v2.8 加入首页真分页目录索引）
 REQUIRED_DIST_FILES: tuple[str, ...] = (
@@ -193,6 +195,7 @@ class Doctor:
 
     # ---- 主流程 ----
     def run(self) -> dict[str, Any]:
+        self._check_runtime()
         self._check_config()
         self._check_env()
         self._check_index_consistency()
@@ -208,6 +211,40 @@ class Doctor:
     # ------------------------------------------------------------------
     # 1. 配置
     # ------------------------------------------------------------------
+    # ------------------------------------------------------------------
+    # 0. 运行形态（v3.1 安装包 / 便携版 / 源码态）
+    # ------------------------------------------------------------------
+    def _check_runtime(self) -> None:
+        """报告运行形态与可写数据目录，并验证数据目录确实可写。"""
+
+        mode = get_runtime_mode()
+        label = {"source": "源码模式", "portable": "便携免安装", "installed": "安装版"}.get(mode, mode)
+        writable = False
+        try:
+            probe = Path(USER_DATA_ROOT)
+            probe.mkdir(parents=True, exist_ok=True)
+            writable = os.access(str(probe), os.W_OK)
+        except OSError:
+            writable = False
+        self.add(
+            "runtime_mode",
+            "运行形态",
+            "运行模式与数据目录可写",
+            PASS if writable else FAIL,
+            f"{label}（{mode}）· 数据目录 {USER_DATA_ROOT}",
+            hint="" if writable else "数据目录不可写，请检查 LEXIPRESS_HOME 或安装权限",
+            runtime_mode=mode,
+            user_data_root=str(USER_DATA_ROOT),
+        )
+        if is_frozen():
+            self.add(
+                "runtime_bundle",
+                "运行形态",
+                "只读程序资源目录",
+                PASS if Path(ROOT_DIR).exists() else WARN,
+                str(ROOT_DIR),
+            )
+
     def _check_config(self) -> None:
         if not SETTINGS_FILE.exists():
             self.add("settings_file", "配置", "config/settings.yaml 存在", FAIL, "文件缺失")
@@ -299,8 +336,10 @@ class Doctor:
     # 2. .env 与密钥
     # ------------------------------------------------------------------
     def _check_env(self) -> None:
-        env_file = self.root / ".env"
-        env_example = self.root / ".env.example"
+        # v3.1：安装/便携态的用户 `.env` 位于 USER_DATA_ROOT；
+        # 源码态 USER_DATA_ROOT 就是项目根目录，行为不变。
+        env_file = Path(USER_DATA_ROOT) / ".env"
+        env_example = Path(USER_DATA_ROOT) / ".env.example"
         if env_file.exists():
             size = env_file.stat().st_size
             self.add("env_file", "密钥", ".env 文件存在", PASS, f"{size} 字节")
@@ -460,6 +499,19 @@ class Doctor:
         if not DIST_DIR.exists():
             self.add("dist_dir", "产物", "dist/ 目录存在", WARN, "未构建", hint="运行 `python main.py --build-only`")
             return
+        # v3.1：安装/便携版首次启动时 dist/ 只有空目录（站点由首次 --desktop 自动构建），
+        # 「还没构建」属于预期状态而非产物损坏，因此降级为 WARN 并跳过逐项校验，
+        # 避免全新用户数据目录下 `LexiPress.exe --doctor` 出现假失败。
+        if not (DIST_DIR / "index.html").exists():
+            self.add(
+                "dist_dir",
+                "产物",
+                "dist/ 已构建",
+                WARN,
+                "尚未构建（首次启动桌面端或执行 --build-only 会自动生成）",
+                hint="python main.py --build-only",
+            )
+            return
         missing = [name for name in REQUIRED_DIST_FILES if not (DIST_DIR / name).exists()]
         if missing:
             self.add(
@@ -508,6 +560,17 @@ class Doctor:
     # 5. 构建纯净性（红线）
     # ------------------------------------------------------------------
     def _check_build_purity(self) -> None:
+        if is_frozen():
+            # 冻结分发版不含源码树（requirements-build.txt / src/*.py 都是打包输入），
+            # 源码纯净性已在构建期（CI 源码态 `--doctor`）校验，此处不重复误判。
+            self.add(
+                "build_purity_frozen",
+                "构建纯净性",
+                "冻结分发版按源码态纯净性结论发布",
+                PASS,
+                "安装包由 CI 在源码态 0 失败后构建，requirements-build.txt 保持 4 个轻量包",
+            )
+            return
         build_req = self.root / "requirements-build.txt"
         if not build_req.exists():
             self.add("build_req", "构建纯净性", "requirements-build.txt 存在", FAIL, "文件缺失")

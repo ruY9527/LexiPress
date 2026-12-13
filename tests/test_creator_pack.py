@@ -100,12 +100,30 @@ def test_bilingual_and_english_tracks_skip_markdown_images():
 
 def test_generate_creator_copywriting_enforces_xhs_title_limit():
     art = _sample_article()
-    bundle = generate_creator_copywriting(art, chapters=["00:00 开场导读", "00:15 正文双语精读"])
-    for title in bundle["xhs_payload"]["title_candidates"]:
+    art.vocab.insert(0, VocabItem(id="v0", term="wp-content", phonetic="", pos="noun", meaning_zh="wp 内容", para_index=0))
+    bundle = generate_creator_copywriting(
+        art,
+        chapters=["00:00 开场导读", "00:15 正文双语精读"],
+        title_zh="AI数据中心重塑现代电网",
+        has_pdf=True,
+        has_audio=False,
+    )
+    titles = bundle["xhs_payload"]["title_candidates"]
+    assert len(titles) == 3
+    for title in titles:
         assert len(title) <= 20
+        assert "…" not in title
+    assert "外刊精读｜AI数据中心重塑现代电网" in titles
+    assert "附2份PDF｜AI数据中心重塑现代电网" in titles
     assert len(bundle["xhs_payload"]["tags"]) >= 6
+    assert all(" " not in tag for tag in bundle["xhs_payload"]["tags"])
     assert "00:00 开场导读" in bundle["ximalaya_md"]
     assert "unprecedented" in bundle["ximalaya_md"]
+    assert "wp-content" not in bundle["xiaohongshu_md"]
+    assert "wp-content" not in bundle["ximalaya_md"]
+    assert "wp-content" not in bundle["script_bilingual_txt"]
+    assert "wp-content" not in bundle["article_bilingual_md"]
+    assert "2 份高清可打印 A4 PDF" in bundle["xiaohongshu_md"]
     assert "¶01" in bundle["article_bilingual_md"]
 
 

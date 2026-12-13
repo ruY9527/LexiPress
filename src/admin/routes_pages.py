@@ -16,6 +16,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from ..config import ADMIN_TEMPLATES_DIR, DIST_DIR, INDEX_FILE, load_feeds, load_settings
+from ..runtime_paths import get_runtime_mode, get_user_data_root
 from ..storage import STATUS_LABELS, Storage
 from .tasks import TASKS
 
@@ -34,6 +35,12 @@ STATUS_TABS = [
 ]
 
 
+def _app_version() -> str:
+    from .. import __version__
+
+    return str(__version__)
+
+
 def _render(request: Request, name: str, context: dict[str, Any]) -> HTMLResponse:
     """跨 Starlette 版本的 TemplateResponse 封装。"""
 
@@ -43,8 +50,16 @@ def _render(request: Request, name: str, context: dict[str, Any]) -> HTMLRespons
         return templates.TemplateResponse(name, context)
 
 
+RUNTIME_MODE_LABELS: dict[str, str] = {
+    "source": "源码模式",
+    "portable": "便携免安装",
+    "installed": "安装版",
+}
+
+
 def _context(request: Request, page: str, **extra: Any) -> dict[str, Any]:
     settings = load_settings()
+    runtime_mode = get_runtime_mode()
     base: dict[str, Any] = {
         "request": request,
         "page": page,
@@ -56,6 +71,11 @@ def _context(request: Request, page: str, **extra: Any) -> dict[str, Any]:
         "status_labels": STATUS_LABELS,
         "status_tabs": STATUS_TABS,
         "base_url": "",
+        # v3.1：运行形态 / 用户数据目录 / 版本号（顶栏展示 + 「打开数据目录」入口）
+        "runtime_mode": runtime_mode,
+        "runtime_mode_label": RUNTIME_MODE_LABELS.get(runtime_mode, runtime_mode),
+        "user_data_root": str(get_user_data_root()),
+        "app_version": _app_version(),
     }
     base.update(extra)
     return base

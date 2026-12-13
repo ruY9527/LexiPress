@@ -338,6 +338,74 @@ python main.py --save-draft --pack <pack_name> --platform douyin --from-step bod
 
 新增 API：`GET /api/social/status`、`POST /api/social/calibrate`、`PUT /api/social/coords`、`GET /api/creator/packs/{pack}/draft-preview`、`GET /api/creator/packs/{pack}/copy-snippet`、`POST /api/creator/packs/{pack}/save-draft`、`PATCH /api/creator/packs/{pack}/publish-status`、`GET /api/social/shot`。
 
+## v3.1.0 · Windows 独立安装包与免环境分发（Packaging）
+
+v3.1 按 [plan/26_2026-12-12_V3_1_Windows_Installer_Packaging_Spec.md](plan/26_2026-12-12_V3_1_Windows_Installer_Packaging_Spec.md) 把 LexiPress 从「必须装 Python + 拷源码」升级为**可独立分发的 Windows 桌面软件**：一次构建同时产出安装向导与绿色便携版，目标机器 **零 Python / 零 Anaconda / 零 Node.js**。
+
+| 交付物 | 路径 | 说明 |
+| :--- | :--- | :--- |
+| 绿色可执行目录 | `release/LexiPress/LexiPress.exe`（onedir） | 双击即用；`onedir` 而非 `onefile`，避免每次启动解压临时目录导致的 5–10 秒卡顿与杀软高误报 |
+| 便携免安装版 | `release/LexiPress-v3.1.0-win64-portable.zip` | 内置 `portable.flag`，解压后双击 `LexiPress.exe`，所有数据留在同级目录 |
+| 安装向导 | `release/LexiPress-Setup-v3.1.0-win64.exe` | Inno Setup 6，`PrivilegesRequired=lowest`：默认装到 `%LOCALAPPDATA%\Programs\LexiPress`，零 UAC 弹窗；覆盖升级保留用户数据 |
+
+### 构建（本机 Windows）
+
+```bat
+rem 一键构建（自检 pytest + doctor → PyInstaller → 便携 ZIP → Inno Setup）
+packaging\windows\build_windows.bat
+
+rem 跳过自检（CI 已跑过测试时）
+packaging\windows\build_windows.bat -SkipTests
+
+rem 指定版本 / 跳过安装向导
+packaging\windows\build_windows.bat -Version 3.1.0 -SkipInstaller
+```
+
+- 统一使用本机 Conda 解释器 `D:\software_env\anaconda3\python.exe`（可用 `-Python <路径>` 覆盖），**不新建虚拟环境**。
+- 缺少 `pyinstaller` 时脚本会明确提示 `python -m pip install pyinstaller`；缺少 `assets/lexipress.ico` 时自动用 Pillow 生成 256×256 多尺寸图标（[`packaging/windows/make_icon.py`](packaging/windows/make_icon.py)）。
+- 未安装 Inno Setup 6 时，脚本仍会产出 `release/LexiPress/LexiPress.exe` 与便携 ZIP，并打印清晰提示。
+- 桌面/打包依赖见 [`requirements-desktop.txt`](requirements-desktop.txt)；**`requirements-build.txt` 永远是 4 个轻量包**（Jinja2 / pydantic / PyYAML / python-dotenv）。
+
+### 三种运行形态与数据落点
+
+| 形态 | 判定条件 | 用户数据目录（USER_DATA_ROOT） |
+| :--- | :--- | :--- |
+| 源码模式 `source` | 未冻结 | 项目根目录（100% 保持原有开发习惯） |
+| 便携免安装 `portable` | 冻结态且 exe 同级有 `portable.flag` | exe 所在目录（U 盘可用） |
+| 安装版 `installed` | 冻结态且无 `portable.flag` | `%LOCALAPPDATA%\LexiPress` |
+
+- 环境变量 `LEXIPRESS_HOME` 优先级最高，可显式指定数据目录（测试 / 高级用户）。
+- 首次启动会幂等创建 `config/ data/{parsed,media,audio}/ dist/ output/creator/ logs/`，且**只在目标不存在时**从安装目录拷贝默认 `settings.yaml` / `feeds.yaml`，绝不覆盖用户配置；`.env` 只放 `.env.example` 模板，不会伪造空文件。
+- 安装目录严格只读；`dist/`、数据库、素材包、双 PDF、日志、WebView2 学习数据全部写 `USER_DATA_ROOT`。卸载/升级不会删除用户数据。
+- 后台顶栏新增「📁 数据目录」按钮与运行模式徽标（`源码模式 / 便携免安装 / 安装版 · v3.1.0`），安装版用户可一眼找到 `.env`、数据库与生成的素材包。
+
+### 体积与浏览器策略
+
+- 安装包目标 **45–75 MB**：**不打包** Playwright 独立 Chromium（180 MB+），卡片与双 PDF 的无头渲染按
+  `LEXIPRESS_BROWSER_PATH` → 系统 Microsoft Edge → 系统 Chrome → Playwright 内置 Chromium 顺序复用本机浏览器（[`src/browser_runtime.py`](src/browser_runtime.py)）。
+- **保留 Playwright runtime（~102 MB）是有意为之**：复用系统 Edge 省掉的是 Chromium **浏览器本体（180 MB+）**；
+  但驱动浏览器仍要 Playwright 的 node driver（`chromium.launch(channel="msedge")` 走其进程协议）。
+  实测砍掉后 onedir 178 → 77 MB，但卡片与双 PDF 渲染整体失效，因此不做精简开关。
+- 依赖被裁剪或安装损坏导致 Playwright 缺失时，渲染会返回一句中文提示
+  （「当前运行环境缺少 Playwright…」）而不是 `ModuleNotFoundError` 裸堆栈。
+- `lexipress.spec` 强制 `console=False`：双击无黑框；排障用 `LexiPress.exe --doctor --debug-console`，或查看 `USER_DATA_ROOT/logs/cli-*.log`、`desktop-*.log`。
+- 严格 `excludes` 排除 Anaconda 科学计算与 GUI 重库（numpy / pandas / scipy / matplotlib / torch / PyQt / tkinter 等），防止体积失控。
+
+### 安装包内排障与无头验收
+
+```bat
+rem 编出的 exe 在独立空数据目录下自检（0 失败即通过）
+set LEXIPRESS_HOME=%TEMP%\lp_home_test
+release\LexiPress\LexiPress.exe --doctor --debug-console
+
+rem 双击体验：无参数启动等价于 --desktop（不会打印 CLI 帮助后闪退黑框）
+release\LexiPress\LexiPress.exe
+```
+
+### 自动化发布
+
+打 Tag（`v*`）或手动触发 [`.github/workflows/release-windows.yml`](.github/workflows/release-windows.yml) 时，GitHub Actions 在 `windows-latest` 上跑 pytest + doctor → 构建 onedir/便携 ZIP/安装向导 → 用 `LEXIPRESS_HOME` 隔离目录对编出的 exe 做 `--doctor` 冒烟 → 把便携 ZIP 与安装包挂到 Release。
+
 ## 🏗️ 架构
 
 ```
@@ -367,7 +435,9 @@ python main.py --save-draft --pack <pack_name> --platform douyin --from-step bod
 
 ```
 LexiPress/
-├── .github/workflows/         # deploy-site.yml（纯渲染部署）+ release.yml（Tag 自动发版）
+├── .github/workflows/         # deploy-site.yml（纯渲染部署）+ release.yml + release-windows.yml（v3.1 Tag 自动出 Windows 安装包）
+├── assets/lexipress.ico       # v3.1 Windows 多尺寸品牌图标（缺失时由 Pillow 脚本自动生成）
+├── packaging/windows/         # v3.1 lexipress.spec / lexipress.iss / build_windows.ps1|bat / make_icon.py
 ├── config/                    # settings.yaml（站点/采集/LLM/TTS/后台）+ feeds.yaml（订阅源）
 ├── src/
 │   ├── models.py              # Pydantic v2 数据契约（含 AudioSegment）
@@ -385,7 +455,9 @@ LexiPress/
 │   ├── autopublish.py         # v2.6 Phase 7 七步无头编排 + 白名单安全推送
 │   ├── creator_pack.py        # v2.7 DailyCreatorKit（惰性导入 playwright / edge_tts）
 │   ├── desktop.py             # v2.7 LexiPress Desktop 桌面壳（顶层纯标准库 + 惰性导入）
-│   ├── safepaths.py           # v2.7 本地目录白名单解析（后台 API 与桌面桥共用）
+│   ├── safepaths.py           # v2.7 本地目录白名单解析（后台 API 与桌面桥共用，v3.1 增加 user_data 入口）
+│   ├── runtime_paths.py       # v3.1 运行时路径单一事实来源（BUNDLE_ROOT / USER_DATA_ROOT / 幂等引导，纯标准库）
+│   ├── browser_runtime.py     # v3.1 无头浏览器复用（Edge → Chrome → Playwright，纯标准库 + 惰性 launcher）
 │   ├── learning_refs.py       # SourceAnchor、revision、Tutor 种子校验
 │   ├── tutor_models.py        # Tutor 请求 / 回答严格数据契约
 │   ├── tutor.py               # 证据构造、模型调用、引用核验、成本埋点

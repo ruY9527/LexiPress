@@ -14,10 +14,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from .runtime_paths import get_user_data_root
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
+#: 可写用户数据根目录（源码态 == 项目根目录；安装态 == %LOCALAPPDATA%\LexiPress）
+USER_DATA_ROOT = get_user_data_root()
+
 # 稳定顺序，便于错误信息与前端下拉框保持一致
-TARGET_ORDER: tuple[str, ...] = ("creator_output", "logs", "media", "audio", "dist")
+TARGET_ORDER: tuple[str, ...] = ("creator_output", "logs", "media", "audio", "dist", "user_data")
 
 TARGET_LABELS: dict[str, str] = {
     "creator_output": "素材工厂输出目录",
@@ -25,6 +30,7 @@ TARGET_LABELS: dict[str, str] = {
     "media": "本地化图片目录",
     "audio": "语音音频目录",
     "dist": "静态站构建产物",
+    "user_data": "用户数据目录",
 }
 
 
@@ -33,15 +39,18 @@ class UnsafePath(ValueError):
 
 
 def base_targets(root: Path | None = None) -> dict[str, Path]:
-    """返回 5 个白名单根目录的绝对路径表。"""
+    """返回白名单根目录的绝对路径表（默认基于可写用户数据目录）。"""
 
-    base = Path(root) if root is not None else ROOT_DIR
+    base = Path(root) if root is not None else USER_DATA_ROOT
     return {
         "creator_output": base / "output" / "creator",
         "logs": base / "logs",
         "media": base / "data" / "media",
         "audio": base / "data" / "audio",
         "dist": base / "dist",
+        # v3.1：安装模式下让用户一眼找到 %LOCALAPPDATA%\LexiPress 里的
+        # .env / 数据库 / 生成的素材包（一键直达数据根）
+        "user_data": base,
     }
 
 

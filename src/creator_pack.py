@@ -36,7 +36,7 @@ from .config import (
     DATA_DIR,
     DIST_DIR,
     LOG_DIR,
-    ROOT_DIR,
+    OUTPUT_DIR,
     atomic_write_json,
     ensure_dirs,
     load_settings,
@@ -53,7 +53,7 @@ from .utils import (
     sanitize_prose_text,
 )
 
-CREATOR_OUTPUT_DIR = ROOT_DIR / "output" / "creator"
+CREATOR_OUTPUT_DIR = OUTPUT_DIR / "creator"
 CREATOR_HISTORY_FILE = DATA_DIR / "creator_history.json"
 _MD_IMAGE_RE = re.compile(r"^!\[[^\]]*\]\([^)]+\)$")
 
@@ -337,11 +337,151 @@ def build_clean_zh_overview(article: ParsedArticle) -> tuple[str, list[str]]:
     )
 
 
+_SHORT_SOURCE_MAP: dict[str, str] = {
+    "quanta magazine": "Quanta",
+    "mit technology review": "MIT科技评论",
+    "the economist": "经济学人",
+    "the atlantic": "大西洋月刊",
+    "the new yorker": "纽约客",
+    "harvard business review": "哈佛商评",
+    "the conversation": "Conversation",
+    "scientific american": "科学美国人",
+    "financial times": "金融时报",
+    "the guardian": "卫报",
+    "bloomberg": "彭博",
+    "new scientist": "新科学家",
+}
+
+_SHORT_CAT_MAP: dict[str, str] = {
+    "AI 与前沿科技": "AI科技",
+    "商业与经济": "商业经济",
+    "科学与自然": "前沿科学",
+    "社会与文化": "人文社科",
+    "政治与国际": "国际视野",
+    "健康与心理": "健康心理",
+    "生活与效率": "生活效率",
+}
+
+
+def _short_source_name(source: str) -> str:
+    raw = re.sub(r"\s+", " ", (source or "").strip())
+    if not raw:
+        return "外刊"
+    mapped = _SHORT_SOURCE_MAP.get(raw.lower())
+    if mapped:
+        return mapped
+    if len(raw) <= 10:
+        return raw
+    # 英文来源按完整单词截断，绝不把单词拦腰截断
+    words = raw.split()
+    out = words[0]
+    for w in words[1:]:
+        if len(out) + 1 + len(w) <= 10:
+            out = f"{out} {w}"
+        else:
+            break
+    return out[:10]
+
+
+def _short_cat_name(cat_zh: str) -> str:
+    cleaned = re.sub(r"\s+", " ", (cat_zh or "").strip())
+    if cleaned in _SHORT_CAT_MAP:
+        return _SHORT_CAT_MAP[cleaned]
+    compact = re.sub(r"\s+", "", cleaned).replace("与", "")
+    return compact[:4] or "外刊"
+
+
 def _trim_title(text: str, limit: int = 20) -> str:
-    cleaned = re.sub(r"\s+", " ", (text or "").strip())
+    """在字数上限内尽量保持句子/词组完整，不拦腰切断英文单词，优先在中文标点处自然收口。"""
+    cleaned = re.sub(r"\s+", " ", (text or "").strip()).rstrip("。！？，、：:;. ")
     if len(cleaned) <= limit:
         return cleaned
-    return cleaned[: max(1, limit - 1)].rstrip("，。、：:,. ") + "…"
+    # 优先取前若干个完整中文分句（避免停在「在…里 / 在…中 / 当…时」这类无谓语状语半句）
+    clauses = [c.strip() for c in re.split(r"[，,；;：:。！？]", cleaned) if c.strip()]
+    if clauses and 4 <= len(clauses[0]) <= limit:
+        acc = clauses[0]
+        for nxt in clauses[1:]:
+            if len(acc) + 1 + len(nxt) <= limit:
+                acc = f"{acc}，{nxt}"
+            else:
+                break
+        if not re.search(r"^(在.+[里中上]|当.+时|随着|关于|但是|然而)$", acc):
+            return acc
+    # 若含英文，避免把英文单词拦腰切碎
+    cut = cleaned[:limit].rstrip("，。、：:,. -—")
+    if cut and cut[-1].isascii() and cut[-1].isalnum() and len(cleaned) > len(cut) and cleaned[len(cut)].isascii() and cleaned[len(cut)].isalnum():
+        if " " in cut:
+            cut = cut.rsplit(" ", 1)[0].rstrip("，。、：:,. -—")
+    return cut or cleaned[:limit]
+
+
+def _fit_xhs_title(prefix: str, core: str, *, fallback_prefix: str = "", limit: int = 20) -> str:
+    """组装 ≤ 20 字的小红书完整标题：优先完整拼接，超长时优先缩短前缀或按语义收口，杜绝半截残句。"""
+    clean_core = re.sub(r"\s+", " ", (core or "").strip()).rstrip("。！？，、：:;. ")
+    if not clean_core:
+        return _trim_title(prefix.rstrip("｜|:："), limit)
+    full = f"{prefix}{clean_core}"
+    if len(full) <= limit:
+        return full
+    if fallback_prefix:
+        alt = f"{fallback_prefix}{clean_core}"
+        if len(alt) <= limit:
+            return alt
+    if len(clean_core) <= limit:
+        return clean_core
+    # core 本身超过 limit：优先给 core 留足空间，再按自然语义收口
+    chosen_prefix = fallback_prefix if (fallback_prefix and len(fallback_prefix) < len(prefix)) else prefix
+    budget = limit - len(chosen_prefix)
+    if budget >= 8:
+        return f"{chosen_prefix}{_trim_title(clean_core, budget)}"
+    return _trim_title(clean_core, limit)
+
+
+def _select_clean_vocab_for_copy(article: ParsedArticle, limit: int = 8) -> list[dict[str, str]]:
+    """统一复用 creator_slides 高价值词过滤与释义精炼，彻底杜绝 wp-content / 图片名残片进入文案与口播稿。"""
+    from .creator_slides import concise_meaning_zh, normalize_pos, select_high_value_vocab
+
+    raw_dicts = [
+        {
+            "term": v.term,
+            "surface": v.surface or v.term,
+            "phonetic": v.phonetic or "",
+            "pos": v.pos or "",
+            "meaning_zh": v.meaning_zh or "",
+            "context_en": v.context_en or "",
+        }
+        for v in (article.vocab or [])
+        if (v.term or "").strip()
+    ]
+    picked = select_high_value_vocab(raw_dicts, limit=limit)
+    if picked:
+        return [
+            {
+                "term": item["term"],
+                "phonetic": item.get("phonetic", ""),
+                "pos": item.get("pos", ""),
+                "meaning_zh": item.get("meaning_zh", ""),
+            }
+            for item in picked
+        ]
+    # 极简/离线兜底（如单元测试无 context_en 的最小样例）
+    fallback: list[dict[str, str]] = []
+    for raw in raw_dicts:
+        term = sanitize_prose_text(raw["term"]).strip()
+        if not term or not is_valid_study_vocab(term):
+            continue
+        meaning = concise_meaning_zh(raw["meaning_zh"], max_chars=18)
+        if not meaning:
+            continue
+        fallback.append({
+            "term": term,
+            "phonetic": str(raw["phonetic"]).strip(),
+            "pos": normalize_pos(raw["pos"]),
+            "meaning_zh": meaning,
+        })
+        if len(fallback) >= limit:
+            break
+    return fallback
 
 
 def _short_zh_hook(article: ParsedArticle) -> str:
@@ -366,6 +506,7 @@ def build_bilingual_audio_tracks(
     en_voice: str = "en-US-AndrewMultilingualNeural",
     zh_voice: str = "zh-CN-XiaoxiaoNeural",
     max_paragraphs: int = 12,
+    title_zh: str = "",
 ) -> list[dict[str, Any]]:
     """构造中英双语精讲播客轨道（用于喜马拉雅/播客 MP3 + SRT + 口播稿）。"""
 
@@ -374,12 +515,14 @@ def build_bilingual_audio_tracks(
     selected_paras = paras[:max_paragraphs] if max_paragraphs > 0 else paras
     tracks: list[dict[str, Any]] = []
 
+    clean_title_zh = sanitize_prose_text(title_zh or "").strip()
+    title_part = f"《{clean_title_zh}》，英文原题 {article.title}" if clean_title_zh else article.title
     intro_zh = (
         f"欢迎收听今天的 LexiPress 外刊精读。今天精选的文章来自 {article.source}，"
-        f"属于{cat}专栏。标题是：{article.title}。"
+        f"属于{cat}专栏。标题是：{title_part}。"
     )
-    hook = _short_zh_hook(article)
-    if hook and hook != article.title:
+    hook = _short_zh_hook(article).rstrip("。！？ ")
+    if hook and hook != article.title and hook != clean_title_zh:
         intro_zh += f"先用一句话剧透核心观点：{hook}。"
 
     tracks.append({
@@ -407,7 +550,7 @@ def build_bilingual_audio_tracks(
                 "chapter": "",
             })
 
-    vocab_items = [v for v in (article.vocab or []) if (v.term or "").strip()][:6]
+    vocab_items = _select_clean_vocab_for_copy(article, limit=6)
     if vocab_items:
         tracks.append({
             "lang": "zh",
@@ -420,22 +563,22 @@ def build_bilingual_audio_tracks(
             tracks.append({
                 "lang": "en",
                 "voice": en_voice,
-                "text": v.term.strip(),
-                "subtitle": f"{v.term.strip()} {v.phonetic or ''}".strip(),
+                "text": v["term"],
+                "subtitle": f"{v['term']} {v['phonetic']}".strip(),
                 "chapter": "",
             })
-            meaning = (v.meaning_zh or "").strip()
+            meaning = v["meaning_zh"]
             if meaning:
-                zh_line = f"{v.pos + '，' if v.pos else ''}{meaning}"
+                zh_line = f"{v['pos'] + '，' if v['pos'] else ''}{meaning}"
                 tracks.append({
                     "lang": "zh",
                     "voice": zh_voice,
                     "text": zh_line,
-                    "subtitle": f"{v.term.strip()}：{zh_line}",
+                    "subtitle": f"{v['term']}：{zh_line}",
                     "chapter": "",
                 })
 
-    outro_zh = "以上就是今天的外刊精读内容，完整双语卡片与生词本可以在笔记中查看，我们明天见。"
+    outro_zh = "以上就是今天的外刊精读内容，完整双语卡片与精读 PDF 可以在笔记中查看，我们明天见。"
     tracks.append({
         "lang": "zh",
         "voice": zh_voice,
@@ -481,57 +624,98 @@ def generate_creator_copywriting(
     *,
     chapters: list[str] | None = None,
     bilingual_tracks: list[dict[str, Any]] | None = None,
+    title_zh: str = "",
+    has_pdf: bool = True,
+    has_audio: bool = False,
 ) -> dict[str, Any]:
     """生成小红书、喜马拉雅、口播稿与双语图文稿 4 套开箱即用内容（零 Key 确定性可用）。"""
 
     cat_zh = get_category_meta(article.primary_category)["label_zh"]
+    short_cat = _short_cat_name(cat_zh)
+    short_source = _short_source_name(article.source)
     type_zh = get_content_type_meta(article.content_type)["label_zh"]
-    hook = _short_zh_hook(article)
+    clean_summary, clean_takeaways = build_clean_zh_overview(article)
+    hook = _short_zh_hook(article).rstrip("。！？ ")
     paras = _text_paragraphs(article)
-    vocab_top = (article.vocab or [])[:8]
-    sents_top = (article.sentences or [])[:3]
+    vocab_top = _select_clean_vocab_for_copy(article, limit=8)
+    sents_top = [
+        s for s in (article.sentences or [])
+        if sanitize_prose_text(s.en) and not _DIRTY_CARD_RE.search(s.en)
+    ][:3]
 
-    # 小红书 3 个备选标题（严格控制 ≤ 20 字）
-    xhs_titles = [
-        _trim_title(f"外刊精读｜{hook}", 20),
-        _trim_title(f"{cat_zh}外刊：{article.source}必读", 20),
-        _trim_title(f"每日外刊｜{article.difficulty.value}级地道表达", 20),
+    # 优先使用已翻译的中文主标题，避免拿第一段开头半句话凑标题
+    headline_zh = sanitize_prose_text(title_zh or "").strip().rstrip("。！？ ")
+    if not headline_zh or not has_cjk(headline_zh):
+        headline_zh = _trim_title(hook or article.title, 15)
+
+    # 小红书 3 个备选标题（均严格 ≤ 20 字、语意完整、无半截单词/省略号）
+    raw_titles = [
+        _fit_xhs_title("外刊精读｜", headline_zh, fallback_prefix="外刊｜", limit=20),
+        _fit_xhs_title("附2份PDF｜", headline_zh, fallback_prefix="双语PDF｜", limit=20)
+        if has_pdf
+        else _fit_xhs_title(f"{short_cat}外刊｜", headline_zh, fallback_prefix="外刊｜", limit=20),
+        _fit_xhs_title(f"{short_source}外刊｜", headline_zh, fallback_prefix=f"{short_source}｜", limit=20),
     ]
+    xhs_titles: list[str] = []
+    for t in raw_titles:
+        if t and t not in xhs_titles:
+            xhs_titles.append(t)
+    # 极端兜底：确保凑满 3 个不重复且 ≤ 20 字的完整标题
+    fallback_candidates = [
+        _fit_xhs_title(f"{short_cat}精读｜", headline_zh, limit=20),
+        f"每日外刊｜{short_source}{article.difficulty.value}级精读"[:20],
+        f"{short_cat}英语｜{article.difficulty.value}级外刊精读"[:20],
+    ]
+    for fb in fallback_candidates:
+        if len(xhs_titles) >= 3:
+            break
+        if fb and fb not in xhs_titles:
+            xhs_titles.append(fb)
 
-    # 话题标签（去重 8~10 个）
+    # 话题标签（去重 8~10 个，严格无空格以免小红书标签断裂）
     raw_tags = [
         "外刊精读",
         "英语学习",
         "每日英语",
-        cat_zh.replace("与", ""),
+        short_cat,
         type_zh,
         "地道英语表达",
         "英语阅读",
-        article.difficulty.value + "英语",
+        f"{article.difficulty.value}英语",
     ]
+    if has_pdf:
+        raw_tags.append("双语精读PDF")
     for t in (article.tags or [])[:3]:
         clean_tag = re.sub(r"[^A-Za-z0-9\u4e00-\u9fff]+", "", str(t))
         if clean_tag:
             raw_tags.append(clean_tag)
     xhs_tags: list[str] = []
     for t in raw_tags:
-        if t and t not in xhs_tags:
-            xhs_tags.append(t)
+        clean_t = re.sub(r"\s+", "", t)
+        if clean_t and clean_t not in xhs_tags:
+            xhs_tags.append(clean_t)
     xhs_tags = xhs_tags[:10]
 
-    # 小红书正文（导读与要点全部走净化后的中文，绝无 URL / Markdown 图片）
-    takeaways = build_clean_zh_overview(article)[1][:3]
+    # 小红书正文（完整中英标题 + 净化导读 + 高价值词汇 + 双 PDF 附件提示）
+    takeaways = [
+        re.sub(r"^(但是|然而|不过|此外|而且|同时|因此|所以|另外)[，,、\s]*", "", tk).strip()
+        for tk in clean_takeaways[:3]
+    ]
+    takeaways = [tk for tk in takeaways if tk]
     if not takeaways and paras:
         takeaways = [p[2] or p[1] for p in paras[:2]]
     vocab_lines = [
-        f"• {v.term} {v.phonetic or ''} {v.pos or ''}：{v.meaning_zh or '见图内语境'}".replace("  ", " ").strip()
-        for v in vocab_top[:5]
+        " ".join(
+            part for part in (f"• {v['term']}", v["phonetic"], v["pos"]) if part
+        ) + f"：{v['meaning_zh'] or '见图内语境'}"
+        for v in vocab_top[:6]
     ]
     xhs_body_parts = [
-        f"📰 今日精选外刊：《{article.title}》",
-        f"📌 来源：{article.source} ｜ 难度：{article.difficulty.value} ｜ 约 {article.word_count} 词",
+        f"📰 今日精选外刊：《{headline_zh}》",
+        f"📖 英文原题：{article.title}",
+        f"📌 来源：{article.source} ｜ 难度：{article.difficulty.value} ｜ 全文约 {article.word_count} 词",
         "",
-        f"💡 一句话看懂：{hook}",
+        f"💡 一句话看懂：{hook}。" if hook else f"💡 一句话看懂：{clean_summary}",
     ]
     if takeaways:
         xhs_body_parts.append("")
@@ -540,11 +724,14 @@ def generate_creator_copywriting(
             xhs_body_parts.append(f"{idx}. {tk}")
     if vocab_lines:
         xhs_body_parts.append("")
-        xhs_body_parts.append("📖 今日高频生词（完整双语卡片滑动查看 👉）：")
+        xhs_body_parts.append("🔖 今日核心生词（左滑看全文双语卡片 + 尾页遮词自测 👉）：")
         xhs_body_parts.extend(vocab_lines)
+    xhs_body_parts.append("")
+    if has_pdf:
+        xhs_body_parts.append("📎 配套 2 份高清可打印 A4 PDF 已整理：① 纯英文无翻译盲读版 ② 中英双语精读解析版，收藏直接打印精读！")
+    if has_audio:
+        xhs_body_parts.append("🎧 配套纯英文 & 中英双语精读音频已同步整理，通勤磨耳朵直接听！")
     xhs_body_parts.extend([
-        "",
-        "🎧 配套纯英文 & 中英双语精读音频已同步整理，收藏起来通勤磨耳朵！",
         "👇 你对文章里的哪个观点最有共鸣？欢迎在评论区聊聊～",
         "",
         " ".join(f"#{tag}" for tag in xhs_tags),
@@ -553,21 +740,22 @@ def generate_creator_copywriting(
 
     xhs_md = (
         "# 小红书图文发布包\n\n"
-        "## 备选标题（均 ≤ 20 字，任选其一）\n"
+        "## 备选标题（均 ≤ 20 字，完整无截断，任选其一）\n"
         + "\n".join(f"{i}. {t}" for i, t in enumerate(xhs_titles, start=1))
         + "\n\n## 正文（直接复制粘贴）\n\n"
         + xhs_body
         + "\n"
     )
 
-    # 喜马拉雅节目文案
-    xmly_title = f"【外刊精读｜{cat_zh}】{_trim_title(hook, 26)}（{article.source}）"
+    # 喜马拉雅节目文案（使用完整中文主标题，彻底消灭半截省略号）
+    xmly_title = f"【外刊精读｜{short_cat}】{headline_zh}（{article.source}）"
     xmly_parts = [
         f"本期精读选自 {article.source}（{article.published_at or '最新一期'}），难度 {article.difficulty.value}，全文约 {article.word_count} 词。",
-        f"原文标题：{article.title}",
+        f"中文标题：{headline_zh}",
+        f"英文原题：{article.title}",
         f"原文链接：{article.original_url}" if article.original_url else "",
         "",
-        f"【本期核心导读】\n{hook}",
+        f"【本期核心导读】\n{clean_summary}",
     ]
     if chapters:
         xmly_parts.append("\n【时间轴章节】\n" + "\n".join(chapters))
@@ -575,7 +763,8 @@ def generate_creator_copywriting(
         xmly_parts.append(
             "\n【本期核心词汇】\n"
             + "\n".join(
-                f"- {v.term} {v.phonetic or ''} {v.pos or ''}：{v.meaning_zh or ''}".replace("  ", " ").strip()
+                " ".join(part for part in (f"- {v['term']}", v["phonetic"], v["pos"]) if part)
+                + f"：{v['meaning_zh']}"
                 for v in vocab_top
             )
         )
@@ -588,13 +777,13 @@ def generate_creator_copywriting(
     xmly_md = (
         "# 喜马拉雅 / 播客节目发布信息\n\n"
         f"## 节目标题\n{xmly_title}\n\n"
-        f"## 推荐标签\n外刊精读, 英语听力, 英语学习, {cat_zh}, 磨耳朵\n\n"
+        f"## 推荐标签\n外刊精读, 英语听力, 英语学习, {short_cat}, 磨耳朵\n\n"
         f"## 节目简介（Show Notes）\n\n{xmly_desc}\n"
     )
 
     # 完整口播稿
-    tracks = bilingual_tracks or build_bilingual_audio_tracks(article)
-    script_lines = [f"# 中英双语精读口播稿：{article.title}", ""]
+    tracks = bilingual_tracks or build_bilingual_audio_tracks(article, title_zh=headline_zh)
+    script_lines = [f"# 中英双语精读口播稿：{headline_zh}（{article.title}）", ""]
     for t in tracks:
         if t.get("chapter"):
             script_lines.append(f"\n## {t['chapter']}\n")
@@ -604,13 +793,14 @@ def generate_creator_copywriting(
 
     # 完整中英双语图文稿（公众号 / 知乎 / Obsidian）
     article_lines = [
-        f"# {article.title}",
+        f"# {headline_zh}",
         "",
+        f"> 英文原题：{article.title}",
         f"> 来源：{article.source} ｜ 领域：{cat_zh} · {type_zh} ｜ 难度：{article.difficulty.value} ｜ 词数：{article.word_count}",
     ]
     if article.original_url:
         article_lines.append(f"> 原文链接：{article.original_url}")
-    article_lines.extend(["", "## 核心导读", "", hook, "", "## 正文双语对照", ""])
+    article_lines.extend(["", "## 核心导读", "", clean_summary, "", "## 正文双语对照", ""])
     for seq, (_idx, en, zh) in enumerate(paras, start=1):
         article_lines.append(f"**¶{seq:02d}** {en}")
         if zh:
@@ -619,9 +809,9 @@ def generate_creator_copywriting(
     if vocab_top:
         article_lines.extend(["## 核心词汇", ""])
         for v in vocab_top:
-            article_lines.append(
-                f"- **{v.term}** `{v.phonetic or ''}` *{v.pos or ''}* — {v.meaning_zh or ''}"
-            )
+            ipa = f" `{v['phonetic']}`" if v["phonetic"] else ""
+            pos = f" *{v['pos']}*" if v["pos"] else ""
+            article_lines.append(f"- **{v['term']}**{ipa}{pos} — {v['meaning_zh']}")
     article_md = "\n".join(article_lines) + "\n"
 
     return {
@@ -638,7 +828,7 @@ def generate_creator_copywriting(
         "ximalaya_payload": {
             "title": xmly_title,
             "description": xmly_desc,
-            "tags": ["外刊精读", "英语听力", "英语学习", cat_zh, "磨耳朵"],
+            "tags": ["外刊精读", "英语听力", "英语学习", short_cat, "磨耳朵"],
         },
     }
 
@@ -1132,7 +1322,10 @@ async def render_creator_cards(
 ) -> dict[str, Any]:
     """用本地 Playwright Async API + StudyCardStudio 引擎无头导出真实 PNG 卡片、ZIP 与喜马拉雅 1:1 封面。"""
 
-    from playwright.async_api import async_playwright  # 惰性导入
+    # 惰性导入：优先复用系统 Edge/Chrome；精简版安装包内无 Playwright 时给出中文提示
+    from .browser_runtime import launch_headless_browser, load_async_playwright
+
+    async_playwright = load_async_playwright()
 
     cards_dir.mkdir(parents=True, exist_ok=True)
     cover_dir.mkdir(parents=True, exist_ok=True)
@@ -1161,7 +1354,7 @@ async def render_creator_cards(
     ximalaya_cover = ""
     try:
         async with async_playwright() as p:
-            browser = await p.chromium.launch(headless=True)
+            browser = await launch_headless_browser(p)
             context = await browser.new_context(viewport={"width": 1280, "height": 900}, device_scale_factor=2)
             page = await context.new_page()
             await page.goto(studio_url, wait_until="domcontentloaded", timeout=30000)
@@ -1263,10 +1456,10 @@ async def run_creator_pack(
     target_date: str = "",
     ratio: str = "xhs",
     audio_mode: str = "both",
-    max_cards: int = 9,
-    fulltext: bool = False,
+    max_cards: int = 0,
+    fulltext: bool = True,
     max_audio_paras: int = 12,
-    template: str = "editorial-paper",
+    template: str = "apple-minimal",
     skip_crawl: bool = False,
     dry_run: bool = False,
     force: bool = False,
@@ -1393,6 +1586,7 @@ async def run_creator_pack(
     study_meta["category_label"] = get_category_meta(parsed.primary_category)["label_zh"]
     study_meta["content_type_label"] = get_content_type_meta(parsed.content_type)["label_zh"]
     study_meta["difficulty"] = study_meta.get("difficulty") or parsed.difficulty.value
+    study_meta["word_count"] = study_meta.get("word_count") or parsed.word_count
 
     # 3) 准备输出目录
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "-", aid).strip("-")[:64]
@@ -1400,33 +1594,97 @@ async def run_creator_pack(
     pack_dir = pack_root / f"{today}_{slug}"
     cards_dir = pack_dir / "cards"
     cover_dir = pack_dir / "cover"
+    pdf_dir = pack_dir / "pdf"
     audio_dir = pack_dir / "audio"
     copy_dir = pack_dir / "copywriting"
-    for d in (cards_dir, cover_dir, audio_dir, copy_dir):
+    for d in (cards_dir, cover_dir, pdf_dir, audio_dir, copy_dir):
         d.mkdir(parents=True, exist_ok=True)
 
-    # 4) 无头渲染学习卡片 + 喜马拉雅 1:1 封面
-    print(f"\n▸ [4/6] 无头生成学习卡片（画幅={ratio}，上限={max_cards} 张）与喜马拉雅 1:1 封面")
-    renderer = card_renderer_fn or render_creator_cards
-    maybe_res = renderer(
-        study_data,
-        dist_dir=DIST_DIR,
-        base_url=cfg.base_url,
-        cards_dir=cards_dir,
-        cover_dir=cover_dir,
-        ratio=ratio,
-        fulltext=fulltext,
-        max_cards=max_cards,
-        template=template,
-    )
-    card_result = await maybe_res if inspect.isawaitable(maybe_res) else maybe_res
-    print(f"  ✓ 已生成 {card_result['card_count']} 张学习卡片 + cards_all.zip + 1:1 节目封面")
+    # 4) 无头渲染苹果极简/多风格杂志级运营卡片 + 喜马拉雅 1:1 封面 + 完整双语精读 PDF 附件
+    print(f"\n▸ [4/6] 无头生成运营卡片（主题={template}，画幅={ratio}，上限={max_cards} 张）、1:1 封面与完整双语 PDF", flush=True)
+    pdf_result: dict[str, Any] = {}
+    title_zh = ""
+    if card_renderer_fn is not None:
+        maybe_res = card_renderer_fn(
+            study_data,
+            dist_dir=DIST_DIR,
+            base_url=cfg.base_url,
+            cards_dir=cards_dir,
+            cover_dir=cover_dir,
+            ratio=ratio,
+            fulltext=fulltext,
+            max_cards=max_cards,
+            template=template,
+        )
+        card_result = await maybe_res if inspect.isawaitable(maybe_res) else maybe_res
+    else:
+        from .creator_slides import (
+            CREATOR_THEMES,
+            DEFAULT_CREATOR_THEME,
+            build_article_pdf_data,
+            build_editorial_deck,
+            render_article_pdf_pair,
+            render_editorial_slides,
+            translate_title_to_zh,
+        )
+
+        # 兼容旧主题名 deep-ink -> dark-gold
+        slide_theme = "dark-gold" if template == "deep-ink" else (
+            template if template in CREATOR_THEMES else DEFAULT_CREATOR_THEME
+        )
+        title_zh = await translate_title_to_zh(parsed.title, proxy=cfg.harvester.proxy)
+        clean_sum, clean_tks = build_clean_zh_overview(parsed)
+        deck = build_editorial_deck(
+            study_data,
+            cover_title_zh=title_zh,
+            summary_zh=clean_sum,
+            takeaways=clean_tks,
+            max_cards=max_cards,
+            fulltext=fulltext,
+        )
+        card_result = await render_editorial_slides(
+            deck,
+            dist_dir=DIST_DIR,
+            base_url=cfg.base_url,
+            cards_dir=cards_dir,
+            cover_dir=cover_dir,
+            ratio=ratio,
+            theme=slide_theme,
+        )
+        try:
+            pdf_data = build_article_pdf_data(
+                study_data,
+                cover_title_zh=title_zh,
+                summary_zh=clean_sum,
+                takeaways=clean_tks,
+            )
+            pdf_result = await render_article_pdf_pair(
+                pdf_data,
+                dist_dir=DIST_DIR,
+                base_url=cfg.base_url,
+                pdf_dir=pdf_dir,
+                slug=slug,
+            )
+        except Exception as exc:
+            warnings.append(f"完整双语/纯英文 PDF 生成跳过：{exc}")
+            print(f"  ⚠ 完整双语/纯英文 PDF 生成跳过：{exc}", flush=True)
+    print(f"  ✓ 已生成 {card_result['card_count']} 张运营卡片（主题={card_result.get('theme', template)}）+ cards_all.zip + 1:1 节目封面", flush=True)
+    if pdf_result.get("bilingual_pdf"):
+        bi_kb = round(int(pdf_result.get("bilingual_bytes") or 0) / 1024, 1)
+        en_kb = round(int(pdf_result.get("en_only_bytes") or 0) / 1024, 1)
+        print(
+            f"  ✓ 已生成 2 份完整文章 PDF（含 {pdf_result.get('paragraph_count', 0)} 段全文 + {pdf_result.get('vocab_count', 0)} 个核心词）：\n"
+            f"      1) 带翻译双语精读版：{pdf_result['bilingual_pdf']}（{bi_kb} KB）\n"
+            f"      2) 纯英文无翻译版：  {pdf_result['en_only_pdf']}（{en_kb} KB）",
+            flush=True,
+        )
 
     # 5) 合成播客语音 + 字幕 + 章节时间轴
     bilingual_tracks = build_bilingual_audio_tracks(
         parsed,
         en_voice=cfg.tts.voice,
         max_paragraphs=max_audio_paras,
+        title_zh=title_zh,
     )
     en_tracks = build_english_audio_tracks(parsed, en_voice=cfg.tts.voice, max_paragraphs=max_audio_paras)
     audio_outputs: dict[str, Any] = {}
@@ -1473,6 +1731,9 @@ async def run_creator_pack(
         parsed,
         chapters=chapters,
         bilingual_tracks=bilingual_tracks,
+        title_zh=title_zh,
+        has_pdf=bool(pdf_result.get("bilingual_pdf")),
+        has_audio=bool(audio_outputs),
     )
     (copy_dir / "xiaohongshu.md").write_text(copy_bundle["xiaohongshu_md"], encoding="utf-8")
     (copy_dir / "ximalaya.md").write_text(copy_bundle["ximalaya_md"], encoding="utf-8")
@@ -1494,6 +1755,7 @@ async def run_creator_pack(
         "suitability_score": suit_score,
         "pack_dir": str(pack_dir),
         "cards": card_result,
+        "pdf": pdf_result,
         "audio": audio_outputs,
         "copywriting": {
             "xiaohongshu": str(copy_dir / "xiaohongshu.md"),
@@ -1504,6 +1766,8 @@ async def run_creator_pack(
         "xhs_payload": {
             **copy_bundle["xhs_payload"],
             "images": card_result["card_files"],
+            "pdf_attachment": pdf_result.get("bilingual_pdf", ""),
+            "pdf_attachments": list(pdf_result.get("files") or []),
         },
         "ximalaya_payload": {
             **copy_bundle["ximalaya_payload"],
@@ -1531,6 +1795,9 @@ async def run_creator_pack(
     print(f"  ✓ 每日自媒体素材包生成完毕（耗时 {manifest['duration_sec']}s）")
     print(f"  输出目录：{pack_dir}")
     print(f"  小红书卡片：{card_result['card_count']} 张（含 cards_all.zip）")
+    if pdf_result.get("bilingual_pdf"):
+        print(f"  双语精读 PDF：{pdf_result['bilingual_pdf']}")
+        print(f"  纯英文版 PDF：{pdf_result['en_only_pdf']}")
     print(f"  喜马拉雅封面：{card_result['ximalaya_cover']}")
     print(f"  语音轨道：{', '.join(audio_outputs.keys()) or '未生成'}")
     if warnings:

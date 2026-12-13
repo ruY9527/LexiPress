@@ -1,0 +1,134 @@
+name: Release Windows Installer
+
+# v3.1 · 打 Tag（v*）或手动触发时，在 windows-latest 上构建：
+#   1. release/LexiPress/LexiPress.exe      （onedir 绿色可执行目录）
+#   2. release/LexiPress-v<ver>-win64-portable.zip
+#   3. release/LexiPress-Setup-v<ver>-win64.exe（windows-latest 预装 Inno Setup 6）
+# 并把三份产物挂到对应 GitHub Release。
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号（留空则读取 src/__init__.py 的 __version__）'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "release-windows-${{ github.ref }}"
+  cancel-in-progress: false
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUNBUFFERED: "1"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: requirements.txt
+
+      - name: Resolve version
+        id: version
+        shell: pwsh
+        run: |
+          $version = "${{ github.event.inputs.version }}"
+          if (-not $version) {
+            if ("${{ github.ref_type }}" -eq "tag") { $version = "${{ github.ref_name }}".TrimStart("v") }
+          }
+          if (-not $version) {
+            $text = Get-Content -Path "src/__init__.py" -Raw -Encoding UTF8
+            $m = [regex]::Match($text, '__version__\s*=\s*"([0-9]+\.[0-9]+\.[0-9]+)"')
+            if ($m.Success) { $version = $m.Groups[1].Value }
+          }
+          if (-not $version) { throw "无法确定版本号" }
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+          Write-Host "Release version: $version"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install pyinstaller pillow
+          python -m playwright install chromium
+
+      - name: Verify build purity (requirements-build.txt)
+        shell: pwsh
+        run: |
+          $allowed = @("jinja2", "pydantic", "pyyaml", "python-dotenv")
+          $packages = Get-Content "requirements-build.txt" |
+            Where-Object { $_ -and -not $_.StartsWith("#") } |
+            ForEach-Object { ($_ -split "[><=\[]")[0].Trim().ToLower() }
+          $extra = $packages | Where-Object { $allowed -notcontains $_ }
+          if ($extra) { throw "requirements-build.txt 混入非轻量包：$($extra -join ', ')" }
+          Write-Host "requirements-build.txt 仍为 4 个轻量包：$($packages -join ', ')"
+
+      - name: Run pytest
+        run: python -m pytest tests -q -p no:cacheprovider
+
+      - name: Run doctor (must be 0 failures)
+        run: python main.py --doctor
+
+      - name: Build Windows package
+        shell: pwsh
+        run: |
+          ./packaging/windows/build_windows.ps1 -Version "${{ steps.version.outputs.version }}" -SkipTests -Python (Get-Command python).Source
+
+      - name: Smoke test packaged exe with isolated LEXIPRESS_HOME
+        shell: pwsh
+        run: |
+          $homeDir = Join-Path $env:RUNNER_TEMP ("lp_home_" + [guid]::NewGuid().ToString("N"))
+          New-Item -ItemType Directory -Path $homeDir -Force | Out-Null
+          $env:LEXIPRESS_HOME = $homeDir
+          $exe = "release/LexiPress/LexiPress.exe"
+          if (-not (Test-Path $exe)) { throw "未找到 $exe" }
+          & $exe --doctor
+          $code = $LASTEXITCODE
+          Write-Host "LexiPress.exe --doctor exit code: $code"
+          Get-ChildItem -Path $homeDir | Select-Object Name | Format-Table | Out-String | Write-Host
+          if ($code -ne 0) { throw "打包产物 --doctor 未通过（exit=$code）" }
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: lexipress-windows-${{ steps.version.outputs.version }}
+          path: |
+            release/LexiPress/**
+            release/LexiPress-v*-win64-portable.zip
+            release/LexiPress-Setup-v*-win64.exe
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Attach artifacts to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: LexiPress v${{ steps.version.outputs.version }}
+          draft: false
+          prerelease: false
+          files: |
+            release/LexiPress-v*-win64-portable.zip
+            release/LexiPress-Setup-v*-win64.exe
+          body: |
+            LexiPress v${{ steps.version.outputs.version }} · Windows 免环境分发版
+
+            - **便携免安装**：解压 `LexiPress-v${{ steps.version.outputs.version }}-win64-portable.zip`，双击 `LexiPress.exe` 即用（数据留在同级目录）。
+            - **安装向导**：运行 `LexiPress-Setup-v${{ steps.version.outputs.version }}-win64.exe`（默认装到 `%LOCALAPPDATA%\Programs\LexiPress`，无需管理员权限）。
+
+            目标机器无需安装 Python / Anaconda / Node.js；卡片的无头渲染优先复用系统 Microsoft Edge。

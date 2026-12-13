@@ -1,0 +1,21 @@
+# LexiPress v3.1 · 桌面端与 Windows 打包依赖（可选，非构建期必需）
+#
+# ⚠ 红线：本文件仅用于本地桌面体验与打安装包；
+#   requirements-build.txt 必须永远只有 4 个轻量包（Jinja2 / pydantic / PyYAML / python-dotenv）。
+#
+# 安装方式（统一使用本机 Anaconda，不新建虚拟环境）：
+#   D:\software_env\anaconda3\python.exe -m pip install -r requirements-desktop.txt
+
+# 原生桌面窗口（WebView2）。未安装时 --desktop 自动回退 Edge --app= 独立窗口
+pywebview>=5.0
+
+# 系统托盘常驻（--desktop --tray）
+pystray>=0.19
+Pillow>=10.0.0
+
+# Windows 独立安装包构建
+pyinstaller>=6.6
+
+# 无头渲染：优先复用系统 Edge/Chrome，仅在完全缺失时使用内置 Chromium
+#   D:\software_env\anaconda3\python.exe -m playwright install chromium
+playwright>=1.44

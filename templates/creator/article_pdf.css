@@ -1,0 +1,322 @@
+/* LexiPress · Print-Grade A4 Bilingual Study Guide PDF */
+@page {
+  size: A4;
+  margin: 16mm 15mm 18mm 15mm;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif;
+  color: #1D1D1F;
+  background: #FFFFFF;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-size: 10.5pt;
+  line-height: 1.6;
+}
+
+.doc-header {
+  border-bottom: 1.5pt solid #E5E5EA;
+  padding-bottom: 14pt;
+  margin-bottom: 16pt;
+}
+
+.doc-brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10pt;
+}
+
+.doc-brand {
+  font-size: 9pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0071E3;
+  text-transform: uppercase;
+}
+
+.doc-badges {
+  display: flex;
+  gap: 6pt;
+}
+
+.doc-badge {
+  padding: 2pt 8pt;
+  border-radius: 999px;
+  background: #F2F2F7;
+  color: #424245;
+  font-size: 8pt;
+  font-weight: 600;
+}
+
+.doc-badge--accent {
+  background: rgba(0, 113, 227, 0.12);
+  color: #0071E3;
+}
+
+.doc-title-zh {
+  font-size: 19pt;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #1D1D1F;
+  margin-bottom: 5pt;
+}
+
+.doc-title-en {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 12.5pt;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #515154;
+  margin-bottom: 10pt;
+}
+
+.doc-title-en--primary {
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #1D1D1F;
+  margin-bottom: 8pt;
+}
+
+.doc-meta {
+  font-size: 8.5pt;
+  color: #86868B;
+}
+
+.doc-cover {
+  width: 100%;
+  max-height: 210pt;
+  object-fit: cover;
+  border-radius: 8pt;
+  margin-top: 12pt;
+  display: block;
+}
+
+.section {
+  margin-bottom: 18pt;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8pt;
+  font-size: 11.5pt;
+  font-weight: 700;
+  color: #0071E3;
+  margin-bottom: 10pt;
+  padding-bottom: 4pt;
+  border-bottom: 1pt solid rgba(0, 113, 227, 0.22);
+  break-after: avoid;
+}
+
+.section-num {
+  padding: 1pt 7pt;
+  border-radius: 999px;
+  background: rgba(0, 113, 227, 0.10);
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 8.5pt;
+}
+
+.overview-box {
+  background: #F5F5F7;
+  border-radius: 8pt;
+  padding: 11pt 14pt;
+  break-inside: avoid;
+}
+
+.overview-summary {
+  font-size: 10pt;
+  font-weight: 600;
+  color: #1D1D1F;
+  margin-bottom: 7pt;
+}
+
+.overview-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4pt;
+}
+
+.overview-list li {
+  font-size: 9.2pt;
+  color: #424245;
+  padding-left: 10pt;
+  position: relative;
+}
+
+.overview-list li::before {
+  content: "•";
+  color: #0071E3;
+  font-weight: 700;
+  position: absolute;
+  left: 0;
+}
+
+.para-item {
+  padding: 8pt 0;
+  border-bottom: 0.5pt solid #E5E5EA;
+  break-inside: avoid;
+}
+
+.para-item:last-child {
+  border-bottom: none;
+}
+
+.para-en {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 10.2pt;
+  line-height: 1.52;
+  color: #1D1D1F;
+  margin-bottom: 4pt;
+}
+
+.para-num {
+  display: inline-block;
+  margin-right: 6pt;
+  padding: 0.5pt 5pt;
+  border-radius: 4pt;
+  background: rgba(0, 113, 227, 0.10);
+  color: #0071E3;
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 7.8pt;
+  font-weight: 700;
+  vertical-align: 1pt;
+}
+
+.para-zh {
+  font-size: 9.4pt;
+  line-height: 1.6;
+  color: #515154;
+}
+
+.para-item--en-only {
+  padding: 7pt 0;
+  border-bottom: none;
+}
+
+.para-item--en-only .para-en {
+  font-size: 10.6pt;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+.vocab-blank-line {
+  height: 16pt;
+  border-bottom: 0.75pt dashed #C7C7CC;
+  margin-top: 4pt;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8pt;
+}
+
+.vocab-item {
+  background: #FBFBFD;
+  border: 0.75pt solid #E5E5EA;
+  border-radius: 7pt;
+  padding: 8pt 10pt;
+  break-inside: avoid;
+}
+
+.vocab-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5pt;
+  margin-bottom: 3pt;
+}
+
+.vocab-word {
+  font-family: Georgia, serif;
+  font-size: 11pt;
+  font-weight: 700;
+  color: #1D1D1F;
+}
+
+.vocab-pos {
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: #0071E3;
+  background: rgba(0, 113, 227, 0.10);
+  padding: 1pt 5pt;
+  border-radius: 999px;
+}
+
+.vocab-ipa {
+  font-family: "SF Mono", Consolas, monospace;
+  font-size: 7.8pt;
+  color: #86868B;
+}
+
+.vocab-zh {
+  font-size: 9pt;
+  font-weight: 600;
+  color: #1D1D1F;
+  margin-bottom: 4pt;
+}
+
+.vocab-ctx {
+  font-family: Georgia, serif;
+  font-size: 8.4pt;
+  line-height: 1.45;
+  color: #515154;
+  padding-left: 6pt;
+  border-left: 2pt solid #0071E3;
+}
+
+.vocab-ctx mark {
+  background: rgba(0, 113, 227, 0.14);
+  color: #005BB5;
+  padding: 0 2pt;
+  border-radius: 2pt;
+}
+
+.sent-item {
+  background: #F5F5F7;
+  border-left: 3pt solid #0071E3;
+  border-radius: 0 7pt 7pt 0;
+  padding: 9pt 12pt;
+  margin-bottom: 8pt;
+  break-inside: avoid;
+}
+
+.sent-en {
+  font-family: Georgia, serif;
+  font-size: 10pt;
+  line-height: 1.5;
+  color: #1D1D1F;
+  margin-bottom: 4pt;
+}
+
+.sent-struct {
+  font-size: 8pt;
+  color: #0071E3;
+  font-weight: 600;
+  margin-bottom: 4pt;
+}
+
+.sent-zh {
+  font-size: 9.2pt;
+  color: #424245;
+  line-height: 1.55;
+}
+
+.doc-footer {
+  margin-top: 16pt;
+  padding-top: 10pt;
+  border-top: 0.75pt solid #E5E5EA;
+  font-size: 8pt;
+  color: #86868B;
+  display: flex;
+  justify-content: space-between;
+}

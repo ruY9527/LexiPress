@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="{{ 'zh-CN' if bilingual else 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <title>{% if bilingual %}{{ pdf.cover_title_zh or pdf.title_en }} · 外刊双语精读手册{% else %}{{ pdf.title_en }} · English Reading Edition{% endif %}</title>
+  <style>{{ inline_css | safe }}</style>
+</head>
+<body>
+
+  <header class="doc-header">
+    <div class="doc-brand-row">
+      <span class="doc-brand">{% if bilingual %}LEXIPRESS · 每日外刊双语精读手册{% else %}LEXIPRESS · ENGLISH READING EDITION{% endif %}</span>
+      <div class="doc-badges">
+        {% if bilingual and pdf.category_label %}<span class="doc-badge">{{ pdf.category_label }}</span>{% endif %}
+        {% if bilingual and pdf.content_type_label %}<span class="doc-badge">{{ pdf.content_type_label }}</span>{% endif %}
+        {% if not bilingual %}<span class="doc-badge">English Only</span>{% endif %}
+        {% if pdf.difficulty %}<span class="doc-badge doc-badge--accent">{{ pdf.difficulty }}</span>{% endif %}
+      </div>
+    </div>
+    {% if bilingual %}
+    <h1 class="doc-title-zh">{{ pdf.cover_title_zh }}</h1>
+    <p class="doc-title-en">{{ pdf.title_en }}</p>
+    <p class="doc-meta">
+      来源：{{ pdf.source }}{% if pdf.published_at %} · {{ pdf.published_at }}{% endif %}{% if pdf.word_count %} · 全文 {{ pdf.word_count }} 词{% endif %}{% if pdf.paragraphs %} · 共 {{ pdf.paragraphs | length }} 段双语对照{% endif %}
+    </p>
+    {% else %}
+    <h1 class="doc-title-en doc-title-en--primary">{{ pdf.title_en }}</h1>
+    <p class="doc-meta">
+      Source: {{ pdf.source }}{% if pdf.published_at %} · {{ pdf.published_at }}{% endif %}{% if pdf.word_count %} · {{ pdf.word_count }} words{% endif %}{% if pdf.paragraphs %} · {{ pdf.paragraphs | length }} paragraphs{% endif %}
+    </p>
+    {% endif %}
+    {% if pdf.cover_src %}
+    <img class="doc-cover" src="{{ pdf.cover_src }}" alt="">
+    {% endif %}
+  </header>
+
+  {% if bilingual %}
+    {% if pdf.summary_zh or pdf.takeaways %}
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">01</span>核心导读与要点</h2>
+      <div class="overview-box">
+        {% if pdf.summary_zh %}<p class="overview-summary">{{ pdf.summary_zh }}</p>{% endif %}
+        {% if pdf.takeaways %}
+        <ul class="overview-list">
+          {% for tk in pdf.takeaways %}
+          <li>{{ tk }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">02</span>全文逐段中英双语精读</h2>
+      {% for p in pdf.paragraphs %}
+      <article class="para-item">
+        <p class="para-en"><span class="para-num">{{ "%02d" | format(p.para_num) }}</span>{{ p.en }}</p>
+        {% if p.zh %}<p class="para-zh">{{ p.zh }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+
+    {% if pdf.vocab %}
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">03</span>核心词汇汇总（{{ pdf.vocab | length }} 词）</h2>
+      <div class="vocab-grid">
+        {% for v in pdf.vocab %}
+        <article class="vocab-item">
+          <div class="vocab-head">
+            <span class="vocab-word">{{ v.term }}</span>
+            {% if v.pos %}<span class="vocab-pos">{{ v.pos }}</span>{% endif %}
+            {% if v.phonetic %}<span class="vocab-ipa">{{ v.phonetic }}</span>{% endif %}
+          </div>
+          <p class="vocab-zh">{{ v.meaning_zh }}</p>
+          {% if v.context_html %}<p class="vocab-ctx">{{ v.context_html | safe }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if pdf.sentences %}
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">04</span>精选长难句拆解</h2>
+      {% for s in pdf.sentences %}
+      <article class="sent-item">
+        <p class="sent-en">{{ s.en }}</p>
+        {% if s.structure %}<p class="sent-struct">{{ s.structure }}</p>{% endif %}
+        {% if s.zh %}<p class="sent-zh">{{ s.zh }}</p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+
+    <footer class="doc-footer">
+      <span>LexiPress 外刊精读 · 仅供个人学习交流</span>
+      <span>{{ pdf.source }}{% if pdf.original_url %} · {{ pdf.original_url }}{% endif %}</span>
+    </footer>
+  {% else %}
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">01</span>Full Article</h2>
+      {% for p in pdf.paragraphs %}
+      <article class="para-item para-item--en-only">
+        <p class="para-en"><span class="para-num">{{ "%02d" | format(p.para_num) }}</span>{{ p.en }}</p>
+      </article>
+      {% endfor %}
+    </section>
+
+    {% if pdf.vocab %}
+    <section class="section">
+      <h2 class="section-title"><span class="section-num">02</span>Key Vocabulary Self-Check ({{ pdf.vocab | length }} words)</h2>
+      <div class="vocab-grid">
+        {% for v in pdf.vocab %}
+        <article class="vocab-item">
+          <div class="vocab-head">
+            <span class="vocab-word">{{ v.term }}</span>
+            {% if v.pos %}<span class="vocab-pos">{{ v.pos }}</span>{% endif %}
+            {% if v.phonetic %}<span class="vocab-ipa">{{ v.phonetic }}</span>{% endif %}
+          </div>
+          <div class="vocab-blank-line"></div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <footer class="doc-footer">
+      <span>LexiPress · English Reading Edition (For Personal Study Only)</span>
+      <span>{{ pdf.source }}{% if pdf.original_url %} · {{ pdf.original_url }}{% endif %}</span>
+    </footer>
+  {% endif %}
+
+</body>
+</html>

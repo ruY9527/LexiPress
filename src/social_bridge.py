@@ -33,13 +33,13 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Iterable, Sequence
 
-from .config import DATA_DIR, ROOT_DIR, atomic_write_json
+from .config import DATA_DIR, OUTPUT_DIR, ROOT_DIR, atomic_write_json
 
 # ---------------------------------------------------------------------------
 # 常量
 # ---------------------------------------------------------------------------
 
-CREATOR_OUTPUT_DIR = ROOT_DIR / "output" / "creator"
+CREATOR_OUTPUT_DIR = OUTPUT_DIR / "creator"
 LEDGER_FILE = DATA_DIR / "publish_ledger.json"
 COORDS_FILE = DATA_DIR / "draft_coords.json"
 

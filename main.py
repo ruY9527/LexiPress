@@ -46,6 +46,64 @@ from src.console import ensure_utf8_console  # noqa: E402
 
 ensure_utf8_console()
 
+# v3.1 · 入口最顶部引导用户数据目录（幂等：安装/便携态首次启动拷贝默认配置，
+# 源码态只补建必备目录；任何情况下都不会覆盖用户已有 settings.yaml / feeds.yaml / .env）。
+from src.runtime_paths import bootstrap_user_home, is_frozen  # noqa: E402
+
+try:
+    BOOTSTRAP_INFO = bootstrap_user_home()
+except Exception as _boot_exc:  # noqa: BLE001 - 引导失败不应阻断 CLI（后续命令会各自报错）
+    BOOTSTRAP_INFO = {"mode": "unknown", "error": str(_boot_exc), "copied": [], "created": []}
+
+#: 冻结态窗口程序（console=False）没有控制台时，CLI 输出重定向到的日志文件。
+FROZEN_STREAM_LOG: Path | None = None
+
+
+def _attach_console() -> bool:
+    """``--debug-console``：冻结态窗口程序尝试挂回父控制台 / 新开控制台。
+
+    仅 Windows 生效，任何失败都静默忽略（绝不影响命令本身执行）。
+    """
+
+    if not sys.platform.startswith("win"):
+        return False
+    try:
+        import ctypes
+
+        kernel32 = ctypes.windll.kernel32  # type: ignore[attr-defined]
+        if kernel32.AttachConsole(-1) == 0:
+            if kernel32.AllocConsole() == 0:
+                return False
+        sys.stdout = open("CONOUT$", "w", encoding="utf-8", errors="replace", buffering=1)  # noqa: SIM115
+        sys.stderr = sys.stdout
+        return True
+    except Exception:  # noqa: BLE001 - 控制台不可用时退回日志文件
+        return False
+
+
+def _ensure_frozen_streams() -> Path | None:
+    """冻结态没有可用 stdout/stderr 时，把 CLI 输出落到 ``logs/cli-YYYY-MM-DD.log``。"""
+
+    global FROZEN_STREAM_LOG
+    if not is_frozen():
+        return None
+    if sys.stdout is not None and sys.stderr is not None:
+        return None
+    try:
+        from datetime import date
+
+        from src.config import LOG_DIR
+
+        LOG_DIR.mkdir(parents=True, exist_ok=True)
+        target = LOG_DIR / f"cli-{date.today().isoformat()}.log"
+        handle = target.open("a", encoding="utf-8", errors="replace", buffering=1)
+        sys.stdout = handle  # type: ignore[assignment]
+        sys.stderr = handle  # type: ignore[assignment]
+        FROZEN_STREAM_LOG = target
+        return target
+    except Exception:  # noqa: BLE001
+        return None
+
 # 注意：这里只导入「构建静态站」所需的最小依赖（builder/config/storage）。
 # 采集器(harvester)、解析器(parser)、admin 后台等后端模块全部改为函数内惰性导入，
 # 这样 `python main.py --build-only`（GitHub Actions 部署路径）无需安装
@@ -442,7 +500,7 @@ async def cmd_creator_pack(args: argparse.Namespace) -> int:
         ratio=args.ratio,
         audio_mode=args.audio_mode,
         max_cards=args.max_cards,
-        fulltext=args.fulltext,
+        fulltext=not args.highlights_only,
         max_audio_paras=args.max_audio_paras,
         template=args.card_template,
         skip_crawl=args.skip_crawl,
@@ -582,6 +640,9 @@ def cmd_doctor(args: argparse.Namespace) -> int:
     else:
         print(format_text(report))
 
+    if FROZEN_STREAM_LOG is not None:
+        print(f"\n  输出已写入日志：{FROZEN_STREAM_LOG}")
+
     return 0 if report.get("status") != "fail" else 1
 
 
@@ -640,10 +701,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--date", default="", help="--creator-pack 指定日期 YYYY-MM-DD（默认今日）")
     parser.add_argument("--ratio", choices=["xhs", "douyin", "square", "long"], default="xhs", help="--creator-pack 卡片画幅预设（默认 xhs 3:4）")
     parser.add_argument("--audio-mode", choices=["both", "bilingual", "en", "none"], default="both", help="--creator-pack 语音合成模式（默认 both）")
-    parser.add_argument("--max-cards", type=int, default=9, help="--creator-pack 小红书卡片最多张数（默认 9）")
-    parser.add_argument("--fulltext", action="store_true", help="--creator-pack 生成全文全部段落卡片（不受 --max-cards 截断）")
+    parser.add_argument("--max-cards", type=int, default=0, help="--creator-pack 精选模式下卡片上限（默认 0=全文不截断）")
+    parser.add_argument("--fulltext", action="store_true", default=True, help="--creator-pack 默认生成整篇全文双语卡片（兼容保留）")
+    parser.add_argument("--highlights-only", action="store_true", help="--creator-pack 仅生成精选摘要卡（不展开全文段落）")
     parser.add_argument("--max-audio-paras", type=int, default=12, help="--creator-pack 双语播客最多朗读段落数（0 为全文，默认 12）")
-    parser.add_argument("--card-template", choices=["editorial-paper", "vocab-notes", "deep-ink"], default="editorial-paper", help="--creator-pack 卡片视觉主题")
+    parser.add_argument(
+        "--card-template",
+        choices=["apple-minimal", "editorial-paper", "dark-gold", "vocab-notes", "deep-ink"],
+        default="apple-minimal",
+        help="--creator-pack 卡片视觉风格（默认 apple-minimal 苹果极简风）",
+    )
     parser.add_argument("--force", action="store_true", help="--creator-pack 允许对已生成过的文章重新出包")
     parser.add_argument("--open-folder", action="store_true", help="--creator-pack 完成后自动打开素材文件夹")
     parser.add_argument(
@@ -696,12 +763,30 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="--save-draft 只检测 Chrome 窗口与合规文案，不操作鼠标键盘",
     )
+    parser.add_argument(
+        "--debug-console",
+        dest="debug_console",
+        action="store_true",
+        help="安装包（无控制台）排障：尝试挂回父控制台输出日志",
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
+    raw_argv = list(sys.argv[1:] if argv is None else argv)
+
+    # v3.1 · 双击体验红线：冻结态（LexiPress.exe）无任何参数时默认进入桌面模式，
+    # 而不是打印 CLI 帮助后闪退黑框；带参数时（--doctor / --creator-pack …）照常执行。
+    if not raw_argv and is_frozen():
+        raw_argv = ["--desktop"]
+
+    # 冻结态 CLI（--doctor / --creator-pack 等）没有控制台时，输出落到运行日志
+    if is_frozen() and raw_argv and "--debug-console" in raw_argv:
+        _attach_console()
+    _ensure_frozen_streams()
+
     parser = build_parser()
-    args = parser.parse_args(argv)
+    args = parser.parse_args(raw_argv)
 
     _log("INFO", f"LexiPress CLI 启动：{vars(args)}", scope="cli")
 

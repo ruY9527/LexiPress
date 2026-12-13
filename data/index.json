@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T06:23:49+00:00",
-  "count": 30,
+  "generated_at": "2026-12-12T09:46:46+00:00",
+  "count": 31,
   "articles": [
     {
       "id": "2026-12-11-mit-technology-review-four-not-quite-breakthroughs-that-will-shape-2027",
@@ -123,6 +123,32 @@
       "primary_category": "engineering",
       "content_type": "explainer",
       "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/iStock-1026914886.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-11-mit-technology-review-the-download-ais-ivf-gamble-and-nvidias-anti-smuggling-pl",
+      "url_hash": "1cf2121ae87bd13a467b372f1df07c6d46d2d3c4da81353546a976a4f7c9a037",
+      "canonical_url": "https://www.technologyreview.com/2026/12/11/1152456/the-download-ai-ivf-biocreep-nvidia-chip-smuggling",
+      "title": "The Download: AI’s IVF gamble and Nvidia’s anti-smuggling plan",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-11",
+      "updated_at": "2026-12-12T09:46:46+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 859,
+      "read_time_min": 5,
+      "tags": [
+        "The download: ai&#039",
+        "S ivf gamble and",
+        "S anti-smuggling plan",
+        "The download"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "news-brief",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/ivf-stepb.jpg?resize=1200,600",
       "vocab_count": 12,
       "parser_mode": "rule"
     },

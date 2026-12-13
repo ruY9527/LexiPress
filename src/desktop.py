@@ -34,7 +34,17 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Callable
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+from .runtime_paths import (
+    bootstrap_user_home,
+    get_bundle_root,
+    get_runtime_mode,
+    get_user_data_root,
+)
+
+#: v3.1：只读程序资源根（图标 / 静态模板）与可写用户数据根彻底解耦。
+#: 源码态两者都等于项目根目录，行为与 v2.7 完全一致。
+BUNDLE_ROOT = get_bundle_root()
+USER_DATA_ROOT = get_user_data_root()
 
 APP_NAME = "LexiPress Desktop"
 WINDOW_TITLE = "LexiPress · 外刊精读工坊"
@@ -48,6 +58,13 @@ SHUTDOWN_TIMEOUT = 5.0
 MAX_IMPORT_BYTES = 2 * 1024 * 1024
 
 PROFILE_DIR_NAME = Path("data") / ".webview2_profile"
+
+#: v3.1 运行形态展示名（桌面桥 / 后台顶栏共用）
+RUNTIME_MODE_LABELS: dict[str, str] = {
+    "source": "源码模式",
+    "portable": "便携免安装",
+    "installed": "安装版",
+}
 
 VIEW_PATHS: dict[str, str] = {
     "admin": "/",
@@ -153,7 +170,7 @@ def start_uvicorn_thread(host: str, port: int, log_level: str = "warning") -> tu
 def ensure_built_site(root: Path | None = None) -> bool:
     """确保 ``dist/index.html`` 存在；缺失时自动构建一次。"""
 
-    base = Path(root) if root is not None else ROOT_DIR
+    base = Path(root) if root is not None else USER_DATA_ROOT
     dist_dir = base / "dist"
     index_file = dist_dir / "index.html"
     if index_file.exists():
@@ -183,7 +200,7 @@ class EmbeddedAdminServer:
         self.host = host
         self.requested_port = int(port)
         self.port = int(port)
-        self.root = Path(root) if root is not None else ROOT_DIR
+        self.root = Path(root) if root is not None else USER_DATA_ROOT
         self.ensure_site = ensure_site
         self.owns_server = False
         self.reused_existing = False
@@ -262,7 +279,7 @@ class DesktopBridge:
 
     def __init__(self, server: EmbeddedAdminServer, *, root: Path | None = None) -> None:
         self.server = server
-        self.root = Path(root) if root is not None else ROOT_DIR
+        self.root = Path(root) if root is not None else USER_DATA_ROOT
         self.window: Any = None
 
     def attach_window(self, window: Any) -> None:
@@ -271,6 +288,9 @@ class DesktopBridge:
     # -- 运行信息 ------------------------------------------------------
 
     def get_runtime_info(self) -> dict[str, Any]:
+        from . import __version__
+
+        mode = get_runtime_mode()
         return {
             "desktop": True,
             "port": self.server.port,
@@ -279,7 +299,45 @@ class DesktopBridge:
             "pywebview": True,
             "owns_server": self.server.owns_server,
             "viewport": {"width": WINDOW_WIDTH, "height": WINDOW_HEIGHT},
+            # v3.1：运行形态 / 可写数据目录 / 程序版本（供后台顶栏展示）
+            "runtime_mode": mode,
+            "runtime_mode_label": RUNTIME_MODE_LABELS.get(mode, mode),
+            "user_data_root": str(USER_DATA_ROOT),
+            "bundle_root": str(BUNDLE_ROOT),
+            "app_version": str(__version__),
         }
+
+    # -- 用系统默认程序打开文件（PDF 等） --------------------------------
+
+    def open_path(self, path: str) -> dict[str, Any]:
+        """用系统默认关联程序打开 ``USER_DATA_ROOT`` 内的文件（如双 PDF）。
+
+        安全：只允许打开用户数据目录内的真实文件，拒绝 ``..`` 穿越与目录外路径。
+        """
+
+        raw = str(path or "").strip()
+        if not raw:
+            return {"ok": False, "message": "缺少文件路径", "path": ""}
+        candidate = Path(raw)
+        if not candidate.is_absolute():
+            candidate = Path(self.root) / candidate
+        try:
+            resolved = candidate.resolve()
+            base_resolved = Path(self.root).resolve()
+        except OSError as exc:
+            return {"ok": False, "message": f"路径无法解析：{exc}", "path": raw}
+        if not resolved.is_relative_to(base_resolved):
+            return {"ok": False, "message": "只允许打开数据目录内的文件", "path": str(resolved)}
+        if not resolved.exists():
+            return {"ok": False, "message": f"文件不存在：{resolved.name}", "path": str(resolved)}
+        opener = getattr(os, "startfile", None)
+        if opener is None:
+            return {"ok": False, "message": "当前系统不支持直接打开文件", "path": str(resolved)}
+        try:
+            opener(str(resolved))  # type: ignore[misc]
+        except Exception as exc:  # noqa: BLE001
+            return {"ok": False, "message": f"打开失败：{exc}", "path": str(resolved)}
+        return {"ok": True, "path": str(resolved), "message": f"已打开 {resolved.name}"}
 
     # -- 打开目录（与后台 API 同一套白名单校验） -------------------------
 
@@ -575,9 +633,18 @@ def run_desktop(
     """启动 LexiPress 桌面应用（供 ``main.py --desktop`` 调用）。"""
 
     target_view = view if view in VIEW_PATHS else "admin"
+    # v3.1：桌面壳启动前再兜底引导一次（幂等），确保安装/便携态配置目录就位
+    try:
+        bootstrap_user_home()
+    except Exception as exc:  # noqa: BLE001 - 引导失败不应直接崩窗口
+        print(f"  ⚠ 用户数据目录初始化异常（继续尝试启动）：{exc}")
+
+    mode = get_runtime_mode()
     print()
     print("═" * 62)
-    print(f"  {WINDOW_TITLE} · Desktop v2.7")
+    print(f"  {WINDOW_TITLE} · Desktop v3.1")
+    print(f"  运行模式：{RUNTIME_MODE_LABELS.get(mode, mode)}（{mode}）")
+    print(f"  数据目录：{USER_DATA_ROOT}")
     print("═" * 62)
 
     server = EmbeddedAdminServer(port=int(port or DEFAULT_PORT))

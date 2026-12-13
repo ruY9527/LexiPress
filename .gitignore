@@ -32,6 +32,10 @@ output/
 
 # ---- 构建产物（由 Workflow / 本地构建生成）----
 dist/
+# v3.1 Windows 打包产物（PyInstaller workpath + release 安装包 / 便携 ZIP）
+build/
+release/
+*.spec.bak
 
 # ---- 敏感信息 ----
 .env

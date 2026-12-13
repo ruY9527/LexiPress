@@ -1,0 +1,37 @@
+﻿# ---------------------------------------------------------------------------
+# LexiPress · Windows EXE 文件属性元数据（PyInstaller VSVersionInfo）
+#
+# 版本号由 build_windows.ps1 从 src/__init__.py 读取后渲染本文件（单一事实来源），
+# 因此这里的默认值仅在直接调用 `pyinstaller packaging/windows/lexipress.spec`
+# （不走构建脚本）时生效。
+# ---------------------------------------------------------------------------
+VSVersionInfo(
+  ffi=FixedFileInfo(
+    filevers=(3, 1, 0, 0),
+    prodvers=(3, 1, 0, 0),
+    mask=0x3f,
+    flags=0x0,
+    OS=0x40004,
+    fileType=0x1,
+    subtype=0x0,
+    date=(0, 0)
+  ),
+  kids=[
+    StringFileInfo(
+      [
+        StringTable(
+          '080404b0',
+          [StringStruct('CompanyName', 'LexiPress Studio'),
+           StringStruct('FileDescription', 'LexiPress · 外刊精读工坊（Windows 桌面版）'),
+           StringStruct('FileVersion', '3.1.0.0'),
+           StringStruct('InternalName', 'LexiPress'),
+           StringStruct('LegalCopyright', 'Copyright (c) 2026 LexiPress Studio'),
+           StringStruct('OriginalFilename', 'LexiPress.exe'),
+           StringStruct('ProductName', 'LexiPress'),
+           StringStruct('ProductVersion', '3.1.0'),
+           StringStruct('Comments', '无需 Python 环境的独立 Windows 桌面阅读与内容生产工具')])
+      ]
+    ),
+    VarFileInfo([VarStruct('Translation', [2052, 1200])])
+  ]
+)
