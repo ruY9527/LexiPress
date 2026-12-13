@@ -1,0 +1,406 @@
+{
+  "id": "2026-12-07-hacker-news-top-lawmakers-probe-data-security-at-id-verification-firms",
+  "url_hash": "0289ac04b719925d29bec9c8341a5ce79005836074e3105f3afaf78f94bdcf27",
+  "title": "Lawmakers Probe Data Security at ID Verification Firms",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "Bender",
+  "published_at": "2026-12-07",
+  "original_url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms",
+  "cover_image": "",
+  "local_cover": "",
+  "local_media": {
+    "https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png": "media/2026-12-07-hacker-news-top-lawmakers-probe-data-security-at-id-verification-firms/img_c6e4a9f0.webp",
+    "https://krebsonsecurity.com/wp-content/uploads/2026/09/nexus-phegseth.png": "media/2026-12-07-hacker-news-top-lawmakers-probe-data-security-at-id-verification-firms/img_4fe075e8.webp",
+    "https://krebsonsecurity.com/wp-content/uploads/2026/12/idscan-documentation.png": "media/2026-12-07-hacker-news-top-lawmakers-probe-data-security-at-id-verification-firms/img_fe0a3a41.webp",
+    "https://krebsonsecurity.com/wp-content/uploads/2026/12/tig-intellicheck.png": "media/2026-12-07-hacker-news-top-lawmakers-probe-data-security-at-id-verification-firms/img_5db08f10.webp",
+    "https://krebsonsecurity.com/wp-content/uploads/2026/12/tig-persona.png": "media/2026-12-07-hacker-news-top-lawmakers-probe-data-security-at-id-verification-firms/img_744c65ea.webp"
+  },
+  "tags": [
+    "Cybersecurity",
+    "General"
+  ],
+  "primary_category": "engineering",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1092,
+  "read_time_min": 6,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-13T06:06:31+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 15…",
+    "takeaways": [
+      "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification…",
+      "IDScan.net did not respond to requests for comment on this story.",
+      "“Neither, in practice, does a franchisee operating a kiosk specified by a corporate parent,” Keefner said. “For the ind…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-07。",
+    "structure": "全文 28 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies, and that these decisions are often left up to commercial customers and system integrators.",
+      "zh": "继 IDScan.net 最近发生数据泄露事件，导致美国和加拿大超过 1.53 亿张驾驶执照的数字扫描被曝光后，众议院和参议院的立法者正在调查领先的身份验证公司的数据安全和隐私做法。与此同时，一项对身份验证信息亭市场中的二十多家供应商进行的研究发现，许多供应商没有公布有关其图像处理和保留政策的信息，并且这些决定通常由商业客户和系统集成商决定。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "![](https://krebsonsecurity.com/wp-content/uploads/2026/12/idcheckvendorletter.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "A Nov. 23 letter to top executives at identity verification firms, sent by Sens. Marsha Blackburn (R-Tenn), Katie Boyd Britt (R-Ala) and Andy Kim (D-NJ), and Reps. Kweisi Mfume D-MD), Brian Schatz (D-HI), and Pete Sessions (R-TX).",
+      "zh": "11 月 23 日，参议员 Marsha Blackburn（田纳西州共和党）、Katie Boyd Britt（阿拉巴马州共和党）和 Andy Kim（新泽西州民主党）以及众议员 Kweisi Mfume（民主党）、Brian Schatz（夏威夷州民主党）和 Pete Sessions（德克萨斯州共和党）发送给身份验证公司高管的一封信。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "In a letter (PDF) sent last week to IDScan.net, Clear Secure, Intellicheck, ID.me and Persona Identities, a bipartisan group of legislators from both houses of Congress quizzed executives on their data security, sharing and retention practices.",
+      "zh": "在上周发送给 IDScan.net、Clear Secure、Intellicheck、ID.me 和 Persona Identities 的一封信 (PDF) 中，来自国会两院的两党立法者小组向高管们询问了他们的数据安全、共享和保留实践。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "“This breach’s scale warrants additional attention to the data-handling practices of companies like yours,” the letter reads, referencing our breaking report on the IDScan.net breach. “Companies like yours should reduce these risks by employing zero-trust architectures, proactively examining vulnerabilities in their systems, and minimizing overall data exposure through limited retention, collection, and sharing of PII where possible.”",
+      "zh": "信中写道：“这次泄露的规模需要我们对像你们这样的公司的数据处理实践给予更多关注。”信中引用了我们关于 IDScan.net 泄露事件的重大报告。 “像您这样的公司应该通过采用零信任架构、主动检查系统中的漏洞以及通过尽可能有限的保留、收集和共享 PII 来最大程度地减少总体数据暴露来降低这些风险。”",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "On September 1, 2026, KrebsOnSecurity broke the news that a breach at IDscan.net was powering a new identity theft service on the darknet dubbed “Nexus” that sold digital scans of identity documents on more than 170 million people in North America (Nexus went offline without explanation shortly after that story). Among the records for sale included drivers license scans for high-ranking U.S. government officials such as Defense Secretary Pete Hegseth and the assistant director of the FBI.",
+      "zh": "2026 年 9 月 1 日，KrebsOnSecurity 爆料称，IDscan.net 的漏洞正在为暗网上一种名为“Nexus”的新身份盗窃服务提供支持，该服务向北美超过 1.7 亿人出售身份文件的数字扫描（Nexus 在该报道后不久就下线了，没有任何解释）。出售的记录包括美国政府高级官员的驾驶执照扫描件，例如国防部长皮特·赫格斯和联邦调查局助理局长。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "The proprietor of Nexus used my Virginia drivers license as a freebie in their initial sales thread advertising the service, and the sample included infrared and ultraviolet scans of my license. These are covert security features that document readers check, and experts warned that a stolen set of these images could function as a template for crafting license forgeries calibrated to defeat automated authentication.",
+      "zh": "Nexus 的所有者在他们最初的销售线索中使用我的弗吉尼亚驾驶执照作为免费赠品来宣传该服务，并且样本包括我驾驶执照的红外线和紫外线扫描。这些是文档阅读器检查的隐蔽安全功能，专家警告说，被盗的一组图像可以作为制作许可证伪造品的模板，经过校准以击败自动身份验证。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "![](https://krebsonsecurity.com/wp-content/uploads/2026/09/nexus-phegseth.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "A record available at the Nexus identity theft service that included the drivers license for U.S. Secretary of Defense Pete Hegseth.",
+      "zh": "Nexus 身份盗窃服务提供的记录包括美国国防部长皮特·赫格斯 (Pete Hegseth) 的驾驶执照。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "After interviewing nearly a dozen friends and family members whose license scans were also for sale at Nexus, it was clear the images were being siphoned in real time from IDscan.net, an identity verification company in Louisiana whose technology performs more than 21 million verifications monthly.",
+      "zh": "在采访了也在 Nexus 上出售驾照扫描的近十几位朋友和家人后，很明显这些图像是从 IDscan.net 实时窃取的，IDscan.net 是一家位于路易斯安那州的身份验证公司，其技术每月执行超过 2100 万次验证。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "That report prompted the FBI to announce it had launched an investigation into the incident, and caused IDscan.net to admit several days later that “an unauthorized third party gained access to a portion of our cloud environment between April 4, 2026, and September 2, 2026.”",
+      "zh": "该报告促使 FBI 宣布已对此事件展开调查，并导致 IDscan.net 几天后承认“未经授权的第三方在 2026 年 4 月 4 日至 2026 年 9 月 2 日期间访问了我们的部分云环境。”",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Many of the questions lawmakers asked IDscan.net can be answered by reading the company’s published documentation, which states that “the default setting for new customers is to retain all records in our secure cloud,” and that this setting cannot be changed in the Basic tier.",
+      "zh": "立法者向 IDscan.net 提出的许多问题都可以通过阅读该公司发布的文档来回答，该文档指出“新客户的默认设置是将所有记录保留在我们的安全云中”，并且此设置无法在基本层中更改。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "![](https://krebsonsecurity.com/wp-content/uploads/2026/12/idscan-documentation.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The ability to limit how long scanned images are retained is only available in the company’s more expensive Premium, Enterprise and ID Authentication tiers, which can be set to periodically erase scanned license data and even tokenize the information so that zero information is stored from each scanned ID.",
+      "zh": "限制扫描图像保留时间的功能仅适用于该公司更昂贵的高级、企业和 ID 身份验证层，这些层可以设置为定期删除扫描的许可证数据，甚至对信息进行标记，以便每个扫描的 ID 存储零信息。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "IDScan.net did not respond to requests for comment on this story.",
+      "zh": "IDScan.net 没有回应对此报道发表评论的请求。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Craig Allen Keefner is an analyst with The Industry Group (TIG), which tracks vendors offering ID scanning and identity verification products and services. Keefner said the IDScan.net exposure is not a story about one badly run company.",
+      "zh": "克雷格·艾伦·基夫纳 (Craig Allen Keefner) 是 The Industry Group (TIG) 的分析师，该公司跟踪提供 ID 扫描和身份验证产品及服务的供应商。 Keefner 表示，IDScan.net 的曝光并不是一家经营不善的公司的故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "“It is a story about an architectural default that pervades the ID-capture layer of kiosks, counters, and check-in systems: the scan is treated as a record to be archived rather than a transient input to a yes/no decision,” Keefner said. “Once that default is set, scale does the rest — roughly 4,000 customers and more than 22 million scans a month across about 30,000 North American locations, run by a company of roughly 30 staff in New Orleans and 120 worldwide.”",
+      "zh": "“这是一个关于架构默认值的故事，该默认值遍及自助服务终端、柜台和签到系统的 ID 捕获层：扫描被视为要存档的记录，而不是对是/否决定的瞬态输入，”Keefner 说。 “一旦设置了默认值，剩下的事情就由规模来完成——大约 4,000 名客户，每月在大约 30,000 个北美地点进行超过 2200 万次扫描，由一家在新奥尔良拥有大约 30 名员工、在全球拥有 120 名员工的公司运营。”",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "In September 2026, the TIG website kioskindustry.org examined the data collection and retention policies of 26 vendors whose products capture, read, or verify government-issued identity documents in kiosk, counter, and check-in settings serving North America, Europe, and APAC, finding that ten of those vendors publish no ID-image retention information at all.",
+      "zh": "2026 年 9 月，TIG 网站 kioskindustry.org 检查了 26 家供应商的数据收集和保留政策，这些供应商的产品在服务于北美、欧洲和亚太地区的自助服务终端、柜台和签到设置中捕获、读取或验证政府颁发的身份证件，发现其中 10 家供应商根本没有发布任何 ID 图像保留信息。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "“Tokenized and pass-through modes exist across the vendor set but are typically buried in documentation or gated behind higher plan tiers,” the TIG analysis observed. “Expect that positioning to invert, with vendors leading on ‘we keep nothing’ and charging for retention instead — which is the correct direction, because it aligns the pricing incentive with the security outcome.”",
+      "zh": "TIG 分析指出，“代币化和传递模式存在于整个供应商群体中，但通常隐藏在文档中或隐藏在更高的计划层后面。” “预计这种定位会发生逆转，供应商会主导‘我们什么也不保留’，而是对保留收费——这是正确的方向，因为它将定价激励与安全结果结合起来。”",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "![](https://krebsonsecurity.com/wp-content/uploads/2026/12/tig-intellicheck.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "TIG’s summary of the image handling and retention practices spelled out in Intellicheck’s privacy policy.",
+      "zh": "Intellicheck 隐私政策中详细阐述了 TIG 对图像处理和保留实践的总结。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "At least 27 states have passed age verification laws for accessing adult content online, but Keefner said those laws currently do little to prevent age verification device vendors and partners from retaining scanned identity images and other personal information indefinitely.",
+      "zh": "至少有 27 个州已经通过了在线访问成人内容的年龄验证法律，但基夫纳表示，这些法律目前几乎无法阻止年龄验证设备供应商和合作伙伴无限期保留扫描的身份图像和其他个人信息。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "For example, he noted that Illinois compels dispensaries to run every customer’s ID through an electronic scanner but sets no retention period for the resulting image. Texas’s one-year destruction deadline and Washington’s “only as long as reasonably necessary” standard apply to biometric identifiers such as face geometry, not to a photograph of a license. Arizona’s HB 2112 is one of the few state age check laws that squarely forbids keeping the verification artifact — and it governs adult websites, not the physical counter.",
+      "zh": "例如，他指出，伊利诺伊州强制药房通过电子扫描仪扫描每个顾客的身份证，但没有为生成的图像设置保留期限。德克萨斯州的一年销毁期限和华盛顿州的“仅在合理必要的情况下”标准适用于面部几何形状等生物识别标识符，而不适用于驾照照片。亚利桑那州的 HB 2112 是少数几个完全禁止保留验证工件的州年龄检查法律之一 - 它管理成人网站，而不是实体柜台。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "![](https://krebsonsecurity.com/wp-content/uploads/2026/12/tig-persona.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "TIG’s summary of the image handling and retention practices specified in Persona’s privacy policy.",
+      "zh": "TIG 对 Persona 隐私政策中指定的图像处理和保留做法的总结。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "“Legislative energy in 2025–2026 has gone into mandating verification, not into limiting what verification leaves behind,” Keefner wrote. “The mandate to scan is the mature part of the law. The duty to delete is not.”",
+      "zh": "“2025 年至 2026 年的立法精力已投入到强制核查上，而不是限制核查留下的内容，”基夫纳写道。 “扫描的义务是法律成熟的部分。删除的义务还不是。”",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Unless and until states or the federal government step in, Keefner said, consumers will continue to have no way to know which vendor processed their scan or what happened to the image afterwards.",
+      "zh": "基夫纳说，除非各州或联邦政府介入，否则消费者将继续无法知道哪个供应商处理了他们的扫描或图像随后发生了什么。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "“Neither, in practice, does a franchisee operating a kiosk specified by a corporate parent,” Keefner said. “For the industry, the operational lesson is narrower than the headline. A kiosk that verifies an ID and keeps nothing cannot become the source of a 153-million-record listing.”",
+      "zh": "“实际上，特许经营商也不会经营母公司指定的信息亭，”基夫纳说。 “对于这个行业来说，操作教训比标题要窄。一个验证身份但不保留任何内容的信息亭不可能成为 1.53 亿条记录列表的来源。”",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "investigating",
+      "surface": "investigating",
+      "context_en": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies …",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "调查或研究以确定事实或信息。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v2",
+      "term": "verification",
+      "surface": "verification",
+      "context_en": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies …",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "验证的行为。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "information",
+      "surface": "information",
+      "context_en": "Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies …",
+      "phonetic": "/ˌɪnfəˈmeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "解决不确定性的东西；任何回答“给定实体是什么”问题的东西。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "commercial",
+      "surface": "commercial",
+      "context_en": "Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies …",
+      "phonetic": "/kəˈmɜːʃəl/",
+      "pos": "adj.",
+      "meaning_zh": "采用常见媒体格式（通常是广播或电视）的广告。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "integrators",
+      "surface": "integrators",
+      "context_en": "Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies …",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "集成的人或设备。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "executives",
+      "surface": "executives",
+      "context_en": "A Nov. 23 letter to top executives at identity verification firms, sent by Sens.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "首席官员或行政人员，尤其是能够凭自己的权力做出重大决定的人。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "intellicheck",
+      "surface": "Intellicheck",
+      "context_en": "In a letter (PDF) sent last week to IDScan.net, Clear Secure, Intellicheck, ID.me and Persona Identities, a bipartisan group of legislators from both houses of Congress quizzed executives on their data security, sharing and retention practices.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "智能检查",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "identities",
+      "surface": "Identities",
+      "context_en": "In a letter (PDF) sent last week to IDScan.net, Clear Secure, Intellicheck, ID.me and Persona Identities, a bipartisan group of legislators from both houses of Congress quizzed executives on their data security, sharing and retention practices.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "相同，相同； （几个指定的事物）的质量或事实是相同的。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "bipartisan",
+      "surface": "bipartisan",
+      "context_en": "In a letter (PDF) sent last week to IDScan.net, Clear Secure, Intellicheck, ID.me and Persona Identities, a bipartisan group of legislators from both houses of Congress quizzed executives on their data security, sharing and retention practices.",
+      "phonetic": "/ˈbaɪˌpɑː(ɹ)t.ɪ.zæn/",
+      "pos": "adjective",
+      "meaning_zh": "与两个群体相关或受其支持，尤其是两个政党",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "legislators",
+      "surface": "legislators",
+      "context_en": "In a letter (PDF) sent last week to IDScan.net, Clear Secure, Intellicheck, ID.me and Persona Identities, a bipartisan group of legislators from both houses of Congress quizzed executives on their data security, sharing and retention practices.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "制定或颁布法律的人",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "additional",
+      "surface": "additional",
+      "context_en": "“This breach’s scale warrants additional attention to the data-handling practices of companies like yours,” the letter reads, referencing our breaking report on the IDScan.net breach.",
+      "phonetic": "/əˈdɪʃənəl/",
+      "pos": "adj.",
+      "meaning_zh": "添加了一些东西。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "data-handling",
+      "surface": "data-handling",
+      "context_en": "“This breach’s scale warrants additional attention to the data-handling practices of companies like yours,” the letter reads, referencing our breaking report on the IDScan.net breach.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "数据处理",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 45 词",
+      "zh": "继 IDScan.net 最近发生数据泄露事件，导致美国和加拿大超过 1.53 亿张驾驶执照的数字扫描被曝光后，众议院和参议院的立法者正在调查领先的身份验证公司的数据安全和隐私做法。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "Meanwhile, a study examining more than two dozen vendors in the ID verification kiosk market finds many do not publish information about their image handling and retention policies, and that these decisions are often left up to commercial customers and system integrators.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 42 词",
+      "zh": "与此同时，一项对身份验证信息亭市场中的二十多家供应商进行的研究发现，许多供应商没有公布有关其图像处理和保留政策的信息，并且这些决定通常由商业客户和系统集成商决定。"
+    },
+    {
+      "id": "s3",
+      "para_index": 3,
+      "en": "In a letter (PDF) sent last week to IDScan.net, Clear Secure, Intellicheck, ID.me and Persona Identities, a bipartisan group of legislators from both houses of Congress quizzed executives on their data security, sharing and retention practices.",
+      "structure": "并列/分句结构 · 共 36 词",
+      "zh": "在上周发送给 IDScan.net、Clear Secure、Intellicheck、ID.me 和 Persona Identities 的一封信 (PDF) 中，来自国会两院的两党立法者小组向高管们询问了他们的数据安全、共享和保留实践。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "“This breach’s scale warrants additional attention to the data-handling practices of companies like yours,” the letter reads, referencing our breaking report on the IDScan.net breach.",
+      "structure": "并列/分句结构 · 共 25 词",
+      "zh": "信中写道：“这次泄露的规模需要我们对像你们这样的公司的数据处理实践给予更多关注。”信中引用了我们关于 IDScan.net 泄露事件的重大报告。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

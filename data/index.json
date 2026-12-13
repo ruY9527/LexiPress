@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-12T09:46:46+00:00",
-  "count": 31,
+  "generated_at": "2026-12-13T06:10:47+00:00",
+  "count": 36,
   "articles": [
     {
       "id": "2026-12-11-mit-technology-review-four-not-quite-breakthroughs-that-will-shape-2027",
@@ -98,6 +98,32 @@
       "primary_category": "ai-tech",
       "content_type": "deep-dive",
       "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-dominoes-cr.Mark-Belan-Social.jpg",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-11-the-verge-2026-was-a-year-for-the-film-nerds",
+      "url_hash": "03013f773b7f54aed2d463320432ed7b180dab9f7902c28ce80156f7ead59cca",
+      "canonical_url": "https://www.theverge.com/entertainment/1048359/film-2026",
+      "title": "2026 was a year for the film nerds",
+      "editorial_note": "",
+      "source": "The Verge",
+      "source_id": "the-verge",
+      "published_at": "2026-12-11",
+      "updated_at": "2026-12-13T06:10:47+00:00",
+      "score": 9.2,
+      "difficulty": "B1",
+      "word_count": 966,
+      "read_time_min": 5,
+      "tags": [
+        "Analysis",
+        "Entertainment",
+        "Film",
+        "Report"
+      ],
+      "primary_category": "culture-ideas",
+      "content_type": "news-brief",
+      "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/MOVIES.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -228,6 +254,31 @@
       "parser_mode": "rule"
     },
     {
+      "id": "2026-12-09-mit-technology-review-the-download-ai-maps-the-world-and-reverse-game-theory",
+      "url_hash": "e5ec6dcc07a5d55305a59d10a3f07f03447b3952dbc97ee6ca41f4e4261e6b26",
+      "canonical_url": "https://www.technologyreview.com/2026/12/09/1151930/the-download-pokemon-go-ai-map-reverse-game-theory",
+      "title": "The Download: AI maps the world, and reverse game theory",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-09",
+      "updated_at": "2026-12-13T06:10:47+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 905,
+      "read_time_min": 5,
+      "tags": [
+        "The download: ai maps",
+        "And reverse game theory",
+        "The download"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "deep-dive",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/vega_neural-map.png?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
       "id": "2026-12-09-the-verge-dune-part-three-ends-the-trilogy-in-breathtaking-form",
       "url_hash": "c944ff05a74c6f4bf6222df5cd9759c12ef88f9ee030038f7caf82809c76f5ce",
       "canonical_url": "https://www.theverge.com/entertainment/1052942/dune-part-three-review",
@@ -276,6 +327,31 @@
       "primary_category": "society-policy",
       "content_type": "news-brief",
       "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/03/STK466_ELECTION_2024_CVirginia_F.webp?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-09-the-verge-here-are-the-shipping-deadlines-to-send-your-holiday-gifts-o",
+      "url_hash": "ee894cd9b8704be6e76f73aa917b985f8023e8308e81a68239db4be7e645f707",
+      "canonical_url": "https://www.theverge.com/gadgets/1053233/holiday-christmas-shipping-deadlines-2026-usps-ups-fedex",
+      "title": "Here are the shipping deadlines to send your holiday gifts on time",
+      "editorial_note": "",
+      "source": "The Verge",
+      "source_id": "the-verge",
+      "published_at": "2026-12-09",
+      "updated_at": "2026-12-13T06:10:47+00:00",
+      "score": 8.6,
+      "difficulty": "B1",
+      "word_count": 1265,
+      "read_time_min": 7,
+      "tags": [
+        "Deals",
+        "Gadgets",
+        "Verge shopping"
+      ],
+      "primary_category": "society-policy",
+      "content_type": "deep-dive",
+      "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2023/12/Amazon-Rivian.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -569,6 +645,30 @@
       "parser_mode": "rule"
     },
     {
+      "id": "2026-12-07-hacker-news-top-lawmakers-probe-data-security-at-id-verification-firms",
+      "url_hash": "0289ac04b719925d29bec9c8341a5ce79005836074e3105f3afaf78f94bdcf27",
+      "canonical_url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms",
+      "title": "Lawmakers Probe Data Security at ID Verification Firms",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-07",
+      "updated_at": "2026-12-13T06:10:47+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 1092,
+      "read_time_min": 6,
+      "tags": [
+        "Cybersecurity",
+        "General"
+      ],
+      "primary_category": "engineering",
+      "content_type": "deep-dive",
+      "cover_image": "",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
       "id": "2026-12-06-the-conversation-israel-looks-set-for-a-new-prime-minister-but-the-big-electi",
       "url_hash": "4cbf65e4fb1a14ab00dd0bab6216115c0a36b5b07cb89d6ccb5a456664cd5242",
       "canonical_url": "https://theconversation.com/israel-looks-set-for-a-new-prime-minister-but-the-big-election-story-is-still-the-sidelining-of-arabs-298099",
@@ -722,6 +822,30 @@
       "primary_category": "society-policy",
       "content_type": "explainer",
       "cover_image": "https://media.audubon.org/2026-11/gta-still.jpg?width=1200&height=630&auto=webp&quality=90&fit=crop&enable=upscale",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-11-22-hacker-news-top-masullo-on-the-riemann-hypothesis",
+      "url_hash": "f90ae339bc7cbac3e455d0d29a646570d8bde9cb9a412962cbdae36ee2590470",
+      "canonical_url": "https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis",
+      "title": "Masullo on the Riemann Hypothesis",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-11-22",
+      "updated_at": "2026-12-13T06:10:47+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 1926,
+      "read_time_min": 10,
+      "tags": [
+        "Engineering",
+        "Long Read"
+      ],
+      "primary_category": "engineering",
+      "content_type": "deep-dive",
+      "cover_image": "",
       "vocab_count": 12,
       "parser_mode": "rule"
     },

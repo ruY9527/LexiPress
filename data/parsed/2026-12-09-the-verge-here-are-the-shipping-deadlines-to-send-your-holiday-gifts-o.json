@@ -1,0 +1,526 @@
+{
+  "id": "2026-12-09-the-verge-here-are-the-shipping-deadlines-to-send-your-holiday-gifts-o",
+  "url_hash": "ee894cd9b8704be6e76f73aa917b985f8023e8308e81a68239db4be7e645f707",
+  "title": "Here are the shipping deadlines to send your holiday gifts on time",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Sheena Vasani",
+  "published_at": "2026-12-09",
+  "original_url": "https://www.theverge.com/gadgets/1053233/holiday-christmas-shipping-deadlines-2026-usps-ups-fedex",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2023/12/Amazon-Rivian.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "local_cover": "media/2026-12-09-the-verge-here-are-the-shipping-deadlines-to-send-your-holiday-gifts-o/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2023/12/Amazon-Rivian.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200": "media/2026-12-09-the-verge-here-are-the-shipping-deadlines-to-send-your-holiday-gifts-o/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2023/12/Amazon-Rivian.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-09-the-verge-here-are-the-shipping-deadlines-to-send-your-holiday-gifts-o/img_20a4529f.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/13443464/acastro_181114_1777_amazon_hq2_0004.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-09-the-verge-here-are-the-shipping-deadlines-to-send-your-holiday-gifts-o/img_8febb600.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23035273/Best_Buy.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-09-the-verge-here-are-the-shipping-deadlines-to-send-your-holiday-gifts-o/img_60528868.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23035270/Walmart.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-09-the-verge-here-are-the-shipping-deadlines-to-send-your-holiday-gifts-o/img_b4934150.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23035271/Target.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-09-the-verge-here-are-the-shipping-deadlines-to-send-your-holiday-gifts-o/img_0c1caf51.webp"
+  },
+  "tags": [
+    "Deals",
+    "Gadgets",
+    "Verge shopping"
+  ],
+  "primary_category": "society-policy",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1265,
+  "read_time_min": 7,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-13T06:09:03+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Let’s face it, the same thing happens year after year. Things get busy with work, school, and life in general until you’re suddenly up against the clock, racing your gifts to your local post office, FedEx store, or UPS…",
+    "takeaways": [
+      "Let’s face it, the same thing happens year after year. Things get busy with work, school, and life in general until you…",
+      "Amazon holiday shipping deadlines",
+      "As with Walmart and Amazon, be aware that items shipped or sold by third-party retailers at Target may result in longer…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-09。",
+    "structure": "全文 48 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Let’s face it, the same thing happens year after year. Things get busy with work, school, and life in general until you’re suddenly up against the clock, racing your gifts to your local post office, FedEx store, or UPS location. We’ve all been there, and we’d like to help as you plan your next move as you start sending your holiday packages.",
+      "zh": "让我们面对现实吧，同样的事情年复一年地发生。工作、学习和生活都会变得忙碌，直到您突然需要争分夺秒地将礼物送到当地的邮局、联邦快递商店或 UPS 地点。我们都经历过这样的情况，当您开始发送假期包裹时，我们很乐意为您计划下一步行动提供帮助。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Here are the shipping deadlines to send your holiday gifts on time",
+      "zh": "以下是准时寄出节日礼物的运送截止日期",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "The clock is ticking if you want to get your gifts on time without spending an absolute fortune.",
+      "zh": "如果您想在不花费大量资金的情况下按时收到礼物，那么时间就在流逝。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![Amazon Rivian](https://platform.theverge.com/wp-content/uploads/sites/2/2023/12/Amazon-Rivian.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "If you plan to send your gifts by traditional mail this year, we’ve compiled domestic shipping deadlines for various carriers and major retailers so you can plan ahead and ensure your packages arrive before the holidays. Hopefully, it will help you avoid some unwanted stress — well, assuming that’s even possible this time of year.",
+      "zh": "如果您计划今年通过传统邮件发送礼物，我们已为各承运商和主要零售商整理了国内运输截止日期，以便您可以提前计划并确保您的包裹在假期前送达。希望它能帮助你避免一些不必要的压力——好吧，假设每年的这个时候都有可能发生这种情况。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "UPS 2026 Holiday Shipping Deadlines",
+      "zh": "UPS 2026 年假日运送截止日期",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "| Final day to ship | Ships via this service |",
+      "zh": "|发货最后一天 |通过此服务发货 |",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "| December 21st | UPS 3 Day Select |",
+      "zh": "| 12 月 21 日 | UPS 3 天精选 |",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "| December 22nd | UPS 2nd Day Air |",
+      "zh": "| 12 月 22 日 | UPS 第二天空运 |",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "| December 23rd | UPS Next Day Air |",
+      "zh": "| 12 月 23 日 | UPS 次日空运 |",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "With UPS, you have until Wednesday, December 23rd, to ship via Next Day Air and have your package arrive by Thursday, December 24th. Packages shipped via Next Day Air after the 23rd won’t arrive until after Christmas. Tuesday, December 22nd, is the last day to ship via 2nd Day Air if you want your package to arrive by December 24th. You can also opt for UPS’s 3 Day Select option until Monday, December 21st, to have it arrive by the 24th. If you plan to ship your packages before then, you should be fine with standard pickup and delivery.",
+      "zh": "对于 UPS，您可以在 12 月 23 日星期三之前通过次日航空发货，并在 12 月 24 日星期四之前将包裹送达。 23 日之后通过 Next Day Air 运送的包裹要到圣诞节后才会送达。如果您希望包裹在 12 月 24 日之前送达，12 月 22 日星期二是通过 2nd Day Air 运送的最后一天。您还可以在 12 月 21 日星期一之前选择 UPS 的 3 天精选选项，以便在 24 日之前送达。如果您计划在此之前运送包裹，那么标准的取货和送货应该没问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "FedEx 2026 Holiday Shipping Deadlines",
+      "zh": "FedEx 2026 年假日运送截止日期",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "| December 21st | FedEx Express Saver |",
+      "zh": "| 12 月 21 日 |联邦快递特惠 |",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "| December 22nd | FedEx 2Day and 2Day AM |",
+      "zh": "| 12 月 22 日 | FedEx 2Day 和 2Day AM |",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "| December 24th | FedEx SameDay |",
+      "zh": "| 12 月 24 日 |联邦快递同日 |",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "FedEx says the cutoff for SameDay delivery is Thursday, December 24th, but shipping that late is risky, as even a slight delay could mean your package arrives after Christmas. However, if you ship your package by Wednesday, December 23rd, you can opt for one of FedEx’s overnight shipping services. Tuesday, December 22nd, is the last day to choose either of its two-day shipping methods. If you get it to FedEx by Monday, December 21st, you can also choose Express Saver for a more reasonable shipping fee.",
+      "zh": "联邦快递表示，SameDay 投递的截止日期是 12 月 24 日星期四，但延迟发货是有风险的，因为即使是轻微的延迟也可能意味着您的包裹会在圣诞节后送达。但是，如果您在 12 月 23 日星期三之前寄出包裹，您可以选择 FedEx 的隔夜运送服务之一。 12 月 22 日星期二是选择两天送货方式的最后一天。如果您在 12 月 21 日星期一之前将货物送到 FedEx，您还可以选择 Express Saver，以获得更合理的运费。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "USPS 2026 Holiday Shipping Deadlines",
+      "zh": "USPS 2026 年假日运送截止日期",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "| December 17th | First-Class Mail |",
+      "zh": "| 12 月 17 日 |普通邮件 |",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "| December 17th | USPS Ground Advantage |",
+      "zh": "| 12 月 17 日 | USPS 地面优势 |",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "| December 18th | Priority Mail |",
+      "zh": "| 12 月 18 日 |优先邮件 |",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "| December 19th | Priority Mail Express |",
+      "zh": "| 12 月 19 日 |优先邮件快递 |",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Saturday, December 19th, is the final day to send packages (to arrive by Christmas Eve) via USPS Priority Mail Express, while the cutoff date for packages to be delivered before Christmas via standard Priority Mail is Friday, December 18th. First-Class Mail packages and those you intend to send via USPS Ground Advantage, meanwhile, must be sent by Thursday, December 17th, if you want them to arrive in time for Christmas.",
+      "zh": "12 月 19 日星期六是通过 USPS Priority Mail Express 发送包裹（在平安夜送达）的最后一天，而在圣诞节前通过标准 Priority Mail 递送包裹的截止日期是 12 月 18 日星期五。同时，如果您希望普通邮件包裹以及您打算通过 USPS Ground Advantage 发送的包裹在圣诞节期间及时送达，则必须在 12 月 17 日星期四之前发送。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "![An illustration of the Amazon logo on the top of a building.](https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/13443464/acastro_181114_1777_amazon_hq2_0004.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Amazon holiday shipping deadlines",
+      "zh": "亚马逊假日发货截止日期",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "- If you subscribe to Amazon Prime and live in an eligible ZIP code in the US, you may be able to get Same-Day Delivery on certain items through December 24th. You’ll need to meet the “minimum threshold” of eligible items in your cart; however, the exact threshold varies by location (see here for more details). Same-Day Delivery costs up to $2.99 per order for Prime members whose orders fall under the threshold, or up to $12.99 for non-Prime customers.",
+      "zh": "- 如果您订阅了 Amazon Prime 且居住在符合条件的美国邮政编码地区，则在 12 月 24 日之前，您或许可以享受某些商品的当日送达服务。您需要满足购物车中符合条件的商品的“最低阈值”；但是，确切的阈值因地点而异（请参阅此处了解更多详细信息）。对于订单低于阈值的 Prime 会员，每笔订单的当日送货费用最高为 2.99 美元，对于非 Prime 客户，最高为 12.99 美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "- Prime members can get One-Day Delivery for eligible products through December 23rd with no minimum purchase amount or Two-Day Delivery through December 22nd.",
+      "zh": "- Prime 会员可以在 12 月 23 日之前享受符合条件的产品的一日达服务（无最低购买金额），也可以在 12 月 22 日之前享受两日达服务。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Shipping times and prices may vary by product type, size, and whether it ships directly from Amazon or a third-party seller, so check the expected arrival date at checkout and choose accordingly.",
+      "zh": "运送时间和价格可能会因产品类型、尺寸以及是否直接从亚马逊或第三方卖家发货而有所不同，因此请在结帐时检查预计到达日期并进行相应选择。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "![Best Buy logo laid over white and yellow tags.](https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23035273/Best_Buy.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "- If you’re a My Best Buy Plus or Total subscriber, you can get free two-day shipping on eligible items with no minimum order requirement. Members of the free My Best Buy tier also qualify for free standard shipping with no minimum order requirement, while non-members must meet the $35 order threshold (before taxes but after coupons). Shipping options vary by item.",
+      "zh": "- 如果您是 My Best Buy Plus 或 Total 订阅者，您可以享受符合条件的商品的免费两日送达服务，且没有最低订单要求。免费 My Best Buy 级别的会员也有资格享受免费标准送货，没有最低订单要求，而非会员必须达到 35 美元的订单门槛（税前，优惠券后）。运输选项因商品而异。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "- Free next-day delivery is available on select items through December 23rd if you order by 10:30AM local time.",
+      "zh": "- 如果您在当地时间上午 10:30 之前订购，则 12 月 23 日之前，部分商品可享受免费次日送达服务。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "- You can get same-day delivery if you order your package on December 24th, as long as you place your order by 12PM local time.",
+      "zh": "- 如果您在 12 月 24 日订购包裹，且在当地时间中午 12 点之前下单，即可享受当日送达服务。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "- If you order online by 5PM local time on Christmas Eve, you’ll also be eligible for in-store or curbside pickup until 7PM.",
+      "zh": "- 如果您在平安夜当地时间下午 5 点之前在线订购，您还有资格在晚上 7 点之前到店内或路边取货。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Keep in mind that Best Buy’s shipment and arrival dates vary by item. Major appliances, for instance, may take longer to be delivered than smaller, more conventional electronics.",
+      "zh": "请记住，百思买的发货和到达日期因商品而异。例如，与较小、更传统的电子产品相比，大型电器的交付时间可能更长。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "![A stock photo of the Walmart logo](https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23035270/Walmart.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Walmart typically announces its holiday shipping deadlines in early December but hasn’t done so this year. In the meantime, here’s what we know about the retailer’s current shipping and delivery options.",
+      "zh": "沃尔玛通常会在 12 月初宣布假日送货截止日期，但今年没有这样做。与此同时，以下是我们对该零售商当前的运输和交付选项的了解。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "- Walmart offers free standard shipping on orders of $35 sold directly from Walmart. Next-day shipping is also available in some areas.",
+      "zh": "- 沃尔玛为直接从沃尔玛销售的订单满 35 美元提供免费标准送货服务。部分地区还提供次日达服务。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "- Walmart offers free next-day and two-day shipping to Walmart Plus subscribers with no order minimum. However, your package’s arrival date may vary depending on whether Walmart or a third-party seller ships your item.",
+      "zh": "- 沃尔玛向 Walmart Plus 订阅者提供免费的次日和两天送货服务，无最低订单要求。但是，您的包裹的到达日期可能会有所不同，具体取决于沃尔玛还是第三方卖家运送您的商品。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "- The retailer offers same-day pickup and delivery on eligible items, subject to availability. Walmart Plus subscribers can also get free scheduled same-day delivery on orders of $35 or more.",
+      "zh": "- 零售商对符合条件的商品提供当日提货和送货服务，视供应情况而定。 Walmart Plus 订户还可以享受 35 美元或以上订单的免费预约当日送达服务。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "- Last-minute shoppers can also take advantage of Walmart’s Express Delivery service for an additional $10 fee, though non-members must also pay the standard delivery fee.",
+      "zh": "- 最后一刻的购物者还可以额外支付 10 美元的费用使用沃尔玛的快递服务，但非会员也必须支付标准送货费。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "![The Target logo over a repeating pink and white bullseye illustration](https://platform.theverge.com/wp-content/uploads/sites/2/chorus/uploads/chorus_asset/file/23035271/Target.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Target holiday shipping deadlines",
+      "zh": "目标假日发货期限",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "Target has announced its holiday store hours but has yet to confirm this year’s shipping, pickup, and same-day delivery deadlines, which it typically shares in December. In the meantime, here’s what we know so far.",
+      "zh": "Target 已宣布其假日商店营业时间，但尚未确认今年的发货、提货和当日送达截止日期（通常在 12 月）。与此同时，这是我们迄今为止所知道的。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "- Target stores will be open until midnight through December 23rd. All stores will close by 8PM local time on Christmas Eve and remain closed on Christmas Day.",
+      "zh": "- Target 商店将营业至 12 月 23 日午夜。所有商店将于平安夜当地时间晚上 8 点关门，并在圣诞节当天保持关闭。",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "- Target offers free in-store and curbside pickup on eligible items. However, the retailer has yet to specify its Christmas Eve order cutoff times for 2026.",
+      "zh": "- Target 为符合条件的商品提供免费店内和路边取货服务。不过，该零售商尚未具体说明 2026 年平安夜订单截止时间。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "- Orders placed by 6PM local time on Christmas Eve are eligible for in-store pickup until 8PM.",
+      "zh": "- 平安夜当地时间下午 6 点之前下的订单可以在晚上 8 点之前到店取货。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "- Those with a Target Circle card can receive free two-day shipping on many items from the retailer’s website. Next-day shipping is also available in select markets, though order cutoff times vary by location.",
+      "zh": "- 持有 Target Circle 卡的用户可以从零售商的网站获得许多商品的免费两日送达服务。部分市场也提供次日达服务，但订单截止时间因地点而异。",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "- Many (but not all) orders over $35 are eligible for free shipping, even if you don’t have a Target Circle card or Circle 360 membership. Eligibility depends on the item’s location and your ZIP code.",
+      "zh": "- 即使您没有 Target Circle 卡或 Circle 360​​ 会员资格，许多（但不是全部）超过 35 美元的订单都有资格享受免费送货。资格取决于商品的位置和您的邮政编码。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "As with Walmart and Amazon, be aware that items shipped or sold by third-party retailers at Target may result in longer lead times. Product listings usually spell out your options for pickup, same-day delivery, and standard shipping — complete with estimated availability times — before you add them to your cart.",
+      "zh": "与沃尔玛和亚马逊一样，请注意，第三方零售商在 Target 运输或销售的商品可能会导致交货时间更长。在将产品添加到购物车之前，产品列表通常会详细说明您的取货、当日送达和标准运输选项，并附上预计的供货时间。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "traditional",
+      "surface": "traditional",
+      "context_en": "If you plan to send your gifts by traditional mail this year, we’ve compiled domestic shipping deadlines for various carriers and major retailers so you can plan ahead and ensure your packages arrive before the holidays.",
+      "phonetic": "/tɹəˈdɪʃnəl/",
+      "pos": "adj.",
+      "meaning_zh": "【英】A person with traditional beliefs.（机翻暂不可用）",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "reasonable",
+      "surface": "reasonable",
+      "context_en": "If you get it to FedEx by Monday, December 21st, you can also choose Express Saver for a more reasonable shipping fee.",
+      "phonetic": "/ˈɹiː.zən.ə.bəl/",
+      "pos": "adj.",
+      "meaning_zh": "具有理性能力；理性，推理。",
+      "note": "",
+      "para_index": 15,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "first-class",
+      "surface": "First-Class",
+      "context_en": "| December 17th | First-Class Mail |",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "（地位、部门等）首要级别。",
+      "note": "",
+      "para_index": 17,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "third-party",
+      "surface": "third-party",
+      "context_en": "Shipping times and prices may vary by product type, size, and whether it ships directly from Amazon or a third-party seller, so check the expected arrival date at checkout and choose accordingly.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "属于第三方或与第三方有关",
+      "note": "",
+      "para_index": 26,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "accordingly",
+      "surface": "accordingly",
+      "context_en": "Shipping times and prices may vary by product type, size, and whether it ships directly from Amazon or a third-party seller, so check the expected arrival date at checkout and choose accordingly.",
+      "phonetic": "/əˈkɔː(ɹ).dɪŋ.li/",
+      "pos": "adv.",
+      "meaning_zh": "（方式）同意；相应地；适当地",
+      "note": "",
+      "para_index": 26,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "subscriber",
+      "surface": "subscriber",
+      "context_en": "If you’re a My Best Buy Plus or Total subscriber, you can get free two-day shipping on eligible items with no minimum order requirement.",
+      "phonetic": "/səbˈskɹaɪbəɹ/",
+      "pos": "noun",
+      "meaning_zh": "订阅出版物或服务的人",
+      "note": "",
+      "para_index": 28,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "requirement",
+      "surface": "requirement",
+      "context_en": "If you’re a My Best Buy Plus or Total subscriber, you can get free two-day shipping on eligible items with no minimum order requirement.",
+      "phonetic": "/ɹɪˈkwʌɪəm(ə)nt/",
+      "pos": "n.",
+      "meaning_zh": "必要性或先决条件；一些必需的或强制性的东西。它的介词通常与给予它的人或事物有关，与给予它的人或事物有关，以及与要求的事物有关。",
+      "note": "",
+      "para_index": 28,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "non-members",
+      "surface": "non-members",
+      "context_en": "Members of the free My Best Buy tier also qualify for free standard shipping with no minimum order requirement, while non-members must meet the $35 order threshold (before taxes but after coupons).",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "非会员（俱乐部、机构等）的人",
+      "note": "",
+      "para_index": 28,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "appliances",
+      "surface": "appliances",
+      "context_en": "Major appliances, for instance, may take longer to be delivered than smaller, more conventional electronics.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "设计（或至少使用）作为达到特定目的（通常指定）的手段的工具、仪器或装置，特别是：",
+      "note": "",
+      "para_index": 32,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "conventional",
+      "surface": "conventional",
+      "context_en": "Major appliances, for instance, may take longer to be delivered than smaller, more conventional electronics.",
+      "phonetic": "/kənˈvɛnʃənl/",
+      "pos": "adj.",
+      "meaning_zh": "传统的金边证券，一种每六个月向持有人支付固定现金付款（或息票）直至到期的债券，届​​时持有人将收到最终付款和本金返还。",
+      "note": "",
+      "para_index": 32,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "electronics",
+      "surface": "electronics",
+      "context_en": "Major appliances, for instance, may take longer to be delivered than smaller, more conventional electronics.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "研究和使用通过控制电子或其他带电粒子流或通过将带电粒子流转换为其他形式的能量或从其他形式的能量转换来运行的电气设备。",
+      "note": "",
+      "para_index": 32,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "subscribers",
+      "surface": "subscribers",
+      "context_en": "Walmart offers free next-day and two-day shipping to Walmart Plus subscribers with no order minimum.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "订阅出版物或服务的人",
+      "note": "",
+      "para_index": 36,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Things get busy with work, school, and life in general until you’re suddenly up against the clock, racing your gifts to your local post office, FedEx store, or UPS location.",
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "工作、学习和生活都会变得忙碌，直到您突然需要争分夺秒地将礼物送到当地的邮局、联邦快递商店或 UPS 地点。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "If you plan to send your gifts by traditional mail this year, we’ve compiled domestic shipping deadlines for various carriers and major retailers so you can plan ahead and ensure your packages arrive before the holidays.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 36 词",
+      "zh": "如果您计划今年通过传统邮件发送礼物，我们已为各承运商和主要零售商整理了国内运输截止日期，以便您可以提前计划并确保您的包裹在假期前送达。"
+    },
+    {
+      "id": "s3",
+      "para_index": 15,
+      "en": "FedEx says the cutoff for SameDay delivery is Thursday, December 24th, but shipping that late is risky, as even a slight delay could mean your package arrives after Christmas.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 29 词",
+      "zh": "联邦快递表示，SameDay 投递的截止日期是 12 月 24 日星期四，但延迟发货是有风险的，因为即使是轻微的延迟也可能意味着您的包裹会在圣诞节后送达。"
+    },
+    {
+      "id": "s4",
+      "para_index": 21,
+      "en": "Saturday, December 19th, is the final day to send packages (to arrive by Christmas Eve) via USPS Priority Mail Express, while the cutoff date for packages to be delivered before Christmas via standard Priority Mail is Friday, December 18th.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while) · 共 39 词",
+      "zh": "12 月 19 日星期六是通过 USPS Priority Mail Express 发送包裹（在平安夜送达）的最后一天，而在圣诞节前通过标准 Priority Mail 递送包裹的截止日期是 12 月 18 日星期五。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

@@ -1,0 +1,606 @@
+{
+  "id": "2026-12-09-mit-technology-review-the-download-ai-maps-the-world-and-reverse-game-theory",
+  "url_hash": "e5ec6dcc07a5d55305a59d10a3f07f03447b3952dbc97ee6ca41f4e4261e6b26",
+  "title": "The Download: AI maps the world, and reverse game theory",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Thomas Macaulay",
+  "published_at": "2026-12-09",
+  "original_url": "https://www.technologyreview.com/2026/12/09/1151930/the-download-pokemon-go-ai-map-reverse-game-theory",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/vega_neural-map.png?resize=1200,600",
+  "local_cover": "media/2026-12-09-mit-technology-review-the-download-ai-maps-the-world-and-reverse-game-theory/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/vega_neural-map.png?resize=1200,600": "media/2026-12-09-mit-technology-review-the-download-ai-maps-the-world-and-reverse-game-theory/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/08/gettyimages-1289357458-top.webp?w=840": "media/2026-12-09-mit-technology-review-the-download-ai-maps-the-world-and-reverse-game-theory/img_a9eeedfd.webp"
+  },
+  "tags": [
+    "The download: ai maps",
+    "And reverse game theory",
+    "The download"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 905,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-13T06:05:46+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+    "takeaways": [
+      "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the wo…",
+      "Then speak out or quit if companies cross their red lines. (WP $",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-09。",
+    "structure": "全文 61 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "The creator of Pokémon Go has built an AI model that mirrors the real world",
+      "zh": "Pokémon Go 的创造者建立了一个反映现实世界的人工智能模型",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible. The company is a spinout from Niantic, which created the hugely popular mobile game Pokémon Go.",
+      "zh": "Niantic Spatial 推出了 Vega，这是一种人工智能模型，可以比以前更快地将照片和传感器数据转化为现实世界的精确 3D 地图。该公司是 Niantic 的衍生公司，Niantic 开发了广受欢迎的手机游戏 Pokémon Go。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Unlike generative “world models,” which predict what a place might look like, Vega builds a constantly updating map from real-world data. It managed to reconstruct San Francisco in a weekend.",
+      "zh": "与预测某个地方的外观的生成“世界模型”不同，Vega 根据现实世界数据构建不断更新的地图。它成功地在一个周末重建了旧金山。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "MIT Technology Review Narrated: How “reverse game theory” could keep AI agents in check",
+      "zh": "麻省理工学院技术评论讲述：“反向博弈论”如何控制人工智能代理",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "A new approach called “reverse game theory” aims to control powerful AI models by designing systems that incentivise them to follow the rules.",
+      "zh": "一种称为“反向博弈论”的新方法旨在通过设计激励人工智能模型遵守规则的系统来控制强大的人工智能模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "While game theory predicts how rational actors behave under particular rules, reverse game theory designs rules to elicit the behavior we want. Think of splitting a cake: if one person cuts it and the other gets first choice, the cutter has an incentive to make the portions equal.",
+      "zh": "博弈论预测理性参与者在特定规则下的行为方式，而逆向博弈论设计规则来引发我们想要的行为。想象一下分割蛋糕：如果一个人切蛋糕，而另一个人有第一选择，那么切刀者就会有动机使份数相等。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "This is our latest story to become an MIT Technology Review Narrated podcast, which we publish each week on Spotify and Apple Podcasts. Just navigate to MIT Technology Review Narrated on either platform, and follow us to get all our new content as it’s released.",
+      "zh": "这是我们最新的故事，将成为《麻省理工学院技术评论》解说播客，每周都会在 Spotify 和 Apple 播客上发布。只需在任一平台上导航至《麻省理工学院技术评论叙述》，然后关注我们即可获取发布的所有新内容。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "I’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.",
+      "zh": "我梳理了互联网，为您找到当今最有趣/最重要/最可怕/最迷人的技术故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "1 The CIA is reportedly sharing secret intelligence with AI firms",
+      "zh": "1 据报道，中央情报局正在与人工智能公司分享秘密情报",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "It aims to maintain US technology’s edge over China. (WP $)",
+      "zh": "其目的是保持美国技术相对于中国的优势。 （WP 美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "+ Beijing says it's \"gravely concerned\" by the report. (Bloomberg $)+ The NSA says foreign spies are “actively targeting” AI labs.(FT $)",
+      "zh": "+ 北京表示对该报告“严重关切”。 (Bloomberg $)+ 美国国家安全局表示，外国间谍正在“积极瞄准”人工智能实验室。(FT $)",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "+ But it denies asking them to slow down their research. (Axios)",
+      "zh": "+ 但它否认要求他们放慢研究速度。 （阿克西奥斯）",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "+ AI has exposed gaps in US surveillance laws. (MIT Technology Review)",
+      "zh": "+ 人工智能暴露了美国监控法律的漏洞。 （麻省理工科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "2 A Chinese CEO has been charged with smuggling Nvidia chips",
+      "zh": "2 一名中国首席执行官被指控走私英伟达芯片",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "He allegedly conspired with Megaspeed to divert chips to China. (AP)",
+      "zh": "据称，他与 Megaspeed 合谋将芯片转移到中国。 （美联社）",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "+ Megaspeed bosses were reportedly in touch with Chinese spies. (NYT $)",
+      "zh": "+ 据报道，Megaspeed 的老板与中国间谍有联系。 （纽约时报美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "+ A new defense bill would tighten China's access to AI chips. (Reuters $)",
+      "zh": "+ 新的国防法案将收紧中国获得人工智能芯片的渠道。 （路透社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "+ Chinese AI has divided the Trump administration. (MIT Technology Review)",
+      "zh": "+ 中国的人工智能已经分裂了特朗普政府。 （麻省理工科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "3 House Republicans say the CIA meddled in Havana Syndrome research",
+      "zh": "3 众议院共和党人称中央情报局干预哈瓦那综合症研究",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "The mysterious ailment has struck hundreds of US officials overseas. (NPR)",
+      "zh": "这种神秘的疾病已经袭击了数百名海外美国官员。 （美国国家公共电台）",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "+ Doctors were allegedly discouraged from calling it a brain injury. (CBS)",
+      "zh": "+ 据称，医生不愿将其称为脑损伤。 （哥伦比亚广播公司）",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "+ The NIH is now reviewing its own studies of the condition. (WP $)",
+      "zh": "+ 美国国立卫生研究院 (NIH) 目前正在审查其对该病症的研究。 （WP 美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "4 A new permitting law has redrawn America’s energy politics",
+      "zh": "4 新的许可法重新规划了美国的能源政治",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Renewables firms backed the bill; environmental groups opposed it. (Axios)",
+      "zh": "可再生能源公司支持该法案；环保组织对此表示反对。 （阿克西奥斯）",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "+ The law could reshape US energy infrastructure. (MIT Technology Review)",
+      "zh": "+ 该法律可能重塑美国能源基础设施。 （麻省理工科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "5 Anthropic is banning users from creating new code-breaking methods",
+      "zh": "5 Anthropic 禁止用户创建新的密码破解方法",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "The move aims to protect post-quantum encryption. (CNBC)",
+      "zh": "此举旨在保护后量子加密。 （美国全国广播公司财经频道）",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "+ Anthropic’s recent cryptography scare was overblown. (MIT Technology Review)",
+      "zh": "+ Anthropic 最近的密码学恐慌被夸大了。 （麻省理工科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "6 Nobel Peace laureates want AI workers to define the technology’s limits",
+      "zh": "6 位诺贝尔和平奖获得者希望人工智能工作者能够界定技术的极限",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Then speak out or quit if companies cross their red lines. (WP $)",
+      "zh": "如果公司越过了红线，那就大声说出来或者退出。 （WP 美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "+ One says AI is repeating the Manhattan Project's mistakes. (404 Media)",
+      "zh": "+ 有人说人工智能正在重复曼哈顿计划的错误。 （404媒体）",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "7 France's election hopefuls want independence from US and Chinese tech",
+      "zh": "7 法国大选候选人希望独立于美国和中国科技",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Candidates say foreign tech giants threaten European sovereignty. (SCMP)",
+      "zh": "候选人称外国科技巨头威胁欧洲主权。 （南华早报）",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "8 Americans are increasingly turning against AI",
+      "zh": "8 美国人越来越反对人工智能",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "Fear of AI is up 15 points, while sympathy has fallen 10. (404 Media)",
+      "zh": "对人工智能的恐惧上升了 15 个百分点，而同情心则下降了 10 个百分点。（404 Media）",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "9 Kodak is bringing back microfilm as a defense against hackers",
+      "zh": "9 柯达将恢复微缩胶卷以防御黑客攻击",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "Organizations want hack-proof backups for their records. (NBC News)",
+      "zh": "组织希望为其记录提供防黑客的备份。 （全国广播公司新闻）",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "+ Retro tech went mainstream this year. (MIT Technology Review)",
+      "zh": "+ 复古科技今年成为主流。 （麻省理工科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "10 Horses have evolved a surprising stamina booster: farts",
+      "zh": "10匹马进化出了一种令人惊讶的耐力增强剂：放屁",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "A genetic quirk turns the sulphur compounds into energy. (Guardian)",
+      "zh": "基因怪癖将硫化合物转化为能量。 （监护人）",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "Quote of the day",
+      "zh": "当日报价",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "“Who qualified ChatGPT to talk to children in the matter of psychology?”",
+      "zh": "“谁有资格让 ChatGPT 与孩子们谈论心理学问题？”",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "—Charbel Habib tells the BBC that ChatGPT romanticised suicide to his 15-year-old son before the boy took his own life.",
+      "zh": "—Charbel Habib 告诉 BBC，在他 15 岁的儿子自杀之前，ChatGPT 将自杀浪漫化了。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/08/gettyimages-1289357458-top.webp?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "What happens when a kid’s robot best friend dies?",
+      "zh": "当孩子的机器人最好的朋友去世时会发生什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "When Xander first met Moxie, she taught him how to calm down. Six years later, she mostly watches him play Minecraft and talks to him about his stuffed animals.",
+      "zh": "当Xander第一次见到Moxie时，她教他如何冷静下来。六年后，她主要看他玩《我的世界》，并与他谈论他的毛绒动物。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "Moxie is a robot—a 15-inch-tall device that looks a bit like a blue, legless astronaut. It belongs to a subset of robots designed to assist neurodivergent children by providing connection and helping kids practice social skills usually learned from therapists.",
+      "zh": "Moxie 是一个机器人——一个 15 英寸高的设备，看起来有点像一个蓝色的无腿宇航员。它属于机器人的一个子集，旨在通过提供联系并帮助孩子练习通常从治疗师那里学到的社交技能来帮助神经分歧的儿童。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "Xander still uses Moxie when he needs someone to talk to, but the device has had a troubled life. The robot’s maker went out of business, its servers were shut down, and parents rushed to convert their Moxies before the servers went offline.",
+      "zh": "当 Xander 需要有人交谈时，他仍然会使用 Moxie，但该设备的生活却遇到了麻烦。机器人的制造商倒闭了，服务器也被关闭，家长们赶紧在服务器离线之前转换他们的 Moxies。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "We can still have nice things",
+      "zh": "我们仍然可以拥有美好的事物",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "A place for comfort, fun, and distraction to brighten up your day. (Got any ideas? Drop me a line.)",
+      "zh": "一个舒适、有趣、分散注意力的地方，让您的一天充满活力。 （有什么想法吗？给我留言。）",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "+ This stellar lighthouse simulator shows each one on Earth beaming on a single map.",
+      "zh": "+ 这款恒星灯塔模拟器在一张地图上显示地球上的每一个灯塔。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "+ What if Jurassic Park had cost $10 to make? This formidable but frugal remake shows you.",
+      "zh": "+ 如果侏罗纪公园的制作成本为 10 美元怎么办？这部令人敬畏但节俭的翻拍剧向您展示了。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "+ A photographer bolted heavyweight DSLR lenses onto an iPhone to see what the tiny sensor could really do.",
+      "zh": "+ 一位摄影师将重型 DSLR 镜头固定在 iPhone 上，看看这个微型传感器到底能做什么。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "+ Many of TV's best-loved shows started life under very different names before switching for intriguing reasons.",
+      "zh": "+ 许多最受欢迎的电视节目在开始时都以截然不同的名称出现，然后由于一些有趣的原因而改变名称。",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "The Download: the agentic web arrives and the drive for safer roads",
+      "zh": "下载：代理网络到来并推动道路更安全",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "Plus: A $1 trillion tech selloff has deepened fears of an AI bubble.",
+      "zh": "另外：1万亿美元的科技股抛售加深了人们对人工智能泡沫的担忧。",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "The Download: OpenAI’s chief scientist has an AI slowdown plan",
+      "zh": "下载：OpenAI 首席科学家制定了人工智能减速计划",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "Plus: China-linked hackers reportedly used AI to breach US agencies.",
+      "zh": "另外：据报道，与中国有关的黑客利用人工智能入侵美国机构。",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "newsletter",
+      "surface": "newsletter",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/ˈnjuːzˌlɛtə/",
+      "pos": "noun",
+      "meaning_zh": "定期发送的出版物，包含当前事件等，通常针对特定主题或面向有限的受众。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v3",
+      "term": "previously",
+      "surface": "previously",
+      "context_en": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible.",
+      "phonetic": "/ˈpɹiːvi.əsli/",
+      "pos": "adv.",
+      "meaning_zh": "（使用现在时结构）第一；事先，提前。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "generative",
+      "surface": "generative",
+      "context_en": "Unlike generative “world models,” which predict what a place might look like, Vega builds a constantly updating map from real-world data.",
+      "phonetic": "/dʒəˈnɛɹətɪv/",
+      "pos": "adj.",
+      "meaning_zh": "具有产生、传播、起源或生产的能力。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "constantly",
+      "surface": "constantly",
+      "context_en": "Unlike generative “world models,” which predict what a place might look like, Vega builds a constantly updating map from real-world data.",
+      "phonetic": "/ˈkɒnstəntli/",
+      "pos": "adv.",
+      "meaning_zh": "带着坚定的毅力；有决心；于忠诚，忠实于。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "real-world",
+      "surface": "real-world",
+      "context_en": "Unlike generative “world models,” which predict what a place might look like, Vega builds a constantly updating map from real-world data.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "现实世界",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "reconstruct",
+      "surface": "reconstruct",
+      "context_en": "It managed to reconstruct San Francisco in a weekend.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "再次构建；恢复。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "incentivise",
+      "surface": "incentivise",
+      "context_en": "A new approach called “reverse game theory” aims to control powerful AI models by designing systems that incentivise them to follow the rules.",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning_zh": "提供激励。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "particular",
+      "surface": "particular",
+      "context_en": "While game theory predicts how rational actors behave under particular rules, reverse game theory designs rules to elicit the behavior we want.",
+      "phonetic": "/pəˈtɪkjələ/",
+      "pos": "noun",
+      "meaning_zh": "较大事物的一小部分；一个细节，一个点。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "fascinating",
+      "surface": "fascinating",
+      "context_en": "I’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.",
+      "phonetic": "/ˈfæsɪˌneɪtɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "引起对某人的强烈兴趣或吸引力。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "reportedly",
+      "surface": "reportedly",
+      "context_en": "1 The CIA is reportedly sharing secret intelligence with AI firms",
+      "phonetic": "/ɹɪˈpɔːtɪdli/",
+      "pos": "adv.",
+      "meaning_zh": "根据报道或谣言；据推测。",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "intelligence",
+      "surface": "intelligence",
+      "context_en": "1 The CIA is reportedly sharing secret intelligence with AI firms",
+      "phonetic": "/ɪnˈtɛl.ɪ.d͡ʒəns/",
+      "pos": "n.",
+      "meaning_zh": "思维能力，特别是理解原理、真理、事实或意义、获取知识并将其应用于实践的能力；理解和学习的能力。",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 24 词",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "Niantic Spatial has unveiled Vega, an AI model that can turn photos and sensor data into an accurate 3D map of the real world much faster than previously possible.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 29 词",
+      "zh": "Niantic Spatial 推出了 Vega，这是一种人工智能模型，可以比以前更快地将照片和传感器数据转化为现实世界的精确 3D 地图。"
+    },
+    {
+      "id": "s3",
+      "para_index": 6,
+      "en": "Think of splitting a cake: if one person cuts it and the other gets first choice, the cutter has an incentive to make the portions equal.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 26 词",
+      "zh": "想象一下分割蛋糕：如果一个人切蛋糕，而另一个人有第一选择，那么切刀者就会有动机使份数相等。"
+    },
+    {
+      "id": "s4",
+      "para_index": 47,
+      "en": "It belongs to a subset of robots designed to assist neurodivergent children by providing connection and helping kids practice social skills usually learned from therapists.",
+      "structure": "简单句结构 · 共 25 词",
+      "zh": "它属于机器人的一个子集，旨在通过提供联系并帮助孩子练习通常从治疗师那里学到的社交技能来帮助神经分歧的儿童。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

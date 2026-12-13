@@ -1,0 +1,336 @@
+{
+  "id": "2026-12-11-the-verge-2026-was-a-year-for-the-film-nerds",
+  "url_hash": "03013f773b7f54aed2d463320432ed7b180dab9f7902c28ce80156f7ead59cca",
+  "title": "2026 was a year for the film nerds",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Andrew Webster",
+  "published_at": "2026-12-11",
+  "original_url": "https://www.theverge.com/entertainment/1048359/film-2026",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/MOVIES.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "local_cover": "media/2026-12-11-the-verge-2026-was-a-year-for-the-film-nerds/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/MOVIES.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200": "media/2026-12-11-the-verge-2026-was-a-year-for-the-film-nerds/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/MOVIES.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-11-the-verge-2026-was-a-year-for-the-film-nerds/img_e7c0d003.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/https___cdn.sanity.io_images_xq1bjtf4_production_9b86288974790bf021f03df0ad1c25108d554f79-1825x1027-1.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-11-the-verge-2026-was-a-year-for-the-film-nerds/img_6567f7a4.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DATA-CENTER.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400": "media/2026-12-11-the-verge-2026-was-a-year-for-the-film-nerds/img_dddda345.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268901_2027_predictions_YT_thumbnail_CVirginia_2040x1360.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400": "media/2026-12-11-the-verge-2026-was-a-year-for-the-film-nerds/img_667456a2.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/PRICE-HIKES.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400": "media/2026-12-11-the-verge-2026-was-a-year-for-the-film-nerds/img_41cedae0.webp"
+  },
+  "tags": [
+    "Analysis",
+    "Entertainment",
+    "Film",
+    "Report"
+  ],
+  "primary_category": "culture-ideas",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 966,
+  "read_time_min": 5,
+  "score": 9.2,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-13T06:05:19+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Times are strange in Hollywood. Consolidation is threatening the established order, new formats are destroying attention spans, and the murky shadow of AI looms large. All of those things, along with dangers we’re not e…",
+    "takeaways": [
+      "Times are strange in Hollywood. Consolidation is threatening the established order, new formats are destroying attentio…",
+      "Look a little further down the top-grossing list, and something more interesting happens. One of the most notable devel…",
+      "Maybe 2026 will serve to be an anomaly, a blip amid years dominated by tired franchises and countless superheroes. As t…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-11。",
+    "structure": "全文 14 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Times are strange in Hollywood. Consolidation is threatening the established order, new formats are destroying attention spans, and the murky shadow of AI looms large. All of those things, along with dangers we’re not even aware of yet, could one day completely upend the way you experience movies. But we’re not there yet — in fact, 2026 ended up not only being an incredible year for film, but one that showed the vast range of the medium. And it proved that theaters still hold an important place in our chaotic modern media landscape.",
+      "zh": "好莱坞的时代很奇怪。整合正在威胁既定秩序，新业态正在破坏注意力广度，人工智能的阴暗阴影日益凸显。所有这些事情，以及我们尚未意识到的危险，有一天可能会完全颠覆您体验电影的方式。但我们还没有到那一步——事实上，2026 年不仅对电影来说是令人难以置信的一年，而且还展示了这一媒介的广阔范围。这证明剧院在我们混乱的现代媒体格局中仍然占有重要地位。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "2026 was a year for the film nerds",
+      "zh": "2026 年是电影迷们的一年",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "With the likes of The Odyssey, Backrooms, and You Can See Everything, this year was a strong argument for the importance of theaters.",
+      "zh": "今年的《奥德赛》、《密室》和《你可以看到一切》等影片有力地证明了影院的重要性。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![MOVIES](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/MOVIES.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "The most obvious example of this is The Odyssey. In a year in which the top-grossing movies list is mostly filled with typical uninspiring fare — Marvel blockbusters, animated sequels, and questionable biopics — the second most popular movie worldwide was an adaptation of an ancient Greek poem. The Odyssey is a film that continued to prove that director Christopher Nolan’s name alone is a box office draw comparable to any major franchise. But more than just being financially successful, it was culturally pervasive in a way few films can manage: It spurred arguments over screen formats and a renewed interest in film criticism, and even inspired not one but two awful AI adaptations.",
+      "zh": "最明显的例子就是《奥德赛》。在这一年里，票房收入最高的电影大多都是典型的平淡无奇的电影——漫威大片、动画续集和可疑的传记片——全球第二受欢迎的电影是一首古希腊诗歌的改编片。 《奥德赛》继续证明，导演克里斯托弗·诺兰的名字本身就具有与任何主要系列电影相媲美的票房吸引力。但它不仅在经济上取得了成功，而且在文化上的普及程度很少有电影能够做到：它引发了关于屏幕格式的争论和对电影批评的新兴趣，甚至激发了不止一部而是两部糟糕的人工智能改编作品。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Look a little further down the top-grossing list, and something more interesting happens. One of the most notable developments in recent years is the next generation of filmmakers who honed their craft — and built an audience — on platforms like YouTube. There was a taste of that at the beginning of the year with Markiplier’s Iron Lung, but the concept went full and truly mainstream due to the dual threat of Kane Parsons’ Backrooms and Obsession from Curry Barker, both of whom were directing their first feature studio film. Not only did those two films have a box office intake comparable to a traditional blockbuster at a fraction of the cost, they also helped solidify this new pathway for directors, who can now transform an online fandom into massive theatrical success. (Not for nothing, the two films were also part of a renewed interest in horror that also included Zach Cregger’s Resident Evil.)",
+      "zh": "再往下看一下票房最高的榜单，就会发生更有趣的事情。近年来最显着的发展之一是下一代电影制作人在 YouTube 等平台上磨练自己的技艺并吸引了观众。今年年初，马基普利尔的《铁肺》就曾尝到过这种滋味，但由于凯恩·帕森斯的《幕后室》和库里·巴克的《痴迷》的双重威胁，这个概念完全成为主流，而这两个人都在导演他们的第一部故事片。这两部电影不仅票房收入可与传统大片相媲美，而且成本仅为传统大片的一小部分，而且还帮助导演巩固了这条新途径，他们现在可以将在线粉丝群体转变为巨大的戏剧成功。 （并非没有原因，这两部电影也是人们对恐怖片重新产生兴趣的一部分，其中还包括扎克·克雷格的《生化危机》。）",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "![Chiwetel Ejiofor staring through a hole in a still image from the film Backrooms.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/https___cdn.sanity.io_images_xq1bjtf4_production_9b86288974790bf021f03df0ad1c25108d554f79-1825x1027-1.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "The connective tissue between Backrooms and The Odyssey is that it’s clear filmgoers aren’t just buying tickets to see the biggest franchises: They’re actively seeking out specific filmmakers, even when their movies don’t immediately scan as being mainstream hits. And in 2026, that appetite ranged from established directors like Nolan to complete Hollywood newcomers. Even the documentary, a format not exactly known for commercial success, has benefitted from this. You Can See Everything, Nathan Fielder’s uncomfortable portrait of disgraced Theranos CEO Elizabeth Holmes, is among the top 20 grossing films in the US, edging out the likes of Supergirl and Mortal Kombat II.",
+      "zh": "《幕后室》和《奥德赛》之间的联系是，很明显，电影观众不仅仅是为了观看最大的系列电影而买票：他们还在积极寻找特定的电影制片人，即使他们的电影并没有立即被认为是主流热门电影。到了 2026 年，这种兴趣涵盖了从诺兰这样的老牌导演到好莱坞新人。即使是纪录片这种在商业上并不成功的格式也从中受益。内森·菲尔德 (Nathan Fielder) 令人不安地描绘了名誉扫地的希拉洛斯 (Theranos) 首席执行官伊丽莎白·福尔摩斯 (Elizabeth Holmes) 的《你可以看到一切》 (You Can See Everything)，该片跻身美国票房前 20 名影片之列，超越了《女超人》和《真人快打 II》等影片。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Not every film from a notable director was a hit, of course. But even many of the movies that were comparative flops had something interesting to say, igniting debate about storytelling or attempting to prove something about the way we make films. Steven Spielberg’s Disclosure Day was a modest success but showed the legend still pushing on bold ideas about humanity; Bassam Tariq’s Your Mother Your Mother Your Mother was an example of a project that was able to find new life outside the rigid franchise ecosystem; Wildwood, from stop-motion legend Laika, proved the power of handcrafted storytelling in a supposed age of AI; and Alejandro G. Iñárritu’s Digger gave us plenty of spirited debate about the role of satire.",
+      "zh": "当然，并不是每部著名导演的电影都大受欢迎。但即使是许多相对失败的电影也有一些有趣的东西要说，引发了关于讲故事的争论，或者试图证明我们制作电影的方式的一些东西。史蒂文·斯皮尔伯格的《揭露日》取得了一定的成功，但表明这位传奇人物仍在推动有关人性的大胆想法；巴萨姆·塔里克（Bassam Tariq）的《你的母亲你的母亲你的母亲》就是一个能够在严格的特许经营生态系统之外找到新生命的项目的例子；定格动画传奇人物莱卡 (Laika) 的怀尔德伍德 (Wildwood) 证明了在人工智能时代手工讲故事的力量；亚历杭德罗·G·伊纳里图 (Alejandro G. Iñárritu) 的《挖掘者》(Digger) 为我们提供了大量关于讽刺角色的激烈辩论。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "And that’s just naming a few. I could rattle off a huge number of films from 2026 — Teenage Sex and Death at Camp Miasma, The Only Living Pickpocket in New York, Godzilla: Minus Zero, Project Hail Mary, even a 4K restoration of Ken Russell’s 1971 film The Devils — that help illustrate just how varied and diverse the theatrical experience has been this year. And it’s not over; in December, Dune and Avengers are going up against each other in a fight for the attention of filmgoers, and Robert Eggers is giving us another horrible monster to watch on Christmas Day.",
+      "zh": "这只是其中的几个例子。我可以滔滔不绝地讲述 2026 年的大量电影——《瘴气营的青少年性与死亡》、《纽约唯一活着的扒手》、《哥斯拉：负零》、《万福玛丽计划》，甚至是肯·拉塞尔 1971 年电影《魔鬼》的 4K 修复版本——这些都有助于说明今年的影院体验是多么丰富多彩。事情还没有结束；十二月，《沙丘》和《复仇者联盟》为了吸引电影观众的注意力而展开对决，而罗伯特·艾格斯则给我们带来了另一个值得在圣诞节观看的可怕怪物。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Maybe 2026 will serve to be an anomaly, a blip amid years dominated by tired franchises and countless superheroes. As those existential threats of streaming, AI, and more close in on the industry, it could become even harder to make a multimillion-dollar epic about Greek mythology, even if your name is Christopher Nolan. But I prefer to think of it as a course correction. After years of warnings about the death of theaters and dwindling attention spans, 2026 showed that none of that mattered if you gave audiences something great. That doesn’t mean blockbusters are going away or that people are going to stop doomscrolling. Instead, it means that incredible theatrical experiences can live alongside all of that — and 2026 was filled with them.",
+      "zh": "也许 2026 年将成为一个反常现象，一个由疲倦的特许经营权和无数超级英雄主导的年份中的一个昙花一现。随着流媒体、人工智能以及更接近该行业的生存威胁，制作一部耗资数百万美元的希腊神话史诗可能会变得更加困难，即使你的名字是克里斯托弗·诺兰。但我更愿意将其视为路线修正。经过多年关于剧院消亡和注意力持续时间缩短的警告之后，2026 年表明，如果你给观众带来了精彩的东西，那么所有这些都不重要。这并不意味着大片会消失，也不意味着人们会停止厄运卷轴。相反，这意味着令人难以置信的戏剧体验可以与这一切并存——而 2026 年充满了这些体验。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "![How do you capture a data center?](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DATA-CENTER.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "![What we predict will happen in 2027](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268901_2027_predictions_YT_thumbnail_CVirginia_2040x1360.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "![Oof, tech really got expensive this year](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/PRICE-HIKES.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "consolidation",
+      "surface": "Consolidation",
+      "context_en": "Consolidation is threatening the established order, new formats are destroying attention spans, and the murky shadow of AI looms large.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "巩固、坚固或团结的行为或过程；被巩固的状态",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "threatening",
+      "surface": "threatening",
+      "context_en": "Consolidation is threatening the established order, new formats are destroying attention spans, and the murky shadow of AI looms large.",
+      "phonetic": "/ˈθɹɛt.n̩.ɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "对某人进行威胁；使用威胁。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "established",
+      "surface": "established",
+      "context_en": "Consolidation is threatening the established order, new formats are destroying attention spans, and the murky shadow of AI looms large.",
+      "phonetic": "/ɪˈstæb.lɪʃt/",
+      "pos": "verb",
+      "meaning_zh": "使稳定或坚固；确认。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "destroying",
+      "surface": "destroying",
+      "context_en": "Consolidation is threatening the established order, new formats are destroying attention spans, and the murky shadow of AI looms large.",
+      "phonetic": "/dɪˈstɹɔɪ(j)ɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "无法使用或修复的损坏。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "completely",
+      "surface": "completely",
+      "context_en": "All of those things, along with dangers we’re not even aware of yet, could one day completely upend the way you experience movies.",
+      "phonetic": "/kəmˈpliːtli/",
+      "pos": "adv.",
+      "meaning_zh": "（方式）以完整的方式",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "experience",
+      "surface": "experience",
+      "context_en": "All of those things, along with dangers we’re not even aware of yet, could one day completely upend the way you experience movies.",
+      "phonetic": "/ɪkˈspɪə.ɹɪəns/",
+      "pos": "n.",
+      "meaning_zh": "任何事件（无论是目睹还是参与）对判断或感受产生的影响；与描述或幻想相比的个人和直接印象；个人认识；实际的享受或痛苦。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "everything",
+      "surface": "Everything",
+      "context_en": "With the likes of The Odyssey, Backrooms, and You Can See Everything, this year was a strong argument for the importance of theaters.",
+      "phonetic": "/ˈɛvɹiθɪŋ/",
+      "pos": "pronoun",
+      "meaning_zh": "所有的事情都在讨论中。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "importance",
+      "surface": "importance",
+      "context_en": "With the likes of The Odyssey, Backrooms, and You Can See Everything, this year was a strong argument for the importance of theaters.",
+      "phonetic": "/ɪmˈpɔːtəns/",
+      "pos": "n.",
+      "meaning_zh": "重要或值得注意的品质或状况。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "top-grossing",
+      "surface": "top-grossing",
+      "context_en": "In a year in which the top-grossing movies list is mostly filled with typical uninspiring fare — Marvel blockbusters, animated sequels, and questionable biopics — the second most popular movie worldwide was an adaptation of an ancient Greek poem.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "最卖座的",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "uninspiring",
+      "surface": "uninspiring",
+      "context_en": "In a year in which the top-grossing movies list is mostly filled with typical uninspiring fare — Marvel blockbusters, animated sequels, and questionable biopics — the second most popular movie worldwide was an adaptation of an ancient Greek poem.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "不鼓舞人心。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "blockbusters",
+      "surface": "blockbusters",
+      "context_en": "In a year in which the top-grossing movies list is mostly filled with typical uninspiring fare — Marvel blockbusters, animated sequels, and questionable biopics — the second most popular movie worldwide was an adaptation of an ancient Greek poem.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一种高爆炸弹，用于摧毁大片区域，例如城市街区。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "questionable",
+      "surface": "questionable",
+      "context_en": "In a year in which the top-grossing movies list is mostly filled with typical uninspiring fare — Marvel blockbusters, animated sequels, and questionable biopics — the second most popular movie worldwide was an adaptation of an ancient Greek poem.",
+      "phonetic": "/ˈkwɛst͡ʃənəbl̩/",
+      "pos": "adj.",
+      "meaning_zh": "有问题；接受怀疑或挑战。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "But we’re not there yet — in fact, 2026 ended up not only being an incredible year for film, but one that showed the vast range of the medium.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 29 词",
+      "zh": "但我们还没有到那一步——事实上，2026 年不仅对电影来说是令人难以置信的一年，而且还展示了这一媒介的广阔范围。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "In a year in which the top-grossing movies list is mostly filled with typical uninspiring fare — Marvel blockbusters, animated sequels, and questionable biopics — the second most popular movie worldwide was an adaptation of an ancient Greek poem.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 39 词",
+      "zh": "在这一年里，票房收入最高的电影大多都是典型的平淡无奇的电影——漫威大片、动画续集和可疑的传记片——全球第二受欢迎的电影是一首古希腊诗歌的改编片。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "The Odyssey is a film that continued to prove that director Christopher Nolan’s name alone is a box office draw comparable to any major franchise.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 25 词",
+      "zh": "《奥德赛》继续证明，导演克里斯托弗·诺兰的名字本身就具有与任何主要系列电影相媲美的票房吸引力。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "But more than just being financially successful, it was culturally pervasive in a way few films can manage: It spurred arguments over screen formats and a renewed interest in film criticism, and even inspired not one but two awful AI adaptations.",
+      "structure": "并列/分句结构 · 共 41 词",
+      "zh": "但它不仅在经济上取得了成功，而且在文化上的普及程度很少有电影能够做到：它引发了关于屏幕格式的争论和对电影批评的新兴趣，甚至激发了不止一部而是两部糟糕的人工智能改编作品。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

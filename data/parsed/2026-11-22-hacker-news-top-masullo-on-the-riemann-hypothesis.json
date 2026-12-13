@@ -1,0 +1,732 @@
+{
+  "id": "2026-11-22-hacker-news-top-masullo-on-the-riemann-hypothesis",
+  "url_hash": "f90ae339bc7cbac3e455d0d29a646570d8bde9cb9a412962cbdae36ee2590470",
+  "title": "Masullo on the Riemann Hypothesis",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "xiaoyu2006",
+  "published_at": "2026-11-22",
+  "original_url": "https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis",
+  "cover_image": "",
+  "local_cover": "",
+  "local_media": {},
+  "tags": [
+    "Engineering",
+    "Long Read"
+  ],
+  "primary_category": "engineering",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1926,
+  "read_time_min": 10,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-13T06:07:14+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "On November 20, 2026, two attempts to prove the Riemann Hypothesis appeared. One, by Levent Alpöge working with Claude, exists mainly as 17 million lines of Lean code. The other, by Alessandro Masullo, is a 940-page hum…",
+    "takeaways": [
+      "On November 20, 2026, two attempts to prove the Riemann Hypothesis appeared. One, by Levent Alpöge working with Claude,…",
+      "This reduces the Riemann hypothesis to the validity of the trace formula....",
+      "And if Masullo's argument can't be saved, we will learn exactly where this particular version of the trace-formula drea…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-11-22。",
+    "structure": "全文 85 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "On November 20, 2026, two attempts to prove the Riemann Hypothesis appeared. One, by Levent Alpöge working with Claude, exists mainly as 17 million lines of Lean code. The other, by Alessandro Masullo, is a 940-page human-written manuscript that Ravi Vakil posted on his blog:",
+      "zh": "2026年11月20日，出现了两次证明黎曼猜想的尝试。其中一个由 Levent Alpöge 与 Claude 合作完成，主要以 1700 万行精益代码的形式存在。另一份由 Alessandro Masullo 撰写，是 Ravi Vakil 在他的博客上发布的 940 页人工手稿：",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "• Ravi Vakil, Hurried announcement: Alessandro Masullo GRH, Math 216 blog, November 20, 2026.",
+      "zh": "• Ravi Vakil，仓促公告：Alessandro Masullo GRH，Math 216 博客，2026 年 11 月 20 日。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "• Alessandro Maria Masullo, The Music of the Primes, draft, November 20, 2026.",
+      "zh": "• Alessandro Maria Masullo，《最初的音乐》，草稿，2026 年 11 月 20 日。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "While there’s been an enormous outpouring about the drama of this situation, so far it’s hard to find good simple accounts of Masullo’s paper. Let me try to fill this gap by sketching Masullo’s proof strategy in a very simplified way, along with some problems people have noted.",
+      "zh": "尽管人们对这种情况的戏剧性进行了大量的讨论，但到目前为止，很难找到对 Masullo 论文的简单的描述。让我尝试以一种非常简化的方式概述 Masullo 的证明策略以及人们注意到的一些问题来填补这一空白。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Since I am not an expert on number theory, all this is very tentative and I could be making serious mistakes. Please let me know if you see some!",
+      "zh": "由于我不是数论专家，所以所有这些都是非常尝试性的，我可能会犯严重的错误。如果您看到一些，请告诉我！",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "If you also want a sketch of the Alpöge / Claude attempt, check out these:",
+      "zh": "如果您还想要 Alpöge / Claude 尝试的草图，请查看以下内容：",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "• Michael Rubinstein, The Alpöge-Claude proof of the Riemann hypothesis explained for the Riemann zeta function.",
+      "zh": "• Michael Rubinstein，黎曼猜想的Alpöge-Claude 证明解释了黎曼zeta 函数。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "• Jimmie Adriazola, An end-to-end reconstruction of the Alpöge–Claude route to the Riemann hypothesis.",
+      "zh": "• Jimmie Adriazola，对黎曼假设的 Alpöge-Claude 路线的端到端重建。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Okay—here we go! The Riemann zeta function is",
+      "zh": "好的——我们开始吧！黎曼 zeta 函数为",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "for and it extends to a meromorphic function on the whole complex plane. The Riemann Hypothesis says that all its ‘nontrivial’ zeros have real part",
+      "zh": "对于 并且它扩展到整个复平面上的亚纯函数。黎曼假设说它的所有“非平凡”零点都有实部",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Masullo’s argument works with the zeta function’s ‘logarithmic derivative’, Taking the log of the product formula and differentiating gives",
+      "zh": "Masullo 的论点适用于 zeta 函数的“对数导数”，取乘积公式的对数并微分得出",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "is a power of a prime",
+      "zh": "是素数的幂",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "otherwise. So the right side can be written as a sum over primes. On the other hand, a function’s logarithmic derivative has a simple pole at each zero of the function. Roughly speaking,",
+      "zh": "否则。所以右边可以写成质数之和。另一方面，函数的对数导数在函数的每个零处都有一个简单极点。粗略地说，",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "where ranges over the zeros of the Riemann zeta function. This second formula is a sum over zeros.",
+      "zh": "其中范围超过黎曼 zeta 函数的零点。第二个公式是零的总和。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Setting these two expressions equal gives what number theorists call an ‘explicit formula’: an exact identity linking primes and zeros of the zeta function.",
+      "zh": "将这两个表达式设置为相等，给出了数论学家所说的“显式公式”：连接 zeta 函数的素数和零的精确恒等式。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "This is what Masullo and others mean by “the music of the primes”: each zero contributes one oscillating wave to the distribution of primes. You can see my animations of this here:",
+      "zh": "这就是马苏洛和其他人所说的“素数的音乐”：每个零都为素数的分布贡献一个振荡波。你可以在这里看到我的动画：",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "• John Baez, Riemann’s explicit formulas.",
+      "zh": "• John Baez，黎曼显式公式。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "In these terms, the Riemann Hypothesis says:",
+      "zh": "在这些方面，黎曼假设说：",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "has no poles with real part greater than",
+      "zh": "没有实部大于的极点",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "except the one at",
+      "zh": "除了那个在",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Masullo’s strategy for proving this is to find a new formula for the logarithmic derivative of the Riemann zeta function, one that visibly has no poles to the left of the line It’s called a ‘trace formula’.",
+      "zh": "Masullo 证明这一点的策略是找到黎曼 zeta 函数的对数导数的新公式，该公式在直线左侧明显没有极点，被称为“迹公式”。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The generalized Riemann hypothesis",
+      "zh": "广义黎曼假设",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "But wait! Neither Alpöge and Masullo are content to prove the Riemann hypothesis: they want to prove the generalized Riemann Hypothesis. For ordinary integers, this concerns the functions",
+      "zh": "但是等等！ Alpöge 和 Masullo 都不满足于证明黎曼假设：他们想证明广义黎曼假设。对于普通整数，这涉及函数",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "where is a ‘Dirichlet character’. This is a function on the natural numbers that is periodic with some period",
+      "zh": "其中 是“狄利克雷特征”。这是自然数上的一个具有一定周期的周期性函数",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "for all vanishes on numbers that share a factor with",
+      "zh": "对于所有与共享一个因子的数字都消失",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "and has its other values being roots of unity. The Riemann zeta function is the simplest case: here",
+      "zh": "并且它的其他价值观是团结的根源。黎曼 zeta 函数是最简单的情况：这里",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "One version of the generalized Riemann Hypothesis says:",
+      "zh": "广义黎曼猜想的一个版本说：",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "every zero of with",
+      "zh": "的每个零",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "lies on the line",
+      "zh": "在线上",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "This implies many results about primes in arithmetic progressions. For example, Hardy and Littlewood showed it implies that primes equal to 3 mod 4 are more common than primes 1 mod 4. They also showed it implies every odd number > 5 is a sum of three primes! (Helfgott found an alternative, more complicated proof in 2013.)",
+      "zh": "这意味着算术级数中素数的许多结果。例如，Hardy 和 Littlewood 表明，等于 3 mod 4 的素数比素数 1 mod 4 更常见。他们还表明，每个 > 5 的奇数都是三个素数的和！ （Helfgott 在 2013 年发现了另一种更复杂的证明。）",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "But Masullo also wants more: he wants to prove the analogous statement for L-functions of general Hecke characters. These involve a choice of algebraic number field , which gives a ring of integers generalizing the usual integers. This further generalization implies a huge number of results in number theory, computational complexity, and so on.",
+      "zh": "但 Masullo 还想要更多：他想证明一般 Hecke 特征的 L 函数的类似陈述。这些涉及代数数域 的选择，它给出了概括通常整数的整数环。这种进一步的概括意味着数论、计算复杂性等方面的大量结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Okay—now back to trace formulas.",
+      "zh": "好的——现在回到追踪公式。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "To prove that a Hecke -function has no nontrivial zeros except on the line",
+      "zh": "证明 Hecke 函数除了直线之外没有非平凡零点",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Masullo comes up with a new formula for its logarithm",
+      "zh": "Masullo 提出了一个新的对数公式",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "He claims it makes sense without poles all the way to the line",
+      "zh": "他声称没有杆子一直到终点线也是有意义的",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "This formula is an example of a ‘trace formula’.",
+      "zh": "该公式是“微量公式”的示例。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "The simplest trace formula in the world is this: for a square matrix ,",
+      "zh": "世界上最简单的迹公式是这样的：对于方阵 ，",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "The left side is the sum of the eigenvalues of This is the ‘spectral side’ of the trace formula. The right side is the sum of the diagonal entries, the ‘geometric side’. They are equal, even though they are computed in different ways.",
+      "zh": "左边是特征值之和，这是迹公式的“谱边”。右侧是对角线条目的总和，即“几何边”。尽管它们的计算方式不同，但它们是相等的。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "For operators on infinite-dimensional spaces the same idea works, with care. The trace of an integral operator with kernel is the integral of",
+      "zh": "对于无限维空间上的算子，同样的想法也适用，但要小心。带核的积分算子的迹是以下积分",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "over the diagonal. In the famous Selberg trace formula, the spectral side involves eigenvalues of the Laplacian on a hyperbolic surface, while the geometric side involves the lengths of closed geodesics. Believe it or not, closed geodesics behave a lot like primes! This analogy has inspired many attempts on the Riemann Hypothesis.",
+      "zh": "在对角线上。在著名的塞尔伯格迹公式中，谱边涉及双曲曲面上拉普拉斯算子的特征值，而几何边涉及闭合测地线的长度。不管你相信与否，闭合测地线的行为很像素数！这个类比启发了黎曼猜想的许多尝试。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "In 1952, André Weil reformulated the explicit formula for primes and zeros in this spirit. He also showed that the generalized Riemann Hypothesis is equivalent to a certain functional, built from the explicit formula, being positive. This is called Weil’s positivity criterion.",
+      "zh": "1952 年，安德烈·韦尔 (André Weil) 本着这种精神重新阐述了素数和零的明确公式。他还表明，广义黎曼猜想相当于由显式公式构建的某个泛函，是正的。这就是所谓的韦尔积极性标准。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "In the late 1990s, Alain Connes went further. He found an operator on a space built from the adeles of a number field whose trace formula is the explicit formula. In his words,",
+      "zh": "20 世纪 90 年代末，Alain Connes 走得更远。他在由数域的阿黛尔构建的空间上发现了一个运算符，其迹公式是显式公式。用他的话说，",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "This reduces the Riemann hypothesis to the validity of the trace formula....",
+      "zh": "这将黎曼假设简化为迹公式的有效性......",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "If you want to understand what Masullo is doing, I recommend this paper:",
+      "zh": "如果你想了解 Masullo 在做什么，我推荐这篇论文：",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "• Alain Connes, Trace formula in noncommutative geometry and the zeros of the Riemann zeta function.",
+      "zh": "• Alain Connes，非交换几何中的迹公式和黎曼 zeta 函数的零点。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "Masullo works in the same setting as Connes, but with some key technical novelties. Very roughly:",
+      "zh": "Masullo 的工作环境与 Connes 相同，但有一些关键的技术创新。非常粗略地：",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "The space. Masullo works with functions on the idele class group of a number field This is a group that packages together all the ways of measuring the size of elements of",
+      "zh": "空间。 Masullo 使用数字字段的 idele 类组上的函数，该组将所有测量元素大小的方法封装在一起",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": ": one for each prime of",
+      "zh": "：每个质数一个",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": ", and also one for each way of embedding",
+      "zh": "，以及每种嵌入方式一个",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "in the real or complex numbers. Each test function",
+      "zh": "实数或复数。各测试功能",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "on this group gives an operator",
+      "zh": "在该组上给出一个运算符",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "by convolution. This operator acts on the space of ‘all’ complex functions on the idele class group modulo a subspace cleverly chosen to focus attention on the zeros of the Hecke L-function.",
+      "zh": "通过卷积。该运算符作用于空闲类群上的“所有”复函数的空间，对巧妙选择的子空间进行模，以将注意力集中在 Hecke L 函数的零点上。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "The spectral side. The trace of is a sum over the zeros of the Hecke L-function. Each zero",
+      "zh": "光谱方面。的迹是 Hecke L 函数的零点之和。每个零",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "contributes the Mellin transform of",
+      "zh": "贡献了梅林变换",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "evaluated at that zero. The Mellin transform is the multiplicative version of the Fourier transform:",
+      "zh": "评估为零。梅林变换是傅里叶变换的乘法版本：",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "The geometric side. The same trace is an integral of a kernel over the diagonal. Most of Masullo’s 940 pages go into computing this integral by a new route. The kernel is split into pieces, one for each prime. For a test function supported on , a Poisson summation argument makes the contribution of each sufficiently large prime vanish. Only finitely many primes are left over. Their contributions are handled by a local version of a trace formula due to Connes.",
+      "zh": "几何侧面。相同的轨迹是核在对角线上的积分。 Masullo 的 940 页中的大部分内容都是通过新途径计算这个积分。内核被分成几部分，每个素数一个。对于 上支持的测试函数，泊松求和参数使每个足够大的素数的贡献消失。只剩下有限多个素数。他们的贡献由 Connes 的本地版本跟踪公式处理。",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "Weil’s criterion, which many earlier attempts in this tradition aimed at, plays no role. As Masullo puts it in section 1.4.6:",
+      "zh": "韦尔的标准，这一传统中许多早期尝试的目标，并没有发挥任何作用。正如 Masullo 在 1.4.6 节中所说：",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "Weil’s Positivity Criterion is not used.",
+      "zh": "未使用韦尔积极标准。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "The boldface font is his.",
+      "zh": "粗体字体是他的。",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "Now for the key move. Fix a complex number and consider the function",
+      "zh": "现在是关键动作。修正一个复数并考虑该函数",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "Its Mellin transform is easy to compute:",
+      "zh": "其梅林变换很容易计算：",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "So when you plug into the trace formula, the spectral side becomes a sum of terms like",
+      "zh": "因此，当您代入迹公式时，谱边就变成了以下项的总和：",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": ", one for each zero",
+      "zh": ", 每个零一个",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "This is exactly the sum over zeros that we saw in the formula for the logarithmic derivative, now for",
+      "zh": "这正是我们在对数导数公式中看到的零总和，现在",
+      "para_uid": ""
+    },
+    {
+      "index": 64,
+      "en": "Meanwhile, the prime-by-prime pieces of the geometric side produce terms like",
+      "zh": "同时，几何边的质数部分产生如下项：",
+      "para_uid": ""
+    },
+    {
+      "index": 65,
+      "en": "That is the sum over primes for",
+      "zh": "这是质数之和",
+      "para_uid": ""
+    },
+    {
+      "index": 66,
+      "en": "So with this test function, the trace formula becomes the explicit formula for",
+      "zh": "因此，有了这个测试函数，迹公式就变成了显式公式",
+      "para_uid": ""
+    },
+    {
+      "index": 67,
+      "en": "itself.",
+      "zh": "本身。",
+      "para_uid": ""
+    },
+    {
+      "index": 68,
+      "en": "If that were the whole story, nothing would be gained: that identity was already known! The claimed gain is this. Masullo's way of computing the geometric side gives an expression that is supposed to stay bounded, and hence holomorphic in , in a region where the naive sum over primes diverges. Specifically, it is supposed to stay holomorphic everywhere to the right of the line",
+      "zh": "如果这就是整个故事，那将一无所获：那个身份已经被人知道了！声称的增益是这样的。马苏洛计算几何边的方法给出了一个表达式，该表达式应该保持有界，因此在 中是全纯的，在素数的朴素和发散的区域中。具体来说，它应该在线右侧的任何地方都保持全纯",
+      "para_uid": ""
+    },
+    {
+      "index": 69,
+      "en": "A holomorphic function has no poles. So",
+      "zh": "全纯函数没有极点。所以",
+      "para_uid": ""
+    },
+    {
+      "index": 70,
+      "en": "would have no poles to the right of this line, and",
+      "zh": "这条线的右侧没有极点，并且",
+      "para_uid": ""
+    },
+    {
+      "index": 71,
+      "en": "would have no zeros there. An equation relating",
+      "zh": "那里不会有零。一个方程相关",
+      "para_uid": ""
+    },
+    {
+      "index": 72,
+      "en": "then rules out zeros to the left of",
+      "zh": "然后排除左边的零",
+      "para_uid": ""
+    },
+    {
+      "index": 73,
+      "en": "All nontrivial zeros would lie on the line. That’s the generalized Riemann hypothesis!",
+      "zh": "所有非平凡的零都在线上。这就是广义黎曼假设！",
+      "para_uid": ""
+    },
+    {
+      "index": 74,
+      "en": "But—you guessed it—there is a technical wrinkle. The function jumps at",
+      "zh": "但是——你猜对了——存在一个技术问题。函数跳转到",
+      "para_uid": ""
+    },
+    {
+      "index": 75,
+      "en": ", and it is not compactly supported. So it is not a legal test function for the trace formula. Masullo therefore approximates it by smooth, compactly supported functions, built from a cutoff that increases to the characteristic function of",
+      "zh": "，并且它不受紧凑支持。所以它不是迹公式的合法测试函数。因此，Masullo 通过平滑、紧凑支持的函数来近似它，这些函数是从增加到特征函数的截止值构建的",
+      "para_uid": ""
+    },
+    {
+      "index": 76,
+      "en": "He then takes a limit. To pass to the limit, he needs the approximating expressions to be uniformly bounded on compact sets. Then a standard compactness theorem for holomorphic functions, Montel's theorem, gives a subsequence converging to a holomorphic limit.",
+      "zh": "然后他采取了限制。为了达到极限，他需要近似表达式在紧集上一致有界。然后，全纯函数的标准紧性定理，蒙特尔定理，给出了收敛到全纯极限的子序列。",
+      "para_uid": ""
+    },
+    {
+      "index": 77,
+      "en": "So the argument seems to have two hard parts. First, the trace formula itself, with Masullo’s new computation of the geometric side: this is what most of the 940 pages are devoted to. Second, the final limiting step: does the geometric side really stay under control as the cutoff approaches the jump at If either part fails, the proof fails.",
+      "zh": "所以这个论证似乎有两个难点。首先是迹公式本身​​，以及 Masullo 对几何边的新计算：这就是 940 页中大部分内容的内容。其次，最后的限制步骤：当截止点接近跳跃时，几何边是否真的保持在控制之下。如果任一部分失败，证明就会失败。",
+      "para_uid": ""
+    },
+    {
+      "index": 78,
+      "en": "Vakil asked people to check Masullo’s argument. They did, and within hours problems were reported:",
+      "zh": "瓦基尔请人们验证马苏洛的论点。他们这样做了，几个小时内就报告了问题：",
+      "para_uid": ""
+    },
+    {
+      "index": 79,
+      "en": "A problem at the prime 2. An AI-assisted review organized by Eric Naslund tests one of the manuscript's theorems on a test function concentrated near the number 2. The theorem predicts the answer log 2. But the review argues that the limit used to compute it involves two conditions that no point can satisfy simultaneously, so the limit is 0.",
+      "zh": "素数 2 处的问题。Eric Naslund 组织的一篇人工智能辅助评审在集中于数字 2 附近的测试函数上测试了手稿的定理之一。该定理预测答案日志 2。但评审认为用于计算它的极限涉及任何点都不能同时满足的两个条件，因此极限为 0。",
+      "para_uid": ""
+    },
+    {
+      "index": 80,
+      "en": "A functional analysis step. Participants in an online checking effort claim to have spotted other mistakes. For example, on page 444 Masullo extends some terminology for bases from the setting of ‘Schauder bases’, where the coordinate projections are uniformly bounded, to the more general ‘Markushevich bases’, where they need not be. He calls a basis ‘regular’ if its vectors stay a fixed distance away from zero, and adds that “in particular” the functionals extracting coordinates are then bounded. For Schauder bases this is true. For Markushevich bases it’s apparently false. Supposedly this false claim is used later in the manuscript. Maybe the specific bases Masullo uses have the needed bound for other reasons.",
+      "zh": "功能分析步骤。在线检查工作的参与者声称还发现了其他错误。例如，在第 444 页，Masullo 将一些底的术语从“Schauder 底”的设置（其中坐标投影被统一限定）扩展到了更一般的“Markushevich 底”（它们不需要如此）。如果其向量与零保持固定距离，他将基称为“常规基”，并补充说“特别是”提取坐标的函数是有界的。对于 Schauder 基地来说，这是事实。对于马库舍维奇基地来说，这显然是错误的。据说这个错误的说法后来在手稿中使用了。也许 Masullo 使用的特定碱基由于其他原因而具有所需的界限。",
+      "para_uid": ""
+    },
+    {
+      "index": 81,
+      "en": "These objections may turn out to be fixable or mistaken. And remember, the whole paper is openly a draft. For example, Chapter 13, where the generalized Riemann hypothesis should finally be deduced, contains only placeholders where the theorem should be! Brian Conrad, who has been reading the manuscript for months, told Scientific American it is undergoing major revision. The original plan was for Masullo to spend a year polishing the text with Conrad before any announcement. Alpöge's claim forced a hasty release.",
+      "zh": "这些反对意见可能会被证明是可以解决的，也可能是错误的。请记住，整篇论文只是公开的草稿。例如，第 13 章，最终应推导出广义黎曼假设，但在定理所在位置仅包含占位符！布莱恩·康拉德（Brian Conrad）几个月来一直在阅读该手稿，他告诉《科学美国人》，该手稿正在进行重大修订。最初的计划是马苏洛在宣布之前花一年时间与康拉德一起完善文本。阿尔波格的声明迫使警方仓促释放。",
+      "para_uid": ""
+    },
+    {
+      "index": 82,
+      "en": "Why it’s interesting anyway",
+      "zh": "为什么它仍然很有趣",
+      "para_uid": ""
+    },
+    {
+      "index": 83,
+      "en": "Even if Masullo's argument fails, it's worth understanding. It tries to carry out a well-known strategy: realize the zeros as the spectrum of an operator, realize the primes as the \"closed orbits\" on the other side of a trace formula, and read off the generalized Riemann hypothesis from that duality. It is quite unlike Alpöge's argument, which transplants Stepanov’s proof from finite fields to number fields and uses heavy machinery from automorphic forms. So even if one of these proofs turns out to be right, it won't make the other one redundant.",
+      "zh": "即使马苏洛的论点失败，也值得理解。它试图执行一个众所周知的策略：将零点实现为算子的谱，将素数实现为迹公式另一侧的“闭合轨道”，并从该对偶性中读出广义黎曼假设。它与 Alpöge 的论证完全不同，Alpöge 的论证将 Stepanov 的证明从有限域移植到数域，并使用自守形式的重型机械。因此，即使其中一个证明是正确的，也不会导致另一个证明变得多余。",
+      "para_uid": ""
+    },
+    {
+      "index": 84,
+      "en": "And if Masullo's argument can't be saved, we will learn exactly where this particular version of the trace-formula dream breaks down. That is what happens to most attempts on the Riemann Hypothesis. This one gets to happen in the glare of public view, at high speed.",
+      "zh": "如果马苏洛的论点无法被挽救，我们将确切地知道这个特定版本的轨迹公式梦想在哪里失败了。这就是黎曼猜想的大多数尝试所发生的情况。这件事会在公众视野中高速发生。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "hypothesis",
+      "surface": "Hypothesis",
+      "context_en": "On November 20, 2026, two attempts to prove the Riemann Hypothesis appeared.",
+      "phonetic": "/-əsəs/",
+      "pos": "noun",
+      "meaning_zh": "宽松地使用，一种尝试性的猜想，解释可以通过进一步观察、调查和/或实验来检验的观察、现象或科学问题。作为科学艺术术语，请参阅随附的引文。与理论和那里给出的引用进行比较。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "alessandro",
+      "surface": "Alessandro",
+      "context_en": "The other, by Alessandro Masullo, is a 940-page human-written manuscript that Ravi Vakil posted on his blog:",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "亚历山德罗",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "human-written",
+      "surface": "human-written",
+      "context_en": "The other, by Alessandro Masullo, is a 940-page human-written manuscript that Ravi Vakil posted on his blog:",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "人写的",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "manuscript",
+      "surface": "manuscript",
+      "context_en": "The other, by Alessandro Masullo, is a 940-page human-written manuscript that Ravi Vakil posted on his blog:",
+      "phonetic": "/ˈmænjəˌskɹɪpt/",
+      "pos": "noun",
+      "meaning_zh": "手写（或手动打字）而非机械复制的书籍、作文或任何其他文档。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "announcement",
+      "surface": "announcement",
+      "context_en": "• Ravi Vakil, Hurried announcement: Alessandro Masullo GRH, Math 216 blog, November 20, 2026.",
+      "phonetic": "/əˈnaʊns.mɛnt/",
+      "pos": "n.",
+      "meaning_zh": "宣布或发出通知的行为。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "outpouring",
+      "surface": "outpouring",
+      "context_en": "While there’s been an enormous outpouring about the drama of this situation, so far it’s hard to find good simple accounts of Masullo’s paper.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "大量某物突然向外流动。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "simplified",
+      "surface": "simplified",
+      "context_en": "Let me try to fill this gap by sketching Masullo’s proof strategy in a very simplified way, along with some problems people have noted.",
+      "phonetic": "/ˈsɪmpləfaɪd/",
+      "pos": "noun",
+      "meaning_zh": "简体中文的缩写。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "rubinstein",
+      "surface": "Rubinstein",
+      "context_en": "• Michael Rubinstein, The Alpöge-Claude proof of the Riemann hypothesis explained for the Riemann zeta function.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "鲁宾斯坦",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "end-to-end",
+      "surface": "end-to-end",
+      "context_en": "• Jimmie Adriazola, An end-to-end reconstruction of the Alpöge–Claude route to the Riemann hypothesis.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "（一系列项目的）排列使得给定项目的每一端都与不同项目的一端相邻。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "reconstruction",
+      "surface": "reconstruction",
+      "context_en": "• Jimmie Adriazola, An end-to-end reconstruction of the Alpöge–Claude route to the Riemann hypothesis.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "已重建或恢复到较早状态的事物。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "meromorphic",
+      "surface": "meromorphic",
+      "context_en": "for and it extends to a meromorphic function on the whole complex plane.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "亚形的",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "nontrivial’",
+      "surface": "nontrivial’",
+      "context_en": "The Riemann Hypothesis says that all its ‘nontrivial’ zeros have real part",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "不平凡’",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 3,
+      "en": "While there’s been an enormous outpouring about the drama of this situation, so far it’s hard to find good simple accounts of Masullo’s paper.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while) · 共 24 词",
+      "zh": "尽管人们对这种情况的戏剧性进行了大量的讨论，但到目前为止，很难找到对 Masullo 论文的简单的描述。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "Let me try to fill this gap by sketching Masullo’s proof strategy in a very simplified way, along with some problems people have noted.",
+      "structure": "并列/分句结构 · 共 24 词",
+      "zh": "让我尝试以一种非常简化的方式概述 Masullo 的证明策略以及人们注意到的一些问题来填补这一空白。"
+    },
+    {
+      "id": "s3",
+      "para_index": 14,
+      "en": "Setting these two expressions equal gives what number theorists call an ‘explicit formula’: an exact identity linking primes and zeros of the zeta function.",
+      "structure": "简单句结构 · 共 24 词",
+      "zh": "将这两个表达式设置为相等，给出了数论学家所说的“显式公式”：连接 zeta 函数的素数和零的精确恒等式。"
+    },
+    {
+      "id": "s4",
+      "para_index": 15,
+      "en": "This is what Masullo and others mean by “the music of the primes”: each zero contributes one oscillating wave to the distribution of primes.",
+      "structure": "简单句结构 · 共 24 词",
+      "zh": "这就是马苏洛和其他人所说的“素数的音乐”：每个零都为素数的分布贡献一个振荡波。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
