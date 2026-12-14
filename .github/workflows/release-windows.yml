@@ -64,7 +64,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pyinstaller pillow
+          pip install -r requirements-desktop.txt
           python -m playwright install chromium
 
       - name: Verify build purity (requirements-build.txt)
@@ -97,8 +97,8 @@ jobs:
           $env:LEXIPRESS_HOME = $homeDir
           $exe = "release/LexiPress/LexiPress.exe"
           if (-not (Test-Path $exe)) { throw "未找到 $exe" }
-          & $exe --doctor
-          $code = $LASTEXITCODE
+          $proc = Start-Process -FilePath $exe -ArgumentList "--doctor" -Wait -PassThru
+          $code = $proc.ExitCode
           Write-Host "LexiPress.exe --doctor exit code: $code"
           Get-ChildItem -Path $homeDir | Select-Object Name | Format-Table | Out-String | Write-Host
           if ($code -ne 0) { throw "打包产物 --doctor 未通过（exit=$code）" }
