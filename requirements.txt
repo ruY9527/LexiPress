@@ -17,6 +17,7 @@ python-dotenv>=1.0.1
 Jinja2>=3.1.4
 openai>=1.35.0
 fastapi>=0.111.0
+python-multipart>=0.0.9
 uvicorn[standard]>=0.30.0
 edge-tts>=6.1.12
 

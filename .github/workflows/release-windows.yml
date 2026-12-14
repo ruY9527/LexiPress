@@ -61,7 +61,11 @@ jobs:
           Write-Host "Release version: $version"
 
       - name: Install dependencies
+        shell: pwsh
         run: |
+          $pyExe = (Get-Command python).Source
+          "LEXIPRESS_PYTHON=$pyExe" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Pinned LEXIPRESS_PYTHON=$pyExe"
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install -r requirements-desktop.txt

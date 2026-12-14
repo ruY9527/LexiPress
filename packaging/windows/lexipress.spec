@@ -61,6 +61,8 @@ HIDDEN_IMPORTS: list[str] = [
     "uvicorn.lifespan.on",
     # Web 框架与轻量配置
     "fastapi",
+    "python_multipart",
+    "multipart",
     "starlette",
     "jinja2",
     "pydantic",
@@ -98,6 +100,8 @@ OPTIONAL_IMPORTS = (
     "edge_tts",
     "PIL",
     "fastapi",
+    "python_multipart",
+    "multipart",
     "uvicorn",
     "httpx",
     "pystray",
