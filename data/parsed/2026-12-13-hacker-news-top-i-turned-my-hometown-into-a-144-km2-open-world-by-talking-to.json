@@ -1,0 +1,482 @@
+{
+  "id": "2026-12-13-hacker-news-top-i-turned-my-hometown-into-a-144-km2-open-world-by-talking-to",
+  "url_hash": "88e6bdc6f2d37ae65adaaf6c00b4cee24116267bccaaa3b0fcf0f745959dec75",
+  "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "kotrys_bartas",
+  "published_at": "2026-12-13",
+  "original_url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot",
+  "cover_image": "https://quesma.com/_astro/kudowa-in-play-poster.CXQd94OF.jpg",
+  "local_cover": "media/2026-12-13-hacker-news-top-i-turned-my-hometown-into-a-144-km2-open-world-by-talking-to/cover.webp",
+  "local_media": {
+    "https://quesma.com/_astro/kudowa-in-play-poster.CXQd94OF.jpg": "media/2026-12-13-hacker-news-top-i-turned-my-hometown-into-a-144-km2-open-world-by-talking-to/cover.webp",
+    "https://quesma.com/_astro/melex-tour-passengers.kV-r6KqC_Z2b0HFv.webp": "media/2026-12-13-hacker-news-top-i-turned-my-hometown-into-a-144-km2-open-world-by-talking-to/img_4111f1fe.webp",
+    "https://quesma.com/_astro/szczeliniec-liczyrzepa-husky.DF3ctgev_Z1TqbSQ.webp": "media/2026-12-13-hacker-news-top-i-turned-my-hometown-into-a-144-km2-open-world-by-talking-to/img_94694597.webp",
+    "https://quesma.com/_astro/liczyrzepa-on-the-swing.D4-mo168.gif": "media/2026-12-13-hacker-news-top-i-turned-my-hometown-into-a-144-km2-open-world-by-talking-to/img_1f478a44.webp"
+  },
+  "tags": [
+    "AI",
+    "Attention"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1269,
+  "read_time_min": 7,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-14T01:33:13+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Meta spent $80 billion on the metaverse and people hate it. I spent $100 on Codex making one for my hometown from my couch. By the end of the first week, it felt like half the town had played it.",
+    "takeaways": [
+      "Meta spent $80 billion on the metaverse and people hate it. I spent $100 on Codex making one for my hometown from my co…",
+      "Liczyrzepa, the local mountain spirit, and his husky on Szczeliniec Wielki.",
+      "BTW, I put Liczyrzepa on the swing. Who wants to tell a mountain spirit his turn is over?"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-13。",
+    "structure": "全文 43 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Meta spent $80 billion on the metaverse and people hate it. I spent $100 on Codex making one for my hometown from my couch. By the end of the first week, it felt like half the town had played it.",
+      "zh": "Meta 在虚拟宇宙上花费了 800 亿美元，但人们讨厌它。我在 Codex 上花了 100 美元，在沙发上为我的家乡制作了一份。到第一周结束时，感觉好像半个镇的人都玩过它。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "I come from Kudowa-Zdrój, a small spa town in Poland, right on the Czech border. It deserves more attention than it gets. So my idea was to make a virtual map to show people how beautiful the town centre is and point out some of the main attractions.",
+      "zh": "我来自库多瓦-兹德鲁伊，这是波兰的一个温泉小镇，位于捷克边境。它值得更多的关注。所以我的想法是制作一个虚拟地图，向人们展示市中心有多么美丽，并指出一些主要景点。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "But my plans changed when my daughters asked if they could walk to their grandparents’ house. Other early testers asked if they could ride a bike or change the radio station in the car like in GTA. That was when I decided to go much further and test the limits of AI.",
+      "zh": "但当我的女儿们问她们是否可以步行去祖父母家时，我的计划改变了。其他早期测试者询问他们是否可以骑自行车或改变车内的广播电台，就像在 GTA 中一样。就在那时，我决定更进一步，测试人工智能的极限。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Three weeks later, the game covered 144 km2. The map went from the spa park, where you could go paragliding, all the way to an airfield in a Czech village where you could fly a sailplane. And yes, my daughters made it to their grandparents’ house.",
+      "zh": "三周后，比赛面积达到144平方公里。地图从可以滑翔伞的温泉公园一直到可以驾驶滑翔机的捷克村庄的机场。是的，我的女儿们到达了祖父母家。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "I have wanted my own Jarvis ever since I saw Iron Man. I finally built mine, and this game was its first real test. I built almost the whole game by voice.",
+      "zh": "自从看到钢铁侠以来，我就想要拥有自己的贾维斯。我终于构建了自己的游戏，而这款游戏是它的第一次真正的测试。我几乎通过语音构建了整个游戏。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "My goal was to have an intelligent assistant with two-way communication, one that would interact with me, ask me questions, and let me know when the job was finished. My first plan was to spend about $400 on Hugging Face’s Reachy Mini and build Jarvis into a little robot. Three-month wait discouraged me. Instead, I refurbished my 10-year-old Echo Dot.",
+      "zh": "我的目标是拥有一个能够进行双向通信的智能助手，它可以与我互动，向我提问，并在工作完成时通知我。我的第一个计划是花大约 400 美元购买 Hugging Face 的 Reachy Mini，并将 Jarvis 打造成一个小机器人。三个月的等待让我灰心丧气。相反，我翻新了我用了 10 年的 Echo Dot。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "When I say “Alexa, open Jarvis,” a custom Alexa skill reaches my Mac Studio through Cloudflare Tunnel. Jarvis relies on Amazon’s signature with my user ID. The main conversation loop uses the OpenClaw harness in Fast mode with a Codex subscription. The conversation loop maintain project state and decisions in Markdown files, but delegates implementation to Codex.",
+      "zh": "当我说“Alexa，打开 Jarvis”时，自定义 Alexa 技能会通过 Cloudflare Tunnel 到达我的 Mac Studio。 Jarvis 依赖 Amazon 的签名和我的用户 ID。主对话循环使用快速模式下的 OpenClaw 工具和 Codex 订阅。对话循环在 Markdown 文件中维护项目状态和决策，但将实现委托给 Codex。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "I also use the Echo light ring to monitor Jarvis status. I can see if it is busy or taking my input.",
+      "zh": "我还使用 Echo 灯环来监控贾维斯的状态。我可以查看它是否忙碌或正在接受我的输入。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "For the first time, I felt like I had Iron Man superpowers. I can check the status with Jarvis without looking at the screen.",
+      "zh": "我第一次感觉自己拥有了钢铁侠的超能力。我无需看屏幕就可以与贾维斯检查状态。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "About 1,000 people played in the first week after I posted the link in local groups. Kids drove to school. Adults went looking for their houses. People passed the link around, and the game made the local press.1, 2 I even gave an interview, which should be out soon.",
+      "zh": "我在本地群组中发布链接后，第一周就有大约 1,000 人玩。孩子们开车去学校。大人们去找他们的房子。人们四处传播该链接，该游戏还上了当地媒体。1, 2 我什至接受了采访，应该很快就会发布。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Back home, you can tour the town in a Melex, a little electric sightseeing cart. The actual driver commented on my post. He had played the game and gone on a Melex tour with himself. That one was not on my bingo card.",
+      "zh": "回到家后，您可以乘坐 Melex（一种小型电动观光车）游览小镇。实际司机对我的帖子发表了评论。他玩过这款游戏，还亲自参加了 Melex 巡演。那一张不在我的宾果卡上。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "![In the game, Liczyrzepa rides behind the driver in the open-sided Melex as it passes the pump room.](https://quesma.com/_astro/melex-tour-passengers.kV-r6KqC_Z2b0HFv.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Liczyrzepa takes the Melex tour past the pump room.",
+      "zh": "Liczyrzepa 带着 Melex 游览泵房。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "I put the local tennis courts in the game and got invited to play this summer. That counts as revenue, so my metaverse is already more profitable than Zuckerberg’s.",
+      "zh": "我把当地的网球场纳入比赛，并被邀请今年夏天参加比赛。这算作收入，所以我的虚拟世界已经比扎克伯格的更有利可图了。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "My neighbors were curious how I did it. People smile at me in the street. They assume I work in gaming, and it was a big project. One asked for tech support.",
+      "zh": "我的邻居很好奇我是怎么做到的。街上的人们对我微笑。他们认为我从事游戏行业，这是一个大项目。其中一位寻求技术支持。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "I rarely play video games. The idea for the map came from Piotr Migdał’s voxel map of Warsaw. I waited for GPT-6.2 Astra to come out, then asked it in Codex to build something like that for my hometown.",
+      "zh": "我很少玩电子游戏。该地图的想法来自 Piotr Migdał 的华沙体素地图。我等待 GPT-6.2 Astra 的发布，然后在 Codex 中要求它为我的家乡构建类似的东西。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "I had never made a game or a 3D model. I chose Blender and Three.js based on previous popular AI projects",
+      "zh": "我从未制作过游戏或 3D 模型。根据之前流行的AI项目我选择了Blender和Three.js",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "I started with OpenStreetMap data: roads, buildings and paths through the park. Astra heavily used Python to stitch different data sources across the Polish–Czech border. On the Polish side, county records got lidar scans with detailed geometry. Blender exported the models, and Three.js loads them as you move through town.",
+      "zh": "我从 OpenStreetMap 数据开始：道路、建筑物和穿过公园的路径。 Astra 大量使用 Python 来拼接波兰-捷克边境的不同数据源。在波兰方面，县记录获得了具有详细几何形状的激光雷达扫描。 Blender 导出模型，Three.js 在您穿过城镇时加载它们。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Most of my prompts came from walking around the game. If a place was missing, I asked Astra to add it. If I could barely recognize a building I knew, I asked it to look for newer photos. Sometimes it took a few iterations before I was happy with the result. I am too lazy to type prompts that long.",
+      "zh": "我的大部分提示都来自于游戏中的走动。如果有遗漏的地方，我会要求 Astra 添加它。如果我几乎认不出我认识的建筑物，我会要求它寻找更新的照片。有时需要经过几次迭代才能得到令我满意的结果。我懒得输入那么长的提示。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "The town had recently built an exercise trail, and it was missing from my game. It was not on the maps or pictures yet, so I asked Astra to look harder. It found blueprints in the public procurement portal. It was surprised by how well it worked.",
+      "zh": "镇上最近修建了一条锻炼跑道，但我的游戏中缺少了它。地图或图片上还没有它，所以我让阿斯特拉仔细看看。它在公共采购门户网站中找到了蓝图。它的效果令人惊讶。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Astra added bike physics, too. Some players noticed they could get an e-bike up a steep hill that stopped a regular bike. The hardest part for me was getting the characters to move naturally. With a building, a photo could show Astra exactly what needed fixing. It was harder to explain what looked odd about someone’s walk.",
+      "zh": "阿斯特拉也添加了自行车物理学。一些玩家注意到他们可以骑着电动自行车爬上陡峭的山坡，而普通自行车则无法停下来。对我来说最困难的部分是让角色自然移动。对于一座建筑物，一张照片可以准确地向 Astra 显示需要修复的地方。很难解释某人的走路方式有什么奇怪之处。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "![Liczyrzepa and his husky on a sandstone trail below a lookout.](https://quesma.com/_astro/szczeliniec-liczyrzepa-husky.DF3ctgev_Z1TqbSQ.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Liczyrzepa, the local mountain spirit, and his husky on Szczeliniec Wielki.",
+      "zh": "当地山神 Liczyrzepa 和他在 Szczeliniec Wielki 的哈士奇犬。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "I talked Astra through what to check, then watched it play in Chrome. Did the character walk up the stairs naturally? Were any pedestrians stuck? Astra checked the roads and textures too. It switched locations hundreds of times to try every travel mode.",
+      "zh": "我告诉 Astra 要检查什么，然后在 Chrome 中观看它的播放。角色自然地走上楼梯吗？有行人被困吗？阿斯特拉也检查了道路和纹理。它数百次更换地点来尝试每种出行方式。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "One Saturday night Astra started at the pump room with eight companions and a dog. It kept playtesting for 4 hours and 40 minutes without my help.",
+      "zh": "一个周六的晚上，阿斯特拉带着八个同伴和一只狗从泵房出发。它在没有我帮助的情况下持续进行了 4 小时 40 分钟的游戏测试。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "A few nights later I sent Astra a reference for some streets that still felt generic. It spent 7 hours and 51 minutes reworking 26 buildings. Seven recordings were waiting for me in the morning.",
+      "zh": "几天后的晚上，我向 Astra 发送了一些仍然感觉很普通的街道的参考信息。花了7小时51分钟改造了26栋建筑。早上有七份录音在等着我。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "- Town streets7h 51m",
+      "zh": "- 城镇街道7h 51m",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "- Town playtests4h 54m",
+      "zh": "- 城镇游戏测试4h 54m",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "- Cars and pedestrians3h 38m",
+      "zh": "- 汽车和行人3h 38m",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "- Building the world3h 31m",
+      "zh": "- 建设世界3h 31m",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "- Vehicles and visitors3h 14m",
+      "zh": "- 车辆和访客3h 14m",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "- Playable characters2h 07m",
+      "zh": "- 可玩角色2h 07m",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "- Browser performance1h 54m",
+      "zh": "- 浏览器性能1h 54m",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "- Map and airfield1h 36m",
+      "zh": "- 地图和机场1h 36m",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "- Memory and rendering1h 12m",
+      "zh": "- 内存和渲染1h 12m",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "The 3d world used to be expensive. Zuckeberg, rebranded Facebook as Meta and spent $ 80B+ to build its metaverse universe.",
+      "zh": "3D世界曾经很昂贵。扎克伯格将 Facebook 更名为 Meta，并花费 80B+ 美元构建其元宇宙。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "I am not yet a billionaire. I paid just under $100 for a month of Codex Pro and spent about three weeks of my spare time building the game. I used several limit resets, and a OpenAI metering bug gave me discounted tokens.",
+      "zh": "我还不是亿万富翁。我花了不到 100 美元购买了一个月的 Codex Pro，并花了大约三周的业余时间来构建游戏。我使用了几次限制重置，并且 OpenAI 计量错误给了我折扣代币。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "My usage export covers November 19 to December 3. Across 370 threads the models processed 7.54 billion tokens, of which 7.41 billion were cached input. At standard short-context API rates, the estimate for Astra and Sol over those two weeks comes to $2,791.",
+      "zh": "我的使用情况导出涵盖 11 月 19 日至 12 月 3 日。在 370 个线程中，模型处理了 75.4 亿个令牌，其中 74.1 亿个是缓存输入。按照标准的短上下文 API 费率，Astra 和 Sol 在这两周内的预估价格为 2,791 美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "It is hard to see the limits of AI. Maybe our imagination is the bottleneck? A neighbor can build a 3d replica of your town. What used to be fiction is now doable.",
+      "zh": "很难看出人工智能的局限性。也许我们的想象力是瓶颈？邻居可以建造您城镇的 3D 复制品。曾经是虚构的事情现在是可行的。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "So what else could we use it for? City hall could show residents where it plans to invest and let them walk through new projects before they are built. Local restaurants and museums could offer virtual tours so people can see if they are worth a visit.",
+      "zh": "那么我们还能用它做什么呢？市政厅可以向居民展示计划投资的地方，并让他们在新项目建成前先了解一下。当地的餐馆和博物馆可以提供虚拟游览，这样人们就可以知道它们是否值得参观。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "A playable country could start in the basements of people building the towns they grew up in. Give me a car and an old school friend on our childhood street, and GTA can wait.",
+      "zh": "一个可玩的国家可以从人们建造他们长大的城镇的地下室开始。给我一辆车和一个在我们童年的街道上的老同学，GTA 就可以等待。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "BTW, I put Liczyrzepa on the swing. Who wants to tell a mountain spirit his turn is over?",
+      "zh": "顺便说一句，我把利奇泽帕放在秋千上。谁愿意告诉山神他的回合结束了？",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "![Liczyrzepa swinging back and forth on a playground swing in the park.](https://quesma.com/_astro/liczyrzepa-on-the-swing.D4-mo168.gif)",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "point out",
+      "surface": "point out",
+      "context_en": "So my idea was to make a virtual map to show people how beautiful the town centre is and point out some of the main attractions.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "指出",
+      "note": "外刊高频地道搭配",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "kudowa-zdr",
+      "surface": "Kudowa-Zdr",
+      "context_en": "I come from Kudowa-Zdrój, a small spa town in Poland, right on the Czech border.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "库多瓦兹德",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "attractions",
+      "surface": "attractions",
+      "context_en": "So my idea was to make a virtual map to show people how beautiful the town centre is and point out some of the main attractions.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "吸引的倾向。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "grandparents’",
+      "surface": "grandparents’",
+      "context_en": "But my plans changed when my daughters asked if they could walk to their grandparents’ house.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "祖父母'",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "paragliding",
+      "surface": "paragliding",
+      "context_en": "The map went from the spa park, where you could go paragliding, all the way to an airfield in a Czech village where you could fly a sailplane.",
+      "phonetic": "/ˈpæɹəɡlaɪdɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "参加滑翔伞运动。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "intelligent",
+      "surface": "intelligent",
+      "context_en": "My goal was to have an intelligent assistant with two-way communication, one that would interact with me, ask me questions, and let me know when the job was finished.",
+      "phonetic": "/ɪnˈtɛlɪd͡ʒənt/",
+      "pos": "adjective",
+      "meaning_zh": "认知能力高或特别快，聪明。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "communication",
+      "surface": "communication",
+      "context_en": "My goal was to have an intelligent assistant with two-way communication, one that would interact with me, ask me questions, and let me know when the job was finished.",
+      "phonetic": "/kəˌmjuːnɪˈkeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "传达任何信息的行为或事实；传播。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "three-month",
+      "surface": "Three-month",
+      "context_en": "Three-month wait discouraged me.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "三个月",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "discouraged",
+      "surface": "discouraged",
+      "context_en": "Three-month wait discouraged me.",
+      "phonetic": "/dɪsˈkʌɹɪd͡ʒd/",
+      "pos": "verb",
+      "meaning_zh": "消灭……的勇气；使灰心丧气；使精神沮丧；剥夺信心；沮丧。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "CET-4"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "refurbished",
+      "surface": "refurbished",
+      "context_en": "Instead, I refurbished my 10-year-old Echo Dot.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "重建或补充所有新材料；恢复到原来的（或更好的）工作秩序和外观。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "cloudflare",
+      "surface": "Cloudflare",
+      "context_en": "When I say “Alexa, open Jarvis,” a custom Alexa skill reaches my Mac Studio through Cloudflare Tunnel.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "云耀",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "conversation",
+      "surface": "conversation",
+      "context_en": "The main conversation loop uses the OpenClaw harness in Fast mode with a Codex subscription.",
+      "phonetic": "/ˌkɒn.vəˈseɪ.ʃən/",
+      "pos": "n.",
+      "meaning_zh": "通过与他人交谈表达和交流个人想法；此外，此类谈话的特定实例或场合。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": [
+        "高中"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "So my idea was to make a virtual map to show people how beautiful the town centre is and point out some of the main attractions.",
+      "structure": "简单句结构 · 共 26 词",
+      "zh": "所以我的想法是制作一个虚拟地图，向人们展示市中心有多么美丽，并指出一些主要景点。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "The map went from the spa park, where you could go paragliding, all the way to an airfield in a Czech village where you could fly a sailplane.",
+      "structure": "并列/分句结构 · 共 28 词",
+      "zh": "地图从可以滑翔伞的温泉公园一直到可以驾驶滑翔机的捷克村庄的机场。"
+    },
+    {
+      "id": "s3",
+      "para_index": 5,
+      "en": "My goal was to have an intelligent assistant with two-way communication, one that would interact with me, ask me questions, and let me know when the job was finished.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when, that) · 共 29 词",
+      "zh": "我的目标是拥有一个能够进行双向通信的智能助手，它可以与我互动，向我提问，并在工作完成时通知我。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-14T01:29:20+00:00",
-  "count": 42,
+  "generated_at": "2026-12-14T01:34:38+00:00",
+  "count": 43,
   "articles": [
     {
       "id": "2026-12-13-hacker-news-top-global-azure-outage",
@@ -23,6 +23,30 @@
       "primary_category": "engineering",
       "content_type": "deep-dive",
       "cover_image": "",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-13-hacker-news-top-i-turned-my-hometown-into-a-144-km2-open-world-by-talking-to",
+      "url_hash": "88e6bdc6f2d37ae65adaaf6c00b4cee24116267bccaaa3b0fcf0f745959dec75",
+      "canonical_url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot",
+      "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-13",
+      "updated_at": "2026-12-14T01:34:38+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 1269,
+      "read_time_min": 7,
+      "tags": [
+        "AI",
+        "Attention"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "deep-dive",
+      "cover_image": "https://quesma.com/_astro/kudowa-in-play-poster.CXQd94OF.jpg",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
