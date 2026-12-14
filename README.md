@@ -517,6 +517,7 @@ LexiPress/
 ├── lexipress.bat              # Windows 一站式命令行/交互菜单总入口
 ├── publish.bat                # Windows 纯 ASCII 一键精选发布（透传 --top / --dry-run / --push 等参数）
 ├── creator_pack.bat           # v2.7 Windows 纯 ASCII 一键素材工厂（完成后自动打开素材目录）
+├── daily_run.bat              # 每日一键全流程（自动发布 Top 5 + 优中选优 1 篇出小红书全套素材）
 ├── desktop.bat                # v2.7 桌面端带日志启动入口（纯 ASCII）
 ├── LexiPressDesktop.vbs       # v2.7 桌面端零黑框双击入口（pythonw.exe，纯 ASCII）
 ├── main.py                    # 统一 CLI 入口（--admin / --pipeline / --crawl-only / --build-only / --reparse-missing / --autopublish / --creator-pack / --desktop / --doctor）
@@ -540,6 +541,7 @@ LexiPress/
 | `lexipress.bat` | 一站式总入口；无参数双击进入中文编号菜单，支持 `admin / site / stop / status / crawl / full / build / doctor / setup / test / help` 子命令 |
 | `publish.bat` | v2.6 Phase 7 一键无头精选发布；默认 `--autopublish --top 5`，可透传 `--dry-run` / `--skip-crawl` / `--push` / `--max-per-source` 等参数 |
 | `creator_pack.bat` | v2.7 DailyCreatorKit 一键素材工厂；默认 `--creator-pack --open-folder`，完成后自动打开 `output/creator/<日期>_<文章>/` 素材包目录 |
+| `daily_run.bat` | 每日一键全流程（`--daily-run --top 5 --open-folder`）：自动抓取精选发布 5 篇，再从这 5 篇里挑最优 1 篇出小红书卡片 + 双 PDF + 文案，可透传 `--push` / `--audio-mode none` / `--with-draft` |
 | `desktop.bat` | v2.7 桌面端**带日志**启动入口（`python main.py --desktop` + 透传参数），适合排查问题或带 `--view creator` / `--tray` 启动 |
 | `LexiPressDesktop.vbs` | v2.7 桌面端**零黑框**入口：以 `pythonw.exe` 隐藏控制台启动 `main.py --desktop`，**双击即开原生 WebView2 窗口** |
 

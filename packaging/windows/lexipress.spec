@@ -87,6 +87,7 @@ HIDDEN_IMPORTS: list[str] = [
     "src.admin.tasks",
     "src.creator_pack",
     "src.creator_slides",
+    "src.daily_run",
     "src.desktop",
     "src.browser_runtime",
     "src.runtime_paths",

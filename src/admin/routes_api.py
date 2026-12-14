@@ -2675,3 +2675,74 @@ async def system_restore(file: UploadFile = File(...)) -> dict[str, Any]:
             os.unlink(tmp_name)
     LOG_BUS.emit("INFO", f"备份恢复完成：{result['restored_count']} 个文件", scope="system")
     return ok(result, "恢复完成，已留存恢复前快照")
+
+
+# ---------------------------------------------------------------------------
+# v3.3 · 每日一键全流程（自动发布 Top 5 + 优中选优 1 篇出小红书全套素材）
+# ---------------------------------------------------------------------------
+
+
+class DailyRunRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    top: int = Field(default=5, ge=1, le=20)
+    max_per_source: int = Field(default=2, ge=1, le=10)
+    skip_crawl: bool = False
+    push: bool = False
+    audio_mode: str = "none"
+    card_template: str = "apple-minimal"
+    pdf_notes: bool = False
+    save_draft: bool = False
+    draft_platform: str = "xhs"
+    force: bool = False
+
+
+@router.post("/daily-run")
+async def trigger_daily_run(payload: DailyRunRequest = Body(default_factory=DailyRunRequest)) -> dict[str, Any]:
+    """后台异步启动每日一键全流程（并发返回 409）。"""
+
+    if payload.audio_mode not in ("both", "bilingual", "en", "none"):
+        raise HTTPException(status_code=422, detail="audio_mode 只能是 both/bilingual/en/none")
+    if payload.card_template not in ("apple-minimal", "editorial-paper", "dark-gold", "vocab-notes", "deep-ink"):
+        raise HTTPException(status_code=422, detail="card_template 不在允许范围内")
+    if payload.draft_platform not in ("xhs", "douyin"):
+        raise HTTPException(status_code=422, detail="draft_platform 只能是 xhs 或 douyin")
+
+    settings = load_settings()
+    storage = get_storage()
+
+    async def runner() -> dict[str, Any]:
+        from ..daily_run import run_daily_pipeline  # 惰性导入
+
+        LOG_BUS.emit(
+            "INFO",
+            f"每日一键全流程启动：Top {payload.top} · 主题={payload.card_template} · 语音={payload.audio_mode} · push={payload.push}",
+            scope="daily_run",
+        )
+        res = await run_daily_pipeline(
+            top=payload.top,
+            max_per_source=payload.max_per_source,
+            skip_crawl=payload.skip_crawl,
+            push=payload.push,
+            audio_mode=payload.audio_mode,
+            template=payload.card_template,
+            pdf_notes=payload.pdf_notes,
+            save_draft=payload.save_draft,
+            draft_platform=payload.draft_platform,
+            force=payload.force,
+            settings=settings,
+            storage=storage,
+        )
+        LOG_BUS.emit(
+            "INFO",
+            f"每日一键全流程完成：发布 {res.get('published_count', 0)} 篇 · 素材包={res.get('pack_dir') or '无'}",
+            scope="daily_run",
+        )
+        return res
+
+    try:
+        TASKS.spawn("daily_run", runner, task_label=f"每日全流程（发布 Top {payload.top} + 1 篇素材）")
+    except TaskConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    return ok({"started": True, "top": payload.top}, f"每日一键全流程已启动（发布 Top {payload.top} 篇 + 生成 1 篇小红书素材）")

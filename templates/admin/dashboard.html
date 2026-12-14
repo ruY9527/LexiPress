@@ -36,9 +36,13 @@
 </section>
 
 <div class="quick-bar">
-  <button class="btn btn--primary" data-action="run-crawl">
+  <button class="btn btn--primary" data-action="run-daily-pipeline" title="一键抓取并发布今日 Top 5 篇，再从中优中选优 1 篇生成小红书卡片与双 PDF">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+    今日全流程（发5篇+出素材）
+  </button>
+  <button class="btn" data-action="run-crawl">
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7z"></path></svg>
-    立即运行全源采集
+    仅运行全源采集
   </button>
   <div class="row row--tight" style="flex:1;min-width:260px;">
     <input class="input input--grow" type="url" data-role="manual-url" placeholder="粘贴任意英文文章 URL，立即抓取清洗入库…">

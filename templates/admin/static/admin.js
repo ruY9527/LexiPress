@@ -147,7 +147,7 @@
   /* ----------------------------------------------------------------------
      任务状态轮询（全局）
      ---------------------------------------------------------------------- */
-  var TASK_LABELS = { publish: '发布', crawl: '采集', parse: '解析', build: '构建', tts: '语音', media: '图片', creator: '素材' };
+  var TASK_LABELS = { publish: '发布', crawl: '采集', parse: '解析', build: '构建', tts: '语音', media: '图片', creator: '素材', social_draft: '存草稿', daily_run: '今日全流程' };
 
   function updateTaskBadges(states) {
     var running = [];
@@ -254,6 +254,27 @@
     var target = event.target.closest('[data-action]');
     if (!target) return;
     var action = target.getAttribute('data-action');
+
+    if (action === 'run-daily-pipeline') {
+      event.preventDefault();
+      var dailyBtn = target;
+      if (dailyBtn.disabled) return;
+      dailyBtn.disabled = true;
+      api('/api/daily-run', { method: 'POST', body: { top: 5, audio_mode: 'none', card_template: 'apple-minimal' } })
+        .then(function () {
+          toast('今日全流程已启动：正在发布 Top 5 篇并精选 1 篇出小红书素材…', 'ok');
+          if (typeof startTaskPolling === 'function') startTaskPolling();
+        })
+        .catch(function (err) {
+          toast((err && err.message) || '启动今日全流程失败', 'error');
+        })
+        .finally(function () {
+          setTimeout(function () {
+            dailyBtn.disabled = false;
+          }, 1200);
+        });
+      return;
+    }
 
     if (action === 'run-crawl') {
       event.preventDefault();

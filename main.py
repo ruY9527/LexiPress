@@ -524,6 +524,52 @@ async def cmd_creator_pack(args: argparse.Namespace) -> int:
     return 0 if result.get("ok") else 1
 
 
+async def cmd_daily_run(args: argparse.Namespace) -> int:
+    """每日一键全流程：自动发布 Top N 篇 + 从中优中选优 1 篇出小红书全套素材（可选存草稿）。"""
+
+    from src.daily_run import run_daily_pipeline  # 惰性导入
+
+    ensure_dirs()
+    settings = load_settings()
+    storage = Storage()
+    _sync(storage)
+
+    result = await run_daily_pipeline(
+        top=max(1, int(args.top or 5)),
+        max_per_source=max(1, int(args.max_per_source or 2)),
+        skip_crawl=bool(args.skip_crawl),
+        dry_run=bool(args.dry_run),
+        push=bool(args.push),
+        force_rule_only=bool(args.force_rule_only),
+        commit_message=args.commit_message or "",
+        target_date=args.date or "",
+        ratio=args.ratio,
+        audio_mode=args.audio_mode,
+        fulltext=not args.highlights_only,
+        max_cards=args.max_cards,
+        max_audio_paras=args.max_audio_paras,
+        template=args.card_template,
+        force=bool(args.force),
+        pdf_notes=bool(args.pdf_notes),
+        cover_title_zh=args.cover_title_zh or "",
+        brand_name=args.brand_name or "",
+        overflow_mode=args.overflow_mode or "",
+        save_draft=bool(args.with_draft),
+        draft_platform=args.platform or "xhs",
+        settings=settings,
+        storage=storage,
+        output_root=Path(args.output) if args.output else None,
+    )
+    if args.open_folder and not args.dry_run and result.get("pack_dir"):
+        import os
+
+        try:
+            os.startfile(str(result["pack_dir"]))  # type: ignore[attr-defined]
+        except Exception:  # noqa: BLE001
+            pass
+    return 0 if result.get("ok") else 1
+
+
 def cmd_save_draft(args: argparse.Namespace) -> int:
     """v3.0：把素材包安全存入小红书 / 抖音草稿箱（只存草稿，绝不发布）。
 
@@ -684,6 +730,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="每日单篇自媒体素材工厂：自动采集→挑今日最优1篇→学习卡片+双语播客MP3+小红书/喜马拉雅文案",
     )
     mode.add_argument(
+        "--daily-run",
+        action="store_true",
+        help="每日一键全流程：自动抓取精选发布 Top 5 篇，再从中优中选优 1 篇生成小红书全套卡片/双PDF/文案",
+    )
+    mode.add_argument(
         "--desktop",
         action="store_true",
         help="启动 LexiPress 原生桌面应用（内置后台 + WebView2 窗口，缺 pywebview 时自动回退 Edge --app=）",
@@ -715,7 +766,8 @@ def build_parser() -> argparse.ArgumentParser:
         default="apple-minimal",
         help="--creator-pack 卡片视觉风格（默认 apple-minimal 苹果极简风）",
     )
-    parser.add_argument("--force", action="store_true", help="--creator-pack 允许对已生成过的文章重新出包")
+    parser.add_argument("--force", action="store_true", help="--creator-pack / --daily-run 允许对已生成过的文章重新出包")
+    parser.add_argument("--with-draft", action="store_true", help="--daily-run 完成后顺手存入小红书/抖音草稿箱（只存草稿，绝不发布）")
     parser.add_argument("--pdf-notes", action="store_true", help="--creator-pack 同时生成分栏笔记版 PDF（*_notes.pdf）")
     parser.add_argument("--cover-title-zh", default="", help="--creator-pack 手动改写封面中文标题")
     parser.add_argument("--brand-name", default="", help="--creator-pack 单次覆盖卡片/PDF 品牌落款")
@@ -820,6 +872,8 @@ def main(argv: list[str] | None = None) -> int:
             return asyncio.run(cmd_autopublish(args))
         if args.creator_pack:
             return asyncio.run(cmd_creator_pack(args))
+        if args.daily_run:
+            return asyncio.run(cmd_daily_run(args))
         if args.save_draft:
             return cmd_save_draft(args)
         if args.desktop:
