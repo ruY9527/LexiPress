@@ -1,0 +1,355 @@
+{
+  "id": "2026-12-13-the-verge-dune-vs-avengers-is-a-fight-for-the-soul-of-blockbuster-movi",
+  "url_hash": "fe87995bad3e183eee674e9a874dbdd70c2ba83a6e4ccf7ab56edd19b733eab5",
+  "title": "Dune vs. Avengers is a fight for the soul of blockbuster movies",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Andrew Webster",
+  "published_at": "2026-12-13",
+  "original_url": "https://www.theverge.com/column/1054706/dune-iii-avengers-doomsday-blockbuster-opening-weekend",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/dune-3-promo-image.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+  "local_cover": "media/2026-12-13-the-verge-dune-vs-avengers-is-a-fight-for-the-soul-of-blockbuster-movi/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/dune-3-promo-image.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200": "media/2026-12-13-the-verge-dune-vs-avengers-is-a-fight-for-the-soul-of-blockbuster-movi/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/dune-3-promo-image.jpg?quality=90&strip=all&crop=21.365625%2C0%2C56.25%2C100&w=2400": "media/2026-12-13-the-verge-dune-vs-avengers-is-a-fight-for-the-soul-of-blockbuster-movi/img_80206cc5.webp"
+  },
+  "tags": [
+    "Column",
+    "Entertainment",
+    "Film",
+    "The stepback"
+  ],
+  "primary_category": "culture-ideas",
+  "content_type": "essay",
+  "difficulty": "B1",
+  "word_count": 1212,
+  "read_time_min": 7,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-14T01:27:31+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more on the constantly changing world of entertainment, follow Andrew Webster. The Stepback arrives in our subscribers…",
+    "takeaways": [
+      "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more on the consta…",
+      "Whereas Dune felt like a series of movies that a director and his creative team had to make, Doomsday feels more like a…",
+      "The Ringer looks at how important Doomsday is for the future of Marvel’s never-ending film saga."
+    ],
+    "background": "来自 The Verge，发布于 2026-12-13。",
+    "structure": "全文 19 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world. For more on the constantly changing world of entertainment, follow Andrew Webster. The Stepback arrives in our subscribers’ inboxes on Sunday at 8AM ET. Opt in for The Stepback here.",
+      "zh": "这是《The Stepback》，一份每周简讯，详细介绍了科技界的一个重要故事。有关不断变化的娱乐世界的更多信息，请关注安德鲁·韦伯斯特。 《Stepback》将于美国东部时间周日上午 8 点到达我们订阅者的收件箱。在此处选择加入“后退”。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Dune vs. Avengers is a fight for the soul of blockbuster movies",
+      "zh": "《沙丘大战复仇者联盟》是一场大片灵魂之战",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Dunesday may seem like another Barbenheimer moment, but it represents something very different.",
+      "zh": "沙丘日可能看起来像是另一个巴本海默时刻，但它代表着非常不同的东西。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![dune 3 promo image](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/dune-3-promo-image.jpg?quality=90&strip=all&crop=21.365625%2C0%2C56.25%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Barbenheimer was a special moment for filmgoers. The covid pandemic had threatened theaters on an existential level, with many wondering whether they still had a place in a streaming-first world. Then, in the summer of 2023, two major directors put out two vastly different films on the exact same day: Greta Gerwig’s Barbie and Christopher Nolan’s Oppenheimer. Not only were both movies huge successes — they were two of the top three highest-grossing films of the year globally, and Oppenheimer went on to win the Best Picture Oscar — but they were also complementary, with many viewers watching them on the same day as a double feature that stretched to nearly five hours. One the one hand, a colorful, hilarious, and frequently subversive story based on a children’s doll; on the other, a visceral portrait of a complicated real-world figure and the devastating impact of his choices. Barbenheimer was a moment that gave you hope for the future of cinema.",
+      "zh": "对于电影观众来说，巴本海默是一个特殊的时刻。新冠疫情对影院的生存构成了威胁，许多人想知道它们是否仍然在流媒体优先的世界中占有一席之地。然后，在 2023 年夏天，两位大导演在同一天推出了两部截然不同的电影：格蕾塔·葛韦格 (Greta Gerwig) 的《芭比娃娃》和克里斯托弗·诺兰 (Christopher Nolan) 的《奥本海默》。这两部电影不仅都取得了巨大成功——它们是当年全球票房最高的三部电影中的两部，奥本海默还赢得了奥斯卡最佳影片——而且它们也具有互补性，许多观众在同一天观看了长达近五个小时的双片长片。一方面，这是一个基于儿童娃娃的丰富多彩、搞笑且经常具有颠覆性的故事；另一方面，另一方面，是一个复杂的现实世界人物的内心写照以及他的选择的毁灭性影响。巴本海默是一个让你对电影的未来充满希望的时刻。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "On the surface, Dunesday is similar. Once again you have two gigantic films releasing on the exact same day; this time it’s Avengers: Doomsday and Dune: Part Three, which both hit theaters on December 18th. But rather than being in conversation with each other, the two sci-fi blockbusters are in direct competition. Not just in terms of box office intake, but also in terms of what they represent. When these two movies go up against each other, it’ll be a battle for the soul of theatrical blockbusters.",
+      "zh": "从表面上看，《Duneday》很相似。两部巨制电影再次在同一天上映；这次是《复仇者联盟：世界末日》和《沙丘：第三部》，均于 12 月 18 日上映。但这两部科幻大片并不是相互对话，而是直接竞争。不仅在票房收入方面，而且在它们所代表的内容方面。当这两部电影交锋时，将是一场院线大片的灵魂之战。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Dune isn’t the most obvious property for a big-budget, star-studded trilogy. It’s a complicated, at times esoteric space opera, and previous attempts at adapting Frank Herbert’s drug-fueled epic for film have either flopped or been scrapped altogether. But in came director Denis Villeneuve, fresh off of another tricky adaptation, with a clear vision for his own version of Dune. He approached the project with a high level of confidence, going so far as to name the first film Dune: Part One, a clear indication that he had far-reaching plans for Arrakis and Paul Atreides.",
+      "zh": "对于大预算、众星云集的三部曲来说，《沙丘》并不是最引人注目的作品。这是一部复杂、有时深奥的太空歌剧，之前将弗兰克·赫伯特这部毒品驱动的史诗改编成电影的尝试要么失败，要么完全被放弃。但导演丹尼斯·维伦纽瓦（Denis Villeneuve）进来了，他刚刚完成了另一部棘手的改编，对自己版本的《沙丘》有着清晰的愿景。他对这个项目充满信心，甚至将第一部电影命名为《沙丘：第一部分》，这清楚地表明他对阿拉基斯和保罗·阿特雷迪斯有着深远的计划。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "The first two films used some incredible art direction and production design to create a stunning sense of scale, which served as the backdrop for a galaxy-spanning drama that steadily grew in scope. The first film made a relatively modest $400 million at the box office, and the sequel topped that with $714 million, suggesting that interest in the films has grown as audiences have come to understand Villeneuve’s vision. By all accounts, Dune: Part Three, which concludes the trilogy, continues this trend. In his review, my colleague Charles Pulliam-Moore called the third movie “an absolute masterpiece — one that cements Villeneuve as one of this era’s great directors.”",
+      "zh": "前两部电影使用了一些令人难以置信的艺术指导和制作设计来创造出令人惊叹的规模感，这成为了一部规模稳步扩大的横跨银河系的戏剧的背景。第一部电影的票房收入相对温和，只有 4 亿美元，而续集则以 7.14 亿美元的票房超过了这一数字，这表明随着观众逐渐了解维伦纽夫的愿景，人们对这些电影的兴趣与日俱增。从各方面来看，三部曲的总结之作《沙丘：第三部》延续了这一趋势。我的同事查尔斯·普利亚姆-摩尔在评论中称第三部电影“绝对是一部杰作——它巩固了维伦纽夫作为这个时代最伟大导演之一的地位。”",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The Dune trilogy is something that’s increasingly rare in Hollywood: a blockbuster franchise led by a singular artistic vision, and one that was able to follow through on that vision to the very end.",
+      "zh": "《沙丘》三部曲在好莱坞越来越罕见：一部以独特的艺术愿景为主导的大片系列，并且能够将这一愿景贯彻到底。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Avengers: Doomsday, on the other hand, feels like the complete opposite. From the very beginning, there’s been a cynical energy around the next Avengers. When Marvel first announced the film, most of the focus was placed on who was returning — the Russo brothers as directors, Robert Downey Jr. taking on a new role as Doctor Doom — rather than what the movie was actually about. That has continued through subsequent trailers and marketing beats, which have almost entirely been about the size of the cast and all of the familiar faces that are somehow being squeezed into a single movie. What all of those characters will actually be doing, beyond standing around like they do in the trailers, remains unclear.",
+      "zh": "另一方面，《复仇者联盟：世界末日》的感觉完全相反。从一开始，下一代复仇者就充满了愤世嫉俗的能量。当漫威首次宣布这部电影时，大部分注意力都集中在谁将回归——罗素兄弟担任导演，小罗伯特唐尼担任新角色末日博士——而不是电影的实际内容。这种情况在随后的预告片和营销活动中得到了延续，这些预告片和营销活动几乎完全与演员阵容和所有熟悉的面孔有关，这些面孔以某种方式被压缩到一部电影中。除了像预告片中那样站着之外，所有这些角色实际上会做什么仍然不清楚。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Whereas Dune felt like a series of movies that a director and his creative team had to make, Doomsday feels more like an attempt to reignite interest in the Marvel Cinematic Universe through sheer force of will, after that interest has seemed to wane in recent years. One is carried by an artistic vision; the other seems cobbled together in a boardroom by executives desperate to relive past glories. Marvel reportedly paid handsomely to bring back Downey Jr. and the Russos, names behind some of the MCU’s most successful films (at least in terms of earnings). But it’s not clear if there’s much more to Doomsday than its collection of familiar faces, and Marvel has done little to dissuade viewers of that idea. Doomsday will tell a story that appears epic in scale — characters from basically every Marvel film, from the X-Men to Black Panther, team up to take on the new threat that is Doctor Doom — but early looks have been short on excitement.",
+      "zh": "《沙丘》感觉像是导演和他的创意团队必须制作的一系列电影，而《世界末日》则更像是一次尝试，通过纯粹的意志力重新点燃人们对漫威电影宇宙的兴趣，而近年来这种兴趣似乎已经减弱。一个人有艺术眼光；另一个似乎是由渴望重温过去辉煌的高管们在董事会中拼凑而成的。据报道，漫威斥巨资请回小唐尼和罗素兄弟，他们是漫威电影宇宙一些最成功电影的幕后黑手（至少在盈利方面）。但目前尚不清楚《世界末日》是否除了熟悉的面孔之外还有更多内容，而漫威也没有采取任何措施来阻止观众接受这一想法。 《世界末日》将讲述一个规模宏大的故事——从《X战警》到《黑豹》，基本上每部漫威电影中的角色都会联手应对新的威胁，即末日博士——但早期的画面却缺乏兴奋感。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "To be clear, both of these films will almost certainly be financially successful, even if Villeneuve is concerned about Dune’s chances. This is true even though there’s likely quite a bit of overlap between the audiences. (Reuters reports that it could be a record-breaking weekend.) The bigger question at play is which of these two behemoths will end up influencing the next few years of theatrical blockbusters. A massive intake for Doomsday would be proof that studios can continue to rely on past success and spend their way to box office gold. It’s a vote for safe bets. But if Dune stands on its own, particularly when it’s placed so directly against Marvel’s biggest tentpole, it’ll be further proof that there’s still room for director-led projects at this scale of filmmaking, that it’s worth taking a big swing when the artistic vision is there. That’s especially notable at a time when the Barbenheimer duo has been making noise again; Nolan had another massive hit with The Odyssey, while Gerwig’s upcoming take on Narnia even convinced infamously theater-shy Netflix to do a big rollout.",
+      "zh": "需要明确的是，即使维伦纽夫担心《沙丘》的机会，这两部电影几乎肯定会在经济上取得成功。尽管观众之间可能有相当多的重叠，但情况确实如此。 （据路透社报道，这可能是一个破纪录的周末。）更大的问题是，这两个庞然大物中的哪一个最终将影响未来几年的戏剧大片。 《世界末日》的大量票房收入将证明电影公司可以继续依靠过去的成功来赚取票房收入。这是对安全赌注的投票。但如果《沙丘》能够独立存在，特别是当它直接与漫威最大的支柱相对立时，这将进一步证明，在这种规模的电影制作中，导演主导的项目仍然有空间，当艺术愿景存在时，值得采取重大举措。当巴本海默二人组再次发出噪音时，这一点尤其值得注意。诺兰的《奥德赛》再次大获成功，而葛韦格即将上映的纳尼亚传奇甚至说服了臭名昭著的不喜欢影院的 Netflix 进行了大规模的推出。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "So yes, in some ways Dunesday is a battle for dollars. But the more important battle is what these two films represent. Unfortunately, it’ll likely be the box office spoils that determine which direction Hollywood heads in.",
+      "zh": "所以，是的，从某些方面来说，《沙丘节》是一场金钱之战。但更重要的争论是这两部电影所代表的内容。不幸的是，决定好莱坞走向的方向很可能是票房收入。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "- Dune and Avengers aren’t the only competing entertainment giants; last month I wrote about what the launches of Ocarina of Time and Grand Theft Auto VI mean for the games industry.",
+      "zh": "- 沙丘和复仇者联盟并不是唯一相互竞争的娱乐巨头；上个月我写了一篇关于《时之笛》和《侠盗猎车手 VI》的发布对游戏行业意味着什么的文章。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "- After his work wraps up on Dune, Villeneuve is taking on another major franchise, helming the first Robert Pattinson-led Bond film.",
+      "zh": "- 在《沙丘》的工作结束后，维伦纽夫将拍摄另一部主要系列电影，执导第一部罗伯特·帕丁森领衔的邦德电影。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "- Dunesday is also a notable finale for what has turned out to be a very good year for movies.",
+      "zh": "- 《沙丘日》也是电影大丰收年的一个值得注意的结局。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "- There’s one aspect of Dune that feels particularly timely: the sci-fi franchise’s vision of how AI may impact our future. Reactor Mag explored this aspect of the lore in a story from 2024.",
+      "zh": "- 《沙丘》的一个方面让人感觉特别及时：科幻系列对人工智能如何影响我们的未来的愿景。 Reactor Mag 在 2024 年的故事中探讨了这方面的传说。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "- David Lynch’s Dune movie was a flop, but it still has its admirers. Read all about it in Vulture.",
+      "zh": "- 大卫·林奇的《沙丘》电影失败了，但它仍然有它的崇拜者。在 Vulture 中阅读所有相关内容。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "- The Ringer looks at how important Doomsday is for the future of Marvel’s never-ending film saga.",
+      "zh": "- 《铃声》探讨了世界末日对于漫威永无休止的电影传奇的未来有多重要。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "rely on",
+      "surface": "rely on",
+      "context_en": "A massive intake for Doomsday would be proof that studios can continue to rely on past success and spend their way to box office gold.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "依靠；取决于",
+      "note": "外刊高频地道搭配",
+      "para_index": 11,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "even though",
+      "surface": "even though",
+      "context_en": "This is true even though there’s likely quite a bit of overlap between the audiences.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "尽管；即使",
+      "note": "外刊高频地道搭配",
+      "para_index": 11,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "newsletter",
+      "surface": "newsletter",
+      "context_en": "This is The Stepback, a weekly newsletter breaking down one essential story from the tech world.",
+      "phonetic": "/ˈnjuːzˌlɛtə/",
+      "pos": "noun",
+      "meaning_zh": "定期发送的出版物，包含当前事件等，通常针对特定主题或面向有限的受众。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "constantly",
+      "surface": "constantly",
+      "context_en": "For more on the constantly changing world of entertainment, follow Andrew Webster.",
+      "phonetic": "/ˈkɒnstəntli/",
+      "pos": "adv.",
+      "meaning_zh": "带着坚定的毅力；有决心；于忠诚，忠实于。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "entertainment",
+      "surface": "entertainment",
+      "context_en": "For more on the constantly changing world of entertainment, follow Andrew Webster.",
+      "phonetic": "/ˈɛn.tɚˈteɪn.mənt/",
+      "pos": "n.",
+      "meaning_zh": "一种旨在给观众带来愉悦、享受、消遣、娱乐或放松的活动，无论观众是被动参与（如观看歌剧或电影）还是主动参与（如玩游戏）。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "subscribers’",
+      "surface": "subscribers’",
+      "context_en": "The Stepback arrives in our subscribers’ inboxes on Sunday at 8AM ET.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "订阅者的",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "blockbuster",
+      "surface": "blockbuster",
+      "context_en": "Avengers is a fight for the soul of blockbuster movies",
+      "phonetic": "/ˈblɒkˌbʌstə(ɹ)/",
+      "pos": "noun",
+      "meaning_zh": "一种高爆炸弹，用于摧毁大片区域，例如城市街区。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "barbenheimer",
+      "surface": "Barbenheimer",
+      "context_en": "Dunesday may seem like another Barbenheimer moment, but it represents something very different.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "巴本海默",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "represents",
+      "surface": "represents",
+      "context_en": "Dunesday may seem like another Barbenheimer moment, but it represents something very different.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "再次或重新呈现；借助某物来代替……来呈现；展示其对应物或图像；来代表。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "threatened",
+      "surface": "threatened",
+      "context_en": "The covid pandemic had threatened theaters on an existential level, with many wondering whether they still had a place in a streaming-first world.",
+      "phonetic": "/ˈθɹɛt.n̩d/",
+      "pos": "verb",
+      "meaning_zh": "对某人进行威胁；使用威胁。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "existential",
+      "surface": "existential",
+      "context_en": "The covid pandemic had threatened theaters on an existential level, with many wondering whether they still had a place in a streaming-first world.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "存在的或与存在有关的。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "streaming-first",
+      "surface": "streaming-first",
+      "context_en": "The covid pandemic had threatened theaters on an existential level, with many wondering whether they still had a place in a streaming-first world.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "流优先",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 4,
+      "en": "Then, in the summer of 2023, two major directors put out two vastly different films on the exact same day: Greta Gerwig’s Barbie and Christopher Nolan’s Oppenheimer.",
+      "structure": "并列/分句结构 · 共 27 词",
+      "zh": "然后，在 2023 年夏天，两位大导演在同一天推出了两部截然不同的电影：格蕾塔·葛韦格 (Greta Gerwig) 的《芭比娃娃》和克里斯托弗·诺兰 (Christopher Nolan) 的《奥本海默》。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "Not only were both movies huge successes — they were two of the top three highest-grossing films of the year globally, and Oppenheimer went on to win the Best Picture Oscar — but they were also complementary, with many viewers watching them on the same day as a double feature that stretched to nearly five hours.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 56 词",
+      "zh": "这两部电影不仅都取得了巨大成功——它们是当年全球票房最高的三部电影中的两部，奥本海默还赢得了奥斯卡最佳影片——而且它们也具有互补性，许多观众在同一天观看了长达近五个小时的双片长片。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "One the one hand, a colorful, hilarious, and frequently subversive story based on a children’s doll; on the other, a visceral portrait of a complicated real-world figure and the devastating impact of his choices.",
+      "structure": "并列/分句结构 · 共 34 词",
+      "zh": "一方面，这是一个基于儿童娃娃的丰富多彩、搞笑且经常具有颠覆性的故事；另一方面，另一方面，是一个复杂的现实世界人物的内心写照以及他的选择的毁灭性影响。"
+    },
+    {
+      "id": "s4",
+      "para_index": 5,
+      "en": "Once again you have two gigantic films releasing on the exact same day; this time it’s Avengers: Doomsday and Dune: Part Three, which both hit theaters on December 18th.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 29 词",
+      "zh": "两部巨制电影再次在同一天上映；这次是《复仇者联盟：世界末日》和《沙丘：第三部》，均于 12 月 18 日上映。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

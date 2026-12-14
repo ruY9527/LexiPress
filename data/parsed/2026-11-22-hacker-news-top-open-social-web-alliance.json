@@ -1,0 +1,301 @@
+{
+  "id": "2026-11-22-hacker-news-top-open-social-web-alliance",
+  "url_hash": "429baa2b982e8297aeb533af2b117756afdb583d916a0a82ca838c03e8387113",
+  "title": "Open Social Web Alliance",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "doener",
+  "published_at": "2026-11-22",
+  "original_url": "https://osw-alliance.net/en",
+  "cover_image": "https://osw-alliance.net/wp-content/uploads/2026/07/cropped-OSWA-Dots-01-freisteller-scaled-1.png",
+  "local_cover": "media/2026-11-22-hacker-news-top-open-social-web-alliance/cover.webp",
+  "local_media": {
+    "https://osw-alliance.net/wp-content/uploads/2026/07/cropped-OSWA-Dots-01-freisteller-scaled-1.png": "media/2026-11-22-hacker-news-top-open-social-web-alliance/cover.webp"
+  },
+  "tags": [
+    "General",
+    "News & Trends"
+  ],
+  "primary_category": "business-econ",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 785,
+  "read_time_min": 4,
+  "score": 8.73,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-14T01:26:59+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "A shared, standardised communication protocol: it may sound technically complicated, but it is as simple as it is brilliant, and the technical blueprint has long been familiar to all of us: email. Whether your address i…",
+    "takeaways": [
+      "A shared, standardised communication protocol: it may sound technically complicated, but it is as simple as it is brill…",
+      "For many reasons, both protocol-based social networks are attractive alternatives to the platform economy dominated by…",
+      "At the summit, the Alliance would adopt its charter, setting out how it admits new members and how it intends to implem…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-11-22。",
+    "structure": "全文 11 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "A shared, standardised communication protocol: it may sound technically complicated, but it is as simple as it is brilliant, and the technical blueprint has long been familiar to all of us: email. Whether your address is hosted by Proton, Posteo, Gmail or GMX, your digital letters reach their destination. This is the idea we build on.",
+      "zh": "共享的、标准化的通信协议：技术上听起来可能很复杂，但它既简单又精彩，而且技术蓝图早已为我们所有人所熟悉：电子邮件。无论您的地址是由 Proton、Posteo、Gmail 还是 GMX 托管，您的数字信件都能到达目的地。这就是我们构建的理念。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "The year is 2028. Thanks to smart investment and political foresight, the Open Social Web has achieved its breakthrough. More than 100 million people connect, communicate and experience the world of open social networks. No platform economy à la Meta, ByteDance, Alphabet and co., no stressful digital moves and no toxic design. It works just like email: whether on Mastodon, Eurosky’s Mu or Streamplace, you have one account, your own posts and content, your own choices, and the freedom to connect with 100 million users worldwide.",
+      "zh": "2028 年。得益于明智的投资和政治远见，开放社交网络已经取得了突破。超过 1 亿人连接、交流和体验开放社交网络的世界。没有 Meta、字节跳动、Alphabet 等公司那样的平台经济，没有压力很大的数字化举措，也没有有毒的设计。它的工作原理就像电子邮件：无论是在 Mastodon、Eurosky 的 Mu 还是 Streamplace，您都拥有一个帐户、您自己的帖子和内容、您自己的选择，以及与全球 1 亿用户联系的自由。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "A critical mass of users in Europe has turned its back on the platform monopolies and created a free market built on interoperable infrastructure. Today, users decide for themselves which content, which algorithms and which applications they want to use. Closed platforms have become open networks. On the ActivityPub and AT Protocol protocols (as well as Matrix for direct messaging), an ecosystem of non-commercial, public service and commercial offerings has emerged. They enrich and complement public-interest projects such as Mastodon and Eurosky, and they communicate with one another through shared interfaces.",
+      "zh": "欧洲的大量用户已经放弃了平台垄断，并创建了一个建立在可互操作基础设施之上的自由市场。如今，用户自己决定要使用哪些内容、哪些算法和哪些应用程序。封闭平台已成为开放网络。在 ActivityPub 和 AT Protocol 协议（以及用于直接消息传递的 Matrix）上，出现了一个由非商业、公共服务和商业产品组成的生态系统。它们丰富和补充了 Mastodon 和 Eurosky 等公共利益项目，并通过共享接口相互沟通。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "This vision describes the Open Social Web (OSW): a decentralised, public-interest infrastructure for digital communication, based on open standards and interoperable protocols.",
+      "zh": "这一愿景描述了开放社交网络（OSW）：基于开放标准和可互操作协议的去中心化、公共利益的数字通信基础设施。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "The idea of an Open Social Web is not new. The Fediverse has been in development since 2008 and is home to diverse, vibrant communities that build individual applications and run instances. While its focus has so far been on Europe, North America and Japan, there are now more than 100 applications, such as Mastodon, Loops and PeerTube, and more than 42,000 active instances worldwide. Even so, the number of active users, around 13 million, is growing only slowly. The ATmosphere community has been developing since 2022, primarily in North America but increasingly in Europe and beyond. It currently has around 43 million registered accounts and dozens of implementations and applications, such as Eurosky’s Mu, Gander and Sill.",
+      "zh": "开放社交网络的想法并不新鲜。 Fediverse 自 2008 年以来一直在开发，是构建个人应用程序和运行实例的多元化、充满活力的社区的所在地。虽然迄今为止它的重点是欧洲、北美和日本，但现在已经有超过 100 个应用程序，例如 Mastodon、Loops 和 PeerTube，以及全球超过 42,000 个活跃实例。即便如此，活跃用户数量（约 1300 万）增长缓慢。 ATmosphere 社区自 2022 年以来一直在发展，主要在北美，但越来越多地在欧洲及其他地区发展。它目前拥有约 4300 万个注册帐户和数十个实施和应用程序，例如 Eurosky 的 Mu、Gander 和 Sill。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "For many reasons, both protocol-based social networks are attractive alternatives to the platform economy dominated by Meta, ByteDance and Alphabet. So why have people been so hesitant to switch?",
+      "zh": "出于多种原因，这两种基于协议的社交网络都是 Meta、ByteDance 和 Alphabet 主导的平台经济的有吸引力的替代品。那么，为什么人们对转换如此犹豫呢？",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "We have identified five key challenges: infrastructure, governance, funding, appeal and public mandate. Below, we set out how we can overcome them and make the Open Social Web Alliance a shared success.",
+      "zh": "我们确定了五个关键挑战：基础设施、治理、资金、吸引力和公共授权。下面，我们将阐述如何克服这些问题并使开放社交网络联盟取得共同成功。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "An ecosystem like this does not emerge on its own. Our roadmap shows how the Open Social Web could reach a relevant scale within just a few months. It takes political will, smart regulation, sufficient funding and a broad coalition of actors willing to share responsibility. The task is big. But the levers are there.",
+      "zh": "像这样的生态系统不会自行出现。我们的路线图展示了开放社交网络如何在短短几个月内达到相关规模。这需要政治意愿、明智的监管、充足的资金以及愿意分担责任的广泛参与者联盟。任务艰巨。但杠杆就在那里。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "As a first step, we are founding the Open Social Web Alliance: an open alliance of stakeholders from civil society, research, business, media, culture and the public sector who are committed to the shared governance of the OSW. It brings together a wide range of existing communities and initiatives and is to be supported in future by a publicly funded secretariat. Its central goal: building and operating the OSW’s core infrastructure (see Section 2.1, Infrastructure).",
+      "zh": "作为第一步，我们正在建立开放社交网络联盟：一个由来自民间社会、研究、商业、媒体、文化和公共部门的利益相关者组成的开放联盟，致力于 OSW 的共同治理。它汇集了广泛的现有社区和倡议，并将在未来得到公共资助的秘书处的支持。其中心目标：构建和运营 OSW 的核心基础设施（参见第 2.1 节，基础设施）。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Our roadmap envisions that the German federal government will explicitly support the Alliance, for instance by acting as patron of an Open Social Web Summit in autumn 2026, to which everyone with an interest in the OSW would be invited.",
+      "zh": "我们的路线图设想，德国联邦政府将明确支持该联盟，例如，作为 2026 年秋季开放社交网络峰会的赞助人，所有对 OSW 感兴趣的人都将被邀请参加。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "At the summit, the Alliance would adopt its charter, setting out how it admits new members and how it intends to implement its governance going forward (see Section 2.2, Governance). By spring 2027, public funding for the infrastructure would be in place, along with a first core funding round of public and private capital for innovation and applications (see Section 2.3, Funding). The Alliance would publish its first Social Web Health Report, featuring findings from user surveys, legal, technical and academic analyses, and clear recommendations for further development (see Section 2.4, Appeal). In parallel, the federal and state governments would ensure that the legal basis for cooperation between public service media, other media, business and civil society is established (see Section 2.5, Public Mandate). The federal government would also champion the OSW idea at EU level, for instance through an implementation push for effective digital legislation. As key stakeholders such as the federal government adopt OSW applications as their primary channel of communication, influential creators and publishers would follow suit, and central political debates would quickly shift to the Open Social Web. Taken together, these measures would reduce the influence and appeal of today’s dominant Big Tech platforms.",
+      "zh": "在峰会上，联盟将通过其章程，规定如何接纳新成员以及打算如何实施未来的治理（参见第 2.2 节“治理”）。到 2027 年春季，基础设施的公共资金以及用于创新和应用的公共和私人资本的第一轮核心资金将到位（参见第 2.3 节“资金”）。该联盟将发布其第一份社交网络健康报告，其中包括用户调查结果、法律、技术和学术分析，以及进一步发展的明确建议（参见第 2.4 节“上诉”）。与此同时，联邦和州政府将确保建立公共服务媒体、其他媒体、企业和民间社会之间合作的法律基础（见第 2.5 节“公共授权”）。联邦政府还将在欧盟层面支持 OSW 理念，例如通过推动实施有效的数字立法。随着联邦政府等主要利益相关者采用 OSW 应用程序作为主要沟通渠道，有影响力的创作者和出版商将效仿，而中心政治辩论将迅速转向开放社交网络。总的来说，这些措施将降低当今占主导地位的大型科技平台的影响力和吸引力。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "build on",
+      "surface": "build on",
+      "context_en": "This is the idea we build on.",
+      "phonetic": "/bɪldɑn/",
+      "pos": "phr.",
+      "meaning_zh": "以…为基础；在此基础上发展",
+      "note": "外刊高频地道搭配",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "even so",
+      "surface": "Even so",
+      "context_en": "Even so, the number of active users, around 13 million, is growing only slowly.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "即便如此",
+      "note": "外刊高频地道搭配",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "thanks to",
+      "surface": "Thanks to",
+      "context_en": "Thanks to smart investment and political foresight, the Open Social Web has achieved its breakthrough.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "多亏；由于",
+      "note": "外刊高频地道搭配",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "standardised",
+      "surface": "standardised",
+      "context_en": "A shared, standardised communication protocol: it may sound technically complicated, but it is as simple as it is brilliant, and the technical blueprint has long been familiar to all of us: email.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "建立一个标准，其中包含关于如何在整个组织中完成某些事情的规定。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "communication",
+      "surface": "communication",
+      "context_en": "A shared, standardised communication protocol: it may sound technically complicated, but it is as simple as it is brilliant, and the technical blueprint has long been familiar to all of us: email.",
+      "phonetic": "/kəˌmjuːnɪˈkeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "传达任何信息的行为或事实；传播。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "technically",
+      "surface": "technically",
+      "context_en": "A shared, standardised communication protocol: it may sound technically complicated, but it is as simple as it is brilliant, and the technical blueprint has long been familiar to all of us: email.",
+      "phonetic": "/ˈtɛknɪkli/",
+      "pos": "adv.",
+      "meaning_zh": "基于准确的事实。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "complicated",
+      "surface": "complicated",
+      "context_en": "A shared, standardised communication protocol: it may sound technically complicated, but it is as simple as it is brilliant, and the technical blueprint has long been familiar to all of us: email.",
+      "phonetic": "/ˈkɒmplɪkeɪtɪd/",
+      "pos": "verb",
+      "meaning_zh": "使复杂化；修改以使某事变得复杂或困难。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "GRE"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "destination",
+      "surface": "destination",
+      "context_en": "Whether your address is hosted by Proton, Posteo, Gmail or GMX, your digital letters reach their destination.",
+      "phonetic": "/dɛstɪˈneɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "指定或指定的行为。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "investment",
+      "surface": "investment",
+      "context_en": "Thanks to smart investment and political foresight, the Open Social Web has achieved its breakthrough.",
+      "phonetic": "/ɪnˈvɛsmənt/",
+      "pos": "n.",
+      "meaning_zh": "投资行为或被投资状态。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "breakthrough",
+      "surface": "breakthrough",
+      "context_en": "Thanks to smart investment and political foresight, the Open Social Web has achieved its breakthrough.",
+      "phonetic": "/ˈbɹeɪkθɹuː/",
+      "pos": "noun",
+      "meaning_zh": "突破并越过敌军防线。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "communicate",
+      "surface": "communicate",
+      "context_en": "More than 100 million people connect, communicate and experience the world of open social networks.",
+      "phonetic": "/kəˈmjuːnɪkeɪt/",
+      "pos": "v.",
+      "meaning_zh": "传授",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "experience",
+      "surface": "experience",
+      "context_en": "More than 100 million people connect, communicate and experience the world of open social networks.",
+      "phonetic": "/ɪkˈspɪə.ɹɪəns/",
+      "pos": "n.",
+      "meaning_zh": "任何事件（无论是目睹还是参与）对判断或感受产生的影响；与描述或幻想相比的个人和直接印象；个人认识；实际的享受或痛苦。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "A shared, standardised communication protocol: it may sound technically complicated, but it is as simple as it is brilliant, and the technical blueprint has long been familiar to all of us: email.",
+      "structure": "并列/分句结构 · 共 32 词",
+      "zh": "共享的、标准化的通信协议：技术上听起来可能很复杂，但它既简单又精彩，而且技术蓝图早已为我们所有人所熟悉：电子邮件。"
+    },
+    {
+      "id": "s2",
+      "para_index": 1,
+      "en": "It works just like email: whether on Mastodon, Eurosky’s Mu or Streamplace, you have one account, your own posts and content, your own choices, and the freedom to connect with 100 million users worldwide.",
+      "structure": "并列/分句结构 · 共 34 词",
+      "zh": "它的工作原理就像电子邮件：无论是在 Mastodon、Eurosky 的 Mu 还是 Streamplace，您都拥有一个帐户、您自己的帖子和内容、您自己的选择，以及与全球 1 亿用户联系的自由。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "A critical mass of users in Europe has turned its back on the platform monopolies and created a free market built on interoperable infrastructure.",
+      "structure": "简单句结构 · 共 24 词",
+      "zh": "欧洲的大量用户已经放弃了平台垄断，并创建了一个建立在可互操作基础设施之上的自由市场。"
+    },
+    {
+      "id": "s4",
+      "para_index": 2,
+      "en": "On the ActivityPub and AT Protocol protocols (as well as Matrix for direct messaging), an ecosystem of non-commercial, public service and commercial offerings has emerged.",
+      "structure": "并列/分句结构 · 共 25 词",
+      "zh": "在 ActivityPub 和 AT Protocol 协议（以及用于直接消息传递的 Matrix）上，出现了一个由非商业、公共服务和商业产品组成的生态系统。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

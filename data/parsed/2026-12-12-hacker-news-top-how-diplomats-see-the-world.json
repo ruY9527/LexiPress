@@ -1,0 +1,485 @@
+{
+  "id": "2026-12-12-hacker-news-top-how-diplomats-see-the-world",
+  "url_hash": "3816aedf3847929c4d7b451ae869470d5d1e4d533f3caba94585acdf195bcefd",
+  "title": "How Diplomats See the World",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "jdjxicndkso",
+  "published_at": "2026-12-12",
+  "original_url": "https://asteriskmag.com/issues/15/how-diplomats-see-the-world",
+  "cover_image": "https://asteriskmag.com/media/pages/issues/15/how-diplomats-see-the-world/f5dab104fb-1785769907/diplomats-abi-olvera-1600x900-crop-sharpen50.png",
+  "local_cover": "media/2026-12-12-hacker-news-top-how-diplomats-see-the-world/cover.webp",
+  "local_media": {
+    "https://asteriskmag.com/media/pages/issues/15/how-diplomats-see-the-world/f5dab104fb-1785769907/diplomats-abi-olvera-1600x900-crop-sharpen50.png": "media/2026-12-12-hacker-news-top-how-diplomats-see-the-world/cover.webp"
+  },
+  "tags": [
+    "AI & Tech",
+    "Explainer"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 2584,
+  "read_time_min": 13,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-13T06:45:35+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Inside the boring-by-design U.S. fact-checking machine.",
+    "takeaways": [
+      "Inside the boring-by-design U.S. fact-checking machine.",
+      "Samasource workers in Kenya made around $9 a day, rates set by the local labor market and more than four times Kenya’s…",
+      "What makes the system work is less who diplomats are than how the job is structured. Much of what reaches the public ab…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-12。",
+    "structure": "全文 40 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Inside the boring-by-design U.S. fact-checking machine.",
+      "zh": "美国事实核查机的内部设计。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "A few years into my Foreign Service career, a colleague leaked a falsehood to the press. I couldn’t figure out why they’d done it.",
+      "zh": "在我从事外交工作几年后，一位同事向媒体泄露了一条谎言。我不明白他们为什么这么做。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "A more experienced colleague explained the situation to me: The leaker was trying to break into partisan Washington. Their false claim supported a narrative favored by certain political leaders — and saying what powerful people want to hear opens doors. That colleague was competing to enter offices on the Hill, a world with entirely different rules.",
+      "zh": "一位更有经验的同事向我解释了情况：泄密者试图闯入华盛顿的党派。他们的虚假主张支持了某些政治领导人所青睐的说法，而说出有权势的人想听到的话打开了大门。那位同事正在竞争进入山上的办公室，这是一个有着完全不同规则的世界。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "I’d never operated in that world. I was deep inside what some call the “deep state,” the bureaucracy composed of long-tenured career civil servants who outlast individual administrations. Since leaving the government, I’ve tried to explain that culture. The clearest framing I’ve found is this: At its best, the national security apparatus is a distributed fact-checking machine.",
+      "zh": "我从来没有在那个世界里做过手术。我深深地陷入了一些人所说的“深层政府”，即由长期任职的职业公务员组成的官僚机构，他们的任期比个别政府的任期更长。离开政府后，我一直试图解释这种文化。我发现的最清晰的框架是这样的：在最好的情况下，国家安全机构是一个分布式事实核查机器。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Like journalists and advocacy groups, diplomats deal in information. But each one has a different relationship to what that information needs to do.",
+      "zh": "与记者和倡导团体一样，外交官也处理信息。但每个信息与该信息需要执行的操作都有不同的关系。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Journalism is often optimized for public interest. Selection pressure is toward the dramatic over the incremental, and the negative over the positive. Advocacy groups are optimized for creating change. The information advocates and journalists provide is often excellent. They often have ground-level detail that’s hard to get anywhere else. However, it’s rarely the full picture.",
+      "zh": "新闻业常常为了公众利益而优化。选择压力是对戏剧性的压力而不是增量性的压力，以及对消极性的压力而不是积极性的压力。倡导团体针对创造变革进行了优化。倡导者和记者提供的信息往往非常好。它们通常具有其他地方很难获得的基础细节。然而，这很少是全貌。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Diplomats optimize for small, measured, and accurate updates. The diplomat’s goal is to build a correct, if boring, model of the world, continuously update it, and prepare decision-makers to hold to that model with the right level of confidence. Here’s how diplomats see the world.",
+      "zh": "外交官针对小规模、谨慎且准确的更新进行优化。外交官的目标是建立一个正确但乏味的世界模型，不断更新它，并让决策者做好准备，以适当的信心坚持该模型。这是外交官如何看待世界的。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Most of the analysis is boring",
+      "zh": "大部分分析都很无聊",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "When I was posted to Egypt as an economic officer, I didn’t typically work on crises or breakthroughs. My goal was to build a granular, quarter-by-quarter picture of the Egyptian economy.",
+      "zh": "当我被派往埃及担任经济官员时，我通常不会致力于解决危机或突破。我的目标是建立埃及经济的详细的、逐季度的图景。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "One of my portfolio items was tracking poverty. Egypt is primarily a cash economy, which makes estimates difficult. Government poverty statistics are the best available data, but they’re released infrequently, sometimes only every two years. Governments, especially non-democracies, also have incentives to make conditions look better than they are.",
+      "zh": "我的投资组合项目之一是追踪贫困。埃及主要是现金经济，这使得估计变得困难。政府的贫困统计数据是最好的可用数据，但发布频率很低，有时每两年才发布一次。各国政府，尤其是非民主国家，也有动力让情况看起来比实际情况更好。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "To get around this, I tried to find proxies, such as the sales of commodities like electric kettles or soccer balls. Most families only need one, and it’s something you buy when you have a little money above subsistence; therefore, if imports are up, conditions are probably improving.",
+      "zh": "为了解决这个问题，我尝试寻找代理，例如电热水壶或足球等商品的销售。大多数家庭只需要一个，当你有一点点钱足以维持生计时，你就可以买它；因此，如果进口增加，情况可能正在改善。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "I spent much of my time finding small bits of useful data, sometimes tracking the economy or interviewing professionals operating in specific sectors. My assignment was usually open-ended. “Go talk to investment bankers and see what their assessment is.” “What are the charities helping poor families seeing?” “What is the head of that multilateral organization expecting and why did they decide that?” Sometimes, I wouldn’t find out much more than the organizations’ official stance. Sometimes, I’d find out a lot.",
+      "zh": "我花了很多时间寻找少量有用的数据，有时跟踪经济或采访特定行业的专业人士。我的作业通常是开放式的。 “去和投资银行家谈谈，看看他们的评估是什么。” “帮助贫困家庭的慈善机构看到了什么？” “该多边组织的负责人期望什么？他们为何做出这样的决定？”有时，除了这些组织的官方立场之外，我不会了解更多信息。有时候，我会发现很多东西。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "I’d form as many contacts as possible via conferences, mixers, introductions, and business dinners. This way, I could ask for clarity quickly when news broke. For my sources, I’d aim to have a mix of practitioners, local economists or analysts, non-profit and advocacy group leaders, government employees or officials, and businesspeople. Investment bankers, who often tracked the economy with a similar level of minutiae, often had the deepest insights, perhaps because there was money on the line behind their decisions.",
+      "zh": "我会通过会议、聚会、介绍和商务晚宴来建立尽可能多的联系。这样，当消息传出时，我可以快速要求澄清。对于我的消息来源，我的目标是由从业者、当地经济学家或分析师、非营利组织和倡导团体领导人、政府雇员或官员以及商人组成。投资银行家经常以类似程度的细节来追踪经济，他们往往具有最深刻的洞察力，也许是因为他们的决策背后有金钱的保障。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "All of these sources had high context and had no incentive to go on the record. Practitioners don’t want their assessments publicly attached to their names because this could bring unwanted media attention or reveal data meant to be private. Similarly, government officials usually prefer to stay private so that people don’t inundate them with cold outreach. This means that people with the most accurate information are also the least likely to share it publicly, but are sometimes willing to share it for a report that will stay very private. The people sharing information for articles or reports with wide public reach are sometimes interested in something other than accuracy, such as building reputation, advancing a policy agenda, or exposing wrongdoing.",
+      "zh": "所有这些消息来源都有很高的背景，并且没有动力公开记录。从业者不希望他们的评估被公开附在他们的名字上，因为这可能会引起不必要的媒体关注或泄露本应保密的数据。同样，政府官员通常更愿意保持私密，这样人们就不会用冷漠的外展淹没他们。这意味着拥有最准确信息的人也最不可能公开分享这些信息，但有时愿意分享这些信息以获得高度私密的报告。为具有广泛公众影响力的文章或报告分享信息的人有时对准确性以外的其他事物感兴趣，例如建立声誉、推进政策议程或揭露不当行为。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "The output of my research took the form of diplomatic cables: two-to-five-page reports summarizing what people on the ground were saying about a given subject, written on the assumption that most readers would only get through the first paragraph summarizing the piece and the last paragraph, the diplomat’s comments. Seen only by government agencies, diplomatic cables are similar to academic journal articles, except they are “small” updates with not-particularly-exciting headlines.",
+      "zh": "我的研究成果以外交电报的形式出现：两到五页的报告总结了当地人们对某个特定主题的看法，编写时假设大多数读者只会阅读总结该文章的第一段和外交官的评论。外交电报仅由政府机构看到，与学术期刊文章类似，只不过它们是“小”更新，标题不是特别令人兴奋。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "A typical finding in a diplomatic cable might be: Poverty in Egypt appears to be modestly improving at a rate roughly consistent with regional peers. Or: A mid-level finance official signaled openness to IMF program conditions, consistent with a moderate shift in the ministry’s position.",
+      "zh": "外交电报中的一个典型发现可能是：埃及的贫困状况似乎正在以与地区其他国家大致一致的速度适度改善。或者：一位中层财务官员表示对国际货币基金组织的计划条件持开放态度，这与财政部立场的适度转变一致。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "“Poverty in Egypt appears marginally better than last quarter” would not be news outside of some very niche journals. The goal is not a story, but a well-calibrated model of the world.",
+      "zh": "“埃及的贫困状况似乎比上季度略有好转”在一些非常小众的期刊之外不会成为新闻。我们的目标不是一个故事，而是一个经过精心校准的世界模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "The closest civilian equivalent I’ve found to operating in this diplomatic mode is turning to practitioner communities. Today, when I want a reality check and I don’t personally know someone in the sector, I’ll find the relevant Reddit subthread to learn truckers’ views on freight demand or watch cyber practitioners debate the ramifications of a new attack. Reddit attracts people actually in the field and its anonymity means they can say what they think, even if it conflicts with media or official reports. Private Discords and Signal groups work the same way, telling the truth because their audiences are not general ones.",
+      "zh": "我发现在这种外交模式下运作的最接近的民事等同物是转向从业者社区。今天，当我想要进行现实检查并且我个人不认识该行业的某个人时，我会找到相关的 Reddit 子线程来了解卡车司机对货运需求的看法或观看网络从业者辩论新攻击的后果。 Reddit 吸引了该领域的实际人士，其匿名性意味着他们可以说出自己的想法，即使它与媒体或官方报道相冲突。私人不和谐和信号小组的工作方式相同，说实话，因为他们的听众不是一般人。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "The accurate version of a story is usually the complicated one. The rules of the job force diplomats to capture complexity. A diplomatic cable has to get sign-off from different embassy offices — including the political or economic sections who see the same host-country issues from a different angle — as well as the ambassador, who might see people in the sector you wrote about at a reception later that week. Back in DC, many more offices will read it: labor and population desks, the economic growth teams, human rights offices. If your account is one-sided, you look out of touch. You must write the version that holds up from every angle.",
+      "zh": "故事的准确版本通常是复杂的版本。工作规则迫使外交官必须应对复杂性。外交电报必须得到不同使馆办公室的签署——包括从不同角度看待同一东道国问题的政治或经济部门——以及大使，他们可能会在那周晚些时候的招待会上看到你所写的领域的人士。回到华盛顿，更多的办公室将会阅读它：劳工和人口部门、经济增长团队、人权办公室。如果你的账户是一面倒的，你就会显得格格不入。您必须编写从各个角度都成立的版本。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Journalists and advocacy groups don’t always aim to write that way. I noticed this during coverage of one of my favorite companies, Samasource, previously known as Sama. The late social entrepreneur Leila Janah built Samasource to fight poverty by hiring people in low-income countries to do data work like annotation, validation, and model evaluation. Samasource inverted the usual hiring apparatus. Rather than screening out people because they were poor, unemployed, or lacked formal work experience, Samasource specifically sought to recruit from those communities. Janah was inspired by call centers in India, which mostly hired people who were already middle class, because they already had the English and computer skills. She wanted the workers those jobs skipped: people earning under $2 a day in the informal economy, picking up odd jobs and sometimes dangerous ones.",
+      "zh": "记者和倡导团体并不总是以这种方式写作。我在报道我最喜欢的公司之一 Samasource（以前称为 Sama）时注意到了这一点。已故社会企业家 Leila Janah 创建了 Samasource，通过雇用低收入国家的人员进行注释、验证和模型评估等数据工作来消除贫困。 Samasource 颠覆了通常的招聘方式。 Samasource 并没有因为贫穷、失业或缺乏正式工作经验而将他们筛选出来，而是专门寻求从这些社区招募人才。贾纳的灵感来自印度的呼叫中心，这些中心雇用的人大多已经是中产阶级，因为他们已经具备英语和计算机技能。她希望这些工作被跳过：那些在非正规经济中每天收入低于 2 美元的人，从事零工，有时甚至是危险的工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Samasource workers in Kenya made around $9 a day, rates set by the local labor market and more than four times Kenya’s minimum wage for an unskilled worker in 2018, though still below what a Kenyan nurse or attorney makes. By American standards $9 is almost nothing, and some coverage implied that these wages, coupled with allegedly poor working conditions, exploited workers.",
+      "zh": "肯尼亚的 Samasource 工人每天的收入约为 9 美元，这是由当地劳动力市场确定的，是 2018 年肯尼亚非技术工人最低工资的四倍多，但仍低于肯尼亚护士或律师的收入。按照美国的标准，9 美元几乎不算什么，一些报道暗示这些工资，加上据称恶劣的工作条件，剥削了工人。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "But this skips over local conditions: If you pay data annotators well above what nurses and teachers earn, you pull people out of hospitals and classrooms to do data entry. Janah was trying to create sustainable economic opportunity without distorting the labor market she was working to improve. She didn’t want Samasource’s arrival to hollow out higher-paid employment.",
+      "zh": "但这忽略了当地的情况：如果你支付给数据注释员的工资远高于护士和教师的收入，你就会把人们从医院和教室中拉出来进行数据输入。贾纳试图在不扭曲她正在努力改善的劳动力市场的情况下创造可持续的经济机会。她不希望 Samasource 的到来导致高薪就业岗位被掏空。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "A journalist might write about Samasource mostly in light of the trope of tech companies behaving badly, rather than in a way that adds context, for example that of the local medical field which might struggle to retain staff. An advocate might use it to push a campaign, perhaps for more aid or tighter rules on multinationals, a warning about Big Tech, or a push for donations. A diplomat would flag an unusual model, note the several offices and agencies that would want to know about it, and not highlight any particular verdict.",
+      "zh": "记者可能会主要根据科技公司表现不佳的比喻来撰写有关 Samasource 的文章，而不是添加背景信息，例如可能难以留住员工的当地医疗领域。倡导者可能会用它来推动一场运动，也许是为了提供更多援助或对跨国公司采取更严格的规则，对大型科技公司发出警告，或者推动捐款。外交官会标记一个不寻常的模型，注明想要了解它的几个办公室和机构，但不会强调任何特定的判决。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "A culture that produces truth",
+      "zh": "产生真理的文化",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "The culture that produces these habits of mind is built deliberately through hiring and internal structuring. The Foreign Service was explicitly designed to displace the 19th-century spoils system, in which jobs went to loyal partisans.",
+      "zh": "产生这些思维习惯的文化是通过招聘和内部结构有意构建的。外交部门的明确目的是取代 19 世纪的战利品制度，在这种制度下，工作机会流向了忠诚的党派。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "The Foreign Service selects people through a process where neither connections nor subject matter expertise are necessary or helpful to advance. Entry is decided almost entirely through exams graded by separate teams at different stages. The written exam is offered globally, including at embassies abroad. The oral exam is an eight-hour ordeal that involves simulations of embassy work and an interview panel. You negotiate with other candidates over which of your fictional projects moves forward, then brief a fictional ambassador. Most people fail. Those who pass go on a ranked list ordered by score. The person at the top of the list is the next person to get hired if a diplomat needs to be replaced. A candidate’s position on the list expires after 18 months.",
+      "zh": "外交部选拔人员的过程中，人脉关系和主题专业知识都不需要或无助于晋升。入学几乎完全是通过不同阶段的不同团队评分的考试来决定的。笔试在全球范围内进行，包括在驻外大使馆。口试是一个长达八小时的考验，包括模拟大使馆工作和面试小组。你与其他候选人就推进哪些虚构项目进行谈判，然后向一位虚构大使介绍情况。大多数人都会失败。通过的人会进入按分数排序的排名列表。如果需要更换外交官，名单顶部的人是下一个被聘用的人。候选人在名单上的位置将在 18 个月后到期。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "The process doesn’t reward growing up on the coasts, majoring in international affairs, or knowing the right people. My colleagues came from all 50 states and included former teachers, software engineers, lawyers, and small-business owners. In this way, the Foreign Service, and national security circles at large, hire people who are less similar to one another than a think tank or a newspaper might.",
+      "zh": "这个过程并不能奖励在沿海地区长大、主修国际事务或认识合适的人。我的同事来自全美 50 个州，其中包括前教师、软件工程师、律师和小企业主。通过这种方式，外交部门和整个国家安全部门雇用的人员之间的相似度不如智囊团或报纸那样相似。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Once you’re in, a rotation system prevents entrenchment. Diplomatic assignments change every two to three years. You might spend two years covering migration issues in Southeast Asia, then move to economic affairs in Latin America, then manage embassy procurement and operations in Namibia.",
+      "zh": "一旦你进去，轮换系统就可以防止你陷入困境。外交任务每两到三年就会改变一次。您可能会花两年时间报道东南亚的移民问题，然后转向拉丁美洲的经济事务，然后管理纳米比亚的大使馆采购和运营。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "A diplomat abroad has a truth-seeking edge that is impossible to manufacture from home: distance. American journalists and advocates usually lean left or right, because American politics runs on two parties and most issues get sorted into one bin or the other. A diplomat posted overseas typically has much less of that reflex. The local politics are not yours. You also are often tasked with reading and understanding every newspaper in the country, and you always know that you may need to change regions soon.",
+      "zh": "驻外外交官有一种在国内无法制造的求真优势：距离。美国记者和倡导者通常左倾或右倾，因为美国政治由两党主导，大多数问题都会被归为一类或另一类。驻外外交官的这种反应通常要少得多。当地政治不属于你。您还经常需要阅读和理解该国的每一份报纸，并且您总是知道您可能需要很快更换地区。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "The promotion system for U.S. diplomats requires that you serve in at least two different regions. Every officer has to be “worldwide available,” ready to serve what are known as the “needs of the service.” Early in your career, you go where the Department sends you. Your first two assignments are directed: If officers are needed in China, Gambia, or Sri Lanka, you might be the one to go. Officers who want to stay on a single issue or a single country usually leave the service.",
+      "zh": "美国外交官的晋升制度要求你至少在两个不同的地区任职。每个军官都必须“在全球范围内随时待命”，准备好满足所谓的“服务需求”。在你职业生涯的早期，你就去部门派你去的地方。你的前两项任务是有针对性的：如果中国、冈比亚或斯里兰卡需要官员，你可能就是那个人。想要留在单一问题或单一国家的官员通常会离职。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Instead of becoming attached to one region or cause, you develop the skills required to quickly get up to speed on complex issues and efficiently determine which experts, practitioners, and data sources to trust.",
+      "zh": "您不必执着于某个地区或事业，而是培养快速了解复杂问题并有效确定值得信任的专家、从业者和数据源所需的技能。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Over time, this selects for people who keep their identities small, at least around foreign policy questions. You have to be willing to spend months learning the language of a country that wasn’t on your radar before your assignment. You may have to carry out policies you personally disagree with, and represent positions you find flawed. This compartmentalization around foreign policy does not mean that the people in the foreign service are apolitical in their personal lives.",
+      "zh": "随着时间的推移，这会选择那些保持低调的人，至少在外交政策问题上如此。你必须愿意花几个月的时间学习一个在你接受任务之前不在你的考虑范围内的国家的语言。您可能必须执行您个人不同意的政策，并代表您认为有缺陷的立场。这种围绕外交政策的划分并不意味着外交部门的人员在个人生活中不关心政治。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "The State Department does tend to lean left, primarily because the college-educated professional class leans left. Still, this ideological lean is not the same as political polarization outside of the Foreign Service. Most of what the State Department handles doesn’t have a partisan solution. Additionally, career officials have little professional incentive to become partisan operatives. Promotions are decided by committee and based on performance in key areas including communication, management, and technical expertise.",
+      "zh": "国务院确实倾向于左倾，主要是因为受过大学教育的专业阶层左倾。尽管如此，这种意识形态倾向与外交部门之外的政治两极分化并不相同。国务院处理的大部分事务都没有党派解决方案。此外，职业官员几乎没有职业动机成为党派成员。晋升由委员会根据沟通、管理和技术专长等关键领域的表现决定。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Political appointees, who might help you get more high-visibility postings, will leave after four years. And across the entire federal government of two million employees, only around 4,000 positions are available for political appointees. Those appointees hold powerful positions and set priorities, but the fact-checking apparatus runs without them. In 2020, there were roughly 14,000 Foreign Service personnel, including generalists and specialists, and about 13,000 civil service employees in the State Department. And though there have been cuts to the Foreign Service under the Trump administration, the scale of the career foreign and civil service is still significantly larger than the scale of the appointee roles.",
+      "zh": "政治任命者可能会帮助你获得更多引人注目的职位，但他们将在四年后离开。在整个联邦政府 200 万名员工中，只有大约 4,000 个职位可供政治任命人员使用。这些被任命的人拥有强大的职位并确定优先事项，但事实核查机构却在没有他们的情况下运行。 2020年，国务院约有14,000名外交人员，包括通才和专家，以及约13,000名公务员。尽管特朗普政府对外交部门进行了削减，但职业外交和公务员的规模仍然远远大于任命职位的规模。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Embassies continue their analysis, their citizen services’ work, and their relationship-building whether or not there’s an ambassador in post. Even without an Assistant Secretary of State for Consular Affairs, consular sections worldwide continue reporting on country conditions and immigration information. The work is mostly too technical and too unglamorous to attract political interference. Even within the current U.S. administration, the structural factors haven’t changed. Though there is a new job category of “Schedule Policy/Career” that can make employees easier to fire, it hasn’t appeared to be applied so far, and it’s possible the hiring structure and requirements of the Foreign Service mean it may be exempt.",
+      "zh": "无论是否有大使在任，大使馆都会继续进行分析、公民服务工作以及建立关系。即使没有负责领事事务的助理国务卿，世界各地的领事部门也会继续报告国家情况和移民信息。这项工作大多技术性太强，而且太平淡，无法吸引政治干预。即使在现任美国政府内部，结构性因素也没有改变。尽管有一个新的工作类别“日程政策/职业”可以让员工更容易被解雇，但到目前为止似乎还没有得到应用，而且外交部门的招聘结构和要求可能意味着它可能会被豁免。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "Embassies and bureaus will hold off on making large decisions until their political appointee is in place. In a crisis, career servants will work with the next-highest-level of political appointee in place.",
+      "zh": "大使馆和机构将推迟做出重大决定，直到政治任命者就位。在危机中，职业仆人将与下一最高级别的政治任命者一起工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "None of this is to say the foreign service apparatus is perfect nor immune to bias. Much of foreign policy analysis doesn’t often use quantitative data and is slow to adopt new technologies or data analysis tools. Information silos can still form when people up the chain become convinced of something and begin selectively amplifying the reporting that confirms it.",
+      "zh": "这并不是说外交服务机构是完美的，也不能免受偏见的影响。许多外交政策分析并不经常使用定量数据，并且采用新技术或数据分析工具的速度很慢。当链条上的人们相信某件事并开始有选择地放大证实这一点的报告时，信息孤岛仍然可能形成。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "The most famous such example is the 2002 Iraq WMD assessment, where most of the national security and intelligence community concluded Saddam Hussein had an active nuclear program. He didn’t. The one exception was the State Department’s Bureau of Intelligence and Research, which got it right, in part because INR analysts were structurally more insulated from pressure to reach a particular conclusion. INR analysts are longtime experts who typically spend over 14 years on a single portfolio, and they write individual assessments rather than negotiating consensus documents. But the broader State position held that Iraq was armed.",
+      "zh": "最著名的例子是 2002 年伊拉克大规模杀伤性武器评估，大多数国家安全和情报界得出结论，萨达姆·侯赛因拥有活跃的核计划。他没有。唯一的例外是国务院情报与研究局，它的做法是正确的，部分原因是印度卢比分析师在结构上更能免受得出特定结论的压力。 INR 分析师都是资深专家，他们通常在单一投资组合上花费超过 14 年的时间，他们撰写个人评估，而不是协商共识文件。但更广泛的国家立场认为伊拉克是武装的。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "The Senate’s postmortem of the intelligence community blamed systemic weaknesses, including a failure to convey intelligence uncertainties and groupthink that made ambiguous evidence always read one way. A similar blind spot hit the department in 1979. Diplomats had ample accurate reporting on the demonstrations and riots preceding the Iranian Revolution, but the Shah’s survival seemed so certain that leadership didn’t take the alternatives seriously. The current system doesn’t always work, but on the whole, it does reasonably well. When WikiLeaks published thousands of purported U.S. diplomatic cables in 2010, diplomats from other countries remarked, sometimes with surprise, on how carefully written and analytically sound the American cables were.",
+      "zh": "参议院对情报界的事后剖析将其归咎于系统性缺陷，包括未能传达情报的不确定性和群体思维，导致模棱两可的证据总是以一种方式解读。 1979 年，该部门也遇到了类似的盲点。外交官对伊朗革命前的示威和骚乱有足够准确的报道，但国王的生存似乎是如此确定，以至于领导层并没有认真对待其他选择。当前的系统并不总是有效，但总的来说，它做得相当不错。 2010 年，当维基解密公布了数千份所谓的美国外交电报时，其他国家的外交官有时会惊讶地评价美国电报的撰写多么仔细、分析得多么可靠。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "What makes the system work is less who diplomats are than how the job is structured. Much of what reaches the public about the world passes through the lenses of journalism or advocacy. Both are useful. Both also have their own hierarchies, selection pressures, and incentives that shape what gets reported and how. We account for this when the lens is obvious. We tend to forget it when it isn’t.",
+      "zh": "使这个体系发挥作用的因素不在于外交官是谁，而在于工作的结构。公众接触到的有关世界的大部分信息都是通过新闻或宣传的镜头传播的。两者都有用。两者也都有自己的等级制度、选择压力和激励措施，这些都会影响报告的内容和方式。当镜头很明显时我们会考虑这一点。当它不存在时，我们往往会忘记它。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "boring-by-design",
+      "surface": "boring-by-design",
+      "context_en": "Inside the boring-by-design U.S. fact-checking machine.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "设计无聊",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "fact-checking",
+      "surface": "fact-checking",
+      "context_en": "Inside the boring-by-design U.S. fact-checking machine.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "对所陈述事实的有效性或真实性问题进行调查。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "experienced",
+      "surface": "experienced",
+      "context_en": "A more experienced colleague explained the situation to me: The leaker was trying to break into partisan Washington.",
+      "phonetic": "/ɪkˈspɪə.ɹɪənst/",
+      "pos": "verb",
+      "meaning_zh": "观察某些事件；经历某种感觉或过程；或执行某些可能改变一个人或有助于一个人的知识、观点或技能的行为。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "partisan",
+      "surface": "partisan",
+      "context_en": "A more experienced colleague explained the situation to me: The leaker was trying to break into partisan Washington.",
+      "phonetic": "/ˈpɑː.tɪˌzæn/",
+      "pos": "noun",
+      "meaning_zh": "某个政党或派系的追随者。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "washington",
+      "surface": "Washington",
+      "context_en": "A more experienced colleague explained the situation to me: The leaker was trying to break into partisan Washington.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "华盛顿",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "bureaucracy",
+      "surface": "bureaucracy",
+      "context_en": "I was deep inside what some call the “deep state,” the bureaucracy composed of long-tenured career civil servants who outlast individual administrations.",
+      "phonetic": "/bjʊəˈɹɒkɹəsi/",
+      "pos": "noun",
+      "meaning_zh": "由各局或其行政人员或官员组成的政府。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "long-tenured",
+      "surface": "long-tenured",
+      "context_en": "I was deep inside what some call the “deep state,” the bureaucracy composed of long-tenured career civil servants who outlast individual administrations.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "长期任职的",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "individual",
+      "surface": "individual",
+      "context_en": "I was deep inside what some call the “deep state,” the bureaucracy composed of long-tenured career civil servants who outlast individual administrations.",
+      "phonetic": "/ˌɘndɘˈvɘd͡ʒɘl/",
+      "pos": "adj.",
+      "meaning_zh": "一个人被认为是孤独的，而不是属于一群人。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "administrations",
+      "surface": "administrations",
+      "context_en": "I was deep inside what some call the “deep state,” the bureaucracy composed of long-tenured career civil servants who outlast individual administrations.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "管理行为；公共事务政府；在处理事务时提供的服务或承担的职责；进行任何办公室或工作；方向。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "government",
+      "surface": "government",
+      "context_en": "Since leaving the government, I’ve tried to explain that culture.",
+      "phonetic": "/ˈɡʌvə(n)mənt/",
+      "pos": "n.",
+      "meaning_zh": "有权制定和/或执行法律以控制国家、土地、人民或组织的机构。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "distributed",
+      "surface": "distributed",
+      "context_en": "The clearest framing I’ve found is this: At its best, the national security apparatus is a distributed fact-checking machine.",
+      "phonetic": "/dɪsˈtɹɪbjutɪd/",
+      "pos": "verb",
+      "meaning_zh": "分成几份并分配。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "journalists",
+      "surface": "journalists",
+      "context_en": "Like journalists and advocacy groups, diplomats deal in information.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "个人日记的保管者，定期在日记中写作。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 6,
+      "en": "The diplomat’s goal is to build a correct, if boring, model of the world, continuously update it, and prepare decision-makers to hold to that model with the right level of confidence.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, that) · 共 31 词",
+      "zh": "外交官的目标是建立一个正确但乏味的世界模型，不断更新它，并让决策者做好准备，以适当的信心坚持该模型。"
+    },
+    {
+      "id": "s2",
+      "para_index": 10,
+      "en": "Most families only need one, and it’s something you buy when you have a little money above subsistence; therefore, if imports are up, conditions are probably improving.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, when, therefore) · 共 27 词",
+      "zh": "大多数家庭只需要一个，当你有一点点钱足以维持生计时，你就可以买它；因此，如果进口增加，情况可能正在改善。"
+    },
+    {
+      "id": "s3",
+      "para_index": 11,
+      "en": "“Go talk to investment bankers and see what their assessment is.” “What are the charities helping poor families seeing?” “What is the head of that multilateral organization expecting and why did they decide that?” Sometimes, I wouldn’t find out much more than the organizations’ official stance.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 46 词",
+      "zh": "“去和投资银行家谈谈，看看他们的评估是什么。” “帮助贫困家庭的慈善机构看到了什么？” “该多边组织的负责人期望什么？他们为何做出这样的决定？”有时，除了这些组织的官方立场之外，我不会了解更多信息。"
+    },
+    {
+      "id": "s4",
+      "para_index": 12,
+      "en": "For my sources, I’d aim to have a mix of practitioners, local economists or analysts, non-profit and advocacy group leaders, government employees or officials, and businesspeople.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "对于我的消息来源，我的目标是由从业者、当地经济学家或分析师、非营利组织和倡导团体领导人、政府雇员或官员以及商人组成。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

@@ -66,6 +66,13 @@ tutor:
   max_concurrency: 2
   max_retries: 1
 
+creator_brand:
+  brand_name: "LexiPress"            # 卡片 / PDF 品牌落款（可单次覆盖）
+  brand_subtitle: "每日外刊双语精读"
+  footer_note: "仅供个人学习交流"
+  overflow_mode: "auto"              # auto=超18图拆上下篇 | compact=压缩装页 | none=不处理
+  card_theme: "apple-minimal"        # apple-minimal | editorial-paper | dark-gold | vocab-notes
+
 admin:
   host: "127.0.0.1"
   port: 8088

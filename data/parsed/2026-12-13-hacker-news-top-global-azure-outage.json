@@ -1,0 +1,2609 @@
+{
+  "id": "2026-12-13-hacker-news-top-global-azure-outage",
+  "url_hash": "8b5128877485ede4638ddf8b67b01eb54f613b4654642b17b0ecc830582310e8",
+  "title": "Global Azure Outage",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "bumblehean",
+  "published_at": "2026-12-13",
+  "original_url": "https://azure.status.microsoft/en-us/status",
+  "cover_image": "",
+  "local_cover": "",
+  "local_media": {},
+  "tags": [
+    "Infrastructure",
+    "Engineering"
+  ],
+  "primary_category": "engineering",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2401,
+  "read_time_min": 13,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-14T01:22:55+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Skip to Main Content",
+    "takeaways": [
+      "Skip to Main Content",
+      "| Azure Arc enabled servers | | | | | | | | | | | | | | | | | | | | |",
+      "| Azure Arc resource bridge | | | |"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-13。",
+    "structure": "全文 394 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Skip to Main Content",
+      "zh": "跳至主要内容",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Azure Storage experiencing issues across multiple regions",
+      "zh": "Azure 存储在多个区域遇到问题",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Starting at approximately 17:30 UTC on 13 December 2026, we identified an issue affecting a subset of Azure Storage infrastructure across multiple regions, resulting in some storage resources becoming unavailable and causing failures for customers accessing affected resources. Other Azure services that depend on the impacted storage infrastructure may also experience disruption.",
+      "zh": "从 2026 年 12 月 13 日世界标准时间 (UTC) 大约 17:30 开始，我们发现了一个影响跨多个区域的 Azure 存储基础架构子集的问题，导致某些存储资源变得不可用，并导致客户无法访问受影响的资源。依赖受影响的存储基础架构的其他 Azure 服务也可能会遇到中断。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "What we currently understand",
+      "zh": "我们目前所了解的",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Our investigation has identified failures involving a software component responsible for managing the underlying servers that support Azure Storage. This component, known as the Host Agent (RDAgent), is unexpectedly terminating or failing to start, causing affected servers to enter an unhealthy state and become unavailable to serve storage requests.",
+      "zh": "我们的调查发现，故障涉及负责管理支持 Azure 存储的底层服务器的软件组件。该组件称为主机代理 (RDAgent)，意外终止或无法启动，导致受影响的服务器进入不健康状态并无法满足存储请求。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Our initial analysis has found no evidence of a cybersecurity event. We have identified indications of memory corruption within the Host Agent, which may explain why it is failing to start or remain operational.",
+      "zh": "我们的初步分析没有发现网络安全事件的证据。我们已经发现主机代理内存损坏的迹象，这可以解释为什么它无法启动或保持运行。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Based on the timing of the issue and the reduction in new server failures after deployment activity was paused, we believe the failures may be associated with a recent software or configuration change. However, we have not yet confirmed the specific change or the underlying root cause, and our investigation is continuing.",
+      "zh": "根据问题发生的时间以及部署活动暂停后新服务器故障的减少，我们认为故障可能与最近的软件或配置更改有关。然而，我们尚未确认具体的变化或根本原因，我们的调查仍在继续。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "We see a strong signs of recovery across regions and services with approximately 50% of impacted VMs recovered in the past 45 minutes. SQL DB, MySQL, and other data platforms continue to see steady improvements. We have started rolling this recovery procedure for next set of storage stamps. The recovery process is designed to run in parallel across impacted storage clusters, allowing us to accelerate restoration beyond the manual recovery efforts already underway. We will continue to monitor the results closely to confirm that recovered servers remain healthy and that storage availability improves.",
+      "zh": "我们看到各个区域和服务都有明显的恢复迹象，大约 50% 的受影响虚拟机在过去 45 分钟内恢复。 SQL DB、MySQL 和其他数据平台继续稳步改进。我们已开始为下一组存储标记滚动此恢复过程。恢复过程旨在跨受影响的存储集群并行运行，使我们能够在已经进行的手动恢复工作之外加快恢复速度。我们将继续密切监控结果，以确认恢复的服务器保持健康并且存储可用性得到改善。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Our immediate priority remains restoring affected storage resources safely and at scale while continuing to investigate the underlying cause of the Host Agent failures.",
+      "zh": "我们的当务之急仍然是安全、大规模地恢复受影响的存储资源，同时继续调查主机代理故障的根本原因。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "We are closely monitoring the rollout procedure as resources and services across regions continue to recover. There is a subset of stamps which need additional investigation and manual recovery effort and are being worked in parallel.",
+      "zh": "随着各地区的资源和服务不断恢复，我们正在密切关注推出程序。有一部分邮票需要额外的调查和手动恢复工作，并且正在并行工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "We will continue to provide more updates on overall recovery status or as events warrant.",
+      "zh": "我们将继续提供有关整体恢复状态或事件需要的更多更新。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "This message was last updated at 00:50 UTC on 14 December 2026",
+      "zh": "此消息最后更新于 2026 年 12 月 14 日 00:50 UTC",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "| Products and services | East US | East US 2 | East US 3 | Central US | South Central US | West US | West US 2 | ‡West US 3 | Canada East | Canada Central | Brazil South | Brazil Southeast | Mexico Central | Chile Central | North Europe | West Europe | France Central | France South | UK West | UK South | Switzerland North | Switzerland West | Norway East | Norway West | Germany North | Germany West Central | Sweden Central | ‡Sweden South | Poland Central | Italy North | Spain Central | Austria East | Belgium Central | Southeast Asia | Southeast Asia 3 | East Asia | Australia East | Australia Southeast | Australia Central | Australia Central 2 | South India | Japan East | Japan West | Korea Central | Korea South | New Zealand North | Malaysia West | Taiwan North | South Africa West | South Africa North | UAE Central | UAE North | ‡Qatar Central | Israel Central | Saudi Arabia East | Jio India West | Jio India Central | West India | *Non-Regional |",
+      "zh": "|产品与服务 |美国东部|美国东部 2 |美国东部 3 |美国中部 |美国中南部 |美国西部 |美国西部 2 | ‡美国西部 3 |加拿大东部 |加拿大中部 |巴西南部 |巴西东南部 |墨西哥中部 |智利中部 |北欧 |西欧 |法国中部 |法国南部|英国西部|英国南部|瑞士北部|瑞士西部|挪威东部|挪威西部|德国北部|德国中西部|瑞典中部| ‡瑞典南部|波兰中部|意大利北部|西班牙中部 |奥地利东部|比利时中部 |东南亚|东南亚3 |东亚 |澳大利亚东部 |澳大利亚东南部 |澳大利亚中部 |澳大利亚中部 2 |南印度|日本东部|日本西部|韩国中央|韩国 |新西兰北部 |马来西亚西 |台湾北|南非西部 |南非北部 |阿联酋中央 |阿联酋北部| ‡卡塔尔中部 |以色列中央 |沙特阿拉伯东 | Jio 印度西部 | Jio 印度中部 |西印度| *非区域|",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "| Virtual Machine Scale Sets | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|虚拟机规模集| | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "| Products and services | *Non-Regional | East US | East US 2 | East US 3 | Central US | North Central US | South Central US | West Central US | West US | West US 2 | ‡West US 3 | Canada East | Canada Central | Brazil South | Brazil Southeast | Mexico Central | Chile Central |",
+      "zh": "|产品与服务 | *非区域|美国东部|美国东部 2 |美国东部 3 |美国中部 |美国中北部 |美国中南部 |美国中西部|美国西部 |美国西部 2 | ‡美国西部 3 |加拿大东部 |加拿大中部 |巴西南部 |巴西东南部 |墨西哥中部 |智利中部 |",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "| Virtual Machine Scale Sets | | | | | | | | | | | | | | | | | |",
+      "zh": "|虚拟机规模集| | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "| Azure VMware Solution by CloudSimple | | | | | | | | | | | | | | | | | |",
+      "zh": "| CloudSimple 的 Azure VMware 解决方案 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "| Azure Center for SAP solutions | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure SAP 解决方案中心 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "| Azure VM Image Builder | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure VM 映像生成器 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "| Oracle AI Database@Azure | | | | | | | | | | | | | | | | | |",
+      "zh": "| Oracle AI 数据库@Azure | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "| SQL Server on Azure Virtual Machines | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 虚拟机上的 SQL Server | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "| Application Gateway for Containers | | | | | | | | | | | | | | | | | |",
+      "zh": "|容器应用程序网关 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "| Azure Network Function Manager | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 网络功能管理器 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "| Azure DNS Private Zones | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure DNS 专用区域 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "| Azure Orbital Ground Station | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 轨道地面站 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "| Azure Private 5G Core | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 专用 5G 核心 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "| Azure Virtual Network Manager | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 虚拟网络管理器 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "| Web App for Containers | | | | | | | | | | | | | | | | | |",
+      "zh": "|容器 Web 应用程序 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "| Azure Kubernetes Service (AKS) | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Kubernetes 服务 (AKS) | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "| Azure Red Hat OpenShift | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 红帽 OpenShift | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "| Azure SQL Managed Instance | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure SQL 托管实例 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "| Azure Managed Instance for Apache Cassandra | | | | | | | | | | | | | | | | | |",
+      "zh": "| Apache Cassandra 的 Azure 托管实例 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "| Azure Database for MariaDB | | | | | | | | | | | | | | | | | |",
+      "zh": "| MariaDB 的 Azure 数据库 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "| Azure Database for MySQL | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 数据库 MySQL | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "| Azure Database for MySQL flexible servers | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Database for MySQL 灵活服务器 | Azure Database for MySQL 灵活服务器| | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "| Azure Database for PostgreSQL | | | | | | | | | | | | | | | | | |",
+      "zh": "| PostgreSQL 的 Azure 数据库 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "| Azure Database for PostgreSQL flexible servers | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Database for PostgreSQL 灵活服务器 | Azure Database for PostgreSQL 灵活服务器| | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "| Azure Cache for Redis | | | | | | | | | | | | | | | | | |",
+      "zh": "|用于 Redis 的 Azure 缓存 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "| SQL Server Stretch Database | | | | | | | | | | | | | | | | | |",
+      "zh": "| SQL Server 延伸数据库 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "| Azure Data Lake Storage Gen1 | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 数据湖存储 Gen1 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "| Azure AI Bot Service | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 机器人服务 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "| Azure AI Anomaly Detector | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 异常检测器 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "| Azure AI Custom Vision | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 自定义视觉 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "| Azure AI Content Safety | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 内容安全 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "| Azure AI Immersive Reader | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 沉浸式阅读器 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "| Azure AI Metrics Advisor | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 指标顾问 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "| Azure AI Video Indexer | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 视频索引器 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "| Azure AI Document Intelligence | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 文档智能 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "| Machine Learning Studio (classic) | | | | | | | | | | | | | | | | | |",
+      "zh": "|机器学习工作室（经典）| | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "| Microsoft Planetary Computer Pro | | | | | | | | | | | | | | | | | |",
+      "zh": "|微软行星电脑Pro | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "| Device Update for IoT Hub | | | | | | | | | | | | | | | | | |",
+      "zh": "| IoT 中心的设备更新 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "| IoT Hub Device Provisioning Service | | | | | | | | | | | | | | | | | |",
+      "zh": "| IoT 中心设备配置服务 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "| Azure Time Series Insights | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 时间序列见解 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "| Windows 10 IoT Core Services | | | | | | | | | | | | | | | | | |",
+      "zh": "| Windows 10 IoT 核心服务 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "| Azure Data Manager for Energy | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 能源数据管理器 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "| Azure Health Data Services | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 健康数据服务 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "| Azure API for FHIR | | | | | | | | | | | | | | | | | |",
+      "zh": "|用于 FHIR 的 Azure API | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "| Microsoft Entra ID (formerly Azure AD) | | | | | | | | | | | | | | | | | |",
+      "zh": "| Microsoft Entra ID（以前称为 Azure AD）| | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "| Azure Active Directory B2C | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 活动目录 B2C | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "| Microsoft Entra Domain Services | | | | | | | | | | | | | | | | | |",
+      "zh": "|微软Entra域服务| | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "| Microsoft Entra Permissions Management | | | | | | | | | | | | | | | | | |",
+      "zh": "| Microsoft Entra 权限管理 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "| Microsoft Defender for IoT | | | | | | | | | | | | | | | | | |",
+      "zh": "|面向物联网的 Microsoft Defender | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "| Microsoft Defender for Cloud | | | | | | | | | | | | | | | | | |",
+      "zh": "| Microsoft Defender 云版 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "| Azure Key Vault Managed HSM | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Key Vault 托管 HSM | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 64,
+      "en": "| Microsoft Copilot for Security | | | | | | | | | | | | | | | | | |",
+      "zh": "|微软副驾驶安全| | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 65,
+      "en": "| Azure Monitor Health Models | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Monitor 运行状况模型 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 66,
+      "en": "| Defender External Attack Surface Management | | | | | | | | | | | | | | | | | |",
+      "zh": "|防御者外部攻击面管理| | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 67,
+      "en": "| Azure Database Migration Service (classic) | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 数据库迁移服务（经典） | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 68,
+      "en": "| Azure Database Migration Service | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 数据库迁移服务 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 69,
+      "en": "| Azure Kubernetes Service on Azure Stack HCI | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Stack HCI 上的 Azure Kubernetes 服务 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 70,
+      "en": "| Azure Arc enabled servers | | | | | | | | | | | | | | | | | |",
+      "zh": "|支持 Azure Arc 的服务器 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 71,
+      "en": "| Azure Arc enabled Kubernetes | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc 启用 Kubernetes | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 72,
+      "en": "| Azure Arc enabled data services | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc启用数据服务| | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 73,
+      "en": "| Azure Arc site manager | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc 站点管理器 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 74,
+      "en": "| Azure Arc enabled VMware vSphere | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc 启用 VMware vSphere | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 75,
+      "en": "| Azure Arc enabled System Center Virtual Machine Manager | | | | | | | | | | | | | | | | | |",
+      "zh": "|启用 Azure Arc 的 System Center Virtual Machine Manager | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 76,
+      "en": "| Azure Arc resource bridge | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc 资源桥 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 77,
+      "en": "| †View the Azure DevOps status by geography †View the Azure Databricks status by geography ‡To learn more about this region, please contact your Microsoft sales or customer representative. §Jio regions are available to Jio customers only. | | | | | | | | | | | | | | | | | |",
+      "zh": "| †按地理位置查看 Azure DevOps 状态 †按地理位置查看 Azure Databricks 状态 ‡要了解有关该区域的更多信息，请联系您的 Microsoft 销售或客户代表。 §Jio 区域仅适用于 Jio 客户。 | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 78,
+      "en": "| Products and services | *Non-Regional | North Europe | West Europe | France Central | France South | UK West | UK South | Switzerland North | Switzerland West | Norway East | Norway West | Germany North | Germany West Central | Sweden Central | ‡Sweden South | Poland Central | Italy North | Spain Central | Austria East | Belgium Central | Denmark East |",
+      "zh": "|产品与服务 | *非区域|北欧 |西欧 |法国中部 |法国南部|英国西部|英国南部|瑞士北部|瑞士西部|挪威东部|挪威西部|德国北部|德国中西部|瑞典中部| ‡瑞典南部|波兰中部|意大利北部|西班牙中部 |奥地利东部|比利时中部 |丹麦东 |",
+      "para_uid": ""
+    },
+    {
+      "index": 79,
+      "en": "| Virtual Machine Scale Sets | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|虚拟机规模集| | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 80,
+      "en": "| Azure VMware Solution by CloudSimple | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| CloudSimple 的 Azure VMware 解决方案 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 81,
+      "en": "| Azure Center for SAP solutions | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure SAP 解决方案中心 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 82,
+      "en": "| Azure VM Image Builder | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure VM 映像生成器 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 83,
+      "en": "| Oracle AI Database@Azure | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Oracle AI 数据库@Azure | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 84,
+      "en": "| SQL Server on Azure Virtual Machines | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 虚拟机上的 SQL Server | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 85,
+      "en": "| Application Gateway for Containers | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|容器应用程序网关 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 86,
+      "en": "| Azure Network Function Manager | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 网络功能管理器 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 87,
+      "en": "| Azure DNS Private Zones | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure DNS 专用区域 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 88,
+      "en": "| Azure Orbital Ground Station | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 轨道地面站 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 89,
+      "en": "| Azure Private 5G Core | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 专用 5G 核心 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 90,
+      "en": "| Azure Virtual Network Manager | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 虚拟网络管理器 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 91,
+      "en": "| Web App for Containers | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|容器 Web 应用程序 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 92,
+      "en": "| Azure Kubernetes Service (AKS) | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Kubernetes 服务 (AKS) | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 93,
+      "en": "| Azure Red Hat OpenShift | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 红帽 OpenShift | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 94,
+      "en": "| Azure SQL Managed Instance | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure SQL 托管实例 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 95,
+      "en": "| Azure Managed Instance for Apache Cassandra | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Apache Cassandra 的 Azure 托管实例 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 96,
+      "en": "| Azure Database for MariaDB | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| MariaDB 的 Azure 数据库 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 97,
+      "en": "| Azure Database for MySQL | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 数据库 MySQL | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 98,
+      "en": "| Azure Database for MySQL flexible servers | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Database for MySQL 灵活服务器 | Azure Database for MySQL 灵活服务器| | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 99,
+      "en": "| Azure Database for PostgreSQL | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| PostgreSQL 的 Azure 数据库 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 100,
+      "en": "| Azure Database for PostgreSQL flexible servers | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Database for PostgreSQL 灵活服务器 | Azure Database for PostgreSQL 灵活服务器| | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 101,
+      "en": "| Azure Cache for Redis | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|用于 Redis 的 Azure 缓存 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 102,
+      "en": "| SQL Server Stretch Database | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| SQL Server 延伸数据库 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 103,
+      "en": "| Azure Data Lake Storage Gen1 | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 数据湖存储 Gen1 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 104,
+      "en": "| Azure AI Bot Service | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 机器人服务 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 105,
+      "en": "| Azure AI Anomaly Detector | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 异常检测器 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 106,
+      "en": "| Azure AI Custom Vision | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 自定义视觉 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 107,
+      "en": "| Azure AI Content Safety | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 内容安全 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 108,
+      "en": "| Azure AI Immersive Reader | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 沉浸式阅读器 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 109,
+      "en": "| Azure AI Metrics Advisor | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 指标顾问 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 110,
+      "en": "| Azure AI Video Indexer | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 视频索引器 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 111,
+      "en": "| Azure AI Document Intelligence | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 文档智能 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 112,
+      "en": "| Machine Learning Studio (classic) | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|机器学习工作室（经典）| | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 113,
+      "en": "| Microsoft Planetary Computer Pro | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|微软行星电脑Pro | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 114,
+      "en": "| Device Update for IoT Hub | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| IoT 中心的设备更新 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 115,
+      "en": "| IoT Hub Device Provisioning Service | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| IoT 中心设备配置服务 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 116,
+      "en": "| Azure Time Series Insights | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 时间序列见解 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 117,
+      "en": "| Windows 10 IoT Core Services | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Windows 10 IoT 核心服务 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 118,
+      "en": "| Azure Data Manager for Energy | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 能源数据管理器 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 119,
+      "en": "| Azure Health Data Services | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 健康数据服务 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 120,
+      "en": "| Azure API for FHIR | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|用于 FHIR 的 Azure API | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 121,
+      "en": "| Microsoft Entra ID (formerly Azure AD) | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Microsoft Entra ID（以前称为 Azure AD）| | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 122,
+      "en": "| Azure Active Directory B2C | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 活动目录 B2C | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 123,
+      "en": "| Microsoft Entra Domain Services | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|微软Entra域服务| | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 124,
+      "en": "| Microsoft Entra Permissions Management | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Microsoft Entra 权限管理 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 125,
+      "en": "| Microsoft Defender for IoT | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|面向物联网的 Microsoft Defender | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 126,
+      "en": "| Microsoft Defender for Cloud | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Microsoft Defender 云版 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 127,
+      "en": "| Azure Key Vault Managed HSM | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Key Vault 托管 HSM | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 128,
+      "en": "| Microsoft Copilot for Security | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|微软副驾驶安全| | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 129,
+      "en": "| Azure Monitor Health Models | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Monitor 运行状况模型 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 130,
+      "en": "| Defender External Attack Surface Management | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|防御者外部攻击面管理| | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 131,
+      "en": "| Azure Database Migration Service (classic) | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 数据库迁移服务（经典） | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 132,
+      "en": "| Azure Database Migration Service | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 数据库迁移服务 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 133,
+      "en": "| Azure Kubernetes Service on Azure Stack HCI | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Stack HCI 上的 Azure Kubernetes 服务 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 134,
+      "en": "| Azure Arc enabled servers | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|支持 Azure Arc 的服务器 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 135,
+      "en": "| Azure Arc enabled Kubernetes | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc 启用 Kubernetes | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 136,
+      "en": "| Azure Arc enabled data services | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc启用数据服务| | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 137,
+      "en": "| Azure Arc site manager | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc 站点管理器 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 138,
+      "en": "| Azure Arc enabled VMware vSphere | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc 启用 VMware vSphere | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 139,
+      "en": "| Azure Arc enabled System Center Virtual Machine Manager | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|启用 Azure Arc 的 System Center Virtual Machine Manager | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 140,
+      "en": "| Azure Arc resource bridge | | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc 资源桥 | | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 141,
+      "en": "| Products and services | *Non-Regional | Southeast Asia | Southeast Asia 3 | East Asia | Australia East | Australia Southeast | Australia Central | Australia Central 2 | Central India | West India | South India | Japan East | Japan West | Korea Central | Korea South | New Zealand North | Indonesia Central | Malaysia West | Taiwan North | India South Central |",
+      "zh": "|产品与服务 | *非区域|东南亚|东南亚3 |东亚 |澳大利亚东部 |澳大利亚东南部 |澳大利亚中部 |澳大利亚中部 2 |印度中部|西印度|南印度|日本东部|日本西部|韩国中央|韩国 |新西兰北部 |印度尼西亚中部 |马来西亚西 |台湾北|印度中南部|",
+      "para_uid": ""
+    },
+    {
+      "index": 142,
+      "en": "| Virtual Machine Scale Sets | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|虚拟机规模集| | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 143,
+      "en": "| Azure VMware Solution by CloudSimple | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| CloudSimple 的 Azure VMware 解决方案 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 144,
+      "en": "| Azure Center for SAP solutions | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure SAP 解决方案中心 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 145,
+      "en": "| Azure VM Image Builder | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure VM 映像生成器 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 146,
+      "en": "| Oracle AI Database@Azure | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Oracle AI 数据库@Azure | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 147,
+      "en": "| SQL Server on Azure Virtual Machines | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 虚拟机上的 SQL Server | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 148,
+      "en": "| Application Gateway for Containers | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|容器应用程序网关 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 149,
+      "en": "| Azure Network Function Manager | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 网络功能管理器 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 150,
+      "en": "| Azure DNS Private Zones | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure DNS 专用区域 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 151,
+      "en": "| Azure Orbital Ground Station | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 轨道地面站 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 152,
+      "en": "| Azure Private 5G Core | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 专用 5G 核心 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 153,
+      "en": "| Azure Virtual Network Manager | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 虚拟网络管理器 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 154,
+      "en": "| Web App for Containers | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|容器 Web 应用程序 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 155,
+      "en": "| Azure Kubernetes Service (AKS) | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Kubernetes 服务 (AKS) | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 156,
+      "en": "| Azure Red Hat OpenShift | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 红帽 OpenShift | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 157,
+      "en": "| Azure SQL Managed Instance | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure SQL 托管实例 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 158,
+      "en": "| Azure Managed Instance for Apache Cassandra | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Apache Cassandra 的 Azure 托管实例 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 159,
+      "en": "| Azure Database for MariaDB | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| MariaDB 的 Azure 数据库 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 160,
+      "en": "| Azure Database for MySQL | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 数据库 MySQL | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 161,
+      "en": "| Azure Database for MySQL flexible servers | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Database for MySQL 灵活服务器 | Azure Database for MySQL 灵活服务器| | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 162,
+      "en": "| Azure Database for PostgreSQL | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| PostgreSQL 的 Azure 数据库 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 163,
+      "en": "| Azure Database for PostgreSQL flexible servers | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Database for PostgreSQL 灵活服务器 | Azure Database for PostgreSQL 灵活服务器| | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 164,
+      "en": "| Azure Cache for Redis | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|用于 Redis 的 Azure 缓存 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 165,
+      "en": "| SQL Server Stretch Database | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| SQL Server 延伸数据库 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 166,
+      "en": "| Azure Data Lake Storage Gen1 | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 数据湖存储 Gen1 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 167,
+      "en": "| Azure AI Bot Service | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 机器人服务 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 168,
+      "en": "| Azure AI Anomaly Detector | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 异常检测器 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 169,
+      "en": "| Azure AI Custom Vision | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 自定义视觉 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 170,
+      "en": "| Azure AI Content Safety | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 内容安全 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 171,
+      "en": "| Azure AI Immersive Reader | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 沉浸式阅读器 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 172,
+      "en": "| Azure AI Metrics Advisor | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 指标顾问 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 173,
+      "en": "| Azure AI Video Indexer | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 视频索引器 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 174,
+      "en": "| Azure AI Document Intelligence | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure AI 文档智能 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 175,
+      "en": "| Machine Learning Studio (classic) | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|机器学习工作室（经典）| | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 176,
+      "en": "| Microsoft Planetary Computer Pro | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|微软行星电脑Pro | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 177,
+      "en": "| Device Update for IoT Hub | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| IoT 中心的设备更新 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 178,
+      "en": "| IoT Hub Device Provisioning Service | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| IoT 中心设备配置服务 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 179,
+      "en": "| Azure Time Series Insights | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 时间序列见解 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 180,
+      "en": "| Windows 10 IoT Core Services | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Windows 10 IoT 核心服务 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 181,
+      "en": "| Azure Data Manager for Energy | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 能源数据管理器 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 182,
+      "en": "| Azure Health Data Services | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 健康数据服务 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 183,
+      "en": "| Azure API for FHIR | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|用于 FHIR 的 Azure API | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 184,
+      "en": "| Microsoft Entra ID (formerly Azure AD) | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Microsoft Entra ID（以前称为 Azure AD）| | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 185,
+      "en": "| Azure Active Directory B2C | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 活动目录 B2C | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 186,
+      "en": "| Microsoft Entra Domain Services | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|微软Entra域服务| | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 187,
+      "en": "| Microsoft Entra Permissions Management | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Microsoft Entra 权限管理 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 188,
+      "en": "| Microsoft Defender for IoT | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|面向物联网的 Microsoft Defender | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 189,
+      "en": "| Microsoft Defender for Cloud | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Microsoft Defender 云版 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 190,
+      "en": "| Azure Key Vault Managed HSM | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Key Vault 托管 HSM | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 191,
+      "en": "| Microsoft Copilot for Security | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|微软副驾驶安全| | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 192,
+      "en": "| Azure Monitor Health Models | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Monitor 运行状况模型 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 193,
+      "en": "| Defender External Attack Surface Management | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|防御者外部攻击面管理| | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 194,
+      "en": "| Azure Database Migration Service (classic) | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 数据库迁移服务（经典） | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 195,
+      "en": "| Azure Database Migration Service | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure 数据库迁移服务 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 196,
+      "en": "| Azure Kubernetes Service on Azure Stack HCI | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Stack HCI 上的 Azure Kubernetes 服务 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 197,
+      "en": "| Azure Arc enabled servers | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|支持 Azure Arc 的服务器 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 198,
+      "en": "| Azure Arc enabled Kubernetes | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc 启用 Kubernetes | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 199,
+      "en": "| Azure Arc enabled data services | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc启用数据服务| | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 200,
+      "en": "| Azure Arc site manager | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc 站点管理器 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 201,
+      "en": "| Azure Arc enabled VMware vSphere | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc 启用 VMware vSphere | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 202,
+      "en": "| Azure Arc enabled System Center Virtual Machine Manager | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "|启用 Azure Arc 的 System Center Virtual Machine Manager | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 203,
+      "en": "| Azure Arc resource bridge | | | | | | | | | | | | | | | | | | | | |",
+      "zh": "| Azure Arc 资源桥 | | | | | | | | | | | | | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 204,
+      "en": "| Products and services | *Non-Regional | South Africa West | South Africa North | UAE Central | UAE North | ‡Qatar Central | Israel Central | Saudi Arabia East |",
+      "zh": "|产品与服务 | *非区域|南非西部 |南非北部 |阿联酋中央 |阿联酋北部| ‡卡塔尔中部 |以色列中央 |沙特阿拉伯东 |",
+      "para_uid": ""
+    },
+    {
+      "index": 205,
+      "en": "| Virtual Machine Scale Sets | | | | | | | | |",
+      "zh": "|虚拟机规模集| | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 206,
+      "en": "| Azure VMware Solution by CloudSimple | | | | | | | | |",
+      "zh": "| CloudSimple 的 Azure VMware 解决方案 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 207,
+      "en": "| Azure Center for SAP solutions | | | | | | | | |",
+      "zh": "| Azure SAP 解决方案中心 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 208,
+      "en": "| Azure VM Image Builder | | | | | | | | |",
+      "zh": "| Azure VM 映像生成器 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 209,
+      "en": "| Oracle AI Database@Azure | | | | | | | | |",
+      "zh": "| Oracle AI 数据库@Azure | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 210,
+      "en": "| SQL Server on Azure Virtual Machines | | | | | | | | |",
+      "zh": "| Azure 虚拟机上的 SQL Server | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 211,
+      "en": "| Application Gateway for Containers | | | | | | | | |",
+      "zh": "|容器应用程序网关 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 212,
+      "en": "| Azure Network Function Manager | | | | | | | | |",
+      "zh": "| Azure 网络功能管理器 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 213,
+      "en": "| Azure DNS Private Zones | | | | | | | | |",
+      "zh": "| Azure DNS 专用区域 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 214,
+      "en": "| Azure Orbital Ground Station | | | | | | | | |",
+      "zh": "| Azure 轨道地面站 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 215,
+      "en": "| Azure Private 5G Core | | | | | | | | |",
+      "zh": "| Azure 专用 5G 核心 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 216,
+      "en": "| Azure Virtual Network Manager | | | | | | | | |",
+      "zh": "| Azure 虚拟网络管理器 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 217,
+      "en": "| Web App for Containers | | | | | | | | |",
+      "zh": "|容器 Web 应用程序 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 218,
+      "en": "| Azure Kubernetes Service (AKS) | | | | | | | | |",
+      "zh": "| Azure Kubernetes 服务 (AKS) | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 219,
+      "en": "| Azure Red Hat OpenShift | | | | | | | | |",
+      "zh": "| Azure 红帽 OpenShift | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 220,
+      "en": "| Azure SQL Managed Instance | | | | | | | | |",
+      "zh": "| Azure SQL 托管实例 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 221,
+      "en": "| Azure Managed Instance for Apache Cassandra | | | | | | | | |",
+      "zh": "| Apache Cassandra 的 Azure 托管实例 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 222,
+      "en": "| Azure Database for MariaDB | | | | | | | | |",
+      "zh": "| MariaDB 的 Azure 数据库 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 223,
+      "en": "| Azure Database for MySQL | | | | | | | | |",
+      "zh": "| Azure 数据库 MySQL | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 224,
+      "en": "| Azure Database for MySQL flexible servers | | | | | | | | |",
+      "zh": "| Azure Database for MySQL 灵活服务器 | Azure Database for MySQL 灵活服务器| | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 225,
+      "en": "| Azure Database for PostgreSQL | | | | | | | | |",
+      "zh": "| PostgreSQL 的 Azure 数据库 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 226,
+      "en": "| Azure Database for PostgreSQL flexible servers | | | | | | | | |",
+      "zh": "| Azure Database for PostgreSQL 灵活服务器 | Azure Database for PostgreSQL 灵活服务器| | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 227,
+      "en": "| Azure Cache for Redis | | | | | | | | |",
+      "zh": "|用于 Redis 的 Azure 缓存 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 228,
+      "en": "| SQL Server Stretch Database | | | | | | | | |",
+      "zh": "| SQL Server 延伸数据库 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 229,
+      "en": "| Azure Data Lake Storage Gen1 | | | | | | | | |",
+      "zh": "| Azure 数据湖存储 Gen1 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 230,
+      "en": "| Azure AI Bot Service | | | | | | | | |",
+      "zh": "| Azure AI 机器人服务 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 231,
+      "en": "| Azure AI Anomaly Detector | | | | | | | | |",
+      "zh": "| Azure AI 异常检测器 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 232,
+      "en": "| Azure AI Custom Vision | | | | | | | | |",
+      "zh": "| Azure AI 自定义视觉 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 233,
+      "en": "| Azure AI Content Safety | | | | | | | | |",
+      "zh": "| Azure AI 内容安全 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 234,
+      "en": "| Azure AI Immersive Reader | | | | | | | | |",
+      "zh": "| Azure AI 沉浸式阅读器 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 235,
+      "en": "| Azure AI Metrics Advisor | | | | | | | | |",
+      "zh": "| Azure AI 指标顾问 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 236,
+      "en": "| Azure AI Video Indexer | | | | | | | | |",
+      "zh": "| Azure AI 视频索引器 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 237,
+      "en": "| Azure AI Document Intelligence | | | | | | | | |",
+      "zh": "| Azure AI 文档智能 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 238,
+      "en": "| Machine Learning Studio (classic) | | | | | | | | |",
+      "zh": "|机器学习工作室（经典）| | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 239,
+      "en": "| Microsoft Planetary Computer Pro | | | | | | | | |",
+      "zh": "|微软行星电脑Pro | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 240,
+      "en": "| Device Update for IoT Hub | | | | | | | | |",
+      "zh": "| IoT 中心的设备更新 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 241,
+      "en": "| IoT Hub Device Provisioning Service | | | | | | | | |",
+      "zh": "| IoT 中心设备配置服务 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 242,
+      "en": "| Azure Time Series Insights | | | | | | | | |",
+      "zh": "| Azure 时间序列见解 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 243,
+      "en": "| Windows 10 IoT Core Services | | | | | | | | |",
+      "zh": "| Windows 10 IoT 核心服务 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 244,
+      "en": "| Azure Data Manager for Energy | | | | | | | | |",
+      "zh": "| Azure 能源数据管理器 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 245,
+      "en": "| Azure Health Data Services | | | | | | | | |",
+      "zh": "| Azure 健康数据服务 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 246,
+      "en": "| Azure API for FHIR | | | | | | | | |",
+      "zh": "|用于 FHIR 的 Azure API | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 247,
+      "en": "| Microsoft Entra ID (formerly Azure AD) | | | | | | | | |",
+      "zh": "| Microsoft Entra ID（以前称为 Azure AD）| | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 248,
+      "en": "| Azure Active Directory B2C | | | | | | | | |",
+      "zh": "| Azure 活动目录 B2C | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 249,
+      "en": "| Microsoft Entra Domain Services | | | | | | | | |",
+      "zh": "|微软Entra域服务| | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 250,
+      "en": "| Microsoft Entra Permissions Management | | | | | | | | |",
+      "zh": "| Microsoft Entra 权限管理 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 251,
+      "en": "| Microsoft Defender for IoT | | | | | | | | |",
+      "zh": "|面向物联网的 Microsoft Defender | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 252,
+      "en": "| Microsoft Defender for Cloud | | | | | | | | |",
+      "zh": "| Microsoft Defender 云版 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 253,
+      "en": "| Azure Key Vault Managed HSM | | | | | | | | |",
+      "zh": "| Azure Key Vault 托管 HSM | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 254,
+      "en": "| Microsoft Copilot for Security | | | | | | | | |",
+      "zh": "|微软副驾驶安全| | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 255,
+      "en": "| Azure Monitor Health Models | | | | | | | | |",
+      "zh": "| Azure Monitor 运行状况模型 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 256,
+      "en": "| Defender External Attack Surface Management | | | | | | | | |",
+      "zh": "|防御者外部攻击面管理| | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 257,
+      "en": "| Azure Database Migration Service (classic) | | | | | | | | |",
+      "zh": "| Azure 数据库迁移服务（经典） | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 258,
+      "en": "| Azure Database Migration Service | | | | | | | | |",
+      "zh": "| Azure 数据库迁移服务 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 259,
+      "en": "| Azure Kubernetes Service on Azure Stack HCI | | | | | | | | |",
+      "zh": "| Azure Stack HCI 上的 Azure Kubernetes 服务 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 260,
+      "en": "| Azure Arc enabled servers | | | | | | | | |",
+      "zh": "|支持 Azure Arc 的服务器 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 261,
+      "en": "| Azure Arc enabled Kubernetes | | | | | | | | |",
+      "zh": "| Azure Arc 启用 Kubernetes | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 262,
+      "en": "| Azure Arc enabled data services | | | | | | | | |",
+      "zh": "| Azure Arc启用数据服务| | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 263,
+      "en": "| Azure Arc site manager | | | | | | | | |",
+      "zh": "| Azure Arc 站点管理器 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 264,
+      "en": "| Azure Arc enabled VMware vSphere | | | | | | | | |",
+      "zh": "| Azure Arc 启用 VMware vSphere | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 265,
+      "en": "| Azure Arc enabled System Center Virtual Machine Manager | | | | | | | | |",
+      "zh": "|启用 Azure Arc 的 System Center Virtual Machine Manager | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 266,
+      "en": "| Azure Arc resource bridge | | | | | | | | |",
+      "zh": "| Azure Arc 资源桥 | | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 267,
+      "en": "| Products and services | *Non-Regional | *US Gov Non-Regional | US Gov Virginia | US Gov Arizona | US Gov Texas | US DoD East | US DoD Central |",
+      "zh": "|产品与服务 | *非区域| *美国政府非区域|美国弗吉尼亚州政府 |美国州长亚利桑那州|美国德克萨斯州政府 |美国国防部东部 |美国国防部中央 |",
+      "para_uid": ""
+    },
+    {
+      "index": 268,
+      "en": "| Azure VMware Solution by CloudSimple | | | | | | | |",
+      "zh": "| CloudSimple 的 Azure VMware 解决方案 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 269,
+      "en": "| Azure Center for SAP solutions | | | | | | | |",
+      "zh": "| Azure SAP 解决方案中心 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 270,
+      "en": "| Azure VM Image Builder | | | | | | | |",
+      "zh": "| Azure VM 映像生成器 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 271,
+      "en": "| Oracle AI Database@Azure | | | | | | | |",
+      "zh": "| Oracle AI 数据库@Azure | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 272,
+      "en": "| Virtual Machine Scale Sets | | | | | | | |",
+      "zh": "|虚拟机规模集| | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 273,
+      "en": "| SQL Server on Azure Virtual Machines | | | | | | | |",
+      "zh": "| Azure 虚拟机上的 SQL Server | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 274,
+      "en": "| Application Gateway for Containers | | | | | | | |",
+      "zh": "|容器应用程序网关 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 275,
+      "en": "| Azure Network Function Manager | | | | | | | |",
+      "zh": "| Azure 网络功能管理器 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 276,
+      "en": "| Azure DNS Private Zones | | | | | | | |",
+      "zh": "| Azure DNS 专用区域 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 277,
+      "en": "| Azure Orbital Ground Station | | | | | | | |",
+      "zh": "| Azure 轨道地面站 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 278,
+      "en": "| Azure Private 5G Core | | | | | | | |",
+      "zh": "| Azure 专用 5G 核心 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 279,
+      "en": "| Azure Virtual Network Manager | | | | | | | |",
+      "zh": "| Azure 虚拟网络管理器 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 280,
+      "en": "| Web App for Containers | | | | | | | |",
+      "zh": "|容器 Web 应用程序 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 281,
+      "en": "| Azure Kubernetes Service (AKS) | | | | | | | |",
+      "zh": "| Azure Kubernetes 服务 (AKS) | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 282,
+      "en": "| Azure Red Hat OpenShift | | | | | | | |",
+      "zh": "| Azure 红帽 OpenShift | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 283,
+      "en": "| Azure SQL Managed Instance | | | | | | | |",
+      "zh": "| Azure SQL 托管实例 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 284,
+      "en": "| Azure Managed Instance for Apache Cassandra | | | | | | | |",
+      "zh": "| Apache Cassandra 的 Azure 托管实例 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 285,
+      "en": "| Azure Database for MariaDB | | | | | | | |",
+      "zh": "| MariaDB 的 Azure 数据库 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 286,
+      "en": "| Azure Database for MySQL | | | | | | | |",
+      "zh": "| Azure 数据库 MySQL | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 287,
+      "en": "| Azure Database for MySQL flexible servers | | | | | | | |",
+      "zh": "| Azure Database for MySQL 灵活服务器 | Azure Database for MySQL 灵活服务器| | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 288,
+      "en": "| Azure Database for PostgreSQL | | | | | | | |",
+      "zh": "| PostgreSQL 的 Azure 数据库 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 289,
+      "en": "| Azure Database for PostgreSQL flexible servers | | | | | | | |",
+      "zh": "| Azure Database for PostgreSQL 灵活服务器 | Azure Database for PostgreSQL 灵活服务器| | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 290,
+      "en": "| Azure Cache for Redis | | | | | | | |",
+      "zh": "|用于 Redis 的 Azure 缓存 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 291,
+      "en": "| SQL Server Stretch Database | | | | | | | |",
+      "zh": "| SQL Server 延伸数据库 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 292,
+      "en": "| Azure Data Lake Storage Gen1 | | | | | | | |",
+      "zh": "| Azure 数据湖存储 Gen1 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 293,
+      "en": "| Azure AI Bot Service | | | | | | | |",
+      "zh": "| Azure AI 机器人服务 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 294,
+      "en": "| Azure AI Anomaly Detector | | | | | | | |",
+      "zh": "| Azure AI 异常检测器 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 295,
+      "en": "| Azure AI Custom Vision | | | | | | | |",
+      "zh": "| Azure AI 自定义视觉 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 296,
+      "en": "| Azure AI Content Safety | | | | | | | |",
+      "zh": "| Azure AI 内容安全 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 297,
+      "en": "| Azure AI Immersive Reader | | | | | | | |",
+      "zh": "| Azure AI 沉浸式阅读器 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 298,
+      "en": "| Azure AI Metrics Advisor | | | | | | | |",
+      "zh": "| Azure AI 指标顾问 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 299,
+      "en": "| Azure AI Video Indexer | | | | | | | |",
+      "zh": "| Azure AI 视频索引器 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 300,
+      "en": "| Azure AI Document Intelligence | | | | | | | |",
+      "zh": "| Azure AI 文档智能 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 301,
+      "en": "| Machine Learning Studio (classic) | | | | | | | |",
+      "zh": "|机器学习工作室（经典）| | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 302,
+      "en": "| Microsoft Planetary Computer Pro | | | | | | | |",
+      "zh": "|微软行星电脑Pro | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 303,
+      "en": "| Device Update for IoT Hub | | | | | | | |",
+      "zh": "| IoT 中心的设备更新 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 304,
+      "en": "| IoT Hub Device Provisioning Service | | | | | | | |",
+      "zh": "| IoT 中心设备配置服务 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 305,
+      "en": "| Azure Time Series Insights | | | | | | | |",
+      "zh": "| Azure 时间序列见解 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 306,
+      "en": "| Windows 10 IoT Core Services | | | | | | | |",
+      "zh": "| Windows 10 IoT 核心服务 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 307,
+      "en": "| Azure Data Manager for Energy | | | | | | | |",
+      "zh": "| Azure 能源数据管理器 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 308,
+      "en": "| Azure Health Data Services | | | | | | | |",
+      "zh": "| Azure 健康数据服务 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 309,
+      "en": "| Azure API for FHIR | | | | | | | |",
+      "zh": "|用于 FHIR 的 Azure API | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 310,
+      "en": "| Microsoft Entra ID (formerly Azure AD) | | | | | | | |",
+      "zh": "| Microsoft Entra ID（以前称为 Azure AD）| | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 311,
+      "en": "| Azure Active Directory B2C | | | | | | | |",
+      "zh": "| Azure 活动目录 B2C | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 312,
+      "en": "| Microsoft Entra Domain Services | | | | | | | |",
+      "zh": "|微软Entra域服务| | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 313,
+      "en": "| Microsoft Entra Permissions Management | | | | | | | |",
+      "zh": "| Microsoft Entra 权限管理 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 314,
+      "en": "| Microsoft Defender for IoT | | | | | | | |",
+      "zh": "|面向物联网的 Microsoft Defender | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 315,
+      "en": "| Microsoft Defender for Cloud | | | | | | | |",
+      "zh": "| Microsoft Defender 云版 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 316,
+      "en": "| Azure Key Vault Managed HSM | | | | | | | |",
+      "zh": "| Azure Key Vault 托管 HSM | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 317,
+      "en": "| Microsoft Copilot for Security | | | | | | | |",
+      "zh": "|微软副驾驶安全| | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 318,
+      "en": "| Azure Monitor Health Models | | | | | | | |",
+      "zh": "| Azure Monitor 运行状况模型 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 319,
+      "en": "| Defender External Attack Surface Management | | | | | | | |",
+      "zh": "|防御者外部攻击面管理| | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 320,
+      "en": "| Azure Database Migration Service (classic) | | | | | | | |",
+      "zh": "| Azure 数据库迁移服务（经典） | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 321,
+      "en": "| Azure Database Migration Service | | | | | | | |",
+      "zh": "| Azure 数据库迁移服务 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 322,
+      "en": "| Azure Kubernetes Service on Azure Stack HCI | | | | | | | |",
+      "zh": "| Azure Stack HCI 上的 Azure Kubernetes 服务 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 323,
+      "en": "| Azure Arc enabled servers | | | | | | | |",
+      "zh": "|支持 Azure Arc 的服务器 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 324,
+      "en": "| Azure Arc enabled Kubernetes | | | | | | | |",
+      "zh": "| Azure Arc 启用 Kubernetes | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 325,
+      "en": "| Azure Arc enabled data services | | | | | | | |",
+      "zh": "| Azure Arc启用数据服务| | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 326,
+      "en": "| Azure Arc site manager | | | | | | | |",
+      "zh": "| Azure Arc 站点管理器 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 327,
+      "en": "| Azure Arc enabled VMware vSphere | | | | | | | |",
+      "zh": "| Azure Arc 启用 VMware vSphere | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 328,
+      "en": "| Azure Arc enabled System Center Virtual Machine Manager | | | | | | | |",
+      "zh": "|启用 Azure Arc 的 System Center Virtual Machine Manager | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 329,
+      "en": "| Azure Arc resource bridge | | | | | | | |",
+      "zh": "| Azure Arc 资源桥 | | | | | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 330,
+      "en": "| Products and services | *Non-Regional | *China Non-Regional | China East | China East 2 | China North | China North 2 | China North 3 |",
+      "zh": "|产品与服务 | *非区域| *中国非区域|华东|华东2 |中国北方|华北2 |华北3 |",
+      "para_uid": ""
+    },
+    {
+      "index": 331,
+      "en": "| Products and services | *Non-Regional | Jio India West | Jio India Central |",
+      "zh": "|产品与服务 | *非区域| Jio 印度西部 | Jio 印度中部 |",
+      "para_uid": ""
+    },
+    {
+      "index": 332,
+      "en": "| Virtual Machine Scale Sets | | | |",
+      "zh": "|虚拟机规模集| | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 333,
+      "en": "| Azure VMware Solution by CloudSimple | | | |",
+      "zh": "| CloudSimple 的 Azure VMware 解决方案 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 334,
+      "en": "| Azure Center for SAP solutions | | | |",
+      "zh": "| Azure SAP 解决方案中心 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 335,
+      "en": "| Azure VM Image Builder | | | |",
+      "zh": "| Azure VM 映像生成器 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 336,
+      "en": "| Oracle AI Database@Azure | | | |",
+      "zh": "| Oracle AI 数据库@Azure | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 337,
+      "en": "| SQL Server on Azure Virtual Machines | | | |",
+      "zh": "| Azure 虚拟机上的 SQL Server | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 338,
+      "en": "| Application Gateway for Containers | | | |",
+      "zh": "|容器应用程序网关 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 339,
+      "en": "| Azure Network Function Manager | | | |",
+      "zh": "| Azure 网络功能管理器 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 340,
+      "en": "| Azure DNS Private Zones | | | |",
+      "zh": "| Azure DNS 专用区域 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 341,
+      "en": "| Azure Orbital Ground Station | | | |",
+      "zh": "| Azure 轨道地面站 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 342,
+      "en": "| Azure Private 5G Core | | | |",
+      "zh": "| Azure 专用 5G 核心 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 343,
+      "en": "| Azure Virtual Network Manager | | | |",
+      "zh": "| Azure 虚拟网络管理器 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 344,
+      "en": "| Web App for Containers | | | |",
+      "zh": "|容器 Web 应用程序 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 345,
+      "en": "| Azure Kubernetes Service (AKS) | | | |",
+      "zh": "| Azure Kubernetes 服务 (AKS) | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 346,
+      "en": "| Azure Red Hat OpenShift | | | |",
+      "zh": "| Azure 红帽 OpenShift | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 347,
+      "en": "| Azure SQL Managed Instance | | | |",
+      "zh": "| Azure SQL 托管实例 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 348,
+      "en": "| Azure Managed Instance for Apache Cassandra | | | |",
+      "zh": "| Apache Cassandra 的 Azure 托管实例 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 349,
+      "en": "| Azure Database for MariaDB | | | |",
+      "zh": "| MariaDB 的 Azure 数据库 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 350,
+      "en": "| Azure Database for MySQL | | | |",
+      "zh": "| Azure 数据库 MySQL | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 351,
+      "en": "| Azure Database for MySQL flexible servers | | | |",
+      "zh": "| Azure Database for MySQL 灵活服务器 | Azure Database for MySQL 灵活服务器| | |",
+      "para_uid": ""
+    },
+    {
+      "index": 352,
+      "en": "| Azure Database for PostgreSQL | | | |",
+      "zh": "| PostgreSQL 的 Azure 数据库 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 353,
+      "en": "| Azure Database for PostgreSQL flexible servers | | | |",
+      "zh": "| Azure Database for PostgreSQL 灵活服务器 | Azure Database for PostgreSQL 灵活服务器| | |",
+      "para_uid": ""
+    },
+    {
+      "index": 354,
+      "en": "| Azure Cache for Redis | | | |",
+      "zh": "|用于 Redis 的 Azure 缓存 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 355,
+      "en": "| SQL Server Stretch Database | | | |",
+      "zh": "| SQL Server 延伸数据库 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 356,
+      "en": "| Azure Data Lake Storage Gen1 | | | |",
+      "zh": "| Azure 数据湖存储 Gen1 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 357,
+      "en": "| Azure AI Bot Service | | | |",
+      "zh": "| Azure AI 机器人服务 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 358,
+      "en": "| Azure AI Anomaly Detector | | | |",
+      "zh": "| Azure AI 异常检测器 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 359,
+      "en": "| Azure AI Custom Vision | | | |",
+      "zh": "| Azure AI 自定义视觉 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 360,
+      "en": "| Azure AI Content Safety | | | |",
+      "zh": "| Azure AI 内容安全 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 361,
+      "en": "| Azure AI Immersive Reader | | | |",
+      "zh": "| Azure AI 沉浸式阅读器 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 362,
+      "en": "| Azure AI Metrics Advisor | | | |",
+      "zh": "| Azure AI 指标顾问 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 363,
+      "en": "| Azure AI Video Indexer | | | |",
+      "zh": "| Azure AI 视频索引器 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 364,
+      "en": "| Azure AI Document Intelligence | | | |",
+      "zh": "| Azure AI 文档智能 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 365,
+      "en": "| Machine Learning Studio (classic) | | | |",
+      "zh": "|机器学习工作室（经典）| | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 366,
+      "en": "| Microsoft Planetary Computer Pro | | | |",
+      "zh": "|微软行星电脑Pro | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 367,
+      "en": "| Device Update for IoT Hub | | | |",
+      "zh": "| IoT 中心的设备更新 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 368,
+      "en": "| IoT Hub Device Provisioning Service | | | |",
+      "zh": "| IoT 中心设备配置服务 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 369,
+      "en": "| Azure Time Series Insights | | | |",
+      "zh": "| Azure 时间序列见解 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 370,
+      "en": "| Windows 10 IoT Core Services | | | |",
+      "zh": "| Windows 10 IoT 核心服务 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 371,
+      "en": "| Azure Data Manager for Energy | | | |",
+      "zh": "| Azure 能源数据管理器 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 372,
+      "en": "| Azure Health Data Services | | | |",
+      "zh": "| Azure 健康数据服务 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 373,
+      "en": "| Azure API for FHIR | | | |",
+      "zh": "|用于 FHIR 的 Azure API | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 374,
+      "en": "| Microsoft Entra ID (formerly Azure AD) | | | |",
+      "zh": "| Microsoft Entra ID（以前称为 Azure AD）| | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 375,
+      "en": "| Azure Active Directory B2C | | | |",
+      "zh": "| Azure 活动目录 B2C | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 376,
+      "en": "| Microsoft Entra Domain Services | | | |",
+      "zh": "|微软Entra域服务| | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 377,
+      "en": "| Microsoft Entra Permissions Management | | | |",
+      "zh": "| Microsoft Entra 权限管理 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 378,
+      "en": "| Microsoft Defender for IoT | | | |",
+      "zh": "|面向物联网的 Microsoft Defender | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 379,
+      "en": "| Microsoft Defender for Cloud | | | |",
+      "zh": "| Microsoft Defender 云版 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 380,
+      "en": "| Azure Key Vault Managed HSM | | | |",
+      "zh": "| Azure Key Vault 托管 HSM | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 381,
+      "en": "| Microsoft Copilot for Security | | | |",
+      "zh": "|微软副驾驶安全| | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 382,
+      "en": "| Azure Monitor Health Models | | | |",
+      "zh": "| Azure Monitor 运行状况模型 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 383,
+      "en": "| Defender External Attack Surface Management | | | |",
+      "zh": "|防御者外部攻击面管理| | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 384,
+      "en": "| Azure Database Migration Service (classic) | | | |",
+      "zh": "| Azure 数据库迁移服务（经典） | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 385,
+      "en": "| Azure Database Migration Service | | | |",
+      "zh": "| Azure 数据库迁移服务 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 386,
+      "en": "| Azure Kubernetes Service on Azure Stack HCI | | | |",
+      "zh": "| Azure Stack HCI 上的 Azure Kubernetes 服务 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 387,
+      "en": "| Azure Arc enabled servers | | | |",
+      "zh": "|支持 Azure Arc 的服务器 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 388,
+      "en": "| Azure Arc enabled Kubernetes | | | |",
+      "zh": "| Azure Arc 启用 Kubernetes | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 389,
+      "en": "| Azure Arc enabled data services | | | |",
+      "zh": "| Azure Arc启用数据服务| | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 390,
+      "en": "| Azure Arc site manager | | | |",
+      "zh": "| Azure Arc 站点管理器 | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 391,
+      "en": "| Azure Arc enabled VMware vSphere | | | |",
+      "zh": "| Azure Arc 启用 VMware vSphere | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 392,
+      "en": "| Azure Arc enabled System Center Virtual Machine Manager | | | |",
+      "zh": "|启用 Azure Arc 的 System Center Virtual Machine Manager | | | |",
+      "para_uid": ""
+    },
+    {
+      "index": 393,
+      "en": "| Azure Arc resource bridge | | | |",
+      "zh": "| Azure Arc 资源桥 | | | |",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "experiencing",
+      "surface": "experiencing",
+      "context_en": "Azure Storage experiencing issues across multiple regions",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "观察某些事件；经历某种感觉或过程；或执行某些可能改变一个人或有助于一个人的知识、观点或技能的行为。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v2",
+      "term": "approximately",
+      "surface": "approximately",
+      "context_en": "Starting at approximately 17:30 UTC on 13 December 2026, we identified an issue affecting a subset of Azure Storage infrastructure across multiple regions, resulting in some storage resources becoming unavailable and causing failures for customers accessing affected resources.",
+      "phonetic": "/əˈpɹɒk.sɪ.mət.li/",
+      "pos": "adv.",
+      "meaning_zh": "不精确，但在数量或金额上接近。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-4",
+        "CET-6"
+      ]
+    },
+    {
+      "id": "v3",
+      "term": "identified",
+      "surface": "identified",
+      "context_en": "Starting at approximately 17:30 UTC on 13 December 2026, we identified an issue affecting a subset of Azure Storage infrastructure across multiple regions, resulting in some storage resources becoming unavailable and causing failures for customers accessing affected resources.",
+      "phonetic": "/aɪˈdɛn.tɪ.faɪd/",
+      "pos": "verb",
+      "meaning_zh": "确定某人或某物的身份。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "infrastructure",
+      "surface": "infrastructure",
+      "context_en": "Starting at approximately 17:30 UTC on 13 December 2026, we identified an issue affecting a subset of Azure Storage infrastructure across multiple regions, resulting in some storage resources becoming unavailable and causing failures for customers accessing affected resources.",
+      "phonetic": "/ˈɪnfɹəˌstɹʌk(t)ʃɚ/",
+      "pos": "noun",
+      "meaning_zh": "（系统理论）特别是组织或系统的基础或基础。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "unavailable",
+      "surface": "unavailable",
+      "context_en": "Starting at approximately 17:30 UTC on 13 December 2026, we identified an issue affecting a subset of Azure Storage infrastructure across multiple regions, resulting in some storage resources becoming unavailable and causing failures for customers accessing affected resources.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "无用；无效。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "experience",
+      "surface": "experience",
+      "context_en": "Other Azure services that depend on the impacted storage infrastructure may also experience disruption.",
+      "phonetic": "/ɪkˈspɪə.ɹɪəns/",
+      "pos": "n.",
+      "meaning_zh": "任何事件（无论是目睹还是参与）对判断或感受产生的影响；与描述或幻想相比的个人和直接印象；个人认识；实际的享受或痛苦。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "disruption",
+      "surface": "disruption",
+      "context_en": "Other Azure services that depend on the impacted storage infrastructure may also experience disruption.",
+      "phonetic": "/dɪsˈɹʌpʃən/",
+      "pos": "n.",
+      "meaning_zh": "对某件事的正常流程或顺序的中断。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "understand",
+      "surface": "understand",
+      "context_en": "What we currently understand",
+      "phonetic": "/ˌɞndəɹˈstand/",
+      "pos": "verb",
+      "meaning_zh": "充分彻底地掌握一个概念，尤其是（词语、陈述、艺术等）意识到其含义和（人）意识到其意图。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "investigation",
+      "surface": "investigation",
+      "context_en": "Our investigation has identified failures involving a software component responsible for managing the underlying servers that support Azure Storage.",
+      "phonetic": "/ɪnˌvɛstəˈɡeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "调查行为；调查或跟进的过程；研究，尤其是耐心或彻底的询问或检查",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "responsible",
+      "surface": "responsible",
+      "context_en": "Our investigation has identified failures involving a software component responsible for managing the underlying servers that support Azure Storage.",
+      "phonetic": "/ɹɪˈspɒnsəbl̩/",
+      "pos": "adj.",
+      "meaning_zh": "（后接“for”）有义务照顾某事；对所实施的行为或其后果负责；负责；服从，特别是在法律或政治上。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "underlying",
+      "surface": "underlying",
+      "context_en": "Our investigation has identified failures involving a software component responsible for managing the underlying servers that support Azure Storage.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "躺在正下方的位置。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "unexpectedly",
+      "surface": "unexpectedly",
+      "context_en": "This component, known as the Host Agent (RDAgent), is unexpectedly terminating or failing to start, causing affected servers to enter an unhealthy state and become unavailable to serve storage requests.",
+      "phonetic": "/ʌnɪkˈspɛktɪdli/",
+      "pos": "adv.",
+      "meaning_zh": "以一种意想不到的方式。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 2,
+      "en": "Starting at approximately 17:30 UTC on 13 December 2026, we identified an issue affecting a subset of Azure Storage infrastructure across multiple regions, resulting in some storage resources becoming unavailable and causing failures for customers accessing affected resources.",
+      "structure": "并列/分句结构 · 共 38 词",
+      "zh": "从 2026 年 12 月 13 日世界标准时间 (UTC) 大约 17:30 开始，我们发现了一个影响跨多个区域的 Azure 存储基础架构子集的问题，导致某些存储资源变得不可用，并导致客户无法访问受影响的资源。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "This component, known as the Host Agent (RDAgent), is unexpectedly terminating or failing to start, causing affected servers to enter an unhealthy state and become unavailable to serve storage requests.",
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "该组件称为主机代理 (RDAgent)，意外终止或无法启动，导致受影响的服务器进入不健康状态并无法满足存储请求。"
+    },
+    {
+      "id": "s3",
+      "para_index": 6,
+      "en": "Based on the timing of the issue and the reduction in new server failures after deployment activity was paused, we believe the failures may be associated with a recent software or configuration change.",
+      "structure": "并列/分句结构 · 共 33 词",
+      "zh": "根据问题发生的时间以及部署活动暂停后新服务器故障的减少，我们认为故障可能与最近的软件或配置更改有关。"
+    },
+    {
+      "id": "s4",
+      "para_index": 7,
+      "en": "The recovery process is designed to run in parallel across impacted storage clusters, allowing us to accelerate restoration beyond the manual recovery efforts already underway.",
+      "structure": "并列/分句结构 · 共 25 词",
+      "zh": "恢复过程旨在跨受影响的存储集群并行运行，使我们能够在已经进行的手动恢复工作之外加快恢复速度。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
