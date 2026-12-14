@@ -25,6 +25,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
 
 # 让中文日志在 Windows PowerShell 5.1 控制台正确显示（失败时忽略）
 try { [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false) } catch { }
