@@ -81,12 +81,44 @@
     var paras = form.querySelector('[data-field="max_audio_paras"]');
     if (paras) payload.max_audio_paras = Math.max(0, Math.min(300, Number(paras.value) || 0));
 
-    ['skip_crawl', 'force', 'fulltext'].forEach(function (name) {
+    ['skip_crawl', 'force', 'fulltext', 'pdf_notes'].forEach(function (name) {
       var box = form.querySelector('[data-field="' + name + '"]');
       if (box) payload[name] = !!box.checked;
     });
+
+    // v3.2 · 品牌覆盖 / 封面标题 / 自定义封面 / 超 18 图策略
+    ['cover_title_zh', 'brand_name', 'brand_subtitle', 'footer_note', 'custom_cover_path'].forEach(function (name) {
+      var input = form.querySelector('[data-field="' + name + '"]');
+      if (input) payload[name] = String(input.value || '').trim();
+    });
+    var overflow = form.querySelector('[data-field="overflow_mode"]');
+    if (overflow) payload.overflow_mode = String(overflow.value || '');
     return payload;
   }
+
+  /* v3.2 · 自定义封面上传（写入用户数据目录，返回受白名单保护的路径） */
+  function wireCoverUpload() {
+    var input = form && form.querySelector('[data-role="cover-file"]');
+    var hidden = form && form.querySelector('[data-field="custom_cover_path"]');
+    var hint = form && form.querySelector('[data-role="cover-hint"]');
+    if (!input || !hidden) return;
+    input.addEventListener('change', async function () {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      if (hint) hint.textContent = '正在上传封面…';
+      try {
+        var body = new FormData();
+        body.append('file', file);
+        var res = await A.api('/api/creator/cover-upload', { method: 'POST', body: body, rawBody: true });
+        hidden.value = res.data.path || '';
+        if (hint) hint.textContent = '✓ 已上传：' + (res.data.name || '自定义封面');
+      } catch (e) {
+        hidden.value = '';
+        if (hint) hint.textContent = '上传失败：' + (e.message || '未知错误');
+      }
+    });
+  }
+  wireCoverUpload();
 
   /* ----------------------------------------------------------------
      原生打开目录 / 复制
@@ -195,7 +227,10 @@
         '<button class="btn btn--sm" type="button" data-pack-action="copy-ximalaya">📋 复制节目单</button>' +
         '<button class="btn btn--sm btn--ghost" type="button" data-pack-action="open-audio">📂 打开音频目录</button>';
     } else {
-      actions = '<button class="btn btn--sm" type="button" data-pack-action="copy-wechat">📋 复制双语长文</button>';
+      actions =
+        '<button class="btn btn--sm" type="button" data-pack-action="copy-wechat">📋 复制双语长文</button>' +
+        '<button class="btn btn--sm btn--ghost" type="button" data-pack-action="copy-wechat-rich" ' +
+        'title="100% 内联样式，粘贴到公众号编辑器不丢格式">✨ 一键复制公众号富文本排版</button>';
     }
 
     return (
@@ -227,6 +262,11 @@
         '<button class="btn btn--sm btn--ghost" type="button" data-pack-action="pdf" data-kind="en_only" ' +
         'title="A4 纯英文全文，适合通读与打印">📄 打开纯英文阅读 PDF（无翻译）</button>';
     }
+    if (pack.has_notes_pdf) {
+      html +=
+        '<button class="btn btn--sm btn--ghost" type="button" data-pack-action="pdf" data-kind="notes" ' +
+        'title="A4 左英文右横线批注，iPad / 打印友好">✎ 打开分栏笔记版 PDF</button>';
+    }
     return html;
   }
 
@@ -236,7 +276,7 @@
    * - 浏览器：走 /api/creator/packs/<pack>/file?kind=... 预览（下载参数供手动另存）。
    */
   async function openPackPdf(pack, kind) {
-    var rel = kind === 'en_only' ? pack.pdf_en_only : pack.pdf_bilingual;
+    var rel = kind === 'en_only' ? pack.pdf_en_only : (kind === 'notes' ? pack.pdf_notes : pack.pdf_bilingual);
     if (!rel) {
       A.toast('该素材包未生成对应 PDF', 'error');
       return;
@@ -849,6 +889,39 @@
     }
   }
 
+  /* v3.2 · 公众号富文本：优先写 text/html + text/plain 双格式，兼容回退到选区复制 */
+  async function copyWechatRich(pack) {
+    try {
+      var res = await api('/api/creator/packs/' + encodeURIComponent(pack.pack_name) + '/wechat-html');
+      var rich = res.data.html || '';
+      var probe = document.createElement('div'); probe.innerHTML = rich;
+      var plain = (probe.textContent || '').replace(/\n{3,}/g, '\n\n').trim();
+      var done = false;
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write && window.Blob) {
+        try {
+          var item = new ClipboardItem({
+            'text/html': new Blob([rich], { type: 'text/html' }),
+            'text/plain': new Blob([plain], { type: 'text/plain' })
+          });
+          await navigator.clipboard.write([item]);
+          done = true;
+        } catch (e) { done = false; }
+      }
+      if (!done) {
+        var holder = document.createElement('div');
+        holder.contentEditable = 'true';
+        holder.style.cssText = 'position:fixed;left:-9999px;top:0;';
+        holder.innerHTML = rich;
+        document.body.appendChild(holder);
+        var range = document.createRange(); range.selectNodeContents(holder);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        try { done = document.execCommand('copy'); } catch (e) { done = false; }
+        sel.removeAllRanges(); holder.remove();
+      }
+      A.toast(done ? '公众号富文本已复制，直接粘贴到微信编辑器即可' : '复制失败，请手动复制', done ? 'ok' : 'error');
+    } catch (e) { A.toast(e.message || '生成富文本失败', 'error'); }
+  }
+
   grid.addEventListener('click', function (event) {
     var btn = event.target.closest('[data-pack-action]');
     if (!btn) return;
@@ -878,6 +951,10 @@
     }
     if (action === 'copy-wechat') {
       copySnippet(pack, 'wechat');
+      return;
+    }
+    if (action === 'copy-wechat-rich') {
+      copyWechatRich(pack);
       return;
     }
     if (action === 'open-audio') {

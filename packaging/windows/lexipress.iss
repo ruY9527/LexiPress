@@ -1,8 +1,8 @@
 ; ===========================================================================
-;  LexiPress v3.1 · Inno Setup 6 安装向导脚本
+;  LexiPress v3.2 · Inno Setup 6 安装向导脚本
 ;
 ;  构建命令（由 build_windows.ps1 自动调用）：
-;      ISCC.exe /DMyAppVersion=3.1.0 packaging\windows\lexipress.iss
+;      ISCC.exe /DMyAppVersion=3.2.0 packaging\windows\lexipress.iss
 ;
 ;  设计红线（plan/26 第 5.2 节）：
 ;   1. PrivilegesRequired=lowest —— 默认装到 %LOCALAPPDATA%\Programs\LexiPress，
@@ -13,7 +13,7 @@
 ; ===========================================================================
 
 #ifndef MyAppVersion
-  #define MyAppVersion "3.1.0"
+  #define MyAppVersion "3.2.0"
 #endif
 
 #define MyAppName "LexiPress"

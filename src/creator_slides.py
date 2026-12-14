@@ -18,11 +18,12 @@ import html
 import http.server
 import json
 import re
+import shutil
 import socketserver
 import threading
 import zipfile
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable, Sequence
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
@@ -42,6 +43,29 @@ CREATOR_THEMES: tuple[str, ...] = (
     "vocab-notes",
 )
 DEFAULT_CREATOR_THEME = "apple-minimal"
+
+#: v3.2 · 小红书单篇 18 图上限；超过 34 张时改用 16 张/篇继续顺延 part3…
+XHS_MAX_CARDS_PER_PART = 18
+XHS_MAX_CARDS_TOTAL = 34
+XHS_COMPACT_MIN_FONT_PX = 19
+
+DEFAULT_BRAND: dict[str, str] = {
+    "brand_name": "LexiPress",
+    "brand_subtitle": "每日外刊双语精读",
+    "footer_note": "仅供个人学习交流",
+    "overflow_mode": "auto",
+}
+
+
+def resolve_brand(overrides: dict[str, Any] | None = None) -> dict[str, str]:
+    """合并默认品牌落款与本次覆盖参数（空值回落默认值）。"""
+
+    brand = dict(DEFAULT_BRAND)
+    for key in brand:
+        value = str((overrides or {}).get(key, "") or "").strip()
+        if value:
+            brand[key] = value
+    return brand
 
 THEME_LABELS: dict[str, str] = {
     "apple-minimal": "苹果极简",
@@ -317,6 +341,9 @@ def build_editorial_deck(
     takeaways: list[str] | None = None,
     max_cards: int = 0,
     fulltext: bool = True,
+    brand: dict[str, str] | None = None,
+    cover_badge: str = "",
+    overflow_mode: str = "auto",
 ) -> dict[str, Any]:
     """将 study_data 装配成严格“一页一主题”的运营幻灯片数据模型。"""
 
@@ -466,6 +493,9 @@ def build_editorial_deck(
     return {
         "title_en": title_en,
         "cover_title_zh": headline_zh,
+        "brand": resolve_brand(brand),
+        "cover_badge": str(cover_badge or "").strip(),
+        "overflow_mode": str(overflow_mode or "auto").strip(),
         "source": source,
         "published_at": published_at,
         "difficulty": difficulty,
@@ -485,6 +515,7 @@ def render_editorial_deck_html(
     ratio: str = "xhs",
     theme: str = DEFAULT_CREATOR_THEME,
     include_square_cover: bool = True,
+    brand: dict[str, str] | None = None,
 ) -> str:
     """将 deck 数据渲染为完整独立 HTML（内联 CSS，无外部依赖）。"""
     chosen_theme = theme if theme in CREATOR_THEMES else DEFAULT_CREATOR_THEME
@@ -504,22 +535,30 @@ def render_editorial_deck_html(
         height=height,
         inline_css=css_text,
         include_square_cover=include_square_cover,
+        brand=brand or deck.get("brand") or resolve_brand(),
     )
 
 
-def _start_deck_server(dist_dir: Path, base_url: str, html_bytes: bytes) -> tuple[socketserver.TCPServer, int]:
+def _start_deck_server(
+    dist_dir: Path,
+    base_url: str,
+    html_bytes: bytes,
+    extra_routes: dict[str, bytes] | None = None,
+) -> tuple[socketserver.TCPServer, int]:
     """临时本地回环服务：挂载 dist/（供同源本地封面图）并直接响应 /__creator_deck__.html。"""
     prefix = (base_url or "").rstrip("/")
+    routes = {"/__creator_deck__.html": html_bytes, **(extra_routes or {})}
 
     class _DeckHandler(http.server.SimpleHTTPRequestHandler):
         def do_GET(self) -> None:  # noqa: N802
             clean = self.path.split("?", 1)[0].split("#", 1)[0]
-            if clean == "/__creator_deck__.html":
+            if clean in routes:
+                body = routes[clean]
                 self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(html_bytes)))
+                self.send_header("Content-Type", "image/png" if clean.endswith(".png") else "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(body)))
                 self.end_headers()
-                self.wfile.write(html_bytes)
+                self.wfile.write(body)
                 return
             super().do_GET()
 
@@ -554,6 +593,9 @@ async def render_editorial_slides(
     cover_dir: Path,
     ratio: str = "xhs",
     theme: str = DEFAULT_CREATOR_THEME,
+    brand: dict[str, str] | None = None,
+    custom_cover_path: str = "",
+    overflow_mode: str = "auto",
 ) -> dict[str, Any]:
     """使用 Playwright 无头 Chromium 逐张精准截图导出 1080px 杂志级运营 PNG、1:1 封面与 ZIP。"""
     # 惰性导入：优先复用系统 Edge/Chrome；精简版安装包内无 Playwright 时给出中文提示
@@ -570,10 +612,24 @@ async def render_editorial_slides(
             old.unlink()
 
     chosen_theme = theme if theme in CREATOR_THEMES else DEFAULT_CREATOR_THEME
-    html_text = render_editorial_deck_html(deck, ratio=ratio, theme=chosen_theme, include_square_cover=True)
+    chosen_brand = resolve_brand(brand or deck.get("brand"))
+    effective_deck = dict(deck)
+    effective_deck["brand"] = chosen_brand
+    effective_deck["overflow_mode"] = overflow_mode
+    extra_routes: dict[str, bytes] = {}
+    cover_path = Path(custom_cover_path) if custom_cover_path else None
+    if cover_path is not None and cover_path.is_file():
+        try:
+            extra_routes["/__custom_cover__.png"] = cover_path.read_bytes()
+            effective_deck["cover_src"] = "/__custom_cover__.png"
+        except OSError:
+            extra_routes = {}
+    html_text = render_editorial_deck_html(
+        effective_deck, ratio=ratio, theme=chosen_theme, include_square_cover=True, brand=chosen_brand
+    )
     html_bytes = html_text.encode("utf-8")
 
-    server, port = _start_deck_server(dist_dir, base_url, html_bytes)
+    server, port = _start_deck_server(dist_dir, base_url, html_bytes, extra_routes)
     deck_url = f"http://127.0.0.1:{port}/__creator_deck__.html"
 
     card_files: list[str] = []
@@ -725,6 +781,7 @@ async def render_editorial_slides(
                     }
 
                     // 最终防裁切兜底：若有极个别卡片略微超出，微调字号保证 0 像素裁切
+                    const minFont = (deckMeta.overflow_mode === 'compact') ? 19 : 15;
                     document.querySelectorAll('section.slide[data-slide-index]').forEach(slide => {
                         const sheet = slide.querySelector('.reading-sheet') || slide.querySelector('.slide-body');
                         if (!sheet) return;
@@ -733,7 +790,7 @@ async def render_editorial_slides(
                             tries++;
                             sheet.querySelectorAll('.reading-para__en, .reading-para__zh, .quote-en, .quote-zh, .overview-summary, .takeaway-text').forEach(el => {
                                 const cur = parseFloat(getComputedStyle(el).fontSize);
-                                if (cur > 15) el.style.fontSize = (cur * 0.93).toFixed(1) + 'px';
+                                if (cur > minFont) el.style.fontSize = Math.max(minFont, cur * 0.93).toFixed(1) + 'px';
                             });
                         }
                     });
@@ -788,6 +845,7 @@ def build_article_pdf_data(
     cover_title_zh: str = "",
     summary_zh: str = "",
     takeaways: list[str] | None = None,
+    brand: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """构建完整文章双语精读手册 PDF 数据模型（含全部净化段落、高价值词表与长难句）。"""
     meta = study_data.get("metadata") or {}
@@ -858,6 +916,7 @@ def build_article_pdf_data(
     return {
         "title_en": title_en,
         "cover_title_zh": headline_zh,
+        "brand": resolve_brand(brand),
         "source": source,
         "published_at": published_at,
         "original_url": original_url,
@@ -874,8 +933,17 @@ def build_article_pdf_data(
     }
 
 
-def render_article_pdf_html(pdf_data: dict[str, Any], *, bilingual: bool = True) -> str:
-    """将 PDF 数据渲染为适合打印/导出 A4 PDF 的独立 HTML（支持双语版与纯英文无翻译版）。"""
+def render_article_pdf_html(
+    pdf_data: dict[str, Any],
+    *,
+    bilingual: bool = True,
+    variant: str = "bilingual",
+    brand: dict[str, str] | None = None,
+) -> str:
+    """将 PDF 数据渲染为适合打印/导出 A4 PDF 的独立 HTML。
+
+    ``variant`` 支持 ``bilingual`` / ``en_only`` / ``notes``（iPad/打印分栏笔记版）。
+    """
     css_text = (CREATOR_TEMPLATES_DIR / "article_pdf.css").read_text(encoding="utf-8")
     env = Environment(
         loader=FileSystemLoader(str(CREATOR_TEMPLATES_DIR)),
@@ -884,11 +952,23 @@ def render_article_pdf_html(pdf_data: dict[str, Any], *, bilingual: bool = True)
         lstrip_blocks=True,
     )
     tpl = env.get_template("article_pdf.html")
-    return tpl.render(pdf=pdf_data, inline_css=css_text, bilingual=bilingual)
+    return tpl.render(
+        pdf=pdf_data,
+        inline_css=css_text,
+        bilingual=bilingual,
+        variant=variant,
+        brand=brand or pdf_data.get("brand") or resolve_brand(),
+    )
 
 
-def _pdf_footer_template(*, bilingual: bool) -> str:
-    label = "LexiPress · 外刊双语精读手册" if bilingual else "LexiPress · English Reading Edition"
+def _pdf_footer_template(*, bilingual: bool, brand: dict[str, str] | None = None) -> str:
+    chosen_brand = resolve_brand(brand)
+    brand_name = chosen_brand["brand_name"]
+    label = (
+        f"{brand_name} · 外刊双语精读手册"
+        if bilingual
+        else f"{brand_name} · English Reading Edition"
+    )
     page_tpl = (
         '第 <span class="pageNumber"></span> / <span class="totalPages"></span> 页'
         if bilingual
@@ -904,7 +984,14 @@ def _pdf_footer_template(*, bilingual: bool) -> str:
     )
 
 
-async def _print_pdf_page(page: Any, doc_url: str, target_pdf: Path, *, bilingual: bool) -> int:
+async def _print_pdf_page(
+    page: Any,
+    doc_url: str,
+    target_pdf: Path,
+    *,
+    bilingual: bool,
+    brand: dict[str, str] | None = None,
+) -> int:
     await page.goto(doc_url, wait_until="load", timeout=30000)
     await page.evaluate(
         """async () => {
@@ -924,7 +1011,7 @@ async def _print_pdf_page(page: Any, doc_url: str, target_pdf: Path, *, bilingua
         prefer_css_page_size=True,
         display_header_footer=True,
         header_template="<div></div>",
-        footer_template=_pdf_footer_template(bilingual=bilingual),
+        footer_template=_pdf_footer_template(bilingual=bilingual, brand=brand),
         margin={"top": "16mm", "right": "16mm", "bottom": "18mm", "left": "16mm"},
     )
     return target_pdf.stat().st_size if target_pdf.exists() else 0
@@ -937,6 +1024,7 @@ async def render_article_pdf(
     base_url: str,
     target_pdf: Path,
     bilingual: bool = True,
+    brand: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """使用无头 Chromium 的 page.pdf() 导出单份 A4 可选字精读 PDF（零额外依赖）。"""
     # 惰性导入：优先复用系统 Edge/Chrome；精简版安装包内无 Playwright 时给出中文提示
@@ -945,7 +1033,7 @@ async def render_article_pdf(
     async_playwright = load_async_playwright()
 
     target_pdf.parent.mkdir(parents=True, exist_ok=True)
-    html_bytes = render_article_pdf_html(pdf_data, bilingual=bilingual).encode("utf-8")
+    html_bytes = render_article_pdf_html(pdf_data, bilingual=bilingual, brand=brand).encode("utf-8")
     server, port = _start_deck_server(dist_dir, base_url, html_bytes)
     doc_url = f"http://127.0.0.1:{port}/__creator_deck__.html"
 
@@ -954,7 +1042,7 @@ async def render_article_pdf(
             browser = await launch_headless_browser(p)
             context = await browser.new_context(viewport={"width": 960, "height": 1280})
             page = await context.new_page()
-            size = await _print_pdf_page(page, doc_url, target_pdf, bilingual=bilingual)
+            size = await _print_pdf_page(page, doc_url, target_pdf, bilingual=bilingual, brand=brand)
             await browser.close()
     finally:
         server.shutdown()
@@ -975,24 +1063,46 @@ async def render_article_pdf_pair(
     base_url: str,
     pdf_dir: Path,
     slug: str,
+    pdf_variants: Sequence[str] = ("bilingual", "en_only"),
+    brand: dict[str, str] | None = None,
 ) -> dict[str, Any]:
-    """单次无头 Chromium 会话连续导出两份 A4 PDF：带翻译双语精读版 + 纯英文无翻译阅读版。"""
+    """单次无头 Chromium 会话连续导出 2~3 份 A4 PDF。
+
+    默认 ``bilingual`` + ``en_only``（与 v3.1 完全一致）；追加 ``notes`` 时同会话
+    多出一份 A4 双栏批注笔记版 ``*_notes.pdf``（iPad / 打印友好）。
+    """
     # 惰性导入：优先复用系统 Edge/Chrome；精简版安装包内无 Playwright 时给出中文提示
     from .browser_runtime import launch_headless_browser, load_async_playwright
 
     async_playwright = load_async_playwright()
+    chosen_brand = resolve_brand(brand or pdf_data.get("brand"))
+
+    variants: list[str] = []
+    for item in pdf_variants or ("bilingual", "en_only"):
+        key = str(item or "").strip().lower()
+        if key in ("bilingual", "en_only", "notes") and key not in variants:
+            variants.append(key)
+    if not variants:
+        variants = ["bilingual", "en_only"]
 
     pdf_dir.mkdir(parents=True, exist_ok=True)
     for old_pdf in pdf_dir.glob("*.pdf"):
         if old_pdf.exists():
             old_pdf.unlink()
 
-    bi_pdf = pdf_dir / f"{slug}_bilingual.pdf"
-    en_pdf = pdf_dir / f"{slug}_en_only.pdf"
-    routes = {
-        "/__pdf_bilingual__.html": render_article_pdf_html(pdf_data, bilingual=True).encode("utf-8"),
-        "/__pdf_en_only__.html": render_article_pdf_html(pdf_data, bilingual=False).encode("utf-8"),
+    targets: dict[str, Path] = {
+        "bilingual": pdf_dir / f"{slug}_bilingual.pdf",
+        "en_only": pdf_dir / f"{slug}_en_only.pdf",
+        "notes": pdf_dir / f"{slug}_notes.pdf",
     }
+    routes: dict[str, bytes] = {}
+    for key in variants:
+        routes[f"/__pdf_{key}__.html"] = render_article_pdf_html(
+            pdf_data,
+            bilingual=key != "en_only",
+            variant=key,
+            brand=chosen_brand,
+        ).encode("utf-8")
 
     prefix = (base_url or "").rstrip("/")
 
@@ -1029,30 +1139,279 @@ async def render_article_pdf_pair(
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
 
+    sizes: dict[str, int] = {}
     try:
         async with async_playwright() as p:
             browser = await launch_headless_browser(p)
             context = await browser.new_context(viewport={"width": 960, "height": 1280})
             page = await context.new_page()
-            bi_bytes = await _print_pdf_page(
-                page, f"http://127.0.0.1:{port}/__pdf_bilingual__.html", bi_pdf, bilingual=True
-            )
-            en_bytes = await _print_pdf_page(
-                page, f"http://127.0.0.1:{port}/__pdf_en_only__.html", en_pdf, bilingual=False
-            )
+            for key in variants:
+                sizes[key] = await _print_pdf_page(
+                    page,
+                    f"http://127.0.0.1:{port}/__pdf_{key}__.html",
+                    targets[key],
+                    bilingual=key != "en_only",
+                    brand=chosen_brand,
+                )
             await browser.close()
     finally:
         server.shutdown()
         server.server_close()
 
-    return {
-        "bilingual_pdf": str(bi_pdf),
-        "en_only_pdf": str(en_pdf),
-        "bilingual_bytes": bi_bytes,
-        "en_only_bytes": en_bytes,
-        "files": [str(bi_pdf), str(en_pdf)],
-        "pdf_path": str(bi_pdf),
-        "bytes_total": bi_bytes + en_bytes,
+    result: dict[str, Any] = {
+        "bilingual_pdf": str(targets["bilingual"]) if "bilingual" in variants else "",
+        "en_only_pdf": str(targets["en_only"]) if "en_only" in variants else "",
+        "notes_pdf": str(targets["notes"]) if "notes" in variants else "",
+        "bilingual_bytes": sizes.get("bilingual", 0),
+        "en_only_bytes": sizes.get("en_only", 0),
+        "notes_bytes": sizes.get("notes", 0),
+        "files": [str(targets[key]) for key in variants],
+        "pdf_path": str(targets[variants[0]]),
+        "bytes_total": sum(sizes.values()),
         "paragraph_count": len(pdf_data.get("paragraphs") or []),
         "vocab_count": len(pdf_data.get("vocab") or []),
     }
+    return result
+
+
+# ---------------------------------------------------------------------------
+# v3.2 · 小红书超 18 图智能拆分（上/下篇独立封面 + ZIP + 标题）
+# ---------------------------------------------------------------------------
+
+
+def part_label(index: int) -> str:
+    """第 1/2/3 篇的中文角标。"""
+
+    return {1: "上篇", 2: "下篇"}.get(index, f"第 {index} 篇")
+
+
+def part_title_candidates(base_title: str, index: int, limit: int = 20) -> list[str]:
+    """为拆篇生成 ≤20 字的上/下篇标题备选。"""
+
+    core = (base_title or "外刊精读").strip()
+    label = part_label(index)
+    variants = [
+        f"{label}｜{core}",
+        f"{core}（{label}）",
+        f"{label}精读｜{core}",
+    ]
+    out: list[str] = []
+    for item in variants:
+        if len(item) > limit:
+            item = item[: limit - 1].rstrip("｜ ·") + "…"
+        if len(item) <= limit and item not in out:
+            out.append(item)
+    return out or [f"{label}｜外刊精读"]
+
+
+async def render_part_badge_png(
+    label: str,
+    *,
+    title_zh: str,
+    brand: dict[str, str] | None = None,
+    dest: Path | None = None,
+    note: str = "",
+) -> str:
+    """用无头 Chromium 渲染拆篇封面/过渡页 PNG；失败返回空串。"""
+
+    chosen_brand = resolve_brand(brand)
+    if dest is None:
+        return ""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    safe_title = html.escape(str(title_zh or ""))
+    safe_label = html.escape(label)
+    safe_note = html.escape(str(note or chosen_brand["brand_subtitle"]))
+    safe_brand = html.escape(chosen_brand["brand_name"])
+    safe_footer = html.escape(chosen_brand["footer_note"])
+    page_html = f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+*{{box-sizing:border-box}}html,body{{margin:0;padding:0;width:1080px;height:1440px;overflow:hidden}}
+body{{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+background:linear-gradient(150deg,#f7f7f5 0%,#eef0f4 58%,#e4e8ef 100%);color:#1d1d1f;
+display:flex;flex-direction:column;justify-content:space-between;padding:86px 72px}}
+.top{{display:flex;align-items:center;justify-content:space-between;font-size:26px;color:#6e6e73}}
+.badge{{background:#1d1d1f;color:#fff;padding:14px 34px;border-radius:999px;font-size:30px;font-weight:700}}
+h1{{font-size:80px;line-height:1.22;margin:0 0 28px;letter-spacing:-1px}}
+.note{{font-size:34px;color:#6e6e73;line-height:1.6}}
+.foot{{display:flex;justify-content:space-between;font-size:24px;color:#86868b}}
+</style></head><body>
+<div class="top"><span>{safe_brand} · {safe_note}</span><span class="badge">{safe_label}</span></div>
+<div><h1>{safe_title}</h1><div class="note">{safe_note}</div></div>
+<div class="foot"><span>{safe_brand}</span><span>{safe_footer}</span></div>
+</body></html>"""
+    try:
+        from .browser_runtime import launch_headless_browser, load_async_playwright
+
+        async_playwright = load_async_playwright()
+        async with async_playwright() as p:
+            browser = await launch_headless_browser(p)
+            context = await browser.new_context(viewport={"width": 1080, "height": 1440})
+            page = await context.new_page()
+            await page.set_content(page_html, wait_until="load", timeout=15000)
+            await page.screenshot(path=str(dest), type="png")
+            await browser.close()
+        return str(dest)
+    except Exception:  # noqa: BLE001 - 无 Chromium 时静默回退到复制原封面
+        return ""
+
+
+def _await_maybe(value: Any) -> str:
+    """同步消费可选的 awaitable（渲染器既可为同步也可为异步）。"""
+
+    if not inspect.isawaitable(value):
+        return str(value or "")
+    try:
+        import asyncio
+
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return str(asyncio.run(value))  # type: ignore[arg-type]
+    # 已在事件循环内时不阻塞；调用方应传入同步包装器。
+    return ""
+
+
+def split_overflow_cards(
+    card_result: dict[str, Any],
+    cards_dir: Path,
+    *,
+    overflow_mode: str = "auto",
+    deck: dict[str, Any] | None = None,
+    brand: dict[str, str] | None = None,
+    badge_renderer: Callable[..., Any] | None = None,
+) -> list[dict[str, Any]]:
+    """按小红书 18 图上限拆分卡片；返回 ``manifest.card_parts`` 结构。
+
+    ``badge_renderer(label, dest, note)`` 可注入封面渲染器；未提供或在事件循环内
+    返回空串时直接复制原封面（单测 / 无 Chromium 环境零异常降级）。
+    """
+
+    result = card_result if isinstance(card_result, dict) else {}
+    files = [str(p) for p in (result.get("card_files") or []) if str(p).strip()]
+    mode = str(overflow_mode or "auto").strip().lower()
+    result["overflow_mode"] = mode
+    result["card_parts"] = []
+    total = len(files)
+    if mode != "auto" or total <= XHS_MAX_CARDS_PER_PART:
+        return []
+
+    per_part = 18 if total <= XHS_MAX_CARDS_TOTAL else 16
+    body = files[1:]  # 首图固定为原封面；拆篇后每篇独立生成封面
+    chunk_size = per_part - 1
+    groups = [body[i : i + chunk_size] for i in range(0, len(body), chunk_size)] or [body]
+    cards_dir.mkdir(parents=True, exist_ok=True)
+    chosen_brand = resolve_brand(brand or (deck or {}).get("brand"))
+    title_zh = str((deck or {}).get("cover_title_zh") or result.get("cover_title_zh") or "外刊精读")
+
+    parts: list[dict[str, Any]] = []
+    for idx, group in enumerate(groups, start=1):
+        part_dir = cards_dir / f"part{idx}"
+        part_dir.mkdir(parents=True, exist_ok=True)
+        for old in part_dir.glob("*.png"):
+            old.unlink()
+        part_files: list[str] = []
+        cover_dest = part_dir / "01_cover.png"
+        badge = part_label(idx)
+        rendered = ""
+        if badge_renderer is not None:
+            rendered = _await_maybe(
+                badge_renderer(
+                    badge,
+                    title_zh=title_zh,
+                    brand=chosen_brand,
+                    dest=cover_dest,
+                    note="承上启下 · 下篇继续" if idx == 1 else chosen_brand["brand_subtitle"],
+                )
+            )
+        if not rendered or not cover_dest.is_file():
+            shutil.copyfile(files[0], cover_dest)
+        part_files.append(str(cover_dest))
+
+        for offset, source in enumerate(group, start=2):
+            dest = part_dir / f"{offset:02d}_card.png"
+            shutil.copyfile(source, dest)
+            part_files.append(str(dest))
+
+        # 上篇尾页：承上启下提示（仍计入 18 张上限）
+        if idx == 1 and len(part_files) < per_part:
+            bridge_dest = part_dir / f"{len(part_files) + 1:02d}_bridge.png"
+            bridge = ""
+            if badge_renderer is not None:
+                bridge = _await_maybe(
+                    badge_renderer(
+                        "上篇完",
+                        title_zh="下篇继续：核心词汇总结与自测",
+                        brand=chosen_brand,
+                        dest=bridge_dest,
+                        note="左滑进入下篇 →",
+                    )
+                )
+            if not bridge or not bridge_dest.is_file():
+                shutil.copyfile(group[-1] if group else files[0], bridge_dest)
+            part_files.append(str(bridge_dest))
+
+        zip_path = cards_dir / f"cards_part{idx}.zip"
+        with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_STORED) as zf:
+            for fpath in part_files:
+                zf.write(fpath, arcname=Path(fpath).name)
+        parts.append(
+            {
+                "part": idx,
+                "label": badge,
+                "files": part_files,
+                "zip_path": str(zip_path),
+                "card_count": len(part_files),
+                "title_candidates": part_title_candidates(title_zh, idx),
+            }
+        )
+
+    result["card_parts"] = parts
+    result["overflow_split"] = True
+    return parts
+
+
+async def apply_part_badges(
+    card_parts: list[dict[str, Any]],
+    cards_dir: Path,
+    *,
+    deck: dict[str, Any] | None = None,
+    brand: dict[str, str] | None = None,
+) -> None:
+    """把拆篇封面的角标（上篇/下篇）真正渲染进 PNG，并重建各篇 ZIP。"""
+
+    if not card_parts:
+        return
+    chosen_brand = resolve_brand(brand or (deck or {}).get("brand"))
+    title_zh = str((deck or {}).get("cover_title_zh") or "外刊精读")
+    for part in card_parts:
+        idx = int(part.get("part") or 0)
+        if idx <= 0:
+            continue
+        files = [Path(p) for p in (part.get("files") or []) if str(p).strip()]
+        if not files:
+            continue
+        cover = files[0]
+        note = "承上启下 · 下篇继续" if idx == 1 else chosen_brand["brand_subtitle"]
+        rendered = await render_part_badge_png(
+            part_label(idx), title_zh=title_zh, brand=chosen_brand, dest=cover, note=note
+        )
+        if rendered and cover.is_file():
+            part["files"][0] = str(cover)
+        if idx == 1 and len(files) > 1:
+            bridge = files[-1]
+            if "bridge" in bridge.name:
+                await render_part_badge_png(
+                    "上篇完",
+                    title_zh="下篇继续：核心词汇总结与自测",
+                    brand=chosen_brand,
+                    dest=bridge,
+                    note="左滑进入下篇 →",
+                )
+        zip_path = cards_dir / f"cards_part{idx}.zip"
+        with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_STORED) as zf:
+            for fpath in part["files"]:
+                fpath = Path(fpath)
+                if fpath.is_file():
+                    zf.write(fpath, arcname=fpath.name)
+        part["zip_path"] = str(zip_path)
+        part["card_count"] = len(part["files"])
+    return result

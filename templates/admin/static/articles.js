@@ -682,6 +682,14 @@
     wrapper.append(caption, select); return wrapper;
   }
 
+  function indexOfParagraph(item) { return asset.paragraphs.indexOf(item); }
+  function indexOfVocab(item) { return asset.vocab.indexOf(item); }
+  function assetPayload() {
+    var payload = {};
+    ['title', 'difficulty', 'primary_category', 'content_type', 'tags', 'editorial_note', 'overview', 'paragraphs', 'vocab', 'sentences'].forEach(function (k) { payload[k] = asset[k]; });
+    return payload;
+  }
+
   function renderAssetEditor() {
     assetEditor.replaceChildren();
     assetEditor.appendChild(field('标题', asset.title, false, function (v) { asset.title = v; }));
@@ -705,17 +713,34 @@
         } catch (e) { toast(e.message, 'error'); }
         finally { retranslate.disabled = false; }
       });
-      section.append(en, zh, retranslate); assetEditor.appendChild(section);
+      var dropNoise = document.createElement('button'); dropNoise.type = 'button'; dropNoise.className = 'btn btn--sm'; dropNoise.textContent = '🗑 删除噪音段';
+      dropNoise.title = '一键剔除图注 / 署名 / 版权残渣段，并自动重排段落序号';
+      dropNoise.addEventListener('click', function () {
+        asset.paragraphs.splice(indexOfParagraph(p), 1);
+        asset.paragraphs.forEach(function (item, i) { item.index = i; });
+        renderAssetEditor(); toast('已删除该段并重排序号', 'ok');
+      });
+      section.append(en, zh, retranslate, dropNoise); assetEditor.appendChild(section);
     });
     var vocabTitle = document.createElement('h3'); vocabTitle.textContent = '核心生词'; assetEditor.appendChild(vocabTitle);
     asset.vocab.forEach(function (v, index) {
       var row = document.createElement('section'); row.className = 'asset-vocab';
+      var pick = document.createElement('input'); pick.type = 'checkbox'; pick.className = 'checkbox'; pick.dataset.role = 'vocab-check'; pick.setAttribute('aria-label', '勾选生词 ' + (v.term || index));
+      row.appendChild(pick);
       [['词典原形', 'term'], ['原文词形', 'surface'], ['音标', 'phonetic'], ['词性', 'pos'], ['中文释义', 'meaning_zh'], ['用法笔记', 'note']].forEach(function (pair) {
         row.appendChild(field(pair[0], v[pair[1]], false, function (value) { v[pair[1]] = value; }));
       });
       var remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn btn--sm'; remove.textContent = '删除生词';
-      remove.addEventListener('click', function () { asset.vocab.splice(index, 1); renderAssetEditor(); });
+      remove.addEventListener('click', function () { asset.vocab.splice(indexOfVocab(v), 1); renderAssetEditor(); });
       row.appendChild(remove); assetEditor.appendChild(row);
+    });
+    var dropPicked = document.createElement('button'); dropPicked.type = 'button'; dropPicked.className = 'btn btn--sm'; dropPicked.textContent = '✂ 剔除勾选生词';
+    dropPicked.addEventListener('click', function () {
+      var picked = Array.prototype.slice.call(assetEditor.querySelectorAll('[data-role="vocab-check"]'))
+        .map(function (box, i) { return box.checked ? i : -1; }).filter(function (i) { return i >= 0; });
+      if (!picked.length) { toast('请先勾选要剔除的生词', 'error'); return; }
+      asset.vocab = asset.vocab.filter(function (_, i) { return picked.indexOf(i) < 0; });
+      renderAssetEditor(); toast('已剔除 ' + picked.length + ' 条生词', 'ok');
     });
     var add = document.createElement('button'); add.type = 'button'; add.className = 'btn'; add.textContent = '+ 手动新增生词';
     add.addEventListener('click', function () { asset.vocab.push({ term: '', surface: '', meaning_zh: '', para_index: 0 }); renderAssetEditor(); assetEditor.querySelector('.asset-vocab:last-of-type input')?.focus(); });
@@ -723,15 +748,27 @@
     save.addEventListener('click', async function () {
       save.disabled = true;
       try {
-        var payload = {}; ['title', 'difficulty', 'primary_category', 'content_type', 'tags', 'editorial_note', 'overview', 'paragraphs', 'vocab', 'sentences'].forEach(function (k) { payload[k] = asset[k]; });
-        var res = await api('/api/articles/' + encodeURIComponent(asset.id) + '/parsed', { method: 'PUT', body: payload });
+        var res = await api('/api/articles/' + encodeURIComponent(asset.id) + '/parsed', { method: 'PUT', body: assetPayload() });
         asset = res.data; renderAssetEditor(); toast(res.message, 'ok'); load();
       } catch (e) { toast(e.message, 'error'); }
       finally { save.disabled = false; }
     });
     var build = document.createElement('button'); build.type = 'button'; build.className = 'btn'; build.textContent = '重新构建静态站';
     build.addEventListener('click', async function () { build.disabled = true; try { var r = await api('/api/site/build', { method: 'POST', body: {} }); toast(r.message, 'ok'); } catch (e) { toast(e.message, 'error'); } finally { build.disabled = false; } });
-    var actions = document.createElement('div'); actions.className = 'asset-actions'; actions.append(add, save, build); assetEditor.appendChild(actions);
+    var regen = document.createElement('button'); regen.type = 'button'; regen.className = 'btn btn--primary'; regen.textContent = '⚡ 保存并重生成素材包';
+    regen.title = '保存上述精修结果后，以 force 模式重新生成该文章的卡片与双 PDF';
+    regen.addEventListener('click', async function () {
+      regen.disabled = true;
+      try {
+        var saved = await api('/api/articles/' + encodeURIComponent(asset.id) + '/parsed', { method: 'PUT', body: assetPayload() });
+        asset = saved.data;
+        await api('/api/creator/run', { method: 'POST', body: { article_id: asset.id, force: true, skip_crawl: true } });
+        toast('已保存并重出素材包，正在跳转素材工厂…', 'ok');
+        location.href = '/creator';
+      } catch (e) { toast(e.message, 'error'); }
+      finally { regen.disabled = false; }
+    });
+    var actions = document.createElement('div'); actions.className = 'asset-actions'; actions.append(add, dropPicked, save, build, regen); assetEditor.appendChild(actions);
   }
   document.querySelectorAll('[data-inspector-tab]').forEach(function (button) {
     button.addEventListener('click', async function () {

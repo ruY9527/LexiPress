@@ -23,12 +23,12 @@ VSVersionInfo(
           '080404b0',
           [StringStruct('CompanyName', 'LexiPress Studio'),
            StringStruct('FileDescription', 'LexiPress · 外刊精读工坊（Windows 桌面版）'),
-           StringStruct('FileVersion', '3.1.0.0'),
+           StringStruct('FileVersion', '3.2.0.0'),
            StringStruct('InternalName', 'LexiPress'),
            StringStruct('LegalCopyright', 'Copyright (c) 2026 LexiPress Studio'),
            StringStruct('OriginalFilename', 'LexiPress.exe'),
            StringStruct('ProductName', 'LexiPress'),
-           StringStruct('ProductVersion', '3.1.0'),
+           StringStruct('ProductVersion', '3.2.0'),
            StringStruct('Comments', '无需 Python 环境的独立 Windows 桌面阅读与内容生产工具')])
       ]
     ),

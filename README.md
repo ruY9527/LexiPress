@@ -24,6 +24,9 @@
 | **可视化素材工厂（v2.7）** | 后台一键产出小红书卡片、双语播客 MP3、喜马拉雅封面与 4 套开箱即用文案；仪表盘可直接编辑 `.env` 密钥（脱敏回显）并一键填入本机 Ollama |
 | **草稿箱一键直达（v3.0）** | 素材包卡片内置小红书 / 抖音图文 / 喜马拉雅 / 公众号 4 平台发布台账；存草稿前可在弹窗里微调标题正文与 4 个标签（实时字数红线），3 秒倒计时后由 Win32 自动化填入**已登录的 Chrome 创作者页**并停在「暂存离开」，截屏留证、失败可断点续传。**绝不自动发布**，不读 Cookie、不启远程调试端口 |
 | **轻量自动发布** | GitHub Actions 纯渲染：只跑 `--build-only`，全站 CSS/JS 注入 `?v={{ version_hash }}` 杜绝 PWA/浏览器缓存撕裂 |
+| **核心品质深化（v3.2）** | 语境感知术语表 + 图注噪音过滤 + 词性消歧 + 地道短语抽取；文章精修弹层可删噪音段/剔除生词/一键重出素材包 |
+| **卡片与 PDF 进阶（v3.2）** | 超 18 图自动拆上/下篇（独立封面 + `cards_part*.zip` + 连载标题）；自定义品牌落款/封面；第 3 种 A4 分栏笔记版 PDF |
+| **后台与阅读站闭环（v3.2）** | `/settings` 可视化配置（密钥只回显掩码）+ 整库备份/防 zip-slip 恢复 + 剪藏一条龙 + 关窗防误触；阅读站划词即查浮卡与 0.75×~1.5× 变速跟读 |
 
 > **职责边界**：采集、LLM 解析、后台管理**只在本地运行**；GitHub Actions 仅负责把已就绪的博客源文件渲染成静态站并部署。
 
@@ -405,6 +408,43 @@ release\LexiPress\LexiPress.exe
 ### 自动化发布
 
 打 Tag（`v*`）或手动触发 [`.github/workflows/release-windows.yml`](.github/workflows/release-windows.yml) 时，GitHub Actions 在 `windows-latest` 上跑 pytest + doctor → 构建 onedir/便携 ZIP/安装向导 → 用 `LEXIPRESS_HOME` 隔离目录对编出的 exe 做 `--doctor` 冒烟 → 把便携 ZIP 与安装包挂到 Release。
+
+## v3.2.0 · 核心品质深化、可视化配置与创作闭环（Core Experience & Quality）
+
+v3.2 按 [plan/28_2026-12-13_V3_2_Core_Experience_And_Quality_Upgrade_Spec.md](plan/28_2026-12-13_V3_2_Core_Experience_And_Quality_Upgrade_Spec.md) 分 5 个 Phase 落地，完整交付结果见 [plan/29_2026-12-13_V3_2_Delivery_Report.md](plan/29_2026-12-13_V3_2_Delivery_Report.md)。**构建纯净性不变**：`requirements-build.txt` 仍是 Jinja2 / pydantic / PyYAML / python-dotenv 四个轻量包。
+
+### Phase 1 · 内容质量源头
+
+- 新增只读默认术语表 `data/glossary_default.json`（随包进 `BUNDLE_ROOT`）与用户可写 `data/glossary.json`（落 `USER_DATA_ROOT`）；译后按语境精准纠错：`Quanta Magazine` 不再误译为「广达杂志」，`Terence Tao` 修正为「陶哲轩」，「人类生成的」仅在英文含 Anthropic 时才改写。
+- `src/utils.py` 拦截 `5W Infographics for Quanta Magazine`、`Photo by …`、`Credit: …` 等短图注/署名噪音。
+- `src/dict_enricher.py::infer_context_pos()` 按词形与上下文选择正确词性（`significant results` 命中形容词义而非冷门名词义）；`src/parser.py` 从 400+ 条本地短语库抽取地道搭配，`pos="phr."`，每篇最多 3 条，零 Key。
+- 后台「精读资产编辑」弹层新增「删除噪音段 / 剔除勾选生词 / 保存并重生成素材包」。
+
+### Phase 2 · 卡片与 PDF 进阶
+
+- `overflow_mode=auto` 时超过小红书 18 图上限自动拆 `part1/` + `part2/`：每篇独立封面与 `cards_part*.zip`，`xiaohongshu.md` 输出上/下篇标题备选（≤20 字）。
+- `creator_brand` 支持全局配置与单次覆盖：卡片/PDF 的品牌名、副标题、页脚；自定义封面走 `POST /api/creator/cover-upload`，仅接受 `USER_DATA_ROOT/data/custom_covers` 内文件。
+- 第三种 PDF：`variant="notes"` → `*_notes.pdf`（A4 左 62% 英文正文 / 右 38% 批注线），CLI 用 `--pdf-notes`，后台素材工厂可勾选。
+
+### Phase 3 · 桌面与后台闭环
+
+- 新页面 `/settings`（后台左侧「系统设置」）与 `GET/PUT /api/settings`、`POST /api/settings/test-llm`、`GET/PUT /api/glossary`。**`GET /api/settings` 永不回显明文 `LLM_API_KEY`**，只给状态与脱敏掩码。
+- `src/backup.py` + `POST /api/system/backup`、`POST /api/system/restore`：SQLite 在线热备，白名单打包且**绝不打包 `.env`**；恢复时严格拒绝绝对路径、`..`、符号链接，且先生成 `pre_restore` 快照。
+- 书签剪藏支持 `auto_parse` / `auto_creator_pack` 一条龙（参数严格布尔校验），后台任务串行；桌面壳检测到任务运行且未开托盘时弹原生确认，防误关。
+
+### Phase 4 · 公众号与阅读站
+
+- `src/social_bridge.py::build_wechat_rich_html()` + `GET /api/creator/packs/{pack}/wechat-html`：100% 内联样式的公众号富文本（无 `<script>` / `<style>`），后台「一键复制富文本排版」直接粘进微信编辑器。
+- 阅读站英文段落**双击/划词即查浮卡**：优先读文章内嵌词表（静态站离线可用），本地预览再查 `/api/mastery/lookup`，纯静态给出 Cambridge / Bing 外链；浮卡内置「加入生词本 / 标为已掌握」并联动 IndexedDB 与页面高亮。
+- 播客倍速改为 `0.75× / 1.0× / 1.25× / 1.5×`；有段落时间戳映射时段落左侧显示小喇叭可跳播，无时间戳则平滑隐藏，绝不报错。
+
+### v3.2 常用命令
+
+```powershell
+D:\software_env\anaconda3\python.exe -m pytest -q
+D:\software_env\anaconda3\python.exe main.py --doctor
+D:\software_env\anaconda3\python.exe main.py --creator --pdf-notes --overflow-mode auto
+```
 
 ## 🏗️ 架构
 

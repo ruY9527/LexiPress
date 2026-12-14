@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from typing import Any, Callable, Iterable
 
 from .config import load_settings
+from .glossary import apply_zh_glossary, extract_phrases
 from .mastery import (
     build_known_words_prompt_block,
     build_target_words_prompt_block,
@@ -269,8 +270,8 @@ class RuleOnlyParser:
     # ---- 内部 ----
 
     def _build_vocab(self, paragraphs: list[str], limit: int) -> list[VocabItem]:
-        items: list[VocabItem] = []
-        used: set[str] = set()
+        items: list[VocabItem] = _phrase_vocab_items(paragraphs, limit=min(3, max(0, limit)))
+        used: set[str] = {item.term.lower() for item in items}
         for idx, para in enumerate(paragraphs):
             if len(items) >= limit:
                 break
@@ -662,7 +663,8 @@ class StudyParser:
                     except Exception:  # noqa: BLE001
                         continue
 
-        return result
+        # v3.2：LLM 译文同样过一遍语境感知术语表，专名不再出现机翻硬伤。
+        return [apply_zh_glossary(zh, texts[i]) if zh else zh for i, zh in enumerate(result)]
 
     async def _extract_study(self, raw: RawArticle, difficulty: Difficulty) -> tuple[ArticleOverview, list[VocabItem], list[SentenceAnalysis], dict[str, Any]]:
         """阶段 B：全篇导读 / 生词 / 长难句 + LLM 分类校准字段。"""
@@ -886,6 +888,50 @@ def _guess_pos(term: str) -> str:
     return ""
 
 
+def _phrase_in_paragraph(phrase: str, paragraph: str) -> bool:
+    """短语命中判定：``...`` 占位允许有限个中间词，其余按词边界逐段匹配。"""
+
+    low_para = str(paragraph or "").lower()
+    parts = [part.strip().lower() for part in str(phrase or "").split("...") if part.strip()]
+    if not parts:
+        return False
+    cursor = 0
+    for part in parts:
+        idx = low_para.find(part, cursor)
+        if idx < 0:
+            return False
+        cursor = idx + len(part)
+    return True
+
+
+def _phrase_vocab_items(paragraphs: list[str], limit: int = 3) -> list[VocabItem]:
+    """规则解析时优先抽取正文命中的地道短语（每篇最多 3 条，``pos="phr."``）。"""
+
+    if limit <= 0:
+        return []
+    hits = extract_phrases(paragraphs, limit=limit)
+    items: list[VocabItem] = []
+    for hit in hits:
+        phrase = hit["phrase"]
+        para_index = next(
+            (idx for idx, para in enumerate(paragraphs) if _phrase_in_paragraph(phrase, para)),
+            0,
+        )
+        items.append(
+            VocabItem(
+                id=f"v{len(items) + 1}",
+                term=phrase,
+                surface=phrase,
+                phonetic="",
+                pos="phr.",
+                meaning_zh=hit["meaning_zh"],
+                note="外刊高频地道搭配",
+                para_index=para_index,
+            )
+        )
+    return items
+
+
 _DIRTY_SENTENCE_RE = re.compile(
     r"https?://|www\.|!\[|\]\(|wp-content|\.webp|\.jpe?g|\.png|\.svg|\.gif", re.IGNORECASE
 )
@@ -955,6 +1001,12 @@ def _populate_vocab_context(vocab: list[VocabItem], paragraphs: list[str]) -> No
             (s for s in split_sentences(clean_para) if pattern.search(s) and not _looks_dirty(s)),
             "",
         )
+        if not exemplar and "..." in item.term and _phrase_in_paragraph(item.term, clean_para):
+            # 带 ... 占位的高频短语：用词边界逐段匹配回填上下文例句。
+            exemplar = next(
+                (s for s in split_sentences(clean_para) if _phrase_in_paragraph(item.term, s) and not _looks_dirty(s)),
+                clean_para,
+            )
         item.context_en = _trim_exemplar(exemplar)
 
 
@@ -1042,6 +1094,10 @@ class ParseService:
         vocab_before = sum(1 for v in parsed.vocab if (v.phonetic or "").strip() and (v.meaning_zh or "").strip())
         sentence_before = sum(1 for s in parsed.sentences if (s.zh or "").strip())
         backend = await self.parser._enrich_rule_fallback(parsed)
+        # v3.2：补齐译文时同步应用术语表（旧资产回填也享受专名纠错）。
+        for para in parsed.paragraphs:
+            if (para.zh or "").strip():
+                para.zh = apply_zh_glossary(para.zh, para.en)
         after = sum(1 for p in parsed.paragraphs if (p.zh or "").strip())
         vocab_after = sum(1 for v in parsed.vocab if (v.phonetic or "").strip() and (v.meaning_zh or "").strip())
         sentence_after = sum(1 for s in parsed.sentences if (s.zh or "").strip())

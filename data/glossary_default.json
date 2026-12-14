@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "exact_terms": {
+    "Quanta Magazine": "Quanta Magazine",
+    "MIT Technology Review": "MIT 科技评论",
+    "The Economist": "《经济学人》",
+    "Terence Tao": "陶哲轩",
+    "Anthropic": "Anthropic",
+    "OpenAI": "OpenAI",
+    "DeepMind": "DeepMind",
+    "Poincaré conjecture": "庞加莱猜想",
+    "Nature": "《自然》",
+    "Science": "《科学》",
+    "New Scientist": "《新科学家》",
+    "The New Yorker": "《纽约客》",
+    "The Atlantic": "《大西洋月刊》",
+    "Wired": "《连线》",
+    "Aeon": "Aeon",
+    "Nobel Prize": "诺贝尔奖",
+    "Fields Medal": "菲尔兹奖",
+    "Clay Mathematics Institute": "克莱数学研究所",
+    "Large Language Model": "大语言模型",
+    "artificial intelligence": "人工智能",
+    "machine learning": "机器学习"
+  },
+  "post_zh_fixes": {
+    "广达杂志": "Quanta Magazine",
+    "广达杂志社": "Quanta Magazine",
+    "特伦斯·陶": "陶哲轩",
+    "特伦斯·陶 (Terence Tao)": "陶哲轩（Terence Tao）",
+    "人类生成的": "Anthropic 生成的",
+    "千年奖问题": "千禧年大奖难题",
+    "千年大奖问题": "千禧年大奖难题",
+    "庞加莱猜想": "庞加莱猜想",
+    "麻省理工科技评论": "MIT 科技评论"
+  }
+}

@@ -19,6 +19,8 @@ from typing import Iterable
 
 import httpx
 
+from .glossary import apply_zh_glossary
+
 _MD_IMAGE_RE = re.compile(r"^!\[[^\]]*\]\([^)]+\)$")
 _EDGE_AUTH_URL = "https://edge.microsoft.com/translate/auth"
 _EDGE_TRANSLATE_URL = (
@@ -250,6 +252,9 @@ class FreeTranslator:
 
                 if batch_idx < len(batches) - 1:
                     await asyncio.sleep(0.25)
+
+        # v3.2：译文统一过一遍语境感知术语表（专名纠错只在英文原文命中时触发）。
+        result = [apply_zh_glossary(zh, texts[i]) if zh else zh for i, zh in enumerate(result)]
 
         count = sum(1 for i, _ in translatable if result[i].strip())
         return TranslationResult(

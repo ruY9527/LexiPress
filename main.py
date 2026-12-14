@@ -509,6 +509,10 @@ async def cmd_creator_pack(args: argparse.Namespace) -> int:
         output_root=Path(args.output) if args.output else None,
         settings=settings,
         storage=storage,
+        cover_title_zh=args.cover_title_zh or "",
+        brand_name=args.brand_name or "",
+        overflow_mode=args.overflow_mode or "",
+        pdf_notes=bool(args.pdf_notes),
     )
     if args.open_folder and not args.dry_run and result.get("pack_dir"):
         import os
@@ -712,6 +716,15 @@ def build_parser() -> argparse.ArgumentParser:
         help="--creator-pack 卡片视觉风格（默认 apple-minimal 苹果极简风）",
     )
     parser.add_argument("--force", action="store_true", help="--creator-pack 允许对已生成过的文章重新出包")
+    parser.add_argument("--pdf-notes", action="store_true", help="--creator-pack 同时生成分栏笔记版 PDF（*_notes.pdf）")
+    parser.add_argument("--cover-title-zh", default="", help="--creator-pack 手动改写封面中文标题")
+    parser.add_argument("--brand-name", default="", help="--creator-pack 单次覆盖卡片/PDF 品牌落款")
+    parser.add_argument(
+        "--overflow-mode",
+        choices=["auto", "compact", "none"],
+        default="",
+        help="--creator-pack 超 18 图策略（auto 拆上下篇 / compact 压缩装页 / none 不处理）",
+    )
     parser.add_argument("--open-folder", action="store_true", help="--creator-pack 完成后自动打开素材文件夹")
     parser.add_argument(
         "--view",

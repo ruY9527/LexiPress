@@ -118,7 +118,37 @@
           <label class="seg__item"><input type="radio" name="card_template" value="dark-gold"><span>黑金科技</span></label>
           <label class="seg__item"><input type="radio" name="card_template" value="vocab-notes"><span>羊皮纸手账</span></label>
         </div>
-        <div class="creator-hint">素材包同时产出「双语精读 PDF（带翻译）」与「纯英文阅读 PDF（无翻译）」两份 A4 文档。</div>
+        <div class="creator-hint">素材包默认产出「双语精读 PDF」与「纯英文阅读 PDF」两份 A4 文档，可加选第 3 份分栏笔记版。</div>
+      </fieldset>
+
+      <fieldset class="creator-group">
+        <legend class="label">品牌落款与装页策略（v3.2，留空则沿用系统设置）</legend>
+        <div class="creator-numbers">
+          <div class="field">
+            <label class="label" for="creator-cover-title">封面中文标题（手动改写）</label>
+            <input class="input" id="creator-cover-title" type="text" maxlength="80" placeholder="留空自动翻译原标题" data-field="cover_title_zh">
+          </div>
+          <div class="field">
+            <label class="label" for="creator-brand">品牌名称覆盖</label>
+            <input class="input" id="creator-brand" type="text" maxlength="40" placeholder="LexiPress" data-field="brand_name">
+          </div>
+          <div class="field">
+            <label class="label" for="creator-overflow">超 18 图策略</label>
+            <select class="select" id="creator-overflow" data-field="overflow_mode">
+              <option value="">沿用系统设置（默认 auto）</option>
+              <option value="auto">auto · 自动拆上/下篇</option>
+              <option value="compact">compact · 压缩装页（≥19px）</option>
+              <option value="none">none · 不处理</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label class="label" for="creator-cover-file">自定义封面图（PNG/JPEG/WEBP，≤8MB）</label>
+          <input class="input" id="creator-cover-file" type="file" accept="image/png,image/jpeg,image/webp" data-role="cover-file">
+          <input type="hidden" data-field="custom_cover_path" value="">
+          <div class="creator-hint" data-role="cover-hint">上传后本次卡片封面与 PDF 封面将优先使用此图；不会改动已发布文章。</div>
+        </div>
+        <label class="check-row"><input class="checkbox" type="checkbox" data-field="pdf_notes"><span>同时生成分栏笔记版 PDF（<code>*_notes.pdf</code>）</span></label>
       </fieldset>
 
       <div class="creator-numbers">

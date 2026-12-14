@@ -30,6 +30,51 @@ _MARKERS = (
     "which", "that", "who", "whom", "whose", "however", "therefore", "moreover",
 )
 
+# v3.2 · POS 词性消歧（零依赖规则启发式）
+_ADJ_SUFFIXES = ("ant", "ent", "ous", "ive", "al", "ic", "able", "ible", "ful", "less", "ary", "ish", "ular", "ious", "cal")
+_VERB_SUFFIXES = ("ize", "ise", "ify", "ate")
+_NOUN_SUFFIXES = ("tion", "sion", "ment", "ness", "ity", "ance", "ence", "ism", "ist", "ship", "hood")
+_ADJ_CONTEXT_NOUNS = (
+    "results?", "data", "evidence", "state", "number", "amount", "change", "impact",
+    "effect", "factor", "role", "level", "rate", "degree", "figure", "finding", "way",
+    "problem", "question", "issue", "argument", "claim", "decision", "outcome",
+)
+_ADJ_INTENSIFIERS = ("very", "quite", "rather", "more", "most", "so", "extremely", "highly", "increasingly", "less")
+
+
+def infer_context_pos(term: str, context_en: str) -> str:
+    """按词形与英文语境推断首选词性（dictionaryapi.dev 口径）。
+
+    例：``infer_context_pos("significant", "significant results")`` → ``adjective``，
+    避免形容词被配成冷门名词义「一个标志/令牌」。零网络、零依赖，判定失败返回空串。
+    """
+
+    word = re.sub(r"[^a-z]", "", str(term or "").lower())
+    context = str(context_en or "").lower()
+    if not word:
+        return ""
+    if " " in str(term or "").strip():
+        return "phrase"
+    # 副词后缀与 to + 动词结构是最强信号
+    if len(word) > 4 and word.endswith("ly"):
+        return "adverb"
+    if re.search(r"\bto\s+" + re.escape(word) + r"\b", context):
+        return "verb"
+    if re.search(
+        r"\b(?:" + "|".join(_ADJ_INTENSIFIERS) + r")\s+" + re.escape(word) + r"\b", context
+    ):
+        return "adjective"
+    noun_alt = "|".join(_ADJ_CONTEXT_NOUNS)
+    if re.search(r"\b" + re.escape(word) + r"\s+(?:" + noun_alt + r")\b", context):
+        return "adjective"
+    if len(word) > 5 and word.endswith(_ADJ_SUFFIXES):
+        return "adjective"
+    if len(word) > 5 and word.endswith(_VERB_SUFFIXES):
+        return "verb"
+    if len(word) > 5 and word.endswith(_NOUN_SUFFIXES):
+        return "noun"
+    return ""
+
 
 def _get_httpx() -> Any:
     """惰性加载 httpx（测试可 monkeypatch 注入假客户端）。"""
@@ -105,7 +150,9 @@ class DictEnricher:
         self._translator = FreeTranslator(proxy=self.proxy)
         return self._translator
 
-    async def _fetch_definition(self, word: str) -> dict[str, str]:
+    async def _fetch_definition(self, word: str, preferred_pos: str = "") -> dict[str, str]:
+        """取词典释义；存在多词性时按 ``preferred_pos`` 优先匹配当前语境。"""
+
         blank = {"phonetic": "", "pos": "", "meaning_en": "", "source": "offline"}
         try:
             httpx = _get_httpx()
@@ -132,11 +179,17 @@ class DictEnricher:
                 if not phonetic:
                     phonetic = next((str(p.get("text") or "") for p in phonetics if isinstance(p, dict) and p.get("text")), "")
                 meanings = [m for m in (entry.get("meanings") or []) if isinstance(m, dict)]
-                pos = str(meanings[0].get("partOfSpeech") or "") if meanings else ""
+                wanted = str(preferred_pos or "").strip().lower()
+                selected = next(
+                    (m for m in meanings if str(m.get("partOfSpeech") or "").strip().lower() == wanted),
+                    None,
+                ) if wanted else None
+                selected = selected or (meanings[0] if meanings else None)
+                pos = str(selected.get("partOfSpeech") or "") if selected else ""
                 meaning_en = ""
-                if meanings:
+                if selected:
                     definition = next(
-                        (str(d.get("definition") or "") for d in (meanings[0].get("definitions") or []) if isinstance(d, dict) and d.get("definition")),
+                        (str(d.get("definition") or "") for d in (selected.get("definitions") or []) if isinstance(d, dict) and d.get("definition")),
                         "",
                     )
                     meaning_en = definition
@@ -167,6 +220,7 @@ class DictEnricher:
         definitions: dict[str, str] = {}
         english: dict[str, str] = {}
         fetched: dict[str, dict[str, str]] = {}
+        context_by_index = {p.index: str(p.en or "") for p in (parsed.paragraphs or [])}
         for item in targets:
             word = (item.term or "").strip().lower()
             if not word or word in fetched:
@@ -181,7 +235,11 @@ class DictEnricher:
                 }
                 definitions[word] = cached["meaning_zh"]
                 continue
-            fetched[word] = await self._fetch_definition(word)
+            preferred_pos = infer_context_pos(
+                item.term,
+                (item.context_en or context_by_index.get(item.para_index, "")) or "",
+            )
+            fetched[word] = await self._fetch_definition(word, preferred_pos=preferred_pos)
             if fetched[word]["meaning_en"]:
                 english[word] = fetched[word]["meaning_en"]
             else:

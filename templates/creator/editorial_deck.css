@@ -301,6 +301,14 @@ body {
   color: var(--accent-ink);
 }
 
+/* v3.2 · 超 18 图拆篇角标（上篇 / 下篇 / 第 N 篇） */
+.cover-badge--part {
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
 .cover-content {
   flex: 1;
   padding: 20px 64px 52px;

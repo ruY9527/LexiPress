@@ -297,6 +297,18 @@ async def publish_page(request: Request) -> HTMLResponse:
 
 
 # ---------------------------------------------------------------------------
+# v3.2 Phase 3 · 系统设置页
+# ---------------------------------------------------------------------------
+
+
+@router.get("/settings", response_class=HTMLResponse)
+async def settings_page(request: Request) -> HTMLResponse:
+    """可视化配置页：LLM / 语音 / 品牌 / 术语表 / 整库备份恢复。"""
+
+    return _render(request, "settings.html", _context(request, "settings"))
+
+
+# ---------------------------------------------------------------------------
 # v2.7 Phase 2 · 素材工厂（DailyCreatorKit 可视化）
 # ---------------------------------------------------------------------------
 

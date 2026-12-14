@@ -238,6 +238,17 @@ class TTSConfig:
 
 
 @dataclass
+class CreatorBrandConfig:
+    """v3.2 · 卡片/PDF 品牌落款与超 18 图拆分策略。"""
+
+    brand_name: str = "LexiPress"
+    brand_subtitle: str = "每日外刊双语精读"
+    footer_note: str = "仅供个人学习交流"
+    overflow_mode: Literal["auto", "compact", "none"] = "auto"
+    card_theme: str = "apple-minimal"
+
+
+@dataclass
 class Settings:
     site: SiteConfig = field(default_factory=SiteConfig)
     harvester: HarvesterConfig = field(default_factory=HarvesterConfig)
@@ -246,6 +257,7 @@ class Settings:
     admin: AdminConfig = field(default_factory=AdminConfig)
     tts: TTSConfig = field(default_factory=TTSConfig)
     media: MediaConfig = field(default_factory=MediaConfig)
+    creator_brand: CreatorBrandConfig = field(default_factory=CreatorBrandConfig)
 
     @property
     def base_url(self) -> str:
@@ -303,6 +315,7 @@ def load_settings(reload: bool = False) -> Settings:
     admin_raw = raw.get("admin") or {}
     tts_raw = raw.get("tts") or {}
     media_raw = raw.get("media") or {}
+    brand_raw = raw.get("creator_brand") or {}
 
     site = SiteConfig(
         title=str(site_raw.get("title", "LexiPress")),
@@ -416,7 +429,18 @@ def load_settings(reload: bool = False) -> Settings:
         timeout_sec=max(1, _as_int(media_raw.get("timeout_sec"), 15)),
     )
 
-    return Settings(site=site, harvester=harvester, llm=llm, tutor=tutor, admin=admin, tts=tts, media=media)
+    overflow_mode = str(brand_raw.get("overflow_mode", "auto") or "auto").strip().lower()
+    if overflow_mode not in ("auto", "compact", "none"):
+        overflow_mode = "auto"
+    creator_brand = CreatorBrandConfig(
+        brand_name=str(brand_raw.get("brand_name", "LexiPress") or "LexiPress"),
+        brand_subtitle=str(brand_raw.get("brand_subtitle", "每日外刊双语精读") or "每日外刊双语精读"),
+        footer_note=str(brand_raw.get("footer_note", "仅供个人学习交流") or "仅供个人学习交流"),
+        overflow_mode=overflow_mode,  # type: ignore[arg-type]
+        card_theme=str(brand_raw.get("card_theme", "apple-minimal") or "apple-minimal"),
+    )
+
+    return Settings(site=site, harvester=harvester, llm=llm, tutor=tutor, admin=admin, tts=tts, media=media, creator_brand=creator_brand)
 
 
 # ---------------------------------------------------------------------------

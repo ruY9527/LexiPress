@@ -30,7 +30,7 @@ import uuid
 import zipfile
 from datetime import date, datetime
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Sequence
 
 from .config import (
     DATA_DIR,
@@ -627,6 +627,7 @@ def generate_creator_copywriting(
     title_zh: str = "",
     has_pdf: bool = True,
     has_audio: bool = False,
+    card_parts: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """生成小红书、喜马拉雅、口播稿与双语图文稿 4 套开箱即用内容（零 Key 确定性可用）。"""
 
@@ -746,6 +747,17 @@ def generate_creator_copywriting(
         + xhs_body
         + "\n"
     )
+    if card_parts:
+        # v3.2：超 18 图拆篇时同时给出上/下篇完整标题备选与素材路径
+        from .creator_slides import part_title_candidates
+
+        xhs_md += "\n## 连载拆篇标题（每篇 ≤ 20 字）\n\n"
+        for part in card_parts:
+            idx = int(part.get("part") or 0)
+            xhs_md += f"### 第 {idx} 篇（{part.get('label') or ''} · {part.get('card_count', 0)} 图）\n\n"
+            for title in (part.get("title_candidates") or part_title_candidates(headline_zh, idx)):
+                xhs_md += f"- {title}\n"
+            xhs_md += f"- 素材包：`{part.get('zip_path') or ''}`\n\n"
 
     # 喜马拉雅节目文案（使用完整中文主标题，彻底消灭半截省略号）
     xmly_title = f"【外刊精读｜{short_cat}】{headline_zh}（{article.source}）"
@@ -1469,6 +1481,14 @@ async def run_creator_pack(
     history_path: Path | None = None,
     card_renderer_fn: Callable[..., dict[str, Any]] | None = None,
     tts_service=None,
+    cover_title_zh: str = "",
+    brand_name: str = "",
+    brand_subtitle: str = "",
+    footer_note: str = "",
+    custom_cover_path: str = "",
+    overflow_mode: str = "",
+    pdf_variants: Sequence[str] | None = None,
+    pdf_notes: bool = False,
 ) -> dict[str, Any]:
     """执行每日自媒体素材包全流程。"""
 
@@ -1477,6 +1497,26 @@ async def run_creator_pack(
     cfg = settings or load_settings()
     store = storage or Storage()
     store.sync_git_assets_to_db(backfill_index=False)
+
+    # v3.2：品牌落款 / 封面覆盖 / 超 18 图拆分策略（默认全部向后兼容）
+    brand_cfg = getattr(cfg, "creator_brand", None)
+    from .creator_slides import resolve_brand
+
+    brand = resolve_brand(
+        {
+            "brand_name": brand_name or getattr(brand_cfg, "brand_name", ""),
+            "brand_subtitle": brand_subtitle or getattr(brand_cfg, "brand_subtitle", ""),
+            "footer_note": footer_note or getattr(brand_cfg, "footer_note", ""),
+        }
+    )
+    overflow_mode = (
+        str(overflow_mode or getattr(brand_cfg, "overflow_mode", "auto") or "auto").strip().lower()
+    )
+    chosen_pdf_variants = list(
+        pdf_variants if pdf_variants else ["bilingual", "en_only"]
+    )
+    if pdf_notes and "notes" not in chosen_pdf_variants:
+        chosen_pdf_variants.append("notes")
 
     today = (target_date or date.today().isoformat()).strip()
     warnings: list[str] = []
@@ -1632,7 +1672,7 @@ async def run_creator_pack(
         slide_theme = "dark-gold" if template == "deep-ink" else (
             template if template in CREATOR_THEMES else DEFAULT_CREATOR_THEME
         )
-        title_zh = await translate_title_to_zh(parsed.title, proxy=cfg.harvester.proxy)
+        title_zh = cover_title_zh.strip() or await translate_title_to_zh(parsed.title, proxy=cfg.harvester.proxy)
         clean_sum, clean_tks = build_clean_zh_overview(parsed)
         deck = build_editorial_deck(
             study_data,
@@ -1641,6 +1681,8 @@ async def run_creator_pack(
             takeaways=clean_tks,
             max_cards=max_cards,
             fulltext=fulltext,
+            brand=brand,
+            overflow_mode=overflow_mode,
         )
         card_result = await render_editorial_slides(
             deck,
@@ -1650,6 +1692,9 @@ async def run_creator_pack(
             cover_dir=cover_dir,
             ratio=ratio,
             theme=slide_theme,
+            brand=brand,
+            custom_cover_path=custom_cover_path,
+            overflow_mode=overflow_mode,
         )
         try:
             pdf_data = build_article_pdf_data(
@@ -1657,6 +1702,7 @@ async def run_creator_pack(
                 cover_title_zh=title_zh,
                 summary_zh=clean_sum,
                 takeaways=clean_tks,
+                brand=brand,
             )
             pdf_result = await render_article_pdf_pair(
                 pdf_data,
@@ -1664,10 +1710,31 @@ async def run_creator_pack(
                 base_url=cfg.base_url,
                 pdf_dir=pdf_dir,
                 slug=slug,
+                pdf_variants=chosen_pdf_variants,
+                brand=brand,
             )
         except Exception as exc:
             warnings.append(f"完整双语/纯英文 PDF 生成跳过：{exc}")
             print(f"  ⚠ 完整双语/纯英文 PDF 生成跳过：{exc}", flush=True)
+    # v3.2：小红书 18 图上限智能拆分（auto 模式下超 18 张自动出上/下篇）
+    from .creator_slides import apply_part_badges, split_overflow_cards
+
+    card_parts = split_overflow_cards(
+        card_result,
+        cards_dir,
+        overflow_mode=overflow_mode,
+        deck=deck if card_renderer_fn is None else None,
+        brand=brand,
+    )
+    if card_parts:
+        if card_renderer_fn is None:
+            await apply_part_badges(card_parts, cards_dir, deck=deck, brand=brand)
+        print(
+            f"  ✓ 检测到 {card_result['card_count']} 张卡片，已按 {overflow_mode} 策略拆为 "
+            f"{len(card_parts)} 篇（每篇独立封面 + cards_part*.zip）",
+            flush=True,
+        )
+
     print(f"  ✓ 已生成 {card_result['card_count']} 张运营卡片（主题={card_result.get('theme', template)}）+ cards_all.zip + 1:1 节目封面", flush=True)
     if pdf_result.get("bilingual_pdf"):
         bi_kb = round(int(pdf_result.get("bilingual_bytes") or 0) / 1024, 1)
@@ -1734,6 +1801,7 @@ async def run_creator_pack(
         title_zh=title_zh,
         has_pdf=bool(pdf_result.get("bilingual_pdf")),
         has_audio=bool(audio_outputs),
+        card_parts=card_parts,
     )
     (copy_dir / "xiaohongshu.md").write_text(copy_bundle["xiaohongshu_md"], encoding="utf-8")
     (copy_dir / "ximalaya.md").write_text(copy_bundle["ximalaya_md"], encoding="utf-8")
@@ -1755,6 +1823,12 @@ async def run_creator_pack(
         "suitability_score": suit_score,
         "pack_dir": str(pack_dir),
         "cards": card_result,
+        "card_parts": card_parts,
+        "creator_brand": brand,
+        "overflow_mode": overflow_mode,
+        "cover_title_zh": title_zh,
+        "custom_cover_path": str(custom_cover_path or ""),
+        "pdf_variants": chosen_pdf_variants,
         "pdf": pdf_result,
         "audio": audio_outputs,
         "copywriting": {
@@ -1798,6 +1872,8 @@ async def run_creator_pack(
     if pdf_result.get("bilingual_pdf"):
         print(f"  双语精读 PDF：{pdf_result['bilingual_pdf']}")
         print(f"  纯英文版 PDF：{pdf_result['en_only_pdf']}")
+    if pdf_result.get("notes_pdf"):
+        print(f"  分栏笔记版 PDF：{pdf_result['notes_pdf']}")
     print(f"  喜马拉雅封面：{card_result['ximalaya_cover']}")
     print(f"  语音轨道：{', '.join(audio_outputs.keys()) or '未生成'}")
     if warnings:

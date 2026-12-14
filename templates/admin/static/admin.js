@@ -13,7 +13,9 @@
      ---------------------------------------------------------------------- */
   async function api(path, options) {
     var opts = Object.assign({ headers: {} }, options || {});
-    if (opts.body && typeof opts.body !== 'string') {
+    var rawBody = !!opts.rawBody;
+    delete opts.rawBody;
+    if (opts.body && typeof opts.body !== 'string' && !rawBody) {
       opts.headers['Content-Type'] = 'application/json';
       opts.body = JSON.stringify(opts.body);
     }
@@ -42,16 +44,36 @@
       var message = document.createElement('div');
       message.style.cssText = 'position:fixed;right:20px;top:20px;z-index:2147483647;padding:18px;background:#FAF8F5;color:#1C1B19;border:1px solid #aaa;border-radius:8px;font:14px/1.6 sans-serif;max-width:360px;box-shadow:0 4px 20px #0002';
       message.textContent = '正在剪藏至 LexiPress…'; document.body.appendChild(message);
-      var controller = new AbortController(); var timer = setTimeout(function () { controller.abort(); }, 15000);
+      var controller = new AbortController(); var timer = setTimeout(function () { controller.abort(); }, __CLIP_TIMEOUT__);
       fetch('http://127.0.0.1:8088/api/articles/clip', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
-        body: JSON.stringify({ url: location.href, title: document.title, html: target.outerHTML, text: target.innerText, source_name: location.hostname })
+        body: JSON.stringify(Object.assign({ url: location.href, title: document.title, html: target.outerHTML, text: target.innerText, source_name: location.hostname }, JSON.parse('__CLIP_EXTRA__')))
       }).then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.ok) throw new Error(d.detail || d.message || '剪藏失败'); return d; }); }).then(function (d) {
-        message.textContent = '✓ 已剪藏至 LexiPress（' + d.data.word_count + ' 词）';
+        message.textContent = '✓ 已剪藏至 LexiPress（' + d.data.word_count + ' 词）' + (d.data.creator_url ? ' · 素材包已生成，请到后台 /creator 查看' : '');
       }).catch(function (e) { message.textContent = '剪藏失败：' + e.message + '。请确认后台已启动并允许访问本地网络。'; }).finally(function () { clearTimeout(timer); setTimeout(function () { message.remove(); }, 9000); });
     };
-    var script = 'javascript:(' + clipFunction.toString() + ')()';
+    var oneStopBox = document.querySelector('[data-role="clipper-onestop"]');
+    var oneStop = !!(oneStopBox && oneStopBox.checked);
+    var extra = oneStop
+      ? { auto_parse: true, auto_creator_pack: true, card_template: 'apple-minimal', audio_mode: 'both' }
+      : {};
+    var functionText = clipFunction.toString()
+      .replace('__CLIP_EXTRA__', JSON.stringify(extra))
+      .replace('__CLIP_TIMEOUT__', oneStop ? '600000' : '15000');
+    var script = 'javascript:(' + functionText + ')()';
+    function rebuildClipperScript() {
+      var enabled = !!(oneStopBox && oneStopBox.checked);
+      var flags = enabled
+        ? { auto_parse: true, auto_creator_pack: true, card_template: 'apple-minimal', audio_mode: 'both' }
+        : {};
+      script = 'javascript:(' + clipFunction.toString()
+        .replace('__CLIP_EXTRA__', JSON.stringify(flags))
+        .replace('__CLIP_TIMEOUT__', enabled ? '600000' : '15000') + ')()';
+      bookmark.href = script;
+    }
     bookmark.href = script;
+    if (oneStopBox) oneStopBox.addEventListener('change', rebuildClipperScript);
     document.querySelector('[data-action="copy-clipper"]').addEventListener('click', async function () {
+      rebuildClipperScript();
       try { await navigator.clipboard.writeText(script); toast('已复制，请粘贴为书签网址'); }
       catch (e) { var input = document.querySelector('[data-role="clipper-script"]'); input.hidden = false; input.value = script; input.select(); toast('请复制下方书签脚本'); }
     });

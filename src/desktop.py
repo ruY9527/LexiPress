@@ -558,6 +558,53 @@ def _quit_tray(icon: Any, server: EmbeddedAdminServer, on_quit: Callable[[], Non
 # ---------------------------------------------------------------------------
 
 
+def probe_running_tasks(base_url: str, timeout: float = 1.5) -> list[str]:
+    """只读探测本地后台 ``/api/tasks``，返回仍在运行的任务名。断网时安全返回空列表。"""
+
+    import json
+    import urllib.request
+
+    try:
+        with urllib.request.urlopen(f"{base_url.rstrip('/')}/api/tasks", timeout=timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        states = data.get("data") if isinstance(data, dict) else None
+        if not isinstance(states, dict):
+            return []
+        return sorted(
+            name for name, state in states.items()
+            if isinstance(state, dict) and str(state.get("status") or "") == "running"
+        )
+    except Exception:  # noqa: BLE001 - 探测失败绝不阻止关窗
+        return []
+
+
+def register_close_guard(window: Any, base_url: str, *, tray_enabled: bool = False) -> Any:
+    """注册关窗防误触：有任务运行中且未开启托盘时弹出原生确认。"""
+
+    def _on_closing() -> bool:
+        running = probe_running_tasks(base_url)
+        if not running or tray_enabled:
+            return True
+        detail = "、".join(running)
+        confirmed = True
+        try:
+            confirmed = bool(
+                window.create_confirmation_dialog(
+                    "任务仍在运行",
+                    f"以下任务尚未完成：{detail}\n关闭窗口可能中断出包或语音合成。确定要退出吗？",
+                )
+            )
+        except Exception:  # noqa: BLE001 - 无原生对话框能力时按日志提示放行
+            print(f"  ⚠ 仍有运行中的任务（{detail}），关闭窗口可能中断出包。", flush=True)
+        return confirmed
+
+    try:
+        window.events.closing += _on_closing
+    except Exception:  # noqa: BLE001 - 老版本 pywebview 无该事件时静默跳过
+        pass
+    return window
+
+
 def run_webview_app(server: EmbeddedAdminServer, view: str = "admin", *, tray: bool = False) -> int:
     """创建原生 WebView2 窗口（``confirm_close=False``，关闭后自动停服）。"""
 
@@ -595,6 +642,7 @@ def run_webview_app(server: EmbeddedAdminServer, view: str = "admin", *, tray: b
         js_api=bridge,
     )
     bridge.attach_window(window)
+    register_close_guard(window, server.base_url, tray_enabled=bool(tray))
 
     tray_icon: Any = None
     if tray:

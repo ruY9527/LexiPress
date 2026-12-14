@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}系统设置 · LexiPress Admin{% endblock %}
+{% block page_title %}系统设置{% endblock %}
+{% block page_sub %}System Settings · 免手改 .env / YAML{% endblock %}
+
+{% block content %}
+<p class="muted" style="margin:0 0 16px;font-size:13px;">
+  安装版无需再手工编辑 <code>.env</code> 或 <code>settings.yaml</code>。所有修改写入用户数据目录，保存后即时生效；
+  API Key 仅以脱敏掩码显示，备份包永不包含明文密钥。
+</p>
+
+<section class="card" style="margin-bottom:16px;">
+  <div class="card__body">
+    <div class="row" style="justify-content:space-between;align-items:center;">
+      <div>
+        <h2 style="margin:0 0 4px;">① AI 与翻译设置</h2>
+        <p class="muted" style="margin:0;font-size:12px;">LLM 连通性、代理与密钥状态</p>
+      </div>
+      <span class="badge mono" data-role="runtime-label" style="font-size:0.68rem;">—</span>
+    </div>
+    <div class="creator-numbers" style="margin-top:16px;">
+      <label class="check-row"><input class="checkbox" type="checkbox" data-setting="llm.enabled"><span>启用 LLM 精读解析（关闭时走免密规则模式）</span></label>
+      <div class="field"><label class="label">Base URL</label><input class="input" type="text" data-setting="llm.base_url" placeholder="https://api.deepseek.com/v1"></div>
+      <div class="field"><label class="label">Model</label><input class="input" type="text" data-setting="llm.model" placeholder="deepseek-chat"></div>
+      <div class="field"><label class="label">API Key（脱敏）</label><input class="input" type="password" data-role="llm-key" autocomplete="new-password" placeholder="留空表示保持不变"><span class="creator-hint" data-role="llm-key-state">—</span></div>
+      <div class="field"><label class="label">采集代理（可选）</label><input class="input" type="text" data-setting="harvester.proxy" placeholder="http://127.0.0.1:7890"></div>
+    </div>
+    <div class="row" style="margin-top:12px;">
+      <button class="btn btn--sm" type="button" data-action="test-llm">🔌 测试连通性</button>
+      <span class="mono" data-role="test-result" style="font-size:12px;color:var(--text-muted);"></span>
+    </div>
+  </div>
+</section>
+
+<section class="card" style="margin-bottom:16px;">
+  <div class="card__body">
+    <h2 style="margin:0 0 4px;">② 语音与素材工厂品牌</h2>
+    <p class="muted" style="margin:0 0 16px;font-size:12px;">默认播客音色、卡片主题、超 18 图拆分策略与品牌落款</p>
+    <div class="creator-numbers">
+      <div class="field"><label class="label">默认 TTS 音色</label><select class="select" data-setting="tts.voice" data-role="tts-voice"></select></div>
+      <div class="field"><label class="label">默认卡片主题</label><select class="select" data-setting="creator_brand.card_theme" data-role="card-theme"></select></div>
+      <div class="field"><label class="label">超 18 图拆分策略</label><select class="select" data-setting="creator_brand.overflow_mode" data-role="overflow-mode"></select></div>
+      <div class="field"><label class="label">品牌名称</label><input class="input" type="text" data-setting="creator_brand.brand_name" placeholder="LexiPress"></div>
+      <div class="field"><label class="label">品牌副标题</label><input class="input" type="text" data-setting="creator_brand.brand_subtitle" placeholder="每日外刊双语精读"></div>
+      <div class="field"><label class="label">页脚落款</label><input class="input" type="text" data-setting="creator_brand.footer_note" placeholder="仅供个人学习交流"></div>
+    </div>
+  </div>
+</section>
+
+<section class="card" style="margin-bottom:16px;">
+  <div class="card__body">
+    <div class="row" style="justify-content:space-between;align-items:center;">
+      <div>
+        <h2 style="margin:0 0 4px;">③ 外刊术语纠正表（Glossary）</h2>
+        <p class="muted" style="margin:0;font-size:12px;">英文专名 / 常见误译 → 正确译法；带英文语境的纠错绝不误伤正常表达</p>
+      </div>
+      <button class="btn btn--sm" type="button" data-action="glossary-add">+ 新增词条</button>
+    </div>
+    <div class="table-wrap" style="margin-top:14px;">
+      <table class="table">
+        <thead><tr><th>英文原词 / 触发词</th><th>误译词 → 正确译法</th><th style="width:70px;">操作</th></tr></thead>
+        <tbody data-role="glossary-rows"><tr><td colspan="3" class="empty">正在加载…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="card" style="margin-bottom:16px;">
+  <div class="card__body">
+    <h2 style="margin:0 0 4px;">④ 整库备份与恢复</h2>
+    <p class="muted" style="margin:0 0 16px;font-size:12px;">SQLite 热备 + 白名单配置；恢复前自动生成 pre_restore 回滚快照，严格防 zip-slip</p>
+    <div class="row">
+      <button class="btn btn--sm" type="button" data-action="backup-create">📦 生成整库备份</button>
+      <a class="btn btn--sm btn--ghost" href="/api/system/backup/latest" data-role="backup-download">⬇ 下载最近备份</a>
+      <input class="input" type="file" accept=".zip" data-role="restore-file" style="max-width:260px;">
+      <button class="btn btn--sm" type="button" data-action="restore">♻ 一键恢复</button>
+    </div>
+    <p class="mono" data-role="system-result" style="font-size:12px;color:var(--text-muted);margin:12px 0 0;"></p>
+  </div>
+</section>
+
+<div class="creator-actions">
+  <button class="btn btn--accent" type="button" data-action="settings-save">💾 保存全部设置</button>
+  <span class="creator-status mono" data-role="settings-status"></span>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/admin-static/settings.js" defer></script>
+{% endblock %}

@@ -383,6 +383,11 @@
     return m + ':' + (s < 10 ? '0' + s : String(s));
   }
 
+  function formatRate(rate) {
+    var value = Number(rate) || 1;
+    return (Math.round(value * 100) / 100).toFixed(2).replace(/0$/, '') + '×';
+  }
+
   class PodcastPlayer {
     constructor() {
       this.bar = document.querySelector('[data-role="podcast-bar"]');
@@ -395,8 +400,9 @@
       this.segments = Array.isArray(data.audio_segments) ? data.audio_segments : [];
       this.available = Boolean(this.audio.getAttribute('src'));
       this.blocks = Array.from(body.querySelectorAll('.para-block'));
-      this.speeds = [1.0, 1.25, 1.5, 0.8];
-      this.speedIndex = 0;
+      // v3.2 · 与规范一致的倍速档位：0.75× / 1.0× / 1.25× / 1.5×（默认 1.0×）
+      this.speeds = [0.75, 1.0, 1.25, 1.5];
+      this.speedIndex = 1;
       this.activePara = -1;
       this.follow = true;
       if (!this.available) return;
@@ -437,7 +443,10 @@
         if (action === 'speed') {
           self.speedIndex = (self.speedIndex + 1) % self.speeds.length;
           self.audio.playbackRate = self.speeds[self.speedIndex];
-          if (speedBtn) speedBtn.textContent = self.speeds[self.speedIndex].toFixed(2).replace(/0$/, '') + 'x';
+          if (speedBtn) {
+            speedBtn.textContent = formatRate(self.speeds[self.speedIndex]);
+            speedBtn.setAttribute('aria-label', '播放速度 ' + formatRate(self.speeds[self.speedIndex]));
+          }
         }
       });
 
@@ -487,6 +496,10 @@
         }
       });
 
+      if (speedBtn) {
+        speedBtn.textContent = formatRate(this.speeds[this.speedIndex]);
+        speedBtn.setAttribute('aria-label', '播放速度 ' + formatRate(this.speeds[this.speedIndex]));
+      }
       this.registerMediaSession();
       paintToggle(false);
     }
@@ -570,6 +583,348 @@
   LP.PodcastPlayer = PodcastPlayer;
 
   /* ----------------------------------------------------------------------
+     v3.2 · 段落小喇叭：仅当存在段落时间戳映射时显示，无时间戳平滑降级
+     ---------------------------------------------------------------------- */
+  function syncParaSpeakIcons() {
+    document.querySelectorAll('.para-speak').forEach(function (btn) { btn.remove(); });
+    var podcast = LP.podcast;
+    if (!podcast || !podcast.available || !Array.isArray(podcast.segments) || !podcast.segments.length) return;
+    var timed = {};
+    podcast.segments.forEach(function (seg) {
+      if (Number.isFinite(Number(seg.para_index)) && isFinite(Number(seg.start_sec))) {
+        timed[Number(seg.para_index)] = true;
+      }
+    });
+    Array.from(body.querySelectorAll('.para-block')).forEach(function (block) {
+      if (!timed[Number(block.getAttribute('data-para-index'))]) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'para-speak';
+      btn.setAttribute('data-action', 'podcast-seek-para');
+      btn.setAttribute('data-para-index', block.getAttribute('data-para-index') || '');
+      btn.setAttribute('aria-label', '跳到本段音频');
+      btn.title = '跳到本段音频';
+      btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h3l5 4V5L7 9H4z"></path><path d="M16.5 8.5a5 5 0 0 1 0 7"></path></svg>';
+      block.insertBefore(btn, block.firstChild);
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     v3.2 · 双击 / 划词即查浮卡
+     - 优先读当前文章内嵌词表（零网络，静态站离线可用）
+     - 未命中且处于本地预览环境时请求 /api/mastery/lookup?word=...
+     - 纯静态环境给出 Cambridge / Bing 外链兜底
+     - 内置「加入生词本」「标为已掌握」，联动 IndexedDB 与页面高亮
+     ---------------------------------------------------------------------- */
+  function initWordBubble() {
+    var data = readArticleAudio();
+    var vocabMap = {};
+    (data.vocab || []).forEach(function (v) {
+      if (!v || !v.term) return;
+      vocabMap[String(v.term).trim().toLowerCase()] = v;
+      if (v.surface) vocabMap[String(v.surface).trim().toLowerCase()] = v;
+    });
+
+    var masteredKey = 'lexipress_mastered_words';
+    var mastered = {};
+    (LP.readJSON ? LP.readJSON(masteredKey, []) : []).forEach(function (word) {
+      mastered[String(word).trim().toLowerCase()] = true;
+    });
+
+    var bubble = document.createElement('div');
+    bubble.className = 'word-bubble';
+    bubble.setAttribute('data-role', 'word-bubble');
+    bubble.setAttribute('role', 'dialog');
+    bubble.setAttribute('aria-label', '即时查词');
+    bubble.hidden = true;
+    bubble.innerHTML =
+      '<div class="word-bubble__head">' +
+        '<span class="word-bubble__term" data-role="wb-term"></span>' +
+        '<span class="word-bubble__pos" data-role="wb-pos" hidden></span>' +
+        '<button type="button" class="word-bubble__close" data-wb="close" aria-label="关闭">×</button>' +
+      '</div>' +
+      '<p class="word-bubble__phonetic" data-role="wb-phonetic" hidden></p>' +
+      '<p class="word-bubble__meaning" data-role="wb-meaning"></p>' +
+      '<p class="word-bubble__context" data-role="wb-context" hidden></p>' +
+      '<p class="word-bubble__hint" data-role="wb-hint" hidden></p>' +
+      '<div class="word-bubble__links" data-role="wb-links" hidden>' +
+        '<a data-role="wb-cambridge" target="_blank" rel="noopener noreferrer">Cambridge ↗</a>' +
+        '<a data-role="wb-bing" target="_blank" rel="noopener noreferrer">Bing 词典 ↗</a>' +
+      '</div>' +
+      '<div class="word-bubble__foot">' +
+        '<button type="button" class="word-bubble__speak" data-wb="speak" aria-label="朗读该词" title="朗读">🔊</button>' +
+        '<button type="button" data-wb="save">☆ 加入生词本</button>' +
+        '<button type="button" data-wb="mastered">✓ 标为已掌握</button>' +
+      '</div>';
+    document.body.appendChild(bubble);
+
+    function ref(name) { return bubble.querySelector('[data-role="wb-' + name + '"]'); }
+    var refs = {
+      term: ref('term'), pos: ref('pos'), phonetic: ref('phonetic'), meaning: ref('meaning'),
+      context: ref('context'), hint: ref('hint'), links: ref('links'),
+      cambridge: ref('cambridge'), bing: ref('bing')
+    };
+    var state = { entry: null, rect: null, seq: 0, controller: null };
+
+    function isLocalPreview() {
+      var host = (location.hostname || '').toLowerCase();
+      return host === 'localhost' || host === '127.0.0.1' || host === '::1' || location.protocol === 'file:';
+    }
+
+    function positionFor(rect) {
+      if (!rect) return;
+      var width = bubble.offsetWidth;
+      var height = bubble.offsetHeight;
+      var gap = 12;
+      var left = rect.left + rect.width / 2 - width / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - width - 12));
+      var top = rect.top - height - gap;
+      if (top < 12) top = rect.bottom + gap;
+      if (top + height > window.innerHeight - 12) top = window.innerHeight - height - 12;
+      bubble.style.left = Math.round(Math.max(12, left)) + 'px';
+      bubble.style.top = Math.round(Math.max(12, top)) + 'px';
+    }
+
+    function syncButtons() {
+      if (!state.entry) return;
+      var term = String(state.entry.term || '');
+      var key = term.trim().toLowerCase();
+      var saveBtn = bubble.querySelector('[data-wb="save"]');
+      var masteredBtn = bubble.querySelector('[data-wb="mastered"]');
+      var saved = typeof LP.isSaved === 'function' && LP.isSaved(term);
+      saveBtn.textContent = saved ? '★ 已在生词本' : '☆ 加入生词本';
+      saveBtn.disabled = saved;
+      var done = !!mastered[key];
+      masteredBtn.textContent = done ? '✓ 已掌握' : '✓ 标为已掌握';
+      masteredBtn.disabled = done;
+      Array.from(body.querySelectorAll('.vocab-term')).forEach(function (mark) {
+        if (String(mark.getAttribute('data-term') || '').trim().toLowerCase() === key) {
+          mark.classList.toggle('is-mastered', done);
+        }
+      });
+    }
+
+    function render(entry, rect) {
+      state.entry = entry;
+      state.rect = rect;
+      refs.term.textContent = entry.term || '';
+      refs.pos.textContent = entry.pos || '';
+      refs.pos.hidden = !entry.pos;
+      refs.phonetic.textContent = entry.phonetic || '';
+      refs.phonetic.hidden = !entry.phonetic;
+      refs.meaning.textContent = entry.meaning_zh || '本地词表暂无释义，可点下方外链查词。';
+      refs.hint.hidden = true;
+      refs.links.hidden = true;
+      refs.context.textContent = entry.context_en || '';
+      refs.context.hidden = !entry.context_en;
+      var encoded = encodeURIComponent(String(entry.term || '').toLowerCase());
+      refs.cambridge.href = 'https://dictionary.cambridge.org/dictionary/english/' + encoded;
+      refs.bing.href = 'https://www.bing.com/search?q=' + encoded + '+definition';
+      bubble.hidden = false;
+      document.body.classList.add('has-word-bubble');
+      positionFor(rect);
+      syncButtons();
+    }
+
+    function close() {
+      if (bubble.hidden) return;
+      bubble.hidden = true;
+      document.body.classList.remove('has-word-bubble');
+      if (state.controller) state.controller.abort();
+      state.controller = null;
+      state.entry = null;
+    }
+
+    function showFallbackHint() {
+      if (!state.entry || state.entry.fromVocab) return;
+      refs.hint.textContent = isLocalPreview()
+        ? '本地词库暂无释义，可点外链查词或自行添加笔记。'
+        : '离线静态站暂无法联网查词，可点外链查询。';
+      refs.hint.hidden = false;
+      refs.links.hidden = false;
+      positionFor(state.rect);
+    }
+
+    function lookupLocal(word, seq) {
+      if (!isLocalPreview()) { showFallbackHint(); return; }
+      var controller = new AbortController();
+      state.controller = controller;
+      var timer = setTimeout(function () { controller.abort(); }, 4000);
+      fetch('/api/mastery/lookup?word=' + encodeURIComponent(word), {
+        signal: controller.signal, credentials: 'same-origin'
+      }).then(function (response) {
+        return response.ok ? response.json() : null;
+      }).then(function (payload) {
+        clearTimeout(timer);
+        if (seq !== state.seq || !state.entry) return;
+        var info = (payload && payload.data) || {};
+        if (info.phonetic) {
+          state.entry.phonetic = info.phonetic;
+          refs.phonetic.textContent = info.phonetic;
+          refs.phonetic.hidden = false;
+        }
+        if (info.meaning_zh) {
+          state.entry.meaning_zh = info.meaning_zh;
+          refs.meaning.textContent = info.meaning_zh;
+          refs.hint.hidden = true;
+          refs.links.hidden = true;
+        } else {
+          showFallbackHint();
+        }
+        if (info.effective || info.pinned) {
+          mastered[word] = true;
+          if (LP.writeJSON) LP.writeJSON(masteredKey, Object.keys(mastered));
+          syncButtons();
+        }
+        positionFor(state.rect);
+      }).catch(function () {
+        clearTimeout(timer);
+        if (seq !== state.seq) return;
+        showFallbackHint();
+      });
+    }
+
+    function open(word, rect, paraEn) {
+      var key = String(word || '').trim().toLowerCase();
+      if (!/^[a-z][a-z'’-]{1,31}$/.test(key)) return false;
+      state.seq += 1;
+      var seq = state.seq;
+      if (state.controller) state.controller.abort();
+      var vocab = vocabMap[key] || null;
+      var context = paraEn ? String(paraEn.textContent || '').replace(/§\d+/g, '').trim() : '';
+      var sentence = context;
+      if (context) {
+        var parts = context.match(/[^.!?]+[.!?]*/g) || [];
+        var escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        var pattern = new RegExp('\\b' + escaped + '\\b', 'i');
+        sentence = (parts.find(function (piece) { return pattern.test(piece); }) || context).trim();
+      }
+      var entry = vocab
+        ? Object.assign({}, vocab, { term: vocab.term || word, context_en: vocab.context_en || sentence })
+        : { term: String(word).trim(), context_en: sentence };
+      entry.fromVocab = !!vocab;
+      render(entry, rect);
+      if (!vocab) lookupLocal(key, seq);
+      return true;
+    }
+
+    function readSelection() {
+      var selection = window.getSelection ? window.getSelection() : null;
+      if (!selection || selection.isCollapsed || !selection.rangeCount) return null;
+      var text = String(selection.toString() || '').trim();
+      if (!/^[A-Za-z][A-Za-z'’-]{1,31}$/.test(text)) return null;
+      var range = selection.getRangeAt(0);
+      var node = range.commonAncestorContainer;
+      if (node && node.nodeType === 3) node = node.parentElement;
+      if (!node || typeof node.closest !== 'function') return null;
+      if (node.closest('.vocab-term, button, a')) return null;
+      var paraEn = node.closest('.para-en');
+      if (!paraEn || !body.contains(paraEn)) return null;
+      return { word: text, rect: range.getBoundingClientRect(), para: paraEn };
+    }
+
+    body.addEventListener('mouseup', function (event) {
+      if (event.target.closest('.vocab-term, button, a')) return;
+      setTimeout(function () {
+        var picked = readSelection();
+        if (picked) open(picked.word, picked.rect, picked.para);
+      }, 0);
+    });
+
+    // 捕获阶段拦截双击，避免与逐段伴读的 dblclick 冲突。
+    body.addEventListener('dblclick', function (event) {
+      if (event.target.closest('.vocab-term, button, a')) return;
+      var picked = readSelection();
+      if (picked && open(picked.word, picked.rect, picked.para)) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+
+    document.addEventListener('mousedown', function (event) {
+      if (bubble.hidden || bubble.contains(event.target)) return;
+      close();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !bubble.hidden) close();
+    });
+
+    window.addEventListener('scroll', function () {
+      if (!bubble.hidden) close();
+    }, { passive: true });
+
+    bubble.addEventListener('click', async function (event) {
+      var btn = event.target.closest('[data-wb]');
+      if (!btn || !state.entry) return;
+      var action = btn.getAttribute('data-wb');
+      if (action === 'close') { close(); return; }
+      var term = String(state.entry.term || '');
+      if (!term) return;
+      if (action === 'speak') { LP.speak(term); return; }
+
+      if (action === 'save') {
+        if (typeof LP.isSaved === 'function' && LP.isSaved(term)) { LP.toast('已在生词本'); return; }
+        var entry = Object.assign({}, state.entry);
+        delete entry.fromVocab;
+        entry.articleId = articleId;
+        entry.source = data.title || '';
+        btn.disabled = true;
+        try {
+          if (LP.vocabAtlas && LP.learningStore && LP.learningStore.ready) {
+            await LP.vocabAtlas.saveEntry(entry, null);
+          } else {
+            var result = LP.saveVocab(entry);
+            if (result && result.committed) await result.committed;
+          }
+          LP.toast('已加入生词本 · ' + term);
+        } catch (error) {
+          LP.toast((error && error.message) || '保存失败，请重试');
+        } finally {
+          btn.disabled = false;
+          syncButtons();
+        }
+        return;
+      }
+
+      if (action === 'mastered') {
+        var key = term.trim().toLowerCase();
+        if (mastered[key]) { LP.toast('已标记为掌握'); return; }
+        btn.disabled = true;
+        try {
+          if (isLocalPreview()) {
+            var response = await fetch('/api/mastery/known-words', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'same-origin',
+              body: JSON.stringify({ words: [term], mode: 'merge' })
+            });
+            if (!response.ok) throw new Error('本地熟词表写入失败');
+          }
+          var masteredEntry = Object.assign({}, state.entry, { srs_level: 4 });
+          delete masteredEntry.fromVocab;
+          var saved = LP.saveVocab(masteredEntry);
+          if (saved && saved.committed) await saved.committed;
+          mastered[key] = true;
+          if (LP.writeJSON) LP.writeJSON(masteredKey, Object.keys(mastered));
+          LP.toast('已标为掌握 · ' + term);
+        } catch (error) {
+          LP.toast((error && error.message) || '标记失败，请重试');
+        } finally {
+          btn.disabled = false;
+          syncButtons();
+        }
+      }
+    });
+
+    LP.wordBubble = {
+      close: close,
+      isOpen: function () { return !bubble.hidden; },
+      openFor: function (word) { return open(word, { left: 24, top: 120, width: 0, bottom: 160, right: 24 }, null); }
+    };
+  }
+
+  /* ----------------------------------------------------------------------
      快捷键
      ---------------------------------------------------------------------- */
   function bindShortcuts() {
@@ -617,7 +972,10 @@
     bindTabs(sheet || document);
     bindSpoiler();
     bindAaPanel();
+    // v3.2 浮卡须在 ReadAlongController 注册 dblclick 之前完成捕获监听。
+    initWordBubble();
     LP.podcast = new PodcastPlayer();
+    syncParaSpeakIcons();
     initMarkRead();
     bindShortcuts();
     initSentenceLinker();

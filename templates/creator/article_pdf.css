@@ -320,3 +320,63 @@ body {
   display: flex;
   justify-content: space-between;
 }
+
+/* ---------------------------------------------------------------------------
+ * v3.2 · iPad / 打印分栏笔记版（variant="notes"）
+ * 左 62% 纯英文正文，右 38% 浅灰横线批注区，A4 舒适排版
+ * --------------------------------------------------------------------------- */
+.notes-header {
+  border-bottom: 1.25pt solid #1D1D1F;
+  padding-bottom: 10pt;
+  margin-bottom: 14pt;
+}
+.notes-title-zh {
+  font-size: 12pt;
+  color: #6E6E73;
+  margin: 2pt 0 4pt;
+}
+.notes-grid {
+  display: grid;
+  grid-template-columns: 62fr 38fr;
+  gap: 14pt;
+  align-items: start;
+}
+.notes-para {
+  margin-bottom: 12pt;
+  break-inside: avoid;
+}
+.notes-para .para-en {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 10.4pt;
+  line-height: 1.62;
+  color: #1D1D1F;
+  margin: 0;
+  text-align: left;
+}
+.notes-right {
+  border-left: 0.75pt dashed #D2D2D7;
+  padding-left: 10pt;
+}
+.notes-lines {
+  min-height: 74pt;
+  margin-bottom: 12pt;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  break-inside: avoid;
+}
+.notes-line {
+  display: block;
+  height: 0.5pt;
+  background: #E5E5EA;
+  width: 100%;
+}
+.notes-vocab {
+  margin-top: 16pt;
+  break-before: page;
+}
+.notes-vocab .vocab-blank-line {
+  border-bottom: 0.6pt solid #C7C7CC;
+  height: 14pt;
+  margin-top: 6pt;
+}

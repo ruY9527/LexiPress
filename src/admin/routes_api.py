@@ -10,20 +10,26 @@ import asyncio
 import json
 import os
 import subprocess
+import tempfile
 import time
+import uuid
 from pathlib import Path
+
+import yaml
+
 from typing import Any, Literal
 from urllib.parse import quote
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from fastapi import APIRouter, Body, HTTPException, Query, Request
+from fastapi import APIRouter, Body, File, HTTPException, Query, Request, UploadFile
 from fastapi.responses import FileResponse, StreamingResponse
 
 from .. import social_bridge as social
 from ..builder import SiteBuilder
 from ..config import (
     DATA_DIR,
+    DICT_CACHE_FILE,
     DIST_DIR,
     OUTPUT_DIR,
     ROOT_DIR,
@@ -419,9 +425,27 @@ async def clip_article(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
     words = count_words(" ".join(paragraphs))
     if not words:
         raise HTTPException(422, "未找到可剪藏的英文正文")
+
+    # v3.2 · 一条龙参数严格校验（避免字符串 "true" 被误当作 False）
+    for flag in ("auto_parse", "auto_creator_pack"):
+        if flag in payload and not isinstance(payload[flag], bool):
+            raise HTTPException(status_code=422, detail=f"{flag} 必须是布尔值")
+    auto_parse = bool(payload.get("auto_parse", False))
+    auto_pack = bool(payload.get("auto_creator_pack", False))
+    if auto_pack:
+        auto_parse = True
+    card_template = str(payload.get("card_template") or "apple-minimal")
+    if card_template not in (
+        "apple-minimal", "editorial-paper", "dark-gold", "vocab-notes", "deep-ink"
+    ):
+        raise HTTPException(status_code=422, detail="card_template 不是合法卡片主题")
+    audio_mode = str(payload.get("audio_mode") or "none")
+    if audio_mode not in ("both", "bilingual", "en", "none"):
+        raise HTTPException(status_code=422, detail="audio_mode 不是合法语音模式")
+
     storage = get_storage()
     existing = storage.get_article_by_hash(url_hash(url))
-    if existing:
+    if existing and not (auto_parse or auto_pack):
         return ok({"id": existing["id"], "word_count": existing["word_count"], "title": existing["title"], "duplicate": True}, "文章已在库中")
     title = str(payload.get("title") or parsed_url.hostname).strip() or parsed_url.hostname
     raw_tags = payload.get("tags") or []
@@ -446,9 +470,52 @@ async def clip_article(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
     storage.upsert_source(SourceConfig(id="clipper", name="Browser Clipper", type=SourceType.MANUAL_URL))
     storage.upsert_article(article)
     LOG_BUS.emit("INFO", f"浏览器剪藏：{article.title} · {words} 词", scope="clipper")
-    return ok({"id": article.id, "word_count": words, "title": article.title,
-               "primary_category": article.primary_category, "content_type": article.content_type,
-               "tags": article.tags}, "剪藏成功")
+    result: dict[str, Any] = {
+        "id": article.id, "word_count": words, "title": article.title,
+        "primary_category": article.primary_category, "content_type": article.content_type,
+        "tags": article.tags, "duplicate": False,
+    }
+
+    if auto_parse or auto_pack:
+        target_id = article.id
+        task_name = "creator" if auto_pack else "parse"
+
+        async def chain() -> dict[str, Any]:
+            from ..parser import ParseService
+
+            service = ParseService(storage=storage, settings=load_settings())
+            parse_result = await service.parse_by_id(target_id, publish=False)
+            if not parse_result.get("ok"):
+                raise RuntimeError(parse_result.get("message", "解析失败"))
+            if not auto_pack:
+                return {"stage": "parsed", "parse": parse_result}
+            from ..creator_pack import run_creator_pack
+
+            pack_result = await run_creator_pack(
+                article_id=target_id,
+                template=card_template,
+                audio_mode=audio_mode,
+                skip_crawl=True,
+                force=True,
+                settings=load_settings(),
+                storage=storage,
+            )
+            return {"stage": "creator_pack", "parse": parse_result, "pack": pack_result}
+
+        try:
+            chain_result = await TASKS.run(
+                task_name, chain,
+                task_label="剪藏后一键解析并出素材包" if auto_pack else "剪藏后解析",
+            )
+        except TaskConflict as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+        result["auto_result"] = chain_result
+        result["creator_url"] = "/creator" if auto_pack else ""
+        message = "已剪藏并生成素材包，可前往素材工厂查看" if auto_pack else "已剪藏并完成解析"
+    else:
+        message = "剪藏成功"
+
+    return ok(result, message)
 
 
 @router.get("/articles/{article_id}/parsed")
@@ -1271,6 +1338,15 @@ async def lookup_mastery_word(word: str = Query(default="", min_length=1)) -> di
     badges = tag_word_exams(term)
     badge_to_id = {meta["badge"]: meta["id"] for meta in TIER_CATALOG}
     tiers = [TIER_BY_ID[badge_to_id[badge]] for badge in badges if badge in badge_to_id]
+    # v3.2 · 阅读站划词浮卡复用本地词典缓存（零网络、零 Key），仅供离线查词兜底。
+    cached: dict[str, Any] = {}
+    try:
+        if DICT_CACHE_FILE.exists():
+            payload = json.loads(DICT_CACHE_FILE.read_text(encoding="utf-8"))
+            if isinstance(payload, dict) and isinstance(payload.get(term), dict):
+                cached = payload[term]
+    except (OSError, ValueError):
+        cached = {}
     return ok(
         {
             "word": term,
@@ -1280,6 +1356,8 @@ async def lookup_mastery_word(word: str = Query(default="", min_length=1)) -> di
             "pinned": is_pinned,
             "effective": bool(candidates & effective),
             "will_skip": bool(candidates & effective) and not is_pinned,
+            "phonetic": str(cached.get("phonetic") or ""),
+            "meaning_zh": str(cached.get("meaning_zh") or ""),
         }
     )
 
@@ -1443,6 +1521,14 @@ class CreatorRunRequest(BaseModel):
     card_template: Literal["apple-minimal", "editorial-paper", "dark-gold", "vocab-notes", "deep-ink"] = "apple-minimal"
     skip_crawl: bool = False
     force: bool = False
+    # v3.2 · 单次覆盖参数（全部可选，缺省沿用 settings.yaml / 自动翻译）
+    cover_title_zh: str = Field(default="", max_length=80)
+    brand_name: str = Field(default="", max_length=40)
+    brand_subtitle: str = Field(default="", max_length=60)
+    footer_note: str = Field(default="", max_length=60)
+    custom_cover_path: str = Field(default="", max_length=500)
+    overflow_mode: Literal["", "auto", "compact", "none"] = ""
+    pdf_notes: bool = False
 
 
 def _relative_posix(path: Path, base: Path) -> str:
@@ -1455,14 +1541,20 @@ def _relative_posix(path: Path, base: Path) -> str:
 
 
 def _creator_pack_pdf_fields(pack_dir: Path, data: dict[str, Any]) -> dict[str, Any]:
-    """从 manifest 抽取 2 份 A4 PDF 的相对路径（不存在则回退扫描 ``pdf/`` 目录）。"""
+    """从 manifest 抽取 2~3 份 A4 PDF 的相对路径（不存在则回退扫描 ``pdf/`` 目录）。"""
 
     pdf = data.get("pdf") if isinstance(data.get("pdf"), dict) else {}
+    pdf_dir = pack_dir / "pdf"
     bilingual = str(pdf.get("bilingual_pdf") or "").strip()
     en_only = str(pdf.get("en_only_pdf") or "").strip()
+    notes = str(pdf.get("notes_pdf") or "").strip()
+
+    if not notes and pdf_dir.is_dir():
+        for candidate in sorted(pdf_dir.glob("*_notes.pdf")):
+            notes = str(candidate)
+            break
 
     if not bilingual or not en_only:
-        pdf_dir = pack_dir / "pdf"
         if pdf_dir.is_dir():
             for candidate in sorted(pdf_dir.glob("*.pdf")):
                 name = candidate.name.lower()
@@ -1473,11 +1565,14 @@ def _creator_pack_pdf_fields(pack_dir: Path, data: dict[str, Any]) -> dict[str, 
 
     bi_rel = _relative_posix(Path(bilingual), pack_dir) if bilingual else ""
     en_rel = _relative_posix(Path(en_only), pack_dir) if en_only else ""
+    notes_rel = _relative_posix(Path(notes), pack_dir) if notes else ""
     return {
         "pdf_bilingual": bi_rel,
         "pdf_en_only": en_rel,
+        "pdf_notes": notes_rel,
         "has_bilingual_pdf": bool(bi_rel),
         "has_en_only_pdf": bool(en_rel),
+        "has_notes_pdf": bool(notes_rel),
     }
 
 
@@ -1566,10 +1661,12 @@ async def creator_packs(limit: int = Query(default=CREATOR_PACK_LIMIT, ge=1, le=
 CREATOR_PDF_FIELDS: dict[str, str] = {
     "bilingual": "pdf_bilingual",
     "en_only": "pdf_en_only",
+    "notes": "pdf_notes",
 }
 CREATOR_PDF_LABELS: dict[str, str] = {
     "bilingual": "双语精读 PDF（带翻译）",
     "en_only": "纯英文阅读 PDF（无翻译）",
+    "notes": "分栏笔记版 PDF（iPad / 打印）",
 }
 
 
@@ -1618,6 +1715,30 @@ async def creator_pack_file(
     )
 
 
+@router.post("/creator/cover-upload")
+async def creator_cover_upload(file: UploadFile = File(...)) -> dict[str, Any]:
+    """上传本次生成的自定义封面图（PNG/JPEG/WEBP，≤8MB），落盘到用户数据目录。"""
+
+    allowed = {"image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp"}
+    suffix = allowed.get(str(file.content_type or "").lower(), "")
+    if not suffix:
+        raise HTTPException(status_code=422, detail="封面只支持 PNG / JPEG / WEBP 图片")
+    content = await file.read(8 * 1024 * 1024 + 1)
+    if len(content) > 8 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="封面图不能超过 8MB")
+    if suffix == ".png" and not content.startswith(b"\x89PNG\r\n\x1a\n"):
+        raise HTTPException(status_code=422, detail="PNG 文件头校验失败")
+    if suffix == ".jpg" and not content.startswith(b"\xff\xd8\xff"):
+        raise HTTPException(status_code=422, detail="JPEG 文件头校验失败")
+    upload_dir = USER_DATA_ROOT / "data" / "custom_covers"
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    dest = upload_dir / f"cover_{uuid.uuid4().hex[:16]}{suffix}"
+    tmp = dest.with_suffix(dest.suffix + ".tmp")
+    tmp.write_bytes(content)
+    os.replace(tmp, dest)
+    return ok({"path": str(dest), "name": file.filename or dest.name}, "封面已上传，可在生成时选用")
+
+
 @router.post("/creator/run")
 async def creator_run(payload: CreatorRunRequest) -> dict[str, Any]:
     """触发每日素材包生成（与解析/构建等长任务共用并发闸门，重复触发 409）。"""
@@ -1627,6 +1748,16 @@ async def creator_run(payload: CreatorRunRequest) -> dict[str, Any]:
             status_code=409,
             detail="素材包正在生成中，请查看实时日志流（/logs）观察进度",
         )
+
+    # v3.2：自定义封面只允许来自用户数据目录的专用上传区，杜绝任意本地文件读取
+    if payload.custom_cover_path:
+        cover_root = (USER_DATA_ROOT / "data" / "custom_covers").resolve()
+        try:
+            cover_target = Path(payload.custom_cover_path).resolve()
+        except OSError as exc:
+            raise HTTPException(status_code=422, detail="自定义封面路径无效") from exc
+        if not cover_target.is_relative_to(cover_root) or not cover_target.is_file():
+            raise HTTPException(status_code=422, detail="自定义封面必须来自封面上传区")
 
     settings = load_settings()
     storage = get_storage()
@@ -1652,6 +1783,13 @@ async def creator_run(payload: CreatorRunRequest) -> dict[str, Any]:
             force=payload.force,
             settings=settings,
             storage=storage,
+            cover_title_zh=payload.cover_title_zh,
+            brand_name=payload.brand_name,
+            brand_subtitle=payload.brand_subtitle,
+            footer_note=payload.footer_note,
+            custom_cover_path=payload.custom_cover_path,
+            overflow_mode=payload.overflow_mode,
+            pdf_notes=payload.pdf_notes,
         )
 
     try:
@@ -1875,6 +2013,22 @@ async def creator_draft_preview(pack_name: str, platform: str = Query(default="x
     payload["publish_status"] = _social_ledger().get(pack_dir.name)
     payload["platform_state"] = payload["publish_status"][social.canonical_platform(key)]
     return ok(payload)
+
+
+@router.get("/creator/packs/{pack_name}/wechat-html")
+async def creator_wechat_html(pack_name: str) -> dict[str, Any]:
+    """v3.2 · 生成公众号纯内联 CSS 富文本（无脚本 / 无外链样式）。"""
+
+    try:
+        pack_dir = social.resolve_pack_dir(pack_name, CREATOR_OUTPUT_DIR)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    try:
+        manifest = json.loads((pack_dir / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise HTTPException(status_code=422, detail=f"manifest.json 不可读：{exc}") from exc
+    rich_html = social.build_wechat_rich_html(manifest, pack_dir)
+    return ok({"html": rich_html, "pack_name": pack_dir.name, "char_count": len(rich_html)}, "公众号富文本已生成")
 
 
 @router.get("/creator/packs/{pack_name}/copy-snippet")
@@ -2269,3 +2423,255 @@ async def put_env_config(payload: EnvConfigRequest) -> dict[str, Any]:
         {"updated": changed, "env_exists": True, "values": env_values_payload()},
         f"已保存 {len(changed)} 项配置，密钥已脱敏存储",
     )
+
+
+# ---------------------------------------------------------------------------
+# v3.2 Phase 3 · 可视化系统设置 / 术语表 / 整库备份恢复
+# ---------------------------------------------------------------------------
+
+SETTINGS_EDITABLE_SECTIONS: tuple[str, ...] = (
+    "site", "harvester", "llm", "tutor", "admin", "tts", "media", "creator_brand",
+)
+
+
+class SettingsPayload(BaseModel):
+    """`PUT /api/settings`：仅白名单配置段可写，未知字段直接 422。"""
+
+    model_config = ConfigDict(extra="forbid")
+    sections: dict[str, dict[str, Any]] = Field(default_factory=dict)
+    llm_api_key: str | None = None
+    clear_llm_key: bool = False
+
+
+class TestLLMRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    base_url: str = ""
+    model: str = ""
+    api_key: str = ""
+    proxy: str = ""
+
+
+@router.get("/settings")
+async def get_settings_panel() -> dict[str, Any]:
+    """返回可编辑配置 + 脱敏密钥状态；**绝不回显明文 LLM_API_KEY**。"""
+
+    from ..config import SETTINGS_FILE
+
+    raw: dict[str, Any] = {}
+    try:
+        loaded = yaml.safe_load(SETTINGS_FILE.read_text(encoding="utf-8")) or {} if SETTINGS_FILE.exists() else {}
+        if isinstance(loaded, dict):
+            raw = loaded
+    except (OSError, yaml.YAMLError):
+        raw = {}
+    env_payload = env_values_payload()
+    llm_state = env_payload.get("LLM_API_KEY") or {}
+    settings = load_settings()
+    brand = getattr(settings, "creator_brand", None)
+    return ok(
+        {
+            "sections": {key: raw.get(key, {}) for key in SETTINGS_EDITABLE_SECTIONS},
+            "llm_api_key_set": bool(llm_state.get("configured")),
+            "llm_api_key_masked": str(llm_state.get("masked") or ""),
+            "env": env_payload,
+            "runtime_mode": describe_runtime().get("mode", "source"),
+            "user_data_root": str(USER_DATA_ROOT),
+            "tts_voices": settings.tts.voice_options(),
+            "card_themes": ["apple-minimal", "editorial-paper", "dark-gold", "vocab-notes"],
+            "overflow_modes": ["auto", "compact", "none"],
+            "brand_defaults": {
+                "brand_name": getattr(brand, "brand_name", "LexiPress"),
+                "brand_subtitle": getattr(brand, "brand_subtitle", ""),
+                "footer_note": getattr(brand, "footer_note", ""),
+            },
+        }
+    )
+
+
+@router.put("/settings")
+async def put_settings_panel(payload: SettingsPayload) -> dict[str, Any]:
+    """校验并原子写回 settings.yaml；新 Key 只写 `.env`，响应永不回传明文。"""
+
+    from ..config import SETTINGS_FILE, atomic_write_text
+
+    sections = payload.sections or {}
+    unknown = set(sections) - set(SETTINGS_EDITABLE_SECTIONS)
+    if unknown:
+        raise HTTPException(status_code=422, detail=f"不支持的配置段：{', '.join(sorted(unknown))}")
+    for key, value in sections.items():
+        if not isinstance(value, dict):
+            raise HTTPException(status_code=422, detail=f"{key} 配置段必须是对象")
+
+    existing: dict[str, Any] = {}
+    try:
+        loaded = yaml.safe_load(SETTINGS_FILE.read_text(encoding="utf-8")) or {} if SETTINGS_FILE.exists() else {}
+        if isinstance(loaded, dict):
+            existing = loaded
+    except (OSError, yaml.YAMLError):
+        existing = {}
+    for key, value in sections.items():
+        existing[key] = value
+
+    # 先验证新配置能被 load_settings 接受，再落盘，避免写坏配置导致后台无法启动。
+    candidate = SETTINGS_FILE.with_suffix(".yaml.validate")
+    tmp_text = yaml.safe_dump(existing, allow_unicode=True, sort_keys=False)
+    candidate.write_text(tmp_text, encoding="utf-8")
+    try:
+        loaded = yaml.safe_load(tmp_text) or {}
+        if not isinstance(loaded, dict):
+            raise ValueError("配置根节点必须是对象")
+    except (yaml.YAMLError, ValueError) as exc:
+        candidate.unlink(missing_ok=True)
+        raise HTTPException(status_code=422, detail=f"配置内容无效：{exc}") from exc
+    candidate.unlink(missing_ok=True)
+
+    atomic_write_text(SETTINGS_FILE, tmp_text)
+
+    key_updated = False
+    if payload.clear_llm_key:
+        write_env_atomic({"LLM_API_KEY": ""})
+        os.environ["LLM_API_KEY"] = ""
+        key_updated = True
+    elif payload.llm_api_key and str(payload.llm_api_key).strip() not in ("", ENV_UNCHANGED):
+        write_env_atomic({"LLM_API_KEY": str(payload.llm_api_key).strip()})
+        os.environ["LLM_API_KEY"] = str(payload.llm_api_key).strip()
+        key_updated = True
+
+    load_settings(reload=True)
+    LOG_BUS.emit("INFO", f"已更新系统设置：{', '.join(sections) or '无配置段变更'}", scope="config")
+    return ok(
+        {
+            "updated": sorted(sections),
+            "llm_api_key_updated": key_updated,
+            "llm_api_key_masked": (env_values_payload().get("LLM_API_KEY") or {}).get("masked", ""),
+            "runtime_mode": describe_runtime().get("mode", "source"),
+            "user_data_root": str(USER_DATA_ROOT),
+        },
+        "系统设置已保存并立即生效",
+    )
+
+
+@router.post("/settings/test-llm")
+async def test_llm_connection(payload: TestLLMRequest) -> dict[str, Any]:
+    """最小化连通性探测；仅返回延迟与结果，绝不回显密钥。"""
+
+    settings = load_settings()
+    base_url = str(payload.base_url or settings.llm.base_url).strip().rstrip("/")
+    model = str(payload.model or settings.llm.model).strip()
+    api_key = str(payload.api_key or "").strip()
+    if api_key in ("", ENV_UNCHANGED):
+        api_key = settings.llm.api_key
+    if not api_key:
+        raise HTTPException(status_code=422, detail="请填写 LLM_API_KEY 后再测试连通性")
+    if not base_url.startswith(("http://", "https://")):
+        raise HTTPException(status_code=422, detail="Base URL 必须以 http:// 或 https:// 开头")
+
+    started = time.perf_counter()
+    try:
+        import httpx
+
+        proxy = str(payload.proxy or settings.harvester.proxy or "").strip() or None
+        kwargs: dict[str, Any] = {"timeout": httpx.Timeout(15.0, connect=8.0)}
+        if proxy:
+            kwargs["proxy"] = proxy
+        async with httpx.AsyncClient(**kwargs) as client:
+            response = await client.post(
+                f"{base_url}/chat/completions",
+                headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+                json={"model": model, "messages": [{"role": "user", "content": "ping"}], "max_tokens": 8},
+            )
+            response.raise_for_status()
+            data = response.json()
+        ok_flag = bool(isinstance(data, dict) and data.get("choices"))
+        message = "连接正常" if ok_flag else "接口返回结构异常"
+    except Exception as exc:  # noqa: BLE001 - 探测失败正常返回结构化结果
+        ok_flag = False
+        message = f"连接失败：{type(exc).__name__}"
+    latency_ms = int((time.perf_counter() - started) * 1000)
+    return ok({"ok": ok_flag, "latency_ms": latency_ms, "message": message}, message)
+
+
+class GlossaryPayload(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    version: int = 1
+    exact_terms: dict[str, str] = Field(default_factory=dict)
+    post_zh_fixes: dict[str, str] = Field(default_factory=dict)
+
+
+@router.get("/glossary")
+async def get_glossary() -> dict[str, Any]:
+    from ..glossary import load_glossary
+
+    table = load_glossary()
+    return ok({**table, "user_path": str(USER_DATA_ROOT / "data" / "glossary.json")})
+
+
+@router.put("/glossary")
+async def put_glossary(payload: GlossaryPayload) -> dict[str, Any]:
+    from ..glossary import save_user_glossary
+
+    merged = save_user_glossary(payload.model_dump())
+    LOG_BUS.emit("INFO", "已更新用户外刊术语表", scope="config")
+    return ok(merged, "术语表已保存")
+
+
+@router.post("/system/backup")
+async def system_backup() -> dict[str, Any]:
+    from ..backup import create_backup_zip
+
+    try:
+        result = await asyncio.to_thread(create_backup_zip)
+    except Exception as exc:  # noqa: BLE001
+        return fail(f"备份失败：{exc}")
+    LOG_BUS.emit("INFO", f"整库备份完成：{result['path']}", scope="system")
+    return ok(result, "备份已生成")
+
+
+@router.get("/system/backup/latest")
+async def system_backup_latest(download: bool = Query(default=True)) -> FileResponse:
+    """下载最近一份整库备份（严格限制在 backups 目录内）。"""
+
+    from ..backup import BACKUP_ROOT
+
+    candidates = sorted(
+        [p for p in BACKUP_ROOT.glob("backup_*.zip") if p.is_file()],
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
+    if not candidates:
+        raise HTTPException(status_code=404, detail="还没有备份文件，请先点击「生成备份」")
+    target = candidates[0].resolve()
+    if not target.is_relative_to(BACKUP_ROOT.resolve()):
+        raise HTTPException(status_code=403, detail="备份路径越界")
+    return FileResponse(
+        target,
+        media_type="application/zip",
+        filename=target.name if download else None,
+    )
+
+
+@router.post("/system/restore")
+async def system_restore(file: UploadFile = File(...)) -> dict[str, Any]:
+    from ..backup import BACKUP_ROOT, restore_backup_zip
+
+    name = str(file.filename or "").lower()
+    if not name.endswith(".zip"):
+        raise HTTPException(status_code=422, detail="恢复包必须是 .zip 文件")
+    content = await file.read(128 * 1024 * 1024 + 1)
+    if len(content) > 128 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="恢复包不能超过 128MB")
+    BACKUP_ROOT.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix="restore_upload_", suffix=".zip", dir=str(BACKUP_ROOT))
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(content)
+        result = await asyncio.to_thread(restore_backup_zip, Path(tmp_name))
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except Exception as exc:  # noqa: BLE001
+        return fail(f"恢复失败：{exc}")
+    finally:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+    LOG_BUS.emit("INFO", f"备份恢复完成：{result['restored_count']} 个文件", scope="system")
+    return ok(result, "恢复完成，已留存恢复前快照")

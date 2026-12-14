@@ -5,7 +5,7 @@ rem
 rem  All real logic lives in build_windows.ps1 (same folder).
 rem  Common switches:
 rem     build_windows.bat -SkipTests
-rem     build_windows.bat -Version 3.1.0
+rem     build_windows.bat -Version 3.2.0
 rem     build_windows.bat -SkipInstaller
 rem ===========================================================================
 setlocal

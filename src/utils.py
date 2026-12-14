@@ -427,6 +427,15 @@ _INLINE_MD_LINK_ANY_RE = re.compile(r"\[([^\]]*)\]\([^)]*\)")
 _BARE_URL_RE = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
 _MD_LEFTOVER_RE = re.compile(r"!\[|\]\(|\)\s*$")
 
+# v3.2 · 外刊图注/署名残渣（仅在短段落中命中，避免误杀正文引用）
+_NOISE_SHORTCAPTION_RES: tuple[re.Pattern[str], ...] = (
+    re.compile(r"^5W\s+Infographics\b", re.IGNORECASE),
+    re.compile(r"\bfor\s+Quanta\s+Magazine\s*$", re.IGNORECASE),
+    re.compile(r"^(?:Photo|Illustration|Credit|Image|Graphic|Chart|Source)\s*(?:by|:)\b", re.IGNORECASE),
+    re.compile(r"^Courtesy\s+of\b", re.IGNORECASE),
+    re.compile(r"^Getty\s+Images\b", re.IGNORECASE),
+)
+
 # 技术噪音 / URL 片段词黑名单（绝不允许进入生词表或卡片）
 _VOCAB_NOISE_TERMS: frozenset[str] = frozenset(
     """
@@ -457,6 +466,9 @@ def is_image_or_noise_paragraph(text: str) -> bool:
     if _CREDIT_PREFIX_RE.match(stripped) and count_words(stripped) < 18:
         return True
     if _CREDIT_BYLINE_RE.match(stripped) and count_words(stripped) <= 6:
+        return True
+    # v3.2：短于 12 词的图注/署名/版权残渣一律拦截
+    if count_words(stripped) < 12 and any(pattern.search(stripped) for pattern in _NOISE_SHORTCAPTION_RES):
         return True
     return False
 

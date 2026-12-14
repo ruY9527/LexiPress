@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""v3.1 · LexiPress Windows 打包规范（PyInstaller onedir）。
+"""v3.2 · LexiPress Windows 打包规范（PyInstaller onedir）。
 
 设计红线（plan/26 第 5.1 节）：
 1. **onedir 而非 onefile**：避免每次启动解压临时目录（5–10 秒卡顿 + 杀软高误报）。
@@ -37,7 +37,10 @@ DATAS: list[tuple[str, str]] = [(str(PROJECT_ROOT / "templates"), "templates")]
 for rel_src, rel_dst in (
     ("config/settings.yaml", "config"),
     ("config/feeds.yaml", "config"),
+    # v3.2 · 只读默认资产一律进 BUNDLE_ROOT；用户可写副本落 USER_DATA_ROOT。
+    ("data/glossary_default.json", "data"),
     ("data/wordlists", "data/wordlists"),
+    ("data/wordlists/idioms.json", "data/wordlists"),  # v3.2 高频短语库（显式声明防漏）
     (".env.example", "."),
     ("assets/lexipress.ico", "assets"),
 ):
@@ -71,8 +74,10 @@ HIDDEN_IMPORTS: list[str] = [
     "webview",
     "clr",
     "playwright.async_api",
-    # 本项目模块（v3.1 新增运行时路径 / 浏览器复用必须显式声明）
+    # 本项目模块（v3.1 运行时路径 / 浏览器复用；v3.2 术语表与备份为惰性导入，必须显式声明）
     "scripts.doctor",
+    "src.glossary",
+    "src.backup",
     "src.admin.app",
     "src.admin.routes_api",
     "src.admin.routes_pages",

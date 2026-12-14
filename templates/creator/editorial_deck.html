@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>{{ deck.cover_title_zh or deck.title_en }} · LexiPress</title>
+  <title>{{ deck.cover_title_zh or deck.title_en }} · {{ brand.brand_name }}</title>
   <style>{{ inline_css | safe }}</style>
 </head>
 <body class="theme--{{ theme }}" style="--slide-w: {{ width }}px; --slide-h: {{ height }}px;">
@@ -23,8 +23,9 @@
         {% endif %}
         <div class="cover-hero__fade"></div>
         <div class="cover-top-bar">
-          <span class="cover-brand">今日外刊精读</span>
+          <span class="cover-brand">{{ brand.brand_subtitle }}</span>
           <div class="cover-badges">
+            {% if deck.cover_badge %}<span class="cover-badge cover-badge--part">{{ deck.cover_badge }}</span>{% endif %}
             {% if deck.category_label %}<span class="cover-badge">{{ deck.category_label }}</span>{% endif %}
             {% if deck.content_type_label %}<span class="cover-badge">{{ deck.content_type_label }}</span>{% endif %}
             {% if deck.difficulty %}<span class="cover-badge cover-badge--accent">{{ deck.difficulty }}</span>{% endif %}
@@ -39,7 +40,7 @@
           {% if slide.lead_zh %}<p class="cover-lead">{{ slide.lead_zh }}</p>{% endif %}
         </div>
         <div class="cover-footer">
-          <span class="cover-meta">{{ deck.source }}{% if deck.published_at %} · {{ deck.published_at }}{% endif %}</span>
+          <span class="cover-meta">{{ brand.brand_name }} · {{ deck.source }}{% if deck.published_at %} · {{ deck.published_at }}{% endif %}</span>
           <span class="cover-swipe">左滑阅读全文 →</span>
         </div>
       </div>
@@ -155,7 +156,7 @@
         </div>
       </div>
       <footer class="slide-foot">
-        <span>{{ deck.source }} · 全文双语对照</span>
+        <span>{{ brand.brand_name }} · {{ deck.source }} · {{ brand.footer_note }}</span>
         <span class="slide-foot__cta">左滑继续阅读 →</span>
       </footer>
     </section>
@@ -216,7 +217,7 @@
         </div>
         <div class="square-foot">
           <span>{{ deck.source }} · {{ deck.difficulty }}</span>
-          <span>LexiPress 每日外刊</span>
+          <span>{{ brand.brand_name }} · {{ brand.brand_subtitle }}</span>
         </div>
       </div>
     </div>
@@ -225,6 +226,6 @@
 
 </div>
 <script id="fulltext-paragraphs-json" type="application/json">{{ deck.fulltext_paragraphs | tojson }}</script>
-<script id="deck-meta-json" type="application/json">{{ {"source": deck.source, "difficulty": deck.difficulty} | tojson }}</script>
+<script id="deck-meta-json" type="application/json">{{ {"source": deck.source, "difficulty": deck.difficulty, "overflow_mode": deck.overflow_mode or "auto"} | tojson }}</script>
 </body>
 </html>

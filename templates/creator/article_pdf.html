@@ -6,10 +6,61 @@
   <style>{{ inline_css | safe }}</style>
 </head>
 <body>
+{% set is_notes = (variant == 'notes') %}
 
+{% if is_notes %}
+  {# v3.2 · iPad / 打印分栏笔记版：左 62% 纯英文正文，右 38% 横线批注区 #}
+  <header class="doc-header notes-header">
+    <div class="doc-brand-row">
+      <span class="doc-brand">{{ brand.brand_name|upper }} · {{ brand.brand_subtitle }} · NOTES EDITION</span>
+      <div class="doc-badges">
+        {% if pdf.difficulty %}<span class="doc-badge doc-badge--accent">{{ pdf.difficulty }}</span>{% endif %}
+        {% if pdf.word_count %}<span class="doc-badge">{{ pdf.word_count }} words</span>{% endif %}
+      </div>
+    </div>
+    <h1 class="doc-title-en doc-title-en--primary">{{ pdf.title_en }}</h1>
+    {% if pdf.cover_title_zh %}<p class="doc-title-zh notes-title-zh">{{ pdf.cover_title_zh }}</p>{% endif %}
+    <p class="doc-meta">Source: {{ pdf.source }}{% if pdf.published_at %} · {{ pdf.published_at }}{% endif %} · {{ brand.footer_note }}</p>
+  </header>
+  <section class="notes-grid">
+    <div class="notes-left">
+      {% for p in pdf.paragraphs %}
+      <article class="notes-para">
+        <p class="para-en"><span class="para-num">{{ "%02d" | format(p.para_num) }}</span>{{ p.en }}</p>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="notes-right" aria-label="批注区">
+      {% for p in pdf.paragraphs %}
+      <div class="notes-lines">
+        <span class="notes-line"></span><span class="notes-line"></span>
+        <span class="notes-line"></span><span class="notes-line"></span>
+        <span class="notes-line"></span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% if pdf.vocab %}
+  <section class="section notes-vocab">
+    <h2 class="section-title"><span class="section-num">✎</span>Vocabulary Self-Test（{{ pdf.vocab | length }} words）</h2>
+    <div class="vocab-grid">
+      {% for v in pdf.vocab %}
+      <article class="vocab-item">
+        <div class="vocab-head"><span class="vocab-word">{{ v.term }}</span>{% if v.pos %}<span class="vocab-pos">{{ v.pos }}</span>{% endif %}</div>
+        <div class="vocab-blank-line"></div><div class="vocab-blank-line"></div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  <footer class="doc-footer">
+    <span>{{ brand.brand_name }} · Notes Edition · {{ brand.footer_note }}</span>
+    <span>{{ pdf.source }}{% if pdf.original_url %} · {{ pdf.original_url }}{% endif %}</span>
+  </footer>
+{% else %}
   <header class="doc-header">
     <div class="doc-brand-row">
-      <span class="doc-brand">{% if bilingual %}LEXIPRESS · 每日外刊双语精读手册{% else %}LEXIPRESS · ENGLISH READING EDITION{% endif %}</span>
+      <span class="doc-brand">{{ brand.brand_name|upper }} · {% if bilingual %}{{ brand.brand_subtitle }}手册{% else %}ENGLISH READING EDITION{% endif %}</span>
       <div class="doc-badges">
         {% if bilingual and pdf.category_label %}<span class="doc-badge">{{ pdf.category_label }}</span>{% endif %}
         {% if bilingual and pdf.content_type_label %}<span class="doc-badge">{{ pdf.content_type_label }}</span>{% endif %}
@@ -94,7 +145,7 @@
     {% endif %}
 
     <footer class="doc-footer">
-      <span>LexiPress 外刊精读 · 仅供个人学习交流</span>
+      <span>{{ brand.brand_name }} 外刊精读 · {{ brand.footer_note }}</span>
       <span>{{ pdf.source }}{% if pdf.original_url %} · {{ pdf.original_url }}{% endif %}</span>
     </footer>
   {% else %}
@@ -126,10 +177,12 @@
     {% endif %}
 
     <footer class="doc-footer">
-      <span>LexiPress · English Reading Edition (For Personal Study Only)</span>
+      <span>{{ brand.brand_name }} · English Reading Edition · {{ brand.footer_note }}</span>
       <span>{{ pdf.source }}{% if pdf.original_url %} · {{ pdf.original_url }}{% endif %}</span>
     </footer>
   {% endif %}
+
+{% endif %}
 
 </body>
 </html>

@@ -9,7 +9,7 @@
 #  用法：
 #    powershell -ExecutionPolicy Bypass -File packaging\windows\build_windows.ps1
 #    powershell -ExecutionPolicy Bypass -File packaging\windows\build_windows.ps1 -SkipTests
-#    powershell -ExecutionPolicy Bypass -File packaging\windows\build_windows.ps1 -Version 3.1.0
+#    powershell -ExecutionPolicy Bypass -File packaging\windows\build_windows.ps1 -Version 3.2.0
 #
 #  红线：Python 统一使用 D:\software_env\anaconda3\python.exe（可用 -Python 覆盖），
 #        不新建虚拟环境、不修改 requirements-build.txt。
