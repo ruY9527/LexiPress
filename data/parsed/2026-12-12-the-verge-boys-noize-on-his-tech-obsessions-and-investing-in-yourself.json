@@ -1,0 +1,395 @@
+{
+  "id": "2026-12-12-the-verge-boys-noize-on-his-tech-obsessions-and-investing-in-yourself",
+  "url_hash": "6eeefd6a00e47fa5146923bca28331511153c77544d93feeddebba0febe1a813",
+  "title": "Boys Noize on his tech obsessions and investing in yourself",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Terrence O’Brien",
+  "published_at": "2026-12-12",
+  "original_url": "https://www.theverge.com/entertainment/1053338/alex-ridha-boys-noize-interview-questionnaire",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Boys-Noize-pls-cr-Ian-Buosi.jpg?quality=90&strip=all&crop=0%2C10.75214828329%2C100%2C78.49570343342&w=1200",
+  "local_cover": "media/2026-12-12-the-verge-boys-noize-on-his-tech-obsessions-and-investing-in-yourself/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Boys-Noize-pls-cr-Ian-Buosi.jpg?quality=90&strip=all&crop=0%2C10.75214828329%2C100%2C78.49570343342&w=1200": "media/2026-12-12-the-verge-boys-noize-on-his-tech-obsessions-and-investing-in-yourself/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Boys-Noize-pls-cr-Ian-Buosi.jpg?quality=90&strip=all&crop=16.650390625%2C0%2C66.69921875%2C100&w=2400": "media/2026-12-12-the-verge-boys-noize-on-his-tech-obsessions-and-investing-in-yourself/img_60136e6c.webp"
+  },
+  "tags": [
+    "Entertainment",
+    "Interview",
+    "Music",
+    "Report"
+  ],
+  "primary_category": "culture-ideas",
+  "content_type": "interview",
+  "difficulty": "B1",
+  "word_count": 1207,
+  "read_time_min": 7,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-15T01:52:11+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Alex Ridha, better known as Boys Noize, has had a busy year, touring with Nine Inch Nails, releasing a collaborative album with the band called Nine Inch Noize, and dropping his sixth solo studio record, 7llvsion. Now h…",
+    "takeaways": [
+      "Alex Ridha, better known as Boys Noize, has had a busy year, touring with Nine Inch Nails, releasing a collaborative al…",
+      "Trying to build my own plug-in, just re-creating some of the old plug-ins. ’Cause now with Claude and all that crazy st…",
+      "What’s the last GIF or meme you used?"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-12。",
+    "structure": "全文 28 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Alex Ridha, better known as Boys Noize, has had a busy year, touring with Nine Inch Nails, releasing a collaborative album with the band called Nine Inch Noize, and dropping his sixth solo studio record, 7llvsion. Now he’s out on the road, touring the world, and hitting the festival circuit. We wanted to know where Alex retreats to online when he needs to unwind, what tool he can’t live without, and what he thinks is worth spending money on.",
+      "zh": "Alex Ridha（更广为人知的名字是 Boys Noize）度过了忙碌的一年，与九英寸钉乐队一起巡演，发行了与乐队合作的专辑《九英寸噪音》，并发行了他的第六张个人录音室唱片《7llvsion》。现在他上路了，环游世界，参加音乐节巡回演出。我们想知道 Alex 在需要放松时会去哪里上网，没有什么工具是他离不开的，以及他认为什么是值得花钱的。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Boys Noize on his tech obsessions and investing in yourself",
+      "zh": "男孩们对科技的痴迷和对自己的投资",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Alex Ridha sits down to answer The Verge’s Weekend Questionnaire.",
+      "zh": "Alex Ridha 坐下来回答 The Verge 的周末问卷调查。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![Boys Noize - pls cr - Ian Buosi](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Boys-Noize-pls-cr-Ian-Buosi.jpg?quality=90&strip=all&crop=16.650390625%2C0%2C66.69921875%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Alex gave a number of surprising and thoughtful answers. He also took us on a little trip down memory lane and talked about CamelPhat, a beloved effect plug-in discontinued in 2015 after the company Camel Audio was absorbed by Apple and folded into the Logic Pro team.",
+      "zh": "亚历克斯给出了许多令人惊讶且深思熟虑的答案。他还带我们回顾了一段回忆，并谈到了 CamelPhat，这是一款深受喜爱的效果插件，在 Camel Audio 公司被 Apple 吸收并并入 Logic Pro 团队后，于 2015 年停产。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "What is your most indispensable tool?",
+      "zh": "你最不可或缺的工具是什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "I have this screwdriver that is just the best. I can change the tops and it’s just a screwdriver ... I love it so much. It’s a set. My friend Dave Sitek gave it to me and it’s just the best thing in my studio because I need it all the time for my modular system, for racks, for everything.",
+      "zh": "我有一把最好的螺丝刀。我可以更换顶部，它只是一把螺丝刀......我非常喜欢它。这是一套。我的朋友 Dave Sitek 给了我它，它是我工作室里最好的东西，因为我的模块化系统、机架和所有东西都需要它。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "What is your happy place online?",
+      "zh": "你在网上快乐的地方是什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "None of that is really happy. I was going to say my calendar, but that might be the most depressing thing. ModularGrid? If I am building a new synth or whatever.",
+      "zh": "这些都不是真正快乐的。我本来想说我的日历，但这可能是最令人沮丧的事情。模块化网格？如果我正在构建一个新的合成器或其他什么。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Which was the most disappointing gadget you’ve ever owned?",
+      "zh": "您拥有过的最令人失望的小玩意是什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Probably one of the MacBooks that came out a few years ago that just died immediately. I think around 2001 — I don’t know which model that was, but one just got cooked right away. After I was doing all the Twitch stuff and online stuff, and then I bought the same again and that one got cooked right away again. The fans started to hyperventilate and everything just froze, and it was a big bug and no one really addressed it. That was a scam. That was a real scam, honestly. This particular MacBook model that I know friends of mine had the same thing — it just got cooked so quickly.",
+      "zh": "可能是几年前推出的 MacBook 中的一款，但很快就死机了。我想是在 2001 年左右——我不知道那是哪一种型号，但其中一款马上就做好了。在我完成了所有 Twitch 的东西和在线的东西之后，然后我又买了同样的东西，那个东西马上又被煮熟了。粉丝们开始喘不过气来，一切都冻结了，这是一个大错误，没有人真正解决它。那是一个骗局。老实说，那是一个真正的骗局。我认识的朋友的这款特殊 MacBook 也有同样的情况——只是很快就熟了。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Which tech trend do you wish would go away?",
+      "zh": "您希望哪种技术趋势消失？",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "I mean, would it be too obvious to say social media because it’s, you know, I don’t know. Like I remember when Instagram started, I was just thinking, “Who the fuck wants to see any of this shit?” Like, who wants to see — I don’t want to see what you’re eating. I don’t want to see all the cool producers that I love because they were techno and I never knew how they looked like, and I’m playing the records and suddenly I’m seeing them in the gym or something like this. Like, oh my god.",
+      "zh": "我的意思是，说社交媒体会不会太明显了，因为我不知道。就像我记得 Instagram 刚推出时一样，我只是在想，“谁他妈想看这些狗屎？”就像，谁想看——我不想看你在吃什么。我不想看到我喜欢的所有很酷的制作人，因为他们是技术音乐，我从来不知道他们长什么样，当我播放唱片时，突然我在健身房或类似的地方看到他们。就像，天啊。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "What is your current obsession?",
+      "zh": "你目前的痴迷是什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Trying to build my own plug-in, just re-creating some of the old plug-ins. ’Cause now with Claude and all that crazy stuff, you can make your plug-ins really easily. And I never learned how to write computer language, but now it’s so easy. And now I want some of the old plug-ins back that I used. I saw one guy posting about the CamelPhat filter. It was a plug-in that I used a lot and he just re-created it with AI with the same mask. I’m like, “What? That’s insane.” So maybe plug-ins will die soon because you’re going to have just presets of all the OG codes from them and it’ll just mash it all up. And then maybe I don’t need to be a slave of Universal Audio’s whole thing and all of that and be independent with my own set of plug-ins I’m using for music production. That’d be pretty cool actually.",
+      "zh": "尝试构建我自己的插件，只是重新创建一些旧插件。因为现在有了 Claude 和所有那些疯狂的东西，你可以非常轻松地制作你的插件。我从来没有学过如何编写计算机语言，但现在它是如此简单。现在我想要一些我使用过的旧插件。我看到一个人发布了有关 CamelPhat 过滤器的帖子。这是一个我经常使用的插件，他只是用人工智能用相同的蒙版重新创建了它。我想，“什么？这太疯狂了。”所以也许插件很快就会消亡，因为你只会得到它们所有 OG 代码的预设，然后它会把它们全部混合在一起。然后，也许我不需要成为Universal Audio 整个事情的奴隶，并独立于我自己用于音乐制作的一组插件。实际上那会很酷。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "What do you do when you’re feeling stuck?",
+      "zh": "当你感觉被困住时你会做什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "There’s two ways. One, I just accept it and it’s fine. I don’t go crazy because of that. I always kind of find a way to be productive. So I would organize samples or just organize my sounds and label things and put things in folders and all of that. I think in general you have to go with the feeling, but I usually just accept it and try to find something else or go out for a walk in nature and take a walk, a hike or whatever. That usually helps a lot if you just disconnect for a little bit. Yeah, just accept it. It’s fine.",
+      "zh": "有两种方法。第一，我只是接受它，这很好。我不会因此而发疯。我总是能找到一种提高工作效率的方法。所以我会组织样本，或者只是组织我的声音并给东西贴上标签，然后将东西放入文件夹等等。我认为一般来说你必须顺应这种感觉，但我通常只是接受它并尝试寻找其他东西或出去在大自然中散步，散步，远足或其他什么。如果您只是暂时断开连接，这通常会有很大帮助。是啊，就接受吧。没关系。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "When was the last time you went somewhere without your phone?",
+      "zh": "您最后一次不带手机去某个地方是什么时候？",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "I guess going out with my dog for a walk. I usually just leave the phone and just be in the moment there, because truth is a lot of the creative stuff I have in my head happens when I’m not doing any of that. And that usually is when my mind’s... you know, I’m sitting in an airplane for two hours, or I’m sleeping in bed and waking up, or taking a walk with my dog. Then suddenly my mind is getting really creative in a different way and I’m thinking about ideas or could be any type of idea in any type of art form that is connected to my music or it could be music ideas.",
+      "zh": "我想带着我的狗出去散步。我通常会放下电话，沉浸在当下，因为事实是，当我不做任何事情时，我脑子里的很多创造性的东西就会发生。这通常是当我的想法……你知道，我在飞机上坐了两个小时，或者我在床上睡觉然后醒来，或者和我的狗散步时。然后突然间，我的思维以一种不同的方式变得非常有创造力，我正在思考想法，或者可能是与我的音乐相关的任何类型的艺术形式的任何类型的想法，或者它可能是音乐想法。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "When I’m stuck sometimes also with a song, it helps me to have that moment to just imagine where the song goes, imagine how the song should sound like, imagine how I can create a new part. I’m just playing it through my head. And that only happens when I’m not on my phone, for sure. It’s very very important, I think, to have those moments.",
+      "zh": "当我有时也被一首歌困住时，它可以帮助我有那一刻想象这首歌的去向，想象这首歌听起来应该是什么样子，想象我如何创造一个新的部分。我只是在脑子里玩。当然，只有当我不在手机上时才会发生这种情况。我认为拥有这些时刻非常非常重要。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "What do you think is worth splurging on?",
+      "zh": "你认为什么值得花钱？",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "I don’t spend much on anything besides what goes back into my creativity. So if you invest in yourself that’s probably the best and that could be if you’re an artist and invest in the tools that you think can help you be creative or create something new. I think that’s the best, period.",
+      "zh": "除了我的创造力之外，我不会在任何事情上花太多钱。因此，如果你投资自己，这可能是最好的，如果你是一名艺术家，并投资于你认为可以帮助你发挥创造力或创造新事物的工具，那就可能是最好的。我认为这是最好的。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "And then the other stuff is health. So if you have money to invest in good food — food is really expensive these days.",
+      "zh": "然后其他的事情就是健康。因此，如果你有钱投资美食——现在食物真的很贵。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "So yeah, it’s a tricky one. But in general, I’d say invest in yourself. That’s usually been my main thing. I don’t care about any material things. I don’t have a car. I don’t have fancy clothes really. Like, I’m not so interested in any of that. I do spend money on a new synth or drum machine or equipment that makes me do more of what I love.",
+      "zh": "是的，这是一个棘手的问题。但总的来说，我会说投资自己。这通常是我的主要事情。我不关心任何物质的东西。我没有车。我真的没有漂亮的衣服。就像，我对这些都不感兴趣。我确实花钱买了一台新的合成器或鼓机或设备，让我可以做更多我喜欢的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "And so that could go in any direction. So it doesn’t even have to be a creative thing. It can be, for someone that loves sports, then yeah, invest in maybe enhancing that, to be having a setup that makes you be more independent, training from home or whatever makes you whatever you love. I think that’s always a good thing to invest in yourself in that way.",
+      "zh": "所以这可以朝任何方向发展。所以它甚至不一定是一件有创意的事情。对于热爱运动的人来说，是的，投资也许可以增强这一点，拥有一个让你更加独立的设置，在家训练或者任何让你喜欢的东西。我认为以这种方式投资自己总是一件好事。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "What would the tagline for your biopic be?",
+      "zh": "你的传记片的口号是什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "I’m not you.",
+      "zh": "我不是你。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "What’s the last GIF or meme you used?",
+      "zh": "您最近使用的 GIF 或 Meme 是什么？",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in that",
+      "surface": "in that",
+      "context_en": "It was a plug-in that I used a lot and he just re-created it with AI with the same mask.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "因为；在于",
+      "note": "外刊高频地道搭配",
+      "para_index": 14,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "collaborative",
+      "surface": "collaborative",
+      "context_en": "Alex Ridha, better known as Boys Noize, has had a busy year, touring with Nine Inch Nails, releasing a collaborative album with the band called Nine Inch Noize, and dropping his sixth solo studio record, 7llvsion.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "合作的、有关的或通过合作完成的。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "obsessions",
+      "surface": "obsessions",
+      "context_en": "Boys Noize on his tech obsessions and investing in yourself",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "强迫性或非理性的全神贯注。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "questionnaire",
+      "surface": "Questionnaire",
+      "context_en": "Alex Ridha sits down to answer The Verge’s Weekend Questionnaire.",
+      "phonetic": "/ˌk(w)estjəˈnɛə/",
+      "pos": "noun",
+      "meaning_zh": "包含问题列表的表格；收集调查信息的一种方法",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "surprising",
+      "surface": "surprising",
+      "context_en": "Alex gave a number of surprising and thoughtful answers.",
+      "phonetic": "/səˈpɹaɪzɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "使（某人）对意想不到的事情感到异常惊慌或高兴。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "thoughtful",
+      "surface": "thoughtful",
+      "context_en": "Alex gave a number of surprising and thoughtful answers.",
+      "phonetic": "/ˈθɔːtfəl/",
+      "pos": "adj.",
+      "meaning_zh": "表现出深思熟虑或仔细考虑。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "discontinued",
+      "surface": "discontinued",
+      "context_en": "He also took us on a little trip down memory lane and talked about CamelPhat, a beloved effect plug-in discontinued in 2015 after the company Camel Audio was absorbed by Apple and folded into the Logic Pro team.",
+      "phonetic": "/ˌdɪskənˈtɪnjuːd/",
+      "pos": "verb",
+      "meaning_zh": "打断……的继续；制止，特别是商业制作；停止生产、制造或供应某物。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "indispensable",
+      "surface": "indispensable",
+      "context_en": "What is your most indispensable tool?",
+      "phonetic": "/ɪndɪˈspɛnsəbəl/",
+      "pos": "adj.",
+      "meaning_zh": "不承认教会特许；不受释放或豁免的约束；这是不能通过扭曲规范规则来允许的。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "screwdriver",
+      "surface": "screwdriver",
+      "context_en": "I have this screwdriver that is just the best.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "与螺钉头接合并允许施加扭矩来转动螺钉的手动或机床，从而将其拧入或松开。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "everything",
+      "surface": "everything",
+      "context_en": "My friend Dave Sitek gave it to me and it’s just the best thing in my studio because I need it all the time for my modular system, for racks, for everything.",
+      "phonetic": "/ˈɛvɹiθɪŋ/",
+      "pos": "pronoun",
+      "meaning_zh": "所有的事情都在讨论中。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "depressing",
+      "surface": "depressing",
+      "context_en": "I was going to say my calendar, but that might be the most depressing thing.",
+      "phonetic": "/dɪˈpɹɛsɪŋ(ɡ)/",
+      "pos": "adjective",
+      "meaning_zh": "导致抑郁或悲伤。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "modulargrid",
+      "surface": "ModularGrid",
+      "context_en": "ModularGrid?",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "模块化网格",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Alex Ridha, better known as Boys Noize, has had a busy year, touring with Nine Inch Nails, releasing a collaborative album with the band called Nine Inch Noize, and dropping his sixth solo studio record, 7llvsion.",
+      "structure": "并列/分句结构 · 共 36 词",
+      "zh": "Alex Ridha（更广为人知的名字是 Boys Noize）度过了忙碌的一年，与九英寸钉乐队一起巡演，发行了与乐队合作的专辑《九英寸噪音》，并发行了他的第六张个人录音室唱片《7llvsion》。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "We wanted to know where Alex retreats to online when he needs to unwind, what tool he can’t live without, and what he thinks is worth spending money on.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when) · 共 29 词",
+      "zh": "我们想知道 Alex 在需要放松时会去哪里上网，没有什么工具是他离不开的，以及他认为什么是值得花钱的。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "He also took us on a little trip down memory lane and talked about CamelPhat, a beloved effect plug-in discontinued in 2015 after the company Camel Audio was absorbed by Apple and folded into the Logic Pro team.",
+      "structure": "并列/分句结构 · 共 38 词",
+      "zh": "他还带我们回顾了一段回忆，并谈到了 CamelPhat，这是一款深受喜爱的效果插件，在 Camel Audio 公司被 Apple 吸收并并入 Logic Pro 团队后，于 2015 年停产。"
+    },
+    {
+      "id": "s4",
+      "para_index": 6,
+      "en": "My friend Dave Sitek gave it to me and it’s just the best thing in my studio because I need it all the time for my modular system, for racks, for everything.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (because) · 共 32 词",
+      "zh": "我的朋友 Dave Sitek 给了我它，它是我工作室里最好的东西，因为我的模块化系统、机架和所有东西都需要它。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

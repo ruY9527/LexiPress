@@ -1,0 +1,369 @@
+{
+  "id": "2026-12-14-the-verge-one-label-is-about-to-change-how-you-shop-online",
+  "url_hash": "b260ced2f89230526ba4829d8508467bcc2a8042e2071e9b66c8c10e632d3186",
+  "title": "One label is about to change how you shop online",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Sean Hollister",
+  "published_at": "2026-12-14",
+  "original_url": "https://www.theverge.com/policy/1055178/fcc-id-required-online-marketplaces-amazon-ebay-aliexpress-temu-etsy-tiktok",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2261813920.jpg?quality=90&strip=all&crop=0%2C10.737892056687%2C100%2C78.524215886627&w=1200",
+  "local_cover": "media/2026-12-14-the-verge-one-label-is-about-to-change-how-you-shop-online/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2261813920.jpg?quality=90&strip=all&crop=0%2C10.737892056687%2C100%2C78.524215886627&w=1200": "media/2026-12-14-the-verge-one-label-is-about-to-change-how-you-shop-online/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2261813920.jpg?quality=90&strip=all&crop=0%2C0.0062492188476426%2C100%2C99.987501562305&w=2400": "media/2026-12-14-the-verge-one-label-is-about-to-change-how-you-shop-online/img_7674fe0d.webp"
+  },
+  "tags": [
+    "Gadgets",
+    "Policy",
+    "Report",
+    "Tech"
+  ],
+  "primary_category": "society-policy",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 1075,
+  "read_time_min": 6,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-15T01:51:39+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "People know that online marketplaces sell gadgets they probably shouldn’t. Banned, hackable, misleading, unsafe, and copyright-infringing items keep popping up like sore thumbs, despite laws that should rein them in.",
+    "takeaways": [
+      "People know that online marketplaces sell gadgets they probably shouldn’t. Banned, hackable, misleading, unsafe, and co…",
+      "47 CFR § 2.803 (c)(2): [...] An online marketplace is not liable under this paragraph for the inaccuracy of an FCC ID o…",
+      "“We require all selling partners to comply with current applicable laws, regulations and Amazon policies. We will work…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-14。",
+    "structure": "全文 22 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "People know that online marketplaces sell gadgets they probably shouldn’t. Banned, hackable, misleading, unsafe, and copyright-infringing items keep popping up like sore thumbs, despite laws that should rein them in.",
+      "zh": "人们知道在线市场出售他们可能不应该出售的小玩意。尽管法律应该加以限制，但被禁止的、可破解的、误导性的、不安全的和侵犯版权的物品仍然不断出现，令人烦恼。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "One label is about to change how you shop online",
+      "zh": "一个标签即将改变您的网上购物方式",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Amazon and other shops must crack down on banned gadgets by June — only items with valid FCC IDs can stay.",
+      "zh": "亚马逊和其他商店必须在 6 月之前打击违禁产品——只有具有有效 FCC ID 的商品才能保留。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![The Federal Communications Commission Holds Open Meeting](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2261813920.jpg?quality=90&strip=all&crop=0%2C0.0062492188476426%2C100%2C99.987501562305&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Now, the FCC is doing something dramatic that could change which products you see on digital storefronts like Amazon.",
+      "zh": "现在，联邦通信委员会正在做一些戏剧性的事情，可能会改变你在亚马逊等数字店面看到的产品。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "By June 1st, 2027, the agency will require every online marketplace to show you the valid FCC ID for every new radio-equipped device at the point of sale, before you buy it — letting you, and the US government, get a sense of who made it and whether it’s legally authorized for sale.",
+      "zh": "到 2027 年 6 月 1 日，该机构将要求每个在线市场在您购买每台新的配备无线电的设备之前，在销售点向您出示有效的 FCC ID，以便您和美国政府了解该设备的制造商以及是否获得合法销售授权。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "If you live in the United States, you can probably find an FCC ID somewhere around you right now. Let’s see: My Logitech G502 wireless mouse has “FCC ID: JNZMR0076” right underneath its bottom cover. That FCC ID is the unique identifier that lets the FCC and US customs know whether a radio gadget belongs. Companies aren’t legally allowed to sell, market, or import large quantities of radio gadgets into the US without that FCC authorization.",
+      "zh": "如果您住在美国，您现在可能可以在您周围的某个地方找到 FCC ID。让我们看看：我的罗技 G502 无线鼠标的底盖下方有“FCC ID：JNZMR0076”。 FCC ID 是唯一标识符，可让 FCC 和美国海关了解无线电设备是否属于该设备。未经 FCC 授权，法律上不允许公司向美国销售、营销或进口大量无线电设备。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "The FCC’s new rules should force retailers to stop listing many banned gadgets to begin with, because they likely won’t have valid FCC IDs. That’d be a big difference compared to now, when we’ve repeatedly seen stores like Amazon keep selling products even if they’ve made the news for major issues, sometimes only removing them after a safety recall or a journalist reaches out.",
+      "zh": "FCC 的新规则应该会迫使零售商从一开始就停止列出许多违禁产品，因为它们可能没有有效的 FCC ID。与现在相比，这将是一个很大的不同，当时我们多次看到像亚马逊这样的商店继续销售产品，即使它们因重大问题而成为新闻，有时只有在安全召回或记者联系后才会将其删除。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Now, Amazon and AliExpress and Temu won’t just be able to say “we weren’t aware our third-party sellers were selling illegally imported equipment” — the FCC’s new rules state that no “willfulness or knowledge element” is required. They make it clear that “even if that equipment is sold or offered for sale by a third-party seller,” the online marketplace that lists the gadgets is the one doing the marketing, and that means it’s responsible for those sales being legal.",
+      "zh": "现在，亚马逊、全球速卖通和 Temu 不仅可以说“我们不知道我们的第三方卖家正在销售非法进口设备”——FCC 的新规则规定不需要“故意或知情因素”。他们明确表示，“即使该设备是由第三方卖家出售或提供销售的”，列出这些小工具的在线市场也是进行营销的市场，这意味着它对这些销售的合法性负责。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "47 CFR § 2.803 (a)(1): Marketing includes the listing of regulated equipment on an online marketplace, in combination with any of the following activities: consignment, warehousing, inventory management, order processing, labelling, packaging, billing, or fulfilment services — even if that equipment is sold or offered for sale by a third-party seller.",
+      "zh": "47 CFR § 2.803 (a)(1)：营销包括在在线市场上列出受管制设备，以及以下任何活动：寄售、仓储、库存管理、订单处理、标签、包装、计费或履行服务 - 即使该设备由第三方卖家出售或提供出售。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "That doesn’t mean online marketplaces will have to monitor their sellers closely. The Amazons and Temus of the world only have to take “reasonable steps to verify” that the FCC IDs provided by third-party sellers actually exist in the FCC’s database, and make third-party sellers swear that those IDs are legit:",
+      "zh": "这并不意味着在线市场必须密切监控卖家。全世界的亚马逊和Temus只需要采取“合理的步骤来验证”第三方卖家提供的FCC ID确实存在于FCC的数据库中，并让第三方卖家宣誓这些ID是合法的：",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "47 CFR § 2.803 (c)(2): [...] An online marketplace is not liable under this paragraph for the inaccuracy of an FCC ID or related equipment authorization information supplied by a third-party seller, provided the marketplace has (i) Taken reasonable steps to verify that the FCC ID supplied corresponds to a validly issued FCC ID in the Commission’s Equipment Authorization System database, and (ii) Required the third-party seller to certify the accuracy of the information supplied.",
+      "zh": "47 CFR § 2.803 (c)(2)：[...] 根据本段规定，在线市场不对第三方卖家提供的 FCC ID 或相关设备授权信息的不准确承担责任，前提是该市场已 (i) 采取合理措施验证所提供的 FCC ID 是否与委员会设备授权系统数据库中有效颁发的 FCC ID 相对应，以及 (ii) 要求第三方卖家证明所提供信息的准确性。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Also — after a coalition of marketplaces including eBay, Etsy, OfferUp, Mercari, Whatnot, and Poshmark lobbied for relief — the FCC won’t require an FCC ID on used items, and it won’t require small sellers (with fewer than 200 sales or less than $5,000 in revenue in a 12-month period) to provide FCC IDs at all.",
+      "zh": "此外，在 eBay、Etsy、OfferUp、Mercari、Whatnot 和 Poshmark 等市场联盟游说救济之后，FCC 将不再要求二手商品提供 FCC ID，也不会要求小卖家（12 个月内销售额低于 200 笔或收入低于 5,000 美元）提供 FCC ID。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Plus, it’ll only apply to new or substantively changed listings on an online marketplace. Existing gadgets can keep on selling without FCC IDs so long as they don’t change their product images, description, specs, or seller information, the FCC’s rule reads.",
+      "zh": "另外，它仅适用于在线市场上新的或实质性更改的列表。 FCC 的规则写道，只要现有的设备不更改产品图片、描述、规格或卖家信息，就可以在没有 FCC ID 的情况下继续销售。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "One more caveat: Not every FCC ID can tell you who actually made a gadget. Many devices make their way through the FCC authorization process by choosing an off-the-shelf modular radio instead of authorizing their own. Matic’s robovacs, for example, use the same kind of Intel Wi-Fi chip that goes into many laptops, which means they don’t need to register with the FCC and get their own ID.",
+      "zh": "还有一点需要注意：并非每个 FCC ID 都能告诉您谁真正制造了一个小玩意。许多设备通过选择现成的模块化无线电而不是授权自己的无线电来通过 FCC 授权流程。例如，Matic 的 robovacs 使用与许多笔记本电脑相同的英特尔 Wi-Fi 芯片，这意味着它们不需要在 FCC 注册并获得自己的 ID。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "But some devices will need to display a valid FCC ID much sooner than June. If an online marketplace “has physical access” to a device — like Amazon, which stores and ships loads of items from third-party sellers for rapid delivery — the FCC is only giving those marketplaces until March 1st, 2027, to begin displaying a valid FCC ID.",
+      "zh": "但某些设备需要比 6 月更早地显示有效的 FCC ID。如果在线市场“具有对设备的物理访问权限”（例如亚马逊，它存储并运送来自第三方卖家的大量商品以实现快速交付），FCC 只会在 2027 年 3 月 1 日之前允许这些市场开始显示有效的 FCC ID。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The FCC’s new rules took effect in October of this year and were originally set to be broader, but industry lobbying bodies like the CTA, CTIA, CCIA, and CEDIA pushed for less regulation and more time to comply up till the time they were finalized in September. Public records show those groups argued for one-, two-, even three-year delays so they could get ready. Instead, they’re getting a few months.",
+      "zh": "FCC 的新规则于今年 10 月生效，原本范围更广，但 CTA、CTIA、CCIA 和 CEDIA 等行业游说机构一直在推动减少监管并延长合规时间，直至 9 月最终确定。公开记录显示，这些团体主张推迟一年、两年甚至三年，以便做好准备。相反，他们只有几个月的时间。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "In its final rule, the FCC estimated it would cost online marketplaces about $300 million to build the infrastructure to comply with the new rule, and that it’d cost all sellers combined about $40 million a year to collect and enter the data.",
+      "zh": "在其最终规则中，FCC 估计在线市场将花费约 3 亿美元来建设基础设施以遵守新规则，并且所有卖家每年收集和输入数据的成本总计约 4000 万美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "I’m both excited and annoyed by the FCC’s move. It’s clearly better for customers to have more information about who’s making these products. We might be able to warn people about bad products more effectively when we can point to their FCC ID, instead of the meaningless, dime-a-dozen alphabet soup brand names that Chinese companies use to shovel products our way.",
+      "zh": "我对 FCC 的举动既兴奋又恼火。对于客户来说，了解更多有关谁制造这些产品的信息显然更好。当我们能够指出人们的 FCC ID，而不是中国公司用来向我们推销产品的毫无意义的、一打字母汤品牌名称时，我们也许能够更有效地警告人们有关不良产品的信息。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "But unfortunately, the FCC is not in the business of stopping insecure and misleading products. It’s targeting entire categories of consumer gadgets like routers and Roombas and drones under the guise of national security, and instead of meaningfully enforcing its bans, it now appears to be passing some of that obligation onto the platforms.",
+      "zh": "但不幸的是，联邦通信委员会并不负责阻止不安全和误导性产品。它以国家安全为幌子，针对路由器、Roombas 和无人机等整个类别的消费电子产品，但它并没有切实执行禁令，而是现在似乎将部分义务转嫁给了平台。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Will Amazon and other platforms staff up enough to actually police themselves? Or will they turn a blind eye? Will FCC IDs scare lazy actors and bad actors away? Or will more companies just ignore the law and lie on the paperwork? I guess we’ll see.",
+      "zh": "亚马逊和其他平台是否会配备足够的人员来进行自我监管？还是他们会视而不见？ FCC ID 会吓跑懒惰者和坏人吗？或者更多的公司会无视法律并在文件上撒谎？我想我们会看到的。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "“We require all selling partners to comply with current applicable laws, regulations and Amazon policies. We will work with our selling partners to make sure they are aware of the upcoming FCC rules and Amazon’s listing policies,” Amazon spokesperson Sammy Brill tells The Verge.",
+      "zh": "“我们要求所有销售合作伙伴遵守当前适用的法律、法规和亚马逊政策。我们将与我们的销售合作伙伴合作，确保他们了解即将出台的 FCC 规则和亚马逊的上市政策，”亚马逊发言人 Sammy Brill 告诉 The Verge。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "under the guise of",
+      "surface": "under the guise of",
+      "context_en": "It’s targeting entire categories of consumer gadgets like routers and Roombas and drones under the guise of national security, and instead of meaningfully enforcing its bans …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "假借…的名义",
+      "note": "外刊高频地道搭配",
+      "para_index": 19,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "point to",
+      "surface": "point to",
+      "context_en": "We might be able to warn people about bad products more effectively when we can point to their FCC ID, instead of the meaningless, dime-a-dozen alphabet soup brand names that Chinese companies use to shovel products our way.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "指向；表明",
+      "note": "外刊高频地道搭配",
+      "para_index": 18,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "marketplaces",
+      "surface": "marketplaces",
+      "context_en": "People know that online marketplaces sell gadgets they probably shouldn’t.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "城镇中设有公共市场的空地。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "misleading",
+      "surface": "misleading",
+      "context_en": "Banned, hackable, misleading, unsafe, and copyright-infringing items keep popping up like sore thumbs, despite laws that should rein them in.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "使人误入歧途，走向错误的方向。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "copyright-infringing",
+      "surface": "copyright-infringing",
+      "context_en": "Banned, hackable, misleading, unsafe, and copyright-infringing items keep popping up like sore thumbs, despite laws that should rein them in.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "侵犯版权",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "valid",
+      "surface": "valid",
+      "context_en": "Amazon and other shops must crack down on banned gadgets by June — only items with valid FCC IDs can stay.",
+      "phonetic": "/ˈvælɪd/",
+      "pos": "adjective",
+      "meaning_zh": "有充分根据或合理、相关。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "storefronts",
+      "surface": "storefronts",
+      "context_en": "Now, the FCC is doing something dramatic that could change which products you see on digital storefronts like Amazon.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "商店（或其他商店）面向街道的一侧；通常包含显示窗口。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "marketplace",
+      "surface": "marketplace",
+      "context_en": "By June 1st, 2027, the agency will require every online marketplace to show you the valid FCC ID for every new radio-equipped device at the point of sale, before you buy it — letting you, and the US government …",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "城镇中设有公共市场的空地。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "radio-equipped",
+      "surface": "radio-equipped",
+      "context_en": "By June 1st, 2027, the agency will require every online marketplace to show you the valid FCC ID for every new radio-equipped device at the point of sale, before you buy it — letting you, and the US government …",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "配备无线电的",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "government",
+      "surface": "government",
+      "context_en": "By June 1st, 2027, the agency will require every online marketplace to show you the valid FCC ID for every new radio-equipped device at the point of sale, before you buy it — letting you, and the US government …",
+      "phonetic": "/ˈɡʌvə(n)mənt/",
+      "pos": "n.",
+      "meaning_zh": "有权制定和/或执行法律以控制国家、土地、人民或组织的机构。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "authorized",
+      "surface": "authorized",
+      "context_en": "By June 1st, 2027, the agency will require every online marketplace to show you the valid FCC ID for every new radio-equipped device at the point of sale, before you buy it — letting you, and the US government …",
+      "phonetic": "/ˈɑθəɹaɪzd/",
+      "pos": "verb",
+      "meaning_zh": "授予（某人）做（某事）所需的许可或权力。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "GRE"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "underneath",
+      "surface": "underneath",
+      "context_en": "Let’s see: My Logitech G502 wireless mouse has “FCC ID: JNZMR0076” right underneath its bottom cover.",
+      "phonetic": "/ʌndəˈniθ/",
+      "pos": "noun",
+      "meaning_zh": "某物的下表面或一部分。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": [
+        "TOEFL",
+        "GRE"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 5,
+      "en": "By June 1st, 2027, the agency will require every online marketplace to show you the valid FCC ID for every new radio-equipped device at the point of sale, before you buy it — letting you, and the US government, get a sense of who made it and whether it’s legally authorized for sale.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (who) · 共 53 词",
+      "zh": "到 2027 年 6 月 1 日，该机构将要求每个在线市场在您购买每台新的配备无线电的设备之前，在销售点向您出示有效的 FCC ID，以便您和美国政府了解该设备的制造商以及是否获得合法销售授权。"
+    },
+    {
+      "id": "s2",
+      "para_index": 7,
+      "en": "The FCC’s new rules should force retailers to stop listing many banned gadgets to begin with, because they likely won’t have valid FCC IDs.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (because) · 共 24 词",
+      "zh": "FCC 的新规则应该会迫使零售商从一开始就停止列出许多违禁产品，因为它们可能没有有效的 FCC ID。"
+    },
+    {
+      "id": "s3",
+      "para_index": 7,
+      "en": "That’d be a big difference compared to now, when we’ve repeatedly seen stores like Amazon keep selling products even if they’ve made the news for major issues, sometimes only removing them after a safety recall or a journalist reaches out.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, when, that) · 共 40 词",
+      "zh": "与现在相比，这将是一个很大的不同，当时我们多次看到像亚马逊这样的商店继续销售产品，即使它们因重大问题而成为新闻，有时只有在安全召回或记者联系后才会将其删除。"
+    },
+    {
+      "id": "s4",
+      "para_index": 8,
+      "en": "Now, Amazon and AliExpress and Temu won’t just be able to say “we weren’t aware our third-party sellers were selling illegally imported equipment” — the FCC’s new rules state that no “willfulness or knowledge element” is required.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 37 词",
+      "zh": "现在，亚马逊、全球速卖通和 Temu 不仅可以说“我们不知道我们的第三方卖家正在销售非法进口设备”——FCC 的新规则规定不需要“故意或知情因素”。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

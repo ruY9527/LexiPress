@@ -1,0 +1,578 @@
+{
+  "id": "2026-12-14-quanta-magazine-a-protein-folding-expert-would-like-a-word-with-mathematicia",
+  "url_hash": "0d86b402e6669d60ab0c5bc8788412c453cf90364688eaa31fce9511ef5f6014",
+  "title": "A Protein-Folding Expert Would Like a Word With Mathematicians",
+  "editorial_note": "",
+  "source": "Quanta Magazine",
+  "source_id": "quanta",
+  "author": "Claire L. Evans",
+  "published_at": "2026-12-14",
+  "original_url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214",
+  "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/M-Alquaraishi-cr.Karen-Dias-Social.jpg",
+  "local_cover": "media/2026-12-14-quanta-magazine-a-protein-folding-expert-would-like-a-word-with-mathematicia/cover.webp",
+  "local_media": {
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/M-Alquaraishi-cr.Karen-Dias-Social.jpg": "media/2026-12-14-quanta-magazine-a-protein-folding-expert-would-like-a-word-with-mathematicia/cover.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/M-Alquaraishi-cr.Karen-Dias-Lede-scaled.webp": "media/2026-12-14-quanta-magazine-a-protein-folding-expert-would-like-a-word-with-mathematicia/img_94dca362.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/1-M-Alquaraishi-cr.Karen-Dias-Vertical-scaled.webp": "media/2026-12-14-quanta-magazine-a-protein-folding-expert-would-like-a-word-with-mathematicia/img_af18128a.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/2-M-Alquaraishi-cr.Karen-Dias-Corner-Windows-scaled.webp": "media/2026-12-14-quanta-magazine-a-protein-folding-expert-would-like-a-word-with-mathematicia/img_53ab0e51.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/3-M-Alquaraishi-cr.Karen-Dias-Molecule.webp": "media/2026-12-14-quanta-magazine-a-protein-folding-expert-would-like-a-word-with-mathematicia/img_ad732b94.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/4-M-Alquaraishi-cr.Karen-Dias-Library.webp": "media/2026-12-14-quanta-magazine-a-protein-folding-expert-would-like-a-word-with-mathematicia/img_3e1c978b.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/5-M-Alquaraishi-cr.Karen-Dias-Stairs-scaled.webp": "media/2026-12-14-quanta-magazine-a-protein-folding-expert-would-like-a-word-with-mathematicia/img_a6442272.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/6-M-Alquaraishi-cr.Karen-Dias-Closeup.webp": "media/2026-12-14-quanta-magazine-a-protein-folding-expert-would-like-a-word-with-mathematicia/img_6808710d.webp"
+  },
+  "tags": [
+    "Biology",
+    "Q&A",
+    "AI"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "interview",
+  "difficulty": "B1",
+  "word_count": 2604,
+  "read_time_min": 14,
+  "score": 9.2,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-15T01:48:51+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Mohammed AlQuraishi was an expert on the protein-folding problem when AI made it obsolete in 2020. In some ways, he lived through what mathematicians are experiencing in 2026.",
+    "takeaways": [
+      "Mohammed AlQuraishi was an expert on the protein-folding problem when AI made it obsolete in 2020. In some ways, he liv…",
+      "It’s both. I would say mostly the latter, but I also think there’s maybe a third reason, which is just that, ultimately…",
+      "I think this decoupling may become so extreme that on the one hand we will no longer require our models to be interpret…"
+    ],
+    "background": "来自 Quanta Magazine，发布于 2026-12-14。",
+    "structure": "全文 56 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "![Mohammed AlQuraishi sits in a dark library.](https://www.quantamagazine.org/wp-content/uploads/2026/12/M-Alquaraishi-cr.Karen-Dias-Lede-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Mohammed AlQuraishi was an expert on the protein-folding problem when AI made it obsolete in 2020. In some ways, he lived through what mathematicians are experiencing in 2026.",
+      "zh": "当人工智能在 2020 年淘汰蛋白质折叠问题时，Mohammed AlQuraishi 是该问题的专家。在某些方面，他经历了 2026 年数学家所经历的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Karen Dias for Quanta Magazine",
+      "zh": "凯伦·迪亚斯 (Karen Dias) 为《Quanta》杂志拍摄",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "For most of his career, Mohammed AlQuraishi was one of the world’s leading experts on the protein-folding problem. He and his team of structural biologists at Columbia University used computational techniques to predict the shape any given protein might take, from its molecular code alone. Their progress was incremental, but faster than the often years-long undertaking of determining a protein’s shape using old-fashioned crystallography.",
+      "zh": "在穆罕默德·阿尔库莱希 (Mohammed AlQuraishi) 职业生涯的大部分时间里，他都是蛋白质折叠问题领域的世界领先专家之一。他和他的哥伦比亚大学结构生物学家团队使用计算技术，仅根据其分子代码来预测任何给定蛋白质可能呈现的形状。他们的进展是渐进式的，但比使用老式晶体学确定蛋白质形状通常长达数年的工作要快。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "But in 2018, their efforts ended. That’s when a team of engineers from the AI startup DeepMind, then newly acquired by Google and freshly resourced with compute and cash, surprised the international protein-folding community with AlphaFold, a machine learning system whose predictions were more than twice as accurate as those made by state-of-the-art methods.",
+      "zh": "但到了2018年，他们的努力结束了。当时，人工智能初创公司 DeepMind（当时刚刚被谷歌收购，并拥有新的计算资源和资金）的工程师团队用 AlphaFold 震惊了国际蛋白质折叠界，这是一个机器学习系统，其预测准确度是最先进方法的两倍以上。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "AlphaFold came out of nowhere, and its results were robust enough to send established researchers into a tailspin. In a viral blog post written shortly after the 2018 conference where AlphaFold was unveiled, AlQuraishi observed that “we the people who have bet their careers on trying to obsolete crystallographers are now worried about getting obsoleted ourselves.”",
+      "zh": "AlphaFold 不知从何而来，其结果足以让成熟的研究人员陷入困境。 AlQuraishi 在 2018 年 AlphaFold 发布会后不久发表的一篇广为人知的博客文章中指出，“我们这些把自己的职业生涯都押在试图淘汰晶体学家的人现在担心自己也会被淘汰。”",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "He had good reason to worry. Two years later, DeepMind returned with AlphaFold2. This time, the AI system’s predictions were over 90% accurate, leading the field’s leaders to declare the protein-folding problem all but solved. It was an unprecedented leap forward. In the span of only a few years, the DeepMind team had dispatched a multigenerational problem, opened up new avenues in biology and medicine, fundamentally changed our understanding of life, and made computational protein-folding researchers like AlQuraishi, ostensibly, obsolete.",
+      "zh": "他有充分的理由担心。两年后，DeepMind 带着 AlphaFold2 回归。这次，人工智能系统的预测准确率超过 90%，导致该领域的领导者宣布蛋白质折叠问题几乎已解决。这是前所未有的飞跃。在短短几年的时间里，DeepMind 团队解决了一个多代人的问题，开辟了生物学和医学的新途径，从根本上改变了我们对生命的理解，并使像 AlQuraishi 这样的计算蛋白质折叠研究人员表面上过时了。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "AlQuraishi had seen that one coming. But as it turns out, the protein-folding problem would not be the last time a well-resourced team of AI outsiders would produce an unexpectedly definitive solution to a known problem, sparking a press frenzy and leaving a scholarly community to pick up the pieces. In 2020, it was the structural biologists who experienced the shock. In 2022 it was the field of natural language processing. In 2026, it was the mathematicians.",
+      "zh": "阿尔库莱希已经预见到了那个人的到来。但事实证明，蛋白质折叠问题并不是最后一次由人工智能外行组成的资源充足的团队为已知问题提出出人意料的明确解决方案，引发了媒体的狂热，并让学术界收拾残局。 2020年，经历震撼的是结构生物学家。 2022年是自然语言处理领域。 2026年，是数学家。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "![AlQuraishi stands on Columbia University’s campus.](https://www.quantamagazine.org/wp-content/uploads/2026/12/1-M-Alquaraishi-cr.Karen-Dias-Vertical-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "“Everything has accelerated so much,” AlQuraishi said, with respect to his cell modeling efforts. “I feel like all my timelines have shifted.",
+      "zh": "“一切都加速了这么多，”AlQuraishi 在谈到他的细胞建模工作时说道。 “我觉得我所有的时间线都变了。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Seeking new challenges for their models and to outdo their rivals, the AI companies have shifted their formidable resources to pure mathematics, producing highly publicized proofs of some of the biggest and most long-standing open problems, such as the Navier-Stokes equations and the Riemann hypothesis. As with biologists back in 2020, the mathematical community is reacting with a mixture of stupefaction and concern. The mathematician and Fields medalist Terence Tao has publicly stated that while AI-assisted solutions to open problems in pure mathematics may be technically correct, they bypass the questions that naturally arise on the way to conventional, human-derived solutions, potentially kneecapping productive future lines of inquiry.",
+      "zh": "为了寻求模型的新挑战并超越竞争对手，人工智能公司已将其强大的资源转向纯数学，为一些最大和最长期的开放问题（例如纳维-斯托克斯方程和黎曼假设）提供了广为人知的证明。就像 2020 年生物学家一样，数学界的反应既震惊又担忧。数学家、菲尔兹奖得主陶哲轩公开表示，虽然人工智能辅助解决纯数学中的开放性问题在技术上可能是正确的，但它们绕过了传统的、人类衍生的解决方案中自然出现的问题，可能会削弱未来富有成效的探究路线。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "AlQuraishi has a message for his mathematician colleagues: Don’t fight it. In the years since AlphaFold2 effectively vaporized his field, he’s decided to tackle grander challenges. Today, the AlQuraishi lab has a new North Star: simulating, from the bottom up, an entire metazoan cell. Without AI, he said, he’d never have dared to imagine that such a simulation might be possible.",
+      "zh": "AlQuraishi 向他的数学家同事传达了一条信息：不要与之抗争。自从 AlphaFold2 有效地蒸发了他的领域以来，他决定应对更大的挑战。如今，AlQuraishi 实验室有了新的北极星：自下而上模拟整个后生动物细胞。他说，如果没有人工智能，他永远不敢想象这样的模拟是可能的。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Quanta spoke to AlQuraishi about science’s rapidly accelerating frontier, the thresholds of human interpretability, and how long the rest of biology’s mysteries can hold out against automation. The interview has been condensed and edited for clarity.",
+      "zh": "Quanta 与 AlQuraishi 讨论了科学快速发展的前沿、人类可解释性的门槛，以及生物学的其余奥秘能够抵抗自动化多久。为了清晰起见，采访内容已经过精简和编辑。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "How is AI changing what it means to do science?",
+      "zh": "人工智能如何改变科学研究的意义？",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "My suspicion is that it’s going to bifurcate. There’s clearly going to be — and there clearly is — increasing focus on having agents go to town and build solutions that may or may not be human-interpretable. I even see that in my own group. We create checks to ensure things are correct, but we don’t necessarily expect to be able to understand every line of code that’s been written.",
+      "zh": "我怀疑它会分叉。显然，人们会越来越关注让特工进城构建人类可以解释或无法解释的解决方案，而且确实如此。我什至在我自己的小组中也看到了这一点。我们创建检查以确保事情正确，但我们不一定期望能够理解所编写的每一行代码。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Then, I also suspect there’s going to be an aspect of science that becomes more like, “OK, we have this model, it’s created this giant simulation, it’s derived some results or some predictions.” And then maybe what we would want — almost more for our own edification, not necessarily for a practical reason — is for the model to distill that down to something which is interpretable, understandable.",
+      "zh": "然后，我还怀疑科学的一个方面将变得更像是，“好吧，我们有这个模型，它创建了这个巨大的模拟，它得出了一些结果或一些预测。”然后，也许我们想要的——几乎更多的是为了我们自己的启发，不一定是出于实际原因——是让模型将其提炼成可解释、可理解的东西。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "I think this could be two paths in parallel. One, which is just to push as hard as we can, get the results we want, and not care about interpretability. And the other is more like, “We don’t care about accuracy. We care about a story, a narrative that a human can understand, that is distilled from these models.”",
+      "zh": "我认为这可能是两条并行的路径。一是尽我们所能地推动，得到我们想要的结果，而不关心可解释性。另一个更像是，“我们不关心准确性。我们关心的是一个故事，一个人类可以理解的叙述，它是从这些模型中提炼出来的。”",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "In mathematics, there’s a concern that while these models are producing solutions, they’re also steamrolling the process for generating new questions. Do you think the same thing will happen in biology?",
+      "zh": "在数学中，人们担心这些模型在产生解决方案的同时，也会阻碍产生新问题的过程。你认为生物学中也会发生同样的事情吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "I don’t think biology is protected. I think biology may take longer, a little bit, by virtue of the fact that we’re dealing with atoms rather than theorems or symbols. I think it will prove, in some sense, recalcitrant to increases in intelligence in general, just because there are some fundamental limitations that you can’t overcome that easily. A mouse takes six months to grow.",
+      "zh": "我不认为生物学受到保护。我认为生物学可能需要更长的时间，因为我们处理的是原子而不是定理或符号。我认为，从某种意义上说，这将阻碍智力的总体提高，只是因为存在一些无法轻易克服的基本限制。老鼠的成长需要六个月的时间。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "![AlQuraishi stands by windows overlooking New York City.](https://www.quantamagazine.org/wp-content/uploads/2026/12/2-M-Alquaraishi-cr.Karen-Dias-Corner-Windows-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "AI doesn’t need to match the most intelligent person on Earth to be effective, AlQuraishi said; multiple agents with mid-level intelligence could together accomplish much.",
+      "zh": "AlQuraishi 表示，人工智能并不需要与地球上最聪明的人相匹配才能发挥作用；多个具有中级智能的特工一起可以完成很多工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "What would you like to say to your mathematician colleagues?",
+      "zh": "您想对您的数学家同事说些什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Many things. Primarily that there’s no point fighting it. One has to realize this is the new world. The best thing to do is to think about how we live in this new world, and what does it mean to do science in this new context.",
+      "zh": "很多事情。主要是没有必要与之抗争。人们必须意识到这是一个新世界。最好的做法是思考我们如何生活在这个新世界，以及在这个新背景下从事科学研究意味着什么。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Acknowledgment is key. Around AlphaFold2’s time, there was a fear AI would obsolete all experimental science. What happened instead is that the difficulty of problems that we began to tackle increased considerably. Right now, structural biology is going after problems that are essentially outside the purview of AlphaFold. I suspect this will continue. This will happen in other sciences.",
+      "zh": "认可是关键。在 AlphaFold2 时代，人们担心人工智能会淘汰所有实验科学。相反，我们开始解决的问题的难度却大大增加了。目前，结构生物学正在解决的问题基本上超出了 AlphaFold 的范围。我怀疑这种情况还会继续下去。这也会发生在其他科学领域。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "It’s a bit hard to wrap our heads fully around it, because we truly may get to a point where problems that [once] took centuries [now] take hours to solve. It’s such a profound acceleration of our capabilities. I do think math will look completely different. I think biology will look completely different. But I feel like the task at hand is figuring out what that is, instead of trying to hold on to some sort of idealized past.",
+      "zh": "完全理解它有点困难，因为我们确实可能会遇到[曾经]需要几个世纪才能解决的问题[现在]需要几个小时才能解决。我们的能力得到了如此深刻的提升。我确实认为数学看起来会完全不同。我认为生物学看起来会完全不同。但我觉得手头的任务是弄清楚那是什么，而不是试图抓住某种理想化的过去。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "As you say, many people who were previously involved in protein folding have moved on to more complex questions. Is that because they’re hoping to give themselves a head start against AI, or is it because AI has opened up new avenues of inquiry?",
+      "zh": "正如你所说，许多以前参与蛋白质折叠的人已经转向更复杂的问题。这是因为他们希望在人工智能面前抢占先机，还是因为人工智能开辟了新的探究途径？",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "It’s both. I would say mostly the latter, but I also think there’s maybe a third reason, which is just that, ultimately, in science, you want to work on the frontier. You want to solve problems that are not yet solvable. AI has enabled things that you couldn’t do before. I don’t necessarily think it’s so much about getting ahead of the AI. If a problem has been solved, there’s no point in banging your head against the wall. You might as well go on to where the frontier lies. Because that is ultimately what’s interesting.",
+      "zh": "两者都是。我想说的主要是后者，但我也认为可能还有第三个原因，那就是，最终，在科学领域，你想在前沿工作。你想要解决尚未解决的问题。人工智能已经实现了以前无法做到的事情。我并不认为这与领先于人工智能有多大关系。如果问题已经解决了，就没有必要用头撞墙了。你不妨继续前往边境所在的地方。因为这最终才是有趣的。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "![A computer screen displays a curly digital image representing a protein.](https://www.quantamagazine.org/wp-content/uploads/2026/12/3-M-Alquaraishi-cr.Karen-Dias-Molecule.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "For close to a century, structural biologists strove to predict how a one-dimensional string of molecules folds into a three-dimensional protein structure (pictured here as a ribbon diagram). In 2020, AlphaFold2 solved the problem with over 90% accuracy.",
+      "zh": "近一个世纪以来，结构生物学家一直致力于预测一维分子链如何折叠成三维蛋白质结构（此处显示为带状图）。 2020 年，AlphaFold2 以超过 90% 的准确率解决了该问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "And for you, that frontier is modeling an entire cell?",
+      "zh": "对你来说，这个前沿是对整个细胞进行建模？",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Eventually. I don’t think we’re there yet. If you asked me, “What is the critical problem in structural biology today?” I would say that even a system that has a few dozen different proteins assembled together, like some of those macromolecular machines in the cell — you can’t [simulate] that with AlphaFold. That’s still beyond its capabilities. So that’s what the current frontier is.",
+      "zh": "最终。我认为我们还没有到那里。如果你问我，“当今结构生物学的关键问题是什么？”我想说，即使是一个由几十种不同蛋白质组装在一起的系统，就像细胞中的一些大分子机器一样，你也无法用 AlphaFold 来[模拟]它。这仍然超出了它的能力范围。这就是当前的前沿。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "But ultimately, yes, the virtual cell. It’s funny: I thought it would be a 2050 goal. Now I think it’s maybe a 2035 goal. Everything has accelerated so much. I feel like all my timelines have shifted. I thought a single-cell simulation was practical to aim for as a North Star within my career. If trends continue, that may have been insufficiently ambitious.",
+      "zh": "但最终，是的，虚拟单元。有趣的是：我以为这将是 2050 年的目标。现在我认为这可能是 2035 年的目标。一切都加速了这么多。我觉得我所有的时间线都变了。我认为单细胞模拟对于我职业生涯中的北极星来说是实用的。如果这种趋势继续下去，那可能还不够雄心勃勃。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "What does it mean for you to work toward long horizons while technology is progressing exponentially? You must experience a kind of temporal whiplash.",
+      "zh": "在技​​术呈指数级发展的同时，朝着长远的目标努力对您来说意味着什么？你一定会经历一种颞部的鞭打。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Absolutely. It’s so hard. I was telling a student the other day that for most of my career, I felt like I could see five to 10 years ahead with pretty reasonable clarity. Now a year out, it’s just a dense fog. It’s really difficult to see.",
+      "zh": "绝对地。太难了。前几天我告诉一个学生，在我职业生涯的大部分时间里，我觉得我可以相当清晰地预见未来五到十年的情况。现在一年过去了，只是一片浓雾。确实很难看到。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "This is an interesting question across science, even across human society: Which problems are actually bottlenecked by intelligence, and which are not? There are two different senses of the word “intelligent.” There’s intelligence in the sense of superintelligence, somebody who’s super-super smart, smarter than any human. The other is more like commoditized intelligence, where you have cognitive tasks that maybe don’t require the most intelligent human on Earth, but require a reasonable degree of intelligence.",
+      "zh": "这是整个科学乃至人类社会中一个有趣的问题：哪些问题实际上是智力的瓶颈，哪些不是？ “智能”这个词有两种不同的含义。这是超级智能意义上的智能，是超级超级聪明，比任何人都聪明的人。另一种更像是商品化的智能，其中的认知任务可能不需要地球上最聪明的人，但需要合理程度的智能。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "![AlQuraishi reads in a library.](https://www.quantamagazine.org/wp-content/uploads/2026/12/4-M-Alquaraishi-cr.Karen-Dias-Library.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "“There’s a growing consensus,” AlQuraishi said, “that the hill-climber who reaches the Mount Everest of mathematical truths is no longer a desirable hero archetype.”",
+      "zh": "“人们越来越达成共识，”阿尔库莱什说，“登上数学真理珠穆朗玛峰的登山者不再是令人向往的英雄原型。”",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "Even at that level of [commoditized] intelligence, if you have a million people all working on one problem, or all working on different problems, that’s a completely new capability that we’ve never had before. You could steer 1,000 agents in coordination to tackle something. I think the difficulty — and the temporal whiplash — has to do with understanding what will fall and what will not due to this infinite cognition.",
+      "zh": "即使在[商品化]情报水平上，如果有一百万人都在研究一个问题，或者都在研究不同的问题，这也是我们以前从未拥有过的全新能力。您可以协调 1,000 名代理来解决某些问题。我认为困难——以及时间上的鞭打——与理解由于这种无限的认知而什么会下降和什么不会下降有关。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "Maybe it’s not so surprising that math has been the most susceptible, because it’s almost purely thought. Math is defiantly nonexperimental, historically speaking. In the empirical sciences and the experimental sciences, you are going to be bottlenecked by things that have nothing to do with cognition. How that frontier moves is very unpredictable.",
+      "zh": "也许数学是最容易受影响的，这并不奇怪，因为它几乎纯粹是思想。从历史上看，数学绝对是非实验性的。在经验科学和实验科学中，你会遇到与认知无关的事情的瓶颈。该边界如何移动是非常难以预测的。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "It’s also very hard to know the value of the human in the loop. Even if we suppose that there will be things that aren’t susceptible to increased intelligence, does that necessarily mean they would require a human in the loop? They may not. There’s the question of how will things change, but also the question of what the human role is moving forward, as these things change.",
+      "zh": "也很难了解人在循环中的价值。即使我们假设有些东西不会受到智能增加的影响，但这是否一定意味着它们需要人类参与？他们可能不会。问题是事情将如何变化，还有随着这些事情的变化，人类角色将如何发展的问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "What happens to science when experimental work, which has historically been the heart of the enterprise, becomes a matter of just generating data for a larger computational process?",
+      "zh": "当历史上一直是企业核心的实验工作变成仅仅为更大的计算过程生成数据时，科学会发生什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "I do think it’s an important change. I will say that it isn’t new. It’s being accelerated, but the era of -omics, and before that the human genome — this is a multi-decade trend in biology toward more centralized science. I’m not saying it’s a good thing, just that it’s been a thing for a time.",
+      "zh": "我确实认为这是一个重要的变化。我会说这并不新鲜。它正在加速，但组学时代，以及在此之前的人类基因组——这是生物学走向更加集中的科学的数十年趋势。我并不是说这是一件好事，只是说它已经存在了一段时间了。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "![AlQuraishi stands on steps on Columbia University’s campus.](https://www.quantamagazine.org/wp-content/uploads/2026/12/5-M-Alquaraishi-cr.Karen-Dias-Stairs-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "In 2020, AlQuraishi wrote that the success of AlphaFold2, a predictive AI model that solved the problem of protein structure prediction, had a “bittersweetness” like “when one’s child leaves home for the very first time.”",
+      "zh": "2020 年，AlQuraishi 写道，AlphaFold2（一种解决蛋白质结构预测问题的预测性人工智能模型）的成功，有一种“苦乐参半”，就像“当一个人的孩子第一次离开家时”。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "In the field of machine learning, and particularly machine learning applied to biology, there is again this bifurcation, where there are people — and I guess maybe I’m in that category — who are dead set on building large foundation models and are all about scale. And there are people who are much more like, “Let the large-scale stuff be done by someone else, and what I’m going to focus on is understanding some interesting property or some interesting question.”",
+      "zh": "在机器学习领域，特别是应用于生物学的机器学习领域，再次出现了这种分歧，有人——我想也许我就属于这一类——他们坚决致力于构建大型基础模型，并且全都关注规模。有些人更像是，“让大规模的事情由别人来做，我要关注的是理解一些有趣的性质或一些有趣的问题。”",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "The hope is that maybe with the gains in efficiency coming from AI, that enterprise becomes a bit more streamlined. Maybe as a society, we can pick a few key things and those become organizing principles. And maybe that creates a completely new opportunity for people to really go after questions that are near and dear to their hearts. Especially now, with agents and with automation, you could begin to ask very complex and very deep questions, potentially very efficiently, as a single person. Maybe this is what will happen in mathematics. Once you don’t care about these big questions, then maybe you can really be playful about it, and go after the things that you want.",
+      "zh": "我们希望，随着人工智能带来的效率提升，企业会变得更加精简。也许作为一个社会，我们可以选择一些关键的事情，并将它们变成组织原则。也许这为人们创造了一个全新的机会，让他们真正去追寻他们内心深处最关心的问题。尤其是现在，有了代理和自动化，您可以开始以一个人的身份提出非常复杂和深刻的问题，而且可能非常有效。也许这就是数学中会发生的事情。一旦你不关心这些大问题，也许你真的可以玩玩它，去追求你想要的东西。",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "![A silhouette of AlQuraishi.](https://www.quantamagazine.org/wp-content/uploads/2026/12/6-M-Alquaraishi-cr.Karen-Dias-Closeup.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "In the future, math, biology, and other sciences will look “completely different,” AlQuraishi said. “The task at hand is figuring out what that is, instead of trying to hold on to some sort of idealized past.”",
+      "zh": "阿尔库莱希说，未来，数学、生物学和其他科学将看起来“完全不同”。 “当前的任务是弄清楚那是什么，而不是试图抓住某种理想化的过去。”",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "In general, there’s a tremendous uncertainty. I think there truly is a world out there which is very utopian, and we get to have our cake and eat it too. But there’s also a world which is not so great, and we’re all stuck on just one thing that the big companies care about, and it snuffs the light out of science. It’s just hard to know right now which way it’s going to go. But I don’t think they’re inherently antagonistic. I think they could actually be mutually beneficial, those two ways of doing science.",
+      "zh": "总体而言，存在巨大的不确定性。我认为确实有一个非常乌托邦的世界，我们可以鱼与熊掌兼得。但也有一个世界并不那么美好，我们都只专注于大公司关心的一件事，它扼杀了科学的光明。只是现在很难知道它会朝哪条方向发展。但我不认为他们本质上是对立的。我认为这两种科学研究方式实际上可以是互惠互利的。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "If the objective of science is the advancement of human knowledge, then is it still science if AI tools produce solutions that aren’t interpretable to humans?",
+      "zh": "如果科学的目标是人类知识的进步，那么如果人工智能工具产生人类无法解释的解决方案，它还是科学吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "I don’t necessarily think that the only objective of science is to increase human understanding. It has had that effect almost as a consequence, but you can argue that the modern industrialized, professionalized scientific enterprise — at least as ostensible justification — has primarily had the improvement of human well-being as its objective. I don’t think the NIH would have its budget if the main aim was increasing human understanding.",
+      "zh": "我不一定认为科学的唯一目标是增进人类的理解。它几乎因此产生了这种效果，但你可以说，现代工业化、专业化的科学事业——至少表面上是合理的——主要以改善人类福祉为目标。如果主要目标是增进人类理解，我认为美国国立卫生研究院不会有预算。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "But there’s always been that dual property, where when you solve a major problem, you happen to have also done a lot of work in expanding human knowledge. The journey was what mattered, and now it’s all about the destination, right? So in that regard, I think we are seeing a decoupling.",
+      "zh": "但双重属性始终存在，当你解决一个重大问题时，你碰巧也在扩展人类知识方面做了很多工作。旅程才是最重要的，现在最重要的是目的地，对吗？因此，在这方面，我认为我们正在看到脱钩。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "I think this decoupling may become so extreme that on the one hand we will no longer require our models to be interpretable because if we do, we will really handicap them. And on the other hand, to the extent that we will want understanding, it will take the form of some sort of digestion by an LLM to create a narrative, or some sort of story, that a human can understand, and that captures the salient aspect of what’s happening underneath. And maybe we call that science.",
+      "zh": "我认为这种脱钩可能会变得如此极端，以至于一方面我们将不再要求我们的模型是可解释的，因为如果我们这样做，我们真的会妨碍它们。另一方面，就我们想要理解的程度而言，法学硕士将采取某种消化的形式来创造一个人类可以理解的叙述或某种故事，并捕捉到正在发生的事情的显着方面。也许我们称之为科学。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "![An illustration shows a snow fly, a crocodile icefish, and an Arctic ground squirrel, each pictured inside a geometric snowflake.](https://www.quantamagazine.org/wp-content/uploads/2026/12/ColdResistance-crOlgaAleksandrova-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/11/Qualia_PlatonicSpaces-crInbarKranz-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/11/DNA-Repair-cr-Ada-Zejun-Shen-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "by virtue of",
+      "surface": "by virtue of",
+      "context_en": "I think biology may take longer, a little bit, by virtue of the fact that we’re dealing with atoms rather than theorems or symbols.",
+      "phonetic": "/-tjuː-/",
+      "pos": "phr.",
+      "meaning_zh": "凭借；由于",
+      "note": "外刊高频地道搭配",
+      "para_index": 18,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "no longer",
+      "surface": "no longer",
+      "context_en": "“There’s a growing consensus,” AlQuraishi said, “that the hill-climber who reaches the Mount Everest of mathematical truths is no longer a desirable hero archetype.”",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "不再",
+      "note": "外刊高频地道搭配",
+      "para_index": 36,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "due to",
+      "surface": "due to",
+      "context_en": "I think the difficulty — and the temporal whiplash — has to do with understanding what will fall and what will not due to this infinite cognition.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "由于；因为",
+      "note": "外刊高频地道搭配",
+      "para_index": 37,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "alquraishi",
+      "surface": "AlQuraishi",
+      "context_en": "Mohammed AlQuraishi was an expert on the protein-folding problem when AI made it obsolete in 2020.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "阿尔库莱希",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "protein-folding",
+      "surface": "protein-folding",
+      "context_en": "Mohammed AlQuraishi was an expert on the protein-folding problem when AI made it obsolete in 2020.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "蛋白质折叠",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "mathematicians",
+      "surface": "mathematicians",
+      "context_en": "In some ways, he lived through what mathematicians are experiencing in 2026.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "数学专家。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "experiencing",
+      "surface": "experiencing",
+      "context_en": "In some ways, he lived through what mathematicians are experiencing in 2026.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "观察某些事件；经历某种感觉或过程；或执行某些可能改变一个人或有助于一个人的知识、观点或技能的行为。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "structural",
+      "surface": "structural",
+      "context_en": "He and his team of structural biologists at Columbia University used computational techniques to predict the shape any given protein might take, from its molecular code alone.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "属于、关于或具有结构。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "biologists",
+      "surface": "biologists",
+      "context_en": "He and his team of structural biologists at Columbia University used computational techniques to predict the shape any given protein might take, from its molecular code alone.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "生物学专业的学生；一位精通生物学的人。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "university",
+      "surface": "University",
+      "context_en": "He and his team of structural biologists at Columbia University used computational techniques to predict the shape any given protein might take, from its molecular code alone.",
+      "phonetic": "/juːnɪˈvɜːsətiː/",
+      "pos": "n.",
+      "meaning_zh": "高等教育机构（通常接受 17 岁或 18 岁左右的学生，具体取决于国家/地区，但在某些特殊情况下也可以接受年龄较小的学生），对科目进行深入学习和研究并提供学位。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "computational",
+      "surface": "computational",
+      "context_en": "He and his team of structural biologists at Columbia University used computational techniques to predict the shape any given protein might take, from its molecular code alone.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "属于或与计算有关的。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "international",
+      "surface": "international",
+      "context_en": "That’s when a team of engineers from the AI startup DeepMind, then newly acquired by Google and freshly resourced with compute and cash, surprised the international protein-folding community with AlphaFold …",
+      "phonetic": "/ˌɪntəˈnæʃ(ə)n(ə)l/",
+      "pos": "adj.",
+      "meaning_zh": "代表国家参加某项特定运动的人。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "高中"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 3,
+      "en": "He and his team of structural biologists at Columbia University used computational techniques to predict the shape any given protein might take, from its molecular code alone.",
+      "structure": "并列/分句结构 · 共 27 词",
+      "zh": "他和他的哥伦比亚大学结构生物学家团队使用计算技术，仅根据其分子代码来预测任何给定蛋白质可能呈现的形状。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "That’s when a team of engineers from the AI startup DeepMind, then newly acquired by Google and freshly resourced with compute and cash, surprised the international protein-folding community with AlphaFold, a machine learning system whose predictions were more than twice as accurate as those made by state-of-the-art methods.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when, that, whose) · 共 48 词",
+      "zh": "当时，人工智能初创公司 DeepMind（当时刚刚被谷歌收购，并拥有新的计算资源和资金）的工程师团队用 AlphaFold 震惊了国际蛋白质折叠界，这是一个机器学习系统，其预测准确度是最先进方法的两倍以上。"
+    },
+    {
+      "id": "s3",
+      "para_index": 5,
+      "en": "In a viral blog post written shortly after the 2018 conference where AlphaFold was unveiled, AlQuraishi observed that “we the people who have bet their careers on trying to obsolete crystallographers are now worried about getting obsoleted ourselves.”",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that, who) · 共 38 词",
+      "zh": "AlQuraishi 在 2018 年 AlphaFold 发布会后不久发表的一篇广为人知的博客文章中指出，“我们这些把自己的职业生涯都押在试图淘汰晶体学家的人现在担心自己也会被淘汰。”"
+    },
+    {
+      "id": "s4",
+      "para_index": 6,
+      "en": "In the span of only a few years, the DeepMind team had dispatched a multigenerational problem, opened up new avenues in biology and medicine, fundamentally changed our understanding of life, and made computational protein-folding researchers like AlQuraishi, ostensibly, obsolete.",
+      "structure": "并列/分句结构 · 共 39 词",
+      "zh": "在短短几年的时间里，DeepMind 团队解决了一个多代人的问题，开辟了生物学和医学的新途径，从根本上改变了我们对生命的理解，并使像 AlQuraishi 这样的计算蛋白质折叠研究人员表面上过时了。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
