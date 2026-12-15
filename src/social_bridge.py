@@ -487,43 +487,112 @@ def _override_tags(overrides: dict[str, Any]) -> list[Any] | None:
     return []
 
 
+def _extract_card_parts(manifest: dict[str, Any]) -> list[dict[str, Any]]:
+    """提取 manifest 中的超 18 图连载拆篇信息（兼容顶层 card_parts 与 cards.parts）。"""
+
+    raw = manifest.get("card_parts")
+    if not isinstance(raw, list) or not raw:
+        cards = manifest.get("cards") if isinstance(manifest.get("cards"), dict) else {}
+        raw = cards.get("parts")
+    if not isinstance(raw, list):
+        return []
+    parts: list[dict[str, Any]] = []
+    for idx, item in enumerate(raw, start=1):
+        if not isinstance(item, dict):
+            continue
+        pnum = int(item.get("part") or idx)
+        parts.append({**item, "part": pnum})
+    return parts
+
+
+def _part_suffix(part_num: int, total_parts: int) -> str:
+    if total_parts == 2:
+        return "（上）" if part_num == 1 else "（下）"
+    return f"（{part_num}/{total_parts}）"
+
+
 def build_draft_payload(
     manifest: dict[str, Any],
     platform: str,
     overrides: dict[str, Any] | None = None,
+    *,
+    part: int | None = None,
 ) -> dict[str, Any]:
     """把素材包 manifest 适配成可直接填进创作者后台的合规草稿文案。
 
-    返回 ``{platform, window_keyword, url, title, body, tags, images, char_counts}``；
-    所有长度约束在返回前已裁剪到位（XHS 标题 ≤18 / 正文+标签 ≤990，
-    抖音标题 ≤16 且无 ``《》—【】｜`` / 正文 ≤900 / 正文+标签 ≤990）。
+    支持 v3.3 连载拆篇 ``part``（1..N）：当素材包包含 ``card_parts`` 且指定 ``part`` 时，
+    自动切至对应分篇的图集（≤18 张）与连载标题。
     """
 
     key = normalize_draft_platform(platform)
     over = overrides if isinstance(overrides, dict) else {}
     manifest = manifest if isinstance(manifest, dict) else {}
 
+    card_parts = _extract_card_parts(manifest)
+    available_parts = [int(p["part"]) for p in card_parts]
+    selected_part_entry: dict[str, Any] | None = None
+    selected_part_num: int | None = None
+    if part is not None:
+        try:
+            req_part = int(part)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"无效的分篇编号：{part!r}") from exc
+        for entry in card_parts:
+            if int(entry["part"]) == req_part:
+                selected_part_entry = entry
+                selected_part_num = req_part
+                break
+        if selected_part_entry is None and card_parts:
+            raise ValueError(f"未找到第 {req_part} 篇分篇（可用：{available_parts}）")
+
     payload = _payload_section(manifest, "xhs_payload")
-    raw_title = over.get("title") or payload.get("title") or manifest.get("title") or ""
+    raw_title = over.get("title") or ""
+    if not raw_title and selected_part_entry is not None:
+        cands = selected_part_entry.get("title_candidates") or selected_part_entry.get("titles")
+        if isinstance(cands, list) and cands and str(cands[0]).strip():
+            raw_title = str(cands[0]).strip()
+        else:
+            base_t = str(payload.get("title") or manifest.get("title") or "").strip()
+            suffix = _part_suffix(selected_part_num or 1, len(card_parts))
+            raw_title = f"{base_t}{suffix}" if base_t and suffix not in base_t else (base_t or f"外刊精读{suffix}")
+    if not raw_title:
+        raw_title = payload.get("title") or manifest.get("title") or ""
+
     raw_body = over.get("body")
     if raw_body is None:
         raw_body = payload.get("body") or ""
+        if selected_part_entry is not None and raw_body:
+            total_p = len(card_parts)
+            p_idx = selected_part_num or 1
+            hint = (
+                "（本篇为连载上篇，下篇继续精读后半部分与核心词测验）"
+                if p_idx == 1 and total_p >= 2
+                else f"（连载第 {p_idx}/{total_p} 篇，可主页回看前篇）"
+            )
+            if hint not in raw_body:
+                raw_body = f"{raw_body.rstrip()}\n\n{hint}"
+
     tags_source = _override_tags(over)
     if tags_source is None:
         tags_source = payload.get("tags") or []
 
     title_limit = TITLE_TARGET.get(key, 18)
+    part_files = (
+        (selected_part_entry.get("files") or selected_part_entry.get("card_files") or [])
+        if selected_part_entry is not None
+        else None
+    )
     if key == "xhs":
         title = _clean_title(raw_title, title_limit)
         tags = select_tags(tags_source, limit=MAX_TAGS, max_len=TAG_MAX_LEN)
         body = _fit_body(raw_body, tags, body_target=XHS_BODY_TARGET, total_limit=XHS_TOTAL_LIMIT)
-        images = _existing_images(_xhs_image_sources(manifest))
+        images = _existing_images(part_files if part_files is not None else _xhs_image_sources(manifest))
         window_keyword = "创作"
     else:
         title = _clean_title(raw_title, title_limit, strip_decor=True)
         tags = select_tags(tags_source, limit=MAX_TAGS, max_len=DOUYIN_TAG_MAX_LEN)
         body = _fit_body(raw_body, tags, body_target=DOUYIN_BODY_TARGET, total_limit=DOUYIN_TOTAL_LIMIT)
-        images = _existing_images(_douyin_image_sources(manifest))
+        images = _existing_images(part_files if part_files is not None else _douyin_image_sources(manifest))
         window_keyword = "抖音创作者"
 
     if not title:
@@ -546,6 +615,8 @@ def build_draft_payload(
         "body": body,
         "tags": tags,
         "images": images,
+        "part": selected_part_num,
+        "available_parts": available_parts,
         "char_counts": {
             "title": len(title),
             "body": len(body),
@@ -633,6 +704,24 @@ def build_wechat_rich_html(manifest: dict[str, Any], pack_dir: Path) -> str:
     data = manifest if isinstance(manifest, dict) else {}
     base = Path(pack_dir)
     copy_map = _payload_section(data, "copywriting")
+
+    # v3.3：周刊合集包自带纯内联公众号周报富文本，优先直接读取（严格限制在素材包内）
+    if str(data.get("pack_type") or "") == "weekly_digest":
+        rich_candidates = [
+            base / "copywriting" / "wechat_rich.html",
+        ]
+        rich_ref = str(copy_map.get("wechat_rich") or "").strip()
+        if rich_ref:
+            ref_path = Path(rich_ref)
+            rich_candidates.insert(0, ref_path if ref_path.is_absolute() else base / ref_path)
+        for cand in rich_candidates:
+            try:
+                resolved = cand.resolve()
+                if resolved.is_relative_to(base.resolve()) and resolved.is_file() and resolved.stat().st_size <= 2_000_000:
+                    return resolved.read_text(encoding="utf-8", errors="replace")
+            except (OSError, ValueError):
+                continue
+
     article_ref = str(copy_map.get("article_bilingual") or "").strip()
     candidates: list[Path] = []
     if article_ref:
@@ -1478,6 +1567,7 @@ def save_draft(
     platform: str,
     overrides: dict[str, Any] | None = None,
     *,
+    part: int | None = None,
     start_from: str = "nav",
     no_nav: bool = False,
     runner: Win32DraftRunner | None = None,
@@ -1494,7 +1584,7 @@ def save_draft(
     base = Path(output_root) if output_root is not None else CREATOR_OUTPUT_DIR
     pack_dir = resolve_pack_dir(pack_name, base)
     manifest = _read_json(pack_dir / "manifest.json")
-    payload = build_draft_payload(manifest, key, overrides)
+    payload = build_draft_payload(manifest, key, overrides, part=part)
 
     store = coords_store or CoordStore()
     coords = store.get(key)

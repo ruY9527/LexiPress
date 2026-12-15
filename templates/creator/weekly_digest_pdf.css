@@ -1,0 +1,293 @@
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm 16mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #1c1b19;
+  background: #ffffff;
+  font-family: "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.68;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.page-break {
+  page-break-before: always;
+  break-before: page;
+}
+
+.cover {
+  min-height: 248mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20mm 14mm;
+  border: 1.2pt solid #e5dfd5;
+  background: linear-gradient(160deg, #faf8f5 0%, #ffffff 55%, #f5efe6 100%);
+  border-radius: 6pt;
+}
+
+.cover-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9pt;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9b2c2c;
+}
+
+.cover-title {
+  margin: 14pt 0 8pt;
+  font-family: "Newsreader", Georgia, "Songti SC", serif;
+  font-size: 32pt;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #1c1b19;
+}
+
+.cover-subtitle {
+  margin: 0 0 18pt;
+  font-size: 13pt;
+  color: #5c574f;
+}
+
+.cover-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8pt;
+  margin-top: 12pt;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4pt 10pt;
+  border-radius: 999pt;
+  font-size: 9pt;
+  background: #f2ece2;
+  color: #463f37;
+  border: 0.6pt solid #e2d8c8;
+}
+
+.pill-accent {
+  background: #9b2c2c;
+  color: #ffffff;
+  border-color: #9b2c2c;
+}
+
+.cover-highlights {
+  margin: 24pt 0;
+  padding: 14pt 16pt;
+  background: #ffffff;
+  border-left: 3pt solid #9b2c2c;
+  border-radius: 0 4pt 4pt 0;
+}
+
+.cover-highlights h3 {
+  margin: 0 0 8pt;
+  font-size: 10pt;
+  color: #9b2c2c;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cover-highlights ol {
+  margin: 0;
+  padding-left: 16pt;
+}
+
+.cover-highlights li {
+  margin-bottom: 5pt;
+  font-size: 10pt;
+}
+
+.cover-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12pt;
+  border-top: 0.8pt solid #e2d8c8;
+  font-size: 9pt;
+  color: #7c756b;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1.2pt solid #1c1b19;
+  padding-bottom: 6pt;
+  margin-bottom: 14pt;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 18pt;
+}
+
+.section-head span {
+  font-size: 9pt;
+  color: #7c756b;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-item {
+  padding: 10pt 0;
+  border-bottom: 0.6pt dashed #ddd5c7;
+}
+
+.toc-num {
+  display: inline-block;
+  width: 24pt;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  color: #9b2c2c;
+}
+
+.toc-title-zh {
+  font-weight: 600;
+  font-size: 11.5pt;
+  color: #1c1b19;
+}
+
+.toc-title-en {
+  margin: 2pt 0 4pt 24pt;
+  font-family: Georgia, serif;
+  font-size: 9.8pt;
+  color: #5c574f;
+}
+
+.toc-meta {
+  margin-left: 24pt;
+  font-size: 8.8pt;
+  color: #8a8277;
+}
+
+.article-card {
+  margin-bottom: 18pt;
+  padding: 14pt 16pt;
+  border: 0.8pt solid #e5dfd5;
+  border-radius: 6pt;
+  background: #fdfcfa;
+  break-inside: avoid;
+}
+
+.article-kicker {
+  font-size: 8.5pt;
+  color: #9b2c2c;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.article-title-zh {
+  margin: 4pt 0 2pt;
+  font-size: 14pt;
+  font-weight: 700;
+  color: #1c1b19;
+}
+
+.article-title-en {
+  margin: 0 0 10pt;
+  font-family: Georgia, serif;
+  font-size: 10.5pt;
+  color: #5c574f;
+}
+
+.article-summary {
+  margin: 0 0 10pt;
+  font-size: 10pt;
+  color: #2f2d29;
+}
+
+.quote-box {
+  margin: 8pt 0;
+  padding: 8pt 12pt;
+  background: #f5efe6;
+  border-left: 2.5pt solid #9b2c2c;
+  font-family: Georgia, serif;
+  font-size: 9.8pt;
+}
+
+.quote-zh {
+  margin-top: 4pt;
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 9.2pt;
+  color: #554f47;
+}
+
+.mini-vocab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6pt;
+  margin-top: 8pt;
+}
+
+.mini-vocab-chip {
+  padding: 3pt 8pt;
+  border-radius: 4pt;
+  background: #ffffff;
+  border: 0.6pt solid #dfd6c7;
+  font-size: 8.8pt;
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8pt 12pt;
+}
+
+.vocab-row {
+  padding: 7pt 9pt;
+  border: 0.6pt solid #e5dfd5;
+  border-radius: 5pt;
+  background: #fdfcfa;
+  break-inside: avoid;
+}
+
+.vocab-term {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 10.5pt;
+  color: #9b2c2c;
+}
+
+.vocab-pos {
+  margin-left: 4pt;
+  font-size: 8.5pt;
+  color: #7c756b;
+}
+
+.vocab-meaning {
+  margin-top: 2pt;
+  font-size: 9.4pt;
+  color: #2f2d29;
+}
+
+.vocab-ref {
+  margin-top: 2pt;
+  font-size: 8pt;
+  color: #8a8277;
+}
+
+.doc-footer {
+  margin-top: 18pt;
+  padding-top: 8pt;
+  border-top: 0.6pt solid #e5dfd5;
+  text-align: center;
+  font-size: 8.5pt;
+  color: #8a8277;
+}

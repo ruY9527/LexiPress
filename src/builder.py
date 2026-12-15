@@ -438,9 +438,11 @@ class SiteBuilder:
             page_count += 1
 
         # --------------------------------------------------------------
-        # v2.2 · RSS 2.0 订阅源 feed.xml
+        # v2.2 · RSS 2.0 订阅源 feed.xml & v3.3 · 播客订阅源 podcast.xml
         # --------------------------------------------------------------
         atomic_write_text(out / "feed.xml", self.render_feed_xml(articles))
+        asset_count += 1
+        atomic_write_text(out / "podcast.xml", self.render_podcast_xml(articles))
         asset_count += 1
 
         # --------------------------------------------------------------
@@ -639,6 +641,16 @@ class SiteBuilder:
             "original_url": parsed.original_url or str(entry.get("canonical_url") or ""),
             "audio_url": parsed.audio_url,
             "audio_src": self.resolve_audio_src(parsed.audio_url),
+            "audio_srt_src": (
+                f"{self.settings.base_url}/audio/{safe_audio_stem(parsed.id)}.bilingual.srt"
+                if (AUDIO_DIR / f"{safe_audio_stem(parsed.id)}.bilingual.srt").is_file()
+                else ""
+            ),
+            "audio_vtt_src": (
+                f"{self.settings.base_url}/audio/{safe_audio_stem(parsed.id)}.en.vtt"
+                if (AUDIO_DIR / f"{safe_audio_stem(parsed.id)}.en.vtt").is_file()
+                else ""
+            ),
             "audio_voice": parsed.audio_voice,
             "audio_duration_sec": round(float(parsed.audio_duration_sec or 0.0), 3),
             "audio_segments": [
@@ -950,6 +962,89 @@ class SiteBuilder:
         )
         return channel
 
+    def _absolute_audio_url(self, audio_url: str) -> str:
+        src = self.resolve_audio_src(audio_url)
+        if not src:
+            return ""
+        if re.match(r"^https?://", src, re.IGNORECASE):
+            return src
+        origin = (self.settings.site.public_origin or "").strip().rstrip("/")
+        return f"{origin}{src}" if origin else src
+
+    @staticmethod
+    def _format_itunes_duration(seconds: float) -> str:
+        total = max(0, int(round(float(seconds or 0.0))))
+        s = total % 60
+        m = (total // 60) % 60
+        h = total // 3600
+        return f"{h:02d}:{m:02d}:{s:02d}" if h > 0 else f"{m:02d}:{s:02d}"
+
+    def render_podcast_xml(self, articles: list[dict[str, Any]]) -> str:
+        """v3.3 · 标准 iTunes Podcast RSS 2.0（仅收录带音频的上线文章；无音频时生成合法空频道）。"""
+
+        episodes: list[str] = []
+        for a in articles:
+            audio_url = str(a.get("audio_url") or "").strip()
+            if not audio_url:
+                continue
+            enclosure_url = self._absolute_audio_url(audio_url)
+            if not enclosure_url:
+                continue
+            stem = safe_audio_stem(str(a.get("id") or ""))
+            local_mp3 = AUDIO_DIR / f"{stem}.mp3"
+            byte_len = local_mp3.stat().st_size if local_mp3.is_file() else 0
+            dur_str = self._format_itunes_duration(float(a.get("audio_duration_sec") or 0.0))
+            link = _xml_escape(self.absolute_url(f"/articles/{a['id']}/"))
+            summary = str(a.get("excerpt") or a.get("title") or "").strip()
+            episodes.append(
+                "\n".join(
+                    [
+                        "    <item>",
+                        f"      <title>{_xml_escape(a.get('title') or '')}</title>",
+                        f"      <link>{link}</link>",
+                        f'      <guid isPermaLink="false">lexipress-audio-{_xml_escape(str(a.get("id") or ""))}</guid>',
+                        f"      <pubDate>{_xml_escape(_rfc822(a.get('published_at') or ''))}</pubDate>",
+                        f"      <description>{_xml_escape(summary)}</description>",
+                        f"      <itunes:summary>{_xml_escape(summary)}</itunes:summary>",
+                        f"      <itunes:duration>{dur_str}</itunes:duration>",
+                        f"      <itunes:explicit>false</itunes:explicit>",
+                        f'      <enclosure url="{_xml_escape(enclosure_url)}" length="{byte_len}" type="audio/mpeg" />',
+                        "    </item>",
+                    ]
+                )
+            )
+            if len(episodes) >= 50:
+                break
+
+        last_build = (
+            _rfc822(articles[0]["published_at"])
+            if articles and articles[0].get("published_at")
+            else _rfc822(date.today().isoformat())
+        )
+        podcast_title = f"{self.settings.site.title} Podcast"
+        author = self.settings.creator_brand.brand_name or self.settings.site.author or self.settings.site.title
+        return "\n".join(
+            [
+                '<?xml version="1.0" encoding="UTF-8"?>',
+                '<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">',
+                "  <channel>",
+                f"    <title>{_xml_escape(podcast_title)}</title>",
+                f"    <link>{_xml_escape(self.absolute_url('/'))}</link>",
+                f"    <description>{_xml_escape(self.settings.site.description or podcast_title)}</description>",
+                "    <language>en-us</language>",
+                f"    <lastBuildDate>{_xml_escape(last_build)}</lastBuildDate>",
+                f"    <itunes:author>{_xml_escape(author)}</itunes:author>",
+                f"    <itunes:summary>{_xml_escape(self.settings.site.description or podcast_title)}</itunes:summary>",
+                "    <itunes:explicit>false</itunes:explicit>",
+                '    <itunes:category text="Education"><itunes:category text="Language Learning" /></itunes:category>',
+                f'    <atom:link href="{_xml_escape(self.absolute_url("/podcast.xml"))}" rel="self" type="application/rss+xml" />',
+                *episodes,
+                "  </channel>",
+                "</rss>",
+                "",
+            ]
+        )
+
     # ------------------------------------------------------------------
     # v2.2 · 音频装配
     # ------------------------------------------------------------------
@@ -1014,20 +1109,22 @@ class SiteBuilder:
         return copied
 
     def _copy_audio(self, out: Path, articles: list[dict[str, Any]]) -> int:
-        """把已上线文章的站内 MP3 复制到 `dist/audio/`，并清理孤儿文件。"""
+        """把已上线文章的站内 MP3 及配套 .vtt / .srt 字幕复制到 `dist/audio/`，并清理孤儿文件。"""
 
         copied = 0
         keep: set[str] = set()
         target = out / "audio"
         for a in articles:
-            filename = f"{safe_audio_stem(a['id'])}.mp3"
-            src = AUDIO_DIR / filename
-            if not src.exists():
-                continue
-            target.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, target / filename)
-            keep.add(filename)
-            copied += 1
+            stem = safe_audio_stem(a["id"])
+            for suffix in (".mp3", ".en.vtt", ".bilingual.srt"):
+                filename = f"{stem}{suffix}"
+                src = AUDIO_DIR / filename
+                if not src.exists():
+                    continue
+                target.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, target / filename)
+                keep.add(filename)
+                copied += 1
         self._clean_audio_files(out, keep)
         return copied
 

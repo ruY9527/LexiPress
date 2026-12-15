@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>{{ brand.brand_name }} 周刊 · {{ digest.week_id }}</title>
+  <style>{{ inline_css | safe }}</style>
+</head>
+<body>
+  <section class="cover">
+    <div>
+      <div class="cover-eyebrow">{{ brand.brand_name }} · WEEKLY DIGEST · {{ digest.week_id }}</div>
+      <h1 class="cover-title">每周外刊精选周刊</h1>
+      <p class="cover-subtitle">{{ brand.brand_subtitle }} · {{ digest.start_date }} 至 {{ digest.end_date }}</p>
+      <div class="cover-meta">
+        <span class="pill pill-accent">精选 {{ digest.article_count }} 篇</span>
+        <span class="pill">总词数 {{ digest.total_words }} 词</span>
+        <span class="pill">核心词表 {{ digest.vocab_glossary | length }} 条</span>
+        {% for src in digest.sources[:4] %}
+        <span class="pill">{{ src }}</span>
+        {% endfor %}
+      </div>
+      <div class="cover-highlights">
+        <h3>本期导览</h3>
+        <ol>
+          {% for item in digest.articles %}
+          <li><strong>{{ item.title_zh }}</strong>（{{ item.source }} · {{ item.word_count }} 词）</li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+    <div class="cover-footer">
+      <span>{{ brand.brand_name }} · {{ brand.footer_note }}</span>
+      <span>Issue {{ digest.week_id }}</span>
+    </div>
+  </section>
+
+  <section class="page-break">
+    <div class="section-head">
+      <h2>本期目录</h2>
+      <span>CONTENTS · {{ digest.week_id }}</span>
+    </div>
+    <ul class="toc-list">
+      {% for item in digest.articles %}
+      <li class="toc-item">
+        <div>
+          <span class="toc-num">0{{ loop.index }}</span>
+          <span class="toc-title-zh">{{ item.title_zh }}</span>
+        </div>
+        <div class="toc-title-en">{{ item.title_en }}</div>
+        <div class="toc-meta">{{ item.source }} · {{ item.published_at }} · {{ item.word_count }} 词 · {{ item.difficulty }}</div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="page-break">
+    <div class="section-head">
+      <h2>精选篇目精要</h2>
+      <span>CURATED ARTICLES</span>
+    </div>
+    {% for item in digest.articles %}
+    <article class="article-card">
+      <div class="article-kicker">0{{ loop.index }} · {{ item.source }} · {{ item.difficulty }}</div>
+      <h3 class="article-title-zh">{{ item.title_zh }}</h3>
+      <div class="article-title-en">{{ item.title_en }}</div>
+      {% if item.summary_zh %}
+      <p class="article-summary">{{ item.summary_zh }}</p>
+      {% endif %}
+      {% if item.highlight_en %}
+      <div class="quote-box">
+        <div>“{{ item.highlight_en }}”</div>
+        {% if item.highlight_zh %}
+        <div class="quote-zh">{{ item.highlight_zh }}</div>
+        {% endif %}
+      </div>
+      {% endif %}
+      {% if item.top_vocab %}
+      <div class="mini-vocab">
+        {% for v in item.top_vocab %}
+        <span class="mini-vocab-chip"><strong>{{ v.word }}</strong>{% if v.meaning_zh %} · {{ v.meaning_zh }}{% endif %}</span>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </section>
+
+  <section class="page-break">
+    <div class="section-head">
+      <h2>本周必背核心词总表</h2>
+      <span>WEEKLY VOCABULARY · {{ digest.vocab_glossary | length }} TERMS</span>
+    </div>
+    <div class="vocab-grid">
+      {% for v in digest.vocab_glossary %}
+      <div class="vocab-row">
+        <div>
+          <span class="vocab-term">{{ v.word }}</span>
+          {% if v.pos %}<span class="vocab-pos">{{ v.pos }}</span>{% endif %}
+          {% if v.phonetic %}<span class="vocab-pos">{{ v.phonetic }}</span>{% endif %}
+        </div>
+        <div class="vocab-meaning">{{ v.meaning_zh or v.meaning_en }}</div>
+        {% if v.sources_label %}<div class="vocab-ref">出处：{{ v.sources_label }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="doc-footer">{{ brand.brand_name }} · {{ brand.brand_subtitle }} · {{ brand.footer_note }}</div>
+  </section>
+</body>
+</html>

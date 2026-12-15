@@ -487,9 +487,26 @@
     openDataFolder('');
   });
 
+  async function checkUpdatesQuietly() {
+    var badge = document.querySelector('[data-role="update-badge"]');
+    if (!badge) return;
+    try {
+      var res = await api('/api/system/update-check');
+      var info = res && res.data;
+      if (info && info.update_available && info.latest_version) {
+        badge.textContent = '⬆ v' + info.latest_version;
+        badge.href = info.release_url || 'https://github.com/ruy9527/LexiPress/releases';
+        badge.hidden = false;
+      }
+    } catch (_e) {
+      /* 只读检测失败静默忽略 */
+    }
+  }
+
   function boot() {
     startTaskPolling();
     initDesktopMode();
+    checkUpdatesQuietly();
   }
 
   if (document.readyState === 'loading') {

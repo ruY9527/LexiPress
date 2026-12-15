@@ -94,7 +94,10 @@
         <span class="badge badge--runtime mono" data-role="runtime-mode-badge"
               data-runtime-mode="{{ runtime_mode or 'source' }}"
               title="运行模式：{{ runtime_mode_label or '源码模式' }} · 数据目录：{{ user_data_root or '' }}"
-              style="font-size:0.66rem;">{{ runtime_mode_label or '源码模式' }} · v{{ app_version or '3.1.0' }}</span>
+              style="font-size:0.66rem;">{{ runtime_mode_label or '源码模式' }} · v{{ app_version or '3.3.0' }}</span>
+        <a class="badge mono" data-role="update-badge" hidden target="_blank" rel="noopener"
+           style="font-size:0.66rem;text-decoration:none;background:var(--accent,#9B2C2C);color:#fff;"
+           title="发现 GitHub Releases 新版本（点击查看发行说明）">⬆ 新版本</a>
         <button class="btn btn--sm btn--ghost" type="button" data-role="open-data-folder"
                 title="打开用户数据目录（.env / 数据库 / 素材包 / 日志）">📁 数据目录</button>
         {% block topbar_actions %}{% endblock %}

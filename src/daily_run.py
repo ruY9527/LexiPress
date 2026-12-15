@@ -17,16 +17,65 @@
 from __future__ import annotations
 
 import inspect
+import json
 import time
+import uuid
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any, Callable
 
-from .config import LOG_DIR, Settings, load_settings
+from .config import DATA_DIR, LOG_DIR, Settings, atomic_write_json, load_settings
+
+DAILY_RUNS_FILE = DATA_DIR / "daily_runs.json"
+MAX_DAILY_RUN_HISTORY = 60
 
 
 def _today_str(target_date: str = "") -> str:
     return (target_date or "").strip() or date.today().isoformat()
+
+
+def _now_iso() -> str:
+    return datetime.now().astimezone().isoformat(timespec="seconds")
+
+
+def load_daily_runs(
+    limit: int = 30,
+    *,
+    history_file: Path | None = None,
+) -> list[dict[str, Any]]:
+    """读取最近 N 条 Daily Autopilot 结构化运行账本（按时间倒序）。"""
+
+    path = Path(history_file) if history_file is not None else DAILY_RUNS_FILE
+    if not path.is_file():
+        return []
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    items = raw.get("runs") if isinstance(raw, dict) else raw
+    if not isinstance(items, list):
+        return []
+    valid = [item for item in items if isinstance(item, dict)]
+    lim = max(1, min(MAX_DAILY_RUN_HISTORY, int(limit or 30)))
+    return valid[:lim]
+
+
+def append_daily_run(
+    record: dict[str, Any],
+    *,
+    history_file: Path | None = None,
+    max_entries: int = MAX_DAILY_RUN_HISTORY,
+) -> dict[str, Any]:
+    """原子追加一条 Daily Autopilot 运行记录并裁剪到最大上限。"""
+
+    path = Path(history_file) if history_file is not None else DAILY_RUNS_FILE
+    existing = load_daily_runs(limit=max_entries, history_file=path)
+    entry = dict(record or {})
+    if not entry.get("run_id"):
+        entry["run_id"] = f"{_now_iso()}_{uuid.uuid4().hex[:6]}"
+    updated = [entry, *existing][: max(1, int(max_entries or MAX_DAILY_RUN_HISTORY))]
+    atomic_write_json(path, {"version": 1, "runs": updated})
+    return entry
 
 
 def pick_best_creator_candidate(
@@ -106,16 +155,22 @@ async def run_daily_pipeline(
     overflow_mode: str = "",
     save_draft: bool = False,
     draft_platform: str = "xhs",
+    trigger: str = "cli",
+    notify: bool = False,
     settings: Settings | None = None,
     storage: Any = None,
     output_root: Path | None = None,
     history_path: Path | None = None,
+    runs_file: Path | None = None,
     autopublish_fn: Callable[..., Any] | None = None,
     creator_pack_fn: Callable[..., Any] | None = None,
     save_draft_fn: Callable[..., Any] | None = None,
+    notify_fn: Callable[..., Any] | None = None,
 ) -> dict[str, Any]:
-    """一键串联「自动抓取发布 Top N 篇 → 精选 1 篇出小红书素材包 → 可选存草稿」。"""
+    """一键串联「自动抓取发布 Top N 篇 → 精选 1 篇出小红书素材包 → 可选存草稿 → 记录账本与战报通知」。"""
     started = time.monotonic()
+    started_at = _now_iso()
+    run_id = f"{started_at}_{uuid.uuid4().hex[:6]}"
     cfg = settings or load_settings()
     today = _today_str(target_date)
     warnings: list[str] = []
@@ -125,27 +180,103 @@ async def run_daily_pipeline(
 
         storage = Storage()
 
+    def _record_and_notify(rep: dict[str, Any]) -> dict[str, Any]:
+        notify_res: dict[str, Any] = {"status": "skipped"}
+        if notify and not dry_run:
+            try:
+                fn = notify_fn
+                if fn is None:
+                    from .notifier import notify_daily_run as fn
+                maybe = fn(rep, settings=cfg)
+                notify_res = maybe if isinstance(maybe, dict) else {"status": "sent"}
+            except Exception as exc:  # noqa: BLE001
+                notify_res = {"status": "failed", "error": str(exc)}
+                rep.setdefault("warnings", []).append(f"通知推送失败：{exc}")
+        rep["notify"] = notify_res
+        rep["notify_status"] = str(notify_res.get("status") or "skipped")
+
+        status = "failed" if not rep.get("ok") else ("partial" if rep.get("warnings") else "success")
+        rep["status"] = status
+        rep["run_id"] = run_id
+        rep["trigger"] = trigger
+        rep["started_at"] = started_at
+        sel = rep.get("selected_creator_article") or {}
+        draft_obj = rep.get("draft") or {}
+        if not save_draft or dry_run:
+            draft_status = "skipped"
+        elif draft_obj.get("ok"):
+            draft_status = "saved"
+        else:
+            draft_status = "failed"
+
+        ledger_entry = {
+            "run_id": run_id,
+            "date": today,
+            "trigger": trigger,
+            "status": status,
+            "dry_run": bool(dry_run),
+            "started_at": started_at,
+            "finished_at": str(rep.get("finished_at") or _now_iso()),
+            "duration_sec": float(rep.get("duration_sec") or 0.0),
+            "published_count": int(rep.get("published_count") or 0),
+            "published_ids": list(rep.get("published_ids") or []),
+            "creator_article_id": str(sel.get("id") or ""),
+            "creator_article_title": str(sel.get("title") or ""),
+            "selection_scope": str(rep.get("selection_scope") or ""),
+            "pack_dir": str(rep.get("pack_dir") or ""),
+            "draft_status": draft_status,
+            "notify_status": rep["notify_status"],
+            "warnings": list(rep.get("warnings") or []),
+            "error": str(rep.get("error") or ""),
+        }
+        try:
+            append_daily_run(ledger_entry, history_file=runs_file)
+        except OSError:
+            pass
+        return rep
+
     print("\n" + "═" * 62, flush=True)
     print(f"  LexiPress · 每日一键全流程（发布 Top {top} 篇 + 1 篇小红书素材）", flush=True)
     print("═" * 62, flush=True)
 
     # 1) 自动抓取、精选并发布今日 Top N 篇
     print(f"\n▸ [1/3] 自动精选并发布今日 Top {top} 篇（skip_crawl={skip_crawl}，push={push}，dry_run={dry_run}）", flush=True)
-    if autopublish_fn is None:
-        from .autopublish import run_autopublish as autopublish_fn
+    try:
+        if autopublish_fn is None:
+            from .autopublish import run_autopublish as autopublish_fn
 
-    ap_maybe = autopublish_fn(
-        top=top,
-        max_per_source=max_per_source,
-        skip_crawl=skip_crawl,
-        dry_run=dry_run,
-        push=push,
-        commit_message=commit_message,
-        settings=cfg,
-        storage=storage,
-    )
-    ap_report = await ap_maybe if inspect.isawaitable(ap_maybe) else ap_maybe
-    ap_report = ap_report if isinstance(ap_report, dict) else {}
+        ap_maybe = autopublish_fn(
+            top=top,
+            max_per_source=max_per_source,
+            skip_crawl=skip_crawl,
+            dry_run=dry_run,
+            push=push,
+            commit_message=commit_message,
+            settings=cfg,
+            storage=storage,
+        )
+        ap_report = await ap_maybe if inspect.isawaitable(ap_maybe) else ap_maybe
+        ap_report = ap_report if isinstance(ap_report, dict) else {}
+    except Exception as exc:  # noqa: BLE001
+        duration = round(time.monotonic() - started, 2)
+        fail_report: dict[str, Any] = {
+            "ok": False,
+            "date": today,
+            "dry_run": dry_run,
+            "finished_at": _now_iso(),
+            "duration_sec": duration,
+            "published_count": 0,
+            "published_ids": [],
+            "autopublish": {},
+            "selected_creator_article": None,
+            "selection_scope": "error",
+            "creator_pack": {},
+            "pack_dir": "",
+            "draft": {},
+            "warnings": warnings,
+            "error": str(exc),
+        }
+        return _record_and_notify(fail_report)
 
     published_ids: list[str] = list(ap_report.get("published") or [])
     if not published_ids and dry_run:
@@ -173,15 +304,19 @@ async def run_daily_pipeline(
             "ok": False,
             "date": today,
             "dry_run": dry_run,
+            "finished_at": _now_iso(),
+            "published_count": len(published_ids),
+            "published_ids": published_ids,
             "autopublish": ap_report,
             "selected_creator_article": None,
             "selection_scope": "empty",
             "creator_pack": {},
+            "pack_dir": "",
             "draft": {},
             "warnings": warnings,
             "duration_sec": round(time.monotonic() - started, 2),
         }
-        return result
+        return _record_and_notify(result)
 
     best_id = str(best_row.get("id") or "")
     best_score = round(creator_suitability_score(best_row, today=today), 2)
@@ -298,4 +433,4 @@ async def run_daily_pipeline(
             print(f"  ⚠ {w}", flush=True)
     print("═" * 62, flush=True)
 
-    return report
+    return _record_and_notify(report)

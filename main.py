@@ -556,6 +556,8 @@ async def cmd_daily_run(args: argparse.Namespace) -> int:
         overflow_mode=args.overflow_mode or "",
         save_draft=bool(args.with_draft),
         draft_platform=args.platform or "xhs",
+        trigger=args.daily_trigger or "cli",
+        notify=bool(args.daily_notify),
         settings=settings,
         storage=storage,
         output_root=Path(args.output) if args.output else None,
@@ -568,6 +570,35 @@ async def cmd_daily_run(args: argparse.Namespace) -> int:
         except Exception:  # noqa: BLE001
             pass
     return 0 if result.get("ok") else 1
+
+
+async def cmd_weekly_digest(args: argparse.Namespace) -> int:
+    """v3.3：一键生成每周精选周刊合集（A4 PDF + 小红书周刊卡片 + 公众号周报富文本）。"""
+
+    from src.weekly_digest import run_weekly_digest  # 惰性导入
+
+    ensure_dirs()
+    settings = load_settings()
+    storage = Storage()
+    _sync(storage)
+
+    result = await run_weekly_digest(
+        week=args.week or "",
+        days=max(1, int(args.days or 7)),
+        top=max(1, int(args.top or 6)),
+        max_per_source=max(1, int(args.max_per_source or 2)),
+        theme=args.card_template or "",
+        brand_name=args.brand_name or "",
+        force=bool(args.force),
+        settings=settings,
+        storage=storage,
+        output_root=Path(args.output) if args.output else None,
+    )
+    if result.get("ok"):
+        print(f"  ✓ 每周精选周刊已生成：{result.get('pack_dir')}")
+        return 0
+    print(f"  ✗ 周刊生成失败：{result.get('error') or '未知原因'}")
+    return 1
 
 
 def cmd_save_draft(args: argparse.Namespace) -> int:
@@ -735,6 +766,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="每日一键全流程：自动抓取精选发布 Top 5 篇，再从中优中选优 1 篇生成小红书全套卡片/双PDF/文案",
     )
     mode.add_argument(
+        "--weekly-digest",
+        action="store_true",
+        help="v3.3 每周精选周刊：汇总本周高分外刊，生成《LexiPress 周刊》A4 PDF + 小红书周刊卡片 + 公众号周报富文本",
+    )
+    mode.add_argument(
         "--desktop",
         action="store_true",
         help="启动 LexiPress 原生桌面应用（内置后台 + WebView2 窗口，缺 pywebview 时自动回退 Edge --app=）",
@@ -766,8 +802,12 @@ def build_parser() -> argparse.ArgumentParser:
         default="apple-minimal",
         help="--creator-pack 卡片视觉风格（默认 apple-minimal 苹果极简风）",
     )
-    parser.add_argument("--force", action="store_true", help="--creator-pack / --daily-run 允许对已生成过的文章重新出包")
+    parser.add_argument("--force", action="store_true", help="--creator-pack / --daily-run / --weekly-digest 允许覆盖重新出包")
     parser.add_argument("--with-draft", action="store_true", help="--daily-run 完成后顺手存入小红书/抖音草稿箱（只存草稿，绝不发布）")
+    parser.add_argument("--daily-trigger", choices=["cli", "manual", "scheduled"], default="cli", help="--daily-run 触发来源标记")
+    parser.add_argument("--daily-notify", action="store_true", help="--daily-run 完成后按 autopilot 配置发送桌面/Webhook 战报通知")
+    parser.add_argument("--week", default="", help="--weekly-digest 指定 ISO 周（如 2026-W51，默认最近 7 天）")
+    parser.add_argument("--days", type=int, default=7, help="--weekly-digest 滚动回溯天数（默认 7）")
     parser.add_argument("--pdf-notes", action="store_true", help="--creator-pack 同时生成分栏笔记版 PDF（*_notes.pdf）")
     parser.add_argument("--cover-title-zh", default="", help="--creator-pack 手动改写封面中文标题")
     parser.add_argument("--brand-name", default="", help="--creator-pack 单次覆盖卡片/PDF 品牌落款")
@@ -874,6 +914,8 @@ def main(argv: list[str] | None = None) -> int:
             return asyncio.run(cmd_creator_pack(args))
         if args.daily_run:
             return asyncio.run(cmd_daily_run(args))
+        if args.weekly_digest:
+            return asyncio.run(cmd_weekly_digest(args))
         if args.save_draft:
             return cmd_save_draft(args)
         if args.desktop:

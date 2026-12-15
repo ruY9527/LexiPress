@@ -71,6 +71,28 @@
   </div>
 </section>
 
+{# ---------------- v3.3 每周精选周刊快捷生成 ---------------- #}
+<section class="card" style="margin-top:16px;" data-role="weekly-digest-card">
+  <div class="card__head">
+    <h2 class="card__title">📚 每周精选周刊（Weekly Digest）</h2>
+    <span class="mono" style="font-size:0.68rem;color:var(--text-muted);">A4 周刊 PDF + 小红书周刊汇总卡 + 公众号周报富文本</span>
+  </div>
+  <div class="card__body" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;">
+    <div class="field" style="min-width:130px;">
+      <label class="label">回溯天数</label>
+      <input class="input" type="number" min="1" max="31" value="7" data-role="weekly-days">
+    </div>
+    <div class="field" style="min-width:130px;">
+      <label class="label">精选篇数</label>
+      <input class="input" type="number" min="1" max="10" value="6" data-role="weekly-top">
+    </div>
+    <button class="btn btn--accent" type="button" data-action="run-weekly-digest"
+            onclick="(async()=>{this.disabled=true;try{const r=await window.ADMIN.api('/api/creator/weekly-digest',{method:'POST',body:{days:Number(document.querySelector('[data-role=weekly-days]').value||7),top:Number(document.querySelector('[data-role=weekly-top]').value||6)}});window.ADMIN.toast(r.message||'周刊已启动生成','ok');}catch(e){window.ADMIN.toast(e.message,'error');}finally{this.disabled=false;}})()">
+      ✨ 一键生成本周精选周刊
+    </button>
+  </div>
+</section>
+
 {# ---------------- 表单区 ---------------- #}
 <section class="card creator-form-card" style="margin-top:16px;">
   <div class="card__head">

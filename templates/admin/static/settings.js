@@ -24,7 +24,7 @@
     if (el) el.textContent = text || '';
   }
 
-  var payloadCache = { sections: {}, llm_api_key: '', clear_llm_key: false };
+  var payloadCache = { sections: {}, llm_api_key: '', clear_llm_key: false, webhook_url: '', clear_webhook_url: false };
 
   function setByPath(obj, path, value) {
     var parts = path.split('.');
@@ -73,6 +73,15 @@
       fillSelect('[data-role="tts-voice"]', voiceRes.map(function (v) { return v.id; }), voiceRes.map(function (v) { return v.label; }));
       fillSelect('[data-role="card-theme"]', res.data.card_themes || []);
       fillSelect('[data-role="overflow-mode"]', res.data.overflow_modes || [], ['auto · 拆上/下篇', 'compact · 压缩装页', 'none · 不处理']);
+      fillSelect('[data-role="webhook-provider"]', res.data.webhook_providers || ['generic', 'feishu', 'dingtalk', 'wecom', 'telegram']);
+      var whState = document.querySelector('[data-role="webhook-state"]');
+      if (whState) {
+        whState.textContent = res.data.webhook_url_set
+          ? '已配置：' + (res.data.webhook_url_masked || '***') + '（留空表示保持不变）'
+          : '尚未配置 Webhook URL';
+      }
+      var podcastEl = document.querySelector('[data-role="podcast-feed-url"]');
+      if (podcastEl) podcastEl.value = res.data.podcast_feed_url || '';
 
       document.querySelectorAll('[data-setting]').forEach(function (input) {
         var value = getByPath(payloadCache.sections, input.dataset.setting);
@@ -99,6 +108,78 @@
 
   var keyInput = document.querySelector('[data-role="llm-key"]');
   if (keyInput) keyInput.addEventListener('input', function () { payloadCache.llm_api_key = keyInput.value; });
+  var whInput = document.querySelector('[data-role="webhook-url"]');
+  if (whInput) whInput.addEventListener('input', function () { payloadCache.webhook_url = whInput.value; });
+
+  async function loadSchedulerStatus() {
+    var badge = document.querySelector('[data-role="scheduler-badge"]');
+    if (!badge) return;
+    try {
+      var res = await api('/api/scheduler');
+      var d = res.data || {};
+      badge.textContent = !d.supported ? '非 Windows' : (d.installed ? ('已启用 · 下次 ' + (d.next_run || '待定')) : '未注册定时任务');
+    } catch (_e) { badge.textContent = '状态读取失败'; }
+  }
+
+  document.querySelector('[data-action="scheduler-install"]') && document.querySelector('[data-action="scheduler-install"]').addEventListener('click', async function () {
+    var out = document.querySelector('[data-role="autopilot-result"]');
+    this.disabled = true;
+    try {
+      var ap = (payloadCache.sections && payloadCache.sections.autopilot) || {};
+      var res = await api('/api/scheduler/install', {
+        method: 'POST',
+        body: {
+          time: String(ap.time || '08:00'),
+          top: Number(ap.top || 5),
+          push: !!ap.push,
+        }
+      });
+      if (out) out.textContent = '✓ ' + (res.message || '定时任务已更新');
+      await loadSchedulerStatus();
+    } catch (e) { if (out) out.textContent = '✗ ' + e.message; }
+    finally { this.disabled = false; }
+  });
+
+  document.querySelector('[data-action="scheduler-remove"]') && document.querySelector('[data-action="scheduler-remove"]').addEventListener('click', async function () {
+    var out = document.querySelector('[data-role="autopilot-result"]');
+    this.disabled = true;
+    try {
+      var res = await api('/api/scheduler', { method: 'DELETE' });
+      if (out) out.textContent = '✓ ' + (res.message || '已移除');
+      await loadSchedulerStatus();
+    } catch (e) { if (out) out.textContent = '✗ ' + e.message; }
+    finally { this.disabled = false; }
+  });
+
+  document.querySelector('[data-action="notify-test"]') && document.querySelector('[data-action="notify-test"]').addEventListener('click', async function () {
+    var out = document.querySelector('[data-role="autopilot-result"]');
+    this.disabled = true;
+    try {
+      var ap = (payloadCache.sections && payloadCache.sections.autopilot) || {};
+      var res = await api('/api/notifications/test', {
+        method: 'POST',
+        body: {
+          channel: 'webhook',
+          provider: String(ap.webhook_provider || 'generic'),
+          webhook_url: payloadCache.webhook_url || '__UNCHANGED__',
+        }
+      });
+      if (out) out.textContent = (res.data && res.data.ok ? '✓ ' : '✗ ') + (res.message || '');
+    } catch (e) { if (out) out.textContent = '✗ ' + e.message; }
+    finally { this.disabled = false; }
+  });
+
+  document.querySelector('[data-action="copy-podcast-url"]') && document.querySelector('[data-action="copy-podcast-url"]').addEventListener('click', async function () {
+    var input = document.querySelector('[data-role="podcast-feed-url"]');
+    if (!input || !input.value) return;
+    try {
+      await navigator.clipboard.writeText(input.value);
+      var out = document.querySelector('[data-role="autopilot-result"]');
+      if (out) out.textContent = '✓ 播客 RSS 链接已复制到剪贴板';
+    } catch (_e) { input.select(); }
+  });
+
+  loadSchedulerStatus();
 
   document.querySelector('[data-action="settings-save"]') && document.querySelector('[data-action="settings-save"]').addEventListener('click', async function () {
     this.disabled = true;

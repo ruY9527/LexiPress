@@ -73,6 +73,19 @@ creator_brand:
   overflow_mode: "auto"              # auto=超18图拆上下篇 | compact=压缩装页 | none=不处理
   card_theme: "apple-minimal"        # apple-minimal | editorial-paper | dark-gold | vocab-notes
 
+autopilot:
+  enabled: false                     # 是否在 Windows 计划任务中启用每日定时日更
+  time: "08:00"                      # 24 小时制 HH:MM
+  top: 5
+  max_per_source: 2
+  push: false
+  audio_mode: "both"                 # none | en | zh | both
+  template: "apple-minimal"
+  pdf_notes: false
+  notify_desktop: true
+  notify_webhook: false
+  webhook_provider: "generic"        # generic | feishu | dingtalk | wecom | telegram
+
 admin:
   host: "127.0.0.1"
   port: 8088

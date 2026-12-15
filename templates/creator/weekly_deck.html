@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="{{ theme }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ brand.brand_name }} 周刊卡片 · {{ digest.week_id }}</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --card: #FFFFFF;
+      --ink: #1C1B19;
+      --muted: #6F6A62;
+      --accent: #9B2C2C;
+      --soft: #F3ECE2;
+      --border: rgba(28, 27, 25, 0.10);
+    }
+    html[data-theme="dark-gold"] {
+      --bg: #141416;
+      --card: #1D1D21;
+      --ink: #F4EFE6;
+      --muted: #A9A295;
+      --accent: #D6A85C;
+      --soft: #27252B;
+      --border: rgba(244, 239, 230, 0.12);
+    }
+    html[data-theme="editorial-paper"] {
+      --bg: #F4EFE6;
+      --card: #FFFDF9;
+      --ink: #1E1A16;
+      --muted: #6C6357;
+      --accent: #8B2635;
+      --soft: #ECE4D6;
+      --border: rgba(30, 26, 22, 0.12);
+    }
+    html[data-theme="vocab-notes"] {
+      --bg: #F6F8F7;
+      --card: #FFFFFF;
+      --ink: #1A2421;
+      --muted: #5C6F68;
+      --accent: #1F6F5B;
+      --soft: #E6F0EC;
+      --border: rgba(26, 36, 33, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+    }
+    .slide {
+      width: 1080px;
+      height: 1440px;
+      padding: 76px 72px 68px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 24px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .slide-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+      padding: 32px 0;
+    }
+    .cover-badge {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .cover-h1 {
+      margin: 0;
+      font-size: 74px;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 800;
+    }
+    .cover-sub {
+      margin: 0;
+      font-size: 32px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .stat-row {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      padding: 14px 24px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      font-size: 26px;
+      font-weight: 600;
+    }
+    .card-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 40px;
+    }
+    .list-item {
+      padding: 20px 0;
+      border-bottom: 1.5px dashed var(--border);
+      font-size: 30px;
+      line-height: 1.45;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .list-idx {
+      color: var(--accent);
+      font-weight: 800;
+      margin-right: 14px;
+    }
+    .item-kicker {
+      font-size: 24px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .item-title {
+      margin: 0 0 10px;
+      font-size: 38px;
+      line-height: 1.3;
+      font-weight: 800;
+    }
+    .item-en {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .item-desc {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.62;
+    }
+    .vocab-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1.5px solid var(--border);
+      font-size: 28px;
+    }
+    .vocab-item:last-child { border-bottom: none; }
+    .vocab-word {
+      font-family: Georgia, serif;
+      font-weight: 800;
+      color: var(--accent);
+      font-size: 32px;
+    }
+    .slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 22px;
+      border-top: 1.5px solid var(--border);
+      font-size: 23px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <section class="slide" data-slide-index="1">
+    <div class="slide-top">
+      <span>{{ brand.brand_name }} · WEEKLY</span>
+      <span>1 / {{ total_slides }}</span>
+    </div>
+    <div class="slide-main">
+      <div class="cover-badge">每周外刊精选 · {{ digest.week_id }}</div>
+      <h1 class="cover-h1">本周 {{ digest.article_count }} 篇高分外刊<br>双语精读合集</h1>
+      <p class="cover-sub">{{ digest.start_date }} — {{ digest.end_date }} · {{ brand.brand_subtitle }}</p>
+      <div class="stat-row">
+        <span class="stat-pill">📖 {{ digest.total_words }} 英文词</span>
+        <span class="stat-pill">🔖 {{ digest.vocab_glossary | length }} 核心词</span>
+        <span class="stat-pill">📄 附 A4 周刊 PDF</span>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>{{ brand.brand_name }}</span>
+      <span>左滑查看本期全部看点 →</span>
+    </div>
+  </section>
+
+  <section class="slide" data-slide-index="2">
+    <div class="slide-top">
+      <span>CONTENTS · 本期目录</span>
+      <span>2 / {{ total_slides }}</span>
+    </div>
+    <div class="slide-main">
+      <div class="card-box">
+        {% for item in digest.articles %}
+        <div class="list-item">
+          <span class="list-idx">0{{ loop.index }}</span>
+          <strong>{{ item.title_zh }}</strong>
+          <div style="font-size:23px;color:var(--muted);margin-top:6px;">{{ item.source }} · {{ item.word_count }} 词 · {{ item.difficulty }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>{{ brand.brand_name }} · {{ digest.week_id }}</span>
+      <span>{{ brand.footer_note }}</span>
+    </div>
+  </section>
+
+  {% for pair in article_pairs %}
+  <section class="slide" data-slide-index="{{ loop.index + 2 }}">
+    <div class="slide-top">
+      <span>HIGHLIGHTS · 篇目速览</span>
+      <span>{{ loop.index + 2 }} / {{ total_slides }}</span>
+    </div>
+    <div class="slide-main">
+      {% for item in pair %}
+      <div class="card-box">
+        <div class="item-kicker">{{ item.source }} · {{ item.difficulty }} · {{ item.word_count }} 词</div>
+        <h2 class="item-title">{{ item.title_zh }}</h2>
+        <div class="item-en">{{ item.title_en }}</div>
+        <p class="item-desc">{{ item.summary_short }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="slide-foot">
+      <span>{{ brand.brand_name }} · {{ digest.week_id }}</span>
+      <span>{{ brand.footer_note }}</span>
+    </div>
+  </section>
+  {% endfor %}
+
+  <section class="slide" data-slide-index="{{ total_slides - 1 }}">
+    <div class="slide-top">
+      <span>WEEKLY VOCAB · 本周必背词</span>
+      <span>{{ total_slides - 1 }} / {{ total_slides }}</span>
+    </div>
+    <div class="slide-main">
+      <div class="card-box">
+        {% for v in digest.vocab_glossary[:10] %}
+        <div class="vocab-item">
+          <span class="vocab-word">{{ v.word }}</span>
+          <span style="color:var(--muted);font-size:24px;">{{ v.pos }}</span>
+          <span style="flex:1;text-align:right;">{{ v.meaning_zh or v.meaning_en }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>完整 {{ digest.vocab_glossary | length }} 词收录于周刊 PDF</span>
+      <span>{{ brand.brand_name }}</span>
+    </div>
+  </section>
+
+  <section class="slide" data-slide-index="{{ total_slides }}">
+    <div class="slide-top">
+      <span>GET FULL EDITION</span>
+      <span>{{ total_slides }} / {{ total_slides }}</span>
+    </div>
+    <div class="slide-main">
+      <div class="card-box" style="text-align:center;padding:64px 48px;">
+        <div class="cover-badge" style="margin:0 auto 28px;">免费合集 · 可打印 / iPad 批注</div>
+        <h2 class="item-title" style="font-size:48px;">获取《{{ brand.brand_name }} 周刊》<br>{{ digest.week_id }} 完整版 PDF</h2>
+        <p class="cover-sub" style="margin-top:24px;">含 {{ digest.article_count }} 篇外刊导读、精选金句与 {{ digest.vocab_glossary | length }} 个本周高频词总表</p>
+      </div>
+    </div>
+    <div class="slide-foot">
+      <span>{{ brand.brand_name }} · {{ brand.brand_subtitle }}</span>
+      <span>{{ brand.footer_note }}</span>
+    </div>
+  </section>
+</body>
+</html>

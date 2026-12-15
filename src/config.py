@@ -249,6 +249,23 @@ class CreatorBrandConfig:
 
 
 @dataclass
+class AutopilotConfig:
+    """v3.3 · Daily Autopilot 定时调度与战报通知配置（Webhook URL 存 .env，绝不落 YAML）。"""
+
+    enabled: bool = False
+    time: str = "08:00"
+    top: int = 5
+    max_per_source: int = 2
+    push: bool = False
+    audio_mode: str = "both"
+    template: str = "apple-minimal"
+    pdf_notes: bool = False
+    notify_desktop: bool = True
+    notify_webhook: bool = False
+    webhook_provider: str = "generic"
+
+
+@dataclass
 class Settings:
     site: SiteConfig = field(default_factory=SiteConfig)
     harvester: HarvesterConfig = field(default_factory=HarvesterConfig)
@@ -258,6 +275,7 @@ class Settings:
     tts: TTSConfig = field(default_factory=TTSConfig)
     media: MediaConfig = field(default_factory=MediaConfig)
     creator_brand: CreatorBrandConfig = field(default_factory=CreatorBrandConfig)
+    autopilot: AutopilotConfig = field(default_factory=AutopilotConfig)
 
     @property
     def base_url(self) -> str:
@@ -316,6 +334,7 @@ def load_settings(reload: bool = False) -> Settings:
     tts_raw = raw.get("tts") or {}
     media_raw = raw.get("media") or {}
     brand_raw = raw.get("creator_brand") or {}
+    autopilot_raw = raw.get("autopilot") or {}
 
     site = SiteConfig(
         title=str(site_raw.get("title", "LexiPress")),
@@ -440,7 +459,38 @@ def load_settings(reload: bool = False) -> Settings:
         card_theme=str(brand_raw.get("card_theme", "apple-minimal") or "apple-minimal"),
     )
 
-    return Settings(site=site, harvester=harvester, llm=llm, tutor=tutor, admin=admin, tts=tts, media=media, creator_brand=creator_brand)
+    ap_audio = str(autopilot_raw.get("audio_mode", "both") or "both").strip().lower()
+    if ap_audio not in ("none", "en", "zh", "both"):
+        ap_audio = "both"
+    ap_provider = str(autopilot_raw.get("webhook_provider", "generic") or "generic").strip().lower()
+    if ap_provider not in ("generic", "feishu", "dingtalk", "wecom", "telegram"):
+        ap_provider = "generic"
+    ap_time = str(autopilot_raw.get("time", "08:00") or "08:00").strip()
+    autopilot = AutopilotConfig(
+        enabled=bool(autopilot_raw.get("enabled", False)),
+        time=ap_time,
+        top=_clamp_int(autopilot_raw.get("top"), 5, low=1, high=20),
+        max_per_source=_clamp_int(autopilot_raw.get("max_per_source"), 2, low=1, high=10),
+        push=bool(autopilot_raw.get("push", False)),
+        audio_mode=ap_audio,
+        template=str(autopilot_raw.get("template", "apple-minimal") or "apple-minimal"),
+        pdf_notes=bool(autopilot_raw.get("pdf_notes", False)),
+        notify_desktop=bool(autopilot_raw.get("notify_desktop", True)),
+        notify_webhook=bool(autopilot_raw.get("notify_webhook", False)),
+        webhook_provider=ap_provider,
+    )
+
+    return Settings(
+        site=site,
+        harvester=harvester,
+        llm=llm,
+        tutor=tutor,
+        admin=admin,
+        tts=tts,
+        media=media,
+        creator_brand=creator_brand,
+        autopilot=autopilot,
+    )
 
 
 # ---------------------------------------------------------------------------

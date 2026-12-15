@@ -319,8 +319,13 @@
     <button class="podcast-btn podcast-btn--speed" type="button" data-podcast="speed" aria-label="播放速度" data-role="podcast-speed">1.0x</button>
     <label class="podcast-bar__follow" title="自动跟随朗读段落"><input type="checkbox" data-role="podcast-follow" checked> 跟随</label>
     <button class="podcast-btn" type="button" data-action="offline-cache" data-role="offline-cache" title="把本文存入离线缓存">📥 离线缓存本文</button>
+    {% if article.audio_srt_src %}
+    <a class="podcast-btn" href="{{ article.audio_srt_src }}" download title="下载双语 SRT 字幕（可导入剪映）">📝 字幕 .srt</a>
+    {% endif %}
   </div>
-  <audio data-role="podcast-audio" preload="metadata" src="{{ article.audio_src }}"></audio>
+  <audio data-role="podcast-audio" preload="metadata" src="{{ article.audio_src }}">
+    {% if article.audio_vtt_src %}<track kind="subtitles" srclang="en" label="English" src="{{ article.audio_vtt_src }}">{% endif %}
+  </audio>
 </div>
 {% else %}
 <div class="podcast-bar podcast-bar--empty" data-role="podcast-bar" hidden>

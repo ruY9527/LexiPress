@@ -51,6 +51,8 @@ class SynthesisResult:
     local_path: Path | None = None
     from_public_base: bool = False
     bytes_total: int = 0
+    srt_path: Path | None = None
+    vtt_path: Path | None = None
 
 
 def edge_tts_available() -> bool:
@@ -182,6 +184,33 @@ class PodcastTTSService:
 
         duration = round(segments[-1].end_sec if segments else 0.0, 3)
         url = self.resolve_audio_url(article.id)
+
+        if write_back:
+            article.audio_url = url
+            article.audio_voice = chosen_voice
+            article.audio_duration_sec = duration
+            article.audio_segments = segments
+            setattr(article, "audio_generated_at", utc_now_iso())
+
+        # v3.3：同步生成 .bilingual.srt 与 .en.vtt 字幕，供剪映短视频与阅读站字幕轨使用
+        srt_file: Path | None = None
+        vtt_file: Path | None = None
+        if segments:
+            prev_segments = article.audio_segments
+            article.audio_segments = segments
+            try:
+                srt_text = build_srt_content(article, mode="bilingual")
+                vtt_text = build_vtt_content(article, mode="en")
+            finally:
+                if not write_back:
+                    article.audio_segments = prev_segments
+            if srt_text:
+                srt_file = target.with_suffix(".bilingual.srt")
+                srt_file.write_text(srt_text, encoding="utf-8")
+            if vtt_text:
+                vtt_file = target.with_suffix(".en.vtt")
+                vtt_file.write_text(vtt_text, encoding="utf-8")
+
         result = SynthesisResult(
             article_id=article.id,
             audio_url=url,
@@ -191,14 +220,9 @@ class PodcastTTSService:
             local_path=target,
             from_public_base=bool(self.settings.tts.public_audio_base_url),
             bytes_total=total_bytes,
+            srt_path=srt_file,
+            vtt_path=vtt_file,
         )
-
-        if write_back:
-            article.audio_url = url
-            article.audio_voice = chosen_voice
-            article.audio_duration_sec = duration
-            article.audio_segments = segments
-            setattr(article, "audio_generated_at", utc_now_iso())
 
         return article, result
 
@@ -350,6 +374,65 @@ def format_srt_timestamp(seconds: float) -> str:
     m = (total_s // 60) % 60
     h = total_s // 3600
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
+
+
+def format_vtt_timestamp(seconds: float) -> str:
+    """秒数 → WebVTT 时间戳 `HH:MM:SS.mmm`。"""
+    total_ms = max(0, int(round(float(seconds) * 1000)))
+    ms = total_ms % 1000
+    total_s = total_ms // 1000
+    s = total_s % 60
+    m = (total_s // 60) % 60
+    h = total_s // 3600
+    return f"{h:02d}:{m:02d}:{s:02d}.{ms:03d}"
+
+
+def _subtitle_cues(article: ParsedArticle, mode: str = "bilingual") -> list[tuple[float, float, str]]:
+    """按 `audio_segments` 提取合法字幕条（跳过图片与空段）。"""
+
+    segments = list(getattr(article, "audio_segments", None) or [])
+    if not segments:
+        return []
+    para_map = {int(p.index): p for p in (getattr(article, "paragraphs", None) or [])}
+    cues: list[tuple[float, float, str]] = []
+    use_mode = "en" if str(mode or "").strip().lower() == "en" else "bilingual"
+    for seg in segments:
+        para = para_map.get(int(seg.para_index))
+        if para is None:
+            continue
+        en = re.sub(r"\s+", " ", str(para.en or "")).strip()
+        if len(en) < MIN_PARAGRAPH_CHARS or _MD_IMAGE_RE.fullmatch(en):
+            continue
+        zh = re.sub(r"\s+", " ", str(para.zh or "")).strip()
+        text = f"{en}\n{zh}" if (use_mode == "bilingual" and zh) else en
+        start = float(seg.start_sec)
+        end = max(start + 0.05, float(seg.end_sec))
+        cues.append((start, end, text))
+    return cues
+
+
+def build_srt_content(article: ParsedArticle, *, mode: str = "bilingual") -> str:
+    """根据文章段落与 `audio_segments` 生成标准 `.srt` 字幕文本。"""
+
+    cues = _subtitle_cues(article, mode=mode)
+    if not cues:
+        return ""
+    blocks: list[str] = []
+    for idx, (start, end, text) in enumerate(cues, start=1):
+        blocks.append(f"{idx}\n{format_srt_timestamp(start)} --> {format_srt_timestamp(end)}\n{text}\n")
+    return "\n".join(blocks)
+
+
+def build_vtt_content(article: ParsedArticle, *, mode: str = "en") -> str:
+    """根据文章段落与 `audio_segments` 生成标准 WebVTT（`.vtt`）字幕文本。"""
+
+    cues = _subtitle_cues(article, mode=mode)
+    if not cues:
+        return ""
+    blocks: list[str] = ["WEBVTT", ""]
+    for start, end, text in cues:
+        blocks.append(f"{format_vtt_timestamp(start)} --> {format_vtt_timestamp(end)}\n{text}\n")
+    return "\n".join(blocks)
 
 
 def format_chapter_timestamp(seconds: float) -> str:

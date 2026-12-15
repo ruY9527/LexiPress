@@ -50,9 +50,9 @@ def test_builder_emits_study_data_and_base_url(tmp_path, base_url):
     out = tmp_path / "dist"
     summary = SiteBuilder(storage=storage, settings=settings).build(out)
     data_path = out / "articles" / "fixture-reading" / "study-data.json"
-    # v2.2 build contract: search-index.json + feed.xml + manifest.webmanifest + sw.js
+    # v3.3 build contract: search-index.json + feed.xml + podcast.xml + manifest.webmanifest + sw.js
     # (audio assets add one per on-line article that has a synthesised mp3; none here)
-    assert data_path.exists() and summary.asset_count == 4
+    assert data_path.exists() and summary.asset_count == 5
     # home, about, article, studio, 404, archive, topics
     assert summary.page_count == 7
     html = (out / "articles" / "fixture-reading" / "index.html").read_text(encoding="utf-8")
