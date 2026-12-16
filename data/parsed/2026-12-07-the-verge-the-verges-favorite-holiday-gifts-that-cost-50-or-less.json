@@ -1,0 +1,661 @@
+{
+  "id": "2026-12-07-the-verge-the-verges-favorite-holiday-gifts-that-cost-50-or-less",
+  "url_hash": "f777f25da2e5b805235bb66284368bc593a02af6bdc11ebdf9329a71ed52dc6b",
+  "title": "The Verge’s favorite holiday gifts that cost $50 or less",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Ryan Waniata",
+  "published_at": "2026-12-07",
+  "original_url": "https://www.theverge.com/gadgets/1023471/best-gifts-under-50-2026",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268757_2026_gift_guides_UNDER_25_CVirginia_UNDER-50.jpg?quality=90&strip=all&crop=0%2C10.728364100735%2C100%2C78.54327179853&w=1200",
+  "local_cover": "media/2026-12-07-the-verge-the-verges-favorite-holiday-gifts-that-cost-50-or-less/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268757_2026_gift_guides_UNDER_25_CVirginia_UNDER-50.jpg?quality=90&strip=all&crop=0%2C10.728364100735%2C100%2C78.54327179853&w=1200": "media/2026-12-07-the-verge-the-verges-favorite-holiday-gifts-that-cost-50-or-less/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268757_2026_gift_guides_UNDER_25_CVirginia_UNDER-50.jpg?quality=90&strip=all&crop=0.0058823529411782%2C0%2C99.988235294118%2C100&w=2400": "media/2026-12-07-the-verge-the-verges-favorite-holiday-gifts-that-cost-50-or-less/img_7d855bb1.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/epilogue-gb-operator-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-07-the-verge-the-verges-favorite-holiday-gifts-that-cost-50-or-less/img_b253ebbc.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/ohsnap-grip-stand-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-07-the-verge-the-verges-favorite-holiday-gifts-that-cost-50-or-less/img_dc7fc1b8.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/Wacaco-Minipresso-GR2.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-07-the-verge-the-verges-favorite-holiday-gifts-that-cost-50-or-less/img_3c3f5763.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/aldous-harding-train-on-the-island.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-07-the-verge-the-verges-favorite-holiday-gifts-that-cost-50-or-less/img_10577da5.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/zepath-usb-batteries-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-07-the-verge-the-verges-favorite-holiday-gifts-that-cost-50-or-less/img_98459077.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/moft-invisible-laptop-stand-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-07-the-verge-the-verges-favorite-holiday-gifts-that-cost-50-or-less/img_81903ef4.webp"
+  },
+  "tags": [
+    "General",
+    "Long Read"
+  ],
+  "primary_category": "general",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2254,
+  "read_time_min": 12,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-16T01:50:13+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "You’ve got $50 to spend on a friend or loved one this shopping season, and you’re not sure what to spend it on. First off, that’s actually really generous of you. While this price tier can sometimes be challenging to sh…",
+    "takeaways": [
+      "You’ve got $50 to spend on a friend or loved one this shopping season, and you’re not sure what to spend it on. First o…",
+      "This collapsible stand converts your Steam Deck or Switch 2 into a desktop-like experience. Wherever you want to post u…",
+      "The MagSafe wallet from Pelican attaches magnetically to the back of your compatible iPhone, so you have your cash, ide…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-07。",
+    "structure": "全文 70 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "You’ve got $50 to spend on a friend or loved one this shopping season, and you’re not sure what to spend it on. First off, that’s actually really generous of you. While this price tier can sometimes be challenging to shop for — caught between affordable accessories and big-ticket items — there’s plenty of gold to be mined for clever shoppers. And we’re here to help.",
+      "zh": "在这个购物季，您有 50 美元可以花在朋友或亲人身上，但您不知道该花在哪里。首先，你真的很慷慨。虽然这个价格层有时可能很难购买——夹在实惠的配饰和大件商品之间——但对于聪明的购物者来说，有大量的黄金可供挖掘。我们随时为您提供帮助。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "The Verge’s favorite holiday gifts that cost $50 or less",
+      "zh": "The Verge 最受欢迎的售价 50 美元或以下的节日礼物",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "If you’re on a budget but still looking for a thoughtful gift, we’ve compiled some picks from Verge staff.",
+      "zh": "如果您的预算有限，但仍在寻找一份贴心的礼物，我们从 Verge 工作人员那里精选了一些。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![268757_2026_gift_guides_UNDER_25_CVirginia_UNDER 50](https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268757_2026_gift_guides_UNDER_25_CVirginia_UNDER-50.jpg?quality=90&strip=all&crop=0.0058823529411782%2C0%2C99.988235294118%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "This guide includes a wide range of cool finds at $50 or less, from mainstream hits like KPop Demon Hunters on Blu-ray and popular tech like the DJI Mic Mini to more eccentric picks like VidaBay’s E Ink fridge magnets and the Werewolf USB-C power adapter. We think you’ll be surprised how far your $50 can stretch.",
+      "zh": "本指南包含各种价格在 50 美元或以下的酷炫产品，从蓝光版《KPop Demon Hunters》等主流热门歌曲和 DJI Mic Mini 等热门技术，到 VidaBay 的 E Ink 冰箱贴和 Werewolf USB-C 电源适配器等更奇特的产品。我们相信您会惊讶地发现您的 50 美元可以花这么多钱。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/epilogue-gb-operator-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "If someone on your list collects Game Boy, Game Boy Color, or Game Boy Advance cartridges, the GB Operator might be the perfect gift. The slick, transparent USB-C device makes it easy to play and manage classic titles on a macOS or Windows machine via emulation, with or without achievements.",
+      "zh": "如果您列表中的某人收集 Game Boy、Game Boy Color 或 Game Boy Advance 卡带，GB Operator 可能是完美的礼物。光滑、透明的 USB-C 设备让您可以通过模拟在 macOS 或 Windows 计算机上轻松播放和管理经典游戏，无论是否有成就。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/ohsnap-grip-stand-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Pricey yet endlessly useful, the Grip Stand is the ultimate phone accessory. The ultra-thin magnetic attachment is a better gift than simpler PopSocket-style holders, especially since it can serve as an ad hoc kickstand. That makes it convenient for both video calls and YouTube.",
+      "zh": "握把支架价格昂贵，但用途无穷，是终极手机配件。与简单的 PopSocket 式支架相比，超薄磁性附件是更好的礼物，特别是因为它可以用作临时支架。这使得视频通话和 YouTube 都很方便。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/Wacaco-Minipresso-GR2.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Espresso in the woods? Yes, please. The GR2’s magical mechanics make it possible, letting you turn 12 ounces of grounds into espresso without power. Its carrying case houses all the accessories needed to get that sweet shot of bean, making real coffee available virtually anywhere.",
+      "zh": "树林里的浓缩咖啡？是的，请。 GR2 的神奇机械装置使这一切成为可能，无需电源即可将 12 盎司咖啡粉变成浓缩咖啡。它的手提箱容纳了获得甜美咖啡豆所需的所有配件，几乎可以在任何地方提供真正的咖啡。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/aldous-harding-train-on-the-island.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "New Zealand artist Aldous Harding has another eccentric album on her hands with this year’s Train on the Island. The slow-burning LP is gorgeously recorded and delightfully weird, and it feels tailor-made for vinyl, making it an easy pick for Harding fans (or anyone who loves quirky indie jams).",
+      "zh": "新西兰艺术家奥尔德斯·哈丁（Aldous Harding）今年还有另一张古怪的专辑《岛上的火车》（Train on the Island）。 The slow-burning LP is gorgeously recorded and delightfully weird, and it feels tailor-made for vinyl, making it an easy pick for Harding fans (or anyone who loves quirky indie jams).",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/zepath-usb-batteries-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Rechargeable AA batteries are great for the environment and your budget, but not all models are created equally, so we did our own testing. With top-tier capacity, breezy usability, and a compact USB-C charging case, Zepath’s batteries are the best we’ve tried.",
+      "zh": "可充电 AA 电池非常适合环境和预算，但并非所有型号的设计都是一样的，因此我们进行了自己的测试。 Zepath 的电池具有顶级的容量、轻松的可用性和紧凑的 USB-C 充电盒，是我们尝试过的最好的电池。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/moft-invisible-laptop-stand-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Moft’s origami-inspired “invisible” stand provides a sleek way to prop up your tablet or laptop (up to 14 inches) and to keep your working space looking more organized. The design has features like ventilation gaps and firm grips to work on a variety of surfaces and devices.",
+      "zh": "Moft 受折纸启发的“隐形”支架提供了一种时尚的方式来支撑您的平板电脑或笔记本电脑（最大 14 英寸），并使您的工作空间看起来更有条理。该设计具有通风间隙和牢固的握把等功能，可在各种表面和设备上工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/werewolf-vflex-starter-kit-lite.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "This affordable dongle kit provides an almost magical way to power nearly any DC device from a USB-C charger or portable battery. Program it from a mobile app, connect it to your old gear, then everything from a PC monitor to an original Game Boy can accept USB-C charging.",
+      "zh": "这款经济实惠的适配器套件提供了一种几乎神奇的方式，可以通过 USB-C 充电器或便携式电池为几乎所有直流设备供电。通过移动应用程序对其进行编程，将其连接到您的旧设备，然后从 PC 显示器到原始 Game Boy 的所有设备都可以接受 USB-C 充电。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/hoto-12-in-1-electric-screwdriver-hgg2026.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Hoto’s electric screwdriver is a thoughtful gift for the builder in your life. The compact, easy-to-use tool includes 12 S2 steel bits, a circular LED to illuminate your project, and a soft, yet grippy handle. Three torque settings allow for a variety of jobs, and a long-lasting battery (with USB-C charging) keeps the driver going for hours.",
+      "zh": "Hoto 电动螺丝刀是送给您生活中建造者的一份贴心礼物。这款紧凑、易于使用的工具包括 12 个 S2 钢钻头、一个用于照亮您的项目的圆形 LED 以及一个柔软而抓握的手柄。三种扭矩设置可满足多种作业需求，持久耐用的电池（支持 USB-C 充电）可让驾驶员持续工作数小时。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/Big-Walk-2026-HGG.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "It can be hard to keep in touch with friends, but Big Walk might be the game that gets the gang back together. The cooperative multiplayer title drops players into a wacky world as spherical humanoids who must solve puzzles by chatting and teaming up. You’ll want at least two copies, and sessions support up to 12 players.",
+      "zh": "与朋友保持联系可能很困难，但 Big Walk 可能是让大家重聚的游戏。这款合作多人游戏将玩家带入一个古怪的世界，扮演球形类人动物，必须通过聊天和团队合作来解决谜题。您至少需要两份副本，并且会话最多支持 12 名玩家。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/hobonichi-techo-planner-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "This handy Japanese organizer is a thoughtful gift for folks who prefer a physical way to keep track of everything, from upcoming events and projects to random thoughts and creative ideas. It comes in multiple sizes and can be customized with artistic covers in a variety of colors and designs. Take your pick.",
+      "zh": "对于那些喜欢以物理方式记录一切（从即将发生的活动和项目到随意的想法和创意）的人来说，这款方便的日本记事本是一份贴心的礼物。它有多种尺寸，可以定制各种颜色和设计的艺术封面。随你挑选。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/GGG-2026-SwitchBot-Bot-Rechargeable.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "SwitchBot’s futuristic block, which is designed to activate physical switches from afar, is as useful as it is eccentric. Also available in a rechargeable configuration, the app-controllable button pusher clips onto almost anything with a switch and lasts up to 600 days on a single 3V CR2 battery.",
+      "zh": "SwitchBot 的未来方块旨在从远处激活物理开关，它既有用又古怪。这款应用程序控制的按钮按钮还提供可充电配置，可夹在几乎所有带开关的设备上，单节 3V CR2 电池可持续使用长达 600 天。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2025/11/MHGG-2025-iFixit-Pro-Tech-Go-Toolkit-2.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "Everyone needs a basic toolkit, and Ron Swanson would agree. I’m not sure he’d go for the micro-sized set from iFixit, but we can back it. It’s an excellent entry point for folks living in small homes or apartments. Headlined by a 32-bit screwdriver set, it includes two pairs of tweezers, dual spudgers, and more.",
+      "zh": "每个人都需要一个基本的工具包，罗恩·斯旺森也同意这一点。我不确定他会选择 iFixit 的微型套装，但我们可以支持它。对于住在小房子或公寓里的人们来说，这是一个很好的切入点。它以 32 位螺丝刀套装为主角，包括两对镊子、双撬棒等。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/EasySMX-S10-Lite-HGG26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "EasySMX makes our favorite Nintendo Switch 2 controllers, and the S10 Lite adds a major upgrade: native system functionality. That makes it simpler to connect and customize its back paddles than its rivals. The Lite skips a few features, like amiibo support and high-quality rumble, but otherwise provides a solid value for those on a budget.",
+      "zh": "EasySMX 打造了我们最喜欢的 Nintendo Switch 2 控制器，而 S10 Lite 则添加了一项重大升级：本机系统功能。这使得连接和定制后拨片比竞争对手更简单。 Lite 跳过了一些功能，例如 amiibo 支持和高品质隆隆声，但在其他方面为预算有限的人提供了可靠的价值。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/DJI-Mic-Mini-HGG26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "As any experienced content creator will tell you, capturing good audio is more than half the battle. DJI’s Mic Mini gives aspiring creators a leg up with a sleek mic and transmitter set, enabling up to 10 hours of recording time, plus powerful noise canceling to capture the narrative, not the unwanted noise.",
+      "zh": "正如任何经验丰富的内容创作者都会告诉您的那样，捕捉良好的音频就已经成功了一半。 DJI 的 Mic Mini 为有抱负的创作者提供了时尚的麦克风和发射器套件，可实现长达 10 小时的录音时间，并具有强大的降噪功能，可捕获叙述，而不是不必要的噪音。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/mechanism-desk-stand-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "This collapsible stand converts your Steam Deck or Switch 2 into a desktop-like experience. Wherever you want to post up with your handheld, the Desk Stand is a high-quality aluminum stand that’s a great buy. It includes cable guides and works with Mechanism’s accessories for attaching battery banks and more.",
+      "zh": "这款可折叠支架可将您的 Steam Deck 或 Switch 2 转变为类似桌面的体验。无论您想将手持设备放在哪里，桌面支架都是一款高品质铝制支架，非常值得购买。它包括电缆导管，并与 Mechanism 的配件配合使用，用于连接电池组等。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/supercalla-magnetic-usb-cable-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "These self-looping USB-C cables from SuperCalla might be just what your gift recipient needs. Instead of flat cables that often become unwieldy, these are capped with slim magnetic threads that stick together in a tight coil, making cable organization a breeze. They’re a bit pricey, but worth it.",
+      "zh": "SuperCalla 的这些自循环 USB-C 电缆可能正是您的礼物接收者所需要的。这些电缆没有经常变得笨重的扁平电缆，而是用细长的磁性线覆盖，这些磁线紧密地粘在一起，使电缆整理变得轻而易举。它们有点贵，但值得。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/K-Pop-Demon-Hunters-MHGG-2026.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "So what if you’ve heard “Golden” more times than you can count? Netflix’s massive animated hit is a lot easier to gift now that it’s officially available on 4K Blu-ray disc. The story about three pop stars who band together to save humanity from a demonic boy band is an instant classic, with fantastic music and striking animation.",
+      "zh": "如果您听过“Golden”的次数多得数不过来怎么办？ Netflix 的热门动画现在以 4K 蓝光光盘形式正式推出，送礼变得更加容易。关于三位流行歌星联合起来从恶魔男孩乐队手中拯救人类的故事，凭借美妙的音乐和引人注目的动画，立即成为经典。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/vidabay-nfc-fridge-magnet-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "These nifty fridge magnets might revolutionize grandma’s refrigerator. Designed to look like Polaroid pictures, they each feature an E-Ink screen and NFC communication, letting owners easily upload new photos to the frame by simply tapping their phones on them. It feels like magic, but it’s just a really cool application of some modern tech.",
+      "zh": "这些漂亮的冰箱贴可能会彻底改变奶奶的冰箱。它们的设计看起来像宝丽莱照片，每张都配有电子墨水屏幕和 NFC 通信功能，让用户只需用手机轻触照片即可轻松将新照片上传到相框。这感觉就像魔法一样，但它只是一些现代技术的一个非常酷的应用。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/CAST-iced-tea-glass-2026-HGG.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "Sure. You could put iced tea in them, but no one’s stopping you from sipping pulpy OJ or rich chocolate milk from Kinto’s stylish glassware, which was crafted with an “uninterfering design” in mind. Needless to say, a full set makes a lovely addition to any minimalist’s ensemble.",
+      "zh": "当然。你可以在里面放冰茶，但没有人会阻止你从 Kinto 时尚的玻璃器皿中啜饮果肉橙汁或浓郁的巧克力牛奶，这些玻璃器皿的制作时考虑到了“互不干扰的设计”。不用说，全套套装可以为任何极简主义者的整体造型增添可爱的元素。",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/apple-wrist-strap-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "Let your loved ones sling their new Apple gear safely and in style with these official, well-made Apple Wrist Straps. Compatible with AirPods Pro 2 and iPhone 17 cases or newer, they’re a practical way to carry phones and earbuds when pockets won’t do.",
+      "zh": "让您所爱的人使用这些精心制作的官方 Apple 腕带，安全、时尚地携带他们的新 Apple 装备。它们与 AirPods Pro 2 和 iPhone 17 保护壳或更新机型兼容，是在口袋无法容纳时携带手机和耳塞的实用方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/Leapfrog-my-first-gamer-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "This durable handheld system for preschoolers and up is the perfect gift for your favorite budding gamer. With an ABC keyboard, built-in games like go-kart driving, and educational ones to challenge their memory, it’s a great tool to stimulate young minds and keep them occupied without letting them loose in Roblox.",
+      "zh": "这款耐用的手持系统适合学龄前儿童及以上儿童，是送给您最喜欢的新玩家的完美礼物。凭借 ABC 键盘、卡丁车驾驶等内置游戏以及挑战记忆力的教育游戏，它是一个很好的工具，可以激发年轻人的思维，让他们保持忙碌，而不会让他们在 Roblox 中放松。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/paleblue-rechargeable-batteries-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "While Zepath’s batteries are the top AA rechargeables we’ve tested, Paleblues are a convenient alternative for those after USB-C charging on each cell instead of in a case. They come with a four-headed cable to charge a four-pack from a single USB-C port.",
+      "zh": "虽然 Zepath 的电池是我们测试过的顶级 AA 充电电池，但对于那些使用 USB-C 充电（而不是放在充电盒中）的用户来说，Paleblues 是一个方便的替代品。它们配有四头电缆，可通过单个 USB-C 端口为四个电池组充电。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/Knockaround-Premiums-sunglasses-2026-HGG.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "For the person on your list whose hatred for smart glasses runs deep, Knockaround’s hip, tech-free sunglasses should hit the spot. They’re available in a variety of fun styles and offer lightweight frames and polarized lenses, with both UVA and UVB shielding for attractive eye protection.",
+      "zh": "对于你名单上那些对智能眼镜深恶痛绝的人来说，Knockaround 的时尚、无科技的太阳镜应该能满足你的需求。它们有多种有趣的款式可供选择，并提供轻质镜框和偏光镜片，具有 UVA 和 UVB 屏蔽功能，可提供有吸引力的眼睛保护。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/hellfire-club-dnd-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "RIP, Eddie Munson. This radical D&D set celebrates the classic Stranger Things character and his policy of accepting nerds from all walks of life. It’s a fun way to remember the long-running Netflix series and a solid gift for any D&D fan.",
+      "zh": "安息吧，埃迪·蒙森。这个激进的 D&D 套装颂扬了《怪奇物语》中的经典角色以及他接受各行各业的书呆子的政策。这是记住这部长期播出的 Netflix 系列的有趣方式，也是送给所有《龙与地下城》粉丝的一份厚礼。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/carrera-mario-kart-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "Bring Nintendo’s popular Mario Kart racing game to life with this collectible RC car. Beyond the kart, the package includes a jewel display case, a controller and batteries, and can be accompanied by rivals like Toad, Luigi, Peach, and Yoshi. Race on!",
+      "zh": "用这款可收藏的遥控汽车将任天堂流行的马里奥赛车游戏带入生活。除了卡丁车之外，该套装还包括一个珠宝展示柜、一个控制器和电池，并且可以搭配 Toad、Luigi、Peach 和 Yoshi 等竞争对手。比赛吧！",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/ikea-iskarna-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "For your next Secret Santa gift swap at work or in your friend group, we submit this zany head-shaped lamp from Ikea. Its color-changing profile looks cool, so long as you don’t mind having a head as decor. Beyond that, it provides a useful way to store items like hats and sunglasses.",
+      "zh": "对于您在工作或朋友圈中的下一次秘密圣诞老人礼物交换，我们提交了这款来自宜家的滑稽头形灯。只要你不介意用头部作为装饰，它的变色轮廓看起来很酷。除此之外，它还提供了一种存储帽子和太阳镜等物品的有用方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/saiji-leather-lap-desk-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "In the age of remote work, you can get the job done from just about anywhere at home. With this clever laptop desk, your favorite worker can easily log on from bed or on the couch without having to awkwardly prop their machine on a throw pillow. It offers adjustable legs, a foldable design, and a nonslip surface.",
+      "zh": "在远程工作时代，您几乎可以在家里的任何地方完成工作。有了这款巧妙的笔记本电脑桌，您最喜欢的员工可以轻松地从床上或沙发上登录，而不必笨拙地将机器放在抱枕上。它具有可调节的腿、可折叠的设计和防滑表面。",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/8bitdo-flippad-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "Let your favorite gamer turn their phone into a Game Boy, of sorts. 8BitDo’s controller pad emulates Nintendo’s classic handheld and slides directly into your phone’s USB-C port, perfect for emulation. It offers a soft backpad that won’t scratch your screen, and its hinged connector lets it detach with ease.",
+      "zh": "让您最喜欢的游戏玩家将他们的手机变成 Game Boy 之类的。八位堂的控制器板模拟任天堂的经典掌上电脑，并直接滑入手机的 USB-C 端口，非常适合模拟。它提供柔软的背垫，不会刮伤屏幕，其铰链连接器可轻松拆卸。",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/lego-speed-champions-back-to-the-future-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "The 357-piece recreation of the time-traveling DMC DeLorean from the Back to the Future series will delight even the nerdiest friend or family member.",
+      "zh": "这部由 357 块积木组成的《回到未来》系列中的 DMC DeLorean 时空穿越游戏即使是最书呆子的朋友或家人也会感到高兴。",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Razer-blackshark-v2-x-wired-gaming-headset-hgg2026.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 64,
+      "en": "A wired gaming headset makes a great gift for the gamer in your life, thanks to its excellent sound, wide system compatibility, and lightweight construction.",
+      "zh": "有线游戏耳机因其出色的音质、广泛的系统兼容性和轻巧的结构而成为您生活中游戏玩家的绝佳礼物。",
+      "para_uid": ""
+    },
+    {
+      "index": 65,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/JBL-Go-4-HGG26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 66,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/JBL-Go-4-HGG26.png?quality=90&strip=all&crop=0%2C16.666666666667%2C100%2C66.666666666667&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 67,
+      "en": "The last-gen JBL Go 4 has been around for a bit, but the pocket-sized Bluetooth speaker still delivers with up to seven hours of runtime, dual-device connectivity, and an IP67 rating for water and dust resistance. You can also pair it with other Go 4 speakers for bigger stereo sound, if desired.",
+      "zh": "最新一代 JBL Go 4 已经面世一段时间了，但这款袖珍蓝牙扬声器仍然具有长达 7 小时的运行时间、双设备连接以及 IP67 防水防尘等级。如果需要，您还可以将其与其他 Go 4 扬声器配对以获得更大的立体声。",
+      "para_uid": ""
+    },
+    {
+      "index": 68,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/pelican-magsafe-wallet-hgg26.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 69,
+      "en": "The MagSafe wallet from Pelican attaches magnetically to the back of your compatible iPhone, so you have your cash, identification, and credit cards close at hand.",
+      "zh": "Pelican 的 MagSafe 钱包可通过磁性吸附在兼容 iPhone 的背面，因此您可以随时携带现金、身份证件和信用卡。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "needless to say",
+      "surface": "Needless to say",
+      "context_en": "Needless to say, a full set makes a lovely addition to any minimalist’s ensemble.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "不用说",
+      "note": "外刊高频地道搭配",
+      "para_index": 42,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "thanks to",
+      "surface": "thanks to",
+      "context_en": "A wired gaming headset makes a great gift for the gamer in your life, thanks to its excellent sound, wide system compatibility, and lightweight construction.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "多亏；由于",
+      "note": "外刊高频地道搭配",
+      "para_index": 64,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "challenging",
+      "surface": "challenging",
+      "context_en": "While this price tier can sometimes be challenging to shop for — caught between affordable accessories and big-ticket items — there’s plenty of gold to be mined for clever shoppers.",
+      "phonetic": "/ˈtʃæləndʒɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "邀请（某人）参加比赛。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "affordable",
+      "surface": "affordable",
+      "context_en": "While this price tier can sometimes be challenging to shop for — caught between affordable accessories and big-ticket items — there’s plenty of gold to be mined for clever shoppers.",
+      "phonetic": "/əˈfɔː(ɹ).də.bəl/",
+      "pos": "adj.",
+      "meaning_zh": "有能力承担；便宜或价格合理。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "accessories",
+      "surface": "accessories",
+      "context_en": "While this price tier can sometimes be challenging to shop for — caught between affordable accessories and big-ticket items — there’s plenty of gold to be mined for clever shoppers.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "属于另一个主要事物一部分的事物；附加的和从属的东西，附件。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-6"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "big-ticket",
+      "surface": "big-ticket",
+      "context_en": "While this price tier can sometimes be challenging to shop for — caught between affordable accessories and big-ticket items — there’s plenty of gold to be mined for clever shoppers.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "昂贵或昂贵；具有很高的价格。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "thoughtful",
+      "surface": "thoughtful",
+      "context_en": "If you’re on a budget but still looking for a thoughtful gift, we’ve compiled some picks from Verge staff.",
+      "phonetic": "/ˈθɔːtfəl/",
+      "pos": "adj.",
+      "meaning_zh": "表现出深思熟虑或仔细考虑。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "mainstream",
+      "surface": "mainstream",
+      "context_en": "This guide includes a wide range of cool finds at $50 or less …",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "流动中的主要水流，例如河流或空气流",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "cartridges",
+      "surface": "cartridges",
+      "context_en": "If someone on your list collects Game Boy, Game Boy Color, or Game Boy Advance cartridges, the GB Operator might be the perfect gift.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "由子弹、底火和装有火药的弹壳组成的包装件；一发弹药。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "transparent",
+      "surface": "transparent",
+      "context_en": "The slick, transparent USB-C device makes it easy to play and manage classic titles on a macOS or Windows machine via emulation, with or without achievements.",
+      "phonetic": "/tɹæn(t)sˈpæɹənt/",
+      "pos": "adjective",
+      "meaning_zh": "（材料或物体的）透明的，清晰的；具有光线几乎不受干扰地穿过它的特性，因此人们可以清楚地透过它。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "achievements",
+      "surface": "achievements",
+      "context_en": "The slick, transparent USB-C device makes it easy to play and manage classic titles on a macOS or Windows machine via emulation, with or without achievements.",
+      "phonetic": "/əˈt͡ʃiːvmənts/",
+      "pos": "noun",
+      "meaning_zh": "实现或执行的行为；成功的表演；成就",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "ultra-thin",
+      "surface": "ultra-thin",
+      "context_en": "The ultra-thin magnetic attachment is a better gift than simpler PopSocket-style holders, especially since it can serve as an ad hoc kickstand.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "超薄",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "While this price tier can sometimes be challenging to shop for — caught between affordable accessories and big-ticket items — there’s plenty of gold to be mined for clever shoppers.",
+      "structure": "简单句结构 · 含定语/状语引导词 (while) · 共 30 词",
+      "zh": "虽然这个价格层有时可能很难购买——夹在实惠的配饰和大件商品之间——但对于聪明的购物者来说，有大量的黄金可供挖掘。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "This guide includes a wide range of cool finds at $50 or less, from mainstream hits like KPop Demon Hunters on Blu-ray and popular tech like the DJI Mic Mini to more eccentric picks like VidaBay’s E Ink fridge magnets and the Werewolf USB-C power adapter.",
+      "structure": "并列/分句结构 · 共 46 词",
+      "zh": "本指南包含各种价格在 50 美元或以下的酷炫产品，从蓝光版《KPop Demon Hunters》等主流热门歌曲和 DJI Mic Mini 等热门技术，到 VidaBay 的 E Ink 冰箱贴和 Werewolf USB-C 电源适配器等更奇特的产品。"
+    },
+    {
+      "id": "s3",
+      "para_index": 6,
+      "en": "If someone on your list collects Game Boy, Game Boy Color, or Game Boy Advance cartridges, the GB Operator might be the perfect gift.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 24 词",
+      "zh": "如果您列表中的某人收集 Game Boy、Game Boy Color 或 Game Boy Advance 卡带，GB Operator 可能是完美的礼物。"
+    },
+    {
+      "id": "s4",
+      "para_index": 6,
+      "en": "The slick, transparent USB-C device makes it easy to play and manage classic titles on a macOS or Windows machine via emulation, with or without achievements.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "光滑、透明的 USB-C 设备让您可以通过模拟在 macOS 或 Windows 计算机上轻松播放和管理经典游戏，无论是否有成就。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

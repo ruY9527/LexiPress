@@ -1,0 +1,682 @@
+{
+  "id": "2026-12-15-hacker-news-top-principles-of-loop-engineering",
+  "url_hash": "f06994123d4382f1317974d80410d199b5fb5ac3ca7825bb8e04a20246abb7d0",
+  "title": "Principles of Loop Engineering",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "goatley",
+  "published_at": "2026-12-15",
+  "original_url": "https://jonathannen.com/principles-of-loop-engineering",
+  "cover_image": "https://jonathannen.com/images/2026-12-14-principles-of-loop-engineering-thumb.jpg",
+  "local_cover": "media/2026-12-15-hacker-news-top-principles-of-loop-engineering/cover.webp",
+  "local_media": {
+    "https://jonathannen.com/images/2026-12-14-principles-of-loop-engineering-thumb.jpg": "media/2026-12-15-hacker-news-top-principles-of-loop-engineering/cover.webp",
+    "https://jonathannen.com/images/2026-12-14-principles-of-loop-engineering-illustration-light.png": "media/2026-12-15-hacker-news-top-principles-of-loop-engineering/img_c2f79208.webp",
+    "https://jonathannen.com/images/2026-12-14-principles-of-loop-engineering-throughput-light.png": "media/2026-12-15-hacker-news-top-principles-of-loop-engineering/img_1706ade2.webp"
+  },
+  "tags": [
+    "AI",
+    "Software",
+    "Engineering"
+  ],
+  "primary_category": "engineering",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2421,
+  "read_time_min": 13,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-16T01:48:32+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Loop Engineering aims to design loops that allow AI to work autonomously, evaluate results, and provide corrections. Repeatedly.",
+    "takeaways": [
+      "Loop Engineering aims to design loops that allow AI to work autonomously, evaluate results, and provide corrections. Re…",
+      "Agents have tunnel vision. The feature they're working on is the most important thing in the world. If the change and t…",
+      "Then there's what already shipped. Make sure deploys are cheap and rollback is easy. This will give you the confidence…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-15。",
+    "structure": "全文 75 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Loop Engineering aims to design loops that allow AI to work autonomously, evaluate results, and provide corrections. Repeatedly.",
+      "zh": "循环工程旨在设计循环，使人工智能能够自主工作、评估结果并提供纠正。反复。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "For this to work you need one thing first: (1) a strong understanding of what you are iterating towards. That is, the goal, and one that is (ideally) directly or indirectly measurable or observable.",
+      "zh": "为此，您首先需要做一件事：(1) 对您要迭代的目标有深刻的理解。也就是说，目标是（理想情况下）直接或间接可测量或可观察的目标。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "However, the aim can't be a slow march towards perfection. Software is complex, users are capricious, and the world changes. In this context, it is more important that the system is adaptable than strictly correct at a moment in time. Equally you do not want a system that sits happily in a local maximum. The goal isn't absolute, it's meta-stability.",
+      "zh": "然而，我们的目标不能是缓慢地走向完美。软件很复杂，用户反复无常，而且世界在变化。在这种情况下，系统的适应性比在某一时刻严格正确更重要。同样，您也不希望系统能够愉快地处于局部最大值。目标不是绝对的，而是亚稳定性。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "The solution is (2) tolerance for a level of regression. You understand the consequence and you can measure it. Plus you have the ability to test, control, and revert changes (either forward-only correction or literal reverts).",
+      "zh": "解决方案是 (2) 对回归水平的容忍。你了解后果并且可以衡量它。此外，您还能够测试、控制和恢复更改（仅前向更正或文字恢复）。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "![One hamster sprints in a wheel as the gauge nears its limit. A second hamster peers over its glasses with both paws on the brake.](https://jonathannen.com/images/2026-12-14-principles-of-loop-engineering-illustration-light.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "But how does this look in practice? To deliver on this model I've got some principles that I apply when building and testing loops.",
+      "zh": "但这在实践中看起来如何呢？为了实现这个模型，我在构建和测试循环时应用了一些原则。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "- Backpressure. Stop making PRs when the queue is full.",
+      "zh": "- 背压。当队列已满时停止创建 PR。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "- Avoid cycles. One owner per output, so loops don't undo each other.",
+      "zh": "- 避免循环。每个输出有一个所有者，因此循环不会相互撤销。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "- Close the loop. Get feedback on what ships.",
+      "zh": "- 关闭循环。获取有关船舶的反馈。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "- Give loops a purpose. One measurable purpose each. Don't tack extras on the end.",
+      "zh": "- 给循环一个目的。每个都有一个可衡量的目标。不要在最后添加额外的内容。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "- The codebase is the harness. Keep the harness in the repo and fixes compound.",
+      "zh": "- 代码库是线束。将线束保留在仓库中并固定化合物。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "- A loop has to be able to subtract. If no loop can remove code, the loop is incomplete.",
+      "zh": "- 循环必须能够进行减法。如果没有循环可以删除代码，则循环不完整。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "- Slow feedback makes a loop unstable. The later the measure, the more there is to revert.",
+      "zh": "- 缓慢的反馈使循环不稳定。措施越晚，恢复的可能性就越大。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "- The loop cannot rewrite its own instructions. Another loop can.",
+      "zh": "- 循环不能重写它自己的指令。另一个循环就可以。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "- Stop triggers and a kill switch. A number that pauses the loop, and a way to stop it by hand.",
+      "zh": "- 停止触发器和终止开关。暂停循环的数字，以及手动停止循环的方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "There is no point producing another PR if the inbox/queue already has 500 piled up. In fact, over a certain backlog depth you're just inviting conflicts and a potential logjam (backlogjam?).",
+      "zh": "如果收件箱/队列已经堆积了 500 个 PR，那么再生成一个 PR 是没有意义的。事实上，超过一定的积压深度，您只会引发冲突和潜在的僵局（积压？）。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Backpressure is the slow end of a system telling the fast end to wait. Here the slow end is me, reviewing and merging.",
+      "zh": "背压是系统的慢端告诉快端等待。这里的慢端是我，回顾和合并。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "The easiest method is simply stopping at a limit L of open PRs for that loop. If the number of open PRs reaches that limit that loop is paused[1].",
+      "zh": "最简单的方法是简单地停止在该循环的开放 PR 的限制 L 处。如果打开的 PR 数量达到该限制，则循环将暂停[1]。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Every loop has an L of its own. The automations I run for bugfixes, patching, monitoring, and FIXMEs would each fill the queue by lunchtime if I let them, so each one has a cap on its open PRs. How often a loop hits its limit comes down to how fast its PRs clear.",
+      "zh": "每个循环都有自己的 L。如果我允许，我运行的用于错误修复、修补、监控和 FIXME 的自动化程序将在午餐时间填满队列，因此每个自动化程序的开放 PR 都有上限。循环达到极限的频率取决于其 PR 清除的速度。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Automerge is my goal, but it's not absolute. Not everything should automerge. My goal is to continue to review a number of PRs a day, but still increase throughput. Throughput is a simple formula of the capacity an engineer can review in a period (C) and the automerge ratio (A):",
+      "zh": "Automerge 是我的目标，但这不是绝对的。并非所有内容都应该自动合并。我的目标是继续每天审查一些 PR，但仍然提高吞吐量。吞吐量是工程师在一段时间内可以查看的容量 (C) 和自动合并比率 (A) 的简单公式：",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "The day I merged 100 PRs, 23 of them automerged and I merged the other 77 by hand. That's 77 / (1 − 0.23) = 100. When I lifted to 200 it wasn't by reviewing more, but improving the automerge process[2]. In fact, I was reviewing less[3].",
+      "zh": "那天我合并了 100 个 PR，其中 23 个是自动合并的，另外 77 个是手动合并的。那是 77 / (1 − 0.23) = 100。当我提升到 200 时，并不是通过审查更多内容，而是改进自动合并流程[2]。事实上，我审阅的较少[3]。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The good news is that at 100, 200 isn't far away:",
+      "zh": "好消息是，距离 100、200 已经不远了：",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "![With 10 manual reviews a day, throughput rises from 10 PRs a day at 0% automerge to 20 at 50%, 50 at 80%, 100 at 90% and 200 at 95%. The curve rises without bound as automerge approaches 100%.](https://jonathannen.com/images/2026-12-14-principles-of-loop-engineering-throughput-light.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "As A approaches 100% review capacity stops being the limit. Other bottlenecks dominate, like CI/CD speed and the ability for users to absorb the changes.",
+      "zh": "当 A 接近 100% 时，审核能力就不再是限制。其他瓶颈占主导地位，例如 CI/CD 速度以及用户吸收变化的能力。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "If A is high enough, you have a lot of \"flex\" in the system. Or to put it another way, you can usually produce a significant number of PRs before risking hitting the limit. This number is important as you don't want to be shackled to the system 24/7.",
+      "zh": "如果 A 足够高，系统中就有很多“弹性”。或者换句话说，在冒达到极限的风险之前，您通常可以生成大量 PR。这个数字很重要，因为您不想被系统 24/7 束缚。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Each loop should have an output it owns in particular. Ideally. If two agents own the same asset, you have the chance of oscillation. Agent A changes X, agent B changes it back, and then they loop.",
+      "zh": "每个循环都应该有一个它特别拥有的输出。理想情况下。如果两个代理人拥有相同的资产，你就有可能出现波动。代理 A 更改 X，代理 B 将其更改回来，然后循环。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "This is bad. Not only is your system unstable, you're burning tokens for no gain.",
+      "zh": "这很糟糕。您的系统不仅不稳定，而且您还没有任何收益地燃烧代币。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "A feedback loop is cyclic by nature. The cycles to avoid are the ones between loops, in write ownership and dependencies.",
+      "zh": "反馈循环本质上是循环的。要避免的循环是循环之间、写入所有权和依赖关系中的循环。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "Think of your agentic loops as a directed acyclic graph (DAG). Loop outputs should flow to another agent and (again ideally) not backwards. This prevents many of the sources of oscillation.",
+      "zh": "将代理循环视为有向无环图 (DAG)。循环输出应该流向另一个代理并且（同样理想地）而不是向后流动。这可以防止许多振荡源。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "For certain agents this is easy - for example, I have a loop that does keyword research. It's the only one that writes to the keyword data. Other agents consume this and produce downstream works. Standalone \"research\" assets like these are a good start for loops.",
+      "zh": "对于某些代理来说，这很容易 - 例如，我有一个进行关键字研究的循环。它是唯一写入关键字数据的一个。其他代理消耗它并产生下游作品。像这样的独立“研究”资产是循环的良好开端。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "For coding agents it's harder. You can have lanes, but guaranteeing ownership is harder. Most software just isn't structured that conveniently. In this case I keep track of merge conflicts as a proxy. If they hit a threshold, the loop pauses.",
+      "zh": "对于编码代理来说，这更困难。你可以拥有车道，但保证所有权更难。大多数软件的结构并不那么方便。在这种情况下，我作为代理跟踪合并冲突。如果达到阈值，循环就会暂停。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "A feature that ships and never gets feedback is an open loop. A system can carry a surprising number of those. However, past a certain point they collapse on themselves. And unfortunately that point is usually a cliff rather than a gradual decline.",
+      "zh": "一个发布但从未获得反馈的功能是开环。一个系统可以承载的数量惊人。然而，过了某个点，它们就会自行崩溃。不幸的是，这个点通常是悬崖而不是逐渐下降。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Many engineers adopting loops have built one half. It comes from an obsession with shipping. The loop ships new features and nobody sees how they land in production.",
+      "zh": "许多采用循环的工程师已经建造了一半。它来自于对运输的痴迷。该循环带来了新功能，但没有人知道它们是如何投入生产的。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "The ultimate dream is tying the loop to \"value\", or simply revenue. However, that's a long bow to draw for the vast majority of cases, so I start simple. Pick measures you trust, like usage and bugs, and anchor on those. Once that feedback flows you can layer in more.",
+      "zh": "最终的梦想是将循环与“价值”或简单的收入联系起来。然而，对于绝大多数情况来说，这是一个漫长的过程，所以我从简单的开始。选择您信任的衡量标准，例如使用情况和错误，并以此为基础。一旦反馈流动，您就可以添加更多内容。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "At Pyn an agent has access to PostHog session recordings. It finds problems in the recordings and fixes them. It saw one user click in, change something, go back and find stale data. It saw another struggle to log in because the error message didn't appear. It diagnosed both and fixed them, with help from the review bot.",
+      "zh": "在 Pyn，代理可以访问 PostHog 会话录音。它会发现录音中的问题并修复它们。它看到一名用户点击进入，更改一些内容，然后返回并找到陈旧的数据。由于没有出现错误消息，登录又遇到了困难。它在评论机器人的帮助下诊断并修复了它们。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "4. Give loops a purpose",
+      "zh": "4. 赋予循环一个目的",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "Give each loop a single, measurable purpose. That's what makes the AI successful.",
+      "zh": "给每个循环一个单一的、可衡量的目的。这就是人工智能成功的原因。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "Resist the temptation to have \"mega loops\". For example, find, build, document, and measure the feature. You end up tacking extra things to the end of the loop and it becomes unwieldy. Worse the goal of the loop becomes more and more obscure.",
+      "zh": "抵制“大循环”的诱惑。例如，查找、构建、记录和测量功能。你最终会在循环的末尾添加额外的东西，这会变得很笨重。更糟糕的是，循环的目标变得越来越模糊。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "Agents have tunnel vision. The feature they're working on is the most important thing in the world. If the change and the support documentation are produced together the agent will tend to make that feature have undue focus. You may have seen this where the agent will add verbose comments for what is really a minor change. If that was your whole reason for being of course you'd want to write a thesis in the comments on it.",
+      "zh": "特工们目光狭隘。他们正在开发的功能是世界上最重要的事情。如果更改和支持文档一起生成，代理将倾向于使该功能受到过度关注。您可能已经看到过，代理会为实际上很小的更改添加详细注释。如果这就是你的全部原因，你当然会想在评论中写一篇论文。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Instead, have the support documentation as a separate loop. The aim of this loop is comprehensive documentation overall, not adding a specific feature. This gives the agent a more singular purpose that is aligned with your intended outcome.",
+      "zh": "相反，将支持文档作为单独的循环。此循环的目的是全面综合文档，而不是添加特定功能。这为代理提供了与您的预期结果一致的更单一的目的。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "My docs loop is a runner on a schedule. It picks up a small batch of recent changes and looks at the whole feature before it touches the document. It never saw the tasks that made those changes, so it has no stake in any of them. Its one purpose is the whole support site.",
+      "zh": "我的文档循环是按计划运行的。它会选取一小批最近的更改，并在接触文档之前查看整个功能。它从未见过进行这些更改的任务，因此它与其中任何一个都没有利害关系。其目的之一是提供整个支持站点。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "Some loops may be temporary (or intermittent). It could be distracting to focus on performance for every change. In fact, on a narrow focus performance issues might not be visible (or again, find local maxima or minima). Whilst an individual change might have performance boundaries, overall performance may be better as its own loop.",
+      "zh": "有些循环可能是暂时的（或间歇性的）。专注于每次更改的性能可能会分散注意力。事实上，在狭窄的焦点上，性能问题可能不可见（或者再次找到局部最大值或最小值）。虽然单个更改可能存在性能边界，但作为其自己的循环，整体性能可能会更好。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "5. The codebase is the harness",
+      "zh": "5. 代码库就是工具",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "Put the \"harness\" in the codebase and you get compounding interest. That is, the harness improves as the codebase does. It should grow and align with the aims and goals of the codebase itself.",
+      "zh": "将“线束”放入代码库中，您就会获得复利。也就是说，工具随着代码库的改进而改进。它应该发展并与代码库本身的目的和目标保持一致。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "By harness I don't necessarily mean the coding interface itself. I use existing tools, but have built systems and processes that support end to end development. Take for example, the automerge process. An evaluator sorts each PR by how many eyes it needs, and a separate agent grades how far the PR description can be relied on.",
+      "zh": "我所说的“harness”并不一定是指编码接口本身。我使用现有的工具，但构建了支持端到端开发的系统和流程。以自动合并过程为例。评估者根据每个 PR 需要多少眼睛对其进行排序，而单独的代理则对 PR 描述的可信度进行评分。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "A codebase can only improve itself if it understands itself. So at Pyn the harness is in the codebase. The bots that work on the code come with markdown files, databases and MCPs of their own, and all of it sits in one monorepo with the product. Code review is in there too. An agent that changes the product can change the harness the same way.",
+      "zh": "代码库只有了解自己才能改进自己。因此，在 Pyn，工具位于代码库中。处理代码的机器人附带有自己的 Markdown 文件、数据库和 MCP，所有这些都与产品位于一个单一存储库中。代码审查也在那里。更换产品的代理商可以以同样的方式更换线束。",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "The session recordings agent from principle 3 is the example again. Bugs like those turn up when you watch someone use the product. The codebase can do that watching, and act on it.",
+      "zh": "原则 3 中的会话记录代理也是示例。当你看到有人使用该产品时，类似的错误就会出现。代码库可以观察并采取行动。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "The fix to the product is the first half. After a fix, the agents check whether it worked, and the instructions change to suit. The instructions live in the repo, next to the code. They can be changed to go looking for similar issues and to keep them out of new code.",
+      "zh": "产品的修复是前半部分。修复后，代理会检查其是否有效，并根据说明进行更改。这些说明位于存储库中，代码旁边。可以更改它们以寻找类似的问题并使它们远离新代码。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "The second change is the one that matters. A bug fix fixes one bug. A change to the instructions applies to every change after it, so each one improves the ones that follow. It's a tiny increment and a powerful one.",
+      "zh": "第二个变化是最重要的。错误修复修复了一个错误。对说明的更改适用于其后的每一项更改，因此每项更改都改进了后续的更改。这是一个微小的增量，但却是一个强大的增量。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "To start with, you'll do this by hand. In fact that's one of the most important human inputs to the system. For me, half of every day goes to the harness, on the Axe Branch. It's slower at first. Then it pays back, and by more with every model release.",
+      "zh": "首先，您将手动完成此操作。事实上，这是系统最重要的人类输入之一。对我来说，每天有一半的时间都花在斧头树枝上的安全带上。一开始速度比较慢。然后它就会得到回报，而且随着每一款车型的发布，回报会更多。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "Only part of the codebase improves itself so far. Support documentation, patching and customer-reported bugs run without me. It's a carve-out, a human still sets the macro direction, and it's growing.",
+      "zh": "到目前为止，只有部分代码库进行了自我改进。支持文档、补丁和客户报告的错误无需我参与即可运行。这是一种分离，人类仍然设定宏观方向，而且它正在增长。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "6. A loop has to be able to subtract",
+      "zh": "6. 循环必须能够进行减法",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "Could one of your loops remove code? Deprecate a feature, do a refactor, clear a TODO? If none of them can, your loop is incomplete.",
+      "zh": "你的循环之一可以删除代码吗？弃用某个功能、进行重构、清除 TODO？如果它们都不能，则您的循环不完整。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "Engineers have agentified the part of the day they know best, and that part is shipping features. Cleaning out old features and cruft is hard to fit into a busy backlog.",
+      "zh": "工程师们已经代理了一天中他们最了解的部分，这部分就是运输功能。清理旧功能和残渣很难适应繁忙的积压工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "Refactoring is where I'd start. Shared utilities and global styles hurt parallelism, so I let agents repeat code for longer than DRY would allow and come back later with a refactoring pass. AI is very good at that pass. It's easy enough now that it can be a loop of its own.",
+      "zh": "重构是我要开始的地方。共享实用程序和全局样式会损害并行性，因此我让代理重复代码的时间超过 DRY 允许的时间，并稍后通过重构过程返回。 AI 非常擅长这一关。现在很容易了，它可以成为自己的循环。",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "The old backlog is the same kind of work. A bug that sat there for years, picked up a dozen times and put down again, is stale inventory. Let the system clear it.",
+      "zh": "旧的积压工作也是同样的工作。一个错误已经在那里呆了很多年，拿起十几次又放下来，那就是过时的库存。让系统清除吧。",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "The harness needs subtracting too. Each model release moves the AI's mistakes around, so a hook that was essential last quarter is noise this quarter. I delete those tools as readily as I build them.",
+      "zh": "安全带也需要减去。每个模型的发布都会消除人工智能的错误，因此上个季度必不可少的钩子在本季度变成了噪音。我删除这些工具就像创建它们一样容易。",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "7. Slow feedback makes a loop unstable",
+      "zh": "7. 缓慢的反馈使循环不稳定",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "Short loops are worth a lot.",
+      "zh": "短循环非常有价值。",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "A loop that gets its feedback late keeps building on a regression it hasn't measured yet. By the time the measure arrives there's more to revert.",
+      "zh": "较晚获得反馈的循环会继续建立在尚未测量的回归之上。当措施出台时，还有更多需要恢复的内容。",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "In control theory, delayed feedback increases the risk of instability. Whether a loop goes unstable also depends on gain, the size of each correction and how often corrections are made.",
+      "zh": "在控制理论中，延迟反馈会增加不稳定的风险。环路是否不稳定还取决于增益、每次校正的大小以及进行校正的频率。",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "The shortest \"loop\" I have fires before there's a PR. Lint rules run from a PostToolUse hook after every file write, and each error message is written as a prompt. The agent reads it and fixes the problem in the same flow.",
+      "zh": "在 PR 出现之前，我遇到过的最短的“循环”。每次写入文件后，Lint 规则都会从 PostToolUse 挂钩运行，并且每条错误消息都会作为提示写入。代理读取它并在同一流程中修复问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "Then the build. At 100 PRs a day, the CI we had in January came to more than 13 hours of builds, and a PR can't merge until its build passes. Over a few weeks ours went from ten minutes to ninety seconds[4]. The bigger win was contention. Fewer build runners spin up and fewer jobs queue for one. It's queuing theory. Take a little load off a busy pool and the waiting drops by a lot more.",
+      "zh": "然后构建。我们 1 月份的 CI 每天有 100 个 PR，构建时间超过 13 小时，并且 PR 在构建通过之前无法合并。几周后，我们的时间从十分钟缩短到九十秒[4]。更大的胜利是争夺。启动的构建运行程序越来越少，排队等待的作业也越来越少。这是排队论。减轻繁忙泳池的负担，等待时间就会大大缩短。",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "After the build comes the cold read. An agent that hasn't seen the PR description describes the change from the diff, and a judge gives a grade for how well the two agree. Each time a PR got stuck we looked into it and corrected the sequence that led there. PRs graded C or worse went from 33% in September to 15% a month later and 8% in November[5].",
+      "zh": "构建之后就是冷读。未看过 PR 描述的代理会描述差异的变化，而评委则对两者的一致程度给出评分。每次 PR 陷入困境时，我们都会对其进行调查并纠正导致该问题的顺序。 C 或更差等级的 PR 从 9 月份的 33% 上升到一个月后的 15%，再到 11 月份的 8%[5]。",
+      "para_uid": ""
+    },
+    {
+      "index": 64,
+      "en": "Rollbacks and testing give you feedback too. But be mindful of how long user loops can really take.",
+      "zh": "回滚和测试也会给您反馈。但请注意用户循环实际需要多长时间。",
+      "para_uid": ""
+    },
+    {
+      "index": 65,
+      "en": "8. The loop cannot rewrite its own instructions",
+      "zh": "8.循环不能重写自己的指令",
+      "para_uid": ""
+    },
+    {
+      "index": 66,
+      "en": "... But a supervisor loop can rewrite subordinate instructions.",
+      "zh": "...但是主管循环可以重写从属指令。",
+      "para_uid": ""
+    },
+    {
+      "index": 67,
+      "en": "The instruction changes in principle 5 follow this rule. The loop that changes the instructions is a different loop from the one that follows them.",
+      "zh": "指令变更原则5遵循此规则。更改指令的循环与指令后面的循环不同。",
+      "para_uid": ""
+    },
+    {
+      "index": 68,
+      "en": "I keep the same separation elsewhere. The agents that review a PR didn't write it, and the review runs on a different model. The cold read works from the diff and the codebase alone. The docs loop in principle 4 is another case.",
+      "zh": "我在其他地方也保持同样的分隔。审查 PR 的代理并没有编写 PR，而且审查是在不同的模型上进行的。冷读仅根据差异和代码库进行。原则 4 中的文档循环是另一种情况。",
+      "para_uid": ""
+    },
+    {
+      "index": 69,
+      "en": "I rewrite instructions too. When I review a PR and see the AI repeat a mistake, I change the prompt, the skill or the lint rule that let it through.",
+      "zh": "我也重写了指令。当我审查 PR 并看到 AI 重复错误时，我会更改让它通过的提示、技能或 lint 规则。",
+      "para_uid": ""
+    },
+    {
+      "index": 70,
+      "en": "9. Make sure you have stop triggers and a kill switch",
+      "zh": "9. 确保您有停止触发器和终止开关",
+      "para_uid": ""
+    },
+    {
+      "index": 71,
+      "en": "I've already described two stop triggers. A loop pauses when its open PRs reach the limit. A loop pauses when its merge conflicts hit the threshold. Both are the tolerance for regression from the top of this post, written as a number the loop can check.",
+      "zh": "我已经描述了两个停止触发器。当打开的 PR 达到限制时，循环将暂停。当合并冲突达到阈值时，循环将暂停。两者都是本文顶部的回归容差，写为循环可以检查的数字。",
+      "para_uid": ""
+    },
+    {
+      "index": 72,
+      "en": "Automerge has its own. An evaluator decides how many eyes each PR needs. A change to the architecture, to security or to an interface stops there and waits for me. And a PR the cold read grades below an A can't automerge.",
+      "zh": "Automerge 有自己的。评估员决定每个公关需要多少眼睛。对架构、安全性或界面的更改就在那里等待着我。冷读成绩低于 A 的 PR 无法自动合并。",
+      "para_uid": ""
+    },
+    {
+      "index": 73,
+      "en": "A kill switch is you stopping the loop by hand. Toyota had the andon cord, which anyone on the line could pull so a problem got fixed at the source and not passed downstream. My version is to stop the line when a PR goes wrong, and fix the tool before carrying on.",
+      "zh": "终止开关是您手动停止循环。丰田有安灯绳，生产线上的任何人都可以拉动它，这样问题就可以从源头得到解决，而不会传递给下游。我的版本是在 PR 出现问题时停止生产线，并在继续之前修复工具。",
+      "para_uid": ""
+    },
+    {
+      "index": 74,
+      "en": "Then there's what already shipped. Make sure deploys are cheap and rollback is easy. This will give you the confidence to push harder.",
+      "zh": "然后就是已经发货的东西了。确保部署成本低廉并且回滚很容易。这会给你更加努力的信心。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in practice",
+      "surface": "in practice",
+      "context_en": "But how does this look in practice?",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "在实践中；实际上",
+      "note": "外刊高频地道搭配",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "in principle",
+      "surface": "in principle",
+      "context_en": "The instruction changes in principle 5 follow this rule.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "原则上",
+      "note": "外刊高频地道搭配",
+      "para_index": 67,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "in fact",
+      "surface": "In fact",
+      "context_en": "In fact, over a certain backlog depth you're just inviting conflicts and a potential logjam (backlogjam?).",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "事实上",
+      "note": "外刊高频地道搭配",
+      "para_index": 15,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "engineering",
+      "surface": "Engineering",
+      "context_en": "Loop Engineering aims to design loops that allow AI to work autonomously, evaluate results, and provide corrections.",
+      "phonetic": "/ˌen.dʒɪˈnɪə.ɹɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "以工程师的身份设计、建造或管理某物。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "autonomously",
+      "surface": "autonomously",
+      "context_en": "Loop Engineering aims to design loops that allow AI to work autonomously, evaluate results, and provide corrections.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "以自治或自治的方式。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "corrections",
+      "surface": "corrections",
+      "context_en": "Loop Engineering aims to design loops that allow AI to work autonomously, evaluate results, and provide corrections.",
+      "phonetic": "/kəˈɹɛkʃənz/",
+      "pos": "noun",
+      "meaning_zh": "纠正的行为。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "repeatedly",
+      "surface": "Repeatedly",
+      "context_en": "Repeatedly.",
+      "phonetic": "/ɹɪˈpiːtɪdli/",
+      "pos": "adv.",
+      "meaning_zh": "进行多次或重复进行。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "GRE"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "understanding",
+      "surface": "understanding",
+      "context_en": "For this to work you need one thing first: (1) a strong understanding of what you are iterating towards.",
+      "phonetic": "/ʌndəˈstandɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "充分彻底地掌握一个概念，尤其是（词语、陈述、艺术等）意识到其含义和（人）意识到其意图。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "indirectly",
+      "surface": "indirectly",
+      "context_en": "That is, the goal, and one that is (ideally) directly or indirectly measurable or observable.",
+      "phonetic": "/ˌɪndaɪˈɹɛktli/",
+      "pos": "adv.",
+      "meaning_zh": "以间接的方式。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "measurable",
+      "surface": "measurable",
+      "context_en": "That is, the goal, and one that is (ideally) directly or indirectly measurable or observable.",
+      "phonetic": "/ˈmɛʒəɹəbəl/",
+      "pos": "adj.",
+      "meaning_zh": "可以测量。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "observable",
+      "surface": "observable",
+      "context_en": "That is, the goal, and one that is (ideally) directly or indirectly measurable or observable.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "可以观察到。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "perfection",
+      "surface": "perfection",
+      "context_en": "However, the aim can't be a slow march towards perfection.",
+      "phonetic": "/pɚˈfɛkʃən/",
+      "pos": "n.",
+      "meaning_zh": "完美或完整的质量或状态，不存在任何不合格的情况；可达到的最高状态或卓越程度",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 18,
+      "en": "The automations I run for bugfixes, patching, monitoring, and FIXMEs would each fill the queue by lunchtime if I let them, so each one has a cap on its open PRs.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 31 词",
+      "zh": "如果我允许，我运行的用于错误修复、修补、监控和 FIXME 的自动化程序将在午餐时间填满队列，因此每个自动化程序的开放 PR 都有上限。"
+    },
+    {
+      "id": "s2",
+      "para_index": 44,
+      "en": "An evaluator sorts each PR by how many eyes it needs, and a separate agent grades how far the PR description can be relied on.",
+      "structure": "并列/分句结构 · 共 25 词",
+      "zh": "评估者根据每个 PR 需要多少眼睛对其进行排序，而单独的代理则对 PR 描述的可信度进行评分。"
+    },
+    {
+      "id": "s3",
+      "para_index": 45,
+      "en": "The bots that work on the code come with markdown files, databases and MCPs of their own, and all of it sits in one monorepo with the product.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 28 词",
+      "zh": "处理代码的机器人附带有自己的 Markdown 文件、数据库和 MCP，所有这些都与产品位于一个单一存储库中。"
+    },
+    {
+      "id": "s4",
+      "para_index": 54,
+      "en": "Shared utilities and global styles hurt parallelism, so I let agents repeat code for longer than DRY would allow and come back later with a refactoring pass.",
+      "structure": "并列/分句结构 · 共 27 词",
+      "zh": "共享实用程序和全局样式会损害并行性，因此我让代理重复代码的时间超过 DRY 允许的时间，并稍后通过重构过程返回。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

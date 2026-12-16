@@ -1,0 +1,395 @@
+{
+  "id": "2026-12-15-aeon-structural-limits",
+  "url_hash": "7901415b1572bb68bdf87d5a37b1736b02d3f0da719e5697b8f3222e44528ab5",
+  "title": "Structural limits",
+  "editorial_note": "",
+  "source": "Aeon",
+  "source_id": "aeon",
+  "author": "Gregor Greslehner",
+  "published_at": "2026-12-15",
+  "original_url": "https://aeon.co/essays/ai-is-a-good-scientific-tool-no-more-but-also-no-less",
+  "cover_image": "https://images.aeonmedia.co/images/9cc3d019-dc01-4329-9bc8-1da0389ad176/essay-f0304434-protein_illustration.jpg?width=1200&quality=75&format=jpeg",
+  "local_cover": "media/2026-12-15-aeon-structural-limits/cover.webp",
+  "local_media": {
+    "https://images.aeonmedia.co/images/9cc3d019-dc01-4329-9bc8-1da0389ad176/essay-f0304434-protein_illustration.jpg?width=1200&quality=75&format=jpeg": "media/2026-12-15-aeon-structural-limits/cover.webp",
+    "https://images.aeonmedia.co/user_image_upload/430291a6-9542-40b3-b5fa-ddd70d55c5f7/inset-from-gregor-1mbn.jpg?width=3840&quality=75&format=auto": "media/2026-12-15-aeon-structural-limits/img_c215c38d.webp"
+  },
+  "tags": [
+    "AI",
+    "AI & Tech"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "essay",
+  "difficulty": "B1",
+  "word_count": 3155,
+  "read_time_min": 16,
+  "score": 9.04,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-16T01:47:43+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Listen to this essay",
+    "takeaways": [
+      "Listen to this essay",
+      "AI greatly accelerated predictions and increased their accuracy, to a level where sometimes even experimental data wasn…",
+      "Taken together, this leaves us with a much less enthusiastic perspective on the impact of AI on science than the attent…"
+    ],
+    "background": "来自 Aeon，发布于 2026-12-15。",
+    "structure": "全文 25 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Listen to this essay",
+      "zh": "听听这篇文章",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Big claims about artificial intelligence are dominating the headlines. Depending on where you look, AI is allegedly going to take away our jobs and kill us all or, alternatively, cure cancer, make us rich and solve all our problems – including big, long-standing problems in science. Among all the hype, marketing and dystopia, can we reasonably expect AI to provide solutions to scientific problems?",
+      "zh": "关于人工智能的重大主张占据了头条新闻。根据你的看法，人工智能据称将夺走我们的工作并杀死我们所有人，或者治愈癌症，让我们变得富有并解决我们所有的问题 - 包括科学领域长期存在的重大问题。在所有的炒作、营销和反乌托邦中，我们能否合理地期望人工智能为科学问题提供解决方案？",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Recently, OpenAI announced that it had solved one of the Millennium Prize Problems, the Navier-Stokes problem, and hundreds of other problems in mathematics, and Anthropic claimed to have discovered a new CRISPR-like enzyme system and homologues of the barrel-shaped protein ensembles called ‘vaults’ in prokaryotes. At the time of writing, even more recent news broke that Anthropic’s AI model Claude had helped solve the Riemann hypothesis, yet another Millennium Prize Problem in mathematics. However, while these developments are still ongoing and debated, including whether or not the AI models had access to confidential research data, and who gets to claim credit and priority, it is worth taking a step back to look at arguably the biggest scientific achievement reached with AI so far. This allows us to assess the impact and potential of AI for science after the dust has settled. Predicting protein structures is the most prominent example and success story of using AI in science so far. Google DeepMind’s AlphaFold is credited as achieving this just a few years ago, for which its lead researchers won half the Nobel Prize in chemistry in 2024. It has revolutionised a central problem in structural biology: the protein folding problem.",
+      "zh": "最近，OpenAI 宣布它已经解决了千禧年奖问题之一、纳维-斯托克斯问题以及数百个其他数学问题，Anthropic 声称发现了一种新的类似 CRISPR 的酶系统以及原核生物中被称为“穹顶”的桶状蛋白质集合体的同源物。在撰写本文时，最近有消息称 Anthropic 的人工智能模型 Claude 帮助解决了黎曼猜想，这是数学界的又一个千年奖难题。然而，尽管这些进展仍在进行中并存在争议，包括人工智能模型是否能够访问机密研究数据，以及谁可以获得荣誉和优先权，但值得退后一步来看看迄今为止人工智能所取得的最大科学成就。这使我们能够在尘埃落定后评估人工智能对科学的影响和潜力。预测蛋白质结构是迄今为止在科学中使用人工智能最突出的例子和成功故事。谷歌 DeepMind 的 AlphaFold 在几年前就被认为实现了这一目标，其主要研究人员因此获得了 2024 年诺贝尔化学奖的一半。它彻底改变了结构生物学的一个核心问题：蛋白质折叠问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "What is the protein folding problem that AI, specifically AlphaFold, allegedly solved? Proteins are strings of amino acids that adopt a specific shape or structure allowing them to carry out the many functions that proteins perform in an organism. This includes everything from catalysing chemical reactions, copying DNA, transporting molecules, binding to specific targets, and giving structure to a cell. Despite some unfortunate mismatch with these metaphors, DNA is often described as the ‘blueprint of life’, and proteins as the ‘workhorses of the cell’. Limited as such metaphors may be, they express the central insight that DNA is mostly about storing information within its sequence, whereas proteins are all about doing stuff. Matching the diversity and versatility of their activities, proteins come in all kinds of shapes and sizes.",
+      "zh": "据称人工智能（特别是 AlphaFold）解决的蛋白质折叠问题是什么？蛋白质是一串氨基酸，具有特定的形状或结构，使它们能够执行蛋白质在生物体中执行的许多功能。这包括催化化学反应、复制 DNA、运输分子、结合特定目标以及赋予细胞结构等一切。尽管不幸与这些隐喻有些不相符，DNA 通常被描述为“生命的蓝图”，而蛋白质则被描述为“细胞的主力”。尽管这些隐喻可能有限，但它们表达了这样的核心见解：DNA 主要是在其序列中存储信息，而蛋白质则是做事。与其活动的多样性和多功能性相匹配，蛋白质有各种形状和大小。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "The relationship between sequence, structure and function is central in biology. The double helix gave insight into how DNA gets copied and how it can code for proteins. Although only a small percentage of the DNA sequence is protein coding, it is one of its most important functions. The rest of the DNA, inappropriately misnamed ‘junk DNA’, is involved in regulating when certain genes get turned on or off, in response to signals and transcription factors. Genes within DNA first get transcribed into messenger RNA, which is then translated into proteins. Very briefly, a molecular complex called the ribosome (itself consisting of proteins and RNAs) chains together amino acids into a string of peptides, matching the corresponding sequence of nucleotides in the DNA via the genetic code. The chain of amino acids leaving the ribosome is called a polypeptide – and now we get to the crucial part: if this chain were to remain just a chain of peptides, it would be chemically and biologically pointless, not useful for anything. What makes proteins so interesting and versatile is that they fold into a specific shape. (At least, most small, globular proteins do; it gets more complicated with intrinsically unstructured proteins, which need to remain flexible for their functioning.)",
+      "zh": "序列、结构和功能之间的关系是生物学的核心。双螺旋让我们深入了解DNA如何复制以及它如何编码蛋白质。尽管 DNA 序列中只有一小部分是蛋白质编码，但它是其最重要的功能之一。 DNA 的其余部分，被错误地称为“垃圾 DNA”，参与调节某些基因响应信号和转录因子而打开或关闭的时间。 DNA 中的基因首先转录成信使 RNA，然后翻译成蛋白质。简而言之，一种称为核糖体的分子复合物（本身由蛋白质和 RNA 组成）将氨基酸连接成一串肽，通过遗传密码与 DNA 中相应的核苷酸序列相匹配。离开核糖体的氨基酸链被称为多肽——现在我们到达关键部分：如果这条链仍然只是一条肽链，那么它在化学和生物学上将毫无意义，没有任何用处。蛋白质之所以如此有趣且用途广泛，是因为它们能够折叠成特定的形状。 （至少，大多数小的球状蛋白质都是如此；对于本质上非结构化的蛋白质来说，情况变得更加复杂，这些蛋白质需要保持灵活性才能发挥作用。）",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "With AI tools, it is possible to analyse large data sets for patterns that humans would have been unable to identify in many lifetimes",
+      "zh": "借助人工智能工具，可以分析大型数据集，找出人类在许多生世中无法识别的模式",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "The folding process can involve the assistance of other proteins (so-called chaperones), but for the textbook case of most proteins, this process is entirely spontaneous without any outside help, adopting a state of optimal free energy. This was shown by the biochemist Christian B Anfinsen, who was awarded half the Nobel Prize in chemistry in 1972. What got stuck in the literature as textbook knowledge is sometimes referred to as ‘Anfinsen’s dogma’, namely that a protein’s sequence of amino acids contains all the information for a protein to fold into its working shape. In other words, the sequence of a protein’s amino acids determines its structure. This, in short, is the protein folding problem: how do we get from the sequence of amino acids to the three-dimensional shape of proteins?",
+      "zh": "折叠过程可能涉及其他蛋白质（所谓的伴侣）的帮助，但对于大多数蛋白质的教科书情况来说，这个过程完全是自发的，无需任何外部帮助，采用最佳自由能状态。生物化学家克里斯蒂安·B·安芬森（Christian B Anfinsen）证明了这一点，他获得了 1972 年诺贝尔化学奖的一半。作为教科书知识滞留在文献中的内容有时被称为“安芬森教条”，即蛋白质的氨基酸序列包含蛋白质折叠成其工作形状的所有信息。换句话说，蛋白质的氨基酸序列决定了其结构。简而言之，这就是蛋白质折叠问题：我们如何从氨基酸序列得到蛋白质的三维形状？",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "![3D molecular structure model with green, red and blue spheres on a white background.](https://images.aeonmedia.co/user_image_upload/430291a6-9542-40b3-b5fa-ddd70d55c5f7/inset-from-gregor-1mbn.jpg?width=3840&quality=75&format=auto)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The protein folding problem illustrated. Proteins consist of a linear sequence of amino acids, which (mostly) fold into a specific three-dimensional shape. Seen here is the three-dimensional shape of myoglobin. Atoms are shown as spheres, colour-coded by chemical element, and the sticks show the oxygen-binding haem group. Courtesy the RCSB Protein Data Bank (PDB ID 1MBN; Watson, 1969), rendered with Mol* (Sehnal et al, 2021)",
+      "zh": "说明了蛋白质折叠问题。蛋白质由线性氨基酸序列组成，这些氨基酸（大部分）折叠成特定的三维形状。这里看到的是肌红蛋白的三维形状。原子显示为球体，按化学元素进行颜色编码，棒显示与氧结合的血红素基团。由 RCSB 蛋白质数据库提供（PDB ID 1MBN；Watson，1969），由 Mol* 提供（Sehnal 等人，2021）",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "The first protein whose structure was determined with X-ray crystallography was myoglobin (shown in the figure above), an oxygen-binding protein in muscle tissue. John Kendrew published its structure in 1958, for which he shared the 1962 Nobel Prize in chemistry. Before AI and powerful computational prediction tools became available and good enough to be actually useful, determining a protein’s structure used to be a long and tedious process, which could sometimes occupy a significant portion of a researcher’s academic career. It is notoriously difficult to get proteins to crystallise, due to their irregular and complex structure. Large quantities of the protein need to be purified and cultivated. Even under optimal conditions, this process is difficult, and not all proteins crystallise, especially when containing flexible parts, with intrinsically unstructured proteins (lacking a single well-defined structure) being especially challenging.",
+      "zh": "第一个通过 X 射线晶体学确定结构的蛋白质是肌红蛋白（如上图所示），它是肌肉组织中的一种氧结合蛋白。约翰·肯德鲁 (John Kendrew) 于 1958 年发表了其结构，并因此分享了 1962 年诺贝尔化学奖。在人工智能和强大的计算预测工具变得可用并且足够好到实际有用之前，确定蛋白质的结构曾经是一个漫长而乏味的过程，有时可能会占据研究人员学术生涯的很大一部分。由于蛋白质的结构不规则且复杂，因此蛋白质结晶非常困难。大量的蛋白质需要纯化和培养。即使在最佳条件下，这个过程也很困难，而且并非所有蛋白质都会结晶，特别是当含有柔性部分时，本质上非结构化的蛋白质（缺乏单一明确的结构）尤其具有挑战性。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "In such cases, alternative techniques like nuclear magnetic resonance and cryo-electron microscopy come into play. All of these are resource-intensive and take a long time. Given that proteins are able to fold by themselves, according to ‘Anfinsen’s dogma’, all the information needed to predict a protein’s structure would be its amino acids sequence. And those are readily available for pretty much all proteins. So, in theory, it should be possible to predict the structure of proteins just by pasting their amino acid sequence into a computer program. Here is the problem, though: even a small protein of just 100 amino acids and only three conformational states for each would yield an astronomical 3100 (or 5 x 1047) possible conformations. If an extremely powerful computer program were to look through all these combinations, a million at a time per second, the process would still take longer than the age of the Universe – whereas the protein folding process takes only (fractions of) seconds inside a cell. This discrepancy has become known as ‘Levinthal’s paradox’, named after the molecular biologist Cyrus Levinthal.",
+      "zh": "在这种情况下，核磁共振和冷冻电子显微镜等替代技术就会发挥作用。所有这些都是资源密集型的并且需要很长时间。鉴于蛋白质能够自行折叠，根据“安芬森法则”，预测蛋白质结构所需的所有信息都是其氨基酸序列。这些几乎适用于所有蛋白质。因此，从理论上讲，只需将蛋白质的氨基酸序列粘贴到计算机程序中就可以预测蛋白质的结构。但问题是：即使是只有 100 个氨基酸且每个氨基酸只有三种构象状态的小蛋白质也会产生 3100（或 5 x 1047）种天文数字的可能构象。如果一个极其强大的计算机程序以每秒一百万个的速度检查所有这些组合，这个过程仍然需要比宇宙年龄更长的时间——而蛋白质折叠过程在细胞内只需要（几分之一）秒。这种差异被称为“莱文塔尔悖论”，以分子生物学家赛勒斯·莱文塔尔的名字命名。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Because predicting protein structures turns out to be not so straightforward, the number of possible conformations needs to be narrowed down somehow (for example, by excluding biophysically impossible states or following existing patterns from known protein structures). For decades, distributed computing tools like Folding@home and Rosetta@home used idle computers worldwide to utilise the required computational power for their prediction algorithms. There has even been a video game, Foldit, where human players can fold proteins according to their intuitions (in some cases, quite successfully). Rather than futile brute force computing, AI and deep learning approaches are much more promising for these kinds of predictions. In fact, protein structure prediction is exceptionally well suited to AI since it involves a gigantic combinatorial space that can be searched for an optimal solution, with large amounts of training data available. With AI tools, it is possible to analyse large data sets for patterns that humans would have been unable to identify in many lifetimes. These AI tools work only because they can be trained on publicly available data (like the Protein Data Bank) of experimentally determined protein structures.",
+      "zh": "由于预测蛋白质结构并不是那么简单，因此需要以某种方式缩小可能构象的数量（例如，通过排除生物物理上不可能的状态或遵循已知蛋白质结构中的现有模式）。几十年来，Folding@home 和 Rosetta@home 等分布式计算工具使用世界各地的闲置计算机来利用其预测算法所需的计算能力。甚至还有一款名为 Foldit 的视频游戏，人类玩家可以根据自己的直觉折叠蛋白质（在某些情况下，非常成功）。人工智能和深度学习方法对于此类预测来说更有希望，而不是徒劳的强力计算。事实上，蛋白质结构预测非常适合人工智能，因为它涉及一个巨大的组合空间，可以搜索最佳解决方案，并且有大量可用的训练数据。借助人工智能工具，可以分析大型数据集，找出人类在许多生世中无法识别的模式。这些人工智能工具之所以有效，只是因为它们可以根据实验确定的蛋白质结构的公开数据（如蛋白质数据库）进行训练。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "For predicting the structure of proteins, there wasn’t much advancement for some time. To track progress, a biennial competition – CASP (Critical Assessment of protein Structure Prediction) – was introduced, with some success in more accurate predictions here and there. In 2018, AlphaFold first entered the competition, coming out on top, and fully dominating the competition in 2020 with high accuracy in their predictions, causing a stir in the world of structural biology. Since the source code of AlphaFold was made public, later competitions were done mainly with variants and improved versions of AlphaFold, although Google’s DeepMind no longer directly participated: in the summer of 2026, they disbanded their dedicated AlphaFold research team altogether.",
+      "zh": "在预测蛋白质结构方面，有一段时间没有太大进展。为了跟踪进展情况，两年一度的竞赛——CASP（蛋白质结构预测的批判性评估）——被引入，在更准确的预测方面取得了一些成功。 2018年，AlphaFold首次参赛，拔得头筹，并以高精度的预测全面称霸2020年的比赛，引起结构生物学界的轰动。由于AlphaFold的源代码被公开，后来的比赛主要是用AlphaFold的变体和改进版本进行，尽管谷歌的DeepMind不再直接参与：2026年夏天，他们干脆解散了专门的AlphaFold研究团队。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "AI greatly accelerated predictions and increased their accuracy, to a level where sometimes even experimental data wasn’t much better. The predictions do need to be empirically validated, however, as AI tools tend to hallucinate. Even if imperfect, AlphaFold predictions provide a starting point as good hypotheses about the predicted structures of proteins, and their results were celebrated in the press as a success, with some back and forth in science journals on whether it had now actually solved the protein folding problem.",
+      "zh": "人工智能极大地加速了预测并提高了预测的准确性，有时甚至达到了实验数据也好不了多少的程度。然而，这些预测确实需要经过实证验证，因为人工智能工具往往会产生幻觉。即使不完美，AlphaFold 预测也提供了一个关于蛋白质预测结构的良好假设的起点，他们的结果在媒体上被庆祝为成功，科学期刊上也有一些关于它现在是否真正解决了蛋白质折叠问题的争论。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "AlphaFold’s spectacular success in predicting the three-dimensional shape of proteins from their amino acid sequence has been the most promising example of solving scientific problems with AI. That much is true. The protein folding problem has often been treated like the ‘holy grail’ of structural biology – and AlphaFold’s remarkable success was fittingly awarded half a Nobel Prize. This celebration was certainly warranted, with the Nobel awarded not long after the corresponding 2021 research paper. This quick turnaround from initiating research to receipt of the award already indicates (i) the recognition of a contribution to a long-standing problem, ie the protein folding problem, and (ii) the anticipated scientific and technological impact of being able to predict formerly unknown protein structures.",
+      "zh": "AlphaFold 在根据氨基酸序列预测蛋白质的三维形状方面取得了巨大成功，这是利用人工智能解决科学问题的最有希望的例子。这是真的。蛋白质折叠问题常常被视为结构生物学的“圣杯”，而 AlphaFold 的非凡成功恰如其分地获得了一半的诺贝尔奖。这次庆祝活动当然是有必要的，诺贝尔奖是在相应的 2021 年研究论文发表后不久颁发的。从开始研究到获得奖项的快速转变已经表明（i）对长期存在的问题（即蛋白质折叠问题）的贡献的认可，以及（ii）能够预测以前未知的蛋白质结构的预期科学和技术影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The protein folding problem is not merely an academic puzzle, it is a central pillar of drug development, medical therapies and many other biological issues in all kinds of molecular contexts, from vaccine development and targeting rare diseases to understanding detailed molecular mechanisms. This could have a great impact on medicine and save many lives. A protein’s structure is taken to be essential and informative for its function, which allows us to understand what it can do and how it might act inside a cell. In other words: a protein’s structure is said to determine its function – a fundamental pillar of biology. Being able to predict protein structures from their amino acid sequence is a major step towards a better understanding of their functions. This knowledge can then be utilised for designing new proteins, and developing new drugs and therapies.",
+      "zh": "蛋白质折叠问题不仅仅是一个学术难题，它还是药物开发、医学治疗和各种分子背景下许多其他生物学问题的核心支柱，从疫苗开发和针对罕见疾病到了解详细的分子机制。这可能会对医学产生巨大影响并挽救许多生命。蛋白质的结构被认为对其功能至关重要且信息丰富，这使我们能够了解它的功能以及它在细胞内的作用。换句话说：据说蛋白质的结构决定了其功能——这是生物学的基本支柱。能够根据氨基酸序列预测蛋白质结构是更好地理解其功能的重要一步。然后可以利用这些知识来设计新的蛋白质、开发新的药物和疗法。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The success of AlphaFold’s contribution is more than worthy of recognition and praise. However, despite all the celebration and its undoubted impact, many sceptics in structural biology (including me) think that it did not solve the underlying protein folding problem. Still, some press releases, including those from Google and even from the Nobel Prize Committee itself, claimed that it had done so. That was hype. Despite its impressive predictive capability, namely predicting protein structures for nearly all known existing proteins, there still are some inherent limits in the way these AI prediction tools work: there are some blind spots regarding multimeric and transmembrane proteins, prosthetic groups, post-translational modifications, assistance from chaperones, as well as intrinsically unstructured proteins, the neglect of the dynamics of the folding process (depending on how long tRNAs take to incorporate another amino acid to a protein, even identical amino acid sequences can fold differently), etc. In short, the picture of a perfect 1:1 correspondence between a protein’s amino acid sequence and its three-dimensional shape is overly simplistic and, in many instances, violated. Anfinsen’s dogma does not hold.",
+      "zh": "AlphaFold 的贡献的成功值得认可和赞扬。然而，尽管有如此多的庆祝活动及其无可置疑的影响，结构生物学的许多怀疑论者（包括我）认为它并没有解决潜在的蛋白质折叠问题。尽管如此，一些新闻稿，包括谷歌甚至诺贝尔奖委员会本身的新闻稿，都声称它已经这样做了。那是炒作。尽管其预测能力令人印象深刻，即预测几乎所有已知的现有蛋白质的蛋白质结构，但这些人工智能预测工具的工作方式仍然存在一些固有的限制：在多聚体和跨膜蛋白质、修复基团、翻译后修饰、分子伴侣的帮助以及本质上非结构化的蛋白质方面存在一些盲点，忽视折叠过程的动力学（取决于tRNA将另一个氨基酸掺入蛋白质所需的时间，即使相同的氨基酸序列也可能以不同的方式折叠），简而言之，蛋白质的氨基酸序列与其三维形状之间完美的 1:1 对应关系过于简单化，并且在许多情况下是违反的。安芬森的教条并不成立。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Many open questions and problems of the protein folding problem remain unanswered",
+      "zh": "蛋白质折叠问题的许多悬而未决的问题和问题仍未得到解答",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Yet the oversimplified textbook picture would have many believe that this would be all there is to the protein folding problem. However, as with any deep scientific problem, things are not as simple. Certainly not as simple as the reductionist dream of genetic determinism, where we could just take the sequence of nucleotides in the DNA as a ‘blueprint’ for the proteins they code, of which we could predict their three-dimensional structures, and then somehow calculate, predict or model all the rest of the organism (or even just a simulated ‘virtual cell’). Biology is much more complicated than this.",
+      "zh": "然而，过于简化的教科书图片会让许多人相信这就是蛋白质折叠问题的全部内容。然而，与任何深奥的科学问题一样，事情并不那么简单。当然不像遗传决定论的还原论梦想那么简单，我们可以将DNA中的核苷酸序列作为它们编码的蛋白质的“蓝图”，我们可以预测它们的三维结构，然后以某种方式计算、预测或建模生物体的所有其余部分（甚至只是一个模拟的“虚拟细胞”）。生物学比这复杂得多。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Despite its limits, and the fact that calling AlphaFold a ‘solution’ to the protein folding problem is a premature declaration of victory, AI’s protein structure prediction capability has undeniably been a scientific breakthrough of unprecedented dimension. What I want to argue here, however, is that even in this ‘best case’ scenario of AI contributing immensely to scientific progress in structural biology, we are still far from actually ‘solving’ the underlying scientific problem. Many open questions and problems of the protein folding problem remain unanswered, and at least some of these cannot be addressed by AlphaFold (the biophysical forces, dynamics of the folding process, transmembrane and intrinsically unstructured proteins, etc). This is not surprising, as AlphaFold was not designed to do any of these things, it was not designed to properly solve the protein folding problem in all its details and complexity. It is difficult to imagine any AI being capable of such things. Leaving aside seemingly general AI agents, AI tools are usually designed and trained to do specific tasks, for some of which they can produce astonishing results. AlphaFold was specifically intended for the predictive part of the protein folding problem: when given an amino acid sequence as a prompt, create a predicted three-dimensional protein structure as an output. In this regard, AlphaFold has been an astounding success. Despite some mistakes and blind spots, which warrant experimental validation of some predictions, AlphaFold’s prediction results are remarkably accurate.",
+      "zh": "尽管存在局限性，而且将 AlphaFold 称为蛋白质折叠问题的“解决方案”还为时过早，但人工智能的蛋白质结构预测能力无疑是前所未有的科学突破。然而，我在这里想说的是，即使在人工智能为结构生物学的科学进步做出巨大贡献的“最佳情况”场景中，我们仍然距离真正“解决”潜在的科学问题还很远。蛋白质折叠问题的许多悬而未决的问题和问题仍未得到解答，至少其中一些无法通过 AlphaFold 解决（生物物理力、折叠过程的动力学、跨膜和本质上非结构化蛋白质等）。这并不奇怪，因为 AlphaFold 的设计目的不是做这些事情，它的设计目的不是正确解决蛋白质折叠问题的所有细节和复杂性。很难想象任何人工智能能够做到这样的事情。抛开看似通用的人工智能代理不谈，人工智能工具通常被设计和训练来完成特定的任务，其中一些任务可以产生惊人的结果。 AlphaFold 专门用于蛋白质折叠问题的预测部分：当给出氨基酸序列作为提示时，创建预测的三维蛋白质结构作为输出。在这方面，AlphaFold 取得了惊人的成功。尽管存在一些错误和盲点，需要对某些预测进行实验验证，但 AlphaFold 的预测结果非常准确。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Still, it isn’t a solution to the underlying scientific problem (or problems) – ie, how and why proteins fold the way they do – nor is it a good role model for how AI can help solve problems in biology or other areas of science. Further promises of achieving artificial general intelligence (AGI), which would then be able to solve all scientific and practical problems, sound more like science fiction (or pseudoscience) or just wishful thinking.",
+      "zh": "尽管如此，它并不能解决根本的科学问题（即蛋白质如何以及为何如此折叠），也不是人工智能如何帮助解决生物学或其他科学领域问题的良好榜样。实现通用人工智能（AGI）的进一步承诺，从而能够解决所有科学和实际问题，听起来更像是科幻小说（或伪科学）或只是一厢情愿的想法。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Taking the success of AI in biology for what it is, we can see that expecting definitive ‘solutions’ would be naive, an oversimplification of the scientific problems in question – and of how science operates and progresses in general. Without decades of experimental work and data, and reducing the protein folding problem to a prediction problem as a relatively straightforward input-output program, the success of AlphaFold and similar AI tools would not have been possible. Large data sets from other areas in biology and a similar problem structure aren’t readily available (though medical image analysis and pattern-finding in genomic data are promising candidates: eg, AlphaGenome and AlphaMissense). The protein folding problem has been an exceptionally well-fitting scenario for such an approach to work. However, it does not seem likely that this could be easily generalised to other problems and areas of biology or science. Most other scientific problems are even less suited to being solved by AI than the prediction of protein structures, a combinatorial search space for which large databases of experimental training data existed – and for which a 1:1 correspondence between amino acid sequence and three-dimensional shape of proteins is assumed, according to ‘Anfinsen’s dogma’ (we have already discussed some caveats for this not being the case above).",
+      "zh": "考虑到人工智能在生物学领域的成功，我们可以看到，期待明确的“解决方案”是天真的，这是对所讨论的科学问题以及科学如何运作和进步的过度简单化。如果没有数十年的实验工作和数据，并将蛋白质折叠问题简化为预测问题作为一个相对简单的输入输出程序，AlphaFold 和类似的人工智能工具就不可能取得成功。来自生物学其他领域的大型数据集和类似的问题结构并不容易获得（尽管医学图像分析和基因组数据中的模式查找是有希望的候选者：例如，AlphaGenome 和 AlphaMissense）。蛋白质折叠问题非常适合这种方法的发挥作用。然而，这似乎不太可能轻易推广到生物学或科学的其他问题和领域。大多数其他科学问题甚至比蛋白质结构的预测更不适合通过人工智能来解决，蛋白质结构的预测是一个组合搜索空间，存在大型实验训练数据数据库，并且根据“安芬森教条”，假设氨基酸序列和蛋白质三维形状之间存在 1:1 对应关系（我们已经讨论了一些注意事项，但上述情况并非如此）。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "What kinds of problems can be tackled with AI? For cases like AlphaGo and AlphaFold, AI works well: ie, what moves in the boardgame or positioning of components in a three-dimensional protein model are optimal. Going through all combinatorial possibilities would take astronomical periods of time, whereas AI predictions can be produced in seconds (after extensive training periods on observed games or protein structures). Current AI chatbots and coding agents are good at producing text and computer code (with major caveats for ‘hallucinations’ and ‘vibe coding’ issues). However, this is not what most scientific problems look like. Beyond biology, similar approaches might work successfully in astronomy, meteorology, or certain kinds of mathematical proofs and physics simulations – some of this is already happening – but not as a general strategy for solving scientific problems or exploring the unexplored. Beyond solving existing problems, discovering new problems and putting findings into perspective are a crucial part of science. It is unlikely that these aspects of the scientific process could ever be outsourced to AI. Advanced and more capable AI tools can certainly be of use, if applied responsibly. Routine and exploratory experiments, data analysis (and, alas, also writing and reviewing) can be automated to some extent, but interpreting and understanding scientific results remain human endeavours – as is deciding what is worth investigating, and to what end, in the first place.",
+      "zh": "人工智能可以解决哪些类型的问题？对于 AlphaGo 和 AlphaFold 等情况，人工智能效果很好：即棋盘游戏中的移动或三维蛋白质模型中组件的定位是最佳的。遍历所有组合可能性将需要天文数字般的时间，而人工智能预测可以在几秒钟内产生（在对观察到的游戏或蛋白质结构进行大量训练之后）。当前的人工智能聊天机器人和编码代理擅长生成文本和计算机代码（主要注意“幻觉”和“氛围编码”问题）。然而，大多数科学问题并不是这样的。除了生物学之外，类似的方法可能在天文学、气象学或某些类型的数学证明和物理模拟中成功发挥作用（其中一些已经发生），但不能作为解决科学问题或探索未探索事物的通用策略。除了解决现有问题之外，发现新问题并正确看待发现也是科学的重要组成部分。科学过程的这些方面不太可能外包给人工智能。如果负责任地应用，先进且功能更强大的人工智能工具肯定会有用。常规和探索性实验、数据分析（以及写作和审阅）可以在某种程度上实现自动化，但解释和理解科学结果仍然是人类的努力——首先决定什么值得研究以及目的是什么。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Already, other areas of structural biology that do fit this scheme are severely limited: attempts to predict protein functions or RNA structures are still in their infancy. In a way, protein folding has been the ‘low-hanging fruit’, but it has been sold as the way forward for science. Structural biology, despite being heavily impacted by AI tools, will not, however, be replaced by AI solving scientific problems in the foreseeable future. Certain scientific projects dedicated to uncovering the 3D structure of a specific protein have become obsolete with AlphaFold. Yet, with all the predictions, they still need to be empirically verified, predicted drug-targets tested, etc. Here, AI has sped up the process and allowed for certain follow-up projects to happen much faster – or even at all, through its successful prediction capabilities. But the underlying protein folding problem remains unsolved.",
+      "zh": "结构生物学的其他领域确实符合这一方案，但已经受到严重限制：预测蛋白质功能或 RNA 结构的尝试仍处于起步阶段。在某种程度上，蛋白质折叠一直是“唾手可得的成果”，但它已被视为科学的前进方向。然而，结构生物学尽管受到人工智能工具的严重影响，但在可预见的未来不会被解决科学问题的人工智能所取代。某些致力于揭示特定蛋白质 3D 结构的科学项目已经因 AlphaFold 而过时。然而，尽管有了所有的预测，它们仍然需要进行实证验证，预测的药物靶点进行测试等。在这里，人工智能加快了这一过程，并通过其成功的预测能力，使某些后续项目能够更快地发生，甚至根本没有发生。但潜在的蛋白质折叠问题仍未解决。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Taken together, this leaves us with a much less enthusiastic perspective on the impact of AI on science than the attention-grabbing headlines promise, and we should be wary of techno-optimism here. AI’s contribution to the protein folding problem certainly shouldn’t count as evidence that AI could solve all or even most scientific problems by itself. For human prompts, data analysis and as a powerful prediction tool, AI can surely take its place in the toolkit of biology – if the scientific problem at hand is suited to such an approach. The case of the protein folding problem, though, shows how delicate, rare and still inherently limited successful applications of such AI approaches in biology can be. Meanwhile, science funding is being cut, while AI data centres are richly funded. Neither naive optimism nor dystopian scenarios paint an accurate picture here. Beyond all the hype, AI remains a scientific tool – no more but also no less. That is why I think the success story of predicting protein structures with AI tools should be viewed both as a major breakthrough and as a cautionary tale.",
+      "zh": "总而言之，这让我们对人工智能对科学的影响的热情远低于那些引人注目的头条新闻所承诺的热情，我们应该对技术乐观主义保持警惕。人工智能对蛋白质折叠问题的贡献当然不应被视为人工智能可以自行解决所有甚至大多数科学问题的证据。对于人类提示、数据分析和作为强大的预测工具，人工智能肯定可以在生物学工具包中占据一席之地——如果手头的科学问题适合这种方法。然而，蛋白质折叠问题的案例表明，此类人工智能方法在生物学中的成功应用是多么微妙、罕见，而且本质上仍然有限。与此同时，科学经费正在被削减，而人工智能数据中心却拥有充足的资金。天真的乐观主义和反乌托邦情景都没有描绘出准确的画面。除了所有的炒作之外，人工智能仍然是一种科学工具——不多但也不少。这就是为什么我认为利用人工智能工具预测蛋白质结构的成功故事既应被视为重大突破，又应被视为警示故事。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "come into play",
+      "surface": "come into play",
+      "context_en": "In such cases, alternative techniques like nuclear magnetic resonance and cryo-electron microscopy come into play.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "开始起作用",
+      "note": "外刊高频地道搭配",
+      "para_index": 10,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "far from",
+      "surface": "far from",
+      "context_en": "What I want to argue here, however, is that even in this ‘best case’ scenario of AI contributing immensely to scientific progress in structural biology, we are still far from actually ‘solving’ the underlying scientific problem.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "远非；完全不",
+      "note": "外刊高频地道搭配",
+      "para_index": 19,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "in fact",
+      "surface": "In fact",
+      "context_en": "In fact, protein structure prediction is exceptionally well suited to AI since it involves a gigantic combinatorial space that can be searched for an optimal solution, with large amounts of training data available.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "事实上",
+      "note": "外刊高频地道搭配",
+      "para_index": 11,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "artificial",
+      "surface": "artificial",
+      "context_en": "Big claims about artificial intelligence are dominating the headlines.",
+      "phonetic": "/ɑː(ɹ)təˈfɪʃəl/",
+      "pos": "adj.",
+      "meaning_zh": "人造;的技巧。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "intelligence",
+      "surface": "intelligence",
+      "context_en": "Big claims about artificial intelligence are dominating the headlines.",
+      "phonetic": "/ɪnˈtɛl.ɪ.d͡ʒəns/",
+      "pos": "n.",
+      "meaning_zh": "思维能力，特别是理解原理、真理、事实或意义、获取知识并将其应用于实践的能力；理解和学习的能力。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "dominating",
+      "surface": "dominating",
+      "context_en": "Big claims about artificial intelligence are dominating the headlines.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "通过上级权威或权力来治理、统治或控制",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "alternatively",
+      "surface": "alternatively",
+      "context_en": "Depending on where you look, AI is allegedly going to take away our jobs and kill us all or, alternatively, cure cancer, make us rich and solve all our problems – including big, long-standing problems in science.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "以另一种方式",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "long-standing",
+      "surface": "long-standing",
+      "context_en": "Depending on where you look, AI is allegedly going to take away our jobs and kill us all or, alternatively, cure cancer, make us rich and solve all our problems – including big, long-standing problems in science.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "已经存在很长时间了。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "reasonably",
+      "surface": "reasonably",
+      "context_en": "Among all the hype, marketing and dystopia, can we reasonably expect AI to provide solutions to scientific problems?",
+      "phonetic": "/ˈɹiː.zən.ə.bli/",
+      "pos": "adv.",
+      "meaning_zh": "依理说。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "millennium",
+      "surface": "Millennium",
+      "context_en": "Recently, OpenAI announced that it had solved one of the Millennium Prize Problems, the Navier-Stokes problem, and hundreds of other problems in mathematics …",
+      "phonetic": "/mɪˈlɛnɪəm/",
+      "pos": "noun",
+      "meaning_zh": "由一千年组成的一段时间。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "navier-stokes",
+      "surface": "Navier-Stokes",
+      "context_en": "Recently, OpenAI announced that it had solved one of the Millennium Prize Problems, the Navier-Stokes problem, and hundreds of other problems in mathematics …",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "纳维－斯托克斯",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "mathematics",
+      "surface": "mathematics",
+      "context_en": "Recently, OpenAI announced that it had solved one of the Millennium Prize Problems, the Navier-Stokes problem, and hundreds of other problems in mathematics …",
+      "phonetic": "/mæθ(ə)ˈmætɪks/",
+      "pos": "noun",
+      "meaning_zh": "用于研究数字、形状、结构、变化以及这些概念之间的关系的抽象表征系统。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "Depending on where you look, AI is allegedly going to take away our jobs and kill us all or, alternatively, cure cancer, make us rich and solve all our problems – including big, long-standing problems in science.",
+      "structure": "并列/分句结构 · 共 37 词",
+      "zh": "根据你的看法，人工智能据称将夺走我们的工作并杀死我们所有人，或者治愈癌症，让我们变得富有并解决我们所有的问题 - 包括科学领域长期存在的重大问题。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "Recently, OpenAI announced that it had solved one of the Millennium Prize Problems, the Navier-Stokes problem, and hundreds of other problems in mathematics, and Anthropic claimed to have discovered a new CRISPR-like enzyme system and homologues of the barrel-shaped protein ensembles called ‘vaults’ in prokaryotes.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 45 词",
+      "zh": "最近，OpenAI 宣布它已经解决了千禧年奖问题之一、纳维-斯托克斯问题以及数百个其他数学问题，Anthropic 声称发现了一种新的类似 CRISPR 的酶系统以及原核生物中被称为“穹顶”的桶状蛋白质集合体的同源物。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "At the time of writing, even more recent news broke that Anthropic’s AI model Claude had helped solve the Riemann hypothesis, yet another Millennium Prize Problem in mathematics.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 28 词",
+      "zh": "在撰写本文时，最近有消息称 Anthropic 的人工智能模型 Claude 帮助解决了黎曼猜想，这是数学界的又一个千年奖难题。"
+    },
+    {
+      "id": "s4",
+      "para_index": 2,
+      "en": "However, while these developments are still ongoing and debated, including whether or not the AI models had access to confidential research data, and who gets to claim credit and priority, it is worth taking a step back to look at arguably the biggest scientific achievement reached with AI so far.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while, who, however) · 共 50 词",
+      "zh": "然而，尽管这些进展仍在进行中并存在争议，包括人工智能模型是否能够访问机密研究数据，以及谁可以获得荣誉和优先权，但值得退后一步来看看迄今为止人工智能所取得的最大科学成就。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

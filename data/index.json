@@ -1,7 +1,82 @@
 {
-  "generated_at": "2026-12-15T01:54:00+00:00",
-  "count": 48,
+  "generated_at": "2026-12-16T01:52:19+00:00",
+  "count": 53,
   "articles": [
+    {
+      "id": "2026-12-15-aeon-structural-limits",
+      "url_hash": "7901415b1572bb68bdf87d5a37b1736b02d3f0da719e5697b8f3222e44528ab5",
+      "canonical_url": "https://aeon.co/essays/ai-is-a-good-scientific-tool-no-more-but-also-no-less",
+      "title": "Structural limits",
+      "editorial_note": "",
+      "source": "Aeon",
+      "source_id": "aeon",
+      "published_at": "2026-12-15",
+      "updated_at": "2026-12-16T01:52:18+00:00",
+      "score": 9.04,
+      "difficulty": "B1",
+      "word_count": 3155,
+      "read_time_min": 16,
+      "tags": [
+        "AI",
+        "AI & Tech"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "essay",
+      "cover_image": "https://images.aeonmedia.co/images/9cc3d019-dc01-4329-9bc8-1da0389ad176/essay-f0304434-protein_illustration.jpg?width=1200&quality=75&format=jpeg",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-15-hacker-news-top-principles-of-loop-engineering",
+      "url_hash": "f06994123d4382f1317974d80410d199b5fb5ac3ca7825bb8e04a20246abb7d0",
+      "canonical_url": "https://jonathannen.com/principles-of-loop-engineering",
+      "title": "Principles of Loop Engineering",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-15",
+      "updated_at": "2026-12-16T01:52:18+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 2421,
+      "read_time_min": 13,
+      "tags": [
+        "AI",
+        "Software",
+        "Engineering"
+      ],
+      "primary_category": "engineering",
+      "content_type": "deep-dive",
+      "cover_image": "https://jonathannen.com/images/2026-12-14-principles-of-loop-engineering-thumb.jpg",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-15-the-verge-of-course-the-avengers-sat-down-with-kai-cenat",
+      "url_hash": "dacc1385a1e660ab84e937f8612e40c0fb6eba83ff9b1965f8fcad49b2b8aeeb",
+      "canonical_url": "https://www.theverge.com/entertainment/1056025/avenders-doomsday-kai-cenat-content-creators-streamers",
+      "title": "Of course the Avengers sat down with Kai Cenat",
+      "editorial_note": "",
+      "source": "The Verge",
+      "source_id": "the-verge",
+      "published_at": "2026-12-15",
+      "updated_at": "2026-12-16T01:52:18+00:00",
+      "score": 8.6,
+      "difficulty": "B1",
+      "word_count": 1190,
+      "read_time_min": 6,
+      "tags": [
+        "Creators",
+        "Entertainment",
+        "Film",
+        "Marvel"
+      ],
+      "primary_category": "culture-ideas",
+      "content_type": "interview",
+      "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Screenshot-2026-12-14-at-3.57.31-PM.png?quality=90&strip=all&crop=36.183750915527%2C23.875885681781%2C63.816249084473%2C66.942182456757&w=1200",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
     {
       "id": "2026-12-14-quanta-magazine-a-protein-folding-expert-would-like-a-word-with-mathematicia",
       "url_hash": "0d86b402e6669d60ab0c5bc8788412c453cf90364688eaa31fce9511ef5f6014",
@@ -918,6 +993,30 @@
       "parser_mode": "rule"
     },
     {
+      "id": "2026-12-07-the-verge-the-verges-favorite-holiday-gifts-that-cost-50-or-less",
+      "url_hash": "f777f25da2e5b805235bb66284368bc593a02af6bdc11ebdf9329a71ed52dc6b",
+      "canonical_url": "https://www.theverge.com/gadgets/1023471/best-gifts-under-50-2026",
+      "title": "The Verge’s favorite holiday gifts that cost $50 or less",
+      "editorial_note": "",
+      "source": "The Verge",
+      "source_id": "the-verge",
+      "published_at": "2026-12-07",
+      "updated_at": "2026-12-16T01:52:19+00:00",
+      "score": 8.6,
+      "difficulty": "B1",
+      "word_count": 2254,
+      "read_time_min": 12,
+      "tags": [
+        "General",
+        "Long Read"
+      ],
+      "primary_category": "general",
+      "content_type": "deep-dive",
+      "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268757_2026_gift_guides_UNDER_25_CVirginia_UNDER-50.jpg?quality=90&strip=all&crop=0%2C10.728364100735%2C100%2C78.54327179853&w=1200",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
       "id": "2026-12-06-the-conversation-israel-looks-set-for-a-new-prime-minister-but-the-big-electi",
       "url_hash": "4cbf65e4fb1a14ab00dd0bab6216115c0a36b5b07cb89d6ccb5a456664cd5242",
       "canonical_url": "https://theconversation.com/israel-looks-set-for-a-new-prime-minister-but-the-big-election-story-is-still-the-sidelining-of-arabs-298099",
@@ -1168,6 +1267,30 @@
       "cover_image": "",
       "vocab_count": 15,
       "parser_mode": "llm"
+    },
+    {
+      "id": "2026-11-21-the-conversation-why-fossil-fuel-producing-countries-are-stalling-this-crucia",
+      "url_hash": "35ebda222866f8581e9f89bf0817e4f0d70b599cf877e99c495e42d9df9b3afe",
+      "canonical_url": "https://theconversation.com/why-fossil-fuel-producing-countries-are-stalling-this-crucial-climate-report-296997",
+      "title": "Why fossil fuel-producing countries are stalling this crucial climate report",
+      "editorial_note": "",
+      "source": "The Conversation",
+      "source_id": "the-conversation",
+      "published_at": "2026-11-21",
+      "updated_at": "2026-12-16T01:52:19+00:00",
+      "score": 8.6,
+      "difficulty": "B1",
+      "word_count": 945,
+      "read_time_min": 5,
+      "tags": [
+        "Climate",
+        "Climate & Energy"
+      ],
+      "primary_category": "environment",
+      "content_type": "news-brief",
+      "cover_image": "https://images.theconversation.com/files/773235/original/file-20261120-62-xod0tm.jpg?ixlib=rb-4.1.1&rect=0%2C637%2C3816%2C1908&q=45&auto=format&w=1356&h=668&fit=crop",
+      "vocab_count": 12,
+      "parser_mode": "rule"
     }
   ]
 }
