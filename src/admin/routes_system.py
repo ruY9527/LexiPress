@@ -154,6 +154,122 @@ async def test_source(source_id: str, dry_run: bool = Query(default=True)) -> di
     return _api.ok(report.model_dump(), report.message)
 
 
+@router.get("/sources/health")
+async def sources_health_report(days: int = Query(default=7, ge=1, le=90)) -> dict[str, Any]:
+    """v3.4 · 汇总外刊源近 N 天抓取健康度与付费墙率。"""
+
+    storage = _api.get_storage()
+    storage.sync_sources(load_feeds())
+    items = storage.get_sources_health_report(days=days)
+    failing_count = sum(1 for item in items if item["health_grade"] == "failing")
+    degraded_count = sum(1 for item in items if item["health_grade"] == "degraded")
+    return _api.ok(
+        {
+            "days": days,
+            "sources": items,
+            "summary": {
+                "total": len(items),
+                "healthy": len(items) - failing_count - degraded_count,
+                "degraded": degraded_count,
+                "failing": failing_count,
+            },
+        }
+    )
+
+
+@router.post("/sources/disable-failing")
+async def disable_failing_sources(payload: dict[str, Any] = Body(default={})) -> dict[str, Any]:
+    """v3.4 · 一键禁用连续失败达到阈值的外刊源并同步写回 feeds.yaml。"""
+
+    min_failures = max(1, int(payload.get("min_failures") or 3))
+    storage = _api.get_storage()
+    sources = load_feeds()
+    storage.sync_sources(sources)
+    disabled_ids = storage.disable_failing_sources(min_failures=min_failures)
+    if disabled_ids:
+        disabled_set = set(disabled_ids)
+        updated_feeds = [
+            s.model_copy(update={"enabled": False}) if s.id in disabled_set else s
+            for s in sources
+        ]
+        save_feeds(updated_feeds)
+        log("WARN", f"一键禁用异常信源（>= {min_failures} 次失败）：{', '.join(disabled_ids)}", scope="admin")
+    return _api.ok(
+        {"disabled_ids": disabled_ids, "count": len(disabled_ids)},
+        f"已禁用 {len(disabled_ids)} 个连续失败信源" if disabled_ids else "当前没有达到阈值的异常信源",
+    )
+
+
+@router.get("/sources/export-opml")
+async def export_sources_opml() -> Any:
+    """v3.4 · 导出当前 RSS 外刊源为标准 OPML 2.0 XML。"""
+
+    from fastapi.responses import Response
+    from ..opml import export_opml
+
+    xml_text = export_opml(load_feeds())
+    return Response(
+        content=xml_text,
+        media_type="application/xml; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="lexipress-feeds.opml"'},
+    )
+
+
+@router.post("/sources/import-opml")
+async def import_sources_opml(request: Request) -> dict[str, Any]:
+    """v3.4 · 导入标准 OPML 2.0 订阅源（支持文件上传或 JSON `{xml}`）。"""
+
+    from ..opml import parse_opml
+
+    content_type = (request.headers.get("content-type") or "").lower()
+    xml_text = ""
+    if "multipart/form-data" in content_type:
+        form = await request.form()
+        upload = form.get("file")
+        if upload is not None and hasattr(upload, "read"):
+            raw_bytes = await upload.read()
+            xml_text = raw_bytes.decode("utf-8-sig", errors="replace")
+        else:
+            xml_text = str(form.get("xml") or "")
+    else:
+        try:
+            body = await request.json()
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(status_code=422, detail=f"请求体不是合法 JSON：{exc}") from exc
+        if not isinstance(body, dict):
+            raise HTTPException(status_code=422, detail="请求体必须是 JSON 对象")
+        xml_text = str(body.get("xml") or "")
+
+    existing = load_feeds()
+    try:
+        result = parse_opml(
+            xml_text,
+            existing_ids=[s.id for s in existing],
+            existing_urls=[s.url for s in existing],
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    new_sources = list(result["sources"])  # type: ignore[arg-type]
+    if new_sources:
+        merged = existing + new_sources
+        save_feeds(merged)
+        storage = _api.get_storage()
+        for src in new_sources:
+            storage.upsert_source(src)
+        log("INFO", f"OPML 导入新增 {len(new_sources)} 个外刊源", scope="admin")
+
+    return _api.ok(
+        {
+            "added": len(new_sources),
+            "skipped_existing": int(result["skipped_existing"]),  # type: ignore[arg-type]
+            "invalid": int(result["invalid"]),  # type: ignore[arg-type]
+            "sources": [s.model_dump() for s in new_sources],
+        },
+        f"OPML 导入完成：新增 {len(new_sources)} 个，跳过重复 {result['skipped_existing']} 个",
+    )
+
+
 # ---------------------------------------------------------------------------
 # 采集任务
 # ---------------------------------------------------------------------------

@@ -189,6 +189,9 @@ class Storage:
                 conn.execute("ALTER TABLE articles ADD COLUMN primary_category TEXT DEFAULT ''")
             if "content_type" not in columns:
                 conn.execute("ALTER TABLE articles ADD COLUMN content_type TEXT DEFAULT ''")
+            # v3.4 · 本地私有导入标记（默认 0，不参与 autopublish 自动公开上线）
+            if "private_only" not in columns:
+                conn.execute("ALTER TABLE articles ADD COLUMN private_only INTEGER NOT NULL DEFAULT 0")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_articles_category ON articles(primary_category)")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_articles_content_type ON articles(content_type)")
 
@@ -297,6 +300,94 @@ class Storage:
                 )
             )
         return out
+
+    def get_sources_health_report(self, days: int = 7) -> list[dict[str, Any]]:
+        """v3.4 · 汇总每个外刊源近 N 天的抓取健康度与付费墙率。"""
+
+        window_days = max(1, min(90, int(days or 7)))
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=window_days)).replace(microsecond=0).isoformat()
+        with self.connect() as conn:
+            sources = conn.execute(
+                "SELECT * FROM sources ORDER BY weight DESC, name ASC"
+            ).fetchall()
+            stats_rows = conn.execute(
+                """
+                SELECT source_id,
+                       COUNT(*) AS total_recent,
+                       SUM(CASE WHEN status IN ('fetched', 'shortlisted', 'parsed', 'published') THEN 1 ELSE 0 END) AS fetched_count,
+                       SUM(CASE WHEN status = 'paywalled' THEN 1 ELSE 0 END) AS paywalled_count,
+                       SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failed_count,
+                       SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) AS published_count,
+                       AVG(CASE WHEN word_count > 0 THEN word_count END) AS avg_word_count
+                  FROM articles
+                 WHERE COALESCE(NULLIF(fetched_at, ''), created_at, '') >= ?
+                 GROUP BY source_id
+                """,
+                (cutoff,),
+            ).fetchall()
+
+        stats_map = {str(r["source_id"] or ""): dict(r) for r in stats_rows}
+        report: list[dict[str, Any]] = []
+        for row in sources:
+            sid = str(row["id"] or "")
+            st = stats_map.get(sid) or {}
+            total_recent = int(st.get("total_recent") or 0)
+            fetched_count = int(st.get("fetched_count") or 0)
+            paywalled_count = int(st.get("paywalled_count") or 0)
+            failed_count = int(st.get("failed_count") or 0)
+            published_count = int(st.get("published_count") or 0)
+            avg_words = round(float(st.get("avg_word_count") or 0.0), 1)
+            paywall_rate = round(paywalled_count / total_recent, 3) if total_recent > 0 else 0.0
+            failures = int(row["consecutive_failures"] or 0)
+            last_status = str(row["last_status"] or "unknown")
+            if failures >= 3 or last_status == "error":
+                grade = "failing"
+            elif failures > 0 or paywall_rate >= 0.4:
+                grade = "degraded"
+            else:
+                grade = "healthy"
+            report.append(
+                {
+                    "id": sid,
+                    "name": str(row["name"] or sid),
+                    "type": str(row["type"] or "rss"),
+                    "url": str(row["url"] or ""),
+                    "category": str(row["category"] or "General"),
+                    "enabled": bool(row["enabled"]),
+                    "last_fetch_at": row["last_fetch_at"],
+                    "last_status": last_status,
+                    "consecutive_failures": failures,
+                    "avg_latency_ms": round(float(row["avg_latency_ms"] or 0.0), 1),
+                    "window_days": window_days,
+                    "total_recent": total_recent,
+                    "fetched_count": fetched_count,
+                    "paywalled_count": paywalled_count,
+                    "failed_count": failed_count,
+                    "published_count": published_count,
+                    "avg_word_count": avg_words,
+                    "paywall_rate": paywall_rate,
+                    "health_grade": grade,
+                }
+            )
+        return report
+
+    def disable_failing_sources(self, min_failures: int = 3) -> list[str]:
+        """v3.4 · 将连续失败次数 >= min_failures 的启用信源设为禁用，返回被禁用的 source_id 列表。"""
+
+        threshold = max(1, int(min_failures or 3))
+        with self.connect() as conn:
+            rows = conn.execute(
+                "SELECT id FROM sources WHERE enabled = 1 AND consecutive_failures >= ?",
+                (threshold,),
+            ).fetchall()
+            ids = [str(r["id"]) for r in rows]
+            if ids:
+                placeholders = ",".join("?" for _ in ids)
+                conn.execute(
+                    f"UPDATE sources SET enabled = 0, updated_at = ? WHERE id IN ({placeholders})",
+                    (iso_now(), *ids),
+                )
+        return ids
 
     # ------------------------------------------------------------------
     # 采集任务（crawl_runs）
@@ -474,7 +565,10 @@ class Storage:
                     ),
                 )
         with self.connect() as conn:
-            conn.execute("UPDATE articles SET editorial_note = ? WHERE id = ?", (article.editorial_note, article_id))
+            conn.execute(
+                "UPDATE articles SET editorial_note = ?, private_only = ? WHERE id = ?",
+                (article.editorial_note, 1 if getattr(article, "private_only", False) else 0, article_id),
+            )
         article.id = article_id
         return article_id
 
@@ -487,6 +581,7 @@ class Storage:
         data["paragraph_count"] = len(paragraphs)
         data["preview"] = (paragraphs[0][:220] if paragraphs else "")
         data["status_label"] = _STATUS_LABELS.get(data.get("status", ""), data.get("status", ""))
+        data["private_only"] = bool(data.get("private_only", 0))
         return data
 
     def get_article(self, article_id: str) -> dict[str, Any] | None:
@@ -906,6 +1001,94 @@ class Storage:
             except Exception:  # noqa: BLE001 - 单个坏缓存不应阻断构建
                 continue
         return out
+
+    def get_sources_health_report(self, days: int = 7) -> list[dict[str, Any]]:
+        """v3.4 · 汇总每个外刊源近 N 天的抓取健康度与付费墙率。"""
+
+        window_days = max(1, min(90, int(days or 7)))
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=window_days)).replace(microsecond=0).isoformat()
+        with self.connect() as conn:
+            sources = conn.execute(
+                "SELECT * FROM sources ORDER BY weight DESC, name ASC"
+            ).fetchall()
+            stats_rows = conn.execute(
+                """
+                SELECT source_id,
+                       COUNT(*) AS total_recent,
+                       SUM(CASE WHEN status IN ('fetched', 'shortlisted', 'parsed', 'published') THEN 1 ELSE 0 END) AS fetched_count,
+                       SUM(CASE WHEN status = 'paywalled' THEN 1 ELSE 0 END) AS paywalled_count,
+                       SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) AS failed_count,
+                       SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) AS published_count,
+                       AVG(CASE WHEN word_count > 0 THEN word_count END) AS avg_word_count
+                  FROM articles
+                 WHERE COALESCE(NULLIF(fetched_at, ''), created_at, '') >= ?
+                 GROUP BY source_id
+                """,
+                (cutoff,),
+            ).fetchall()
+
+        stats_map = {str(r["source_id"] or ""): dict(r) for r in stats_rows}
+        report: list[dict[str, Any]] = []
+        for row in sources:
+            sid = str(row["id"] or "")
+            st = stats_map.get(sid) or {}
+            total_recent = int(st.get("total_recent") or 0)
+            fetched_count = int(st.get("fetched_count") or 0)
+            paywalled_count = int(st.get("paywalled_count") or 0)
+            failed_count = int(st.get("failed_count") or 0)
+            published_count = int(st.get("published_count") or 0)
+            avg_words = round(float(st.get("avg_word_count") or 0.0), 1)
+            paywall_rate = round(paywalled_count / total_recent, 3) if total_recent > 0 else 0.0
+            failures = int(row["consecutive_failures"] or 0)
+            last_status = str(row["last_status"] or "unknown")
+            if failures >= 3 or last_status == "error":
+                grade = "failing"
+            elif failures > 0 or paywall_rate >= 0.4:
+                grade = "degraded"
+            else:
+                grade = "healthy"
+            report.append(
+                {
+                    "id": sid,
+                    "name": str(row["name"] or sid),
+                    "type": str(row["type"] or "rss"),
+                    "url": str(row["url"] or ""),
+                    "category": str(row["category"] or "General"),
+                    "enabled": bool(row["enabled"]),
+                    "last_fetch_at": row["last_fetch_at"],
+                    "last_status": last_status,
+                    "consecutive_failures": failures,
+                    "avg_latency_ms": round(float(row["avg_latency_ms"] or 0.0), 1),
+                    "window_days": window_days,
+                    "total_recent": total_recent,
+                    "fetched_count": fetched_count,
+                    "paywalled_count": paywalled_count,
+                    "failed_count": failed_count,
+                    "published_count": published_count,
+                    "avg_word_count": avg_words,
+                    "paywall_rate": paywall_rate,
+                    "health_grade": grade,
+                }
+            )
+        return report
+
+    def disable_failing_sources(self, min_failures: int = 3) -> list[str]:
+        """v3.4 · 将连续失败次数 >= min_failures 的启用信源设为禁用，返回被禁用的 source_id 列表。"""
+
+        threshold = max(1, int(min_failures or 3))
+        with self.connect() as conn:
+            rows = conn.execute(
+                "SELECT id FROM sources WHERE enabled = 1 AND consecutive_failures >= ?",
+                (threshold,),
+            ).fetchall()
+            ids = [str(r["id"]) for r in rows]
+            if ids:
+                placeholders = ",".join("?" for _ in ids)
+                conn.execute(
+                    f"UPDATE sources SET enabled = 0, updated_at = ? WHERE id IN ({placeholders})",
+                    (iso_now(), *ids),
+                )
+        return ids
 
     def delete_parsed(self, article_id: str) -> None:
         path = self.parsed_path_for(article_id)

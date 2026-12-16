@@ -512,6 +512,14 @@
       if (item.savedAt) lines.push('- **收藏于**：' + String(item.savedAt).slice(0, 10));
       lines.push('');
     });
+    if (LP.highlights && typeof LP.highlights.loadAll === 'function' && typeof LP.highlights.renderHighlightsMarkdown === 'function') {
+      var hlMd = LP.highlights.renderHighlightsMarkdown(LP.highlights.loadAll());
+      if (hlMd) {
+        lines.push('---');
+        lines.push('');
+        lines.push(hlMd);
+      }
+    }
     var content = lines.join('\n');
     if (download('lexipress-vocab-' + todayStr() + '.md', content, 'text/markdown')) {
       toast('已导出 Markdown · ' + book.length + ' 词');

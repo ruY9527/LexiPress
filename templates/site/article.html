@@ -117,6 +117,7 @@
         <button class="aside-tab is-active" type="button" role="tab" data-tab="overview">导读</button>
         <button class="aside-tab" type="button" role="tab" data-tab="vocab">词表{% if article.vocab_count %} <span class="mono">({{ article.vocab_count }})</span>{% endif %}</button>
         <button class="aside-tab" type="button" role="tab" data-tab="sentences">长难句{% if article.sentences %} <span class="mono">({{ article.sentences|length }})</span>{% endif %}</button>
+        <button class="aside-tab" type="button" role="tab" data-tab="highlights">批注 <span class="mono" data-role="highlights-count"></span></button>
         <button class="aside-tab" type="button" role="tab" data-tab="tutor">问答</button>
       </div>
 
@@ -219,6 +220,10 @@
         <p class="empty-hint">本文暂未拆解长难句。</p>
         {% endif %}
       </section>
+      {# ---- v3.4 高亮与批注 ---- #}
+      <section class="aside-panel" data-panel="highlights" data-role="highlights-panel">
+        <p class="empty-hint">在正文划选任意英文句子，点击颜色圆点即可添加荧光高亮与批注。</p>
+      </section>
       {# ---- EvidenceTutor ---- #}
       <section class="aside-panel" data-panel="tutor" data-role="tutor-panel">
         <div data-role="tutor-capability" role="status">正在检测问答能力…</div>
@@ -318,6 +323,14 @@
     </div>
     <button class="podcast-btn podcast-btn--speed" type="button" data-podcast="speed" aria-label="播放速度" data-role="podcast-speed">1.0x</button>
     <label class="podcast-bar__follow" title="自动跟随朗读段落"><input type="checkbox" data-role="podcast-follow" checked> 跟随</label>
+    <button class="podcast-btn" type="button" data-action="shadow-loop" aria-pressed="false" title="单段 A-B 循环跟读">🔁 单段循环</button>
+    <select class="podcast-btn" data-role="shadow-pause" aria-label="跟读停顿" title="单段循环结尾停顿留给跟读">
+      <option value="0">无停顿</option>
+      <option value="1.5">停 1.5s</option>
+      <option value="3">停 3s</option>
+    </select>
+    <button class="podcast-btn" type="button" data-action="blind-toggle" aria-pressed="false" title="盲听遮罩模式（快捷键 B）">👁 盲听</button>
+    <button class="podcast-btn" type="button" data-action="open-dictation" title="句级听写自测">✍ 听写</button>
     <button class="podcast-btn" type="button" data-action="offline-cache" data-role="offline-cache" title="把本文存入离线缓存">📥 离线缓存本文</button>
     {% if article.audio_srt_src %}
     <a class="podcast-btn" href="{{ article.audio_srt_src }}" download title="下载双语 SRT 字幕（可导入剪映）">📝 字幕 .srt</a>
@@ -334,8 +347,26 @@
 {% endif %}
 
 
+<div class="dictation-panel" data-role="dictation-panel" hidden>
+  <div class="dictation-panel__head">
+    <strong>✍ 精听听写自测</strong>
+    <span class="mono" data-role="dictation-meta">第 1 段</span>
+    <div style="margin-left:auto;display:flex;gap:6px;">
+      <button class="mini-button" type="button" data-action="dictation-prev">← 上一段</button>
+      <button class="mini-button" type="button" data-action="dictation-play">▶ 播本段</button>
+      <button class="mini-button" type="button" data-action="dictation-next">下一段 →</button>
+      <button class="mini-button" type="button" data-action="dictation-close">✕</button>
+    </div>
+  </div>
+  <textarea class="dictation-panel__input" rows="3" data-role="dictation-input" placeholder="听完本段音频后，在此输入听到的英文并点击「核对」…"></textarea>
+  <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+    <button class="mini-button" type="button" data-action="dictation-check">✓ 核对逐词准确率</button>
+  </div>
+  <div class="dictation-panel__result" data-role="dictation-result"></div>
+</div>
+
 <div class="selection-pill" data-role="selection-pill" hidden role="toolbar" aria-label="划词操作"><button type="button" data-selection="speak">🔊 朗读</button><button type="button" data-selection="lookup">📖 查词</button><button type="button" data-selection="save">☆ 存生词</button></div>
-<div class="selection-pill reading-selection" data-role="reading-selection" hidden role="toolbar" aria-label="原文选区操作"><button type="button" data-action="collect-selection">摘录所选句</button><button type="button" data-action="ask-selection">问这句话</button></div>
+<div class="selection-pill reading-selection" data-role="reading-selection" hidden role="toolbar" aria-label="原文选区操作"><button type="button" data-action="collect-selection">摘录所选句</button><button type="button" data-action="ask-selection">问这句话</button><button type="button" class="hl-dot hl-dot--amber" data-highlight-color="amber" title="高亮：金句">●</button><button type="button" class="hl-dot hl-dot--mint" data-highlight-color="mint" title="高亮：表达">●</button><button type="button" class="hl-dot hl-dot--rose" data-highlight-color="rose" data-highlight-note="1" title="高亮并写批注">✎</button></div>
 <div class="collection-bar" data-role="collection-bar" hidden><button type="button" class="collection-bar__summary" data-action="collection-studio"><span data-role="collection-count">0 段摘录 · 0 个词 · 0 条解释</span><strong>生成精读卡 →</strong></button><button type="button" data-action="collection-suggestions">使用建议内容</button><button type="button" data-action="collection-clear" aria-label="清空本次收集">清空</button></div>
 {# ==================== 生词浮窗 ==================== #}
 <div class="vocab-popover" data-role="vocab-popover" role="dialog" aria-label="生词释义">
@@ -364,4 +395,6 @@
 {% block scripts %}
 <script src="{{ base_url }}/static/js/vocab.js?v={{ version_hash }}" defer></script>
 <script src="{{ base_url }}/static/js/reader.js?v={{ version_hash }}" defer></script>
+<script src="{{ base_url }}/static/js/shadowing.js?v={{ version_hash }}" defer></script>
+<script src="{{ base_url }}/static/js/highlights.js?v={{ version_hash }}" defer></script>
 {% endblock %}

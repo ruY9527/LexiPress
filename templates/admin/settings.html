@@ -22,7 +22,9 @@
     <div class="creator-numbers" style="margin-top:16px;">
       <label class="check-row"><input class="checkbox" type="checkbox" data-setting="llm.enabled"><span>启用 LLM 精读解析（关闭时走免密规则模式）</span></label>
       <div class="field"><label class="label">Base URL</label><input class="input" type="text" data-setting="llm.base_url" placeholder="https://api.deepseek.com/v1"></div>
-      <div class="field"><label class="label">Model</label><input class="input" type="text" data-setting="llm.model" placeholder="deepseek-chat"></div>
+      <div class="field"><label class="label">Model（主模型：精读/长难句/问答）</label><input class="input" type="text" data-setting="llm.model" placeholder="deepseek-chat"></div>
+      <div class="field"><label class="label">翻译专用模型（可选，留空沿用主模型）</label><input class="input" type="text" data-setting="llm.translate_model" placeholder="如 deepseek-chat / qwen-turbo"></div>
+      <div class="field"><label class="label">精读风格预设</label><select class="select" data-setting="llm.profile" data-role="parsing-profile"></select></div>
       <div class="field"><label class="label">API Key（脱敏）</label><input class="input" type="password" data-role="llm-key" autocomplete="new-password" placeholder="留空表示保持不变"><span class="creator-hint" data-role="llm-key-state">—</span></div>
       <div class="field"><label class="label">采集代理（可选）</label><input class="input" type="text" data-setting="harvester.proxy" placeholder="http://127.0.0.1:7890"></div>
     </div>
@@ -44,6 +46,7 @@
       <div class="field"><label class="label">品牌名称</label><input class="input" type="text" data-setting="creator_brand.brand_name" placeholder="LexiPress"></div>
       <div class="field"><label class="label">品牌副标题</label><input class="input" type="text" data-setting="creator_brand.brand_subtitle" placeholder="每日外刊双语精读"></div>
       <div class="field"><label class="label">页脚落款</label><input class="input" type="text" data-setting="creator_brand.footer_note" placeholder="仅供个人学习交流"></div>
+      <div class="field"><label class="label">FFmpeg 路径（可选，合成短视频用）</label><input class="input" type="text" data-setting="creator_brand.ffmpeg_path" placeholder="留空自动探测系统 PATH 中的 ffmpeg"></div>
     </div>
   </div>
 </section>
@@ -103,6 +106,24 @@
       <button class="btn btn--sm btn--ghost" type="button" data-action="scheduler-remove">🗑 移除定时任务</button>
       <button class="btn btn--sm btn--ghost" type="button" data-action="notify-test">📨 发送测试战报</button>
       <span class="mono" data-role="autopilot-result" style="font-size:12px;color:var(--text-muted);"></span>
+    </div>
+    <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+    <div class="row" style="justify-content:space-between;align-items:center;">
+      <div>
+        <strong style="font-size:13px;">📰 每周精选周刊定时托管（LexiPressWeeklyDigest）</strong>
+        <p class="muted" style="margin:2px 0 0;font-size:12px;">每周自动生成周刊 A4 PDF、小红书周刊卡与公众号周报，并推送战报</p>
+      </div>
+      <span class="badge mono" data-role="weekly-scheduler-badge" style="font-size:0.68rem;">检测中…</span>
+    </div>
+    <div class="creator-numbers" style="margin-top:10px;">
+      <div class="field"><label class="label">每周执行日</label><select class="select" data-setting="autopilot.weekly_day"><option value="MON">周一 (MON)</option><option value="TUE">周二 (TUE)</option><option value="WED">周三 (WED)</option><option value="THU">周四 (THU)</option><option value="FRI">周五 (FRI)</option><option value="SAT">周六 (SAT)</option><option value="SUN">周日 (SUN)</option></select></div>
+      <div class="field"><label class="label">执行时间（HH:MM）</label><input class="input" type="text" data-setting="autopilot.weekly_time" placeholder="20:00"></div>
+      <div class="field"><label class="label">精选篇数（3~10）</label><input class="input" type="number" min="3" max="10" data-setting="autopilot.weekly_top" placeholder="6"></div>
+    </div>
+    <div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px;">
+      <button class="btn btn--sm" type="button" data-action="weekly-scheduler-install">📅 注册/更新周刊定时任务</button>
+      <button class="btn btn--sm btn--ghost" type="button" data-action="weekly-scheduler-remove">🗑 移除周刊定时任务</button>
+      <span class="mono" data-role="weekly-autopilot-result" style="font-size:12px;color:var(--text-muted);"></span>
     </div>
     <div class="field" style="margin-top:14px;">
       <label class="label">🎙️ 个人播客 RSS 订阅地址（可导入 Apple Podcasts / 小宇宙）</label>

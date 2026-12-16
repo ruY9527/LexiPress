@@ -238,8 +238,21 @@ async def creator_pack_file(
     """安全读取素材包内的 2 份 A4 PDF（只读，路径严格限制在素材包目录内）。"""
 
     key = str(kind or "").strip().lower()
+    video_kinds = {"video_9x16": "video/reading_9x16.mp4", "video_16x9": "video/reading_16x9.mp4"}
+    if key in video_kinds:
+        try:
+            pack_dir = social.resolve_pack_dir(pack_name, _api.CREATOR_OUTPUT_DIR)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        target = (pack_dir / video_kinds[key]).resolve()
+        if not target.is_relative_to(pack_dir.resolve()):
+            raise HTTPException(status_code=403, detail="视频路径越出素材包目录")
+        if not target.is_file():
+            raise HTTPException(status_code=404, detail="该素材包尚未合成对应比例的短视频")
+        return FileResponse(target, media_type="video/mp4", filename=target.name if download else None)
+
     if key not in CREATOR_PDF_FIELDS:
-        raise HTTPException(status_code=422, detail=f"kind 只能是 {', '.join(CREATOR_PDF_FIELDS)} 之一")
+        raise HTTPException(status_code=422, detail=f"kind 只能是 {', '.join(list(CREATOR_PDF_FIELDS) + list(video_kinds))} 之一")
     try:
         pack_dir = social.resolve_pack_dir(pack_name, _api.CREATOR_OUTPUT_DIR)
     except ValueError as exc:
@@ -640,6 +653,7 @@ async def update_publish_status(pack_name: str, payload: dict[str, Any] = Body(.
             status=status,
             post_url=payload.get("post_url") if "post_url" in payload else None,
             note=payload.get("note") if "note" in payload else None,
+            metrics=payload.get("metrics") if isinstance(payload.get("metrics"), dict) else None,
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
@@ -725,3 +739,149 @@ async def trigger_weekly_digest(
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     return _api.ok({"started": True, "week_id": week_id}, f"每周精选周刊（{week_id}）已启动生成")
+
+
+# ---------------------------------------------------------------------------
+# v3.4 · 轻量有声短视频合成 / 批量素材包队列 / 复盘台账 CSV 导出
+# ---------------------------------------------------------------------------
+
+
+class VideoComposeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    aspect: Literal["9x16", "16x9"] = "9x16"
+    burn_subtitles: bool = True
+
+
+class BatchCreatorRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    article_ids: list[str] = Field(min_length=1, max_length=10)
+    template: str = ""
+    audio_mode: Literal["none", "en", "zh", "both"] = "both"
+    pdf_notes: bool = False
+    make_video: bool = False
+    video_aspect: Literal["9x16", "16x9"] = "9x16"
+    force: bool = False
+
+
+@router.get("/creator/video/capability")
+async def creator_video_capability() -> dict[str, Any]:
+    """v3.4 · 探测本机 ffmpeg 可用性。"""
+
+    from ..video_composer import probe_ffmpeg
+
+    return _api.ok(probe_ffmpeg())
+
+
+@router.post("/creator/packs/{pack_name}/video")
+async def compose_creator_pack_video(
+    pack_name: str,
+    payload: VideoComposeRequest = Body(default_factory=VideoComposeRequest),
+) -> dict[str, Any]:
+    """v3.4 · 异步将指定素材包的卡片 + 双语音频 + 字幕合成为短视频 MP4（并发返回 409）。"""
+
+    from ..video_composer import compose_pack_video
+
+    try:
+        pack_dir = social.resolve_pack_dir(pack_name, _api.CREATOR_OUTPUT_DIR)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    async def runner() -> dict[str, Any]:
+        LOG_BUS.emit("INFO", f"开始合成短视频：{pack_dir.name}（{payload.aspect}）", scope="creator")
+        res = await asyncio.to_thread(
+            compose_pack_video,
+            pack_dir,
+            aspect=payload.aspect,
+            burn_subtitles=payload.burn_subtitles,
+            output_root=_api.CREATOR_OUTPUT_DIR,
+        )
+        LOG_BUS.emit("INFO", f"短视频合成完成：{res.get('rel_path')}", scope="creator")
+        return res
+
+    try:
+        _api.TASKS.spawn("video", runner, task_label=f"合成短视频 {pack_dir.name} ({payload.aspect})")
+    except TaskConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    return _api.ok(
+        {"started": True, "pack_name": pack_dir.name, "aspect": payload.aspect},
+        f"已启动短视频合成（{payload.aspect}）",
+    )
+
+
+@router.post("/creator/batch-run")
+async def trigger_batch_creator(
+    payload: BatchCreatorRequest = Body(...),
+) -> dict[str, Any]:
+    """v3.4 · 串行队列批量生成多篇文章的素材包（1..10 篇，单篇失败不中断后续）。"""
+
+    from ..creator_pack import generate_creator_pack
+    from ..video_composer import compose_pack_video
+
+    clean_ids = [str(aid).strip() for aid in payload.article_ids if str(aid).strip()]
+    if not clean_ids:
+        raise HTTPException(status_code=422, detail="至少需要 1 篇文章 ID")
+
+    settings = load_settings()
+    storage = _api.get_storage()
+    use_template = payload.template or settings.creator_brand.card_theme or "apple-minimal"
+
+    async def runner() -> dict[str, Any]:
+        succeeded: list[dict[str, Any]] = []
+        failed: list[dict[str, str]] = []
+        for idx, aid in enumerate(clean_ids, start=1):
+            LOG_BUS.emit("INFO", f"批量素材包 [{idx}/{len(clean_ids)}]：{aid}", scope="creator")
+            try:
+                res = await generate_creator_pack(
+                    article_id=aid,
+                    skip_crawl=True,
+                    audio_mode=payload.audio_mode,
+                    card_template=use_template,
+                    pdf_notes=payload.pdf_notes,
+                    force=payload.force,
+                    settings=settings,
+                    storage=storage,
+                    output_root=_api.CREATOR_OUTPUT_DIR,
+                )
+                if payload.make_video and res.get("pack_dir"):
+                    try:
+                        await asyncio.to_thread(
+                            compose_pack_video,
+                            Path(res["pack_dir"]),
+                            aspect=payload.video_aspect,
+                            output_root=_api.CREATOR_OUTPUT_DIR,
+                        )
+                    except Exception as vexc:  # noqa: BLE001
+                        LOG_BUS.emit("WARN", f"批量视频合成跳过（{aid}）：{vexc}", scope="creator")
+                succeeded.append({"article_id": aid, "pack_dir": str(res.get("pack_dir") or "")})
+            except Exception as exc:  # noqa: BLE001
+                failed.append({"article_id": aid, "error": str(exc)})
+                LOG_BUS.emit("WARN", f"批量素材包失败（{aid}）：{exc}", scope="creator")
+        return {"total": len(clean_ids), "succeeded": succeeded, "failed": failed}
+
+    try:
+        _api.TASKS.spawn("creator", runner, task_label=f"批量生成素材包（{len(clean_ids)} 篇）")
+    except TaskConflict as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    return _api.ok(
+        {"started": True, "count": len(clean_ids), "article_ids": clean_ids},
+        f"已启动批量素材包队列（共 {len(clean_ids)} 篇）",
+    )
+
+
+@router.get("/creator/ledger/export.csv")
+async def export_creator_ledger_csv() -> Any:
+    """v3.4 · 导出全部素材包的 4 平台发布状态与互动复盘 CSV（UTF-8 BOM）。"""
+
+    from fastapi.responses import Response
+
+    ledger = _api._social_ledger()
+    csv_text = await asyncio.to_thread(ledger.export_csv)
+    return Response(
+        content=csv_text,
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="lexipress-publishing-ledger.csv"'},
+    )

@@ -230,6 +230,17 @@ def _coerce_state(raw: Any) -> dict[str, str]:
             if value is None:
                 continue
             state[field] = _as_text(value)
+        raw_metrics = raw.get("metrics")
+        if isinstance(raw_metrics, dict):
+            clean_metrics: dict[str, int] = {}
+            for mkey in ("views", "likes", "saves"):
+                if mkey in raw_metrics and raw_metrics[mkey] is not None:
+                    try:
+                        clean_metrics[mkey] = max(0, int(raw_metrics[mkey]))
+                    except (TypeError, ValueError):
+                        pass
+            if clean_metrics:
+                state["metrics"] = clean_metrics  # type: ignore[assignment]
     return state
 
 
@@ -995,7 +1006,8 @@ class PublishingLedger:
         last_error: str | None = None,
         failed_step: str | None = None,
         draft_shots_dir: str | None = None,
-    ) -> dict[str, str]:
+        metrics: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
         """原子更新单平台状态，并同步写回 manifest 与全局索引。
 
         只需传要变更的字段；``None`` 表示「保持原值」，空串表示「清空」。
@@ -1025,6 +1037,16 @@ class PublishingLedger:
                 state["failed_step"] = _as_text(failed_step)
             if draft_shots_dir is not None:
                 state["draft_shots_dir"] = _as_text(draft_shots_dir)
+            if isinstance(metrics, dict):
+                merged_metrics = dict(state.get("metrics") or {}) if isinstance(state.get("metrics"), dict) else {}
+                for mkey in ("views", "likes", "saves"):
+                    if mkey in metrics and metrics[mkey] is not None:
+                        try:
+                            merged_metrics[mkey] = max(0, int(metrics[mkey]))
+                        except (TypeError, ValueError):
+                            pass
+                if merged_metrics:
+                    state["metrics"] = merged_metrics  # type: ignore[assignment]
             state["updated_at"] = _now_iso()
 
             states[key] = _coerce_state(state)
@@ -1078,6 +1100,60 @@ class PublishingLedger:
             last_error=error,
             failed_step=failed_step,
         )
+
+    def export_csv(self) -> str:
+        """v3.4 · 导出 UTF-8 BOM 复盘台账 CSV（Excel 直接打开无乱码）。"""
+
+        import csv
+        import io
+
+        buf = io.StringIO()
+        buf.write("\ufeff")
+        writer = csv.writer(buf)
+        writer.writerow(
+            [
+                "pack_name",
+                "pack_type",
+                "date",
+                "title",
+                "platform",
+                "status",
+                "post_url",
+                "views",
+                "likes",
+                "saves",
+                "note",
+                "updated_at",
+            ]
+        )
+        for pack_dir in list_pack_dirs(self.output_root):
+            manifest = _read_json(pack_dir / "manifest.json")
+            if not manifest:
+                continue
+            states = self.status_map(manifest)
+            pack_type = _as_text(manifest.get("pack_type") or "article")
+            pack_date = _as_text(manifest.get("date"))
+            title = _as_text(manifest.get("title_zh") or manifest.get("title"))
+            for plat in PLATFORMS:
+                st = states.get(plat) or {}
+                m = st.get("metrics") if isinstance(st.get("metrics"), dict) else {}
+                writer.writerow(
+                    [
+                        pack_dir.name,
+                        pack_type,
+                        pack_date,
+                        title,
+                        plat,
+                        _as_text(st.get("status") or "pending"),
+                        _as_text(st.get("post_url")),
+                        int(m.get("views", 0) or 0),
+                        int(m.get("likes", 0) or 0),
+                        int(m.get("saves", 0) or 0),
+                        _as_text(st.get("note")),
+                        _as_text(st.get("updated_at")),
+                    ]
+                )
+        return buf.getvalue()
 
 
 # ---------------------------------------------------------------------------

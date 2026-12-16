@@ -236,3 +236,78 @@ async def test_notification(
 
     ok_flag = all(v.get("ok", False) for v in out.values()) if out else False
     return _api.ok({"ok": ok_flag, "results": out}, "测试通知已发送" if ok_flag else "测试通知未全部成功")
+
+
+
+class WeeklySchedulerRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    weekly_enabled: bool = True
+    weekly_day: str = "SUN"
+    weekly_time: str = "20:00"
+    weekly_top: int = Field(default=6, ge=3, le=10)
+    weekly_days: int = Field(default=7, ge=3, le=14)
+    template: str = "apple-minimal"
+
+
+@router.get("/scheduler/weekly")
+async def get_weekly_scheduler() -> dict[str, Any]:
+    """v3.4 · 查询每周精选周刊定时任务状态。"""
+
+    from ..scheduler import get_weekly_schedule_status
+    from . import routes_api as _api
+
+    settings = load_settings()
+    status = get_weekly_schedule_status()
+    status["config"] = {
+        "weekly_enabled": settings.autopilot.weekly_enabled,
+        "weekly_day": settings.autopilot.weekly_day,
+        "weekly_time": settings.autopilot.weekly_time,
+        "weekly_top": settings.autopilot.weekly_top,
+        "weekly_days": settings.autopilot.weekly_days,
+    }
+    return _api.ok(status)
+
+
+@router.put("/scheduler/weekly")
+async def put_weekly_scheduler(
+    payload: WeeklySchedulerRequest = Body(default_factory=WeeklySchedulerRequest),
+) -> dict[str, Any]:
+    """v3.4 · 注册或更新每周精选周刊定时任务 `LexiPressWeeklyDigest`。"""
+
+    from ..scheduler import install_or_update_weekly_schedule, validate_schedule_time, validate_weekday
+    from . import routes_api as _api
+
+    try:
+        clean_day = validate_weekday(payload.weekly_day)
+        clean_time = validate_schedule_time(payload.weekly_time)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    cfg = AutopilotConfig(
+        template=payload.template,
+        weekly_enabled=payload.weekly_enabled,
+        weekly_day=clean_day,
+        weekly_time=clean_time,
+        weekly_top=payload.weekly_top,
+        weekly_days=payload.weekly_days,
+    )
+    res = install_or_update_weekly_schedule(cfg)
+    if not res.get("ok"):
+        raise HTTPException(status_code=400, detail=res.get("error") or "周刊定时任务注册失败")
+    LOG_BUS.emit("INFO", f"已注册周刊定时任务 LexiPressWeeklyDigest（每周 {clean_day} {clean_time}）", scope="weekly_digest")
+    return _api.ok(res, f"周刊定时任务已生效（每周 {clean_day} {clean_time}）")
+
+
+@router.delete("/scheduler/weekly")
+async def delete_weekly_scheduler() -> dict[str, Any]:
+    """v3.4 · 移除每周精选周刊定时任务 `LexiPressWeeklyDigest`。"""
+
+    from ..scheduler import remove_weekly_schedule
+    from . import routes_api as _api
+
+    res = remove_weekly_schedule()
+    if not res.get("ok"):
+        raise HTTPException(status_code=400, detail=res.get("error") or "周刊定时任务移除失败")
+    LOG_BUS.emit("INFO", "已移除周刊定时任务 LexiPressWeeklyDigest", scope="weekly_digest")
+    return _api.ok(res, "周刊定时任务已移除")

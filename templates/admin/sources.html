@@ -5,6 +5,10 @@
 {% block page_sub %}Sources Manager{% endblock %}
 
 {% block topbar_actions %}
+<input type="file" accept=".opml,.xml" data-role="opml-file-input" hidden>
+<button class="btn btn--sm" data-action="import-opml" title="从 Inoreader / Feedly / Follow 导出的 OPML 批量导入">📥 导入 OPML</button>
+<a class="btn btn--sm" href="/api/sources/export-opml" download="lexipress-feeds.opml">📤 导出 OPML</a>
+<button class="btn btn--sm" data-action="disable-failing-sources" title="一键禁用连续失败 ≥ 3 次的异常信源">🩺 禁用异常源</button>
 <button class="btn btn--sm btn--primary" data-action="add-source">+ 新增订阅源</button>
 {% endblock %}
 

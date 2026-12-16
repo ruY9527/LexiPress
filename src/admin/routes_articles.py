@@ -402,6 +402,102 @@ async def manual_url(payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
     return _api.ok(article.model_dump(mode="json"), f"已入库：{article.title[:40]}")
 
 
+@router.post("/articles/import")
+async def import_local_article(request: Request) -> dict[str, Any]:
+    """v3.4 · 导入本地文档（.txt / .md / .pdf）或纯文本进入候选池。"""
+
+    from ..local_import import build_local_raw_article, extract_text_from_upload
+
+    content_type = (request.headers.get("content-type") or "").lower()
+    title = ""
+    author = ""
+    source_label = "Local Import"
+    category = ""
+    private_only = False
+    auto_parse = False
+    raw_text = ""
+
+    if "multipart/form-data" in content_type:
+        form = await request.form()
+        upload = form.get("file")
+        title = str(form.get("title") or "").strip()
+        author = str(form.get("author") or "").strip()
+        source_label = str(form.get("source_label") or "Local Import").strip() or "Local Import"
+        category = str(form.get("category") or "").strip()
+        private_only = str(form.get("private_only") or "").strip().lower() in ("1", "true", "yes", "on")
+        auto_parse = str(form.get("auto_parse") or "").strip().lower() in ("1", "true", "yes", "on")
+        if upload is not None and hasattr(upload, "read"):
+            raw_bytes = await upload.read()
+            filename = str(getattr(upload, "filename", "") or "import.txt")
+            try:
+                detected_title, raw_text = extract_text_from_upload(filename, raw_bytes)
+            except ValueError as exc:
+                raise HTTPException(status_code=422, detail=str(exc)) from exc
+            except RuntimeError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+            if not title:
+                title = detected_title
+        else:
+            raw_text = str(form.get("text") or "")
+    else:
+        try:
+            body = await request.json()
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(status_code=422, detail=f"请求体不是合法 JSON：{exc}") from exc
+        if not isinstance(body, dict):
+            raise HTTPException(status_code=422, detail="请求体必须是 JSON 对象")
+        title = str(body.get("title") or "").strip()
+        raw_text = str(body.get("text") or "")
+        author = str(body.get("author") or "").strip()
+        source_label = str(body.get("source_label") or "Local Import").strip() or "Local Import"
+        category = str(body.get("category") or "").strip()
+        private_only = bool(body.get("private_only", False))
+        auto_parse = bool(body.get("auto_parse", False))
+
+    try:
+        raw = build_local_raw_article(
+            title=title,
+            raw_text=raw_text,
+            source_label=source_label,
+            author=author,
+            category=category,
+            private_only=private_only,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    storage = _api.get_storage()
+    article_id = storage.upsert_article(raw, status=ArticleStatus.FETCHED)
+    log(
+        "INFO",
+        f"本地导入文章入库：{raw.title[:48]}（{raw.word_count} 词，private_only={raw.private_only}）",
+        scope="admin",
+    )
+
+    queued_parse = False
+    if auto_parse:
+        from ..parser import ParseService
+
+        async def _parse_job() -> dict[str, Any]:
+            svc = ParseService(storage=storage, settings=load_settings())
+            return await svc.parse_by_id(article_id, force_rule_only=False, publish=False)
+
+        try:
+            _api.TASKS.spawn("parse", _parse_job, task_label=f"解析本地文章 {article_id}")
+            queued_parse = True
+        except TaskConflict:
+            queued_parse = False
+
+    return _api.ok(
+        {
+            "id": article_id,
+            "article": raw.model_dump(mode="json"),
+            "queued_parse": queued_parse,
+        },
+        f"已导入：{raw.title[:40]}" + ("（已自动入队解析）" if queued_parse else ""),
+    )
+
+
 @router.patch("/articles/{article_id}/status")
 async def update_article_status(article_id: str, payload: dict[str, Any] = Body(...)) -> dict[str, Any]:
     status = str(payload.get("status") or "").strip()

@@ -313,5 +313,37 @@
     );
   }
 
+  /* v3.4 · OPML 导入与一键禁用连续失败信源 */
+  var opmlBtn = document.querySelector('[data-action="import-opml"]');
+  var opmlInput = document.querySelector('[data-role="opml-file-input"]');
+  if (opmlBtn && opmlInput) {
+    opmlBtn.addEventListener('click', function () { opmlInput.click(); });
+    opmlInput.addEventListener('change', async function () {
+      var file = opmlInput.files && opmlInput.files[0];
+      if (!file) return;
+      opmlBtn.disabled = true;
+      try {
+        var form = new FormData();
+        form.append('file', file);
+        var res = await api('/api/sources/import-opml', { method: 'POST', body: form, rawBody: true });
+        toast(res.message || 'OPML 导入完成', 'ok');
+        if (res.data && res.data.added > 0) setTimeout(function () { window.location.reload(); }, 600);
+      } catch (e) { toast('OPML 导入失败：' + e.message, 'error'); }
+      finally { opmlBtn.disabled = false; opmlInput.value = ''; }
+    });
+  }
+  var disableFailBtn = document.querySelector('[data-action="disable-failing-sources"]');
+  if (disableFailBtn) {
+    disableFailBtn.addEventListener('click', async function () {
+      disableFailBtn.disabled = true;
+      try {
+        var res = await api('/api/sources/disable-failing', { method: 'POST', body: { min_failures: 3 } });
+        toast(res.message || '已处理异常源', 'ok');
+        if (res.data && res.data.count > 0) setTimeout(function () { window.location.reload(); }, 600);
+      } catch (e) { toast(e.message, 'error'); }
+      finally { disableFailBtn.disabled = false; }
+    });
+  }
+
   syncHnFields();
 })();

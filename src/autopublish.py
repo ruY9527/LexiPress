@@ -207,6 +207,8 @@ def _candidate_rows(storage: Storage, settings: Any) -> list[dict[str, Any]]:
     rows = storage.list_articles(status="fetched", sort="score", page=1, page_size=200)["items"]
     candidates: list[dict[str, Any]] = []
     for row in rows:
+        if row.get("private_only"):
+            continue
         aid = str(row.get("id") or "")
         if not aid or aid in published or storage.load_parsed(aid):
             continue

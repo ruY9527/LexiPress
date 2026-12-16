@@ -69,6 +69,7 @@ class TaskManager:
         "social_draft",
         "daily_run",
         "weekly_digest",
+        "video",
     )
 
     def __init__(self) -> None:

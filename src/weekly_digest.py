@@ -473,6 +473,7 @@ async def run_weekly_digest(
     parsed_dir: Path | None = None,
     output_root: Path | None = None,
     today: date | None = None,
+    notify: bool = False,
 ) -> dict[str, Any]:
     """一键生成每周精选周刊素材包（PDF + 小红书卡片 + 公众号周报富文本 + manifest）。"""
 
@@ -598,4 +599,20 @@ async def run_weekly_digest(
         "warnings": [render_warning] if render_warning else [],
     }
     atomic_write_json(manifest_file, manifest)
+    if notify:
+        try:
+            from .notifier import dispatch_daily_notifications
+
+            notify_report = {
+                "date": end_date,
+                "status": "success",
+                "published_count": digest["article_count"],
+                "creator_article_title": manifest["title"],
+                "pack_dir": str(pack_dir),
+                "duration_sec": 0.0,
+                "warnings": manifest["warnings"],
+            }
+            manifest["notify"] = dispatch_daily_notifications(notify_report, settings=cfg)
+        except Exception as exc:  # noqa: BLE001
+            manifest["warnings"].append(f"周刊通知失败：{exc}")
     return manifest

@@ -39,6 +39,8 @@ llm:
   currency: "CNY"                   # 成本账本计价货币符号来源（显示用）
   price_input_per_1m: 1.0           # 输入 token 单价（每百万 token，人民币）
   price_output_per_1m: 2.0          # 输出 token 单价（每百万 token，人民币）
+  profile: "editorial"              # editorial | ielts_toefl | kaoyan | briefing
+  translate_model: ""               # 可选：阶段 A 批量翻译专用模型（留空沿用 model）
 
 media:
   enabled: true                     # 采集/补齐阶段本地化封面与正文插图
@@ -72,6 +74,7 @@ creator_brand:
   footer_note: "仅供个人学习交流"
   overflow_mode: "auto"              # auto=超18图拆上下篇 | compact=压缩装页 | none=不处理
   card_theme: "apple-minimal"        # apple-minimal | editorial-paper | dark-gold | vocab-notes
+  ffmpeg_path: ""                    # 可选：自定义本机 ffmpeg.exe 路径（留空自动探测 PATH）
 
 autopilot:
   enabled: false                     # 是否在 Windows 计划任务中启用每日定时日更
@@ -85,6 +88,11 @@ autopilot:
   notify_desktop: true
   notify_webhook: false
   webhook_provider: "generic"        # generic | feishu | dingtalk | wecom | telegram
+  weekly_enabled: false              # 是否在 Windows 计划任务中启用每周周刊定时生成
+  weekly_day: "SUN"                  # MON | TUE | WED | THU | FRI | SAT | SUN
+  weekly_time: "20:00"               # 24 小时制 HH:MM
+  weekly_top: 6                      # 每周周刊精选篇数（3..10）
+  weekly_days: 7                     # 每周周刊回溯天数（3..14）
 
 admin:
   host: "127.0.0.1"

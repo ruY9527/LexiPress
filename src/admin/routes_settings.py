@@ -353,6 +353,12 @@ async def get_settings_panel() -> dict[str, Any]:
             "card_themes": ["apple-minimal", "editorial-paper", "dark-gold", "vocab-notes"],
             "overflow_modes": ["auto", "compact", "none"],
             "webhook_providers": ["generic", "feishu", "dingtalk", "wecom", "telegram"],
+            "parsing_profiles": [
+                {"id": "editorial", "label": "外刊深度精读（默认）"},
+                {"id": "ielts_toefl", "label": "雅思 / 托福学术备考"},
+                {"id": "kaoyan", "label": "考研英语精读"},
+                {"id": "briefing", "label": "科技与商业快读简报"},
+            ],
             "brand_defaults": {
                 "brand_name": getattr(brand, "brand_name", "LexiPress"),
                 "brand_subtitle": getattr(brand, "brand_subtitle", ""),

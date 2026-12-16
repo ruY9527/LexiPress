@@ -181,6 +181,8 @@ class RawArticle(BaseModel):
     # v2.4 ArticleTaxonomyEngine：领域 / 体裁（旧数据默认空，由构建期兜底推导）
     primary_category: str = ""
     content_type: str = ""
+    # v3.4 LocalImport：仅本地精读，不参与 autopublish 自动公开上线
+    private_only: bool = False
 
     @property
     def body_text(self) -> str:

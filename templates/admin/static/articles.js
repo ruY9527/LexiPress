@@ -791,4 +791,74 @@
     try { var res = await api('/api/articles/triage', { method: 'POST', body: { limit: 3 } }); toast(res.message + ' · 入选 ' + res.data.items.length + ' 篇', 'ok'); load(); }
     catch (error) { toast(error.message, 'error'); } finally { button.disabled = false; }
   });
+
+  /* v3.4 · 本地文档 / 英文原文导入弹窗 */
+  var importModal = document.querySelector('[data-role="local-import-modal"]');
+  var openImportBtn = document.querySelector('[data-action="open-local-import"]');
+  if (importModal && openImportBtn) {
+    var importErr = importModal.querySelector('[data-role="import-error"]');
+    var closeImport = function () { importModal.classList.remove('is-open'); if (importErr) importErr.hidden = true; };
+    openImportBtn.addEventListener('click', function () { importModal.classList.add('is-open'); });
+    importModal.querySelectorAll('[data-action="close-local-import"]').forEach(function (b) { b.addEventListener('click', closeImport); });
+    var submitImport = importModal.querySelector('[data-action="submit-local-import"]');
+    if (submitImport) {
+      submitImport.addEventListener('click', async function () {
+        if (importErr) importErr.hidden = true;
+        var fileInput = importModal.querySelector('[data-role="import-file"]');
+        var titleInput = importModal.querySelector('[data-role="import-title"]');
+        var textInput = importModal.querySelector('[data-role="import-text"]');
+        var privInput = importModal.querySelector('[data-role="import-private"]');
+        var autoInput = importModal.querySelector('[data-role="import-autoparse"]');
+        var file = fileInput && fileInput.files && fileInput.files[0];
+        submitImport.disabled = true;
+        try {
+          var res;
+          if (file) {
+            var form = new FormData();
+            form.append('file', file);
+            form.append('title', (titleInput && titleInput.value) || '');
+            form.append('private_only', privInput && privInput.checked ? 'true' : 'false');
+            form.append('auto_parse', autoInput && autoInput.checked ? 'true' : 'false');
+            res = await api('/api/articles/import', { method: 'POST', body: form, rawBody: true });
+          } else {
+            res = await api('/api/articles/import', {
+              method: 'POST',
+              body: {
+                title: (titleInput && titleInput.value) || '',
+                text: (textInput && textInput.value) || '',
+                private_only: !!(privInput && privInput.checked),
+                auto_parse: !!(autoInput && autoInput.checked)
+              }
+            });
+          }
+          toast(res.message || '本地文章导入成功', 'ok');
+          if (fileInput) fileInput.value = '';
+          if (titleInput) titleInput.value = '';
+          if (textInput) textInput.value = '';
+          closeImport();
+          load();
+        } catch (err) {
+          if (importErr) { importErr.textContent = err.message || '导入失败'; importErr.hidden = false; }
+        } finally {
+          submitImport.disabled = false;
+        }
+      });
+    }
+  }
+
+  /* v3.4 · 批量生成素材包队列 */
+  var batchCreatorBtn = document.querySelector('[data-action="batch-creator-pack"]');
+  if (batchCreatorBtn) {
+    batchCreatorBtn.addEventListener('click', async function () {
+      var ids = Array.from(document.querySelectorAll('[data-role="article-rows"] input.checkbox:checked')).map(function (c) { return c.value; }).filter(Boolean);
+      if (!ids.length) { toast('请先勾选至少 1 篇文章', 'error'); return; }
+      if (ids.length > 10) { toast('单次批量素材包最多支持 10 篇', 'error'); return; }
+      batchCreatorBtn.disabled = true;
+      try {
+        var res = await api('/api/creator/batch-run', { method: 'POST', body: { article_ids: ids } });
+        toast(res.message || '已加入批量素材包队列', 'ok');
+      } catch (err) { toast(err.message, 'error'); }
+      finally { batchCreatorBtn.disabled = false; }
+    });
+  }
 })();

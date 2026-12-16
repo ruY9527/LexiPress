@@ -160,6 +160,8 @@ class LLMConfig:
     currency: str = "CNY"
     price_input_per_1m: float = 1.0
     price_output_per_1m: float = 2.0
+    profile: str = "editorial"
+    translate_model: str = ""
 
     @property
     def currency_symbol(self) -> str:
@@ -246,6 +248,7 @@ class CreatorBrandConfig:
     footer_note: str = "仅供个人学习交流"
     overflow_mode: Literal["auto", "compact", "none"] = "auto"
     card_theme: str = "apple-minimal"
+    ffmpeg_path: str = ""
 
 
 @dataclass
@@ -263,6 +266,11 @@ class AutopilotConfig:
     notify_desktop: bool = True
     notify_webhook: bool = False
     webhook_provider: str = "generic"
+    weekly_enabled: bool = False
+    weekly_day: str = "SUN"
+    weekly_time: str = "20:00"
+    weekly_top: int = 6
+    weekly_days: int = 7
 
 
 @dataclass
@@ -390,6 +398,9 @@ def load_settings(reload: bool = False) -> Settings:
     except (TypeError, ValueError, IndexError):
         smin, smax = 3, 5
 
+    llm_profile = str(llm_raw.get("profile", "editorial") or "editorial").strip().lower()
+    if llm_profile not in ("editorial", "ielts_toefl", "kaoyan", "briefing"):
+        llm_profile = "editorial"
     llm = LLMConfig(
         enabled=bool(llm_raw.get("enabled", True)),
         base_url=os.getenv("LLM_BASE_URL") or str(llm_raw.get("base_url", "https://api.deepseek.com/v1")),
@@ -406,6 +417,8 @@ def load_settings(reload: bool = False) -> Settings:
         currency=str(llm_raw.get("currency", "CNY") or "CNY"),
         price_input_per_1m=_as_float(llm_raw.get("price_input_per_1m"), 1.0),
         price_output_per_1m=_as_float(llm_raw.get("price_output_per_1m"), 2.0),
+        profile=llm_profile,
+        translate_model=(os.getenv("LLM_TRANSLATE_MODEL") or str(llm_raw.get("translate_model", "") or "")).strip(),
     )
 
     tutor = TutorConfig(
@@ -457,6 +470,7 @@ def load_settings(reload: bool = False) -> Settings:
         footer_note=str(brand_raw.get("footer_note", "仅供个人学习交流") or "仅供个人学习交流"),
         overflow_mode=overflow_mode,  # type: ignore[arg-type]
         card_theme=str(brand_raw.get("card_theme", "apple-minimal") or "apple-minimal"),
+        ffmpeg_path=str(brand_raw.get("ffmpeg_path", "") or "").strip(),
     )
 
     ap_audio = str(autopilot_raw.get("audio_mode", "both") or "both").strip().lower()
@@ -466,6 +480,10 @@ def load_settings(reload: bool = False) -> Settings:
     if ap_provider not in ("generic", "feishu", "dingtalk", "wecom", "telegram"):
         ap_provider = "generic"
     ap_time = str(autopilot_raw.get("time", "08:00") or "08:00").strip()
+    ap_weekly_day = str(autopilot_raw.get("weekly_day", "SUN") or "SUN").strip().upper()
+    if ap_weekly_day not in ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"):
+        ap_weekly_day = "SUN"
+    ap_weekly_time = str(autopilot_raw.get("weekly_time", "20:00") or "20:00").strip()
     autopilot = AutopilotConfig(
         enabled=bool(autopilot_raw.get("enabled", False)),
         time=ap_time,
@@ -478,6 +496,11 @@ def load_settings(reload: bool = False) -> Settings:
         notify_desktop=bool(autopilot_raw.get("notify_desktop", True)),
         notify_webhook=bool(autopilot_raw.get("notify_webhook", False)),
         webhook_provider=ap_provider,
+        weekly_enabled=bool(autopilot_raw.get("weekly_enabled", False)),
+        weekly_day=ap_weekly_day,
+        weekly_time=ap_weekly_time,
+        weekly_top=_clamp_int(autopilot_raw.get("weekly_top"), 6, low=3, high=10),
+        weekly_days=_clamp_int(autopilot_raw.get("weekly_days"), 7, low=3, high=14),
     )
 
     return Settings(

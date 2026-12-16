@@ -5,6 +5,7 @@
 {% block page_sub %}Articles Workbench{% endblock %}
 
 {% block topbar_actions %}
+<button class="btn btn--sm btn--primary" data-action="open-local-import" title="导入本地 .txt / .md / .pdf 或直接粘贴英文原文">📥 导入本地文档</button>
 <button class="btn btn--sm" data-action="reparse-missing" title="无 Key 时自动走免密翻译 + 免费词典与长难句补强">🌐 一键补全缺失译文</button>
 <button class="btn btn--sm" data-action="localize-media" title="把封面与正文插图下载到 data/media/，构建时同源分发">🖼️ 一键本地化图片</button>
 <button class="btn btn--sm" data-action="run-crawl">立即采集</button>
@@ -92,8 +93,44 @@
   <button class="btn btn--sm" data-action="batch-shortlist">批量精选</button>
   <button class="btn btn--sm" data-action="batch-parse">批量解析</button>
   <button class="btn btn--sm btn--primary" data-action="batch-publish">批量上线</button>
+  <button class="btn btn--sm" data-action="batch-creator-pack" title="将已选文章加入素材工厂队列，逐篇生成卡片与双 PDF">🎬 批量素材包</button>
   <button class="btn btn--sm" data-action="batch-reject">批量淘汰</button>
   <button class="btn btn--sm" data-action="batch-clear">取消</button>
+</div>
+
+{# ---------------- 本地文档 / 原文导入弹窗（v3.4） ---------------- #}
+<div class="modal-overlay" data-role="local-import-modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="local-import-title" style="max-width:600px;">
+    <div class="modal__head">
+      <h2 class="modal__title" id="local-import-title">📥 导入本地文档 / 英文原文</h2>
+      <button class="icon-btn" data-action="close-local-import" aria-label="关闭">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="modal__body">
+      <div class="field">
+        <label class="label">上传本地文件（支持 .txt / .md / .pdf，≤ 10 MB）</label>
+        <input class="input" type="file" accept=".txt,.md,.markdown,.pdf" data-role="import-file" style="width:100%;">
+      </div>
+      <div class="field">
+        <label class="label">文章标题（可选，留空自动提取）</label>
+        <input class="input" type="text" data-role="import-title" placeholder="例如：How Attention Changed Modern Computing" style="width:100%;">
+      </div>
+      <div class="field">
+        <label class="label">或直接粘贴英文正文（≥ 50 词）</label>
+        <textarea class="input" rows="7" data-role="import-text" placeholder="在此粘贴英文文章、研报或教材片段…" style="width:100%;font-family:inherit;line-height:1.5;"></textarea>
+      </div>
+      <div class="row" style="gap:16px;flex-wrap:wrap;">
+        <label class="check-row"><input class="checkbox" type="checkbox" data-role="import-private" checked><span>仅本地精读（不参与日更自动公开发布）</span></label>
+        <label class="check-row"><input class="checkbox" type="checkbox" data-role="import-autoparse"><span>入库后立即解析</span></label>
+      </div>
+      <div class="alert alert--warn" data-role="import-error" hidden></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn" type="button" data-action="close-local-import">取消</button>
+      <button class="btn btn--primary" type="button" data-action="submit-local-import">确认导入</button>
+    </div>
+  </div>
 </div>
 
 {# ---------------- 正文预览抽屉 ---------------- #}

@@ -144,6 +144,49 @@ STUDY_SYSTEM = (
     "只输出严格合法的 JSON。"
 )
 
+# v3.4 · 精读风格预设（Parsing Profiles）
+PARSING_PROFILES: dict[str, dict[str, str]] = {
+    "editorial": {
+        "label": "外刊深度精读（默认）",
+        "prompt": "",
+    },
+    "ielts_toefl": {
+        "label": "雅思 / 托福学术备考",
+        "prompt": (
+            "\n\n【精读风格预设：雅思 / 托福备考】\n"
+            "- 生词优先挑选学术高频词（AWL）、阅读同义替换词与写作高分搭配，并在 note 中给出 1~2 个常见同义替换；\n"
+            "- 长难句拆解重点标注主干结构、从句嵌套与可直接复用到 Task 2 / 独立写作的句型框架；\n"
+            "- takeaways 提炼为可直接作为作文论据的观点摘要。"
+        ),
+    },
+    "kaoyan": {
+        "label": "考研英语精读",
+        "prompt": (
+            "\n\n【精读风格预设：考研英语】\n"
+            "- 生词重点覆盖熟词僻义、情感态度词与超纲核心词，note 中特别点明该词在语境中的引申义；\n"
+            "- 长难句拆解必须清晰切分主谓宾主干、倒装/省略/插入语及逻辑衔接词（转折、让步、因果）；\n"
+            "- structure 明确指出文章的行文脉络与作者态度（客观/批判/赞赏）。"
+        ),
+    },
+    "briefing": {
+        "label": "科技与商业快读简报",
+        "prompt": (
+            "\n\n【精读风格预设：科技与商业快读简报】\n"
+            "- summary_zh 控制在 2 句以内的极简 TL;DR；takeaways 提炼为 3 条带数据或事实锚点的核心结论；\n"
+            "- 生词侧重行业术语、商业表达与高频地道动词短语；\n"
+            "- 长难句优先挑选表达核心论点或关键因果关系的代表句。"
+        ),
+    },
+}
+
+
+def get_parsing_profile_block(profile: str | None) -> str:
+    """根据配置的精读风格预设返回附加 Prompt 段落（默认 editorial 返回空串）。"""
+
+    key = str(profile or "editorial").strip().lower()
+    entry = PARSING_PROFILES.get(key) or PARSING_PROFILES["editorial"]
+    return entry["prompt"]
+
 STUDY_USER_TEMPLATE = """请对下面这篇英文外刊文章做精读提炼，并严格按给定 JSON Schema 输出。
 
 文章标题：{title}
@@ -494,6 +537,7 @@ class StudyParser:
         max_retries: int | None = None,
         task_type: str = "parse_study",
         article_id: str = "",
+        model_override: str | None = None,
     ) -> Any:
         """调用 OpenAI 兼容接口并返回解析后的 JSON，带重试。
 
@@ -505,12 +549,13 @@ class StudyParser:
         client = self._get_client()
         last_error: Exception | None = None
         target_article = article_id or self._current_article_id
+        effective_model = (model_override or "").strip() or self.settings.llm.model
         for attempt in range(retries + 1):
             started = time.perf_counter()
             try:
                 self.stats.calls += 1
                 resp = await client.chat.completions.create(
-                    model=self.settings.llm.model,
+                    model=effective_model,
                     messages=[
                         {"role": "system", "content": system},
                         {"role": "user", "content": user},
@@ -527,6 +572,7 @@ class StudyParser:
                 self._record_usage(
                     task_type=task_type,
                     article_id=target_article,
+                    model=effective_model,
                     prompt_tokens=prompt_tokens,
                     completion_tokens=completion_tokens,
                     latency_ms=int((time.perf_counter() - started) * 1000),
@@ -538,6 +584,7 @@ class StudyParser:
                 self._record_usage(
                     task_type=task_type,
                     article_id=target_article,
+                    model=effective_model,
                     latency_ms=int((time.perf_counter() - started) * 1000),
                     ok=False,
                     error_message=str(exc),
@@ -554,6 +601,7 @@ class StudyParser:
         *,
         task_type: str,
         article_id: str,
+        model: str = "",
         prompt_tokens: int = 0,
         completion_tokens: int = 0,
         latency_ms: int = 0,
@@ -569,7 +617,7 @@ class StudyParser:
             storage.record_llm_usage(
                 task_type=task_type,
                 article_id=article_id,
-                model=self.settings.llm.model,
+                model=model or self.settings.llm.model,
                 prompt_tokens=prompt_tokens,
                 completion_tokens=completion_tokens,
                 latency_ms=latency_ms,
@@ -596,7 +644,13 @@ class StudyParser:
             ensure_ascii=False,
         )
         user = TRANSLATE_USER_TEMPLATE.format(count=len(batch_items), payload=payload)
-        data = await self._chat_json(TRANSLATE_SYSTEM, user, task_type="parse_translate")
+        translate_model = (getattr(self.settings.llm, "translate_model", "") or "").strip() or None
+        data = await self._chat_json(
+            TRANSLATE_SYSTEM,
+            user,
+            task_type="parse_translate",
+            model_override=translate_model,
+        )
         translations = data.get("translations") if isinstance(data, dict) else None
         if not isinstance(translations, list):
             return {}
@@ -691,6 +745,10 @@ class StudyParser:
             target_hits = in_article_target_words(self.target_tiers, raw.paragraphs)
             _targets, target_labels = load_target_tier_words()
             user += build_target_words_prompt_block(target_hits, target_labels)
+        # v3.4 · 精读风格预设注入
+        profile_block = get_parsing_profile_block(getattr(llm, "profile", "editorial"))
+        if profile_block:
+            user += profile_block
         data = await self._chat_json(STUDY_SYSTEM, user, task_type="parse_study")
         if not isinstance(data, dict):
             raise ValueError("阶段 B 返回结构不是 JSON 对象")

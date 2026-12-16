@@ -590,6 +590,7 @@ async def cmd_weekly_digest(args: argparse.Namespace) -> int:
         theme=args.card_template or "",
         brand_name=args.brand_name or "",
         force=bool(args.force),
+        notify=bool(getattr(args, "weekly_notify", False)),
         settings=settings,
         storage=storage,
         output_root=Path(args.output) if args.output else None,
@@ -599,6 +600,48 @@ async def cmd_weekly_digest(args: argparse.Namespace) -> int:
         return 0
     print(f"  ✗ 周刊生成失败：{result.get('error') or '未知原因'}")
     return 1
+
+
+async def cmd_import_file(args: argparse.Namespace) -> int:
+    """v3.4：导入本地 .txt / .md / .pdf 文档进入候选池，可选立即解析。"""
+
+    from src.local_import import import_local_file
+    from src.models import ArticleStatus
+
+    ensure_dirs()
+    storage = Storage()
+    raw = import_local_file(
+        args.import_file,
+        title=getattr(args, "title", "") or "",
+        private_only=bool(getattr(args, "private", False)),
+    )
+    aid = storage.upsert_article(raw, status=ArticleStatus.FETCHED)
+    print(f"  ✓ 本地文档已导入：{aid} · {raw.title}（{raw.word_count} 词，private_only={raw.private_only}）")
+    if getattr(args, "parse", False):
+        from src.parser import ParseService
+
+        svc = ParseService(storage=storage, settings=load_settings())
+        outcome = await svc.parse_by_id(aid, force_rule_only=bool(args.force_rule_only), publish=False)
+        print(f"  ✓ 解析完成：mode={outcome.get('mode')} ok={outcome.get('ok')}")
+    return 0
+
+
+def cmd_pack_video(args: argparse.Namespace) -> int:
+    """v3.4：将已有素材包的卡片 + 双语音频 + SRT 字幕合成为有声短视频 MP4。"""
+
+    from src import social_bridge as social
+    from src.video_composer import compose_pack_video
+
+    ensure_dirs()
+    pack_dir = social.resolve_pack_dir(args.pack_video, social.CREATOR_OUTPUT_DIR)
+    res = compose_pack_video(
+        pack_dir,
+        aspect=getattr(args, "video_aspect", "9x16") or "9x16",
+        burn_subtitles=True,
+        output_root=social.CREATOR_OUTPUT_DIR,
+    )
+    print(f"  ✓ 短视频合成完成：{res['file']}（{res['slides_count']} 张卡 · {res['duration_sec']}s）")
+    return 0
 
 
 def cmd_save_draft(args: argparse.Namespace) -> int:
@@ -771,6 +814,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="v3.3 每周精选周刊：汇总本周高分外刊，生成《LexiPress 周刊》A4 PDF + 小红书周刊卡片 + 公众号周报富文本",
     )
     mode.add_argument(
+        "--import-file",
+        default="",
+        help="v3.4 导入本地 .txt / .md / .pdf 英文文档进入候选池（可搭配 --title / --private / --parse）",
+    )
+    mode.add_argument(
+        "--pack-video",
+        default="",
+        help="v3.4 将指定素材包目录（output/creator/<pack>）合成为有声跟读短视频 MP4（需本机 ffmpeg）",
+    )
+    mode.add_argument(
         "--desktop",
         action="store_true",
         help="启动 LexiPress 原生桌面应用（内置后台 + WebView2 窗口，缺 pywebview 时自动回退 Edge --app=）",
@@ -808,6 +861,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--daily-notify", action="store_true", help="--daily-run 完成后按 autopilot 配置发送桌面/Webhook 战报通知")
     parser.add_argument("--week", default="", help="--weekly-digest 指定 ISO 周（如 2026-W51，默认最近 7 天）")
     parser.add_argument("--days", type=int, default=7, help="--weekly-digest 滚动回溯天数（默认 7）")
+    parser.add_argument("--weekly-notify", action="store_true", help="--weekly-digest 完成后发送桌面/Webhook 战报通知")
+    parser.add_argument("--title", default="", help="--import-file 手动指定文章标题")
+    parser.add_argument("--private", action="store_true", help="--import-file 标记为仅本地精读，不参与 autopublish")
+    parser.add_argument("--parse", action="store_true", help="--import-file 入库后立即执行精读解析")
+    parser.add_argument("--make-video", action="store_true", help="--creator-pack 完成后同时合成短视频 MP4（需本机 ffmpeg）")
+    parser.add_argument("--video-aspect", choices=["9x16", "16x9"], default="9x16", help="短视频画幅比例（默认 9x16 竖屏）")
     parser.add_argument("--pdf-notes", action="store_true", help="--creator-pack 同时生成分栏笔记版 PDF（*_notes.pdf）")
     parser.add_argument("--cover-title-zh", default="", help="--creator-pack 手动改写封面中文标题")
     parser.add_argument("--brand-name", default="", help="--creator-pack 单次覆盖卡片/PDF 品牌落款")
@@ -916,6 +975,10 @@ def main(argv: list[str] | None = None) -> int:
             return asyncio.run(cmd_daily_run(args))
         if args.weekly_digest:
             return asyncio.run(cmd_weekly_digest(args))
+        if args.import_file:
+            return asyncio.run(cmd_import_file(args))
+        if args.pack_video:
+            return cmd_pack_video(args)
         if args.save_draft:
             return cmd_save_draft(args)
         if args.desktop:

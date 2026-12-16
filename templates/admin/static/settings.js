@@ -74,6 +74,13 @@
       fillSelect('[data-role="card-theme"]', res.data.card_themes || []);
       fillSelect('[data-role="overflow-mode"]', res.data.overflow_modes || [], ['auto · 拆上/下篇', 'compact · 压缩装页', 'none · 不处理']);
       fillSelect('[data-role="webhook-provider"]', res.data.webhook_providers || ['generic', 'feishu', 'dingtalk', 'wecom', 'telegram']);
+      var profiles = res.data.parsing_profiles || [
+        { id: 'editorial', label: '外刊深度精读（默认）' },
+        { id: 'ielts_toefl', label: '雅思 / 托福学术备考' },
+        { id: 'kaoyan', label: '考研英语精读' },
+        { id: 'briefing', label: '科技与商业快读简报' }
+      ];
+      fillSelect('[data-role="parsing-profile"]', profiles.map(function (p) { return p.id; }), profiles.map(function (p) { return p.label; }));
       var whState = document.querySelector('[data-role="webhook-state"]');
       if (whState) {
         whState.textContent = res.data.webhook_url_set
@@ -280,6 +287,47 @@
     finally { this.disabled = false; }
   });
 
+  async function loadWeeklySchedulerStatus() {
+    var badge = document.querySelector('[data-role="weekly-scheduler-badge"]');
+    if (!badge) return;
+    try {
+      var res = await api('/api/scheduler/weekly');
+      var d = res.data || {};
+      badge.textContent = !d.supported ? '非 Windows' : (d.installed ? ('已启用 · 下次 ' + (d.next_run || '待定')) : '未注册周刊任务');
+    } catch (e) { badge.textContent = '状态读取失败'; }
+  }
+  document.querySelector('[data-action="weekly-scheduler-install"]') && document.querySelector('[data-action="weekly-scheduler-install"]').addEventListener('click', async function () {
+    var out = document.querySelector('[data-role="weekly-autopilot-result"]');
+    this.disabled = true;
+    try {
+      var ap = (payloadCache.sections && payloadCache.sections.autopilot) || {};
+      var res = await api('/api/scheduler/weekly', {
+        method: 'PUT',
+        body: {
+          weekly_enabled: true,
+          weekly_day: ap.weekly_day || 'SUN',
+          weekly_time: ap.weekly_time || '20:00',
+          weekly_top: Number(ap.weekly_top || 6),
+          weekly_days: Number(ap.weekly_days || 7)
+        }
+      });
+      if (out) out.textContent = '✓ ' + (res.message || '周刊定时任务已注册');
+      await loadWeeklySchedulerStatus();
+    } catch (e) { if (out) out.textContent = '✗ ' + e.message; }
+    finally { this.disabled = false; }
+  });
+  document.querySelector('[data-action="weekly-scheduler-remove"]') && document.querySelector('[data-action="weekly-scheduler-remove"]').addEventListener('click', async function () {
+    var out = document.querySelector('[data-role="weekly-autopilot-result"]');
+    this.disabled = true;
+    try {
+      var res = await api('/api/scheduler/weekly', { method: 'DELETE' });
+      if (out) out.textContent = '✓ ' + (res.message || '周刊定时任务已移除');
+      await loadWeeklySchedulerStatus();
+    } catch (e) { if (out) out.textContent = '✗ ' + e.message; }
+    finally { this.disabled = false; }
+  });
+
   loadSettings();
   loadGlossary();
+  loadWeeklySchedulerStatus();
 })();
