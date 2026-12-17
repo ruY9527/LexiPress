@@ -1,0 +1,480 @@
+{
+  "id": "2026-12-16-quanta-magazine-these-asteroids-are-spinning-so-fast-they-should-self-destru",
+  "url_hash": "01527e27484c4de63783362d370300681415c9f9eae4db472f4e0bb9defecbc1",
+  "title": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
+  "editorial_note": "",
+  "source": "Quanta Magazine",
+  "source_id": "quanta",
+  "author": "Robin George Andrews",
+  "published_at": "2026-12-16",
+  "original_url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216",
+  "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Spinning-Asteroids-cr.Raven-Jiang-Social.jpg",
+  "local_cover": "media/2026-12-16-quanta-magazine-these-asteroids-are-spinning-so-fast-they-should-self-destru/cover.webp",
+  "local_media": {
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/Spinning-Asteroids-cr.Raven-Jiang-Social.jpg": "media/2026-12-16-quanta-magazine-these-asteroids-are-spinning-so-fast-they-should-self-destru/cover.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/Spinning-Asteroids-cr.Raven-Jiang-Lede-scaled.webp": "media/2026-12-16-quanta-magazine-these-asteroids-are-spinning-so-fast-they-should-self-destru/img_77f398a2.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/Dimorphos_crNASA-02_dimorphos_compillation_HD.webp": "media/2026-12-16-quanta-magazine-these-asteroids-are-spinning-so-fast-they-should-self-destru/img_4bfd2c03.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/Rubin-Observatory_2024_0521_Rubin_Drone_Aerials_BoninDJI_20240521173520_0120_D-HDR37-scaled.webp": "media/2026-12-16-quanta-magazine-these-asteroids-are-spinning-so-fast-they-should-self-destru/img_b23bc492.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/YangMillsAI-crKristinaArmtiage-Default.webp": "media/2026-12-16-quanta-magazine-these-asteroids-are-spinning-so-fast-they-should-self-destru/img_c019051f.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/Qualia_BoltzmannBrains-crOlgaKhaletskaya-Default.webp": "media/2026-12-16-quanta-magazine-these-asteroids-are-spinning-so-fast-they-should-self-destru/img_c7e10485.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/11/UltralightDarkMatter-crCelsiusPictor-Default.webp": "media/2026-12-16-quanta-magazine-these-asteroids-are-spinning-so-fast-they-should-self-destru/img_5c4c3a25.webp"
+  },
+  "tags": [
+    "Physics",
+    "Science & Health"
+  ],
+  "primary_category": "science",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 1777,
+  "read_time_min": 9,
+  "score": 9.2,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-17T02:00:04+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Imagine spinning pizza dough around with your hands: Whirl too fast, and dough will splatter across the walls. The same is thought to be true of most asteroids. “If you spin them fast, they just disappear,” said Dmitrii…",
+    "takeaways": [
+      "Imagine spinning pizza dough around with your hands: Whirl too fast, and dough will splatter across the walls. The same…",
+      "Rubin, sitting atop a Chilean mountain, is an immensely powerful observatory. Due to its enormous field of view and its…",
+      "If we have to defend the planet from a killer asteroid, space agencies would prefer to send a reconnaissance spacecraft…"
+    ],
+    "background": "来自 Quanta Magazine，发布于 2026-12-16。",
+    "structure": "全文 40 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/Spinning-Asteroids-cr.Raven-Jiang-Lede-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Raven Jiang for Quanta Magazine",
+      "zh": "江瑞文为Quanta Magazine拍摄",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Imagine spinning pizza dough around with your hands: Whirl too fast, and dough will splatter across the walls. The same is thought to be true of most asteroids. “If you spin them fast, they just disappear,” said Dmitrii Vavilov, an astronomer at the University of Washington.",
+      "zh": "想象一下用手旋转披萨面团：旋转太快，面团会溅到墙上。大多数小行星也是如此。华盛顿大学天文学家德米特里·瓦维洛夫（Dmitrii Vavilov）说：“如果你快速旋转它们，它们就会消失。”",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "But new discoveries are upending this assumption in a big way. Astronomers recently spotted dozens of asteroids spinning like figure skaters while somehow remaining intact. The observations suggest we need new theories to explain the structures of these mysterious solar system bodies.",
+      "zh": "但新的发现正在很大程度上颠覆这一假设。天文学家最近发现数十颗小行星像花样滑冰运动员一样旋转，但不知何故保持完好。观测结果表明，我们需要新的理论来解释这些神秘太阳系天体的结构。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Asteroids aren’t interchangeable rocks lounging about in space. Some are brimming with water and carbon, while others are stony and suffused with metal. Some are rigid, monolithic monsters, but most — by some estimates, the vast majority — have the disunity of a children’s ball pit.",
+      "zh": "小行星并不是在太空中闲逛的可互换岩石。有些充满了水和碳，而另一些则是石质且充满金属。有些是僵化的、整体的怪物，但大多数——根据一些估计，绝大多数——都像儿童球坑一样不团结。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Scientists have a rule of thumb for these asteroids — if they spin on their axis faster than once every 2.2 hours, they must be small, no bigger than 150 to 200 meters or so in diameter. Any larger than that, and the immense rotational forces acting on them would tear them apart. But whenever scientists try to put natural phenomena into neat boxes, nature tends to laugh. Case in point: After looking through some of the earliest images taken by the Vera C. Rubin Observatory, Vavilov and his colleagues found 66 asteroids spinning much faster than once every 2.2 hours. Almost all of them are bigger than 150 meters across. And, as reported in a preprint, a pair of them are at least 2 kilometers across, and both spin once every five or so minutes.",
+      "zh": "科学家们对这些小行星有一条经验法则——如果它们绕轴自转的速度超过每 2.2 小时一次，那么它们一定很小，直径不超过 150 到 200 米左右。如果大于这个值，作用在它们上的巨大旋转力就会将它们撕裂。但每当科学家试图将自然现象放入整齐的盒子中时，大自然往往会发笑。典型的例子：在查看了维拉·C·鲁宾天文台拍摄的一些最早的图像后，瓦维洛夫和他的同事发现 66 颗小行星的旋转速度远高于每 2.2 小时旋转一次。几乎所有的直径都超过150米。而且，正如预印本中报道的那样，其中一对直径至少为 2 公里，并且每五分钟左右旋转一次。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Asteroids like this shouldn’t exist. Most are thought to be fragile collections of boulders, which should easily succumb to spin-based self-destruction. And yet, here are 66 asteroids pirouetting like defiant rocky ballerinas. “Maybe we need some new ideas, or to edit our theories and our models and our understanding here,” said Sarah Greenstreet, an astronomer at the University of Washington and one of the authors of the preprint.",
+      "zh": "像这样的小行星不应该存在。大多数被认为是脆弱的巨石集合，很容易因旋转而自毁。然而，这里有 66 颗小行星像挑衅的岩石芭蕾舞演员一样旋转。 “也许我们需要一些新想法，或者编辑我们的理论、模型和理解，”华盛顿大学天文学家、预印本的作者之一莎拉·格林斯特里特 (Sarah Greenstreet) 说。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Working out what’s going on here won’t just enlighten scientists as to how asteroids — and rocky planets, their considerably bigger siblings — first took shape. It will also have pragmatic consequences. Very rarely, large asteroids strike Earth. Space agencies have the technology to divert these threats, chiefly by ramming into them with spacecraft.",
+      "zh": "弄清这里发生的事情不仅能让科学家们了解小行星和岩石行星，以及它们的更大的兄弟姐妹，是如何最初形成的。它还将产生务实的后果。大型小行星撞击地球的情况非常罕见。航天机构拥有转移这些威胁的技术，主要是用航天器撞击它们。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "“You want to really know what your object is made of before you try and deflect it,” said Federica Spoto, an asteroid dynamicist at the Harvard-Smithsonian Center for Astrophysics. Firing something at a rigid monolith is quite a different prospect from attacking a crumbly space rock. When it comes to saving the world, Spoto added, “you don’t want to shoot blindly.”",
+      "zh": "哈佛-史密森天体物理中心的小行星动力学家费代丽卡·斯波托说：“在尝试使其偏转之前，你需要真正了解你的物体是由什么构成的。”向坚硬的巨石发射物体与攻击易碎的太空岩石是完全不同的情况。当谈到拯救世界时，斯波托补充道，“你不想盲目射击。”",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "In 2022, NASA’s DART spacecraft — that’s Double Asteroid Redirection Test — crashed into an asteroid. The idea was to see if the impact could change its orbit, just in case one like it was earthward bound in the future. DART demonstrated, with aplomb, that it could — while also revealing just how flimsy many of these rocks are.",
+      "zh": "2022 年，NASA 的 DART 航天器（即双小行星重定向测试）撞上了一颗小行星。这个想法是为了看看这次撞击是否会改变它的轨道，以防万一将来像它一样向地球飞去。 DART 沉着地证明了它的能力，同时也揭示了许多这些岩石是多么脆弱。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "DART’s target, Dimorphos, was like many others visited by spacecraft: a rubble pile. These asteroids are “made of smaller rocks held together by gravity,” Vavilov said.",
+      "zh": "DART 的目标 Dimorphos 与航天器访问的许多其他目标一样：一片瓦砾堆。瓦维洛夫说，这些小行星“由较小的岩石通过重力聚集在一起组成”。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "![A close-up view of the asteroid Dimorphos, showing its rock- and boulder-covered surface.](https://www.quantamagazine.org/wp-content/uploads/2026/12/Dimorphos_crNASA-02_dimorphos_compillation_HD.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "NASA’s DART spacecraft captured this view of the asteroid Dimorphos in 2022. The asteroid is a rubble pile, made of rocks loosely held together by gravity.",
+      "zh": "NASA 的 DART 航天器于 2022 年拍摄到了小行星 Dimorphos 的这张照片。这颗小行星是一堆碎石，由重力松散地聚集在一起的岩石组成。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "NASA/Johns Hopkins APL",
+      "zh": "NASA/约翰·霍普金斯 APL",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Since at least the 1980s, astronomers have suspected that most large asteroids are like this, and the recent fleet of asteroid-approaching spacecraft seemed to validate that idea. Only a few asteroids appeared to be rigid stony shards, and they were usually quite small.",
+      "zh": "至少从 20 世纪 80 年代开始，天文学家就怀疑大多数大型小行星都是这样的，最近接近小行星的航天器似乎证实了这一想法。只有少数小行星看起来是坚硬的石质碎片，而且它们通常很小。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "More evidence for this view came from the way asteroids spin. Several things can make an asteroid rotate, including a collision with another one. Often, sunlight is the accelerant: When a slowly rotating asteroid’s sunward side gets hot, then turns to face the darkness, the release of that heat back into space acts like a small thruster. “That can cause an object to spin pretty quickly,” said Sean Stokes, a planetary defense researcher at Lawrence Livermore National Laboratory in California.",
+      "zh": "这一观点的更多证据来自小行星的旋转方式。有几种因素可以使小行星旋转，包括与另一颗小行星的碰撞。通常，阳光是促进剂：当一颗缓慢旋转的小行星的向阳面变热，然后转向面向黑暗时，热量会释放回太空，就像一个小型推进器。加利福尼亚州劳伦斯利弗莫尔国家实验室的行星防御研究员肖恩·斯托克斯说：“这可能会导致物体快速旋转。”",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Astronomers in the early 20th century began to catalog these spinning asteroids, and by the mid-1990s, they couldn’t find any larger than a kilometer across spinning faster than once every 2.2 hours. As telescope technology improved, smaller asteroids around 200 meters across were found spinning madly, but the 2.2-hour barrier held.",
+      "zh": "20 世纪初，天文学家开始对这些旋转的小行星进行编目，到 20 世纪 90 年代中期，他们找不到任何直径大于 1 公里且旋转速度超过每 2.2 小时一次的小行星。随着望远镜技术的进步，人们发现直径约 200 米的较小小行星正在疯狂旋转，但 2.2 小时的障碍仍然存在。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "The limit supported the idea that almost all asteroids are rubble piles. Those big asteroids just can’t rotate past the speed limit without breaking up. And while a handful of heftier asteroids defying this barrier were known, these were the exceptions that proved the rule.",
+      "zh": "这一极限支持了几乎所有小行星都是碎石堆的观点。那些大的小行星无法旋转超过速度限制而不解体。虽然已知有少数较小的小行星挑战了这一障碍，但这些都是证明了这一规则的例外。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "In 2026, the spin barrier was still seen as more or less steadfast. Then the Rubin telescope opened its eyes.",
+      "zh": "2026 年，自旋势垒仍被认为或多或少是稳定的。然后鲁宾望远镜睁开了眼睛。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Rubin, sitting atop a Chilean mountain, is an immensely powerful observatory. Due to its enormous field of view and its house-size nest of mirrors, it can drink up the faintest reflected light from the farthest reaches of the solar system. It’s forecast to find a staggering 3.7 million new asteroids in the belt, along with 89,000 near-Earth asteroids, over the next decade.",
+      "zh": "鲁宾天文台坐落在智利山顶，是一座极其强大的天文台。由于其巨大的视野和房屋大小的镜子巢，它可以吸收来自太阳系最远区域的最微弱的反射光。预计未来十年，该小行星带将发现惊人的 370 万颗新小行星，以及 89,000 颗近地小行星。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Rubin became fully operational by June 2026. But even the initial data, from when the telescope was still being fine-tuned, allowed Vavilov, Greenstreet, and Siegfried Eggl of the University of Illinois, Urbana-Champaign to find 66 superfast rotator asteroids spinning quicker than once every 2.2 hours.",
+      "zh": "鲁宾望远镜于 2026 年 6 月全面投入运行。但即使是望远镜仍在微调时的初始数据，伊利诺伊大学厄巴纳-香槟分校的瓦维洛夫、格林斯特里特和西格弗里德·埃格尔也发现了 66 颗超快自转小行星，其旋转速度超过每 2.2 小时旋转一次。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "![The Vera C. Rubin Observatory sits on a mountaintop in Chile.](https://www.quantamagazine.org/wp-content/uploads/2026/12/Rubin-Observatory_2024_0521_Rubin_Drone_Aerials_BoninDJI_20240521173520_0120_D-HDR37-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Images taken by the powerful Vera C. Rubin Observatory in Chile revealed at least 66 asteroids spinning faster than expected for their size.",
+      "zh": "智利强大的维拉·C·鲁宾天文台拍摄的图像显示，至少有 66 颗小行星的旋转速度比预期的大小要快。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Olivier Bonin/SLAC National Accelerator Laboratory",
+      "zh": "Olivier Bonin/SLAC 国家加速器实验室",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Most remarkable are the two giants. One of them, roughly 2 kilometers long, spins once every 5.34 minutes. The other is 2.5 kilometers across and spins once every 4.18 minutes, making it the largest ultrafast rotator asteroid ever found. Astronomers struggle to imagine what it would be like to stand on the surface of this pinwheeling space rock. “I get motion sickness even going in a car,” Spoto said. “I think I would die on top of this one.”",
+      "zh": "最引人注目的是两个巨人。其中一根长约 2 公里，每 5.34 分钟旋转一圈。另一颗直径为 2.5 公里，每 4.18 分钟旋转一次，使其成为迄今为止发现的最大的超快自转小行星。天文学家很难想象站在这块风车般的太空岩石表面会是什么样子。 “即使坐车我也会晕车，”斯波托说。 “我想我会死在这个上面。”",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "But all this rotation raises some questions: Just what are these whirligigs made of? And if they’re not made of the same stuff that most other asteroids are, then where, exactly, did they come from?",
+      "zh": "但所有这些旋转都引发了一些问题：这些旋转装置到底是由什么制成的？如果它们的成分与大多数其他小行星不同，那么它们到底来自哪里？",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Based on their color, the study’s authors think that the two large asteroids are C-types, rocky objects rich in carbon-bearing compounds and hydrous minerals like clays. Asteroids like this tend to be crumbly, said Cristina Thomas, a planetary astronomer at Northern Arizona University. We know because spacecraft that have touched down on them to grab some of their pebbles found that they can have the consistency of cappuccino foam.",
+      "zh": "根据颜色，该研究的作者认为这两颗大型小行星属于 C 型，是富含含碳化合物和粘土等含水矿物的岩石物体。北亚利桑那大学的行星天文学家克里斯蒂娜·托马斯说，像这样的小行星往往很易碎。我们知道，因为降落在它们身上并抓取一些卵石的航天器发现它们可以具有卡布奇诺泡沫的稠度。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "It would make more sense if these tremendous spinners were run through with tougher stuff — more rigid rocks, or perhaps even a bunch of metal. “In order to keep their structure, they must be very strong,” said Sabina Rǎducan, a planetary scientist at the Free University of Brussels.",
+      "zh": "如果这些巨大的旋转器用更坚硬的东西（更坚硬的岩石，甚至一堆金属）来运行，那就更有意义了。 “为了保持它们的结构，它们必须非常坚固，”布鲁塞尔自由大学的行星科学家萨宾娜·拉杜坎(Sabina Rǎducan)说。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "A metallic interior layered with a bunch of rock makes scientists think of planets. The four inner planets — Mercury, Venus, Earth, and Mars — are all rocky worlds with metal-rich interiors. Most scientists think that they initially took shape when a cascade of large asteroid-like objects slammed into one another. This titanic pileup generated a lot of heat, as did all the radioactively decaying elements swept up in the fracas. Surrounded by enough rocky insulation, the insides of these protoplanets became gooey and molten. The denser elements, like iron, then sank into their deep cores, while the lighter silicate-bearing rocks floated up top.",
+      "zh": "金属内部覆盖着一堆岩石，让科学家们想到了行星。四颗内行星——水星、金星、地球和火星——都是岩石世界，内部富含金属。大多数科学家认为，它们最初是在一系列大型类似小行星的物体相互撞击时形成的。这场巨大的连环连环事故产生了大量的热量，所有放射性衰变元素也被卷入这场骚乱中。这些原行星被足够多的岩石绝缘体包围，内部变得粘稠且熔化。密度较大的元素（如铁）随后沉入其深处的核心，而较轻的含硅酸盐岩石则漂浮在顶部。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "This process, known as planetary differentiation, isn’t exclusive to planets. Vesta, a 525-kilometer-long mega-asteroid in the belt, also experienced this internal rearrangement. Thanks to NASA’s Dawn spacecraft, which studied Vesta up close, we know that this sizable space rock has a crust, a mantle, and a core, a little like Earth. These differentiated geologic layers are considerably more compact, rigid, and mechanically strong than rubble piles.",
+      "zh": "这个过程被称为行星分化，并不是行星所独有的。灶神星是该带中一颗长达 525 公里的巨型小行星，也经历了这种内部重新排列。感谢美国宇航局的黎明号宇宙飞船对灶神星进行了近距离研究，我们知道这块巨大的太空岩石有地壳、地幔和核心，有点像地球。这些不同的地质层比碎石堆更致密、更坚硬、机械强度也更高。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "It’s easy to imagine that several other planetary embryos like Vesta once existed. And big asteroids make for big targets. Throw one at another, and boom — you’ve just sent huge pieces of them spinning off into space.",
+      "zh": "很容易想象，像灶神星这样的其他几个行星胚胎曾经存在过。大的小行星会成为大的目标。将它们扔向另一个，然后轰隆隆——你刚刚将它们的巨大碎片送入了太空。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Several of these 66 superfast rotators, then — particularly the two giant ones — “may be the shards of the interiors of seriously large asteroids that formed early on,” Greenstreet said. And as the science of building planets is also debated, these spinning objects “are giving us a new probe and understanding into the process by which asteroids and planets can form.”",
+      "zh": "格林斯特里特说，这 66 个超高速旋转体中的几个——尤其是两个巨大的——“可能是早期形成的大型小行星内部的碎片”。由于建造行星的科学也存在争议，这些旋转物体“为我们提供了对小行星和行星形成过程的新探索和理解。”",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "They may also shift our understanding as to what kinds of asteroids can threaten Earth.",
+      "zh": "它们还可能改变我们对哪些类型的小行星会威胁地球的理解。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "When the DART spacecraft hit the asteroid Dimorphos, it didn’t just transfer its momentum to the asteroid. Because Dimorphos is a rubble pile, a huge amount of material was blasted off its surface. This spray acted like a temporary rocket booster, giving Dimorphos a far greater backward impulse. It made DART deflect the asteroid more than expected.",
+      "zh": "当 DART 航天器撞击小行星 Dimorphos 时，它不仅仅将动量转移到小行星上。由于迪莫弗斯是一片碎石堆，大量物质从其表面被炸飞。这种喷雾就像一个临时的火箭助推器，给迪莫弗斯带来更大的向后冲力。它使 DART 使小行星偏转的程度超出了预期。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Conversely, trying to ram a rapidly spinning, super-tough asteroid would not generate the same kind of rocky spray, meaning you would get a weaker deflection — literally less bang for your buck. In this case, Rǎducan said, you would need additional spacecraft to ram it, one after another.",
+      "zh": "相反，尝试撞击一颗快速旋转、超坚韧的小行星不会产生同样类型的岩石喷雾，这意味着你会得到较弱的偏转——实际上更划算。拉杜坎说，在这种情况下，你需要额外的航天器来撞击它，一个接一个。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "“For planetary defense, it absolutely matters whether an object is this loosely held together aggregate of a bunch of small things, or if it’s a solid chunk of rock,” Greenstreet said. Even now, after these 66 have been identified, most asteroids are still thought to be rubble piles. But, she added, “it looks like there’s more of these solid bodies as well than we originally thought.”",
+      "zh": "格林斯特里特说：“对于行星防御来说，一个物体是由一堆小东西松散地聚集在一起，还是一块坚固的岩石，这绝对很重要。”即使现在，在这 66 颗小行星被识别之后，大多数小行星仍然被认为是碎石堆。但是，她补充道，“看起来这些固体的数量比我们最初想象的还要多。”",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "If we have to defend the planet from a killer asteroid, space agencies would prefer to send a reconnaissance spacecraft to the interloper first to nail down its composition and internal structure. But if time is short, we can rely on our telescopes to give us clues. If we see that the incoming asteroid is breaking the spin barrier, it may be safe to assume it’s an especially tough cookie — one that might need a bigger thwack.",
+      "zh": "If we have to defend the planet from a killer asteroid, space agencies would prefer to send a reconnaissance spacecraft to the interloper first to nail down its composition and internal structure.但如果时间紧迫，我们可以依靠望远镜为我们提供线索。 If we see that the incoming asteroid is breaking the spin barrier, it may be safe to assume it’s an especially tough cookie — one that might need a bigger thwack.",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "![Illustration of a field with a peak and a trough with equations and diagrams in the background](https://www.quantamagazine.org/wp-content/uploads/2026/12/YangMillsAI-crKristinaArmtiage-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/Qualia_BoltzmannBrains-crOlgaKhaletskaya-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/11/UltralightDarkMatter-crCelsiusPictor-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "rely on",
+      "surface": "rely on",
+      "context_en": "But if time is short, we can rely on our telescopes to give us clues.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "依靠；取决于",
+      "note": "外刊高频地道搭配",
+      "para_index": 36,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "rule of thumb",
+      "surface": "rule of thumb",
+      "context_en": "Scientists have a rule of thumb for these asteroids — if they spin on their axis faster than once every 2.2 hours, they must be small, no bigger than 150 to 200 meters or so in diameter.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "经验法则",
+      "note": "外刊高频地道搭配",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "due to",
+      "surface": "Due to",
+      "context_en": "Due to its enormous field of view and its house-size nest of mirrors, it can drink up the faintest reflected light from the farthest reaches of the solar system.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "由于；因为",
+      "note": "外刊高频地道搭配",
+      "para_index": 19,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "astronomer",
+      "surface": "astronomer",
+      "context_en": "“If you spin them fast, they just disappear,” said Dmitrii Vavilov, an astronomer at the University of Washington.",
+      "phonetic": "/ə.ˈstɹɑ.nə.mɚ/",
+      "pos": "noun",
+      "meaning_zh": "研究天文学、星星或物理宇宙的人；研究领域是天文学或天体物理学的科学家",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "university",
+      "surface": "University",
+      "context_en": "“If you spin them fast, they just disappear,” said Dmitrii Vavilov, an astronomer at the University of Washington.",
+      "phonetic": "/juːnɪˈvɜːsətiː/",
+      "pos": "n.",
+      "meaning_zh": "高等教育机构（通常接受 17 岁或 18 岁左右的学生，具体取决于国家/地区，但在某些特殊情况下也可以接受年龄较小的学生），对科目进行深入学习和研究并提供学位。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "washington",
+      "surface": "Washington",
+      "context_en": "“If you spin them fast, they just disappear,” said Dmitrii Vavilov, an astronomer at the University of Washington.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "华盛顿",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "discoveries",
+      "surface": "discoveries",
+      "context_en": "But new discoveries are upending this assumption in a big way.",
+      "phonetic": "/dɪsˈkʌvəɹiz/",
+      "pos": "noun",
+      "meaning_zh": "发现了一些东西。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "assumption",
+      "surface": "assumption",
+      "context_en": "But new discoveries are upending this assumption in a big way.",
+      "phonetic": "/əˈsʌmp.ʃən/",
+      "pos": "n.",
+      "meaning_zh": "承担、承担或承担自己的行为；采取或采用的行为。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "astronomers",
+      "surface": "Astronomers",
+      "context_en": "Astronomers recently spotted dozens of asteroids spinning like figure skaters while somehow remaining intact.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "研究天文学、星星或物理宇宙的人；研究领域是天文学或天体物理学的科学家",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "observations",
+      "surface": "observations",
+      "context_en": "The observations suggest we need new theories to explain the structures of these mysterious solar system bodies.",
+      "phonetic": "/ˌɒbzəˈveɪʃənz/",
+      "pos": "noun",
+      "meaning_zh": "观察的行为以及被观察的事实（参见观察）",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "structures",
+      "surface": "structures",
+      "context_en": "The observations suggest we need new theories to explain the structures of these mysterious solar system bodies.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "由不同部分组成的有凝聚力的整体。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "mysterious",
+      "surface": "mysterious",
+      "context_en": "The observations suggest we need new theories to explain the structures of these mysterious solar system bodies.",
+      "phonetic": "/mɪˈstɪəɹi.əs/",
+      "pos": "adj.",
+      "meaning_zh": "来历不明。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "CET-4"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 5,
+      "en": "Scientists have a rule of thumb for these asteroids — if they spin on their axis faster than once every 2.2 hours, they must be small, no bigger than 150 to 200 meters or so in diameter.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 37 词",
+      "zh": "科学家们对这些小行星有一条经验法则——如果它们绕轴自转的速度超过每 2.2 小时一次，那么它们一定很小，直径不超过 150 到 200 米左右。"
+    },
+    {
+      "id": "s2",
+      "para_index": 5,
+      "en": "And, as reported in a preprint, a pair of them are at least 2 kilometers across, and both spin once every five or so minutes.",
+      "structure": "并列/分句结构 · 共 25 词",
+      "zh": "而且，正如预印本中报道的那样，其中一对直径至少为 2 公里，并且每五分钟左右旋转一次。"
+    },
+    {
+      "id": "s3",
+      "para_index": 6,
+      "en": "“Maybe we need some new ideas, or to edit our theories and our models and our understanding here,” said Sarah Greenstreet, an astronomer at the University of Washington and one of the authors of the preprint.",
+      "structure": "并列/分句结构 · 共 36 词",
+      "zh": "“也许我们需要一些新想法，或者编辑我们的理论、模型和理解，”华盛顿大学天文学家、预印本的作者之一莎拉·格林斯特里特 (Sarah Greenstreet) 说。"
+    },
+    {
+      "id": "s4",
+      "para_index": 7,
+      "en": "Working out what’s going on here won’t just enlighten scientists as to how asteroids — and rocky planets, their considerably bigger siblings — first took shape.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "弄清这里发生的事情不仅能让科学家们了解小行星和岩石行星，以及它们的更大的兄弟姐妹，是如何最初形成的。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

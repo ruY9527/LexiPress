@@ -1,0 +1,432 @@
+{
+  "id": "2026-12-16-hacker-news-top-redis-confirms-breach-8-4-mb-of-backups-from-26-customer-dat",
+  "url_hash": "1b120732bd2e080f5d992432c1ef89283191dc8d7aa9dc3a74b7f86e8101d456",
+  "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "wondersky",
+  "published_at": "2026-12-16",
+  "original_url": "https://redis.io/blog/security-incident-redis-development-systems-122026",
+  "cover_image": "https://cdn.sanity.io/images/sy1jschh/production/bda4a9c6461b0d88c3f1e02386debdc8627e0725-1200x628.png?w=1200&h=630&fit=crop",
+  "local_cover": "media/2026-12-16-hacker-news-top-redis-confirms-breach-8-4-mb-of-backups-from-26-customer-dat/cover.webp",
+  "local_media": {
+    "https://cdn.sanity.io/images/sy1jschh/production/bda4a9c6461b0d88c3f1e02386debdc8627e0725-1200x628.png?w=1200&h=630&fit=crop": "media/2026-12-16-hacker-news-top-redis-confirms-breach-8-4-mb-of-backups-from-26-customer-dat/cover.webp"
+  },
+  "tags": [
+    "Cybersecurity",
+    "Software"
+  ],
+  "primary_category": "engineering",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 966,
+  "read_time_min": 5,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-17T02:01:49+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Security Incident: Update on Redis development systems and software releases",
+    "takeaways": [
+      "Security Incident: Update on Redis development systems and software releases",
+      "What we have done",
+      "Speak to a Redis expert and learn more about enterprise-grade Redis today."
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-16。",
+    "structure": "全文 32 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Security Incident: Update on Redis development systems and software releases",
+      "zh": "安全事件：Redis 开发系统和软件版本更新",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Last updated: December 16, 2026, 18:00 UTC",
+      "zh": "最后更新时间：2026 年 12 月 16 日 18:00 世界标准时间",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "December 16, 2026, 18:00 UTC: Redis Open Source package signing update",
+      "zh": "2026 年 12 月 16 日 18:00 UTC：Redis 开源包签名更新",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "None of the official Redis client libraries were affected.",
+      "zh": "官方 Redis 客户端库均未受到影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "As part of our response to this incident, we replaced the previous Open Source Redis signing key and created separate signing keys for APT and RPM. We are improving our security posture further by generating signatures in AWS Key Management Service (AWS KMS), which keeps the private signing keys out of GitHub Actions.",
+      "zh": "作为对此事件响应的一部分，我们替换了之前的开源 Redis 签名密钥，并为 APT 和 RPM 创建了单独的签名密钥。我们正在通过在 AWS Key Management Service (AWS KMS) 中生成签名来进一步改善我们的安全状况，从而使私有签名密钥远离 GitHub Actions。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "We re-signed the APT repository metadata and the RPM packages currently available at packages.redis.io.",
+      "zh": "我们重新签署了 APT 存储库元数据和当前在 packages.redis.io 上提供的 RPM 包。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "If you install or update Redis from packages.redis.io, remove the old key and configure the replacement before your next install or update.",
+      "zh": "如果您从packages.redis.io 安装或更新Redis，请在下次安装或更新之前删除旧密钥并配置替换密钥。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "December 16, 2026, 16:14 UTC: Original post",
+      "zh": "世界标准时间 2026 年 12 月 16 日 16:14：原帖",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "We are sharing the details of a recent incident affecting our development systems and software releases: what happened, what we've done, and what you should do next. Some of our reviews are still in progress. We are publishing what we've confirmed now, rather than waiting for every answer, and we'll update this post as we verify more.",
+      "zh": "我们正在分享最近影响我们的开发系统和软件版本的事件的详细信息：发生了什么、我们做了什么以及您下一步应该做什么。我们的一些审查仍在进行中。我们正在发布我们现在已经确认的内容，而不是等待每个答案，并且我们将在验证更多信息后更新这篇文章。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "On December 14, an attacker used compromised GitHub tokens to add malicious workflows to public and internal Redis repositories. The workflows ran in internal repositories and exposed a limited number of credentials. We also confirmed that the attacker retrieved 8.4 MB of backup data from a small set of 26 entry level Redis databases purchased through third-party services in Redis-managed storage.",
+      "zh": "12 月 14 日，攻击者使用受损的 GitHub 令牌将恶意工作流程添加到公共和内部 Redis 存储库。工作流程在内部存储库中运行并公开有限数量的凭据。我们还确认，攻击者从 Redis 托管存储中通过第三方服务购买的一小组 26 个入门级 Redis 数据库中检索了 8.4 MB 的备份数据。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "To date, we have no confirmed tampering of Redis packages or container images in the distribution logs and Docker Hub activity we reviewed. Our release review continues. We revoked the GitHub tokens on December 14. Rotation of the Redis APT repository signing key is underway.",
+      "zh": "迄今为止，我们在审核的分发日志和 Docker Hub 活动中尚未确认 Redis 程序包或容器映像被篡改。我们的发布审核仍在继续。我们于 12 月 14 日撤销了 GitHub 令牌。Redis APT 存储库签名密钥的轮换正在进行中。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "On December 13, the attacker gained access to a service we use to manage software test results. Later that day, the attacker used a compromised access key to read stored credentials. On December 14, the attacker used GitHub Actions to run unauthorized code on Redis build and test systems.",
+      "zh": "12 月 13 日，攻击者获得了对我们用于管理软件测试结果的服务的访问权限。当天晚些时候，攻击者使用受损的访问密钥读取存储的凭据。 12 月 14 日，攻击者使用 GitHub Actions 在 Redis 构建和测试系统上运行未经授权的代码。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Internal repositories. We confirmed that malicious workflows exposed credentials in job output and, in some repositories, wrote them to files. We disabled GitHub Actions across the affected repositories and used audit logs to identify the credentials passed to those jobs. We have mitigated the risk of exposed credentials.",
+      "zh": "内部存储库。我们确认恶意工作流程会暴露作业输出中的凭据，并在某些存储库中将其写入文件。我们在受影响的存储库中禁用了 GitHub Actions，并使用审核日志来识别传递给这些作业的凭据。我们降低了凭证暴露的风险。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Public repositories. We disabled GitHub Actions in all nine public repositories where we found malicious workflow files. These repositories include projects that provide Redis Search, RedisJSON, and Redis Time Series features in Redis 8 and Redis Stack. The workflows were designed to expose credentials through job logs or files committed to temporary branches. We reviewed GitHub audit records for deleted runs and rotated credentials at risk.",
+      "zh": "公共存储库。我们在发现恶意工作流程文件的所有九个公共存储库中禁用了 GitHub Actions。这些存储库包括在 Redis 8 和 Redis Stack 中提供 Redis 搜索、RedisJSON 和 Redis 时间序列功能的项目。工作流程旨在通过作业日志或提交到临时分支的文件来公开凭据。我们审查了 GitHub 审核记录，以查找已删除的运行并轮换存在风险的凭证。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "What we have done",
+      "zh": "我们做了什么",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "We isolated affected development and test systems, restricted automated deployments, and disabled the access key used to access backup storage. By December 15, we had confirmed that GitHub Actions was disabled across 208 repositories in our incident inventory.",
+      "zh": "我们隔离了受影响的开发和测试系统，限制了自动化部署，并禁用了用于访问备份存储的访问密钥。到 12 月 15 日，我们已确认事件清单中的 208 个存储库中的 GitHub Actions 已被禁用。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "We replaced three GitHub App keys used for releases in Redis JSON, Redis Time Series, and Redis Bloom. We revoked the old keys and verified that each app had only its new key registered. Our broader credential review covers cloud access keys, AI service credentials, and the crates.io publishing token for jsonpath_rs.",
+      "zh": "我们替换了用于 Redis JSON、Redis 时间序列和 Redis Bloom 中发布的三个 GitHub 应用程序密钥。我们撤销了旧密钥并验证每个应用程序仅注册了其新密钥。我们更广泛的凭证审查涵盖云访问密钥、AI 服务凭证以及 jsonpath_rs 的 crates.io 发布令牌。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "What we verified about software releases",
+      "zh": "我们对软件版本进行了验证",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Software distribution. The attacker read files in storage we use to distribute Redis Software. In the December 14 audit records we examined for that storage, we found no writes or deletions by the attacker.",
+      "zh": "软件分发。攻击者读取我们用于分发 Redis 软件的存储中的文件。在我们检查该存储的 12 月 14 日审计记录中，我们没有发现攻击者进行了写入或删除。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Container images. We reviewed Docker Hub activity for the redis and redislabs organizations through December 15 at 04:55 UTC. We found no confirmed attacker activity in those records.",
+      "zh": "容器图像。我们回顾了截至 UTC 时间 12 月 15 日 04:55 为止 redis 和 redislabs 组织的 Docker Hub 活动。我们在这些记录中没有发现已确认的攻击者活动。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Redis Cloud Terraform provider. We published version 2.21.0 on December 14. Our GitHub audit confirmed that the malicious workflow was not pushed to the provider repository. We are reviewing the temporary branch activity separately. Verification of version 2.21.0 against its source and build records is pending.",
+      "zh": "Redis 云 Terraform 提供商。我们于 12 月 14 日发布了版本 2.21.0。我们的 GitHub 审核确认恶意工作流程未推送到提供程序存储库。我们正在单独审查临时分支机构的活动。版本 2.21.0 对照其源和构建记录的验证正在等待中。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "APT signing key. We successfully tested a new signing process for the Redis APT repository. The rotation includes deploying a replacement key and signing packages again. We will provide an update with instructions to update current APT keys.",
+      "zh": "APT 签名密钥。我们成功测试了 Redis APT 存储库的新签名流程。轮换包括部署替换密钥并再次签名包。我们将提供更新，其中包含更新当前 APT 密钥的说明。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "We have identified a limited number of exposed customer database backups on our entry-level tier for third-party services. The exposure affects 26 databases and does not extend to any other tier. We have contacted the owners of all affected databases directly.",
+      "zh": "我们在第三方服务的入门级层上确定了有限数量的暴露客户数据库备份。此次暴露影响了 26 个数据库，并且没有扩展到任何其他层。我们已直接联系所有受影响数据库的所有者。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Planned upgrades. For questions about automatic updates, version pinning, or a planned upgrade, contact Redis Support with your current and target versions. Include the package, container image, Helm chart, or Terraform provider you use. As precautionary measures, keep APT signature verification enabled.",
+      "zh": "计划升级。有关自动更新、版本固定或计划升级的问题，请联系 Redis 支持并告知您当前的版本和目标版本。包括您使用的包、容器映像、Helm 图表或 Terraform 提供程序。作为预防措施，请保持 APT 签名验证处于启用状态。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Redis Cloud backups. For help checking your account, include your subscription and database IDs in your support request.",
+      "zh": "Redis 云备份。如需帮助检查您的帐户，请在支持请求中包含您的订阅和数据库 ID。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "We appreciate your patience while our investigation continues. If you installed or updated Redis Software on or after December 14, please follow the guidance above.",
+      "zh": "感谢您在我们继续调查期间的耐心等待。如果您在 12 月 14 日或之后安装或更新了 Redis 软件，请遵循上述指南。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "![Building apps that keep up: Redis at Microsoft Ignite 2026](https://cdn.sanity.io/images/sy1jschh/production/90ab699a1ceddadd5888c488ec6bf070375fc3fb-1200x630.png?w=3840&q=80&fit=clip&auto=format)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "![More room for your data and simpler application workflows in Redis 8.12](https://cdn.sanity.io/images/sy1jschh/production/a0febff9f8579fac346d0c513772aa0713489010-1200x630.png?w=3840&q=80&fit=clip&auto=format)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "![How I made Muse less forgetful](https://cdn.sanity.io/images/sy1jschh/production/016be8845b17c4a3a6d2a744084d4a3c3e94b20d-1200x630.png?w=3840&q=80&fit=clip&auto=format)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "![Agents Are Software: Introducing the Next Chapter of Redis Iris](https://cdn.sanity.io/images/sy1jschh/production/10277d8f02f93999c32d80b043e762a2951dd5b9-1200x628.png?w=3840&q=80&fit=clip&auto=format)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Get started with Redis today",
+      "zh": "立即开始使用 Redis",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Speak to a Redis expert and learn more about enterprise-grade Redis today.",
+      "zh": "立即与 Redis 专家交谈并了解有关企业级 Redis 的更多信息。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "speak to",
+      "surface": "Speak to",
+      "context_en": "Speak to a Redis expert and learn more about enterprise-grade Redis today.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "说明；与…交谈",
+      "note": "外刊高频地道搭配",
+      "para_index": 31,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "development",
+      "surface": "development",
+      "context_en": "Security Incident: Update on Redis development systems and software releases",
+      "phonetic": "/dɪˈvɛləpmənt/",
+      "pos": "n.",
+      "meaning_zh": "发展的过程；成长，定向变革。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "generating",
+      "surface": "generating",
+      "context_en": "We are improving our security posture further by generating signatures in AWS Key Management Service (AWS KMS), which keeps the private signing keys out of GitHub Actions.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "使形成；引起。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "signatures",
+      "surface": "signatures",
+      "context_en": "We are improving our security posture further by generating signatures in AWS Key Management Service (AWS KMS), which keeps the private signing keys out of GitHub Actions.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "由该人书写的姓名，用作身份证明或表示批准随附材料（例如法律合同）。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "management",
+      "surface": "Management",
+      "context_en": "We are improving our security posture further by generating signatures in AWS Key Management Service (AWS KMS), which keeps the private signing keys out of GitHub Actions.",
+      "phonetic": "/ˈmænədʒmənt/",
+      "pos": "n.",
+      "meaning_zh": "行政;利用有限的资源结合预测、规划、领导和执行技能来实现预定的具体目标。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "repository",
+      "surface": "repository",
+      "context_en": "We re-signed the APT repository metadata and the RPM packages currently available at packages.redis.io.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "存储位置，通常是为了安全或保存。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "replacement",
+      "surface": "replacement",
+      "context_en": "If you install or update Redis from packages.redis.io, remove the old key and configure the replacement before your next install or update.",
+      "phonetic": "/ɹɪˈpleɪsmənt/",
+      "pos": "n.",
+      "meaning_zh": "代替另一个人或事物的人或事物；一个替代品。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "publishing",
+      "surface": "publishing",
+      "context_en": "We are publishing what we've confirmed now, rather than waiting for every answer, and we'll update this post as we verify more.",
+      "phonetic": "/ˈpʌblɪʃɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "发行（某物，例如印刷作品）以供分发和/或销售。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": [
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "compromised",
+      "surface": "compromised",
+      "context_en": "On December 14, an attacker used compromised GitHub tokens to add malicious workflows to public and internal Redis repositories.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "通过双方同意进行约束。",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "repositories",
+      "surface": "repositories",
+      "context_en": "On December 14, an attacker used compromised GitHub tokens to add malicious workflows to public and internal Redis repositories.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "存储位置，通常是为了安全或保存。",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "credentials",
+      "surface": "credentials",
+      "context_en": "The workflows ran in internal repositories and exposed a limited number of credentials.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "（主要是复数）证明某人具有某种地位或特权的文件或电子证据",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "third-party",
+      "surface": "third-party",
+      "context_en": "We also confirmed that the attacker retrieved 8.4 MB of backup data from a small set of 26 entry level Redis databases purchased through third-party services in Redis-managed storage.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "属于第三方或与第三方有关",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 4,
+      "en": "As part of our response to this incident, we replaced the previous Open Source Redis signing key and created separate signing keys for APT and RPM.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "作为对此事件响应的一部分，我们替换了之前的开源 Redis 签名密钥，并为 APT 和 RPM 创建了单独的签名密钥。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "We are improving our security posture further by generating signatures in AWS Key Management Service (AWS KMS), which keeps the private signing keys out of GitHub Actions.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 27 词",
+      "zh": "我们正在通过在 AWS Key Management Service (AWS KMS) 中生成签名来进一步改善我们的安全状况，从而使私有签名密钥远离 GitHub Actions。"
+    },
+    {
+      "id": "s3",
+      "para_index": 6,
+      "en": "If you install or update Redis from packages.redis.io, remove the old key and configure the replacement before your next install or update.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 22 词",
+      "zh": "如果您从packages.redis.io 安装或更新Redis，请在下次安装或更新之前删除旧密钥并配置替换密钥。"
+    },
+    {
+      "id": "s4",
+      "para_index": 8,
+      "en": "We are sharing the details of a recent incident affecting our development systems and software releases: what happened, what we've done, and what you should do next.",
+      "structure": "并列/分句结构 · 共 27 词",
+      "zh": "我们正在分享最近影响我们的开发系统和软件版本的事件的详细信息：发生了什么、我们做了什么以及您下一步应该做什么。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

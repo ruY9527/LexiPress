@@ -1,0 +1,612 @@
+{
+  "id": "2026-12-16-mit-technology-review-the-download-the-internets-bot-takeover-and-introducing-a",
+  "url_hash": "e1b99d7fc4612952487570a47e20beb73ddf1886a9a2f3c9199422f486880bc6",
+  "title": "The Download: The internet’s bot takeover and introducing AI @ Work",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Thomas Macaulay",
+  "published_at": "2026-12-16",
+  "original_url": "https://www.technologyreview.com/2026/12/16/1148243/the-download-internet-bot-takeover-ai-at-work",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/bot-traffic1a.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-16-mit-technology-review-the-download-the-internets-bot-takeover-and-introducing-a/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/bot-traffic1a.jpg?resize=1200,600": "media/2026-12-16-mit-technology-review-the-download-the-internets-bot-takeover-and-introducing-a/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/06/AP25249306493046.jpg?fit=1456,818": "media/2026-12-16-mit-technology-review-the-download-the-internets-bot-takeover-and-introducing-a/img_c1b8d287.webp"
+  },
+  "tags": [
+    "The download",
+    "AI"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1002,
+  "read_time_min": 6,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-17T02:00:55+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+    "takeaways": [
+      "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the wo…",
+      "Lawmakers are checking if he contradicted earlier testimony. (NYT $",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-16。",
+    "structure": "全文 64 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Bots have taken over the internet. The data confirms it.",
+      "zh": "机器人已经接管了互联网。数据证实了这一点。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time.",
+      "zh": "互联网从未如此繁忙，但同时又让人感到非常孤独。这可能是因为机器人的数量首次超过人类。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "That’s the headline finding from Cloudflare’s latest yearly review, a kind of Spotify Wrapped for the entire world’s browsing history. It also shows that AI training has overtaken search engines as the driving force behind this bot activity. But the primacy of the internet’s bot army is just one of its findings.",
+      "zh": "这是 Cloudflare 最新年度评论的头条新闻，就像 Spotify 包裹着整个世界的浏览历史。它还表明人工智能训练已经超过搜索引擎，成为这种机器人活动背后的驱动力。但互联网机器人大军的主导地位只是其发现之一。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "For more than 125 years, we’ve been writing about the ways technology is changing the world. Starting in January, we’re taking that coverage in a new direction with a guide to incorporating AI into enterprises and daily working lives.",
+      "zh": "125 年来，我们一直在撰写有关技术如何改变世界的文章。从一月份开始，我们将把这一报道引向新的方向，并提供将人工智能融入企业和日常工作生活的指南。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "AI @ Work will bring you stories from the edge of business transformation. You’ll find case studies, explainers, and advice, plus cautionary stories about everything from failed pilots to agents run amok.",
+      "zh": "AI @ Work 将为您带来业务转型边缘的故事。您会发现案例研究、解释和建议，以及从失败的飞行员到失控的特工等各种警示故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "There are no best practices yet. So we’re here to help you figure them out",
+      "zh": "目前还没有最佳实践。所以我们可以帮助您解决这些问题",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "MIT Technology Review Narrated: Child-monitoring apps might need a reboot",
+      "zh": "麻省理工学院技术评论叙述：儿童监控应用程序可能需要重新启动",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Digital harms have become the defining fear of American parents. In response, they’re increasingly turning to content-monitoring apps that scan their children’s texts, photos, emails, and chats, issuing alerts whenever an algorithm flags something it deems dangerous.",
+      "zh": "数字危害已成为美国父母最担心的问题。作为回应，他们越来越多地转向内容监控应用程序，这些应用程序会扫描孩子的文本、照片、电子邮件和聊天记录，并在算法标记出其认为危险的内容时发出警报。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "These tools have had genuine successes, preventing suicide attempts, intercepting predators, and averting school shootings. But they can also cause harm themselves, from false alarms that get kids punished to anxieties that continue into adulthood. In light of these risks, child-safety researchers are developing new approaches.",
+      "zh": "这些工具取得了真正的成功，防止了自杀企图，拦截了掠夺者，并避免了校园枪击事件。但它们本身也可能造成伤害，从让孩子受到惩罚的误报到持续到成年的焦虑。鉴于这些风险，儿童安全研究人员正在开发新方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "This is our latest story to become an MIT Technology Review Narrated podcast, which we publish each week on Spotify and Apple Podcasts. Just navigate to MIT Technology Review Narrated on either platform, and follow us to get all our new content as it’s released.",
+      "zh": "这是我们最新的故事，将成为《麻省理工学院技术评论》解说播客，每周都会在 Spotify 和 Apple 播客上发布。只需在任一平台上导航至《麻省理工学院技术评论叙述》，然后关注我们即可获取发布的所有新内容。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "I’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.",
+      "zh": "我梳理了互联网，为您找到当今最有趣/最重要/最可怕/最迷人的技术故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "1 The US, China, and Europe have clashed over AI at the G20 summit",
+      "zh": "1 美国、中国和欧洲在 G20 峰会上就人工智能发生冲突",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Trump rejected global rules, while Xi pitched a Beijing-led body. (Reuters $)",
+      "zh": "特朗普拒绝了全球规则，而习近平则提出了一个由北京领导的机构。 （路透社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "+ European leaders pushed for international guardrails. (Guardian)",
+      "zh": "+ 欧洲领导人推动建立国际护栏。 （监护人）",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "+ Meanwhile, OpenAI is pitching a new federal AI agency. (CNBC)",
+      "zh": "+ 与此同时，OpenAI 正在组建一个新的联邦人工智能机构。 （美国全国广播公司财经频道）",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "+ And Democrats are fighting over who gets to write the rules. (Axios)",
+      "zh": "+ 民主党人正在为谁来制定规则而争论不休。 （阿克西奥斯）",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "+ The US is divided over AI regulation. (MIT Technology Review)",
+      "zh": "+ 美国在人工智能监管方面存在分歧。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "2 The FDA has approved the first blood test for multiple cancers",
+      "zh": "2 FDA 批准了首个针对多种癌症的血液检测",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "It costs $799 and is meant for people aged 50 and over. (Quartz)",
+      "zh": "它的售价为 799 美元，适合 50 岁及以上的人。 （石英）",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "+ But it missed 65% of cancers in one trial. (Ars Technica)",
+      "zh": "+ 但它在一项试验中漏掉了 65% 的癌症。 （Ars Technica）",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "+ In biotech, you can't see everything. (MIT Technology Review)",
+      "zh": "+ 在生物技术领域，你无法看到一切。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "3 AI labs say a Russian firm used their tools to lure foreign fighters",
+      "zh": "3 个人工智能实验室表示，一家俄罗斯公司利用他们的工具来引诱外国战士",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Anthropic, OpenAI, and Meta said SKALA was behind the scam. (AFP)",
+      "zh": "Anthropic、OpenAI 和 Meta 表示 SKALA 是该骗局的幕后黑手。 （法新社）",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "+ Their software was allegedly used to recruit vulnerable men. (Reuters $)",
+      "zh": "+ 据称他们的软件被用来招募弱势男性。 （路透社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "4 Biologists are rushing to adopt AI tools before checking they work",
+      "zh": "4 生物学家在检查人工智能工具是否有效之前急于采用它们",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Researchers need shared standards to validate them. (Nature)",
+      "zh": "研究人员需要共同的标准来验证它们。 （自然）",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "+ Anthropic's CEO now sits in on daily biology meetings. (Bloomberg $)",
+      "zh": "+ Anthropic 的首席执行官现在出席每日生物学会议。 （彭博社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "+ A protein-folding expert says biology should embrace AI. (Quanta)",
+      "zh": "+ 一位蛋白质折叠专家表示生物学应该拥抱人工智能。 （广达）",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "+ Just don't expect it to move as fast as math. (MIT Technology Review)",
+      "zh": "+ 只是不要指望它会像数学一样发展得那么快。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "5 Jensen Huang reportedly admitted to sex with more foreign women",
+      "zh": "5 据报道黄仁勋承认与更多外国女性发生性关系",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Lawmakers are checking if he contradicted earlier testimony. (NYT $)",
+      "zh": "立法者正在检查他是否与之前的证词相矛盾。 （纽约时报美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "+ His affairs reportedly include women from Taiwan and Slovenia. (CNBC)",
+      "zh": "据报道，他的恋情包括来自台湾和斯洛文尼亚的女性。 （美国全国广播公司财经频道）",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "6 Australia's largest supermarket will stay offline until 2027 after hacks",
+      "zh": "6 澳大利亚最大超市遭遇黑客攻击后将停业至 2027 年",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Hackers stole data on 14 million Woolworths customers. (AP)",
+      "zh": "黑客窃取了 1400 万 Woolworths 顾客的数据。 （美联社）",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "+ The company could lose around A$700 million in sales. (Bloomberg $)",
+      "zh": "+ 该公司可能会损失约 7 亿澳元的销售额。 （彭博社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "7 Europe wants its astronauts to break free of NASA and SpaceX",
+      "zh": "7 欧洲希望宇航员摆脱 NASA 和 SpaceX 的束缚",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "It’s spending $10 billion to develop its own astronaut program. (BBC)",
+      "zh": "它花费 100 亿美元开发自己的宇航员计划。 （英国广播公司）",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "8 Tesla's \"Full Self-Driving\" is coming to the EU—under a truer name",
+      "zh": "8 特斯拉的“全自动驾驶”即将登陆欧盟——以更真实的名字",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "It'll be called \"Assisted Driving\" there instead. (Wired $)",
+      "zh": "它将被称为“辅助驾驶”。 （有线$）",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "9 Colossal’s bid to revive an extinct bird hinges on Māori backing",
+      "zh": "9 Colossal 复兴灭绝鸟类的努力取决于毛利人的支持",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "The firm says a Māori tribe’s support is vital to the moa project. (Bloomberg $)",
+      "zh": "该公司表示，毛利部落的支持对于恐鸟项目至关重要。 （彭博社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "+ Colossal is also growing chickens in artificial eggs. (MIT Technology Review)",
+      "zh": "+ Colossal 还用人造鸡蛋养鸡。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "10 Scientists have found the first new US land mammal in 88 years",
+      "zh": "10 科学家发现88年来第一个新的美国陆地哺乳动物",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "It's a tiny shrew living in Colorado's San Juan mountains. (Gizmodo)",
+      "zh": "这是一种生活在科罗拉多州圣胡安山区的小鼩鼱。 （小发明）",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "Quote of the day",
+      "zh": "当日报价",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "“If they're going to do guardrails, we're going to do guardrails—but if they're not going to do guardrails, we can't.”",
+      "zh": "“如果他们要做护栏，我们就会做护栏——但如果他们不做护栏，我们就不能做。”",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "—Donald Trump, US president, tells journalists that American AI safeguards will depend on whether China agrees to introduce its own, CNN reports.",
+      "zh": "据美国有线电视新闻网 (CNN) 报道，美国总统唐纳德·特朗普告诉记者，美国的人工智能保障措施将取决于中国是否同意推出自己的人工智能保障措施。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/06/AP25249306493046.jpg?fit=1456,818)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "Why China is betting on big nuclear reactors",
+      "zh": "为什么中国押注于大型核反应堆",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "In China, large reactors are coming together at a stunning pace. The country has nearly doubled its nuclear fleet since 2016, reaching nearly 60 gigawatts of total power capacity. Construction started on six new reactors in 2025, and two more have begun in 2026.",
+      "zh": "在中国，大型反应堆正在以惊人的速度组装起来。自2016年以来，该国核电容量几乎增加了一倍，总发电容量达到近60吉瓦。六座新反应堆将于 2025 年开始建设，另外两座反应堆将于 2026 年开始建设。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "It’s incredibly difficult to build the massive projects that dominate the nuclear industry today. Up-front investment can run well into the billions, and designs are complex. Yet China is moving ahead rapidly. By 2030, the country is on course to overtake both the US and the EU in installed nuclear capacity.",
+      "zh": "建设当今主导核工业的大型项目非常困难。前期投资可能高达数十亿美元，而且设计也很复杂。然而中国正在快速前进。到2030年，该国的核电装机容量有望超过美国和欧盟。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "We can still have nice things",
+      "zh": "我们仍然可以拥有美好的事物",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "A place for comfort, fun, and distraction to brighten up your day. (Got any ideas? Drop me a line.)",
+      "zh": "一个舒适、有趣、分散注意力的地方，让您的一天充满活力。 （有什么想法吗？给我留言。）",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "+ Rock isn't dead—Rolling Stone's 200 best rock songs of the 21st century prove it.",
+      "zh": "+ 摇滚并未消亡——《滚石》杂志的 200 首 21 世纪最佳摇滚歌曲证明了这一点。",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "+ Meet the Flocken Elektrowagen, a wooden electric car that trundled into Germany in 1888.",
+      "zh": "+ 来认识一下 Flocken Elektrowagen，这是一款 1888 年登陆德国的木制电动汽车。",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "+ From Indian comedy-horrors to Filipino ET rip-offs, here are 10 of the most bizarre films and their posters.",
+      "zh": "+ 从印度喜剧恐怖片到菲律宾外星人盗版片，这里有 10 部最离奇的电影及其海报。",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "+ Elizabeth Holmes didn't get the Who's on First? sketch in You Can See Everything. Neither, it turns out, does economist Tyler Cowen.",
+      "zh": "+ 伊丽莎白·霍姆斯 (Elizabeth Holmes) 没有获得“谁是第一名”？ 《你可以看到一切》中的素描。事实证明，经济学家泰勒·考恩也不这么认为。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "The Download: the agentic web arrives and the drive for safer roads",
+      "zh": "下载：代理网络到来并推动道路更安全",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "Plus: A $1 trillion tech selloff has deepened fears of an AI bubble.",
+      "zh": "另外：1万亿美元的科技股抛售加深了人们对人工智能泡沫的担忧。",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "The Download: OpenAI’s chief scientist has an AI slowdown plan",
+      "zh": "下载：OpenAI 首席科学家制定了人工智能减速计划",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "Plus: China-linked hackers reportedly used AI to breach US agencies.",
+      "zh": "另外：据报道，与中国有关的黑客利用人工智能入侵美国机构。",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in light of",
+      "surface": "In light of",
+      "context_en": "In light of these risks, child-safety researchers are developing new approaches.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "鉴于；根据",
+      "note": "外刊高频地道搭配",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "newsletter",
+      "surface": "newsletter",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/ˈnjuːzˌlɛtə/",
+      "pos": "noun",
+      "meaning_zh": "定期发送的出版物，包含当前事件等，通常针对特定主题或面向有限的受众。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "incorporating",
+      "surface": "incorporating",
+      "context_en": "Starting in January, we’re taking that coverage in a new direction with a guide to incorporating AI into enterprises and daily working lives.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "将（某物）作为一部分包含在内。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "enterprises",
+      "surface": "enterprises",
+      "context_en": "Starting in January, we’re taking that coverage in a new direction with a guide to incorporating AI into enterprises and daily working lives.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "公司、企业、组织或其他有目的的活动。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "transformation",
+      "surface": "transformation",
+      "context_en": "AI @ Work will bring you stories from the edge of business transformation.",
+      "phonetic": "/ˌtɹæns.fə(ɹ)ˈmeɪ.ʃən/",
+      "pos": "n.",
+      "meaning_zh": "转变的行为或被转变的状态。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "explainers",
+      "surface": "explainers",
+      "context_en": "You’ll find case studies, explainers, and advice, plus cautionary stories about everything from failed pilots to agents run amok.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "解释代理名词；一个解释的人。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "cautionary",
+      "surface": "cautionary",
+      "context_en": "You’ll find case studies, explainers, and advice, plus cautionary stories about everything from failed pilots to agents run amok.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "用于警告或警告；劝告性的",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "everything",
+      "surface": "everything",
+      "context_en": "You’ll find case studies, explainers, and advice, plus cautionary stories about everything from failed pilots to agents run amok.",
+      "phonetic": "/ˈɛvɹiθɪŋ/",
+      "pos": "pronoun",
+      "meaning_zh": "所有的事情都在讨论中。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "child-monitoring",
+      "surface": "Child-monitoring",
+      "context_en": "MIT Technology Review Narrated: Child-monitoring apps might need a reboot",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "儿童监控",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "increasingly",
+      "surface": "increasingly",
+      "context_en": "In response, they’re increasingly turning to content-monitoring apps that scan their children’s texts, photos, emails, and chats, issuing alerts whenever an algorithm flags something it deems dangerous.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "数量或强度增加",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "preventing",
+      "surface": "preventing",
+      "context_en": "These tools have had genuine successes, preventing suicide attempts, intercepting predators, and averting school shootings.",
+      "phonetic": "/pɹɪˈvɛntɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "停止（结果）；避免（做某事）。",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 24 词",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。"
+    },
+    {
+      "id": "s2",
+      "para_index": 8,
+      "en": "In response, they’re increasingly turning to content-monitoring apps that scan their children’s texts, photos, emails, and chats, issuing alerts whenever an algorithm flags something it deems dangerous.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 27 词",
+      "zh": "作为回应，他们越来越多地转向内容监控应用程序，这些应用程序会扫描孩子的文本、照片、电子邮件和聊天记录，并在算法标记出其认为危险的内容时发出警报。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
