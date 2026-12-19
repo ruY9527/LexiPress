@@ -1,0 +1,563 @@
+{
+  "id": "2026-12-18-mit-technology-review-the-shocking-methane-math-of-the-data-center-boom",
+  "url_hash": "0c2f70b222ec04093604d89add95b19430327d5ce30dce996cbc35ffdf307f43",
+  "title": "The shocking methane math of the data center boom",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "James Temple",
+  "published_at": "2026-12-18",
+  "original_url": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/h_16495910.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-18-mit-technology-review-the-shocking-methane-math-of-the-data-center-boom/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/h_16495910.jpg?resize=1200,600": "media/2026-12-18-mit-technology-review-the-shocking-methane-math-of-the-data-center-boom/cover.webp"
+  },
+  "tags": [
+    "Climate change and energy",
+    "APP",
+    "AI"
+  ],
+  "primary_category": "environment",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1922,
+  "read_time_min": 10,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-19T04:09:02+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "In the race to secure AI computing power, some of the biggest tech companies are counting on a type of gas engine that could substantially boost emissions of methane, a powerful greenhouse gas.",
+    "takeaways": [
+      "In the race to secure AI computing power, some of the biggest tech companies are counting on a type of gas engine that…",
+      "One of the key attractions of reciprocating engines, besides basic availability, is that they turn on and off quickly,…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-18。",
+    "structure": "全文 55 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "In the race to secure AI computing power, some of the biggest tech companies are counting on a type of gas engine that could substantially boost emissions of methane, a powerful greenhouse gas.",
+      "zh": "在争夺人工智能计算能力的竞赛中，一些最大的科技公司正在依赖一种燃气发动机，这种发动机可以大幅增加甲烷（一种强大的温室气体）的排放量。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Developers of large data centers that are or were set to provide computing resources to Anthropic, Google, Meta, and OpenAI plan to power the facilities at least in part through reciprocating engines, which are known to release significant amounts of unburned methane into the air. That’s according to the October figures from Cleanview, a market intelligence firm that tracks data center development.",
+      "zh": "正在或即将向 Anthropic、谷歌、Meta 和 OpenAI 提供计算资源的大型数据中心开发商计划至少部分通过往复式发动机为这些设施提供动力，众所周知，往复式发动机会向空气中释放大量未燃烧的甲烷。这是根据跟踪数据中心发展的市场情报公司 Cleanview 10 月份的数据得出的。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Data centers powered by these engines can generate 70% more greenhouse gas pollution per megawatt-hour than facilities running on the grid, assuming average US electricity emission levels, according to a recent analysis by the climate scientist Zeke Hausfather. There’s a growing list of proposals to use them, and if all those projects are built and run near full capacity, they could generate hundreds of millions of tons of extra climate pollution per year.",
+      "zh": "根据气候科学家 Zeke Hausfather 最近的一项分析，假设美国平均电力排放水平，由这些发动机驱动的数据中心每兆瓦时产生的温室气体污染比电网上运行的设施多 70%。使用它们的提案越来越多，如果所有这些项目都以接近满负荷的方式建设和运行，它们每年可能会产生数亿吨额外的气候污染。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Proposals that rely on reciprocating engines include one for the largest off-grid plant yet planned to power a US data center: Nscale’s up to 8 gigawatt facility in Mason County, West Virginia, which would provide electricity to the more than 2,000-acre Monarch Compute Campus under development there. The AI company Anthropic struck a $45 billion agreement to source computing power from the facility.",
+      "zh": "依赖往复式发动机的提案包括一项为美国数据中心供电的最大离网工厂的提案：Nscale 位于西弗吉尼亚州梅森县的高达 8 吉瓦的设施，该设施将为当地正在开发的占地 2,000 多英亩的 Monarch 计算园区提供电力。人工智能公司 Anthropic 达成了一项价值 450 亿美元的协议，从该设施获取计算能力。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "The exact timing of that project is now unclear. Nscale announced it has “temporarily ramped down” development at the site “while we finalize full project financing.” (The London-based company counts scandal-plagued Nvidia as a major investor and hardware partner.) But Nscale says it ultimately intends to forge ahead with the project and that it will use more than 850 reciprocating engines produced by Caterpillar to power the facility.",
+      "zh": "该项目的具体时间目前尚不清楚。 Nscale 宣布，“在我们完成全部项目融资的同时”，该公司已“暂时减少”该地点的开发。 （这家总部位于伦敦的公司将饱受丑闻困扰的 Nvidia 视为主要投资者和硬件合作伙伴。）但 Nscale 表示，它最终打算推进该项目，并将使用 Caterpillar 生产的 850 多台往复式发动机为该设施提供动力。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "While natural-gas power plants that provide electricity to the grid employ continuously rotating turbines, like those in a jet engine, reciprocating engines rely on pistons chugging back and forth, as in the internal-combustion engine that powers a car.",
+      "zh": "向电网提供电力的天然气发电厂采用连续旋转的涡轮机（如喷气发动机中的涡轮机），而往复式发动机则依赖于来回转动的活塞，如为汽车提供动力的内燃机。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "The problem is that this design allows some amount of air and methane to become trapped in spots that are out of the reach of the flames or blow through when the intake and exhaust valves are both open, Hausfather explained in his analysis. This phenomenon is known as methane slip.",
+      "zh": "豪斯法瑟在他的分析中解释说，问题在于，这种设计允许一定量的空气和甲烷被困在火焰无法到达的地方，或者当进气门和排气门都打开时被吹走。这种现象称为甲烷逃逸。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Decisions to use such engines are driven by the need for speed. As data center developers scramble to get servers online, many are opting to build their own natural-gas power generation on site rather than waiting in an often years-long queue to connect to regional electricity grids. But that same AI arms race has also contributed to prolonged wait times for modern combined-cycle natural-gas turbines, so more and more developers are turning to technologies that are more polluting but easier to procure.",
+      "zh": "使用此类发动机的决定是出于对速度的需求。随着数据中心开发商争先恐后地让服务器上线，许多人选择在现场建立自己的天然气发电站，而不是经常排上数年的队列等待连接到区域电网。但同样的人工智能军备竞赛也导致现代联合循环天然气涡轮机的等待时间延长，因此越来越多的开发商开始转向污染更严重但更容易采购的技术。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "That includes reciprocating engines, which produce among the most greenhouse-gas emissions when methane leaks are factored in. It also includes simple-cycle gas turbines, which generate similar emissions because they’re less efficient in converting natural gas into electricity. Some data center developers have even opted for engines built for supersonic jets, retired planes, warships, and cruise ships, which all generally produce a lot of pollution as well.",
+      "zh": "其中包括往复式发动机，当考虑到甲烷泄漏时，它是产生最多温室气体排放的发动机之一。它还包括简单循环燃气轮机，它产生类似的排放，因为它们将天然气转化为电力的效率较低。一些数据中心开发商甚至选择了为超音速喷气式飞机、退役飞机、军舰和游轮制造的发动机，这些发动机通常也会产生大量污染。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "“Power generation efficiency is out,” Michael Thomas, the founder of Cleanview, wrote earlier this year. “Speed to power is all that developers care about.”",
+      "zh": "Cleanview 创始人迈克尔·托马斯 (Michael Thomas) 今年早些时候写道：“发电效率已经过时了。” “开发人员关心的只是速度。”",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "“Bringing a data center online even a few years early could result in tens of billions in revenue that would otherwise be forgone,” he added. “In this environment, developers are willing to overlook inefficiencies that could cost millions of dollars.”",
+      "zh": "他补充道：“即使提前几年将数据中心上线，也可能会带来数百亿美元的收入，否则这些收入将被放弃。” “在这种环境下，开发人员愿意忽视可能造成数百万美元损失的低效率问题。”",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "The methane slip problem",
+      "zh": "甲烷泄漏问题",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Natural gas, which is mostly methane, generates greenhouse-gas pollution by releasing carbon dioxide when it’s burned. That’s on top of any leaks of methane itself that can occur during production, refining, distribution, and storage.",
+      "zh": "天然气主要成分是甲烷，燃烧时会释放二氧化碳，从而产生温室气体污染。这还不包括在生产、精炼、分配和储存过程中可能发生的甲烷本身泄漏。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Behind-the-meter natural-gas generation—that is, electricity a company produces itself rather than relying on a utility—generally produces more greenhouse-gas emissions than power from the grid, even when that grid relies on natural gas. That’s because large natural-gas power plants are more efficient at converting that fuel into electricity. Plus, regional grids often draw from low-carbon power sources like wind or solar as well.",
+      "zh": "用户侧天然气发电（即公司自行生产而不是依赖公用事业的电力）通常比电网发电产生更多的温室气体排放，即使电网依赖天然气也是如此。这是因为大型天然气发电厂将燃料转化为电力的效率更高。此外，区域电网通常也使用风能或太阳能等低碳能源。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "But the methane slip problem of reciprocating engines can substantially increase those off-grid emissions.",
+      "zh": "但往复式发动机的甲烷泄漏问题会大大增加离网排放。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The amount of methane that escapes varies widely depending on the fuel mixture, the design of the engine, and the way it’s run. But while a natural-gas turbine may release only 0.02% of the methane, a four-stroke reciprocating engine emits around 2.8% when it’s running around full capacity (and potentially much more when run at lower rates), according to EPA figures.",
+      "zh": "逸出的甲烷量根据燃料混合物、发动机的设计及其运行方式的不同而有很大差异。但根据 EPA 的数据，虽然天然气涡轮机可能只释放 0.02% 的甲烷，但四冲程往复式发动机在满负荷运行时排放量约为 2.8%（在较低速率运行时可能会排放更多）。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "That small amount—hour by hour, day by day—can add up to a lot of additional emissions.",
+      "zh": "这一小量——每小时、每天——加起来就可能产生大量的额外排放。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Olya Irzak, founder and CEO of Frost Methane, which develops systems to flare methane captured from farms and other sources so as to reduce its climate impact, recently ran an analysis exploring the emissions consequences of relying on off-grid reciprocating engines.",
+      "zh": "Frost Methane 的创始人兼首席执行官 Olya Irzak 开发了燃烧从农场和其他来源捕获的甲烷的系统，以减少其对气候的影响。该公司最近进行了一项分析，探讨了依赖离网往复式发动机的排放后果。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "She found that if 50 gigawatts of electricity capacity were put online using engines with 3% methane slip, running around the clock, it’d produce the equivalent of 380 million tons of additional carbon dioxide emissions per year. (This calculation also incorporates methane leaks throughout the supply chain and entails translating the warming power of the greenhouse gas over a 100-year period into a comparable level of carbon dioxide.)",
+      "zh": "她发现，如果使用甲烷泄漏率为 3% 的发动机全天候运行 50 吉瓦的发电量，每年将产生相当于 3.8 亿吨额外二氧化碳排放量。 （该计算还考虑了整个供应链中的甲烷泄漏，并需要将 100 年间温室气体的变暖能力转化为可比较的二氧化碳水平。）",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "That’s nearly a quarter of the annual emissions produced by the entire US grid, and about double the climate pollution that would be produced if those data centers relied on grid power.",
+      "zh": "这几乎是整个美国电网每年产生的排放量的四分之一，如果这些数据中心依赖电网电力，产生的气候污染大约是其两倍。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Irzak stresses that this is just a scenario, not a forecast. But the industry appears to be on its way to making it real.",
+      "zh": "伊尔扎克强调，这只是一种情景，而不是预测。但该行业似乎正在将其变为现实。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "There are now around 100 proposals for off-grid data center power plants with a total capacity of more than 115 gigawatts, according to Cleanview. More than 50 of those include reciprocating engines, relying on them either entirely or in combination with simple-cycle turbines or other generating sources. Their total capacity would exceed 40 gigawatts.",
+      "zh": "据 Cleanview 称，目前大约有 100 个离网数据中心发电厂的提案，总容量超过 115 吉瓦。其中 50 多个包括往复式发动机，要么完全依赖它们，要么与单循环涡轮机或其他发电源结合使用。它们的总容量将超过 40 吉瓦。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Other notable projects that plan to use reciprocating engines, according to the October figures from Cleanview, include:",
+      "zh": "根据 Cleanview 10 月份的数据，其他计划使用往复式发动机的著名项目包括：",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "- VoltaGrid’s 2.7-gigawatt Stargate Frontier power plant in Shackelford County, Texas, which will supply electricity to the data center of the same name. It’s part of the larger $500 billion Stargate project, a joint venture between OpenAI, Oracle, Nvidia, Softbank, and others.",
+      "zh": "- VoltaGrid 位于德克萨斯州沙克尔福德县的 2.7 吉瓦 Stargate Frontier 发电厂，将为同名数据中心供电。它是价值 5000 亿美元的 Stargate 项目的一部分，该项目是 OpenAI、甲骨文、Nvidia、软银等公司的合资企业。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "- Intersect’s announced 1.7-gigawatt energy project in Deaf Smith County, Texas, which will provide electricity to Google’s Project Roman campus.",
+      "zh": "- Intersect 宣布在德克萨斯州 Deaf Smith 县建设 1.7 吉瓦能源项目，该项目将为 Google 的 Project Roman 园区提供电力。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "- Seven power facilities for Meta data centers in Ohio, Indiana, and Texas—some only announced, some permitted or under construction, and one already operating.",
+      "zh": "- 位于俄亥俄州、印第安纳州和德克萨斯州的 Meta 数据中心的七个电力设施——有些刚刚宣布，有些已获许可或正在建设中，还有一个已经投入运营。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Engines as backup plans",
+      "zh": "引擎作为备用计划",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "One of the key attractions of reciprocating engines, besides basic availability, is that they turn on and off quickly, allowing them to meet the fluctuating energy demands of data centers or to be coupled with the oscillating output of renewables.",
+      "zh": "除了基本可用性之外，往​​复式发动机的主要吸引力之一是它们可以快速打开和关闭，从而能够满足数据中心波动的能源需求或与可再生能源的波动输出相结合。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "Building off-grid microgrids for data centers can also prevent the projects’ energy demands from driving up regional electricity costs, a common complaint about such developments—and a point that Nscale stresses about its behind-the-meter plan for powering the Monarch campus in West Virginia.",
+      "zh": "为数据中心建设离网微电网还可以防止项目的能源需求推高地区电力成本，这是对此类开发的常见抱怨，也是 Nscale 在其为西弗吉尼亚州 Monarch 园区供电的用户侧计划中强调的一点。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Last week, Nscale said it intends to finalize its financing in the first quarter of next year, “after which construction will resume and accelerate to completion.”",
+      "zh": "Nscale上周表示，计划在明年第一季度完成融资，“之后将恢复建设并加速竣工。”",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "The company says it selected a new and efficient Caterpillar model that will be coupled with added pollution controls, and that the power system will operate in compliance with state air quality permits.",
+      "zh": "该公司表示，它选择了一种新型高效的卡特彼勒型号，该型号将增加污染控制，并且电力系统将按照国家空气质量许可的要求运行。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Nscale announced plans to go public in September and cited quiet-period rules in declining to comment on the record for this article.",
+      "zh": "Nscale 宣布计划于 9 月份上市，并引用静默期规则拒绝对本文的记录发表评论。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Previously, the company said that its off-grid power system should eventually be able to export excess power to the regional grid. It also said at the time that it was “pursuing carbon sequestration to offset emissions.”",
+      "zh": "此前，该公司表示，其离网电力系统最终应该能够将多余的电力输出到地区电网。当时该公司还表示，正在“寻求碳封存以抵消排放”。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Intersect said in a statement that most of the electricity for Google’s Project Roman campus will come from wind and solar, backed by battery storage. The gas reciprocating engines will be used when those resources “can’t carry the load.”",
+      "zh": "Intersect 在一份声明中表示，谷歌罗马项目园区的大部分电力将来自风能和太阳能，并由电池存储提供支持。当这些资源“无法承载负载”时，将使用燃气往复式发动机。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "The statement stressed that the company has selected modern, efficient reciprocating engines, and that using them in combination with renewables “dramatically reduces carbon emissions” relative to running on natural gas around the clock. (Google’s parent company, Alphabet, agreed to acquire Intersect in late 2025.)",
+      "zh": "声明强调，该公司选择了现代、高效的往复式发动机，并将其与可再生能源结合使用，相对于全天候使用天然气来说，“大大减少了碳排放”。 （谷歌母公司 Alphabet 同意于 2025 年底收购 Intersect。）",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "OpenAI acknowledged it will use computing capacity from the Stargate facility but referred questions about power issues to Oracle, which didn’t respond to questions before press time.",
+      "zh": "OpenAI 承认将使用 Stargate 设施的计算能力，但将有关电源问题的问题提交给 Oracle，但截至发稿前 Oracle 尚未回应问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "Anthropic, Meta, and VoltaGrid also didn’t reply to inquiries from MIT Technology Review.",
+      "zh": "Anthropic、Meta 和 VoltaGrid 也没有回复《MIT 科技评论》的询问。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "How to reduce behind-the-meter emissions",
+      "zh": "如何减少用户侧排放",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "Only a fraction of the proposed off-grid plants are operating or under construction. Many others may not make it through the development process, given the public backlash against data centers, tightening rules on such facilities, and the possibility of shifting market and economic conditions. Any number of them could also switch to different electricity generating options or eventually connect to the grid.",
+      "zh": "拟议的离网电厂中只有一小部分正在运营或在建。考虑到公众对数据中心的强烈反对、对此类设施的严格规定以及市场和经济状况发生变化的可能性，许多其他公司可能无法完成开发过程。它们中的任何数量也可以切换到不同的发电选项或最终连接到电网。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Irzak says she calculated the emissions impact of relying on reciprocating engines in part to make the point that there’s a huge opportunity to reduce future emissions if companies make different technological decisions today. Apart from government policy, she says, it’s “the biggest climate lever I’ve ever seen.”",
+      "zh": "伊尔扎克说，她计算了依赖往复式发动机对排放的影响，部分原因是为了表明，如果公司今天做出不同的技术决策，就有巨大的机会减少未来的排放。她说，除了政府政策之外，这是“我见过的最大的气候杠杆”。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "“The reason that we decided to talk about it publicly sooner rather than later is because it’s so much cheaper to change course when you haven't installed the whole thing yet,” she says.",
+      "zh": "“我们决定尽早公开讨论它的原因是，当你还没有安装整个系统时，改变路线要便宜得多，”她说。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "After conducting the analysis, Irzak founded MERIT, an organization offering to audit off-grid gas generation facilities and certify them into different classes, based on methane emissions levels.",
+      "zh": "进行分析后，Irzak 成立了 MERIT，该组织负责审核离网天然气发电设施，并根据甲烷排放水平将其认证为不同的类别。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "She stresses that there are a number of steps that companies can take to reduce emissions from behind-the-meter data centers. For example, they can source natural gas from operators that strive to minimize leaks during the extraction and refining process, and they can set up systems to detect methane leaks and repair them on site.",
+      "zh": "她强调，公司可以采取许多措施来减少用户侧数据中心的排放。例如，他们可以从努力减少提取和精炼过程中泄漏的运营商处获取天然气，并且可以建立系统来检测甲烷泄漏并进行现场修复。",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "If companies do stick with reciprocating engines, it’s best to run them at full power rather than throttling them up and down, which results in higher methane slip, she says. It’s also possible to add carbon-capturing equipment or a catalyst that destroys released methane.",
+      "zh": "她说，如果公司确实坚持使用往复式发动机，最好以全功率运行它们，而不是上下节流，这会导致更高的甲烷泄漏。还可以添加碳捕获设备或销毁释放的甲烷的催化剂。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "In addition, a 2024 analysis found that data centers could run mostly—and relatively affordably—using solar microgrids, though such an option does require significantly more land.",
+      "zh": "此外，2024 年的一项分析发现，数据中心可以大部分且相对经济地使用太阳能微电网来运行，尽管这种选择确实需要更多的土地。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "Hausfather, who contributed to that paper, argues that regions should reduce the incentives for data center developers to build dirtier behind-the-meter systems. They can require or make it easier for them to connect to the standard grid, for example, or simplify the process of developing microgrids powered with clean energy.",
+      "zh": "豪斯法瑟是该论文的撰稿人，他认为各地区应该减少对数据中心开发商构建更肮脏的用户侧系统的激励。例如，他们可以要求或使其更容易连接到标准电网，或简化开发清洁能源供电的微电网的过程。",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "He adds that making it easier to connect to the grid will help accelerate other energy projects as well, which promises to make the grid greener over time. The vast majority of energy projects awaiting such connections are solar, wind, and storage.",
+      "zh": "他补充说，让电网连接变得更容易也将有助于加速其他能源项目，这有望随着时间的推移使电网变得更加环保。绝大多数等待这种连接的能源项目是太阳能、风能和存储。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "“The best path toward decarbonization of the data center industry is grid connection, and then cleaning up the grid as much as possible,” he says.",
+      "zh": "“数据中心行业脱碳的最佳途径是并网，然后尽可能地清理电网，”他说。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "Climate change and energy",
+      "zh": "气候变化与能源",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "Inside the quest to combat Arctic fires and save the planet’s frozen carbon",
+      "zh": "对抗北极火灾和拯救地球冻结碳的探索",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "These scientists hope that fire-spotting satellites, AI tools and ancient land practices could preserve the world’s vulnerable permafrost—and the vast carbon it stores.",
+      "zh": "这些科学家希望火灾探测卫星、人工智能工具和古老的土地实践能够保护世界上脆弱的永久冻土及其储存的大量碳。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "How solid-state transformers could help power the AI boom",
+      "zh": "固态变压器如何助力人工智能繁荣",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "New technology could help cut power losses and reinvent a staple of the grid.",
+      "zh": "新技术可以帮助减少电力损失并重塑电网的主要部分。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "rely on",
+      "surface": "rely on",
+      "context_en": "Proposals that rely on reciprocating engines include one for the largest off-grid plant yet planned to power a US data center: Nscale’s up to 8 gigawatt facility in Mason County, West Virginia …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "依靠；取决于",
+      "note": "外刊高频地道搭配",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "much as",
+      "surface": "much as",
+      "context_en": "“The best path toward decarbonization of the data center industry is grid connection, and then cleaning up the grid as much as possible,” he says.",
+      "phonetic": "/-əz/",
+      "pos": "phr.",
+      "meaning_zh": "尽管；非常像",
+      "note": "外刊高频地道搭配",
+      "para_index": 47,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "over time",
+      "surface": "over time",
+      "context_en": "He adds that making it easier to connect to the grid will help accelerate other energy projects as well, which promises to make the grid greener over time.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "随着时间的推移",
+      "note": "外刊高频地道搭配",
+      "para_index": 46,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "substantially",
+      "surface": "substantially",
+      "context_en": "In the race to secure AI computing power, some of the biggest tech companies are counting on a type of gas engine that could substantially boost emissions of methane, a powerful greenhouse gas.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "以强有力的实质性方式；相当。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "greenhouse",
+      "surface": "greenhouse",
+      "context_en": "In the race to secure AI computing power, some of the biggest tech companies are counting on a type of gas engine that could substantially boost emissions of methane, a powerful greenhouse gas.",
+      "phonetic": "/ˈɡɹiːnˌhaʊs/",
+      "pos": "noun",
+      "meaning_zh": "用于种植植物的建筑物，尤其是带有大玻璃窗或塑料布的建筑物，即使在严寒的季节或气候下也能吸收阳光中的热量。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "developers",
+      "surface": "Developers",
+      "context_en": "Developers of large data centers that are or were set to provide computing resources to Anthropic, Google, Meta, and OpenAI plan to power the facilities at least in part through reciprocating engines …",
+      "phonetic": "/dɪˈvɛləpə(ɹ)z/",
+      "pos": "noun",
+      "meaning_zh": "从事某些类别产品的创建或改进的个人或实体。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "facilities",
+      "surface": "facilities",
+      "context_en": "Developers of large data centers that are or were set to provide computing resources to Anthropic, Google, Meta, and OpenAI plan to power the facilities at least in part through reciprocating engines …",
+      "phonetic": "/fəˈsɪlɪtiz/",
+      "pos": "noun",
+      "meaning_zh": "大小便设施：厕所；一个厕所。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "reciprocating",
+      "surface": "reciprocating",
+      "context_en": "Developers of large data centers that are or were set to provide computing resources to Anthropic, Google, Meta, and OpenAI plan to power the facilities at least in part through reciprocating engines …",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "交换两件东西，双方给予一件东西，拿走另一件东西。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "significant",
+      "surface": "significant",
+      "context_en": "Developers of large data centers that are or were set to provide computing resources to Anthropic, Google, Meta, and OpenAI plan to power the facilities at least in part through reciprocating engines …",
+      "phonetic": "/sɪɡˈnɪ.fɪ.kənt/",
+      "pos": "noun",
+      "meaning_zh": "具有重要意义的事物；一个标志；一个令牌；一个符号。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-6",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "intelligence",
+      "surface": "intelligence",
+      "context_en": "That’s according to the October figures from Cleanview, a market intelligence firm that tracks data center development.",
+      "phonetic": "/ɪnˈtɛl.ɪ.d͡ʒəns/",
+      "pos": "n.",
+      "meaning_zh": "思维能力，特别是理解原理、真理、事实或意义、获取知识并将其应用于实践的能力；理解和学习的能力。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "development",
+      "surface": "development",
+      "context_en": "That’s according to the October figures from Cleanview, a market intelligence firm that tracks data center development.",
+      "phonetic": "/dɪˈvɛləpmənt/",
+      "pos": "n.",
+      "meaning_zh": "发展的过程；成长，定向变革。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "megawatt-hour",
+      "surface": "megawatt-hour",
+      "context_en": "Data centers powered by these engines can generate 70% more greenhouse gas pollution per megawatt-hour than facilities running on the grid, assuming average US electricity emission levels, according to a recent analysis by the climate scientist Zeke Hausfather.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "兆瓦时",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "In the race to secure AI computing power, some of the biggest tech companies are counting on a type of gas engine that could substantially boost emissions of methane, a powerful greenhouse gas.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 33 词",
+      "zh": "在争夺人工智能计算能力的竞赛中，一些最大的科技公司正在依赖一种燃气发动机，这种发动机可以大幅增加甲烷（一种强大的温室气体）的排放量。"
+    },
+    {
+      "id": "s2",
+      "para_index": 1,
+      "en": "Developers of large data centers that are or were set to provide computing resources to Anthropic, Google, Meta, and OpenAI plan to power the facilities at least in part through reciprocating engines, which are known to release significant amounts of unburned methane into the air.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which, that) · 共 45 词",
+      "zh": "正在或即将向 Anthropic、谷歌、Meta 和 OpenAI 提供计算资源的大型数据中心开发商计划至少部分通过往复式发动机为这些设施提供动力，众所周知，往复式发动机会向空气中释放大量未燃烧的甲烷。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "Data centers powered by these engines can generate 70% more greenhouse gas pollution per megawatt-hour than facilities running on the grid, assuming average US electricity emission levels, according to a recent analysis by the climate scientist Zeke Hausfather.",
+      "structure": "并列/分句结构 · 共 38 词",
+      "zh": "根据气候科学家 Zeke Hausfather 最近的一项分析，假设美国平均电力排放水平，由这些发动机驱动的数据中心每兆瓦时产生的温室气体污染比电网上运行的设施多 70%。"
+    },
+    {
+      "id": "s4",
+      "para_index": 2,
+      "en": "There’s a growing list of proposals to use them, and if all those projects are built and run near full capacity, they could generate hundreds of millions of tons of extra climate pollution per year.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 35 词",
+      "zh": "使用它们的提案越来越多，如果所有这些项目都以接近满负荷的方式建设和运行，它们每年可能会产生数亿吨额外的气候污染。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

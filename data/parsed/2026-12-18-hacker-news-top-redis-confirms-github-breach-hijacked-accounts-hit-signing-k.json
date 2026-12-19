@@ -1,0 +1,384 @@
+{
+  "id": "2026-12-18-hacker-news-top-redis-confirms-github-breach-hijacked-accounts-hit-signing-k",
+  "url_hash": "8d76e4de44fb72688dc7fff65744bc0f6b7d1e5366f9009c8d7ef65687871e7a",
+  "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "MadrasThorn",
+  "published_at": "2026-12-18",
+  "original_url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
+  "cover_image": "https://knoxcall.com/blog/images/share/redis-github-breach-package-signing-key.png",
+  "local_cover": "media/2026-12-18-hacker-news-top-redis-confirms-github-breach-hijacked-accounts-hit-signing-k/cover.webp",
+  "local_media": {
+    "https://knoxcall.com/blog/images/share/redis-github-breach-package-signing-key.png": "media/2026-12-18-hacker-news-top-redis-confirms-github-breach-hijacked-accounts-hit-signing-k/cover.webp"
+  },
+  "tags": [
+    "Redis github breach",
+    "Redis ci secrets leaked",
+    "Redis github actions hijacked",
+    "Redis supply chain attack"
+  ],
+  "primary_category": "business-econ",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 967,
+  "read_time_min": 5,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-19T04:10:04+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Redis confirmed on December 16, 2026 that stolen GitHub credentials, not a leaked API key in a repo, let an attacker push secret-dumping CI workflows into its build pipelines. Two Redis engineers' GitHub accounts were u…",
+    "takeaways": [
+      "Redis confirmed on December 16, 2026 that stolen GitHub credentials, not a leaked API key in a repo, let an attacker pu…",
+      "Redis has not confirmed whether the signing key itself was copied out. It rotated anyway, which is the correct call whe…",
+      "KnoxCall is built for a narrower version of this problem: it sits between an application or CI runner and the third-par…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-18。",
+    "structure": "全文 23 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Redis confirmed on December 16, 2026 that stolen GitHub credentials, not a leaked API key in a repo, let an attacker push secret-dumping CI workflows into its build pipelines. Two Redis engineers' GitHub accounts were used to plant the workflows, and one compromised build environment held the private key that signs the Redis APT repository, the key apt-get checks on every Debian and Ubuntu box that installs Redis from packages.redis.io. Anyone running Redis from that repo, or maintaining a CI pipeline with human accounts holding write access, should read the timeline below.",
+      "zh": "Redis 于 2026 年 12 月 16 日确认，窃取的 GitHub 凭证（而不是存储库中泄露的 API 密钥）让攻击者可以将秘密转储 CI 工作流程推送到其构建管道中。两名 Redis 工程师的 GitHub 帐户被用来植入工作流程，一个受损的构建环境持有对 Redis APT 存储库进行签名的私钥，该密钥 apt-get 检查每个从packages.redis.io 安装 Redis 的 Debian 和 Ubuntu 机器。任何从该存储库运行 Redis 的人，或者使用拥有写入访问权限的人类帐户维护 CI 管道的人，都应该阅读下面的时间表。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "The timeline Redis has confirmed",
+      "zh": "Redis 已确认的时间线",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "The attacker reached a third-party service Redis uses to manage software test results, then used a compromised access key to read credentials stored there.",
+      "zh": "攻击者访问了 Redis 用于管理软件测试结果的第三方服务，然后使用受损的访问密钥读取存储在那里的凭据。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "2 · Dec 14, 18:45-19:00 UTC - GitHub Actions pushed",
+      "zh": "2 · 12 月 14 日，18:45-19:00 UTC - GitHub Actions 推送",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Using stolen tokens for two Redis engineers' GitHub accounts, the attacker pushed 27 commits across at least nine public repositories: one harmless probe workflow that just ran echo hi, followed by 26 secret-dumping payloads, according to SOCRadar's timeline. Branches were deleted right after each push.",
+      "zh": "根据 SOCRadar 的时间表，攻击者利用两名 Redis 工程师的 GitHub 帐户窃取的令牌，在至少 9 个公共存储库中推送了 27 项提交：一个无害的探测工作流程刚刚运行 echo hi，随后是 26 个秘密转储有效负载。每次推送后分支都会被删除。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Redis disabled GitHub Actions across 208 repositories in its incident inventory while it reviewed what the workflows had reached.",
+      "zh": "Redis 在审查工作流程已达到的情况时，在其事件清单中的 208 个存储库中禁用了 GitHub Actions。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "4 · Dec 16 - confirmation and key rotation",
+      "zh": "4 · 12 月 16 日 - 确认和密钥轮换",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Redis's CISO published a statement confirming the attack, the exposed credentials, and the customer backup theft. At 18:00 UTC the same day, Redis replaced its Open Source signing key and issued separate new APT and RPM keys, generated in AWS Key Management Service so the private material no longer lives inside a CI runner.",
+      "zh": "Redis 的 CISO 发表了一份声明，确认了这次攻击、暴露的凭据以及客户备份被盗的情况。同一天 18:00 UTC，Redis 替换了其开源签名密钥，并发布了在 AWS Key Management Service 中生成的单独的新 APT 和 RPM 密钥，因此私有材料不再驻留在 CI 运行程序中。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Docker base images and CI pipelines that pinned the old key started failing apt-get update with NO_PUBKEY errors, a side effect visible in public GitHub issues from unrelated projects within hours of the rotation.",
+      "zh": "固定旧密钥的 Docker 基础镜像和 CI 管道开始因 NO_PUBKEY 错误而导致 apt-get 更新失败，这是轮换后数小时内来自不相关项目的公共 GitHub 问题中可见的副作用。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "What the workflows actually did",
+      "zh": "工作流程实际上做了什么",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "The malicious jobs used GitHub Actions' toJSON(secrets) expression, which serializes every secret available to the job into a single string. Aikido, the firm that found the activity and reported it to Redis on December 16, says the first version of the workflow printed the dumped secrets straight into the job log. That is a dump-everything approach, not a targeted pull of one named secret, which is why the exposure list grew: AWS and EC2 credentials, GitHub App private keys, AI API tokens, a crates.io publishing token, and the environment holding the APT signing key all showed up in scope at different points as researchers went repo by repo.",
+      "zh": "恶意作业使用 GitHub Actions 的 toJSON(secrets) 表达式，该表达式将作业可用的每个机密序列化为单个字符串。 Aikido 是发现该活动并于 12 月 16 日向 Redis 报告的公司，该公司表示，工作流程的第一个版本将转储的秘密直接打印到作业日志中。这是一种转储一切的方法，而不是有针对性地拉取一个命名的秘密，这就是暴露列表增长的原因：AWS 和 EC2 凭证、GitHub 应用程序私钥、AI API 令牌、crates.io 发布令牌以及持有 APT 签名密钥的环境都在研究人员逐个回购时在不同的时间点出现在范围内。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Redis has not confirmed whether the signing key itself was copied out. It rotated anyway, which is the correct call when you cannot prove a key wasn't read. Redis also says it found no tampered release: no modified package, no altered client library, no poisoned container image. That is good news, but it rests on log review, not on a cryptographic guarantee, since a bad artifact signed with a compromised key would look legitimate to every downstream check.",
+      "zh": "Redis尚未确认签名密钥本身是否被复制出来。无论如何它都会旋转，当您无法证明密钥未被读取时，这是正确的调用。 Redis 还表示，它没有发现被篡改的版本：没有修改包、没有改变客户端库、没有中毒的容器镜像。这是个好消息，但它依赖于日志审查，而不是加密保证，因为使用受损密钥签名的不良工件对于每个下游检查来说都是合法的。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Why hijacked accounts are a different problem than a leaked key",
+      "zh": "为什么帐户被劫持与密钥泄露是不同的问题",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "A leaked API key in a repo has one fix: rotate the key, done. Two engineers with legitimate push access to CI is a different shape of problem, because the attacker inherits whatever that human was trusted to do. They can target a specific repo, time a push for a low-traffic window, delete the branch afterward, and look, for a few minutes, like a normal commit from a normal account. Nothing in a secret scanner catches that, because there is no secret sitting in a diff to catch. The thing that failed here is the assumption that a build environment can hold a signing key and be reachable by ordinary engineer credentials at the same time.",
+      "zh": "存储库中泄露的 API 密钥有一个修复方法：旋转密钥，完成。两名拥有对 CI 的合法推送访问权限的工程师是一种不同形式的问题，因为攻击者继承了人类被信任的所有行为。他们可以针对特定的存储库，为低流量窗口安排推送时间，然后删除分支，并在几分钟内看起来就像来自普通帐户的正常提交。秘密扫描仪中没有任何东西可以捕捉到这一点，因为差异中没有秘密可以捕捉到。这里失败的是假设构建环境可以保存签名密钥并且可以同时由普通工程师凭证访问。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "The third CI-secrets incident this month, not the first",
+      "zh": "本月第三起 CI 机密事件，而非第一起",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Redis is not isolated. On December 5, two HashiCorp GitHub bot accounts were hijacked and used to push secret-stealing workflows into a dozen HashiCorp repositories, including Vault, Consul and Packer, which led HashiCorp to suspend HCP Terraform days later. On December 15, a separate attack on the open-source bex-co/bex repository wrote production credentials and Kubernetes secrets straight into public GitHub Actions logs, with no outbound network call needed at all. Phoenix Security put it plainly in its write-up of the Redis incident: it called the Redis compromise the third CI compromise at a major vendor in the same month. Three unrelated projects, three different entry points, the same end state: a CI job with write access to a secret an attacker wanted.",
+      "zh": "Redis 并不是孤立的。 12 月 5 日，两个 HashiCorp GitHub 机器人帐户被劫持，并被用来将窃取秘密的​​工作流程推送到十几个 HashiCorp 存储库中，包括 Vault、Consul 和 Packer，这导致 HashiCorp 几天后暂停了 HCP Terraform。 12 月 15 日，对开源 bex-co/bex 存储库的一次单独攻击将生产凭证和 Kubernetes 机密直接写入公共 GitHub Actions 日志中，根本不需要出站网络调用。 Phoenix Security 在其对 Redis 事件的报道中明确表示：它称 Redis 泄露是同月内主要供应商的第三次 CI 泄露。三个不相关的项目，三个不同的入口点，相同的最终状态：一个 CI 作业，具有对攻击者想要的秘密的写入权限。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "What to check now",
+      "zh": "现在要检查什么",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "- If you install Redis from packages.redis.io, remove the old signing key and add the replacement before your next apt-get update or yum install. Redis's updated docs list separate fingerprints for the new APT and RPM keys.",
+      "zh": "- 如果您从packages.redis.io 安装Redis，请在下一次 apt-get 更新或 yum 安装之前删除旧的签名密钥并添加替换密钥。 Redis 的更新文档列出了新 APT 和 RPM 密钥的单独指纹。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "- If a build is failing with NO_PUBKEY on a Redis package source, that is the old key, not a broken mirror.",
+      "zh": "- 如果 Redis 包源上的构建失败并显示 NO_PUBKEY，则这是旧密钥，而不是损坏的镜像。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "- Check whether any of your own CI jobs still use toJSON(secrets), a wildcard secrets dump, or similarly broad secret scoping in a workflow triggered by a branch push rather than a protected environment.",
+      "zh": "- 检查您自己的任何 CI 作业是否仍在由分支推送而不是受保护环境触发的工作流程中使用 toJSON(secrets)、通配符机密转储或类似的广泛机密范围。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "- Review whether CI write access is scoped per-repo and per-job, or whether a single human account can push a workflow that reaches every secret in the organization.",
+      "zh": "- 检查 CI 写入访问是否按存储库和每个作业划分范围，或者单个人员帐户是否可以推送触及组织中每个秘密的工作流程。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "None of this is specific to Redis. The pattern across HashiCorp, Bex and Redis is that CI secrets and signing keys sat in environments reachable by a push, from an account, with no additional check at the moment the workflow ran.",
+      "zh": "这些都不是 Redis 特有的。 HashiCorp、Bex 和 Redis 的模式是，CI 机密和签名密钥位于可通过帐户推送访问的环境中，在工作流程运行时无需进行额外检查。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "KnoxCall is built for a narrower version of this problem: it sits between an application or CI runner and the third-party APIs it calls, so the runner holds a routing token rather than the AWS, cloud or AI credentials Redis's own workflows exposed. It would not have stopped an attacker from reaching a build environment's signing key; that is a CI-isolation problem, not a runtime key problem, and we're not claiming otherwise.",
+      "zh": "KnoxCall 是针对此问题的缩小版本而构建的：它位于应用程序或 CI 运行程序及其调用的第三方 API 之间，因此运行程序持有路由令牌，而不是 AWS、云或 AI 凭证 Redis 自己的工作流程公开。它不会阻止攻击者获取构建环境的签名密钥；这是一个 CI 隔离问题，而不是运行时关键问题，我们不会提出其他问题。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "no longer",
+      "surface": "no longer",
+      "context_en": "At 18:00 UTC the same day, Redis replaced its Open Source signing key and issued separate new APT and RPM keys, generated in AWS Key Management Service so the private material no longer lives inside a CI runner.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "不再",
+      "note": "外刊高频地道搭配",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "credentials",
+      "surface": "credentials",
+      "context_en": "Redis confirmed on December 16, 2026 that stolen GitHub credentials, not a leaked API key in a repo, let an attacker push secret-dumping CI workflows into its build pipelines.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "（主要是复数）证明某人具有某种地位或特权的文件或电子证据",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "secret-dumping",
+      "surface": "secret-dumping",
+      "context_en": "Redis confirmed on December 16, 2026 that stolen GitHub credentials, not a leaked API key in a repo, let an attacker push secret-dumping CI workflows into its build pipelines.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "秘密倾销",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "engineers'",
+      "surface": "engineers'",
+      "context_en": "Two Redis engineers' GitHub accounts were used to plant the workflows, and one compromised build environment held the private key that signs the Redis APT repository …",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "工程师的",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "compromised",
+      "surface": "compromised",
+      "context_en": "Two Redis engineers' GitHub accounts were used to plant the workflows, and one compromised build environment held the private key that signs the Redis APT repository …",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "通过双方同意进行约束。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "environment",
+      "surface": "environment",
+      "context_en": "Two Redis engineers' GitHub accounts were used to plant the workflows, and one compromised build environment held the private key that signs the Redis APT repository …",
+      "phonetic": "/-mɪnt/",
+      "pos": "n.",
+      "meaning_zh": "特定感兴趣项目的周围环境及其影响。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "repository",
+      "surface": "repository",
+      "context_en": "Two Redis engineers' GitHub accounts were used to plant the workflows, and one compromised build environment held the private key that signs the Redis APT repository …",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "存储位置，通常是为了安全或保存。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "third-party",
+      "surface": "third-party",
+      "context_en": "The attacker reached a third-party service Redis uses to manage software test results, then used a compromised access key to read credentials stored there.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "属于第三方或与第三方有关",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "repositories",
+      "surface": "repositories",
+      "context_en": "Using stolen tokens for two Redis engineers' GitHub accounts, the attacker pushed 27 commits across at least nine public repositories: one harmless probe workflow that just ran echo hi, followed by 26 secret-dumping payloads, according to SOCRadar's timeline.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "存储位置，通常是为了安全或保存。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "confirmation",
+      "surface": "confirmation",
+      "context_en": "4 · Dec 16 - confirmation and key rotation",
+      "phonetic": "/ˌkɒn.fəˈmeɪ.ʃən/",
+      "pos": "n.",
+      "meaning_zh": "一个官方指标，表明事情将按计划发生。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "confirming",
+      "surface": "confirming",
+      "context_en": "Redis's CISO published a statement confirming the attack, the exposed credentials, and the customer backup theft.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "加强；使坚定或坚决。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "management",
+      "surface": "Management",
+      "context_en": "At 18:00 UTC the same day, Redis replaced its Open Source signing key and issued separate new APT and RPM keys, generated in AWS Key Management Service so the private material no longer lives inside a CI runner.",
+      "phonetic": "/ˈmænədʒmənt/",
+      "pos": "n.",
+      "meaning_zh": "行政;利用有限的资源结合预测、规划、领导和执行技能来实现预定的具体目标。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Redis confirmed on December 16, 2026 that stolen GitHub credentials, not a leaked API key in a repo, let an attacker push secret-dumping CI workflows into its build pipelines.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 29 词",
+      "zh": "Redis 于 2026 年 12 月 16 日确认，窃取的 GitHub 凭证（而不是存储库中泄露的 API 密钥）让攻击者可以将秘密转储 CI 工作流程推送到其构建管道中。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "Two Redis engineers' GitHub accounts were used to plant the workflows, and one compromised build environment held the private key that signs the Redis APT repository, the key apt-get checks on every Debian and Ubuntu box that installs Redis from packages.redis.io.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 41 词",
+      "zh": "两名 Redis 工程师的 GitHub 帐户被用来植入工作流程，一个受损的构建环境持有对 Redis APT 存储库进行签名的私钥，该密钥 apt-get 检查每个从packages.redis.io 安装 Redis 的 Debian 和 Ubuntu 机器。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "The attacker reached a third-party service Redis uses to manage software test results, then used a compromised access key to read credentials stored there.",
+      "structure": "并列/分句结构 · 共 24 词",
+      "zh": "攻击者访问了 Redis 用于管理软件测试结果的第三方服务，然后使用受损的访问密钥读取存储在那里的凭据。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "Using stolen tokens for two Redis engineers' GitHub accounts, the attacker pushed 27 commits across at least nine public repositories: one harmless probe workflow that just ran echo hi, followed by 26 secret-dumping payloads, according to SOCRadar's timeline.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 38 词",
+      "zh": "根据 SOCRadar 的时间表，攻击者利用两名 Redis 工程师的 GitHub 帐户窃取的令牌，在至少 9 个公共存储库中推送了 27 项提交：一个无害的探测工作流程刚刚运行 echo hi，随后是 26 个秘密转储有效负载。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

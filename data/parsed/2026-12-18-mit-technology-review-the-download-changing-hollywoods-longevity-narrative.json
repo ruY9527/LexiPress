@@ -1,0 +1,579 @@
+{
+  "id": "2026-12-18-mit-technology-review-the-download-changing-hollywoods-longevity-narrative",
+  "url_hash": "37791492fad4c7118f3d5c5fd3f52df43f49d53be1b561604e52face4fb483ae",
+  "title": "The Download: Changing Hollywood’s longevity narrative",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Thomas Macaulay",
+  "published_at": "2026-12-18",
+  "original_url": "https://www.technologyreview.com/2026/12/18/1154095/the-download-longevity-image-anthropic-claude-biology",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/261210_LongevityHollywood.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-18-mit-technology-review-the-download-changing-hollywoods-longevity-narrative/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/261210_LongevityHollywood.jpg?resize=1200,600": "media/2026-12-18-mit-technology-review-the-download-changing-hollywoods-longevity-narrative/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2024/10/stack-169.jpg?w=840": "media/2026-12-18-mit-technology-review-the-download-changing-hollywoods-longevity-narrative/img_4105b007.webp"
+  },
+  "tags": [
+    "The download",
+    "AI & Tech"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 843,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-19T04:07:48+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+    "takeaways": [
+      "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the wo…",
+      "7 SpaceX is facing its first wrongful-death lawsuit over Grok",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-18。",
+    "structure": "全文 57 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Longevity seekers are usually the bad guys. One couple wants to flip the script.",
+      "zh": "寻求长寿的人通常都是坏人。一对夫妇想要翻转剧本。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Poor Demi Moore. Or, rather, her middle-aged character in The Substance, who went to desperate, gruesome lengths to recapture the beauty and vitality of her youth. If you think about it, pretty much every film or television character who has attempted to defy aging and death has either been painted as a villain or faced horrific consequences. Or both.",
+      "zh": "可怜的黛米·摩尔。或者更确切地说，是她在《物质》中的中年角色，她不遗余力地、可怕地试图夺回年轻时的美丽和活力。如果你仔细想想，几乎所有试图反抗衰老和死亡的电影或电视角色要么被描绘成恶棍，要么面临可怕的后果。或者两者兼而有之。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Maria Entraigues Alan and her husband, Gary Alan, want to change the narrative. Their organisation is introducing influential filmmakers and screenwriters to scientists working to understand, slow, or prevent aspects of human aging. They envision a future in which people pursuing healthy life extension are seen as heroes.",
+      "zh": "玛丽亚诱使艾伦和她的丈夫加里·艾伦想要改变这种说法。他们的组织正在向致力于理解、减缓或预防人类衰老各个方面的科学家介绍有影响力的电影制片人和编剧。他们设想未来，追求健康延长生命的人们将被视为英雄。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "For more on longevity research’s image problem—and why weird science isn’t helping—check out this week’s edition of The Checkup, our biotech newsletter. Sign up to receive it in your inbox every Thursday.",
+      "zh": "有关长寿研究形象问题的更多信息，以及为什么奇怪的科学没有帮助，请查看本周版的《检查》，我们的生物技术通讯。注册后每周四都会在您的收件箱中收到它。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "I’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.",
+      "zh": "我梳理了互联网，为您找到当今最有趣/最重要/最可怕/最迷人的技术故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "1 Anthropic is offering $100 million to test Claude's biology ideas",
+      "zh": "1 Anthropic 提供 1 亿美元来测试克劳德的生物学想法",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Its AI agents produced tens of thousands in just two months. (Fortune)",
+      "zh": "它的人工智能代理在短短两个月内就生产了数万个。 （财富）",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "+ They range from shark smell genes to new DNA-cutting enzymes. (BBC)",
+      "zh": "+ 它们的范围从鲨鱼气味基因到新型 DNA 切割酶。 （英国广播公司）",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "+ Critics say it leaves academic labs to do the hard part. (Nature $)",
+      "zh": "+ 批评者表示，这让学术实验室来完成最困难的部分。 （自然$）",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "+ What counts as an AI scientific discovery? (MIT Technology Review)",
+      "zh": "+ 什么才算人工智能科学发现？ （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "2 Howard Lutnick expects Alice Huang to be indicted “very soon”",
+      "zh": "2 霍华德·卢特尼克预计爱丽丝·黄将“很快”被起诉",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "But the attorney general says he isn't aware of any charges. (NYT $)",
+      "zh": "但总检察长表示，他不知道有任何指控。 （纽约时报美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "+ He blamed his cabinet colleagues for Nvidia chips reaching China. (BBC)",
+      "zh": "+ 他指责他的内阁同事将英伟达芯片运往中国。 （英国广播公司）",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "+ And called for new rules to brick chips that end up in China. (Reuters $)",
+      "zh": "+ 并呼吁对最终流入中国的砖芯片制定新规则。 （路透社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "+ Nvidia's stock jumped as investors read his hearing as a win. (CNN)",
+      "zh": "+ 由于投资者认为他的听证会是一场胜利，英伟达的股价大幅上涨。 （美国有线电视新闻网）",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "3 The EU has fined TikTok a record $2 billion for addictive design",
+      "zh": "3 欧盟因 TikTok 令人上瘾的设计对其处以创纪录的 20 亿美元罚款",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "It ordered the app to disable infinite scroll and block kids at night. (Guardian)",
+      "zh": "它命令该应用程序禁用无限滚动并阻止孩子在晚上。 （监护人）",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "+ It's more than double all previous fines under the DSA combined. (NPR)",
+      "zh": "+ 这是 DSA 之前所有罚款总和的两倍多。 （美国国家公共电台）",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "+ Child-monitoring apps may need a reboot. (MIT Technology Review)",
+      "zh": "+ 儿童监控应用程序可能需要重新启动。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "4 House Democrats have unveiled plans to tax and regulate AI",
+      "zh": "4 众议院民主党人公布了对人工智能征税和监管的计划",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "They want model reviews, data centre rules, and new taxes. (WSJ $)",
+      "zh": "他们想要模型审查、数据中心规则和新税收。 （《华尔街日报》美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "+ AI rules have divided states and Congress. (MIT Technology Review)",
+      "zh": "+ 人工智能规则使各州和国会存在分歧。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "5 The State Department took systems offline after a possible hack",
+      "zh": "5 可能遭到黑客攻击后，国务院将系统下线",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "It follows a wave of attacks exploiting a Microsoft flaw. (Reuters $)",
+      "zh": "在此之前，出现了一波利用微软缺陷的攻击。 （路透社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "6 New York has become the first US city to regulate Amazon deliveries",
+      "zh": "6 纽约成为美国第一个监管亚马逊配送的城市",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "It's limited how much control Amazon has over its drivers. (Politico)",
+      "zh": "亚马逊对其司机的控制力有限。 （政治报）",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "+ Amazon claims it will add up to $5 to every order. (Verge)",
+      "zh": "+ 亚马逊声称每笔订单最多可加收 5 美元。 （边缘）",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "7 SpaceX is facing its first wrongful-death lawsuit over Grok",
+      "zh": "7 SpaceX 正因 Grok 面临第一起非正常死亡诉讼",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "A man’s family says Grok fueled his betting addiction and suicide. (CNBC)",
+      "zh": "一名男子的家人表示，格罗克助长了他的赌瘾和自杀。 （美国全国广播公司财经频道）",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "8 Meta's data center plan is testing Congress's new permitting law",
+      "zh": "8 Meta 的数据中心计划正在测试国会新的许可法",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Critics say locals could end up paying for its gas plants. (Verge)",
+      "zh": "批评人士称，当地人最终可能会为其天然气工厂买单。 （边缘）",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "+ The law could change US energy infrastructure. (MIT Technology Review)",
+      "zh": "+ 该法律可能会改变美国的能源基础设施。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "9 Gen Z is sending CD sales surging",
+      "zh": "9 Gen Z 推动 CD 销量飙升",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Young listeners want to own their music and spend less time online. (CNBC)",
+      "zh": "年轻的听众希望拥有自己的音乐并减少上网时间。 （美国全国广播公司财经频道）",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "10 A new “pristine galaxy” is upending ideas about star formation",
+      "zh": "10 一个新的“原始星系”正在颠覆关于恒星形成的想法",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "It challenges assumptions about how heavy elements spread. (Wired $)",
+      "zh": "它挑战了关于重元素如何扩散的假设。 （有线$）",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "Quote of the day",
+      "zh": "当日报价",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "\"Do you just sit at the kiddie table?\"",
+      "zh": "“你就坐在儿童桌吗？”",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "—Senator Elizabeth Warren mocks Commerce Secretary Howard Lutnick’s repeated attempts to deflect responsibility for the Trump administration's failure to prevent chip smuggling into China.",
+      "zh": "——参议员伊丽莎白·沃伦 (Elizabeth Warren) 嘲笑商务部长霍华德·卢特尼克 (Howard Lutnick) 一再试图推卸特朗普政府未能阻止芯片走私到中国的责任。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "![Exploded view of a burger bun with lettuce, tomato, onion and a cloud floating in a blue sky](https://wp.technologyreview.com/wp-content/uploads/2024/10/stack-169.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "These companies are creating food out of thin air",
+      "zh": "这些公司正在凭空创造食物",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "Dried cells—it’s what’s for dinner. At least that’s what a new crop of biotech startups, armed with carbon-guzzling bacteria and plenty of capital, are hoping to convince us.",
+      "zh": "干细胞——这就是晚餐。至少这是一批拥有耗碳细菌和大量资本的新型生物技术初创公司希望说服我们的。",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "Their claims sound too good to be true: they say they can make food out of thin air. But that’s exactly how certain soil-dwelling bacteria work.",
+      "zh": "他们的说法听起来好得令人难以置信：他们说他们可以凭空制造食物。但这正是某些土壤细菌的工作原理。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "Startups are replicating the process to turn abundant carbon dioxide into nutritious “air protein.” They believe it could dramatically lower farming emissions—and even disrupt agriculture altogether. Read the full story.",
+      "zh": "初创公司正在复制将大量二氧化碳转化为营养丰富的“空气蛋白”的过程。他们相信这可以大大降低农业排放，甚至完全扰乱农业。阅读全文。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "We can still have nice things",
+      "zh": "我们仍然可以拥有美好的事物",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "A place for comfort, fun, and distraction to brighten up your day. (Got any ideas? Drop me a line.)",
+      "zh": "一个舒适、有趣、分散注意力的地方，让您的一天充满活力。 （有什么想法吗？给我留言。）",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "+ This free web app lets you build mixtapes with friends, one track at a time.",
+      "zh": "+ 这个免费的网络应用程序可让您与朋友一起制作混音带，一次制作一首曲目。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "+ A fox cub is recovering from being hit by a car with swimming sessions in a hydrotherapy pool.",
+      "zh": "+ 一只被车撞的小狐狸正在水疗池里游泳，正在康复中。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "+ What if System of a Down had recorded “Party in the USA”? Musicians Mac Glocky and Anthony Vincent found out.",
+      "zh": "+ 如果 System of a Down 录制了“Party in the USA”会怎样？音乐家麦克·格洛克和安东尼·文森特发现了这一点。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "+ From ancient Chinese kilns to modern hip joints, this engrossing essay explores the extraordinary history of porcelain.",
+      "zh": "+ 从中国古代窑炉到现代髋关节，这篇引人入胜的文章探讨了瓷器的非凡历史。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "The Download: the agentic web arrives and the drive for safer roads",
+      "zh": "下载：代理网络到来并推动道路更安全",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "Plus: A $1 trillion tech selloff has deepened fears of an AI bubble.",
+      "zh": "另外：1万亿美元的科技股抛售加深了人们对人工智能泡沫的担忧。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "The Download: OpenAI’s chief scientist has an AI slowdown plan",
+      "zh": "下载：OpenAI 首席科学家制定了人工智能减速计划",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "Plus: China-linked hackers reportedly used AI to breach US agencies.",
+      "zh": "另外：据报道，与中国有关的黑客利用人工智能入侵美国机构。",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "out of thin air",
+      "surface": "out of thin air",
+      "context_en": "These companies are creating food out of thin air",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "凭空；无中生有",
+      "note": "外刊高频地道搭配",
+      "para_index": 41,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "newsletter",
+      "surface": "newsletter",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/ˈnjuːzˌlɛtə/",
+      "pos": "noun",
+      "meaning_zh": "定期发送的出版物，包含当前事件等，通常针对特定主题或面向有限的受众。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "middle-aged",
+      "surface": "middle-aged",
+      "context_en": "Or, rather, her middle-aged character in The Substance, who went to desperate, gruesome lengths to recapture the beauty and vitality of her youth.",
+      "phonetic": "/ˌmɪdl̩ˈeɪd͡ʒd/",
+      "pos": "adjective",
+      "meaning_zh": "属于中年的或与中年有关的；不老也不年轻",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "television",
+      "surface": "television",
+      "context_en": "If you think about it, pretty much every film or television character who has attempted to defy aging and death has either been painted as a villain or faced horrific consequences.",
+      "phonetic": "/ˈtɛləˌvɪʒən/",
+      "pos": "n.",
+      "meaning_zh": "一种电子通信介质，可以传输实时视觉图像，通常还可以传输声音。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "consequences",
+      "surface": "consequences",
+      "context_en": "If you think about it, pretty much every film or television character who has attempted to defy aging and death has either been painted as a villain or faced horrific consequences.",
+      "phonetic": "/ˈkɑnsɪkwɛnsɪz/",
+      "pos": "noun",
+      "meaning_zh": "跟随其所依赖的事物而来的事物；由因而产生的事物。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "entraigues",
+      "surface": "Entraigues",
+      "context_en": "Maria Entraigues Alan and her husband, Gary Alan, want to change the narrative.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "内馅",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "organisation",
+      "surface": "organisation",
+      "context_en": "Their organisation is introducing influential filmmakers and screenwriters to scientists working to understand, slow, or prevent aspects of human aging.",
+      "phonetic": "/ˈɔː(ɹ).ɡən.aɪˌzeɪ.ʃən/",
+      "pos": "n.",
+      "meaning_zh": "有组织的质量。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "introducing",
+      "surface": "introducing",
+      "context_en": "Their organisation is introducing influential filmmakers and screenwriters to scientists working to understand, slow, or prevent aspects of human aging.",
+      "phonetic": "/ˌɪntɹəˈdjuːsɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "（人）使（某人）认识（与其他人）。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "influential",
+      "surface": "influential",
+      "context_en": "Their organisation is introducing influential filmmakers and screenwriters to scientists working to understand, slow, or prevent aspects of human aging.",
+      "phonetic": "/ɪnfluˈɛnʃəl/",
+      "pos": "adj.",
+      "meaning_zh": "一个有影响力的人",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "filmmakers",
+      "surface": "filmmakers",
+      "context_en": "Their organisation is introducing influential filmmakers and screenwriters to scientists working to understand, slow, or prevent aspects of human aging.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "电影/电影的制片人或导演。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "screenwriters",
+      "surface": "screenwriters",
+      "context_en": "Their organisation is introducing influential filmmakers and screenwriters to scientists working to understand, slow, or prevent aspects of human aging.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "为银幕写作的人，为电影或电视写戏剧的人；尤其是了解适合此类工作的惯例的专业人士。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 24 词",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "If you think about it, pretty much every film or television character who has attempted to defy aging and death has either been painted as a villain or faced horrific consequences.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, who) · 共 31 词",
+      "zh": "如果你仔细想想，几乎所有试图反抗衰老和死亡的电影或电视角色要么被描绘成恶棍，要么面临可怕的后果。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "For more on longevity research’s image problem—and why weird science isn’t helping—check out this week’s edition of The Checkup, our biotech newsletter.",
+      "structure": "并列/分句结构 · 共 22 词",
+      "zh": "有关长寿研究形象问题的更多信息，以及为什么奇怪的科学没有帮助，请查看本周版的《检查》，我们的生物技术通讯。"
+    },
+    {
+      "id": "s4",
+      "para_index": 39,
+      "en": "Senator Elizabeth Warren mocks Commerce Secretary Howard Lutnick’s repeated attempts to deflect responsibility for the Trump administration's failure to prevent chip smuggling into China.",
+      "structure": "简单句结构 · 共 24 词",
+      "zh": "参议员伊丽莎白·沃伦 (Elizabeth Warren) 嘲笑商务部长霍华德·卢特尼克 (Howard Lutnick) 一再试图推卸特朗普政府未能阻止芯片走私到中国的责任。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

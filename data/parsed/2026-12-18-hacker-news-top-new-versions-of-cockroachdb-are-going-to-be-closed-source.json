@@ -1,0 +1,349 @@
+{
+  "id": "2026-12-18-hacker-news-top-new-versions-of-cockroachdb-are-going-to-be-closed-source",
+  "url_hash": "0be6a64da4d73cbdc0d5f57f7acbaaa00e6d66f723ca59617c58b664a3781aa6",
+  "title": "New versions of CockroachDB are going to be closed source",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "aghuang",
+  "published_at": "2026-12-18",
+  "original_url": "https://www.cockroachlabs.com/blog/source-code-protection",
+  "cover_image": "https://images.ctfassets.net/00voh0j35590/6nk8gTUYIBQOulQ7wTJp8t/0010d313c8bddb7cca616aeee25413bf/Blog_1920x1080__2_.png",
+  "local_cover": "media/2026-12-18-hacker-news-top-new-versions-of-cockroachdb-are-going-to-be-closed-source/cover.webp",
+  "local_media": {
+    "https://images.ctfassets.net/00voh0j35590/6nk8gTUYIBQOulQ7wTJp8t/0010d313c8bddb7cca616aeee25413bf/Blog_1920x1080__2_.png": "media/2026-12-18-hacker-news-top-new-versions-of-cockroachdb-are-going-to-be-closed-source/cover.webp"
+  },
+  "tags": [
+    "AI",
+    "Infrastructure",
+    "Software"
+  ],
+  "primary_category": "engineering",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 799,
+  "read_time_min": 4,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-19T04:10:42+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Cockroach Labs exists to solve some of the hardest problems in data infrastructure. Our customers rely on us to deliver a database that survives outages, scales globally, and evolves fast enough to meet requirements tha…",
+    "takeaways": [
+      "Cockroach Labs exists to solve some of the hardest problems in data infrastructure. Our customers rely on us to deliver…",
+      "What this means for customers",
+      "We are making this change because we believe it is the right decision for our customers, our business, and the long-ter…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-18。",
+    "structure": "全文 18 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "![Protecting Cockroach Labs' Source Code in the Age of AI](https://images.ctfassets.net/00voh0j35590/6nk8gTUYIBQOulQ7wTJp8t/0010d313c8bddb7cca616aeee25413bf/Blog_1920x1080__2_.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Cockroach Labs exists to solve some of the hardest problems in data infrastructure. Our customers rely on us to deliver a database that survives outages, scales globally, and evolves fast enough to meet requirements that change in unpredictable ways. That mission drives every decision we make, including how we manage and distribute our source code. From the beginning, CockroachDB was released as an open-source project. In 2019, we transitioned to the Business Source License, and in 2024, we evolved our licensing model further to consolidate around the CockroachDB Software License. Through each of those changes, we maintained our commitment to keeping CockroachDB's source code publicly available, commonly referred to as \"source available.\" We believed then, and still believe, that transparency in how software is built fosters trust and helps the broader ecosystem.",
+      "zh": "Cockroach Labs 的存在是为了解决数据基础设施中一些最困难的问题。我们的客户依靠我们提供一个数据库，该数据库能够在中断中生存，在全球范围内扩展，并且发展得足够快，以满足以不可预测的方式变化的需求。这一使命驱动着我们做出的每一个决定，包括我们如何管理和分发源代码。从一开始，CockroachDB 就作为开源项目发布。 2019 年，我们过渡到业务源代码许可证，2024 年，我们进一步发展了我们的许可模式，以围绕 CockroachDB 软件许可证进行巩固。通过每一项更改，我们都保持了保持 CockroachDB 源代码公开可用的承诺，通常称为“源可用”。我们当时相信，现在仍然相信，软件构建方式的透明度可以促进信任并有助于更广泛的生态系统。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Why we're making this change",
+      "zh": "为什么我们要做出这样的改变",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![Copy Icon](/images/icons/copy-icon.svg)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "However, publicly available source code now carries risks that did not exist even two years ago. Security is at the top of that list.",
+      "zh": "然而，现在公开的源代码所带来的风险是两年前还不存在的。安全性是重中之重。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "AI has transformed the way code is consumed, analyzed, and reproduced. Large language models can surface implementation details, internal logic, and architectural patterns at a scale and speed that fundamentally changes the security calculus of source availability. Attack surfaces that once required deep manual analysis to find can now be identified rapidly and at scale. Vulnerabilities in publicly visible code can be discovered and exploited faster than fixes can be deployed. We saw this play out firsthand with Mythos: keeping our source publicly available while defending against AI-assisted analysis means fighting with one hand tied behind our backs.",
+      "zh": "人工智能改变了代码的使用、分析和复制方式。大型语言模型可以以从根本上改变源可用性的安全计算的规模和速度来呈现实现细节、内部逻辑和架构模式。曾经需要深入的手动分析才能找到的攻击面现在可以快速、大规模地识别。公开可见代码中的漏洞被发现和利用的速度比部署修复程序的速度更快。我们在 Mythos 中亲眼目睹了这一情况：在保持我们的消息来源公开的同时防御人工智能辅助分析，意味着我们将一只手绑在背后进行战斗。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Beyond security, the legal frameworks that have historically protected source code, particularly copyright, are entering genuinely uncertain territory as AI becomes central to how code is written and derived. Publicly available codebases can now be monitored and functionally reproduced at a scale that was not feasible before. These are not theoretical concerns. We are already seeing early real-world examples of AI being used to produce functional reproductions of protected software, and the trend is accelerating.",
+      "zh": "除了安全之外，随着人工智能成为代码编写和派生方式的核心，历来保护源代码（尤其是版权）的法律框架正在进入真正不确定的领域。现在可以以以前不可行的规模对公开可用的代码库进行监控和功能复制。这些不是理论上的问题。我们已经看到早期现实世界中人工智能被用来生产受保护软件的功能复制品的例子，而且这种趋势正在加速。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "These dynamics have led us to a straightforward decision: going forward, new versions of CockroachDB's source code will no longer be published to our public repository. This also applies to Pebble, our high-performance storage engine, which will similarly move to private development.",
+      "zh": "这些动态使我们做出了一个简单的决定：今后，新版本的 CockroachDB 源代码将不再发布到我们的公共存储库。这也适用于我们的高性能存储引擎 Pebble，它同样将转向私人开发。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "To be clear: our license terms are not changing. CockroachDB continues to be licensed under the CockroachDB Software License. What is changing is that new releases will no longer have their source code publicly visible.",
+      "zh": "需要明确的是：我们的许可条款不会改变。 CockroachDB 继续根据 CockroachDB 软件许可证获得许可。发生的变化是新版本的源代码将不再公开可见。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "The existing open-source repository is not going anywhere, however, we will no longer maintain or update it, but it remains available as-is.",
+      "zh": "现有的开源存储库不会去任何地方，但是，我们将不再维护或更新它，但它仍然按原样可用。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "What this means for customers",
+      "zh": "这对客户意味着什么",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Our ability to innovate quickly on behalf of the businesses that depend on CockroachDB requires that we protect the intellectual property behind that innovation. As the security and legal protections around publicly available source code erode, continuing to publish our core IP introduces risk to our business and to the customers who rely on us to keep advancing the product.",
+      "zh": "我们能够代表依赖 CockroachDB 的企业快速创新，这要求我们保护创新背后的知识产权。随着公开源代码的安全和法律保护受到侵蚀，继续发布我们的核心知识产权会给我们的业务以及依赖我们不断改进产品的客户带来风险。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "We know that some customers and community members have relied on our public source code for workflows like understanding CockroachDB internals, filing issues, or referencing implementation details. We have prepared a detailed FAQ that addresses how these workflows will be supported going forward. If you have questions that aren't covered there, please reach out to your account team or our support channels.",
+      "zh": "我们知道，一些客户和社区成员依赖我们的公共源代码来完成工作流程，例如了解 CockroachDB 内部结构、归档问题或参考实施细节。我们准备了详细的常见问题解答，解决了未来如何支持这些工作流程。如果您有此处未涵盖的问题，请联系您的客户团队或我们的支持渠道。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Our continued investment in open source",
+      "zh": "我们对开源的持续投资",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "We recognize that this decision sits within a broader conversation about the role of open source in an AI-driven world. We want to be direct: we still believe in open source. But we also believe that open source is most effective when applied thoughtfully, and that not every codebase carries the same risk profile. A general-purpose Go library and a proprietary distributed database represent fundamentally different security and IP considerations, and we think it's reasonable to treat them differently.",
+      "zh": "我们认识到，这一决定属于关于开源在人工智能驱动的世界中的作用的更广泛的讨论。我们想直接说：我们仍然相信开源。但我们也相信，经过深思熟虑的应用，开源是最有效的，而且并非每个代码库都具有相同的风险状况。通用的 Go 库和专有的分布式数据库代表了根本不同的安全和 IP 考虑因素，我们认为对它们进行区别对待是合理的。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "We continue to actively maintain a number of open-source Go libraries that are widely used beyond CockroachDB, including errors, apd, redact, datadriven, and others. We also contribute upstream to projects we depend on, including Go itself, gRPC, and the Bazel ecosystem.",
+      "zh": "我们继续积极维护许多在 CockroachDB 之外广泛使用的开源 Go 库，包括错误、apd、redact、datadriven 等。我们还为我们所依赖的上游项目做出贡献，包括 Go 本身、gRPC 和 Bazel 生态系统。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "We will continue to share the ideas and innovations behind CockroachDB through our blog, technical white papers, conference talks, and the many other ways we've always engaged with the community.",
+      "zh": "我们将继续通过我们的博客、技术白皮书、会议演讲以及我们一直与社区互动的许多其他方式分享 CockroachDB 背后的想法和创新。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "We are making this change because we believe it is the right decision for our customers, our business, and the long-term health of the product. Our commitment to our community, our partners, and our customers remains the same. Thank you for the trust you've placed in us and in CockroachDB.",
+      "zh": "我们做出这一改变是因为我们相信这对于我们的客户、我们的业务以及产品的长期健康来说是正确的决定。我们对社区、合作伙伴和客户的承诺保持不变。感谢您对我们和 CockroachDB 的信任。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "rely on",
+      "surface": "rely on",
+      "context_en": "Our customers rely on us to deliver a database that survives outages, scales globally, and evolves fast enough to meet requirements that change in unpredictable ways.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "依靠；取决于",
+      "note": "外刊高频地道搭配",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "no longer",
+      "surface": "no longer",
+      "context_en": "These dynamics have led us to a straightforward decision: going forward, new versions of CockroachDB's source code will no longer be published to our public repository.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "不再",
+      "note": "外刊高频地道搭配",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "on behalf of",
+      "surface": "on behalf of",
+      "context_en": "Our ability to innovate quickly on behalf of the businesses that depend on CockroachDB requires that we protect the intellectual property behind that innovation.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "代表",
+      "note": "外刊高频地道搭配",
+      "para_index": 11,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "infrastructure",
+      "surface": "infrastructure",
+      "context_en": "Cockroach Labs exists to solve some of the hardest problems in data infrastructure.",
+      "phonetic": "/ˈɪnfɹəˌstɹʌk(t)ʃɚ/",
+      "pos": "noun",
+      "meaning_zh": "（系统理论）特别是组织或系统的基础或基础。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "requirements",
+      "surface": "requirements",
+      "context_en": "Our customers rely on us to deliver a database that survives outages, scales globally, and evolves fast enough to meet requirements that change in unpredictable ways.",
+      "phonetic": "/ɹɪˈkwaɪɹmənts/",
+      "pos": "noun",
+      "meaning_zh": "必要性或先决条件；一些必需的或强制性的东西。它的介词通常与给予它的人或事物有关，与给予它的人或事物有关，以及与要求的事物有关。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "unpredictable",
+      "surface": "unpredictable",
+      "context_en": "Our customers rely on us to deliver a database that survives outages, scales globally, and evolves fast enough to meet requirements that change in unpredictable ways.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "无法预测。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "distribute",
+      "surface": "distribute",
+      "context_en": "That mission drives every decision we make, including how we manage and distribute our source code.",
+      "phonetic": "/dɨˈstɹɪbjuːt/",
+      "pos": "verb",
+      "meaning_zh": "分成几份并分配。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "cockroachdb",
+      "surface": "CockroachDB",
+      "context_en": "From the beginning, CockroachDB was released as an open-source project.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "蟑螂数据库",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "open-source",
+      "surface": "open-source",
+      "context_en": "From the beginning, CockroachDB was released as an open-source project.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "发布源代码。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "transformed",
+      "surface": "transformed",
+      "context_en": "AI has transformed the way code is consumed, analyzed, and reproduced.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "极大地改变…的外观或形式。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "reproduced",
+      "surface": "reproduced",
+      "context_en": "AI has transformed the way code is consumed, analyzed, and reproduced.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "制作图像或副本。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "implementation",
+      "surface": "implementation",
+      "context_en": "Large language models can surface implementation details, internal logic, and architectural patterns at a scale and speed that fundamentally changes the security calculus of source availability.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "将想法从概念转变为现实的过程。在商业、工程和其他领域，实施是指构建过程而不是设计过程。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "Our customers rely on us to deliver a database that survives outages, scales globally, and evolves fast enough to meet requirements that change in unpredictable ways.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 26 词",
+      "zh": "我们的客户依靠我们提供一个数据库，该数据库能够在中断中生存，在全球范围内扩展，并且发展得足够快，以满足以不可预测的方式变化的需求。"
+    },
+    {
+      "id": "s2",
+      "para_index": 1,
+      "en": "Through each of those changes, we maintained our commitment to keeping CockroachDB's source code publicly available, commonly referred to as \"source available.\" We believed then, and still believe, that transparency in how software is built fosters trust and helps the broader ecosystem.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 42 词",
+      "zh": "通过每一项更改，我们都保持了保持 CockroachDB 源代码公开可用的承诺，通常称为“源可用”。我们当时相信，现在仍然相信，软件构建方式的透明度可以促进信任并有助于更广泛的生态系统。"
+    },
+    {
+      "id": "s3",
+      "para_index": 5,
+      "en": "Large language models can surface implementation details, internal logic, and architectural patterns at a scale and speed that fundamentally changes the security calculus of source availability.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 26 词",
+      "zh": "大型语言模型可以以从根本上改变源可用性的安全计算的规模和速度来呈现实现细节、内部逻辑和架构模式。"
+    },
+    {
+      "id": "s4",
+      "para_index": 5,
+      "en": "We saw this play out firsthand with Mythos: keeping our source publicly available while defending against AI-assisted analysis means fighting with one hand tied behind our backs.",
+      "structure": "简单句结构 · 含定语/状语引导词 (while) · 共 27 词",
+      "zh": "我们在 Mythos 中亲眼目睹了这一情况：在保持我们的消息来源公开的同时防御人工智能辅助分析，意味着我们将一只手绑在背后进行战斗。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

@@ -1,0 +1,447 @@
+{
+  "id": "2026-12-18-quanta-magazine-why-does-nature-rhyme",
+  "url_hash": "911d950ae246ae66d0a425b0c87b3ec4d8758458dd281937aed52720b15dd92c",
+  "title": "Why Does Nature Rhyme?",
+  "editorial_note": "",
+  "source": "Quanta Magazine",
+  "source_id": "quanta",
+  "author": "Natalie Wolchover",
+  "published_at": "2026-12-18",
+  "original_url": "https://www.quantamagazine.org/why-does-nature-rhyme-20261218",
+  "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/QualiaNatureRhymes-crSebastienFeraut-Social.jpg",
+  "local_cover": "media/2026-12-18-quanta-magazine-why-does-nature-rhyme/cover.webp",
+  "local_media": {
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/QualiaNatureRhymes-crSebastienFeraut-Social.jpg": "media/2026-12-18-quanta-magazine-why-does-nature-rhyme/cover.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/QualiaNatureRhymes-crSebastienFeraut-Lede-scaled.webp": "media/2026-12-18-quanta-magazine-why-does-nature-rhyme/img_c8f5dd26.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2050/01/QUALIA-Banner-WITH-SPACER-1-1720x223.webp": "media/2026-12-18-quanta-magazine-why-does-nature-rhyme/img_a108690a.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/01/QUALIA-Separator-2.webp": "media/2026-12-18-quanta-magazine-why-does-nature-rhyme/img_754f3829.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/QualiaNatureRhymes-Spot-08-scaled.webp": "media/2026-12-18-quanta-magazine-why-does-nature-rhyme/img_e1ae45a9.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/Spinning-Asteroids-cr.Raven-Jiang-Default.webp": "media/2026-12-18-quanta-magazine-why-does-nature-rhyme/img_2902855a.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/YangMillsAI-crKristinaArmtiage-Default.webp": "media/2026-12-18-quanta-magazine-why-does-nature-rhyme/img_c019051f.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/Qualia_BoltzmannBrains-crOlgaKhaletskaya-Default.webp": "media/2026-12-18-quanta-magazine-why-does-nature-rhyme/img_c7e10485.webp"
+  },
+  "tags": [
+    "Physics",
+    "Science & Health"
+  ],
+  "primary_category": "science",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 1805,
+  "read_time_min": 10,
+  "score": 9.2,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-19T04:06:52+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "“History doesn’t repeat itself, but it often rhymes,” the aphorism goes. The same can be said about the universe. I’ve long puzzled over the way equations from different areas of physics can often take the same form, ev…",
+    "takeaways": [
+      "“History doesn’t repeat itself, but it often rhymes,” the aphorism goes. The same can be said about the universe. I’ve…",
+      "“Coincidence feels like the right answer,” said James Weatherall, a philosopher of science at the University of Califor…",
+      "I’d like to pronounce a verdict on this tug-of-war between nature and our description of it, but the tension is ongoing…"
+    ],
+    "background": "来自 Quanta Magazine，发布于 2026-12-18。",
+    "structure": "全文 33 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/QualiaNatureRhymes-crSebastienFeraut-Lede-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Sébastien Feraut for Quanta Magazine",
+      "zh": "塞巴斯蒂安·费罗 (Sébastien Feraut) 为《Quanta》杂志拍摄",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "![Qualia: Essays that go where curiosity leads](https://www.quantamagazine.org/wp-content/uploads/2050/01/QUALIA-Banner-WITH-SPACER-1-1720x223.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "“History doesn’t repeat itself, but it often rhymes,” the aphorism goes. The same can be said about the universe. I’ve long puzzled over the way equations from different areas of physics can often take the same form, even though they describe unrelated phenomena or objects of vastly different scales. Take Newton’s law of gravity, which says the gravitational force between two objects grows stronger the heavier they are and drops off with the square of the distance between them. It sounds just like Coulomb’s law, which says the electric force between two objects grows stronger the greater their charge and drops off with the square of the distance between them.",
+      "zh": "这句格言说：“历史不会重演，但往往会押韵。”对于宇宙也可以这样说。长期以来，我一直对不同物理领域的方程常常采用相同的形式感到困惑，尽管它们描述的是不相关的现象或尺度截然不同的物体。以牛顿万有引力定律为例，该定律指出，两个物体越重，它们之间的引力就越强，并随着它们之间距离的平方而减弱。这听起来就像库仑定律，即两个物体之间的电荷越大，它们之间的电力就越强，并随着它们之间距离的平方而减弱。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "In 1950, physicists devised an equation to describe the onset of superconductivity, the lossless flow of electricity, at low temperatures. Then, in the 1960s, came the equation to describe the Higgs mechanism, a phenomenon in particle physics that gives rise to the property we call mass. The equations are more or less the same.",
+      "zh": "1950 年，物理学家设计了一个方程来描述超导性的开始，即低温下无损电流的流动。然后，在 20 世纪 60 年代，出现了描述希格斯机制的方程，希格斯机制是粒子物理学中的一种现象，产生了我们称之为质量的属性。这些方程或多或少是相同的。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Superconductivity and the Higgs mechanism occur at energy and distance scales that differ more than a trillionfold. Yet they rhyme. Why?",
+      "zh": "超导性和希格斯机制发生在相差超过一万亿倍的能量和距离尺度上。但它们押韵。为什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "I’m not the first to wonder. In 1905, the French mathematician Henri Poincaré marveled at physics theories that were seemingly “copied one from the other; they are mutually illuminating, borrowing their language from each other.” Richard Feynman remarked in his famous 1963 Lectures on Physics that “the equations for many different physical situations have exactly the same appearance. Of course, the symbols may be different — one letter is substituted for another — but the mathematical form of the equations is the same.”",
+      "zh": "我不是第一个想知道的人。 1905 年，法国数学家亨利·庞加莱 (Henri Poincaré) 惊叹于看似“互相抄袭的物理理论；它们相互启发，互相借用语言”。理查德·费曼 (Richard Feynman) 在其著名的 1963 年物理学讲座中指出，“许多不同物理情况下的方程具有完全相同的外观。当然，符号可能不同（一个字母替换为另一个字母），但方程的数学形式是相同的。”",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "With a blizzard of calculations, Feynman showed how an electrostatic equation also describes the flow of heat and the distortion of a membrane and other things. He suggested that we should count ourselves lucky. “This means that having studied one subject,” he said, “we immediately have a great deal of direct and precise knowledge about the solutions of the equations of another.”",
+      "zh": "通过大量的计算，费曼展示了静电方程如何描述热流以及膜和其他物体的变形。他建议我们应该庆幸自己是幸运的。 “这意味着，研究一门学科后，”他说，“我们立即对另一门学科的方程的解有大量直接而精确的知识。”",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "That benefit comes with risk. Analogies can be useful until you overstep, and extrapolate or infer things that aren’t true.",
+      "zh": "这种好处伴随着风险。类比可能很有用，除非你超越了范围，推断或推断出不正确的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "As for why nature rhymes, “it’s a very interesting topic, and not so many people pay attention to that,” said Patricia Palacios, a philosopher of science at the University of Salzburg. “They would prefer to talk about black holes or something. But these very simple things that were always there are very important to discuss.”",
+      "zh": "至于为什么自然押韵，“这是一个非常有趣的话题，但没有多少人关注它，”萨尔茨堡大学科学哲学家帕特里夏·帕拉西奥斯说。 “他们更喜欢谈论黑洞之类的东西。但这些一直存在的非常简单的事情非常值得讨论。”",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/01/QUALIA-Separator-2.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "The more I learned from philosophers of physics about various examples of this rhyming phenomenon — “formal analogies,” as the British philosopher Mary Hesse termed them in the 1950s — the less mysterious each individual example became. But the explanations vary, so it has been hard to identify an overarching meaning or takeaway. If anything, my puzzlement and wonder have grown, both about the universe, and about the relationships between physical phenomena and the way we describe them.",
+      "zh": "我从物理学哲学家那里了解到这种押韵现象的各种例子（英国哲学家玛丽·黑塞在 20 世纪 50 年代称之为“形式类比”）越多，每个例子就越不那么神秘。但解释各不相同，因此很难确定总体意义或要点。如果说有什么不同的话，那就是我对宇宙、对物理现象与我们描述它们的方式之间的关系的困惑和好奇都在增长。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Mark Belan/Quanta Magazine",
+      "zh": "马克·贝兰/Quanta Magazine",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Take the formal analogy between Newton’s law of gravity and Coulomb’s law for the electric force. This connection can be traced to spatial symmetries. Think of it using a simple geometric picture: lines of force radiating outward in all directions from a point, passing through ever-larger imaginary spheres. The density of lines decreases as you move away from their point of origin, in proportion to the square of the distance. That’s why both 3D-symmetric forces fall off in strength that way. And we live in a universe with three spatial dimensions. “If we lived in four spatial dimensions rather than three, you’d have an inverse-cube law rather than an inverse-square law,” said David Wallace, a philosopher of physics at the University of Pittsburgh, who explained the connection to me.",
+      "zh": "以牛顿万有引力定律和库仑电力定律之间的正式类比为例。这种联系可以追溯到空间对称性。用一个简单的几何图来思考它：力线从一个点向各个方向向外辐射，穿过越来越大的假想球体。当您远离原点时，线条的密度会降低，与距离的平方成正比。这就是为什么两个 3D 对称力的强度都会以这种方式下降。我们生活在一个具有三个空间维度的宇宙中。匹兹堡大学物理学哲学家戴维·华莱士（David Wallace）向我解释了其中的联系，他说：“如果我们生活在四个空间维度而不是三个维度，那么就会有立方反比定律而不是平方反比定律。”",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "As for the 1950 model of superconductivity and the central equation of the Higgs mechanism, this equation happens to be the simplest one available for describing a quantity that spontaneously takes on a nonzero value, as occurs in both circumstances. The equation says that the energy of the system in question (a conducting metal on the one hand and a quantum field on the other) depends on a particular quantity that can have any value. The energy equation puts a negative coefficient on a squared term and a positive coefficient on a term to the fourth power. The lowest-energy state of such a system, the state it will move to and stay in, is one where the quantity is not zero.",
+      "zh": "至于 1950 年的超导模型和希格斯机制的中心方程，这个方程恰好是最简单的方程，可用于描述自发呈现非零值的量，就像在这两种情况下发生的那样。该方程表明，所讨论的系统（一方面是导电金属，另一方面是量子场）的能量取决于可以具有任何值的特定量。能量方程在平方项上放置负系数，在四次方项上放置正系数。这种系统的最低能量状态，即它将移动到并保持的状态，是一种能量不为零的状态。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "In a superconductor, the quantity in question pertains to the collective quantum state of its electrons. In the Higgs mechanism, it represents the value of the Higgs field, which gives mass to elementary particles that pass through it. These systems have nothing to do with each other. They differ in their details and consequences. They just happen to both obey the simplest equation of a particular type.",
+      "zh": "在超导体中，所讨论的量与其电子的集体量子态有关。在希格斯机制中，它代表希格斯场的值，希格斯场为穿过希格斯场的基本粒子提供质量。这些系统彼此无关。它们的细节和后果有所不同。它们只是碰巧都遵循特定类型的最简单方程。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "So are formal analogies just a variety of mathematical coincidence?",
+      "zh": "那么形式类比只是一种数学巧合吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "“Coincidence feels like the right answer,” said James Weatherall, a philosopher of science at the University of California, Irvine. Weatherall has written about formal analogies between equations in physics and in biology and finance. The key equation for Brownian motion, for instance, which is how dust particles move as they get buffeted about by air molecules, also describes fluctuating stock prices. Such examples suggest the rhyming phenomenon doesn’t originate from any kind of fundamental unity.",
+      "zh": "“巧合感觉像是正确的答案，”加州大学欧文分校的科学哲学家詹姆斯·韦瑟罗尔 (James Weatherall) 说。韦瑟罗尔撰写了有关物理学、生物学和金融方程之间的形式类比的文章。例如，布朗运动的关键方程，即灰尘颗粒在空气分子的撞击下如何运动，也描述了股票价格的波动。这些例子表明押韵现象并非源于任何基本统一。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "There are two ways of looking at it, according to Palacios. “One is to say, ‘Well, this is just a coincidence,’” she said, “which is normally something that we don’t like in philosophy, or in physics. Or we don’t want to think about it — we always try to find a causal explanation or a reason why. But it is a possibility.",
+      "zh": "帕拉西奥斯表示，有两种看待它的方式。 “有人会说，‘好吧，这只是巧合，’”她说，“这通常是我们在哲学或物理学中不喜欢的东西。或者我们不想考虑它——我们总是试图找到因果解释或原因。但它是一种可能性。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "“The other option,” she continued, is “that we are capturing something very abstract here in our models and also very general.” The equations we use to model physical systems ignore many details that distinguish the specific systems. And when we do that — omit details to isolate a particular pattern — “it’s not a surprise that we find these similarities.”",
+      "zh": "“另一种选择，”她继续说道，“我们在模型中捕获一些非常抽象但也非常普遍的东西。”我们用来模拟物理系统的方程忽略了许多区分特定系统的细节。当我们这样做时——省略细节以隔离特定模式——“我们发现这些相似之处并不奇怪。”",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "The rhyme that was initially hardest for me to dismiss as a coincidence involves the repetition of a specific number governing two different physical systems. This is the so-called universality of phase transitions. When water is at a temperature and pressure where its liquid and gas phases are indistinguishable, known as a critical point, the density difference between these two phases shrinks to zero according to an equation with an exponent of approximately 0.326419. And in the equation that describes a block of a rare-earth metal such as neodymium (a uniaxial magnet) heated to the critical point where it loses its magnetism, the same approximate exponent appears: 0.326419.",
+      "zh": "最初对我来说最难将其视为巧合的押韵涉及到管理两个不同物理系统的特定数字的重复。这就是所谓相变的普遍性。当水处于无法区分液相和气相的温度和压力（称为临界点）时，根据指数约为 0.326419 的方程，这两相之间的密度差会缩小到零。在描述稀土金属块（如钕（单轴磁体））加热到失去磁性的临界点的方程中，出现了相同的近似指数：0.326419。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "But physicists cracked universal phase transitions in the 1960s and 1970s. The rhyming exponent appears because microscopic details cease to matter when systems are undergoing these transitions; their behavior depends only on the number of spatial dimensions they occupy and the “symmetries” of the transitioning property (either the density of water or the magnetic alignment of neodymium atoms). Both materials occupy three dimensions, and each relevant property can fluctuate only up and down, so they have the same symmetry. Therefore, water and neodymium obey an equation with the same critical exponent, even though they are otherwise not alike.",
+      "zh": "但物理学家在 20 世纪 60 年代和 1970 年代破解了普遍相变。押韵指数的出现是因为当系统经历这些转变时，微观细节不再重要。它们的行为仅取决于它们占据的空间维度的数量和过渡属性的“对称性”（水的密度或钕原子的磁性排列）。两种材料都占据三个维度，并且每个相关属性只能上下波动，因此它们具有相同的对称性。因此，水和钕遵循具有相同临界指数的方程，即使它们在其他方面并不相似。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Whether formal analogies are coincidences or explainable mathematical echoes, they remain worthy of interest. Why is the world so full of simple dynamics and detectable regularities, when it could have been more chaotic? Or maybe the world is chaotic, for the most part, and we focus our rose-tinted vision on rare instances of simple dynamics.",
+      "zh": "无论形式类比是巧合还是可解释的数学呼应，它们仍然值得关注。为什么世界本可以更加混乱，却充满了简单的动态和可检测的规律性？或者，也许世界在很大程度上是混乱的，而我们将乐观的愿景集中在罕见的简单动态实例上。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "“It could well be that we are just abstracting a lot and overlooking a lot of differences just so we can use the same models and think we understand the problem,” Palacios said. “That’s where I am doing research myself; I think there’s no definite answer to that. I think that’s worth studying. There seem to be these commonalities. We still don’t know if that captures something about the world or not.”",
+      "zh": "帕拉西奥斯说：“很可能我们只是抽象了很多并忽略了很多差异，这样我们就可以使用相同的模型并认为我们理解了问题。” “这就是我自己正在做研究的地方；我认为对此没有明确的答案。我认为这值得研究。似乎存在这些共性。我们仍然不知道这是否反映了世界的某些情况。”",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Stephan Hartmann, a philosopher of physics at Ludwig Maximilian University of Munich, thinks the rhymes we perceive in the world reflect both the nature of the world itself and the modeling choices we make. The example that comes to mind for him is the second-order differential equation that describes the swing of a pendulum, which looks identical to the equation for the oscillating current of an RLC circuit (an electrical circuit with a resistor, inductor, and capacitor).",
+      "zh": "慕尼黑路德维希马克西米利安大学的物理学哲学家斯蒂芬·哈特曼认为，我们在世界上感知到的韵律既反映了世界本身的本质，也反映了我们做出的建模选择。他想到的例子是描述摆锤摆动的二阶微分方程，它看起来与 RLC 电路（具有电阻器、电感器和电容器的电路）振荡电流的方程相同。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Hartmann doesn’t find it surprising that these formal analogies arise. “Mathematics is the science that studies structures. The world is structured,” he said. “We see which structures fit. And of course we start with the ones that are available to us and that we can compute.”",
+      "zh": "哈特曼对这些正式类比的出现并不感到惊讶。 “数学是研究结构的科学。世界是结构化的，”他说。 “我们看看哪些结构适合。当然，我们从我们可用且可以计算的结构开始。”",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "There are, Weatherall explained, only so many simple first- and second-order differential equations, which link a quantity to its rate of change, or the rate at which that rate changes. “So it’s not a huge surprise that, if that’s the kind of mathematics you’re going to use to describe things, you have to pick from a relatively small collection of equations,” he said.",
+      "zh": "韦瑟罗尔解释说，只有这么多简单的一阶和二阶微分方程，它们将一个量与其变化率或变化率联系起来。 “因此，如果你要用这种数学来描述事物，你就必须从相对较小的方程组中进行选择，这并不奇怪，”他说。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "With these as our hammers, we tend to contrive nails. When high school physics students encounter the pendulum problem, for instance, they’re instructed to make a simplifying assumption to avoid a real pendulum’s complicated nonlinear behavior. So the formula they derive only applies to a pendulum that’s barely swinging, and it’s easy enough to solve. It’s this simplified model that holds also for the RLC circuit. “But seriously, who cares about pendula that can only make small angles?” Hartmann said. “It’s nice; it’s manageable. But if you start far out at a higher angle, this is already complicated. So sometimes we over-construct the domains in a way that it fits the mathematical structures that we have under control.”",
+      "zh": "用这些作为我们的锤子，我们倾向于设计钉子。例如，当高中物理学生遇到钟摆问题时，他们被要求做出简化假设，以避免真实钟摆复杂的非线性行为。因此，他们推导出来的公式仅适用于几乎不摆动的钟摆，而且很容易求解。这个简化模型也适用于 RLC 电路。 “但是说真的，谁会在乎只能产生小角度的摆锤呢？”哈特曼说。 “这很好；它是可以管理的。但如果你从一个更高的角度开始，这已经很复杂了。所以有时我们会以适合我们所控制的数学结构的方式过度构建域。”",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "I’d like to pronounce a verdict on this tug-of-war between nature and our description of it, but the tension is ongoing, if not timeless. We press our scraps of paper against the edifice of reality and do rubbings wherever we find a flattish surface, and it is in these superficial impressions that we most clearly see patterns and similarities. It is we who are doing the noticing, and reality that is revealing itself, and somehow both are complicit in pattern-matching.",
+      "zh": "我想对自然与我们对自然的描述之间的这场拉锯战做出裁决，但这种紧张局势即使不是永恒的，也是持续存在的。我们将纸片贴在现实的大厦上，并在发现平坦表面的地方进行拓印，正是在这些表面印象中，我们最清楚地看到了模式和相似之处。是我们在注意，现实在揭示自己，不知何故，两者都在模式匹配中串通一气。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/QualiaNatureRhymes-Spot-08-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/Spinning-Asteroids-cr.Raven-Jiang-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "![Illustration of a field with a peak and a trough with equations and diagrams in the background](https://www.quantamagazine.org/wp-content/uploads/2026/12/YangMillsAI-crKristinaArmtiage-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/Qualia_BoltzmannBrains-crOlgaKhaletskaya-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "under control",
+      "surface": "under control",
+      "context_en": "So sometimes we over-construct the domains in a way that it fits the mathematical structures that we have under control.”",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "得到控制",
+      "note": "外刊高频地道搭配",
+      "para_index": 27,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "even though",
+      "surface": "even though",
+      "context_en": "I’ve long puzzled over the way equations from different areas of physics can often take the same form, even though they describe unrelated phenomena or objects of vastly different scales.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "尽管；即使",
+      "note": "外刊高频地道搭配",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "gravitational",
+      "surface": "gravitational",
+      "context_en": "Take Newton’s law of gravity, which says the gravitational force between two objects grows stronger the heavier they are and drops off with the square of the distance between them.",
+      "phonetic": "/ˌɡɹævɪˈteɪʃənəl/",
+      "pos": "adj.",
+      "meaning_zh": "与重力或万有引力有关或由重力或万有引力引起。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "physicists",
+      "surface": "physicists",
+      "context_en": "In 1950, physicists devised an equation to describe the onset of superconductivity, the lossless flow of electricity, at low temperatures.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "专门从事物理科学（尤其是专业水平）的人。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "superconductivity",
+      "surface": "superconductivity",
+      "context_en": "In 1950, physicists devised an equation to describe the onset of superconductivity, the lossless flow of electricity, at low temperatures.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "材料对电流流动没有阻力的特性。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "electricity",
+      "surface": "electricity",
+      "context_en": "In 1950, physicists devised an equation to describe the onset of superconductivity, the lossless flow of electricity, at low temperatures.",
+      "phonetic": "/ɪˌlɛkˈtɹɪsɪti/",
+      "pos": "n.",
+      "meaning_zh": "最初，琥珀和某些其他非导电物质在摩擦时吸引轻质材料的特性，或该特性的原因；现在被理解为一种由带电亚原子粒子的分布和运动及其与电磁场相互作用引起的现象。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "temperatures",
+      "surface": "temperatures",
+      "context_en": "In 1950, physicists devised an equation to describe the onset of superconductivity, the lossless flow of electricity, at low temperatures.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "冷或热的测量，通常可以用温度计测量。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "phenomenon",
+      "surface": "phenomenon",
+      "context_en": "Then, in the 1960s, came the equation to describe the Higgs mechanism, a phenomenon in particle physics that gives rise to the property we call mass.",
+      "phonetic": "/fɪˈnɒmənɒn/",
+      "pos": "noun",
+      "meaning_zh": "可通过感官感知的事物或存在、事件或过程；或事实或事件的发生。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "考研",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "trillionfold",
+      "surface": "trillionfold",
+      "context_en": "Superconductivity and the Higgs mechanism occur at energy and distance scales that differ more than a trillionfold.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "万亿倍",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "mathematician",
+      "surface": "mathematician",
+      "context_en": "In 1905, the French mathematician Henri Poincaré marveled at physics theories that were seemingly “copied one from the other; they are mutually illuminating …",
+      "phonetic": "/ˈmæθ(.ə)ˌmə.tɪʃ.ən/",
+      "pos": "noun",
+      "meaning_zh": "数学专家。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "illuminating",
+      "surface": "illuminating",
+      "context_en": "In 1905, the French mathematician Henri Poincaré marveled at physics theories that were seemingly “copied one from the other; they are mutually illuminating …",
+      "phonetic": "/ɪˈl(j)uːmɪneɪtɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "照亮某物。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "situations",
+      "surface": "situations",
+      "context_en": "In 1905, the French mathematician Henri Poincaré marveled at physics theories that were seemingly “copied one from the other; they are mutually illuminating …",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "特定时刻的情况组合；一种事态。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "IELTS"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 3,
+      "en": "I’ve long puzzled over the way equations from different areas of physics can often take the same form, even though they describe unrelated phenomena or objects of vastly different scales.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (though) · 共 30 词",
+      "zh": "长期以来，我一直对不同物理领域的方程常常采用相同的形式感到困惑，尽管它们描述的是不相关的现象或尺度截然不同的物体。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "Take Newton’s law of gravity, which says the gravitational force between two objects grows stronger the heavier they are and drops off with the square of the distance between them.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 30 词",
+      "zh": "以牛顿万有引力定律为例，该定律指出，两个物体越重，它们之间的引力就越强，并随着它们之间距离的平方而减弱。"
+    },
+    {
+      "id": "s3",
+      "para_index": 3,
+      "en": "It sounds just like Coulomb’s law, which says the electric force between two objects grows stronger the greater their charge and drops off with the square of the distance between them.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 31 词",
+      "zh": "这听起来就像库仑定律，即两个物体之间的电荷越大，它们之间的电力就越强，并随着它们之间距离的平方而减弱。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "Then, in the 1960s, came the equation to describe the Higgs mechanism, a phenomenon in particle physics that gives rise to the property we call mass.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 26 词",
+      "zh": "然后，在 20 世纪 60 年代，出现了描述希格斯机制的方程，希格斯机制是粒子物理学中的一种现象，产生了我们称之为质量的属性。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
