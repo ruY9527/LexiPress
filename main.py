@@ -627,7 +627,7 @@ async def cmd_import_file(args: argparse.Namespace) -> int:
 
 
 def cmd_pack_video(args: argparse.Namespace) -> int:
-    """v3.4：将已有素材包的卡片 + 双语音频 + SRT 字幕合成为有声短视频 MP4。"""
+    """v3.4/v3.5：将已有素材包的卡片 + 双语音频 + SRT 字幕合成为有声短视频 MP4。"""
 
     from src import social_bridge as social
     from src.video_composer import compose_pack_video
@@ -637,10 +637,31 @@ def cmd_pack_video(args: argparse.Namespace) -> int:
     res = compose_pack_video(
         pack_dir,
         aspect=getattr(args, "video_aspect", "9x16") or "9x16",
+        mode=getattr(args, "video_mode", "full") or "full",
         burn_subtitles=True,
+        fade_transition=True,
+        show_progress_bar=bool(getattr(args, "video_progress", False)),
         output_root=social.CREATOR_OUTPUT_DIR,
     )
-    print(f"  ✓ 短视频合成完成：{res['file']}（{res['slides_count']} 张卡 · {res['duration_sec']}s）")
+    print(f"  ✓ 短视频合成完成：{res['file']}（{res['mode']} · {res['slides_count']} 张卡 · {res['duration_sec']}s）")
+    return 0
+
+
+def cmd_backfill(args: argparse.Namespace) -> int:
+    """v3.5：历史已解析文章免 Key 增量回补（术语表纠错 + 地道短语补抽）。"""
+
+    from src.backfill import backfill_parsed_articles
+
+    ensure_dirs()
+    res = backfill_parsed_articles(
+        dry_run=bool(getattr(args, "dry_run", False)),
+        limit=int(getattr(args, "limit", 0) or 0),
+    )
+    prefix = "预览" if res["dry_run"] else "回补"
+    print(
+        f"  ✓ {prefix}完成：扫描 {res['scanned']} 篇，更新 {res['updated_articles']} 篇"
+        f"（术语 {res['glossary_edits']} 处，短语 +{res['phrases_added']} 条）"
+    )
     return 0
 
 
@@ -821,7 +842,12 @@ def build_parser() -> argparse.ArgumentParser:
     mode.add_argument(
         "--pack-video",
         default="",
-        help="v3.4 将指定素材包目录（output/creator/<pack>）合成为有声跟读短视频 MP4（需本机 ffmpeg）",
+        help="v3.4/v3.5 将指定素材包目录（output/creator/<pack>）合成为有声跟读短视频 MP4（需本机 ffmpeg）",
+    )
+    mode.add_argument(
+        "--backfill",
+        action="store_true",
+        help="v3.5 对历史已解析文章执行免 Key 增量回补（术语表纠错 + 地道短语补抽）",
     )
     mode.add_argument(
         "--desktop",
@@ -867,6 +893,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--parse", action="store_true", help="--import-file 入库后立即执行精读解析")
     parser.add_argument("--make-video", action="store_true", help="--creator-pack 完成后同时合成短视频 MP4（需本机 ffmpeg）")
     parser.add_argument("--video-aspect", choices=["9x16", "16x9"], default="9x16", help="短视频画幅比例（默认 9x16 竖屏）")
+    parser.add_argument("--video-mode", choices=["full", "clip"], default="full", help="v3.5 短视频模式：full 全量 / clip 25s 金句切片")
+    parser.add_argument("--video-progress", action="store_true", help="v3.5 短视频顶部渲染极简阅读进度条")
     parser.add_argument("--pdf-notes", action="store_true", help="--creator-pack 同时生成分栏笔记版 PDF（*_notes.pdf）")
     parser.add_argument("--cover-title-zh", default="", help="--creator-pack 手动改写封面中文标题")
     parser.add_argument("--brand-name", default="", help="--creator-pack 单次覆盖卡片/PDF 品牌落款")
@@ -979,6 +1007,8 @@ def main(argv: list[str] | None = None) -> int:
             return asyncio.run(cmd_import_file(args))
         if args.pack_video:
             return cmd_pack_video(args)
+        if args.backfill:
+            return cmd_backfill(args)
         if args.save_draft:
             return cmd_save_draft(args)
         if args.desktop:

@@ -238,7 +238,12 @@ async def creator_pack_file(
     """安全读取素材包内的 2 份 A4 PDF（只读，路径严格限制在素材包目录内）。"""
 
     key = str(kind or "").strip().lower()
-    video_kinds = {"video_9x16": "video/reading_9x16.mp4", "video_16x9": "video/reading_16x9.mp4"}
+    video_kinds = {
+        "video_9x16": "video/reading_9x16.mp4",
+        "video_16x9": "video/reading_16x9.mp4",
+        "clip_9x16": "video/clip_9x16.mp4",
+        "clip_16x9": "video/clip_16x9.mp4",
+    }
     if key in video_kinds:
         try:
             pack_dir = social.resolve_pack_dir(pack_name, _api.CREATOR_OUTPUT_DIR)
@@ -750,7 +755,10 @@ class VideoComposeRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     aspect: Literal["9x16", "16x9"] = "9x16"
+    mode: Literal["full", "clip"] = "full"
     burn_subtitles: bool = True
+    fade_transition: bool = True
+    show_progress_bar: bool = False
 
 
 class BatchCreatorRequest(BaseModel):
@@ -789,25 +797,41 @@ async def compose_creator_pack_video(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     async def runner() -> dict[str, Any]:
-        LOG_BUS.emit("INFO", f"开始合成短视频：{pack_dir.name}（{payload.aspect}）", scope="creator")
+        LOG_BUS.emit(
+            "INFO",
+            f"开始合成短视频：{pack_dir.name}（{payload.aspect} / {payload.mode}）",
+            scope="creator",
+        )
         res = await asyncio.to_thread(
             compose_pack_video,
             pack_dir,
             aspect=payload.aspect,
+            mode=payload.mode,
             burn_subtitles=payload.burn_subtitles,
+            fade_transition=payload.fade_transition,
+            show_progress_bar=payload.show_progress_bar,
             output_root=_api.CREATOR_OUTPUT_DIR,
         )
         LOG_BUS.emit("INFO", f"短视频合成完成：{res.get('rel_path')}", scope="creator")
         return res
 
     try:
-        _api.TASKS.spawn("video", runner, task_label=f"合成短视频 {pack_dir.name} ({payload.aspect})")
+        _api.TASKS.spawn(
+            "video",
+            runner,
+            task_label=f"合成短视频 {pack_dir.name} ({payload.aspect}/{payload.mode})",
+        )
     except TaskConflict as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
 
     return _api.ok(
-        {"started": True, "pack_name": pack_dir.name, "aspect": payload.aspect},
-        f"已启动短视频合成（{payload.aspect}）",
+        {
+            "started": True,
+            "pack_name": pack_dir.name,
+            "aspect": payload.aspect,
+            "mode": payload.mode,
+        },
+        f"已启动短视频合成（{payload.aspect} / {payload.mode}）",
     )
 
 

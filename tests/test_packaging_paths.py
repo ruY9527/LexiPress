@@ -403,7 +403,7 @@ def test_version_single_source_of_truth() -> None:
 
     assert __version__.count(".") == 2
     major, minor, patch = __version__.split(".")
-    assert (major, minor) == ("3", "4")
+    assert (major, minor) == ("3", "5")
     assert patch.isdigit()
 
     version_info = (ROOT / "packaging" / "windows" / "version_info.txt").read_text(encoding="utf-8")

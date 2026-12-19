@@ -20,11 +20,14 @@ from typing import Any, Callable, Literal, Sequence
 from .config import OUTPUT_DIR, atomic_write_json, load_settings
 
 AspectType = Literal["9x16", "16x9"]
+VideoMode = Literal["full", "clip"]
 ASPECT_SIZES: dict[str, tuple[int, int]] = {
     "9x16": (1080, 1920),
     "16x9": (1920, 1080),
 }
 MAX_VIDEO_SLIDES = 12
+CLIP_MAX_SLIDES = 4
+CLIP_MAX_SECONDS = 25.0
 
 RunnerFn = Callable[[Sequence[str]], tuple[int, str, str]]
 
@@ -137,19 +140,37 @@ def build_ffmpeg_command(
     output_path: Path,
     *,
     aspect: AspectType = "9x16",
+    mode: VideoMode = "full",
+    duration_sec: float = 0.0,
     subtitle_path: Path | None = None,
+    fade_transition: bool = False,
+    show_progress_bar: bool = False,
     ffmpeg_bin: str = "ffmpeg",
 ) -> list[str]:
     """构造纯 `list[str]` 形式的 ffmpeg 命令（严禁 shell=True）。"""
 
     if aspect not in ASPECT_SIZES:
         raise ValueError(f"不支持的视频比例 `{aspect}`，仅支持 9x16 / 16x9")
+    if mode not in ("full", "clip"):
+        raise ValueError(f"不支持的视频模式 `{mode}`，仅支持 full / clip")
     width, height = ASPECT_SIZES[aspect]
+
+    effective_duration = float(duration_sec or 0.0)
+    if mode == "clip":
+        if effective_duration <= 0.0:
+            effective_duration = CLIP_MAX_SECONDS
+        else:
+            effective_duration = min(effective_duration, CLIP_MAX_SECONDS)
 
     vf_parts = [
         f"scale={width}:{height}:force_original_aspect_ratio=decrease",
         f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=#141311",
     ]
+    if show_progress_bar and effective_duration > 0.0:
+        dur_str = f"{effective_duration:.2f}"
+        vf_parts.append(
+            f"drawbox=x=0:y=0:w='iw*min(1,t/{dur_str})':h=6:color=#c2410c@0.9:t=fill"
+        )
     if subtitle_path is not None:
         esc_sub = escape_ffmpeg_subtitle_path(subtitle_path)
         margin_v = 140 if aspect == "9x16" else 48
@@ -160,8 +181,14 @@ def build_ffmpeg_command(
         )
         vf_parts.append(f"subtitles='{esc_sub}':force_style='{style}'")
 
+    if fade_transition:
+        vf_parts.append("fade=t=in:st=0:d=0.4")
+        if effective_duration >= 2.0:
+            out_start = max(0.5, round(effective_duration - 0.6, 2))
+            vf_parts.append(f"fade=t=out:st={out_start}:d=0.6")
+
     vf_expr = ",".join(vf_parts)
-    return [
+    argv = [
         str(ffmpeg_bin),
         "-y",
         "-f",
@@ -174,6 +201,13 @@ def build_ffmpeg_command(
         str(audio_path.resolve()),
         "-vf",
         vf_expr,
+    ]
+    if fade_transition and effective_duration >= 2.0:
+        out_start = max(0.5, round(effective_duration - 0.6, 2))
+        argv.extend(["-af", f"afade=t=out:st={out_start}:d=0.6"])
+    if mode == "clip":
+        argv.extend(["-t", f"{effective_duration:.2f}"])
+    argv.extend([
         "-c:v",
         "libx264",
         "-pix_fmt",
@@ -188,7 +222,8 @@ def build_ffmpeg_command(
         "-movflags",
         "+faststart",
         str(output_path.resolve()),
-    ]
+    ])
+    return argv
 
 
 def _pick_pack_assets(pack_dir: Path) -> tuple[list[Path], Path, Path | None, float]:
@@ -235,13 +270,18 @@ def compose_pack_video(
     pack_dir: Path | str,
     *,
     aspect: AspectType = "9x16",
+    mode: VideoMode = "full",
     burn_subtitles: bool = True,
+    fade_transition: bool = True,
+    show_progress_bar: bool = False,
     ffmpeg_path: str = "",
     output_root: Path | None = None,
     runner: RunnerFn | None = None,
 ) -> dict[str, Any]:
-    """将素材包的卡片 + 双语音频 + 字幕合成为 MP4 短视频并回写 manifest.json。"""
+    """将素材包的卡片 + 双语音频 + 字幕合成为 MP4 短视频（full 全量 / clip 金句切片）并回写 manifest.json。"""
 
+    if mode not in ("full", "clip"):
+        raise ValueError(f"不支持的视频模式 `{mode}`，仅支持 full / clip")
     root = (Path(output_root) if output_root is not None else (OUTPUT_DIR / "creator")).resolve()
     target_dir = Path(pack_dir).resolve()
     if not target_dir.is_relative_to(root) or not target_dir.is_dir():
@@ -252,17 +292,33 @@ def compose_pack_video(
         raise RuntimeError(probe["hint"] or "本机未检测到可用 ffmpeg")
 
     slides, audio_path, subtitle_path, duration_sec = _pick_pack_assets(target_dir)
+    if mode == "clip":
+        slides = slides[:CLIP_MAX_SLIDES]
+        effective_duration = min(duration_sec, CLIP_MAX_SECONDS)
+        filename = f"clip_{aspect}.mp4"
+        record_key = f"clip_{aspect}"
+    else:
+        effective_duration = duration_sec
+        filename = f"reading_{aspect}.mp4"
+        record_key = aspect
+
     video_dir = target_dir / "video"
     video_dir.mkdir(parents=True, exist_ok=True)
-    concat_file = _write_concat_file(slides, duration_sec / len(slides), video_dir / f"_slides_{aspect}.txt")
-    output_path = video_dir / f"reading_{aspect}.mp4"
+    concat_file = _write_concat_file(
+        slides, effective_duration / len(slides), video_dir / f"_slides_{record_key}.txt"
+    )
+    output_path = video_dir / filename
 
     argv = build_ffmpeg_command(
         concat_file,
         audio_path,
         output_path,
         aspect=aspect,
+        mode=mode,
+        duration_sec=effective_duration,
         subtitle_path=(subtitle_path if burn_subtitles else None),
+        fade_transition=fade_transition,
+        show_progress_bar=show_progress_bar,
         ffmpeg_bin=probe["path"],
     )
     run_fn = runner or _default_runner
@@ -274,11 +330,14 @@ def compose_pack_video(
     size_bytes = output_path.stat().st_size if output_path.is_file() else 0
     video_record = {
         "aspect": aspect,
+        "mode": mode,
         "file": str(output_path),
-        "rel_path": f"video/reading_{aspect}.mp4",
+        "rel_path": f"video/{filename}",
         "slides_count": len(slides),
-        "duration_sec": round(duration_sec, 1),
+        "duration_sec": round(effective_duration, 1),
         "subtitles_burned": bool(burn_subtitles and subtitle_path is not None),
+        "fade_transition": bool(fade_transition),
+        "show_progress_bar": bool(show_progress_bar),
         "size_bytes": size_bytes,
     }
 
@@ -290,9 +349,10 @@ def compose_pack_video(
                 videos = manifest.get("videos")
                 if not isinstance(videos, dict):
                     videos = {}
-                videos[aspect] = video_record
+                videos[record_key] = video_record
                 manifest["videos"] = videos
-                manifest["video"] = video_record
+                if mode == "full":
+                    manifest["video"] = video_record
                 atomic_write_json(manifest_path, manifest)
         except Exception:  # noqa: BLE001
             pass
@@ -307,6 +367,8 @@ def compose_pack_video(
 
 __all__ = [
     "ASPECT_SIZES",
+    "CLIP_MAX_SECONDS",
+    "CLIP_MAX_SLIDES",
     "MAX_VIDEO_SLIDES",
     "build_ffmpeg_command",
     "compose_pack_video",

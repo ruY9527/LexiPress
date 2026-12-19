@@ -825,6 +825,8 @@ class Storage:
             prompt = sum(int(i.get("prompt_tokens") or 0) for i in items)
             completion = sum(int(i.get("completion_tokens") or 0) for i in items)
             cost = round(sum(float(i.get("estimated_cost") or 0.0) for i in items), 6)
+            latencies = [int(i.get("latency_ms") or 0) for i in items if int(i.get("latency_ms") or 0) > 0]
+            avg_latency_ms = round(sum(latencies) / len(latencies)) if latencies else 0
             return {
                 "calls": calls,
                 "failures": failures,
@@ -833,12 +835,25 @@ class Storage:
                 "completion_tokens": completion,
                 "total_tokens": prompt + completion,
                 "estimated_cost": cost,
+                "avg_latency_ms": avg_latency_ms,
             }
 
         by_task: dict[str, dict[str, Any]] = {}
+        by_model: dict[str, list[dict[str, Any]]] = {}
+        by_date: dict[str, list[dict[str, Any]]] = {}
         for item in records:
             key = str(item.get("task_type") or "unknown")
             by_task.setdefault(key, []).append(item)
+            model_key = str(item.get("model") or "unknown").strip() or "unknown"
+            by_model.setdefault(model_key, []).append(item)
+            day_key = str(item.get("created_at") or "")[:10]
+            if day_key:
+                by_date.setdefault(day_key, []).append(item)
+
+        daily = []
+        for day_key in sorted(by_date.keys()):
+            b = _bucket(by_date[day_key])
+            daily.append({"date": day_key, **b})
 
         return {
             "days": window,
@@ -858,6 +873,8 @@ class Storage:
             ),
             "window": _bucket(records),
             "by_task_type": {k: _bucket(v) for k, v in sorted(by_task.items())},
+            "by_model": {k: _bucket(v) for k, v in sorted(by_model.items())},
+            "daily": daily,
             "recent": records[:15],
         }
 

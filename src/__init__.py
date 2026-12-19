@@ -9,4 +9,4 @@
 from __future__ import annotations
 
 __all__ = ["__version__"]
-__version__ = "3.4.0"
+__version__ = "3.5.0"

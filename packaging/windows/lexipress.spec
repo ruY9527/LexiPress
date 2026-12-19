@@ -95,6 +95,7 @@ HIDDEN_IMPORTS: list[str] = [
     "src.creator_pdf",
     "src.creator_slides",
     "src.daily_run",
+    "src.backfill",
     "src.local_import",
     "src.opml",
     "src.scheduler",

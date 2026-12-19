@@ -574,6 +574,37 @@ async def llm_usage(days: int = 30) -> dict[str, Any]:
     return _api.ok(storage.get_llm_usage_summary(days=window))
 
 
+@router.post("/system/backfill")
+async def system_backfill(payload: dict[str, Any] = Body(default={})) -> dict[str, Any]:
+    """v3.5 · 历史已解析文章免 Key 增量回补（术语表纠错 + 地道短语补抽）。"""
+
+    from ..backfill import backfill_parsed_articles
+
+    dry_run = bool(payload.get("dry_run", False))
+    apply_glossary = bool(payload.get("apply_glossary", True))
+    extract_phrases = bool(payload.get("extract_phrases", True))
+    raw_limit = payload.get("limit", 0)
+    try:
+        limit = max(0, int(raw_limit or 0))
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(status_code=422, detail="limit 必须为整数") from exc
+
+    result = await asyncio.to_thread(
+        backfill_parsed_articles,
+        _api.get_storage(),
+        dry_run=dry_run,
+        apply_glossary=apply_glossary,
+        extract_phrases=extract_phrases,
+        limit=limit,
+    )
+    msg = (
+        f"{'预览' if dry_run else '回补'}完成：扫描 {result['scanned']} 篇，"
+        f"更新 {result['updated_articles']} 篇（术语 {result['glossary_edits']} 处，短语 +{result['phrases_added']} 条）"
+    )
+    log("INFO", msg, scope="admin")
+    return _api.ok(result, msg)
+
+
 @router.get("/llm/ollama-models")
 async def ollama_models() -> dict[str, Any]:
     """探测本机 Ollama（2 秒超时）；未启动时不报错，返回 running=false。"""

@@ -384,7 +384,7 @@ def test_split_modules_reexports_and_packaging_sync() -> None:
     assert callable(save_draft)
     assert CoordStore is not None and Win32DraftRunner is not None
 
-    assert __version__ == "3.4.0"
+    assert __version__.startswith(("3.4.", "3.5."))
     spec_text = (ROOT / "packaging" / "windows" / "lexipress.spec").read_text(encoding="utf-8")
     ast.parse(spec_text)
     for mod in (

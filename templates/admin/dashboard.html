@@ -234,9 +234,20 @@
       <div class="kpi">
         <div class="kpi__label">成功率</div>
         <div class="kpi__value">{{ '%.0f'|format(usage.window.success_rate * 100) }}%</div>
-        <div class="kpi__hint">失败 {{ usage.window.failures }} 次</div>
+        <div class="kpi__hint">失败 {{ usage.window.failures }} 次 · 均耗时 {{ usage.window.avg_latency_ms or 0 }}ms</div>
       </div>
     </div>
+
+    {% if usage.by_model %}
+    <div class="row row--tight" style="flex-wrap:wrap;gap:8px;margin-bottom:10px;" data-role="cost-by-model">
+      <span style="font-size:0.72rem;color:var(--text-muted);">按模型：</span>
+      {% for model_name, bucket in usage.by_model.items() %}
+      <span class="badge" title="{{ bucket.total_tokens }} tokens · 均耗时 {{ bucket.avg_latency_ms or 0 }}ms">
+        {{ model_name }} · {{ bucket.calls }} 次 · {{ usage.currency_symbol }}{{ '%.4f'|format(bucket.estimated_cost) }}
+      </span>
+      {% endfor %}
+    </div>
+    {% endif %}
 
     {% if usage.by_task_type %}
     <div class="row row--tight" style="flex-wrap:wrap;gap:8px;margin-bottom:14px;">
