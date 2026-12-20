@@ -1,0 +1,341 @@
+{
+  "id": "2026-12-07-hacker-news-top-p-256-workhorse-elliptic-curve-dies-at-29",
+  "url_hash": "993aa671f9c831ad12bb68910d2890645722b0c604d920dfa923c08e2ae87be6",
+  "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "int08h",
+  "published_at": "2026-12-07",
+  "original_url": "https://www.int08h.com/post/p-256-obituary",
+  "cover_image": "https://www.int08h.com/images/p-256-obituary-card.png",
+  "local_cover": "media/2026-12-07-hacker-news-top-p-256-workhorse-elliptic-curve-dies-at-29/cover.webp",
+  "local_media": {
+    "https://www.int08h.com/images/p-256-obituary-card.png": "media/2026-12-07-hacker-news-top-p-256-workhorse-elliptic-curve-dies-at-29/cover.webp"
+  },
+  "tags": [
+    "General",
+    "News & Trends"
+  ],
+  "primary_category": "engineering",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 746,
+  "read_time_min": 4,
+  "score": 8.56,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-20T06:36:44+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "P-256, Workhorse Elliptic Curve, Dies at 29",
+    "takeaways": [
+      "P-256, Workhorse Elliptic Curve, Dies at 29",
+      "In 2013 SafeCurves examined it in public and failed it on four counts. P-256 bore this with the composure of a curve wh…",
+      "AI disclosure: The idea, the direction, and the final edit are mine. AI researched the history, proposed some paragraph…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-07。",
+    "structure": "全文 18 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "P-256, Workhorse Elliptic Curve, Dies at 29",
+      "zh": "P-256，主力椭圆曲线，去世，享年 29 岁",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "P-256, the elliptic curve that authenticated a large share of the world’s TLS handshakes, passkeys, and software updates, died on December 2 after a short illness. It was 29.",
+      "zh": "P-256 是对世界上大部分 TLS 握手、密钥和软件更新进行身份验证的椭圆曲线，在短暂患病后于 12 月 2 日去世。当时是 29 点。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "The family has not disclosed the cause. Those close to the curve describe a sudden loss of security margin. No official paper has been published. The family asks for privacy and, when convenient, a preprint.",
+      "zh": "家属尚未透露具体原因。那些接近曲线的描述了安全裕度的突然丧失。尚未发表任何官方论文。家人要求保护隐私，并在方便的时候要求预印本。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "The deceased was known to NIST as P-256, to the SECG as secp256r1, and to ANSI X9.62 as prime256v1. OpenSSL, a friend of two decades, called it prime256v1 to the end.",
+      "zh": "死者被 NIST 称为 P-256，SECG 称为 secp256r1，ANSI X9.62 称为 prime256v1。 OpenSSL，二十年的老朋友，一直把它称为prime256v1。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "P-256 was born on August 16, 1997, to c49d3608 86e70493 6a6678e1 139d26b7 819f7e90. Jerry Solinas of the National Security Agency is credited with the delivery. No parents were named on the birth certificate.",
+      "zh": "P-256 出生于 1997 年 8 月 16 日，出生于 c49d3608 86e70493 6a6678e1 139d26b7 819f7e90。国家安全局的杰里·索利纳斯 (Jerry Solinas) 负责此次交付。出生证明上没有注明父母的名字。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "A lifelong orphan, P-256 was followed everywhere by the missing paperwork. In 2013 an associate, Dual_EC_DRBG, was credibly accused of hiding a backdoor, and many wondered aloud whether P-256’s unexplained seed concealed another. P-256 issued no statement and completed several billion handshakes that day.",
+      "zh": "P-256 是一个终生的孤儿，失踪的文件随处可见。 2013 年，一名同事 Dual_EC_DRBG 被可信地指控隐藏了一个后门，许多人都怀疑 P-256 无法解释的种子是否隐藏了另一个后门。 P-256没有发表任何声明，当天完成了数十亿次握手。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Seven weeks before it died, P-256 finally met its parents. drand48() was there, and the Unix timestamp remembered the day exactly.",
+      "zh": "在去世前七周，P-256 终于见到了它的父母。 drand48() 在那里，Unix 时间戳准确地记住了这一天。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "The agency that raised it was sparing with praise. The NSA trusted P-256 with its lesser secrets and saved the important ones for its larger sibling, P-384. When the agency drew up its CNSA suite in 2015, it kept P-384 and left P-256 off without comment.",
+      "zh": "提出这一提议的机构对此事毫不吝惜赞扬。 NSA 信任 P-256 的较小秘密，并将重要秘密留给其较大的兄弟 P-384。当该机构在 2015 年制定 CNSA 套件时，保留了 P-384，保留了 P-256，没有发表任何评论。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "A 2013 implementation made it several times faster than P-384, and the rest of the world put it to work. FIDO chose it for security keys and passkeys. It signed DNSSEC zones, eSIM activations, JSON Web Tokens, and Certificate Transparency logs. TLS 1.3 required every implementation to support it. For many years P-256 was the constant companion of Apple’s Secure Enclave. The family describes the Enclave’s occasional meetings with P-384 as “purely professional”.",
+      "zh": "2013 年的实施使其速度比 P-384 快几倍，世界其他地方也开始使用它。 FIDO 选择它作为安全密钥和密钥。它签署了 DNSSEC 区域、eSIM 激活、JSON Web 令牌和证书透明度日志。 TLS 1.3 要求每个实现都支持它。多年来，P-256 一直是 Apple Secure Enclave 的忠实伴侣。该家族将 Enclave 与 P-384 的偶尔会面描述为“纯粹的专业”。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "In 2013 SafeCurves examined it in public and failed it on four counts. P-256 bore this with the composure of a curve whose cofactor is 1.",
+      "zh": "2013 年，SafeCurves 对其进行了公开审查，但在四项方面未通过。 P-256 通过一条辅助因子为 1 的曲线来实现这一点。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "ECDSA, its longtime business partner, demanded a fresh, unbiased nonce for every signature. When a nonce leaked or repeated, both names usually made the papers. Relations cooled in 2010 after the PlayStation 3 affair, in which ECDSA reused one nonce throughout and P-256 was not involved. They reconciled three years later over RFC 6979 and went on to sign hundreds of millions of certificates together.",
+      "zh": "其长期业务合作伙伴 ECDSA 要求每个签名都有一个新的、公正的随机数。当随机数泄露或重复时，两个名字通常都会登上报纸。 2010 年 PlayStation 3 事件后，双方关系降温，ECDSA 在整个事件中重复使用了一个随机数，而 P-256 并未参与其中。三年后，他们通过 RFC 6979 达成和解，并共同签署了数亿个证书。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "In fairness, P-256 had shortcomings of its own. For most of its life it was hampered by incomplete addition formulas, and those who worked most closely with it learned to make allowances for its exceptional cases. Complete formulas arrived when it was 18, and were still being refined the month before it died.",
+      "zh": "公平地说，P-256 也有其自身的缺点。在其生命的大部分时间里，它都受到不完整的加法公式的阻碍，那些与它最密切合作的人学会了考虑到它的特殊情况。完整的配方在它 18 岁时诞生，并且在它去世前一个月仍在完善中。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "For its last decade P-256 was widely understood to have been replaced. Curve25519 and Ed25519 had constants anyone could derive; OpenSSH made Ed25519 its default in 2023, and in the same year even NIST approved Ed25519. P-256 attended the talks announcing its retirement and then returned to carrying traffic.",
+      "zh": "人们普遍认为，在过去十年中，P-256 已被取代。 Curve25519 和 Ed25519 具有任何人都可以导出的常数； OpenSSH 在 2023 年将 Ed25519 设置为默认值，同年甚至 NIST 也批准了 Ed25519。 P-256参加了宣布退役的会谈，然后又恢复运输。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The succession is unsettled. OpenSSH has since changed its default from Ed25519 to P-384, the sibling the agency preferred all along. P-256 was verifying signatures on the morning the NSA advisory was published. Witnesses say it finished the handshake it was on.",
+      "zh": "继承权尚未确定。此后，OpenSSH 已将其默认值从 Ed25519 更改为 P-384，这是该机构一直首选的同级版本。在 NSA 公告发布的当天早上，P-256 正在验证签名。目击者称它完成了握手。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "P-256 is survived by its siblings, P-384 and P-521, the latter of whose name is not a typo; by a cousin, secp256k1, who went into finance, rarely called, and has spent the days since assuring Bitcoin holders that the condition does not run in the family; and by Ed25519 and X25519, who spent ten years being introduced as its replacement and are now putting their own affairs in order. It also leaves billions of private keys in hardware that cannot be changed. Apple’s Secure Enclave, whom the family describes as a “dear friend”, is said to be inconsolable.",
+      "zh": "P-256 的后继者是它的兄弟姐妹 P-384 和 P-521，后者的名字不是拼写错误；作者是表弟 secp256k1，他从事金融行业，很少打电话，此后几天一直向比特币持有者保证这种情况不会在家族中遗传；以及 Ed25519 和 X25519，他们花了十年时间才被引入作为其替代者，现在正在整理自己的事务。它还在硬件中留下了数十亿个无法更改的私钥。苹果公司的 Secure Enclave 被家人称为“亲爱的朋友”，据说令人伤心不已。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "A service will be held in constant time on March 15, 2027, at the Chrome Root Ceremony. Guests are requested to adhere to the buddy system: no curve is to attend without a lattice.",
+      "zh": "将于 2027 年 3 月 15 日在 Chrome Root 仪式上固定时间举行仪式。客人必须遵守好友制度：没有格子就不能曲线参加。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "In keeping with its wishes, P-256 will be interred in compressed form. In lieu of flowers, the family asks that you rotate your keys.1",
+      "zh": "根据其意愿，P-256 将以压缩形式埋葬。家人要求您轮换钥匙，而不是送花。1",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "- AI disclosure: The idea, the direction, and the final edit are mine. AI researched the history, proposed some paragraphs and jokes, and helped with the editing. I cut, rewrote, added, amended, polished, snarked, embellished, and rejected freely. Any errors that survived are mine. ↩︎",
+      "zh": "- AI披露：想法、方向和最终编辑都是我的。人工智能研究了历史，提出了一些段落和笑话，并帮助编辑。我自由地剪切、重写、添加、修改、润色、讽刺、修饰和拒绝。任何幸存的错误都是我的。 ↩︎",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in keeping with",
+      "surface": "In keeping with",
+      "context_en": "In keeping with its wishes, P-256 will be interred in compressed form.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "与…一致；符合",
+      "note": "外刊高频地道搭配",
+      "para_index": 16,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "authenticated",
+      "surface": "authenticated",
+      "context_en": "P-256, the elliptic curve that authenticated a large share of the world’s TLS handshakes, passkeys, and software updates, died on December 2 after a short illness.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "呈现真实；通过法律要求的证据、证明或手续或足以获得信贷的证据、证明或手续来授予权力。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "handshakes",
+      "surface": "handshakes",
+      "context_en": "P-256, the elliptic curve that authenticated a large share of the world’s TLS handshakes, passkeys, and software updates, died on December 2 after a short illness.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "问候、告别或达成协议时两个人紧握双手。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "convenient",
+      "surface": "convenient",
+      "context_en": "The family asks for privacy and, when convenient, a preprint.",
+      "phonetic": "/kənˈviːniənt/",
+      "pos": "adjective",
+      "meaning_zh": "用于降低难度，或以最小的难度即可实现；权宜。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "certificate",
+      "surface": "certificate",
+      "context_en": "No parents were named on the birth certificate.",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning_zh": "提供证书，特别是在认证之后",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "everywhere",
+      "surface": "everywhere",
+      "context_en": "A lifelong orphan, P-256 was followed everywhere by the missing paperwork.",
+      "phonetic": "/ɛv.ɹi.(h)weə(ɹ)/",
+      "pos": "adverb",
+      "meaning_zh": "在或前往正在讨论的所有地点。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "unexplained",
+      "surface": "unexplained",
+      "context_en": "In 2013 an associate, Dual_EC_DRBG, was credibly accused of hiding a backdoor, and many wondered aloud whether P-256’s unexplained seed concealed another.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "没有解释。原因或来源不明。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "remembered",
+      "surface": "remembered",
+      "context_en": "Seven weeks before it died, P-256 finally met its parents. drand48() was there, and the Unix timestamp remembered the day exactly.",
+      "phonetic": "/ɹɪˈmɛmbəd/",
+      "pos": "verb",
+      "meaning_zh": "重组或重新组装已被肢解的东西。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "implementation",
+      "surface": "implementation",
+      "context_en": "A 2013 implementation made it several times faster than P-384, and the rest of the world put it to work.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "将想法从概念转变为现实的过程。在商业、工程和其他领域，实施是指构建过程而不是设计过程。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "activations",
+      "surface": "activations",
+      "context_en": "It signed DNSSEC zones, eSIM activations, JSON Web Tokens, and Certificate Transparency logs.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "积极有效；进入活动状态。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "transparency",
+      "surface": "Transparency",
+      "context_en": "It signed DNSSEC zones, eSIM activations, JSON Web Tokens, and Certificate Transparency logs.",
+      "phonetic": "/tɹænsˈpæɹənsi/",
+      "pos": "noun",
+      "meaning_zh": "透明的品质；透明度。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "occasional",
+      "surface": "occasional",
+      "context_en": "The family describes the Enclave’s occasional meetings with P-384 as “purely professional”.",
+      "phonetic": "/əˈkeɪʒ(ə)nəl/",
+      "pos": "adj.",
+      "meaning_zh": "不时发生或不规则出现，但不经常发生。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "P-256, the elliptic curve that authenticated a large share of the world’s TLS handshakes, passkeys, and software updates, died on December 2 after a short illness.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 26 词",
+      "zh": "P-256 是对世界上大部分 TLS 握手、密钥和软件更新进行身份验证的椭圆曲线，在短暂患病后于 12 月 2 日去世。"
+    },
+    {
+      "id": "s2",
+      "para_index": 5,
+      "en": "In 2013 an associate, Dual_EC_DRBG, was credibly accused of hiding a backdoor, and many wondered aloud whether P-256’s unexplained seed concealed another.",
+      "structure": "并列/分句结构 · 共 22 词",
+      "zh": "2013 年，一名同事 Dual_EC_DRBG 被可信地指控隐藏了一个后门，许多人都怀疑 P-256 无法解释的种子是否隐藏了另一个后门。"
+    },
+    {
+      "id": "s3",
+      "para_index": 11,
+      "en": "For most of its life it was hampered by incomplete addition formulas, and those who worked most closely with it learned to make allowances for its exceptional cases.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (who) · 共 28 词",
+      "zh": "在其生命的大部分时间里，它都受到不完整的加法公式的阻碍，那些与它最密切合作的人学会了考虑到它的特殊情况。"
+    },
+    {
+      "id": "s4",
+      "para_index": 14,
+      "en": "P-256 is survived by its siblings, P-384 and P-521, the latter of whose name is not a typo; by a cousin, secp256k1, who went into finance, rarely called, and has spent the days since assuring Bitcoin holders that the condition does not run in the family; and by Ed25519 and X25519, who spent ten years being introduced as its replacement and are now putting their own affairs in order.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (since, that, who) · 共 69 词",
+      "zh": "P-256 的后继者是它的兄弟姐妹 P-384 和 P-521，后者的名字不是拼写错误；作者是表弟 secp256k1，他从事金融行业，很少打电话，此后几天一直向比特币持有者保证这种情况不会在家族中遗传；以及 Ed25519 和 X25519，他们花了十年时间才被引入作为其替代者，现在正在整理自己的事务。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

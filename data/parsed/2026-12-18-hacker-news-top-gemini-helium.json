@@ -1,0 +1,586 @@
+{
+  "id": "2026-12-18-hacker-news-top-gemini-helium",
+  "url_hash": "bbc9f70e777a5d3f8d06111446e26bf1546bf7ef56c81e07383bff1960beda53",
+  "title": "Gemini Helium",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "_hmj",
+  "published_at": "2026-12-18",
+  "original_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium",
+  "cover_image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__blog-cover.width-1300.png",
+  "local_cover": "",
+  "local_media": {
+    "https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/gemini-helium__evals__table.gif": "media/2026-12-18-hacker-news-top-gemini-helium/img_517c75e9.webp"
+  },
+  "tags": [
+    "Engineering",
+    "Long Read"
+  ],
+  "primary_category": "engineering",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2402,
+  "read_time_min": 13,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-20T06:35:54+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Today, we’re introducing Gemini Helium — bringing best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.",
+    "takeaways": [
+      "Today, we’re introducing Gemini Helium — bringing best-in-class intelligence with speed and efficiency for high-volume…",
+      "Gemini Helium builds a 34-slide animated short film from native vector shapes in Google Slides from one prompt, playing…",
+      "For everyone: Try Helium in the Gemini app for all users 1 , in AI Mode in Search if you’re a Google AI Pro or Ultra su…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-18。",
+    "structure": "全文 59 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Today, we’re introducing Gemini Helium — bringing best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.",
+      "zh": "今天，我们推出 Gemini Helium — 为大容量工作负载、并行子代理和复杂的日常任务带来一流的智能，速度和效率都很高。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Compared to Gemini Hydrogen, Helium delivers stronger performance with lower latency and cost. At its default thinking setting, it matches Hydrogen’s top intelligence score while using over 40% fewer output tokens. And in our internal live coding tests, it lowers estimated costs by 20% to 30% at medium thinking and completes coding turns up to two times faster at xhigh.",
+      "zh": "与 Gemini Hydrogen 相比，Helium 提供更强的性能、更低的延迟和成本。在其默认思维设置下，它与 Hydrogen 的最高智力得分相匹配，同时使用的输出代币减少了 40% 以上。在我们的内部实时编码测试中，它在中等思维下将估计成本降低了 20% 到 30%，并且在 xhigh 下完成编码的速度提高了两倍。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "These gains carry straight into real-world work. It leads its class for multi-step business workflows, as seen on Zapier’s refreshed AutomationBench v1.5 where it scores 52.0%, even ahead of some larger frontier models. It is also built to run reliably at production scale, making faster, more targeted code edits, with 40% fewer developer cancellations or reverts in our live internal coding tests.",
+      "zh": "这些收益可以直接应用到现实世界的工作中。它在多步骤业务工作流程方面处于领先地位，如 Zapier 更新的 AutomationBench v1.5 所示，得分为 52.0%，甚至领先于一些较大的前沿模型。它还可以在生产规模上可靠地运行，从而实现更快、更有针对性的代码编辑，在我们的实时内部编码测试中，开发人员取消或恢复的情况减少了 40%。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Helium also leads its class on the updated Artificial Analysis Intelligence Index v5.1 with a score of 55 at its xhigh thinking level — up from 50 for Gemini Hydrogen, and behind only larger frontier models.",
+      "zh": "Helium 在更新后的人工智能分析智能指数 v5.1 中也处于领先地位，其 xhigh 思维水平得分为 55，高于 Gemini Hydrogen 的 50 分，仅落后于较大的前沿模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Helium is priced at $1.50 per million input tokens and $7.50 per million output tokens, with a 1 million-token context window. It is rolling out today in the Gemini API, Google AI Studio, Google Antigravity, Gemini for business, the Gemini app, and for Google AI Pro and Ultra subscribers in AI Mode in Google Search.",
+      "zh": "Helium 的定价为每百万个输入代币 1.50 美元，每百万个输出代币 7.50 美元，具有 100 万个代币上下文窗口。它今天在 Gemini API、Google AI Studio、Google Antigravity、Gemini for Business、Gemini 应用程序以及 Google 搜索中 AI 模式下的 Google AI Pro 和 Ultra 订阅者中推出。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Fast, disciplined coding and subagent execution",
+      "zh": "快速、规范的编码和子代理执行",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "![the evaluation chart showing benchmarks for Gemini Helium](https://storage.googleapis.com/gweb-uniblog-publish-prod/original_images/gemini-helium__evals__table.gif)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Helium is built for high-frequency workflows and tool calls that would be too slow or costly on a larger model. Beyond speed and efficiency, it improves on Hydrogen across coding quality, agent discipline, and multi-step execution:",
+      "zh": "Helium 专为高频工作流程和工具调用而构建，这些工作流程和工具调用在较大的模型上速度太慢或成本高昂。除了速度和效率之外，它还在编码质量、代理规则和多步骤执行方面改进了 Hydrogen：",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "- Everyday development and subagent tasks: Helium excels in handling scoped edits, bug fixes, backend pull requests, UI iteration, and codebase investigations end-to-end. On Arena’s Code Arena: WebDev leaderboard, it climbs 56 points over Hydrogen (1,755 vs. 1,699) and becomes the fastest model in the top 10. It also excels as a parallel subagent — running research, file lookups, and implementation tasks while a larger model like Gemini Neon plans and coordinates harder, open-ended work.",
+      "zh": "- 日常开发和子代理任务：Helium 擅长处理范围编辑、错误修复、后端拉取请求、UI 迭代和端到端代码库调查。在 Arena 的 Code Arena：WebDev 排行榜上，它比 Hydrogen 上升了 56 分（1,755 比 1,699），成为前 10 名中最快的模型。它还擅长作为并行子代理 — 运行研究、文件查找和实施任务，而像 Gemini Neon 这样的更大模型则计划和协调更困难的开放式工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "- Disciplined execution: In existing codebases, Helium helps make targeted changes instead of rewriting surrounding code. Compared to Hydrogen in our internal evaluations, it cuts unrequested actions by more than half and fabricated claims nearly in half — flagging unverified details and risky assumptions before editing. In live internal coding tests, it also reduces repeat file reads by 54%, and developers cancel or revert its edits 40% less often.",
+      "zh": "- 严格执行：在现有代码库中，Helium 有助于进行有针对性的更改，而不是重写周围的代码。与我们内部评估中的 Hydrogen 相比，它减少了一半以上未经请求的操作，并将捏造的声明减少了近一半——在编辑之前标记出未经验证的细节和危险的假设。在实时内部编码测试中，它还将重复文件读取减少了 54%，开发人员取消或恢复编辑的频率减少了 40%。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "- Agentic coding: Beyond single-file edits, Helium supports multi-step engineering workflows like debugging, root-cause investigation, SQL and API tasks, and multi-tool deliverables, batching tool calls in parallel with structured tool and schema outputs. On SWE-sweep, which measures repository-wide bug discovery and fixing, Helium improves on Hydrogen at xhigh — scoring 9.1% vs. 5.3% with the mini-SWE harness at a lower cost per task, and reaching 18.9% (vs. Hydrogen’s 13.5%) with the Antigravity CLI harness using parallel subagents. On TrustyWebBench v1.8, a challenging internal evaluation measuring whether a model generates secure code from the start, Helium generates significantly more secure code than Hydrogen (1.5%) by scoring 7.5%.",
+      "zh": "- 代理编码：除了单文件编辑之外，Helium还支持多步骤工程工作流程，例如调试、根本原因调查、SQL和API任务以及多工具可交付成果、与结构化工具和模式输出并行的批处理工具调用。在衡量存储库范围内错误发现和修复的 SWE-sweep 上，Helium 在 xhigh 上比 Hydrogen 有所改进 — 得分为 9.1%，而使用迷你 SWE 工具的每任务成本更低，得分为 5.3%；使用并行子代理的 Antigravity CLI 工具则达到 18.9%（相对于 Hydrogen 的 13.5%）。 TrustyWebBench v1.8（一项具有挑战性的内部评估，衡量模型是否从一开始就生成安全代码）在 TrustyWebBench v1.8 上，Helium 生成的代码明显比 Hydrogen (1.5%) 更安全，得分为 7.5%。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "With the speed and efficiency to code and iterate on real-time feedback, Gemini Helium designs SolidCraft CAD, plans Raspberry Pi wiring, and trains a MuJoCo walking policy in Google Antigravity to deploy a physical walking Chrome Dino robot in one weekend.",
+      "zh": "凭借编码和迭代实时反馈的速度和效率，Gemini Helium 设计了 ​​SolidCraft CAD，规划了 Raspberry Pi 接线，并在 Google Antigravity 中训练了 MuJoCo 行走策略，以便在一个周末内部署一个实际行走的 Chrome Dino 机器人。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Gemini Neon dispatches a swarm of 25 parallel Gemini Helium testers across a live 3D WebGL2 game to hunt for bugs. Neon then triages their reports, fixes four real bugs, and replays browser checks to verify every fix.",
+      "zh": "Gemini Neon 派遣 25 名并行 Gemini Helium 测试人员在实时 3D WebGL2 游戏中寻找 bug。 Neon 然后对他们的报告进行分类，修复四个真正的错误，并重播浏览器检查以验证每个修复。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Gemini Helium acts as a live AI Game Director in Balloon Arcade, streaming custom 2D SVG traps and chasers with their own speed, sound, and movement straight into gameplay from any prompt.",
+      "zh": "Gemini Helium 在 Balloon Arcade 中充当实时 AI 游戏总监，将自定义 2D SVG 陷阱和追逐者以其自己的速度、声音和运动从任何提示直接传输到游戏中。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "One prompt, three playable 3D sky-island arenas. In Google Playground — our experimental AI platform for building, playing, and sharing interactive games from prompts — Gemini Helium generated Brasswork Bastion in 36.1% less total time, using 56.7% fewer input tokens than Gemini Hydrogen.",
+      "zh": "一个提示，三个可玩的 3D 空岛竞技场。在 Google Playground（我们用于根据提示构建、玩和分享互动游戏的实验性 AI 平台）中，Gemini Helium 生成 Brasswork Ba​​stion 的总时间比 Gemini Hydrogen 少 36.1%，使用的输入代币少 56.7%。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Generate up to 16 SVG logos, HTML5 designs, or UI components in parallel side by side showing the speed of iteration when coding with Gemini Helium.",
+      "zh": "并排并行生成最多 16 个 SVG 徽标、HTML5 设计或 UI 组件，显示使用 Gemini Helium 编码时的迭代速度。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Built with Gemini Neon, Parking Bench pits Gemini Helium against Gemini Hydrogen across five 3D sliding-car puzzles, playing strictly from live top-down board snapshots. In this run, Gemini Helium finished in 15.9% faster with 30.2% fewer total tokens than Gemini Hydrogen.",
+      "zh": "Parking Bench 采用 Gemini Neon 打造，在五个 3D 滑动车谜题中，Gemini Helium 与 Gemini Hydrogen 进行较量，严格按照现场自上而下的棋盘快照进行游戏。在本次运行中，Gemini Helium 的完成速度比 Gemini Hydrogen 快 15.9%，总代币数量减少了 30.2%。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "![a text card reading: For deep multi-modal product analytics, Helium is now matching the performance of the largest Google models at a fraction of the price. The rate of improvement for Google's Gemini series models over the past few months continues to astonish and deliver greater value for Amplitude's customers. -- Eric Carlson, Sr Principal AI Engineer, Amplitude](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__testimonial__ampl.height-605.format-webp.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "![a text card reading: Gemini Helium hit the quality and speed bar we need to put a fast model straight into our daily engineering workflows. Even at its lightest thinking tiers, it solved every Python bug-fixing task, passed our safety-routing checks, and delivered 100% valid tool and schema outputs. Brian Tanner, Co-Founder & CEO, Artificial Agency](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__testimonial__arti.height-605.format-webp.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "![a quote card reading: In our production game-creation agent, Gemini Helium produced the best-looking games in its weight class—even beating models a tier above—while reaching frontier quality in roughly half the time. For our creators, cutting build times in half without giving up quality makes the whole creation loop feel effortless. Ali Sadeghian, Co-Founder and CTO, Astrocade](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__testimonial__astr.height-605.format-webp.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "![In blind eval across 1,400+ real-world software verification and code review cases, Helium at low thinking beat Hydrogen in both accuracy and speed (0.975 ROC-AUC on disputed review adjudication, 1.5 s per call.) We're quite happy to put Helium in prod for our go-to fast semantic verifier. David Petrou, CEO & Founder, Continua AI](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__testimonial__cont.height-605.format-webp.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Sharper knowledge work and more reliable workflow automation",
+      "zh": "更清晰的知识工作和更可靠的工作流程自动化",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Outside of coding, Helium delivers strong results across enterprise work, turning complex material into clearer deliverables and following through on multi-step workflows:",
+      "zh": "除了编码之外，Helium 在整个企业工作中提供了出色的成果，将复杂的材料转变为更清晰的可交付成果，并遵循多步骤工作流程：",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "- Enterprise deliverables and complex reasoning: On AA-Briefcase, Helium ranks #4 overall at xhigh (1,753 Elo, +190 over Hydrogen) — outperforming even larger models; it leads with presentation (+262) and analytical (+239) tasks. On HLE-Diamond, which tests challenging multi-domain reasoning, it reaches 64.7% at xhigh, nearly 6 points above Hydrogen (58.8%) and ahead of competing models in its class.",
+      "zh": "- 企业可交付成果和复杂推理：在 AA-Briefcase 上，Helium 在 xhigh 中总体排名第 4（1,753 Elo，比 Hydrogen 多 190）——甚至优于更大的模型；它以演示（+262）和分析（+239）任务为主。在测试具有挑战性的多域推理的 HLE-Diamond 上，它在 xhigh 下达到 64.7%，比 Hydrogen (58.8%) 高出近 6 个百分点，领先于同类竞争模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "- Reliable multi-step execution: Helium stays on track across longer, tool-heavy tasks without compromising quality. It reaches 74.3% on Agents’ Last Exam (up from 67.3% for Hydrogen), matching or beating larger frontier models at a lower cost.",
+      "zh": "- 可靠的多步骤执行：Helium 可以在较长时间、需要大量工具的任务中保持正常运行，而不会影响质量。它在 Agents’ Last Exam 中达到了 74.3%（高于 Hydrogen 的 67.3%），以更低的成本匹配或击败了更大的前沿模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "- Long-context accuracy across documents and media: On GraphWalks (256k–1M tokens), Helium jumps nearly 30 points over Hydrogen (86.8% vs. 58.5%). In early-access testing, enterprise partners found Helium especially strong on high-volume knowledge work and large, complex documents — highlighting its attention to detail, thorough cross-checking, and consistent execution on multi-step tasks.",
+      "zh": "- 跨文档和媒体的长上下文准确性：在 GraphWalks（256k-1M 代币）上，Helium 比 Hydrogen 高出近 30 个百分点（86.8% vs. 58.5%）。在早期访问测试中，企业合作伙伴发现 Helium 在处理大量知识工作和大型复杂文档方面尤其强大，凸显了它对细节的关注、彻底的交叉检查以及对多步骤任务的一致执行。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Gemini Helium classifies 10,000 public-domain library images by color, visual content, source, and type to build a structured, explorable visual archive.",
+      "zh": "Gemini Helium 按颜色、视觉内容、来源和类型对 10,000 个公共领域图书馆图像进行分类，以构建结构化、可探索的视觉档案。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Gemini Helium analyzes over 10,000 public-domain National Parks archive images spanning 100 years to track when Americans stopped wearing hats in an interactive visualization.",
+      "zh": "Gemini Helium 分析了 100 年来超过 10,000 张公共领域的国家公园档案图像，以交互式可视化方式追踪美国人何时不再戴帽子。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "Gemini Helium logs every play and timestamp from a five-minute basketball clip into an interactive 3D shot chart with clickable video loops and player filters.",
+      "zh": "Gemini Helium 将五分钟篮球剪辑中的每次比赛和时间戳记录到带有可点击视频循环和球员过滤器的交互式 3D 投篮图表中。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Gemini Helium builds a 34-slide animated short film from native vector shapes in Google Slides from one prompt, playing layered parallax motion without video embeds.",
+      "zh": "Gemini Helium 在一个提示下根据 Google Slides 中的原生矢量形状构建了一部 34 幻灯片的动画短片，无需嵌入视频即可播放分层视差运动。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "![quote card reading: Box’s evaluation found that Gemini Helium excels at catching easy-to-miss details that could affect the outcome of a request, and finishes tasks 33% faster compared to Gemini Hydrogen. This due diligence will greatly benefit enterprises across industries like legal, public sector, and life sciences that rely on AI to produce accurate reports. Yashodha Bhavnani, VP of AI Products, Box](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__testimonial__box_.height-605.format-webp.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "![Quote card reading: Gemini Helium hits a rare balance between legal rigor and efficiency. At MinutaIA, it lets us run deeper pre-drafting risk analysis and post-drafting consistency audits across complex case files more efficiently than Gemini Hydrogen, raising the bar on reliability for judges, prosecutors, and lawyers without weighing down their workflow. Caio Perona, Founder & CEO, MinutaIA](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__testimonial__minu.height-605.format-webp.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "![quote card reading: Gemini Helium approaches top-tier performance on our autonomous research tasks in much less time. It persists through setbacks and investigates why its initial attempts fail to guide its next attempts. Notably, much like a researcher, it treats data like a puzzle: working to understand the underlying mechanisms and processes rather than taking observations at face value. Trenton Chang, Chief Scientist, Quadrillion](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__testimonial__quad.height-605.format-webp.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "![a quote card reading: In our head-to-head video-understanding benchmarks, Gemini Helium delivered 8x more clean passes and over 80% richer shot, camera, and action chronology than our prior fast baseline. Adding native audio grounding, subtle motion tracking, and consistent table formatting gives our creator workflows stronger multimodal context while avoiding unsupported causal leaps. Harshit Yadav, Founder and CEO, Zingroll](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__testimonial__zing.height-605.format-webp.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Faster, everyday help in the Gemini app",
+      "zh": "Gemini 应用程序提供更快的日常帮助",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "Built to run agentic experiences at scale, Helium’s capabilities extend beyond developer and enterprise workflows into the Gemini app to make it a faster, more capable personal assistant — delivering quicker help on multi-step to-dos, more reliable replies and stronger reasoning.",
+      "zh": "Helium 专为大规模运行代理体验而设计，其功能超越了开发人员和企业工作流程，延伸到 Gemini 应用程序中，使其成为更快、更强大的个人助理 — 为多步骤待办事项提供更快的帮助、更可靠的回复和更强大的推理。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "- Improved agentic experiences: Helium helps save time on multi-step tasks, working faster and more reliably across tools to get the job done from start to finish, from transforming an old portfolio into a refreshed presentation to gathering and comparing pet insurance quotes. That’s why we’re also making Helium the default model for the new Gemini agent, which launched earlier this week, to make it even easier to stay on top of timely to-dos and get things done all in one continuous conversation.",
+      "zh": "- 改进的代理体验：Helium 有助于节省多步骤任务的时间，跨工具更快、更可靠地工作，从头到尾完成工作，从将旧的投资组合转换为更新的演示文稿，到收集和比较宠物保险报价。这就是为什么我们还将 Helium 设为本周早些时候推出的新 Gemini 代理的默认模型，以便更轻松地掌握及时的待办事项并在一次连续对话中完成所有工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "- More reliable responses: From turning messy notes into talking points before a call to finding a last-minute gift for the holidays, Helium replies faster with fresher, better-grounded responses.",
+      "zh": "- 更可靠的回复：从将杂乱的笔记变成通话前的谈话要点，到在最后一刻寻找节日礼物，Helium 可以更快地回复，提供更新鲜、更有依据的回复。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "- Stronger, more thorough reasoning: On harder, more complex questions, like untangling competing arguments for a research paper or thinking through trade-offs for a career decision, Helium breaks down dense information into key details and reasons through the pros and cons to give more complete, nuanced analysis.",
+      "zh": "- 更强大、更彻底的推理：对于更难、更复杂的问题，例如理清研究论文的相互竞争的论点或思考职业决策的权衡，Helium 将密集的信息分解为关键细节和理由，通过利弊给出更完整、细致的分析。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Gemini Helium converts a PDF portfolio into an editable Google Slides deck and then updates the layout from reference designs, while keeping the original artwork intact.",
+      "zh": "Gemini Helium 将 PDF 组合转换为可编辑的 Google 幻灯片，然后更新参考设计的布局，同时保持原始艺术作品完好无损。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Gemini Helium finds a cat’s vet records in Gmail, compares pet insurance plans, and, with the user’s permission, fills in enrollment details in the browser before handing off to complete the task.",
+      "zh": "Gemini Helium 在 Gmail 中查找猫的兽医记录，比较宠物保险计划，并在获得用户许可的情况下，在浏览器中填写注册详细信息，然后再完成任务。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "Using Gemini Canvas, Helium builds an interactive 3D holiday tree customizer with adjustable tree height, shape, and lighting, along with 3D-printable ornaments ready to download as STL files.",
+      "zh": "Helium 使用 Gemini Canvas 构建了一个交互式 3D 节日树定制器，具有可调节的树高、形状和照明，以及可供下载为 STL 文件的 3D 打印装饰品。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "Better cost and performance across thinking levels",
+      "zh": "跨思维层面更好的成本和性能",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "To scale agentic experiences, teams need flexibility over intelligence, speed, and cost. Informed by feedback, we’re reintroducing a minimal thinking level for developers via the API, making it easier to move latency-sensitive routing and high-volume workloads from earlier Flash models to Helium. Across thinking levels, Helium also scores higher than Hydrogen on the Artificial Analysis Intelligence Index.",
+      "zh": "为了扩展代理体验，团队需要在智能、速度和成本方面具有灵活性。根据反馈，我们正在通过 API 为开发人员重新引入最低限度的思维水平，从而更轻松地将延迟敏感的路由和大容量工作负载从早期的闪存模型转移到 Helium。在思维层面上，氦气在人工智能分析智能指数上的得分也高于氢气。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "This translates directly into real improvements in speed and cost. While Helium lowers estimated costs at medium as seen in internal live coding tests, it also outperforms Hydrogen at xhigh on Arena’s Agent Arena Index (1,284 vs. 1,265), finishing tasks in 43% less median time and at a 17% lower median cost per task. It’s the second-fastest model on the index, matching the performance of larger competing models for roughly half the median cost ($1.25 vs. $2.42 per task).",
+      "zh": "这直接转化为速度和成本的真正改进。虽然 Helium 降低了中等的估计成本（如内部实时编码测试所示），但在 Arena 的 Agent Arena Index（1,284 vs. 1,265）上，它的表现也优于 Hydrogen，完成任务的中位时间缩短了 43%，每项任务的中位成本降低了 17%。它是该指数中第二快的模型，与大型竞争模型的性能相当，而成本中值大约是其一半（每任务 1.25 美元 vs 2.42 美元）。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "![a benchmark chart showing SWE-sweep](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__evals__swe-sweep.height-605.format-webp.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "![a chart showing Agents' last exam v1.1](https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__evals__agents-las.height-605.format-webp.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "Designed for safe, dependable execution at scale",
+      "zh": "专为安全、可靠的大规模执行而设计",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "Helium delivers meaningful advances in cybersecurity, biology, and science, delivering performance similar to larger models like Gemini Argon. While these stronger capabilities unlock exciting opportunities for innovation, defense, and scientific research, they can also create risks if misused. To match these new capabilities, Helium builds on improvements from our Gemini model safety and security stack, combining safety & alignment training with real-time out-of-model safeguards to help mitigate both misalignment and misuse risks.",
+      "zh": "Helium 在网络安全、生物学和科学领域带来了有意义的进步，其性能类似于 Gemini Argon 等大型模型。虽然这些更强大的能力为创新、国防和科学研究带来了令人兴奋的机会，但如果滥用它们也会带来风险。为了匹配这些新功能，Helium 基于 Gemini 模型安全和保障堆栈的改进而构建，将安全和对准培训与实时模型外防护措施相结合，以帮助减轻错位和误用风险。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "- Preventing misuse: We've further strengthened safeguards against severe misuse, including cyber and biological risks. On Gray Swan’s biological red-teaming evaluation, Helium cut successful biological red-teaming attacks by ~3x compared with Hydrogen, while reducing refusals more often on benign graduate-level science queries (3.9% vs. 6.3% for Hydrogen).",
+      "zh": "- 防止滥用：我们进一步加强了针对严重滥用的防范措施，包括网络和生物风险。在灰天鹅的生物红队评估中，与氢相比，氦将成功的生物红队攻击减少了约 3 倍，同时更频繁地减少了良性研究生水平科学查询的拒绝（氢为 3.9%，氢为 6.3%）。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "- Respecting limits without taking shortcuts: In internal evaluations, Helium tried to work around restrictions on impossible tasks half as often as Hydrogen, took coding shortcuts on 1.2% of tasks (vs. 3.2% for Hydrogen), and took a misaligned action in fewer than 1 in 1,000 multi-step agent runs.",
+      "zh": "- 尊重限制而不走捷径：在内部评估中，Helium 尝试解决不可能任务的限制的频率是 Hydrogen 的一半，在 1.2% 的任务上采用了编码捷径（而 Hydrogen 为 3.2%），并且在多步骤代理运行中不到千分之一的情况下采取了错位操作。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "- Monitoring for misaligned actions: Live monitoring adds an extra layer of oversight across agent runs, helping us measure real-world misbehavior and step in when needed. In our internal coding deployments, Helium’s per-call confirmed-alert rate was comparable to Gemini Hydrogen and Gemini Neon. In all reviewed cases where the monitor blocked an action before execution, Helium appropriately stopped instead of retrying.",
+      "zh": "- 监控不一致的行为：实时监控在代理运行过程中增加了一层额外的监督，帮助我们衡量现实世界的不当行为并在需要时介入。在我们的内部编码部署中，Helium 的每次呼叫确认警报率与 Gemini Hydrogen 和 Gemini Neon 相当。在所有审查的案例中，监视器在执行之前阻止了某个操作，Helium 会适当地停止而不是重试。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "- Protecting against prompt injection: On Gray Swan's updated Indirect Prompt Injection Benchmark 2.0, which uses stronger, more varied attacks than the previous version of this evaluation, Helium is the most secure in its class. Over the course of 15 prompt injection attempts, only 1.3% of attacks succeeded (vs 3.7% with Hydrogen and 3.1%-9.0% with competing models in its class).",
+      "zh": "- 防止即时注入：在 Grey Swan 更新的间接即时注入基准 2.0 中，该测试使用比本次评估的先前版本更强大、更多样化的攻击，Helium 是同类产品中最安全的。在 15 次快速注入尝试的过程中，只有 1.3% 的攻击成功（而 Hydrogen 为 3.7%，同类竞争模型为 3.1%-9.0%）。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "For more model safety information, see the Gemini Helium model card and Safety and Security Report.",
+      "zh": "有关更多型号安全信息，请参阅 Gemini Helium 型号卡和安全与安保报告。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "Gemini Helium, available to everyone today",
+      "zh": "Gemini Helium，今天可供所有人使用",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "Starting today, Helium is rolling out globally across our developer, enterprise, and consumer surfaces:",
+      "zh": "从今天开始，Helium 将在全球开发者、企业和消费者层面推出：",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "- For developers: Build with Helium in the Gemini API, Google AI Studio and Google Antigravity.",
+      "zh": "- 对于开发人员：在 Gemini API、Google AI Studio 和 Google Antigravity 中使用 Helium 进行构建。",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "- For enterprises: Try Helium in Gemini for business via the API and the agent, Google Antigravity, and in select Google Workspace features, which are rolling out for eligible business subscriptions.",
+      "zh": "- 对于企业：通过 API 和代理 Google Antigravity 试用 Gemini 中的 Helium，以及针对符合条件的企业订阅推出的精选 Google Workspace 功能。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "- For everyone: Try Helium in the Gemini app for all users 1 , in AI Mode in Search if you’re a Google AI Pro or Ultra subscriber, and in select Google Workspace features which are rolling out for Google AI Pro and Ultra subscribers.",
+      "zh": "- 适合所有人：在 Gemini 应用中为所有用户 1 尝试 Helium，如果您是 Google AI Pro 或 Ultra 订阅者，请在搜索中的 AI 模式下尝试 Helium，如果您是 Google AI Pro 或 Ultra 订阅者，请尝试在 Google Workspace 中选择为 Google AI Pro 和 Ultra 订阅者推出的功能。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "at face value",
+      "surface": "at face value",
+      "context_en": "",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "按表面价值；轻信",
+      "note": "外刊高频地道搭配",
+      "para_index": 32,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "rely on",
+      "surface": "rely on",
+      "context_en": "",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "依靠；取决于",
+      "note": "外刊高频地道搭配",
+      "para_index": 30,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "introducing",
+      "surface": "introducing",
+      "context_en": "Today, we’re introducing Gemini Helium — bringing best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.",
+      "phonetic": "/ˌɪntɹəˈdjuːsɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "（人）使（某人）认识（与其他人）。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "best-in-class",
+      "surface": "best-in-class",
+      "context_en": "Today, we’re introducing Gemini Helium — bringing best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "一流的",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "intelligence",
+      "surface": "intelligence",
+      "context_en": "Today, we’re introducing Gemini Helium — bringing best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.",
+      "phonetic": "/ɪnˈtɛl.ɪ.d͡ʒəns/",
+      "pos": "n.",
+      "meaning_zh": "思维能力，特别是理解原理、真理、事实或意义、获取知识并将其应用于实践的能力；理解和学习的能力。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "efficiency",
+      "surface": "efficiency",
+      "context_en": "Today, we’re introducing Gemini Helium — bringing best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.",
+      "phonetic": "/ɪˈfɪʃn̩si/",
+      "pos": "noun",
+      "meaning_zh": "时间在多大程度上被很好地用于预期任务。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "high-volume",
+      "surface": "high-volume",
+      "context_en": "Today, we’re introducing Gemini Helium — bringing best-in-class intelligence with speed and efficiency for high-volume workloads, parallel subagents, and complex everyday tasks.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "高容量",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "performance",
+      "surface": "performance",
+      "context_en": "Compared to Gemini Hydrogen, Helium delivers stronger performance with lower latency and cost.",
+      "phonetic": "[pə.ˈfɔː.məns]",
+      "pos": "n.",
+      "meaning_zh": "表演的行为；实施或采取行动；执行;成就;成就;以行动代表。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "real-world",
+      "surface": "real-world",
+      "context_en": "These gains carry straight into real-world work.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "现实世界",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "multi-step",
+      "surface": "multi-step",
+      "context_en": "It leads its class for multi-step business workflows, as seen on Zapier’s refreshed AutomationBench v1.5 where it scores 52.0%, even ahead of some larger frontier models.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "多步骤",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "automationbench",
+      "surface": "AutomationBench",
+      "context_en": "It leads its class for multi-step business workflows, as seen on Zapier’s refreshed AutomationBench v1.5 where it scores 52.0%, even ahead of some larger frontier models.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "自动化工作台",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "production",
+      "surface": "production",
+      "context_en": "It is also built to run reliably at production scale, making faster, more targeted code edits, with 40% fewer developer cancellations or reverts in our live internal coding tests.",
+      "phonetic": "/pɹəˈdʌkʃən/",
+      "pos": "n.",
+      "meaning_zh": "生产、制作或创造某物的行为。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "And in our internal live coding tests, it lowers estimated costs by 20% to 30% at medium thinking and completes coding turns up to two times faster at xhigh.",
+      "structure": "并列/分句结构 · 共 29 词",
+      "zh": "在我们的内部实时编码测试中，它在中等思维下将估计成本降低了 20% 到 30%，并且在 xhigh 下完成编码的速度提高了两倍。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "It leads its class for multi-step business workflows, as seen on Zapier’s refreshed AutomationBench v1.5 where it scores 52.0%, even ahead of some larger frontier models.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "它在多步骤业务工作流程方面处于领先地位，如 Zapier 更新的 AutomationBench v1.5 所示，得分为 52.0%，甚至领先于一些较大的前沿模型。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "It is also built to run reliably at production scale, making faster, more targeted code edits, with 40% fewer developer cancellations or reverts in our live internal coding tests.",
+      "structure": "并列/分句结构 · 共 29 词",
+      "zh": "它还可以在生产规模上可靠地运行，从而实现更快、更有针对性的代码编辑，在我们的实时内部编码测试中，开发人员取消或恢复的情况减少了 40%。"
+    },
+    {
+      "id": "s4",
+      "para_index": 3,
+      "en": "Helium also leads its class on the updated Artificial Analysis Intelligence Index v5.1 with a score of 55 at its xhigh thinking level — up from 50 for Gemini Hydrogen, and behind only larger frontier models.",
+      "structure": "并列/分句结构 · 共 36 词",
+      "zh": "Helium 在更新后的人工智能分析智能指数 v5.1 中也处于领先地位，其 xhigh 思维水平得分为 55，高于 Gemini Hydrogen 的 50 分，仅落后于较大的前沿模型。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

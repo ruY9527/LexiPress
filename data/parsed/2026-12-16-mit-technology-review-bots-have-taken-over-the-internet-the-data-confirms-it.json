@@ -1,0 +1,376 @@
+{
+  "id": "2026-12-16-mit-technology-review-bots-have-taken-over-the-internet-the-data-confirms-it",
+  "url_hash": "c58100fb1a64f0b80ac8607197243012e3cafbf01d97f0f8f027126b43be9a09",
+  "title": "Bots have taken over the internet. The data confirms it",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Amit Katwala",
+  "published_at": "2026-12-16",
+  "original_url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/bot-traffic1a.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-16-mit-technology-review-bots-have-taken-over-the-internet-the-data-confirms-it/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/bot-traffic1a.jpg?resize=1200,600": "media/2026-12-16-mit-technology-review-bots-have-taken-over-the-internet-the-data-confirms-it/cover.webp"
+  },
+  "tags": [
+    "AI",
+    "APP",
+    "Summary"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 1008,
+  "read_time_min": 6,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-20T06:35:35+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time.",
+    "takeaways": [
+      "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots…",
+      "Cultural moments also shaped web traffic—Cloudflare was able to track the midnight release of Grand Theft Auto VI as it…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-16。",
+    "structure": "全文 24 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time.",
+      "zh": "互联网从未如此繁忙，但同时又让人感到非常孤独。这可能是因为机器人的数量首次超过人类。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "That's the headline finding from the latest yearly review pulled together by the global internet company Cloudflare, a kind of Spotify Wrapped for the entire world’s browsing history. Cloudflare operates one of the world’s largest content delivery networks, and its position between web users and websites gives the company a unique vantage point to survey who’s looking at what online. “By virtue of having a global network and facilitating 20% of the internet’s traffic, we do just end up seeing a lot of signals of human attention,” says Lai Yi Ohlsen, head of Cloudflare Radar.",
+      "zh": "这是全球互联网公司 Cloudflare 汇总的最新年度评论的主要发现，Cloudflare 相当于覆盖整个世界浏览历史的 Spotify。 Cloudflare 运营着世界上最大的内容交付网络之一，其位于网络用户和网站之间的位置为该公司提供了独特的优势来调查谁在网上查看什么内容。 Cloudflare Radar 负责人 Lai Yi Ohlsen 表示：“凭借全球网络和 20% 的互联网流量，我们最终确实看到了许多人类关注的信号。”",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "The primacy of the internet’s bot army is just one of the review’s findings about how the web is changing. Read on to find out which viral trends really did go global, and what one thing actually got people to stop browsing for a few minutes.",
+      "zh": "互联网机器人大军的主导地位只是该评论关于网络正在如何变化的调查结果之一。请继续阅读，了解哪些病毒式趋势真正走向全球，以及哪一件事真正让人们停止浏览几分钟。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Send in the bots",
+      "zh": "发送机器人",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Cloudflare first revealed over the summer that, according to its own bot detection algorithm, about three in five HTTP requests were coming from bots rather than humans.",
+      "zh": "Cloudflare 在今年夏天首次透露，根据其自己的机器人检测算法，大约五分之三的 HTTP 请求来自机器人而不是人类。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "The largest identifiable subset of those bots actually came from Google, which still operates a search engine somewhere underneath all those AI features, and uses search crawlers to index websites as it has done for decades. But its share of traffic (among web crawlers that identify themselves) fell from 37% in January to 26% in November, as bot traffic from OpenAI and Apple shot up. Cloudflare says that when it grouped the bots by their purpose, a striking trend emerged: Search crawlers have almost been overtaken by bots trawling the web for data to train AI models.",
+      "zh": "这些机器人中最大的可识别子集实际上来自谷歌，该公司仍然在所有这些人工智能功能之下运行着一个搜索引擎，并像几十年来那样使用搜索爬虫来索引网站。但随着来自 OpenAI 和 Apple 的机器人流量激增，其流量份额（在表明自己身份的网络爬虫中）从 1 月份的 37% 下降到 11 月份的 26%。 Cloudflare 表示，当它按用途对机器人进行分组时，出现了一个惊人的趋势：搜索爬虫几乎已经被在网络上搜寻数据以训练人工智能模型的机器人所取代。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Human traffic also increased, so it’s not as if people are being replaced by bots online. And in fact, as the use of AI agents increases, it’s possible that a lot of that bot traffic is being conducted on behalf of a human anyway. Instead of one person going to five websites when booking a holiday, it’ll be a thousand bots scouring the web for cheap hotels. \"Bots are not just bad or good, but increasingly people are wanting them to act on behalf of humans, for things that humans would do,” says Ohlsen.",
+      "zh": "人流量也增加了，所以人们并没有被在线机器人取代。事实上，随着人工智能代理的使用增加，很多机器人流量可能是代表人类进行的。预订假期时，不再是一个人访问五个网站，而是由一千个机器人在网上搜索廉价酒店。 “机器人不仅有好坏之分，而且越来越多的人希望它们代表人类行事，做人类会做的事情，”奥尔森说。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "More and more of those agents are operated by Anthropic: Claude overtook ChatGPT in September, and has accounted for an average of 50% of AI agent requests in the last quarter of the year so far.",
+      "zh": "越来越多的代理由 Anthropic 运营：Claude 在 9 月份超过了 ChatGPT，到目前为止，平均占到了今年最后一个季度 AI 代理请求的 50%。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The real world still matters",
+      "zh": "现实世界仍然很重要",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "To judge from web traffic, the biggest story in the world this year was the never-ending soap opera that is the US government. Cloudflare tried to identify 2026’s biggest news moments by tracking how the volume of human HTTP requests to news websites worldwide against the same time slot varied from week to week, looking for the biggest spikes.",
+      "zh": "从网络流量来看，今年世界上最大的新闻就是美国政府这出永不停歇的肥皂剧。 Cloudflare 试图通过跟踪同一时间段内全球新闻网站的人类 HTTP 请求量每周变化情况来确定 2026 年最大的新闻时刻，寻找最大的峰值。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "It found that on November 4, as early results showed the Democrats taking back both the House and the Senate in the previous day’s election, traffic to news sites almost doubled—rising 94.7% above normal. Six of the other nine biggest moments were tied to the war in Iran. The conflict’s progression was reflected in people’s web visits: At first they turned to Al Jazeera and FlightRadar in search of information on travel disruption, then to sites that tracked the price of oil and gold, and then finally to travel sites like Booking.com as flights resumed.",
+      "zh": "研究发现，11 月 4 日，由于早期结果显示民主党在前一天的选举中夺回了众议院和参议院，新闻网站的流量几乎翻了一番，比正常情况增长了 94.7%。其他九个最重要的时刻中有六个与伊朗战争有关。冲突的进展反映在人们的网络访问中：首先，他们转向半岛电视台和 FlightRadar 寻找有关旅行中断的信息，然后转向追踪石油和黄金价格的网站，最后随着航班恢复，转向 Booking.com 等旅游网站。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Conversely, there was a rare lull in internet traffic on August 12, when a solar eclipse crossed much of Europe, with the line of totality passing through Iceland, Spain, and Portugal. Internet traffic dropped by 29% in Portugal, 36% in Spain, and 47% in Iceland. “That's just purely from people going outside and looking — hopefully not directly at the sun — but not at their devices,” says Ohlsen.",
+      "zh": "相反，8 月 12 日，当日食穿过欧洲大部分地区，日全食穿过冰岛、西班牙和葡萄牙时，互联网流量出现了罕见的平静。葡萄牙的互联网流量下降了 29%，西班牙下降了 36%，冰岛下降了 47%。 “这纯粹是人们走到外面看——希望不是直接看太阳——但不是看他们的设备，”奥尔森说。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Cultural moments also shaped web traffic—Cloudflare was able to track the midnight release of Grand Theft Auto VI as it moved eclipse-like across time zones, causing spikes in visits to PlayStation’s download servers. And a fad for asking ChatGPT to “create a caricature of me and my job based on everything you know about me” trended in 210 locations around the world.",
+      "zh": "文化时刻也影响了网络流量——Cloudflare 能够跟踪 Grand Theft Auto VI 的午夜发布，因为它像日食一样跨时区移动，导致 PlayStation 下载服务器的访问量激增。要求 ChatGPT“根据你对我的了解，为我和我的工作创作一幅漫画”的风潮在全球 210 个地点流行。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The internet is still being reshaped",
+      "zh": "互联网仍在被重塑",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Even decades into its life, the internet is still being reshaped—and not necessarily in a good way. On the plus side, Cloudflare’s data shows web access pushing into new areas, as better infrastructure and more competition arrive in remote islands or places where the state previously had a monopoly. Elon Musk’s Starlink is now one of the five largest web providers in 114 countries and territories, up from 84 at the start of 2026.",
+      "zh": "即使互联网诞生了几十年，它仍然在被重塑——而且不一定是以一种好的方式。从好的方面来说，Cloudflare 的数据显示，随着偏远岛屿或国家以前垄断的地方有更好的基础设施和更多的竞争，网络访问正在进入新的领域。埃隆·马斯克 (Elon Musk) 的 Starlink 目前是 114 个国家和地区的五家最大网络提供商之一，而 2026 年初这一数字为 84 个。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "But while that has democratized access, the diversity of the web has taken a hit. Cloudflare found that of the tens of thousands of networks on the internet, only around 90 carry half of all connection requests, because platforms like Amazon Web Services are gobbling up more market share. That could have some positive impacts in terms of coordination and the ease of rolling out security upgrades—Cloudflare’s data shows that a significant and growing portion of web traffic is now protected by post-quantum encryption standards. But as we've seen recently, it also means that a problem at one of these providers—or indeed an issue with Cloudflare itself—can take out vast chunks of the web at once.",
+      "zh": "但是，尽管这实现了访问民主化，但网络的多样性却受到了打击。 Cloudflare 发现，在互联网上数以万计的网络中，只有大约 90 个网络承载了所有连接请求的一半，因为 Amazon Web Services 等平台正在吞噬更多的市场份额。这可能会对协调和推出安全升级的便利性产生一些积极影响 - Cloudflare 的数据显示，很大一部分且不断增长的网络流量现在受到后量子加密标准的保护。但正如我们最近所看到的，这也意味着这些提供商之一的问题（或者实际上是 Cloudflare 本身的问题）可能会立即破坏大量网络。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "“We were looking at it wrong”: The explosive claim that’s upended the AI world",
+      "zh": "“我们的看法是错误的”：颠覆人工智能世界的爆炸性主张",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "An exclusive interview with Nick Cammarata, the researcher whose 26,000-word viral blog post has AI safety folks celebrating.",
+      "zh": "对研究员尼克·卡马拉塔 (Nick Cammarata) 的独家采访，他的 26,000 字病毒博客文章让人工智能安全人士欢呼雀跃。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "by virtue of",
+      "surface": "By virtue of",
+      "context_en": "“By virtue of having a global network and facilitating 20% of the internet’s traffic, we do just end up seeing a lot of signals of human attention,” says Lai Yi Ohlsen, head of Cloudflare Radar.",
+      "phonetic": "/-tjuː-/",
+      "pos": "phr.",
+      "meaning_zh": "凭借；由于",
+      "note": "外刊高频地道搭配",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "in fact",
+      "surface": "in fact",
+      "context_en": "And in fact, as the use of AI agents increases, it’s possible that a lot of that bot traffic is being conducted on behalf of a human anyway.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "事实上",
+      "note": "外刊高频地道搭配",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "point to",
+      "surface": "point to",
+      "context_en": "Cloudflare operates one of the world’s largest content delivery networks, and its position between web users and websites gives the company a unique vantage point to survey who’s looking at what online.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "指向；表明",
+      "note": "外刊高频地道搭配",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "cloudflare",
+      "surface": "Cloudflare",
+      "context_en": "That's the headline finding from the latest yearly review pulled together by the global internet company Cloudflare, a kind of Spotify Wrapped for the entire world’s browsing history.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "云耀",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "vantage",
+      "surface": "vantage",
+      "context_en": "Cloudflare operates one of the world’s largest content delivery networks, and its position between web users and websites gives the company a unique vantage point to survey who’s looking at what online.",
+      "phonetic": "/ˈvɑːntɪd͡ʒ/",
+      "pos": "noun",
+      "meaning_zh": "特别有利于成功或任何期望的目的的任何条件、情况、机会或手段。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "facilitating",
+      "surface": "facilitating",
+      "context_en": "“By virtue of having a global network and facilitating 20% of the internet’s traffic, we do just end up seeing a lot of signals of human attention,” says Lai Yi Ohlsen, head of Cloudflare Radar.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "使变得容易或更容易。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "identifiable",
+      "surface": "identifiable",
+      "context_en": "The largest identifiable subset of those bots actually came from Google, which still operates a search engine somewhere underneath all those AI features, and uses search crawlers to index websites as it has done for decades.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "能辨别、能命名。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "underneath",
+      "surface": "underneath",
+      "context_en": "The largest identifiable subset of those bots actually came from Google, which still operates a search engine somewhere underneath all those AI features, and uses search crawlers to index websites as it has done for decades.",
+      "phonetic": "/ʌndəˈniθ/",
+      "pos": "noun",
+      "meaning_zh": "某物的下表面或一部分。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "themselves",
+      "surface": "themselves",
+      "context_en": "But its share of traffic (among web crawlers that identify themselves) fell from 37% in January to 26% in November, as bot traffic from OpenAI and Apple shot up.",
+      "phonetic": "/ðəmˈsɛlvz/",
+      "pos": "pronoun",
+      "meaning_zh": "他们的反身格，第三人称复数人称代词。前面提到的一群人、动物或物体，作为动词的宾语或跟随介词（也用于强调）。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "increasingly",
+      "surface": "increasingly",
+      "context_en": "\"Bots are not just bad or good, but increasingly people are wanting them to act on behalf of humans, for things that humans would do,” says Ohlsen.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "数量或强度增加",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "never-ending",
+      "surface": "never-ending",
+      "context_en": "To judge from web traffic, the biggest story in the world this year was the never-ending soap opera that is the US government.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "没有尽头或没有尽头。",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "government",
+      "surface": "government",
+      "context_en": "To judge from web traffic, the biggest story in the world this year was the never-ending soap opera that is the US government.",
+      "phonetic": "/ˈɡʌvə(n)mənt/",
+      "pos": "n.",
+      "meaning_zh": "有权制定和/或执行法律以控制国家、土地、人民或组织的机构。",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "That's the headline finding from the latest yearly review pulled together by the global internet company Cloudflare, a kind of Spotify Wrapped for the entire world’s browsing history.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 28 词",
+      "zh": "这是全球互联网公司 Cloudflare 汇总的最新年度评论的主要发现，Cloudflare 相当于覆盖整个世界浏览历史的 Spotify。"
+    },
+    {
+      "id": "s2",
+      "para_index": 1,
+      "en": "Cloudflare operates one of the world’s largest content delivery networks, and its position between web users and websites gives the company a unique vantage point to survey who’s looking at what online.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (who) · 共 32 词",
+      "zh": "Cloudflare 运营着世界上最大的内容交付网络之一，其位于网络用户和网站之间的位置为该公司提供了独特的优势来调查谁在网上查看什么内容。"
+    },
+    {
+      "id": "s3",
+      "para_index": 1,
+      "en": "“By virtue of having a global network and facilitating 20% of the internet’s traffic, we do just end up seeing a lot of signals of human attention,” says Lai Yi Ohlsen, head of Cloudflare Radar.",
+      "structure": "并列/分句结构 · 共 35 词",
+      "zh": "Cloudflare Radar 负责人 Lai Yi Ohlsen 表示：“凭借全球网络和 20% 的互联网流量，我们最终确实看到了许多人类关注的信号。”"
+    },
+    {
+      "id": "s4",
+      "para_index": 2,
+      "en": "Read on to find out which viral trends really did go global, and what one thing actually got people to stop browsing for a few minutes.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 26 词",
+      "zh": "请继续阅读，了解哪些病毒式趋势真正走向全球，以及哪一件事真正让人们停止浏览几分钟。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

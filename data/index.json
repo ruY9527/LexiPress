@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T04:11:27+00:00",
-  "count": 63,
+  "generated_at": "2026-12-20T06:37:51+00:00",
+  "count": 68,
   "articles": [
     {
       "id": "2026-12-18-quanta-magazine-why-does-nature-rhyme",
@@ -127,6 +127,56 @@
       "parser_mode": "rule"
     },
     {
+      "id": "2026-12-18-hacker-news-top-gemini-helium",
+      "url_hash": "bbc9f70e777a5d3f8d06111446e26bf1546bf7ef56c81e07383bff1960beda53",
+      "canonical_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium",
+      "title": "Gemini Helium",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-18",
+      "updated_at": "2026-12-20T06:37:51+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 2402,
+      "read_time_min": 13,
+      "tags": [
+        "Engineering",
+        "Long Read"
+      ],
+      "primary_category": "engineering",
+      "content_type": "deep-dive",
+      "cover_image": "https://storage.googleapis.com/gweb-uniblog-publish-prod/images/gemini-helium__blog-cover.width-1300.png",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-18-mit-technology-review-why-people-arent-always-on-board-with-longevity-research",
+      "url_hash": "6b8acd2a1d0146d5aea6219f8ad84b376a287cc7822b49280d85957f50ae8048",
+      "canonical_url": "https://www.technologyreview.com/2026/12/18/1153942/why-people-arent-always-onboard-with-longevity-research",
+      "title": "Why people aren’t always on board with longevity research",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-18",
+      "updated_at": "2026-12-20T06:37:51+00:00",
+      "score": 8.61,
+      "difficulty": "B1",
+      "word_count": 714,
+      "read_time_min": 4,
+      "tags": [
+        "Biotechnology and health",
+        "APP",
+        "Summary",
+        "The checkup"
+      ],
+      "primary_category": "science",
+      "content_type": "explainer",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/261216_CheckUp.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
       "id": "2026-12-16-quanta-magazine-these-asteroids-are-spinning-so-fast-they-should-self-destru",
       "url_hash": "01527e27484c4de63783362d370300681415c9f9eae4db472f4e0bb9defecbc1",
       "canonical_url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216",
@@ -170,6 +220,31 @@
       ],
       "primary_category": "ai-tech",
       "content_type": "deep-dive",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/bot-traffic1a.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-16-mit-technology-review-bots-have-taken-over-the-internet-the-data-confirms-it",
+      "url_hash": "c58100fb1a64f0b80ac8607197243012e3cafbf01d97f0f8f027126b43be9a09",
+      "canonical_url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it",
+      "title": "Bots have taken over the internet. The data confirms it",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-16",
+      "updated_at": "2026-12-20T06:37:51+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 1008,
+      "read_time_min": 6,
+      "tags": [
+        "AI",
+        "APP",
+        "Summary"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "news-brief",
       "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/bot-traffic1a.jpg?resize=1200,600",
       "vocab_count": 12,
       "parser_mode": "rule"
@@ -396,6 +471,30 @@
       "primary_category": "society-policy",
       "content_type": "news-brief",
       "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2261813920.jpg?quality=90&strip=all&crop=0%2C10.737892056687%2C100%2C78.524215886627&w=1200",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-14-aeon-do-forests-feel",
+      "url_hash": "e7d224eecc930679ba478c31413b05316a61f92d20a10dc770f3251eb00dfe6a",
+      "canonical_url": "https://aeon.co/videos/why-scientists-are-asking-a-once-taboo-question-are-plants-conscious",
+      "title": "Do forests feel?",
+      "editorial_note": "",
+      "source": "Aeon",
+      "source_id": "aeon",
+      "published_at": "2026-12-14",
+      "updated_at": "2026-12-20T06:37:51+00:00",
+      "score": 8.53,
+      "difficulty": "B1",
+      "word_count": 606,
+      "read_time_min": 4,
+      "tags": [
+        "Memory",
+        "Culture & Ideas"
+      ],
+      "primary_category": "psychology",
+      "content_type": "explainer",
+      "cover_image": "https://images.aeonmedia.co/images/f5c28046-1ff7-4907-ae9c-ec1897f976b4/do-forests-feel-landscape-1.jpg?width=1200&quality=75&format=jpeg",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -1235,6 +1334,30 @@
       "primary_category": "general",
       "content_type": "deep-dive",
       "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268757_2026_gift_guides_UNDER_25_CVirginia_UNDER-50.jpg?quality=90&strip=all&crop=0%2C10.728364100735%2C100%2C78.54327179853&w=1200",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-07-hacker-news-top-p-256-workhorse-elliptic-curve-dies-at-29",
+      "url_hash": "993aa671f9c831ad12bb68910d2890645722b0c604d920dfa923c08e2ae87be6",
+      "canonical_url": "https://www.int08h.com/post/p-256-obituary",
+      "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-07",
+      "updated_at": "2026-12-20T06:37:51+00:00",
+      "score": 8.56,
+      "difficulty": "B1",
+      "word_count": 746,
+      "read_time_min": 4,
+      "tags": [
+        "General",
+        "News & Trends"
+      ],
+      "primary_category": "engineering",
+      "content_type": "news-brief",
+      "cover_image": "https://www.int08h.com/images/p-256-obituary-card.png",
       "vocab_count": 12,
       "parser_mode": "rule"
     },

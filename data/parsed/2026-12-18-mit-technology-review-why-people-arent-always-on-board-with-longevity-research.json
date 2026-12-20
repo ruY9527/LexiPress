@@ -1,0 +1,344 @@
+{
+  "id": "2026-12-18-mit-technology-review-why-people-arent-always-on-board-with-longevity-research",
+  "url_hash": "6b8acd2a1d0146d5aea6219f8ad84b376a287cc7822b49280d85957f50ae8048",
+  "title": "Why people aren’t always on board with longevity research",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Jessica Hamzelou",
+  "published_at": "2026-12-18",
+  "original_url": "https://www.technologyreview.com/2026/12/18/1153942/why-people-arent-always-onboard-with-longevity-research",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/261216_CheckUp.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-18-mit-technology-review-why-people-arent-always-on-board-with-longevity-research/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/261216_CheckUp.jpg?resize=1200,600": "media/2026-12-18-mit-technology-review-why-people-arent-always-on-board-with-longevity-research/cover.webp"
+  },
+  "tags": [
+    "Biotechnology and health",
+    "APP",
+    "Summary",
+    "The checkup"
+  ],
+  "primary_category": "science",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 714,
+  "read_time_min": 4,
+  "score": 8.61,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-20T06:36:27+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Picture the scene: A woman becomes acutely aware of the toll that aging is taking on her body. She’s losing work because of it. She wants to find a way to slow or potentially reverse some of the physical effects. Can yo…",
+    "takeaways": [
+      "Picture the scene: A woman becomes acutely aware of the toll that aging is taking on her body. She’s losing work becaus…",
+      "Hébert has also suggested that human fetuses might be used as a potential source of body parts for elderly people, as m…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-18。",
+    "structure": "全文 18 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Picture the scene: A woman becomes acutely aware of the toll that aging is taking on her body. She’s losing work because of it. She wants to find a way to slow or potentially reverse some of the physical effects. Can you sympathize?",
+      "zh": "想象一下场景：一位女性敏锐地意识到衰老对她的身体造成的损害。她因此失去了工作。她想找到一种方法来减缓或可能逆转一些身体影响。你能同情一下吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "These efforts are usually ill-fated in films and TV shows, as you’ll know if you’ve seen The Substance, Death Becomes Her, or any of the other pop culture reference points for the deluded, egomaniacal, or just plain villainous characters who want to hold on to their youth for longer. How dare they!",
+      "zh": "这些努力在电影和电视节目中通常是命运多舛的，如果你看过《物质》、《死亡变成她》或任何其他流行文化参考点，你就会知道，这些流行文化参考点是那些受欺骗、自大或只是想更长久地保持青春的邪恶角色。他们怎么敢！",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "It doesn’t help that they are also often very rich, and are willing to go to extremes to reach their goals. A couple I’ve been speaking to recently think portrayals like these are coloring the public perception of research into the biology of aging. They think these stories leave people with the impression that longevity research is a fantastical realm that lures in the wealthy and the gullible.",
+      "zh": "更糟糕的是，他们通常也非常富有，并且愿意走极端来实现自己的目标。最近与我交谈的一对夫妇认为，这样的描述正在影响公众对衰老生物学研究的看法。他们认为这些故事给人们留下了这样的印象：长寿研究是一个吸引富人和容易上当受骗的人的梦幻境界。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "They’ve created an organization to change that perception with a little help from some Hollywood friends—and would like to turn lab scientists studying aging into the heroes of cinema and television. They hope it will bring more support and funding to the field. It may not be so straightforward.",
+      "zh": "在一些好莱坞朋友的帮助下，他们创建了一个组织来改变这种看法，并希望将研究衰老的实验室科学家变成电影和电视的英雄。他们希望这能为该领域带来更多支持和资金。事情可能没那么简单。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Maria Entraigues Alan and her partner, Gary Alan, founded the Alliance for Longevity Science, Arts & Entertainment (ALSAE) to change popular narratives about the quest for longer life. So far, their efforts have mainly focused on introducing Hollywood filmmakers to some of the scientists working at the cutting edge of aging.",
+      "zh": "玛丽亚·恩特莱格斯·艾伦 (Maria Entraigues Alan) 和她的伴侣加里·艾伦 (Gary Alan) 创立了长寿科学、艺术和娱乐联盟 (ALSAE)，以改变人们对长寿的普遍看法。到目前为止，他们的努力主要集中在向好莱坞电影制片人介绍一些研究衰老前沿的科学家。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Those introductions seem to have made an impact on at least some of the filmmakers, and the Alans hope to see new plotlines start to emerge in blockbusters—ones that frame scientists studying aging as the heroes. By changing prevailing narratives, they hope to ultimately encourage more support and funding for the field.",
+      "zh": "这些介绍似乎至少对一些电影制片人产生了影响，艾伦夫妇希望看到新的情节开始出现在大片中——将研究衰老的科学家塑造成英雄。通过改变流行的说法，他们希望最终鼓励对该领域的更多支持和资助。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "It’s a novel approach, and I’m curious as to how things will pan out. After all, most of the research on aging is uncontroversial. It tends to be geared toward understanding how and why organisms age, and how we might target some of those mechanisms to prevent or treat some of the diseases that tend to hit us in our later years. Improving health in that period of life stands to benefit billions of people and could save a fortune in health-care costs. Spreading that message can’t be a bad thing, even if it’s not exactly blockbuster material.",
+      "zh": "这是一种新颖的方法，我很好奇事情会如何发展。毕竟，大多数关于衰老的研究都是没有争议的。它往往旨在了解生物体如何以及为何衰老，以及我们如何针对其中一些机制来预防或治疗一些在晚年会袭击我们的疾病。改善这一时期的健康状况将使数十亿人受益，并可以节省大量医疗费用。传播这一信息并不是一件坏事，即使它并不完全是轰动一时的材料。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "But some aging research is undoubtedly on the stranger side. Jean Hébert is a program manager at ARPA-H, a US federal agency that supports “complex” and “high-risk” health research with “a ruthless pursuit of the impossible.” He’s been pursuing the possibility of replacing aged brains, little by little. It’s a fascinating project, but is it the kind of approach that’s going to change the way people think about longevity research?",
+      "zh": "但一些衰老研究无疑是陌生的。 Jean Hébert 是 ARPA-H 的项目经理，这是一个美国联邦机构，以“对不可能的无情追求”来支持“复杂”和“高风险”的健康研究。他一直在探索一点一点地替代老化大脑的可能性。这是一个令人着迷的项目，但这种方法会改变人们对长寿研究的看法吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "(Entraigues Alan describes the approach as “leading-edge science” and says that “extraordinary medical challenges sometimes require extraordinary scientific approaches.”)",
+      "zh": "（Entraigues Alan 将这种方法描述为“前沿科学”，并表示“非凡的医学挑战有时需要非凡的科学方法。”）",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Hébert has also suggested that human fetuses might be used as a potential source of body parts for elderly people, as my colleague Antonio Regalado reported a couple of years ago. A similar idea has been floated by the startup R3 Bio, which has pitched “brainless clones” of humans as a source of replacement organs.",
+      "zh": "正如我的同事安东尼奥·雷加拉多几年前报道的那样，赫伯特还建议人类胎儿可能被用作老年人身体部位的潜在来源。初创公司 R3 Bio 也提出了类似的想法，该公司将人类的“无脑克隆”作为替代器官的来源。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "I’ll be following ALSAE’s efforts, and I’m curious to see how longevity science might show up on our screens in the next few years. Will it be in the form of a well-rounded character exploring DNA mutation rates in the lab, for example? Or could it be in an equally realistic storyline about people who dream of using brainless clones to live forever?",
+      "zh": "我将关注 ALSAE 的努力，并且很好奇未来几年长寿科学将如何出现在我们的屏幕上。例如，它会以一个在实验室中探索 DNA 突变率的全面角色的形式出现吗？或者是一个同样现实的故事情节，讲述的是那些梦想利用无脑克隆人获得永生的人？",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "This article first appeared in The Checkup, MIT Technology Review’s weekly biotech newsletter. To receive it in your inbox every Thursday, and read articles like this first, sign up here.",
+      "zh": "本文首次发表于《麻省理工学院技术评论》的每周生物技术通讯《The Checkup》。 To receive it in your inbox every Thursday, and read articles like this first, sign up here.",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "In the biotech world, you can’t see everything",
+      "zh": "在生物技术世界中，你无法看到一切",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "A reporter’s unsettling takeaway from You Can See Everything.",
+      "zh": "一位记者从《你可以看到一切》中得到的令人不安的结论。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "A human liver has been kept alive outside the body for a record seven weeks",
+      "zh": "人类肝脏在体外存活了创纪录的七周",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Technology called “machine perfusion” is creating the chance for more transplants—and daring new science.",
+      "zh": "被称为“机器灌注”的技术正在为更多的移植创造机会——并且是大胆的新科学。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "little by little",
+      "surface": "little by little",
+      "context_en": "Jean Hébert is a program manager at ARPA-H, a US federal agency that supports “complex” and “high-risk” health research with “a ruthless pursuit of the impossible.” He’s been pursuing the possibility of replacing aged brains …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "逐渐地",
+      "note": "外刊高频地道搭配",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "after all",
+      "surface": "After all",
+      "context_en": "After all, most of the research on aging is uncontroversial.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "毕竟；终究",
+      "note": "外刊高频地道搭配",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "in that",
+      "surface": "in that",
+      "context_en": "Improving health in that period of life stands to benefit billions of people and could save a fortune in health-care costs.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "因为；在于",
+      "note": "外刊高频地道搭配",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "potentially",
+      "surface": "potentially",
+      "context_en": "She wants to find a way to slow or potentially reverse some of the physical effects.",
+      "phonetic": "/pəˈtɛnʃ(ə)li/",
+      "pos": "adv.",
+      "meaning_zh": "以一种显示出巨大潜力的方式；具有以给定方式发生的可能性。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "sympathize",
+      "surface": "sympathize",
+      "context_en": "Can you sympathize?",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning_zh": "表示同情、表达同情；由于知道受此影响的人而受到与他人相似的感受的影响。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "egomaniacal",
+      "surface": "egomaniacal",
+      "context_en": "These efforts are usually ill-fated in films and TV shows, as you’ll know if you’ve seen The Substance, Death Becomes Her, or any of the other pop culture reference points for the deluded, egomaniacal …",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "自大狂",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "villainous",
+      "surface": "villainous",
+      "context_en": "These efforts are usually ill-fated in films and TV shows, as you’ll know if you’ve seen The Substance, Death Becomes Her, or any of the other pop culture reference points for the deluded, egomaniacal …",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "恶棍的、关于恶棍的或适合恶棍的。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "characters",
+      "surface": "characters",
+      "context_en": "These efforts are usually ill-fated in films and TV shows, as you’ll know if you’ve seen The Substance, Death Becomes Her, or any of the other pop culture reference points for the deluded, egomaniacal …",
+      "phonetic": "/ˈkæɹəktəz/",
+      "pos": "noun",
+      "meaning_zh": "参与故事情节的人。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "portrayals",
+      "surface": "portrayals",
+      "context_en": "A couple I’ve been speaking to recently think portrayals like these are coloring the public perception of research into the biology of aging.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "描绘的动作。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "perception",
+      "surface": "perception",
+      "context_en": "A couple I’ve been speaking to recently think portrayals like these are coloring the public perception of research into the biology of aging.",
+      "phonetic": "/pəˈsɛpʃ(ə)n/",
+      "pos": "n.",
+      "meaning_zh": "感官信息的组织、识别和解释。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "impression",
+      "surface": "impression",
+      "context_en": "They think these stories leave people with the impression that longevity research is a fantastical realm that lures in the wealthy and the gullible.",
+      "phonetic": "/ɪmˈpɹɛʃən/",
+      "pos": "n.",
+      "meaning_zh": "一个物体对另一个物体的压力造成的压痕或凹陷。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "fantastical",
+      "surface": "fantastical",
+      "context_en": "They think these stories leave people with the impression that longevity research is a fantastical realm that lures in the wealthy and the gullible.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "奇幻的",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "These efforts are usually ill-fated in films and TV shows, as you’ll know if you’ve seen The Substance, Death Becomes Her, or any of the other pop culture reference points for the deluded, egomaniacal, or just plain villainous characters who want to hold on to their youth for longer.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, who) · 共 49 词",
+      "zh": "这些努力在电影和电视节目中通常是命运多舛的，如果你看过《物质》、《死亡变成她》或任何其他流行文化参考点，你就会知道，这些流行文化参考点是那些受欺骗、自大或只是想更长久地保持青春的邪恶角色。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "They think these stories leave people with the impression that longevity research is a fantastical realm that lures in the wealthy and the gullible.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 24 词",
+      "zh": "他们认为这些故事给人们留下了这样的印象：长寿研究是一个吸引富人和容易上当受骗的人的梦幻境界。"
+    },
+    {
+      "id": "s3",
+      "para_index": 3,
+      "en": "They’ve created an organization to change that perception with a little help from some Hollywood friends—and would like to turn lab scientists studying aging into the heroes of cinema and television.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 31 词",
+      "zh": "在一些好莱坞朋友的帮助下，他们创建了一个组织来改变这种看法，并希望将研究衰老的实验室科学家变成电影和电视的英雄。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "Maria Entraigues Alan and her partner, Gary Alan, founded the Alliance for Longevity Science, Arts & Entertainment (ALSAE) to change popular narratives about the quest for longer life.",
+      "structure": "并列/分句结构 · 共 28 词",
+      "zh": "玛丽亚·恩特莱格斯·艾伦 (Maria Entraigues Alan) 和她的伴侣加里·艾伦 (Gary Alan) 创立了长寿科学、艺术和娱乐联盟 (ALSAE)，以改变人们对长寿的普遍看法。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
