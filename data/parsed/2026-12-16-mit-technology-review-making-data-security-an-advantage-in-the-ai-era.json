@@ -1,0 +1,575 @@
+{
+  "id": "2026-12-16-mit-technology-review-making-data-security-an-advantage-in-the-ai-era",
+  "url_hash": "a89db8f6c16f0d6afa8464315093fb8b2f61b1b073cb173849215b9ad581be1a",
+  "title": "Making data security an advantage in the AI era",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "MIT Technology Review Insights",
+  "published_at": "2026-12-16",
+  "original_url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/MITTR-Capital-One-Software-social-card-1-v2.png?resize=1200,600",
+  "local_cover": "media/2026-12-16-mit-technology-review-making-data-security-an-advantage-in-the-ai-era/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/11/MITTR-Capital-One-Software-social-card-1-v2.png?resize=1200,600": "media/2026-12-16-mit-technology-review-making-data-security-an-advantage-in-the-ai-era/cover.webp"
+  },
+  "tags": [
+    "AI",
+    "Sponsored",
+    "Quantum"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2727,
+  "read_time_min": 14,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-21T01:21:10+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "In partnership withCapital One Software",
+    "takeaways": [
+      "In partnership withCapital One Software",
+      "strategic asset.",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-16。",
+    "structure": "全文 55 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "In partnership withCapital One Software",
+      "zh": "与第一资本软件公司合作",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data. But as organizations look to expand their use of AI alongside looming post-quantum cryptography mandates, they face a fundamental challenge in how to make more data accessible without increasing the risk of exposing sensitive information. The tension is already having an impact. Research by Seagate Technology has found that nearly 70% of enterprise data goes unused, in part because of security concerns.",
+      "zh": "从加速分析到训练更强大的模型，人工智能有望帮助企业从数据中提取新价值。但随着组织希望扩大人工智能的使用以及迫在眉睫的后量子密码学要求，他们面临着如何在不增加敏感信息泄露风险的情况下访问更多数据的根本挑战。紧张局势已经产生了影响。 Seagate Technology 的研究发现，近 70% 的企业数据未被使用，部分原因是出于安全考虑。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "For businesses, the answer may lie in rethinking the role of data security. Rather than treating it as a compliance benchmark that limits access, organizations can build protection into their data infrastructure, allowing teams to use information more freely while maintaining control over how it is accessed and processed. Data tokenization is one approach: Unlike traditional masking, which removes certain properties of data, tokenization can preserve those properties for downstream applications such as analytics and AI.",
+      "zh": "对于企业来说，答案可能在于重新思考数据安全的作用。组织可以在其数据基础设施中构建保护，而不是将其视为限制访问的合规性基准，从而允许团队更自由地使用信息，同时保持对信息访问和处理方式的控制。数据标记化是一种方法：与删除数据的某些属性的传统屏蔽不同，标记化可以为分析和人工智能等下游应用程序保留这些属性。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Vince Goveas, director of product management at Capital One Software, has seen the challenges of securing data at enterprise scale firsthand. Capital One was among the first large enterprises to move to the public cloud, a transition that raised two fundamental questions.",
+      "zh": "Capital One Software 产品管理总监 Vince Goveas 亲眼目睹了保护企业规模数据所面临的挑战。第一资本是第一批迁移到公共云的大型企业之一，这一转变引发了两个基本问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "\"How do you federate access across business lines? That was the first problem. And how do you maintain strict data security and compliance at scale without turning your central IT into a bottleneck?\" explains Goveas. That experience led it to develop an in-house tokenization solution, later brought to market as Capital One Software’s Databolt.",
+      "zh": "“如何联合跨业务线的访问？这是第一个问题。如何大规模维护严格的数据安全性和合规性，而不会使中央 IT 成为瓶颈？”戈维亚斯解释道。这一经验促使该公司开发了一种内部代币化解决方案，后来作为 Capital One Software 的 Databolt 推向市场。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Today, tokenization serves as the foundational layer that helps keep Capital One’s data both protected and usable downstream. Rather than maintaining separate, locked down copies of data for operational workflows versus analytical use cases, Capital One tokenizes sensitive data before it enters the data lake. This approach allows both operational and analytical data to coexist securely in one governed environment. For example, in Snowflake, analysts can safely explore, join, and analyze rich, multi-source datasets with permission and governance in place. By eliminating the need for redundant data copies and expanding data availability, analysts can build a holistic view of customers and innovate without friction.",
+      "zh": "如今，代币化作为基础层，有助于保护 Capital One 的数据并使其在下游可用。第一资本不是为操作工作流程和分析用例维护单独的、锁定的数据副本，而是在敏感数据进入数据湖之前对其进行标记。这种方法允许操作数据和分析数据在一个受控环境中安全共存。例如，在 Snowflake 中，分析师可以在适当的许可和治理的情况下安全地探索、加入和分析丰富的多源数据集。通过消除对冗余数据副本的需求并扩展数据可用性，分析师可以构建客户的整体视图并毫无摩擦地进行创新。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "In the AI era, that unified, governed data foundation becomes a strategic advantage. By replacing raw, sensitive data with tokens before models access it, tokenization helps Capital One scale AI initiatives safely in alignment with strict regulatory and privacy guardrails.",
+      "zh": "在人工智能时代，统一的、受管控的数据基础成为一种战略优势。通过在模型访问原始敏感数据之前用代币替换原始敏感数据，代币化有助于第一资本安全地扩展人工智能计划，并符合严格的监管和隐私保护措施。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "As Goveas highlighted, the more ambitious an organization’s AI goals become, the more critical that data foundation is. \"The more complex the data,\" Goveas notes, \"the more important it is for companies to manage it consistently and in a secure environment.\" That means knowing where sensitive information resides, ensuring it is used with appropriate permissions and consent, and protecting it throughout its lifecycle, including when it is being used to train or run AI models.",
+      "zh": "正如戈维亚斯强调的那样，组织的人工智能目标越雄心勃勃，数据基础就越重要。 “数据越复杂，”戈维亚斯指出，“公司在安全的环境中一致地管理数据就越重要。”这意味着了解敏感信息所在的位置，确保在适当的许可和同意下使用它，并在其整个生命周期中保护它，包括当它被用于训练或运行人工智能模型时。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The opportunity is to make security a proactive part of innovation, rather than a barrier organizations must work around. As Goveas notes, \"If you turn data security into a competitive advantage, that is a win for enterprises. It will help you unlock innovation.\"",
+      "zh": "机会在于使安全成为创新的主动部分，而不是组织必须解决的障碍。正如戈维亚斯指出的那样，“如果你将数据安全转化为竞争优势，这对企业来说就是一场胜利。它将帮助你释放创新。”",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "This episode of Business Lab is produced in partnership with Capital One Software.",
+      "zh": "本集《商业实验室》是与 Capital One Software 合作制作的。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Megan Tatum: From MIT Technology Review, I'm Megan Tatum, and this is Business Lab, the show that helps business leaders make sense of new technologies coming out of the lab and into the marketplace.",
+      "zh": "梅根·塔图姆：来自《麻省理工学院技术评论》，我是梅根·塔图姆，这是《商业实验室》，该节目帮助企业领导者了解走出实验室并进入市场的新技术。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Now, amid a major push into AI, organizations increasingly face a data dilemma. Though AI is only as valuable as the data that powers it, that same reliance threatens to unlock new risks of exposure, bias, or misuse. And forced to make that trade-off between innovation and risk,",
+      "zh": "现在，随着人工智能的大力发展，组织越来越面临数据困境。尽管人工智能的价值取决于为其提供动力的数据，但同样的依赖可能会带来新的暴露、偏见或滥用风险。并被迫在创新和风险之间进行权衡，",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "enterprise adoption of AI could stall. Already, research by Seagate Technology has found that nearly 70% of enterprise data currently goes unused in part due to security concerns. But by utilizing modern data security techniques like data tokenization, some forward-looking companies are realizing they can unlock Al's potential without compromising trust.",
+      "zh": "企业对人工智能的采用可能会停滞不前。 Seagate Technology 的研究已经发现，近 70% 的企业数据目前未使用，部分原因是出于安全考虑。但通过利用数据标记化等现代数据安全技术，一些有远见的公司意识到他们可以在不损害信任的情况下释放人工智能的潜力。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Two words for you: data advantage.",
+      "zh": "两个词给你：数据优势。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "My guest today is Vince Goveas, director of product management at Capital One Software. This podcast is produced in partnership with Capital One Software.",
+      "zh": "今天我的嘉宾是第一资本软件公司的产品管理总监文斯·戈韦斯 (Vince Goveas)。该播客是与第一资本软件公司合作制作的。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Welcome, Vince.",
+      "zh": "欢迎，文斯。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Vince Goveas: Hi, Megan. Thank you for having me. Happy to be here.",
+      "zh": "文斯·戈维亚斯：嗨，梅根。谢谢你有我。很高兴来到这里。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Megan: Lovely to have you. Looking forward to this conversation, Vince. Could you start by telling us a bit more about Capital One's own journey with data management? I understand the company was the first major US bank to transition to the cloud about a decade ago now. I wonder what questions did that raise for you at the time around data management and data security? How did you approach that transition?",
+      "zh": "梅根：很高兴有你。期待这次谈话，文斯。您能否首先向我们介绍一下 Capital One 自己的数据管理之旅？据我了解，该公司是大约十年前第一家向云转型的美国大型银行。我想知道当时这给您带来了哪些有关数据管理和数据安全的问题？您是如何实现这一转变的？",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Vince: Absolutely. And yes, you are right. Capital One was one of the first large enterprises to go all in on the public cloud. And at that time, there were not that many tools that existed in the marketplace to enable us to operate at that scale. It was a very different time back then. During this transition, we went through a massive data transformation journey, and that journey required data security to support that endeavor.",
+      "zh": "文斯：当然。是的，你是对的。第一资本是第一批全力投入公有云的大型企业之一。当时，市场上没有那么多工具可以让我们进行如此大规模的运营。那时是一个非常不同的时代。在此过渡期间，我们经历了大规模的数据转型之旅，而这一旅程需要数据安全来支持这一努力。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "In the midst of it, we had to build our own tokenization solution to operate at that speed and scale that our business required. Now, the challenges were twofold as moving to the cloud raises two fundamental questions. Essentially, how do you federate access across business lines? That was the first problem. And how do you maintain strict data security and compliance at scale without turning your central IT into a bottleneck?",
+      "zh": "在此期间，我们必须构建自己的代币化解决方案，以便以我们业务所需的速度和规模运行。现在，挑战是双重的，因为迁移到云引发了两个基本问题。本质上，如何联合跨业务线的访问？这是第一个问题。如何大规模维护严格的数据安全性和合规性而不将中央 IT 变成瓶颈？",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Over the course of this journey, we've learned so much and that's how it enabled us to build our own in-house tokenization solution and bring it to market, by the way, which we call it Capital One Databolt that we launched in April of 2025. And it's under the Capital One Software umbrella, which is the enterprise B2B software business of Capital One.",
+      "zh": "在这一过程中，我们学到了很多东西，这使得我们能够构建自己的内部代币化解决方案并将其推向市场，顺便说一句，我们称之为 Capital One Databolt，我们于 2025 年 4 月推出。它隶属于 Capital One Software 旗下，这是 Capital One 的企业 B2B 软件业务。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Megan: Fantastic. And I suppose we're in the midst of another transition, if you like now in terms of AI. I wonder what new challenges does AI create when it comes to data management capabilities? What's the tension that exists between that AI utility on the one hand and then also the security side?",
+      "zh": "梅根：太棒了。我想我们正处于另一个转变之中，如果你喜欢现在的人工智能方面的话。我想知道人工智能在数据管理能力方面带来了哪些新挑战？一方面，人工智能实用程序与安全方面之间存在哪些紧张关系？",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Vince: Of course, everybody talks about AI now. AI revolution. It kind of raises the stake for all companies that manage and use data. AI, it will amplify the need for well-managed data. Now to be Al-ready, you'll hear that term Al-ready quite a bit everywhere you go. To do that, you need an ecosystem, a data ecosystem, if I may say, that is well governed. They need to ensure that their data is easy to locate, it's easy to understand, it's easy to use across your company. And this is the foundation that is required to accelerate at the pace and the technology that continues to accelerate. Al requires data to be high quality. It requires to be trustworthy. There needs to be a high bar in terms of being error-free. It needs to be categorized, and it only needs to be kept if you have permission or consent.",
+      "zh": "Vince：当然，现在每个人都在谈论人工智能。人工智能革命。这在某种程度上提高了所有管理和使用数据的公司的利益。人工智能，它将放大对管理良好的数据的需求。现在，要做好准备，无论您走到哪里，您都会经常听到“准备好”这个词。要做到这一点，你需要一个生态系统，一个数据生态系统，如果我可以说，这是一个管理良好的生态系统。他们需要确保他们的数据易于查找、易于理解、易于在整个公司使用。这是不断加速的步伐和技术所需要的基础。 AI 要求数据是高质量的。它需要值得信赖。在无错误方面需要有一个很高的标准。它需要分类，并且只有在您许可或同意的情况下才需要保留。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "That's the bar. The more complex the data, the more important it is for companies to manage it consistently and in a secure environment. You will see a lot of companies are data-driven today, and that's a comprehensive cultural shift. So how do you do that? If you have to be data-driven, you have to unlock the value of the data. And for that, you have to unleash the power of AI, which requires data accessibility and fluency across the organization. And getting this right is at the core of AI acceleration.",
+      "zh": "那就是酒吧。数据越复杂，公司在安全的环境中对其进行一致的管理就越重要。你会看到今天很多公司都是数据驱动的，这是一种全面的文化转变。那么你该怎么做呢？如果你必须由数据驱动，你就必须释放数据的价值。为此，您必须释放人工智能的力量，这需要整个组织的数据可访问性和流畅性。正确实现这一点是人工智能加速的核心。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Megan: Right. There's a lot for an organization to consider that, quite a high bar. To what extent do you think we're seeing AI adoption inhibited or perhaps even stalled as a result of that kind of tension that they're navigating?",
+      "zh": "梅根：对。对于一个组织来说，有很多事情需要考虑，这是一个相当高的标准。您认为我们在多大程度上看到人工智能的采用由于他们正在应对的这种紧张局势而受到抑制甚至停滞？",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Vince: Well, data security becomes a critical prerequisite for any company to adopt AI. That's the bare minimum. Training models require vast amounts of data. If you do not have proper security and governance, there is risk of exposure to that data, either during training or inference.",
+      "zh": "Vince：嗯，数据安全成为任何公司采用人工智能的关键先决条件。这是最低限度。训练模型需要大量数据。如果您没有适当的安全性和治理，则在训练或推理过程中存在暴露该数据的风险。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "If you see in the news, and it happens more often than not, data breaches are on the rise. Because of that, it highlights the need for businesses to invest in a robust data security practice. Companies that are looking to accelerate their AI capabilities, they require data protection methods that can reduce that risk of sensitive data exposure, especially when they're training AI models. Also, companies that view data security as a lever for innovation rather than just using it as a compliance checkbox, they can turn that into a",
+      "zh": "如果您在新闻中看到这种情况经常发生，那么数据泄露正在增加。因此，它强调了企业投资于强大的数据安全实践的必要性。想要加速人工智能能力的公司需要能够降低敏感数据暴露风险的数据保护方法，尤其是在训练人工智能模型时。此外，如果公司将数据安全视为创新的杠杆，而不仅仅是将其用作合规性复选框，他们可以将其转变为",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "strategic asset.",
+      "zh": "战略资产。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "Megan: Right. And you touched on this a little bit, how have you approached the challenge at Capital One specifically then? You mentioned data tokenization. It'd be great to understand a bit more about how does that work? What sort of advantages does tokenization have perhaps over and above other existing data masking tools?",
+      "zh": "梅根：对。您谈到了这一点，您是如何应对第一资本的挑战的？您提到了数据标记化。如果能更多地了解它是如何工作的，那就太好了？与其他现有数据脱敏工具相比，标记化可能具有哪些优势？",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Vince: As one of the first large enterprises to go all in the public cloud, there was a mandate for us to figure out what should be our data security strategy, and at the heart of it was tokenization. Now, when we built our own tokenization and scaled it for our business, we realized",
+      "zh": "Vince：作为第一批全面采用公有云的大型企业之一，我们有责任弄清楚我们的数据安全策略应该是什么，而其核心就是标记化。现在，当我们构建自己的代币化并针对我们的业务进行扩展时，我们意识到",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "that, \"Hey, you know what? Capital One went through this journey. We know for a fact that this is something that every company will either have to go through or discover along their data transformation journey. Why not bring this to market?\" And this is how we adapted and brought our in-house solution to market as Capital One Databolt.",
+      "zh": "“嘿，你知道吗？第一资本经历了这段旅程。我们知道，这是每家公司在数据转型之旅中都必须经历或发现的事情。为什么不将其推向市场呢？”这就是我们如何调整并将我们的内部解决方案作为第一资本数据螺栓推向市场的方式。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "When it comes to masking, it brought its own challenges because masking removes certain properties of that data. You cannot use that data for any, let's say, downstream application like analytics, if you want to share data or if you want to do, let's say cloud migration. However, tokenization allows you to retain that property. So that was the distinct advantage that we had.",
+      "zh": "当谈到屏蔽时，它带来了自己的挑战，因为屏蔽会删除该数据的某些属性。如果您想共享数据或者想要进行云迁移，则不能将该数据用于任何下游应用程序（例如分析）。但是，标记化允许您保留该属性。这就是我们拥有的明显优势。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Megan: And given that then, what types of scenarios have you been able to use tokenization? In particular, has it enabled you to embed AI in areas where it might otherwise have been difficult to do so?",
+      "zh": "Megan：那么，您能够在哪些类型的场景中使用标记化？特别是，它是否使您能够将人工智能嵌入到原本难以做到的领域？",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Vince: Tokenization can be a valuable tool in a company's data protection approach. Here at Capital One, we view tokenization as a powerful method to secure sensitive data. That's the foundational capability. Today, we have billions of records that we have tokenized across the enterprise, and our ability to scale has been a multi-year journey. We built our own solution to operate at the speed and scale that our business requires. We designed it in a manner that was as frictionless as possible, as easy as possible for our teams to be able to integrate, provide protection capabilities, and also integrate with our data ecosystem because that was also pretty complex and vast. That was the barrier for us as we went through this data transformation journey.",
+      "zh": "Vince：标记化可以成为公司数据保护方法中的一个有价值的工具。在第一资本，我们将代币化视为保护敏感数据的强大方法。这就是基础能力。如今，我们在整个企业中拥有数十亿条记录，并且我们的扩展能力是一个多年的历程。我们构建了自己的解决方案，以按照我们的业务所需的速度和规模进行运营。我们以尽可能无摩擦的方式设计它，让我们的团队能够尽可能轻松地集成、提供保护功能，并与我们的数据生态系统集成，因为这也相当复杂和庞大。当我们经历这个数据转型之旅时，这对我们来说是一个障碍。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Megan: Right. It's been a real journey internally for you. And based on those learnings, as you say, you've now developed your own data tokenization tool, Databolt. I'd love to understand a bit more about how does that tool work? What types of data can it be applied to, and what benefits does it provide for users?",
+      "zh": "梅根：对。这对你来说是一次真正的内部旅程。正如您所说，基于这些知识，您现在开发了自己的数据标记化工具 Databolt。我很想更多地了解该工具的工作原理？它可以应用于哪些类型的数据，能为用户带来什么好处？",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "Vince: Capital One Databolt, you can say it's an enterprise security solution designed to operate and operationalize data security at scale and decouple security risk from business value, whether it's patented vaultless tokenization engine. It acts as a secure foundation for a company's data ecosystem. It secures data directly within your native environment, whether your data is at rest, in motion, or in use. And here's the value prop, without disrupting the performance of your applications, for that instance, AI. And by maintaining consistent governance and minimizing your audit scope, Databolt enables the organization to expand that access and ensures that compliance and innovation move forward together.",
+      "zh": "Vince：Capital One Databolt，你可以说它是一种企业安全解决方案，旨在大规模运营和实施数据安全，并将安全风险与业务价值分离，无论它是获得专利的无保险库令牌化引擎。它充当公司数据生态系统的安全基础。它可以直接在您的本机环境中保护数据，无论您的数据是静止的、移动的还是正在使用的。这就是价值支柱，不会影响应用程序的性能，例如人工智能。通过保持一致的治理和最小化审计范围，Databolt 使组织能够扩大访问范围并确保合规性和创新共同发展。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "Megan Tatum: Right. So it really enables organizations to strike that kind of very difficult balance that they've been working through. You touched on governance there, in what ways can data tokenization also help enterprises as they create wider governance frameworks and guardrails around their AI usage?",
+      "zh": "梅根·塔图姆：对。因此，它确实使组织能够实现他们一直在努力实现的那种非常困难的平衡。您谈到了治理，数据代币化可以通过哪些方式帮助企业围绕人工智能的使用创建更广泛的治理框架和护栏？",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "Vince: Well, think about it. With tokenization now, organizations can secure your expansion to data access, that is tremendous. And that accelerates your AI adoption as well. It turns your sensitive data into a business-ready intelligence tool for AI analytics. And of course, we do not want to leave out innovation. Now, Databolt specifically fuels that innovation, for example, training models by maintaining that full referential integrity of your data and document structure without exposing sensitive values.",
+      "zh": "文斯：嗯，考虑一下。现在通过标记化，组织可以保护您对数据访问的扩展，这是巨大的。这也会加速您的人工智能采用。它将您的敏感数据转变为用于人工智能分析的业务就绪智能工具。当然，我们不想忽视创新。现在，Databolt 特别推动了这种创新，例如，通过保持数据和文档结构的完全引用完整性而不暴露敏感值来训练模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "Megan: Right. And given the journey then that you've been on at Capital One, what would be your key advice to others when it comes to preparing their own data and data management for this AI era that we find ourselves in? What are the steps they should be taking?",
+      "zh": "梅根：对。考虑到您在第一资本的经历，当其他人为我们所处的人工智能时代准备自己的数据和数据管理时，您对其他人的主要建议是什么？他们应该采取哪些步骤？",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Vince: Well, this is a great question, Megan. It's essentially threefold, What's the first one? The first one is that you have to recognize that you cannot have a credible AI strategy without a well-managed data foundation. That's the first one. The second one is you have to shift your security mindset. They're typically very reactive. You have to shift that mindset from being reactive to proactive enablement. It's securing your data when your data comes within your environment. That's the second one. The last one is you have to treat data security as a foundational engine for your business rather than just a compliance checkbox.",
+      "zh": "文斯：嗯，这是一个很好的问题，梅根。它本质上有三重，第一个是什么？第一个是你必须认识到，如果没有管理良好的数据基础，你就不可能拥有可靠的人工智能策略。这是第一个。第二个是你必须转变你的安全心态。他们通常非常敏感。您必须将这种心态从被动转变为主动支持。当您的数据进入您的环境时，它会保护您的数据。这是第二个。最后一个是您必须将数据安全视为业务的基础引擎，而不仅仅是合规性复选框。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Megan: Yeah, that's such an important step, isn't it? And finally, looking ahead, how do you see the role of data security evolving? What will distinguish those organizations that are able to unlock the full value of their data from those that perhaps remain constrained by those security concerns?",
+      "zh": "梅根：是的，这是非常重要的一步，不是吗？最后，展望未来，您如何看待数据安全的角色演变？那些能够释放数据全部价值的组织与那些可能仍然受到这些安全问题限制的组织有何区别？",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "Vince: If you turn data security into a competitive advantage, that is a win for enterprises. It will help you unlock innovation. It'll help you do rapid prototyping, experimentation, and it will ultimately require an approach where your data protection travels where your data is, wherever it is processed. And that is the success that companies will find if they follow that methodology.",
+      "zh": "Vince：如果将数据安全转化为竞争优势，那对企业来说就是胜利。它将帮助您释放创新。它将帮助您进行快速原型设计和实验，并且最终需要一种方法，使您的数据保护能够随时随地进行，无论数据在哪里处理。如果公司遵循这种方法论，他们就会取得成功。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "Megan: Yeah, it's a real commercial differentiator going forward. Fantastic. Thank you so much, Vince. That was Vince Goveas, director of product management at Capital One Software, whom I spoke with from Brighton in England.",
+      "zh": "梅根：是的，这是一个真正的商业差异化因素。极好的。非常感谢你，文斯。那个人就是文斯·戈韦斯 (Vince Goveas)，他是第一资本软件公司 (Capital One Software) 的产品管理总监，我在英国布莱顿与他进行了交谈。",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "That's it for this episode of Business Lab. I'm your host, Megan Tatum. I'm a contributing editor and host for Insights, the custom publishing division of MIT Technology Review. We were founded in 1899 at the Massachusetts Institute of Technology, and you can find us in print on the web and at events each year around the world. For more information about us and the show, please check out our website at technologyreview.com.",
+      "zh": "这就是本期商业实验室的内容。我是主持人梅根·塔图姆。我是《MIT 科技评论》定制出版部门 Insights 的特约编辑和主持人。我们于 1899 年在麻省理工学院成立，您可以在网络上以及每年世界各地的活动中找到我们的印刷品。有关我们和展会的更多信息，请访问我们的网站 technologyreview.com。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "This show is available wherever you get your podcasts, and if you enjoyed this episode, we hope you'll take a moment to rate and review us. Business Lab is a production of MIT Technology Review, and this episode was produced by Giro Studios. Thank you so much for listening. Goodbye.",
+      "zh": "无论您在哪里获得播客，都可以观看该节目，如果您喜欢本集，我们希望您能花点时间对我们进行评分和评论。 《商业实验室》是《MIT 科技评论》的制作，本集由 Giro Studios 制作。非常感谢您的聆听。再见。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "This content was produced by Insights, MIT Technology Review's custom content arm, not its editorial staff. It was researched and written by humans, with any AI tools that may have been used limited to production processes under human oversight.",
+      "zh": "此内容由《麻省理工学院技术评论》的定制内容部门 Insights 制作，而不是其编辑人员。它是由人类研究和编写的，任何可能使用的人工智能工具都仅限于人类监督下的生产过程。",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "by MIT Technology Review Insights",
+      "zh": "MIT 科技评论洞察",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "“We were looking at it wrong”: The explosive claim that’s upended the AI world",
+      "zh": "“我们的看法是错误的”：颠覆人工智能世界的爆炸性主张",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "An exclusive interview with Nick Cammarata, the researcher whose 26,000-word viral blog post has AI safety folks celebrating.",
+      "zh": "对研究员尼克·卡马拉塔 (Nick Cammarata) 的独家采访，他的 26,000 字病毒博客文章让人工智能安全人士欢呼雀跃。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "make sense of",
+      "surface": "make sense of",
+      "context_en": "Megan Tatum: From MIT Technology Review, I'm Megan Tatum, and this is Business Lab, the show that helps business leaders make sense of new technologies coming out of the lab and into the marketplace.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "弄懂；理解",
+      "note": "外刊高频地道搭配",
+      "para_index": 10,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "more often than not",
+      "surface": "more often than not",
+      "context_en": "If you see in the news, and it happens more often than not, data breaches are on the rise.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "往往；多半",
+      "note": "外刊高频地道搭配",
+      "para_index": 26,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "as a result of",
+      "surface": "as a result of",
+      "context_en": "To what extent do you think we're seeing AI adoption inhibited or perhaps even stalled as a result of that kind of tension that they're navigating?",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "由于；作为…的结果",
+      "note": "外刊高频地道搭配",
+      "para_index": 24,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "partnership",
+      "surface": "partnership",
+      "context_en": "In partnership withCapital One Software",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "与伴侣相关联的状态。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "withcapital",
+      "surface": "withCapital",
+      "context_en": "In partnership withCapital One Software",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "有资本",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "accelerating",
+      "surface": "accelerating",
+      "context_en": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "使移动得更快；加快…的运动；来增加速度。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "artificial",
+      "surface": "artificial",
+      "context_en": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data.",
+      "phonetic": "/ɑː(ɹ)təˈfɪʃəl/",
+      "pos": "adj.",
+      "meaning_zh": "人造;的技巧。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "intelligence",
+      "surface": "intelligence",
+      "context_en": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data.",
+      "phonetic": "/ɪnˈtɛl.ɪ.d͡ʒəns/",
+      "pos": "n.",
+      "meaning_zh": "思维能力，特别是理解原理、真理、事实或意义、获取知识并将其应用于实践的能力；理解和学习的能力。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "enterprises",
+      "surface": "enterprises",
+      "context_en": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "公司、企业、组织或其他有目的的活动。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "organizations",
+      "surface": "organizations",
+      "context_en": "But as organizations look to expand their use of AI alongside looming post-quantum cryptography mandates, they face a fundamental challenge in how to make more data accessible without increasing the risk of exposing sensitive information.",
+      "phonetic": "/ˌɔːɡənaɪˈzeɪʃənz/",
+      "pos": "noun",
+      "meaning_zh": "有组织的质量。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "post-quantum",
+      "surface": "post-quantum",
+      "context_en": "But as organizations look to expand their use of AI alongside looming post-quantum cryptography mandates, they face a fundamental challenge in how to make more data accessible without increasing the risk of exposing sensitive information.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "后量子",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "businesses",
+      "surface": "businesses",
+      "context_en": "For businesses, the answer may lie in rethinking the role of data security.",
+      "phonetic": "/ˈbɪz.nɪ.sɪz/",
+      "pos": "noun",
+      "meaning_zh": "特定的商业企业或机构。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "But as organizations look to expand their use of AI alongside looming post-quantum cryptography mandates, they face a fundamental challenge in how to make more data accessible without increasing the risk of exposing sensitive information.",
+      "structure": "并列/分句结构 · 共 35 词",
+      "zh": "但随着组织希望扩大人工智能的使用以及迫在眉睫的后量子密码学要求，他们面临着如何在不增加敏感信息泄露风险的情况下访问更多数据的根本挑战。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "Rather than treating it as a compliance benchmark that limits access, organizations can build protection into their data infrastructure, allowing teams to use information more freely while maintaining control over how it is accessed and processed.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while, that) · 共 36 词",
+      "zh": "组织可以在其数据基础设施中构建保护，而不是将其视为限制访问的合规性基准，从而允许团队更自由地使用信息，同时保持对信息访问和处理方式的控制。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "Data tokenization is one approach: Unlike traditional masking, which removes certain properties of data, tokenization can preserve those properties for downstream applications such as analytics and AI.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 27 词",
+      "zh": "数据标记化是一种方法：与删除数据的某些属性的传统屏蔽不同，标记化可以为分析和人工智能等下游应用程序保留这些属性。"
+    },
+    {
+      "id": "s4",
+      "para_index": 5,
+      "en": "Rather than maintaining separate, locked down copies of data for operational workflows versus analytical use cases, Capital One tokenizes sensitive data before it enters the data lake.",
+      "structure": "并列/分句结构 · 共 27 词",
+      "zh": "第一资本不是为操作工作流程和分析用例维护单独的、锁定的数据副本，而是在敏感数据进入数据湖之前对其进行标记。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

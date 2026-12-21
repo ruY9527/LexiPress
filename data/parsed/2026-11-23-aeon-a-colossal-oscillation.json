@@ -1,0 +1,729 @@
+{
+  "id": "2026-11-23-aeon-a-colossal-oscillation",
+  "url_hash": "a7736a7f2d1fcd096e34a6bcdbcafadf770a07a2ed40e7f7128417b4e43bf463",
+  "title": "A colossal oscillation",
+  "editorial_note": "",
+  "source": "Aeon",
+  "source_id": "aeon",
+  "author": "Dagomar Degroot",
+  "published_at": "2026-11-23",
+  "original_url": "https://aeon.co/essays/what-can-we-learn-from-the-past-experience-of-el-nino",
+  "cover_image": "https://images.aeonmedia.co/images/db143ee5-8693-43d5-a478-870c77a733a7/trevor-farrer-bom-.jpg?width=1200&quality=75&format=jpeg",
+  "local_cover": "media/2026-11-23-aeon-a-colossal-oscillation/cover.webp",
+  "local_media": {
+    "https://images.aeonmedia.co/images/db143ee5-8693-43d5-a478-870c77a733a7/trevor-farrer-bom-.jpg?width=1200&quality=75&format=jpeg": "media/2026-11-23-aeon-a-colossal-oscillation/cover.webp",
+    "https://images.aeonmedia.co/user_image_upload/123092bf-8834-4a61-91e6-73cb08ac752a/screenshot-2026-10-21-at-11_50_18.png?width=3840&quality=75&format=auto": "media/2026-11-23-aeon-a-colossal-oscillation/img_a4d47893.webp",
+    "https://images.aeonmedia.co/user_image_upload/d5479f8e-0161-417d-8628-d438b858cee4/fig-2-graphic-global-impacts-from-el-nino-rectangle-credit_iri-columbia-university.png?width=3840&quality=75&format=auto": "media/2026-11-23-aeon-a-colossal-oscillation/img_c29210c9.webp",
+    "https://images.aeonmedia.co/user_image_upload/902994b3-b567-47e3-adc5-586b2247ca32/inset-fig-3-bellary_zilla_great_famine_of_1876_78.jpg?width=3840&quality=75&format=auto": "media/2026-11-23-aeon-a-colossal-oscillation/img_a9bd7ada.webp",
+    "https://images.aeonmedia.co/user_image_upload/18d798f6-08e5-489b-be24-6ebf5aa0e57f/fig-4-noaas-cfsv2.jpg?width=3840&quality=75&format=auto": "media/2026-11-23-aeon-a-colossal-oscillation/img_22d92fb5.webp"
+  },
+  "tags": [
+    "General",
+    "Essay"
+  ],
+  "primary_category": "general",
+  "content_type": "essay",
+  "difficulty": "B1",
+  "word_count": 4297,
+  "read_time_min": 22,
+  "score": 8.47,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-21T01:23:15+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Listen to this essay",
+    "takeaways": [
+      "Listen to this essay",
+      "You’ll notice a lot of conditional language about possible changes and potential correlations. Deep history is like tha…",
+      "It’s a warning from the past that today’s governments would be wise to heed, as El Niño reshapes environments from one…"
+    ],
+    "background": "来自 Aeon，发布于 2026-11-23。",
+    "structure": "全文 81 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Listen to this essay",
+      "zh": "听听这篇文章",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "As I write these words, surface water temperatures across a great swath of the central and eastern Pacific Ocean have been rising for months. El Niño is the name for the recurring and sustained warming of this part of the Pacific. And temperatures are soaring to such highs, relative to their long-term averages, that the El Niño of 2026 may be the strongest in 1,000 years.",
+      "zh": "当我写下这些文字时，太平洋中部和东部大片地区的地表水温已经连续几个月上升。厄尔尼诺现象是太平洋这部分地区反复出现且持续变暖的现象的名称。相对于长期平均气温，气温飙升至如此高的水平，以至于 2026 年的厄尔尼诺现象可能是 1000 年来最强烈的一次。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "It’s still uncertain how the warming ocean will reshape global weather in the months to come, let alone how ecosystems – and human populations – will respond. The future is always murky. Still, when it comes to El Niño, the past could teach us what to expect. And not just the recent past, but also the deep past recently recovered by scientists, historians and archaeologists.",
+      "zh": "目前还不确定海洋变暖将如何在未来几个月重塑全球天气，更不用说生态系统和人类将如何应对。未来总是模糊的。尽管如此，当谈到厄尔尼诺现象时，过去的经验可以告诉我们应该期待什么。不仅仅是最近的过去，还有最近被科学家、历史学家和考古学家发现的遥远的过去。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![Map showing May 2025 sea temperature anomalies relative to the 1985-1993 average in °F, in shades of blue and orange.](https://images.aeonmedia.co/user_image_upload/123092bf-8834-4a61-91e6-73cb08ac752a/screenshot-2026-10-21-at-11_50_18.png?width=3840&quality=75&format=auto)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Global sea-surface temperature anomalies in November 2015, at the peak of the 2014-16 El Niño event, one of the strongest recorded by meteorological instruments. Courtesy NOAA",
+      "zh": "2015 年 11 月全球海面温度异常，正值 2014-16 年厄尔尼诺事件的高峰期，这是气象仪器记录到的最强烈的事件之一。由美国国家海洋和大气管理局提供",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "I’m an environmental historian. I work with climatologists to understand how climates have changed in the past. I study how communities understood and adapted to the climate’s changes. And my research suggests that history can help us understand even the most extreme events in today’s rapidly warming climate.",
+      "zh": "我是一名环境历史学家。我与气候学家合作，了解过去气候的变化。我研究社区如何理解和适应气候变化。我的研究表明，历史可以帮助我们理解当今气候迅速变暖的情况下最极端的事件。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "The past can help us see why El Niño is so hard to forecast, for example, or even define. It can show us that, while El Niño has contributed to the deaths of millions of people in the past, it has also enabled others to amass wealth and power.",
+      "zh": "例如，过去可以帮助我们了解为什么厄尔尼诺现象如此难以预测，甚至难以定义。它可以向我们表明，虽然厄尔尼诺现象在过去造成了数百万人的死亡，但它也使其他人能够积累财富和权力。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "El Niño indisputably scrambles worldwide weather patterns, but history teaches us that it’s as much a human creation as a natural reality. And this context may help us weather not only the effects of the 2026-27 El Niño in the months to come, but also El Niño’s future on a warming planet.",
+      "zh": "厄尔尼诺现象无疑扰乱了全球天气模式，但历史告诉我们，它既是自然现实，也是人类的创造。这种背景不仅可以帮助我们应对 2026-27 年厄尔尼诺现象在未来几个月的影响，还可以帮助我们应对厄尔尼诺现象对地球变暖的未来。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "A vast current of cold water snakes up the western coast of South America. In December each year, that current breaks down for about a month. An influx of warm water delivers tropical fish and – because warm water evaporates more readily than cold water – abundant rainfall.",
+      "zh": "一股巨大的冷水流沿着南美洲西海岸蜿蜒而上。每年12月，电流会中断大约一个月。温水的涌入带来了热带鱼，并且由于温水比冷水更容易蒸发，因此带来了丰富的降雨。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "It’s impossible to know when people first noticed this annual reversal of water temperatures and precipitation. We do know that, sometime after the 16th-century Spanish conquest of the Inka Empire, fishermen named it El Niño, meaning literally ‘the boy’ or, when capitalised, ‘The Christ Child’. At least the reason for the name seems clear: the reversal of current happens around Christmas.",
+      "zh": "我们无法知道人们何时第一次注意到水温和降水的年度逆转。我们确实知道，在 16 世纪西班牙征服印加帝国之后的某个时间，渔民将其命名为厄尔尼诺，字面意思是“男孩”，或者大写时的“圣婴”。至少这个名字的原因似乎很清楚：电流逆转发生在圣诞节前后。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "The colonised heartland of the Inka Empire, now known as Peru, won its independence in the 19th century. Towards the end of that century, Peru’s government joined many of its counterparts by establishing a society of geographers to describe the country’s environment and to catalogue its resources. In 1892, the society’s vice president, Camilo Carrillo, introduced the annual switch in water temperatures – and the term El Niño – to the scientific community.",
+      "zh": "印加帝国的殖民地中心地带（现称为秘鲁）于 19 世纪赢得了独立。到本世纪末，秘鲁政府与许多同行一起建立了一个地理学家学会来描述该国的环境并对其资源进行编目。 1892 年，该协会副主席卡米洛·卡里略 (Camilo Carrillo) 向科学界介绍了水温的年度变化以及厄尔尼诺一词。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "When it entered scientific nomenclature, El Niño was therefore a cycle that was small in time (involving just one month every year), space (affecting only the Peruvian coast), and perceived importance (interesting only to a handful of local scientists).",
+      "zh": "因此，当厄尔尼诺现象进入科学术语时，它是一种在时间（每年仅涉及一个月）、空间（仅影响秘鲁海岸）和感知重要性（仅少数当地科学家感兴趣）方面都很短的周期。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "El Niño is actually the oceanic expression of a colossal seesaw of atmospheric pressure over the Pacific",
+      "zh": "厄尔尼诺现象实际上是太平洋上空巨大气压跷跷板的海洋表现",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Only gradually did researchers detect a much bigger oscillation in Pacific Ocean temperatures, one that happened every two to seven years. This oscillation was eventually branded as El Niño. By the end of the 20th century, the effort to forecast its onset and worldwide impacts became a quintessential example of big, state-supported science.",
+      "zh": "直到后来，研究人员才逐渐发现太平洋温度出现了更大的波动，每两到七年就会发生一次。这种振荡最终被称为厄尔尼诺现象。到 20 世纪末，预测其发生和全球影响的努力成为国家支持的大型科学的典型例子。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "The modern version of El Niño seems easy to define. It’s a dramatic warming of the central and eastern Pacific Ocean – a warming that’s confined to the tropics, lasts for many months, and tends to peak around the end of the year. It transfers a stupendous quantity of heat and moisture into the atmosphere, which the tropical jet stream redistributes, reshuffling weather patterns from one region to another.",
+      "zh": "现代版的厄尔尼诺现象似乎很容易定义。这是中太平洋和东太平洋的急剧变暖——这种变暖仅限于热带地区，持续数月，并往往在年底左右达到顶峰。它将大量的热量和湿气转移到大气中，热带急流重新分配这些热量和湿气，从而改变了一个地区到另一个地区的天气模式。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "But what causes these recurring warmings of Pacific Ocean water? And how, exactly, do they affect regional weather patterns?",
+      "zh": "但是什么原因导致太平洋海水反复变暖呢？它们究竟如何影响区域天气模式？",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Only recently have scientists been able to answer those questions. It turns out that El Niño is actually the oceanic expression of a colossal seesaw of atmospheric pressure over the Pacific Ocean, known as the Southern Oscillation. When air is tightly packed together over the eastern Pacific – when atmospheric pressure there is high, in other words – and when it’s low over the western Pacific, the pressure difference reinforces persistent winds that blow west along the equator.",
+      "zh": "直到最近，科学家们才能够回答这些问题。事实证明，厄尔尼诺现象实际上是太平洋上空巨大的大气压力跷跷板的海洋表现，即所谓的南方涛动。当东太平洋上空的空气紧密地聚集在一起时（换句话说，当那里的大气压力较高时），而当西太平洋上空的大气压力较低时，压力差会增强沿着赤道向西吹的持续风。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "These trade winds, as they’re called, can push so much warm surface water into the tropics of the western Pacific that they allow deeper, colder water to reach the top of the eastern Pacific. This is called La Niña. But when the difference in Pacific Ocean pressure dips, the trade winds falter, and the warm water of the western Pacific surges east. This we call El Niño.",
+      "zh": "这些所谓的信风可以将大量温暖的地表水推入西太平洋的热带地区，从而使更深、更冷的水到达东太平洋的顶部。这就是所谓的拉尼娜现象。但当太平洋气压差减小时，信风就会减弱，西太平洋的暖水就会向东涌动。我们称之为厄尔尼诺现象。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Scientists have learned that the Southern Oscillation involves reinforcing relationships, known as feedbacks, between the air and sea. Usually, hot water in the western Pacific evaporates in towering storms, releasing heat. The air flows east, cools down, grows denser, falls, then surges back to the west, warming up.",
+      "zh": "科学家们了解到，南方涛动涉及加强空气和海洋之间的关系，即反馈。通常，西太平洋的热水会在高耸的风暴中蒸发，释放热量。空气向东流动，冷却，变得更稠密，下降，然后涌回西方，变暖。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "This pattern, known as the Walker Circulation, strengthens the pressure differences of the Southern Oscillation and fuels the trade winds. But during an El Niño, warm water, evaporation and rains shift to the eastern Pacific, weakening transpacific differences in pressure and, in turn, the trade winds. This pattern helps explain the most important weather associated with El Niño: torrential rains across parts of the Western Hemisphere, and drought in Australasia.",
+      "zh": "这种模式被称为沃克环流，增强了南方涛动的压力差并助长了信风。但在厄尔尼诺现象期间，温暖的海水、蒸发和降雨会转移到东太平洋，削弱跨太平洋的气压差异，进而削弱信风。这种模式有助于解释与厄尔尼诺现象相关的最重要的天气：西半球部分地区的暴雨和澳大利亚的干旱。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Today, El Niño seems less like an event, and more like one end of a seesaw that perpetually teeters across the Pacific. But why does the seesaw behave as it does? There is still no scientific consensus, but the historical traces of both human societies and the natural world provide us with clues.",
+      "zh": "如今，厄尔尼诺现象似乎不再是一次事件，而更像是永远在太平洋上摇摇欲坠的跷跷板的一端。但为什么跷跷板会有这样的表现呢？科学界尚未达成共识，但人类社会和自然世界的历史痕迹为我们提供了线索。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The most important questions about El Niño concern its impacts on global weather patterns – or in other words, the teleconnections that form between the warming of the equatorial Pacific and droughts, floods, storms or heatwaves around the world.",
+      "zh": "关于厄尔尼诺现象最重要的问题涉及其对全球天气模式的影响，或者换句话说，是赤道太平洋变暖与世界各地的干旱、洪水、风暴或热浪之间形成的遥相关。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "These teleconnections are usually presented as predictable and consistent from one El Niño to the next. They’re visualised in maps that supposedly depict how regional temperatures or precipitation change as El Niño intensifies in the Pacific Ocean",
+      "zh": "这些遥相关通常表现为可预测的，并且从一次厄尔尼诺现象到下一次厄尔尼诺现象都是一致的。它们在地图中可视化，据称描绘了随着太平洋厄尔尼诺现象加剧，区域温度或降水量如何变化",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "![Map illustrating global rainfall patterns affected by El Niño; regions marked as wet or dry during specific months.](https://images.aeonmedia.co/user_image_upload/d5479f8e-0161-417d-8628-d438b858cee4/fig-2-graphic-global-impacts-from-el-nino-rectangle-credit_iri-columbia-university.png?width=3840&quality=75&format=auto)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Typical rainfall patterns during El Niño events. Courtesy NOAA",
+      "zh": "厄尔尼诺事件期间的典型降雨模式。由美国国家海洋和大气管理局提供",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "But no two El Niño events have exactly the same teleconnections. One reason is that the extent, intensity and duration of unusually warm water in the tropical Pacific differs from one El Niño to the next. Another is that El Niño is only one of many influences on regional weather, and its effects generally weaken with distance from the tropical Pacific.",
+      "zh": "但没有两次厄尔尼诺事件具有完全相同的遥相关性。原因之一是热带太平洋异常温暖海水的范围、强度和持续时间在每次厄尔尼诺现象中都不同。另一个原因是，厄尔尼诺现象只是对区域天气的众多影响之一，其影响通常随着远离热带太平洋而减弱。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Because El Niño’s impacts on regional weather are never identical, it’s impossible to predict exactly how a future El Niño will impact most of the world’s people and ecosystems. But it’s even harder to piece together the history of El Niño before the beginning of the 20th century, when ships began to regularly measure sea-surface temperatures. And it’s harder still before the middle of the 19th century, when scientists began to systematically gather data from rain gauges where El Niño reliably generates heavy precipitation.",
+      "zh": "由于厄尔尼诺现象对区域天气的影响从来都不相同，因此无法准确预测未来的厄尔尼诺现象将如何影响世界上大多数人类和生态系统。但在 20 世纪初船舶开始定期测量海面温度之前，要拼凑出厄尔尼诺现象的历史就更困难了。在 19 世纪中叶之前，这变得更加困难，当时科学家开始系统地从雨量计收集数据，厄尔尼诺现象在这些雨量计中可靠地产生了强降水。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Decades of research now reveals broad patterns in El Niño history that could give a rough sense of what’s in store",
+      "zh": "数十年的研究揭示了厄尔尼诺历史的广泛模式，可以让人们大致了解即将发生的事情",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "It’s a challenge, but not impossible. Climatologists – and a handful of historians and geographers – estimate the timing, strength and impacts of El Niño before the mid-19th century by consulting what they call the ‘archives of society’ and the ‘archives of nature’.",
+      "zh": "这是一个挑战，但并非不可能。气候学家以及少数历史学家和地理学家通过查阅他们所谓的“社会档案”和“自然档案”来估计 19 世纪中叶之前厄尔尼诺现象的发生时间、强度和影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "The archives of society were created by the people of the past. They include surviving texts that describe weather directly, such as the logbooks that sailors wrote aboard ships. They also include diverse sources of evidence – not only documents but also artefacts, ruins, even oral traditions – that record human activities so dependent on the weather that they can serve as proxies for it.",
+      "zh": "社会档案是过去的人们创造的。其中包括直接描述天气的现存文本，例如水手在船上写的日志。它们还包括多种证据来源——不仅有文件，还包括文物、遗址，甚至口头传统——这些证据记录了人类活动对天气的依赖程度，可以作为天气的代理。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Unlike the archives of society, the archives of nature were created by Earth itself (even if they are, of course, interpreted by people). These archives are parts of the natural world that responded either to changes in the water temperature of the Pacific Ocean, or to the regional extremes in temperature and precipitation that can be associated with those changes. The responses leave a mark in natural archives, changing the composition of growth rings in trees or corals, for example. Each mark serves as a proxy for El Niño conditions in the distant past.",
+      "zh": "与社会档案不同，自然档案是由地球本身创建的（当然，即使它们是由人类解释的）。这些档案是自然世界的一部分，它们要么对太平洋水温的变化做出反应，要么对与这些变化相关的区域极端温度和降水做出反应。这些反应在自然档案中留下了印记，例如改变了树木或珊瑚年轮的组成。每个标记都代表了遥远过去的厄尔尼诺现象。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Neither societal nor natural archives can provide direct measurements of sea-surface temperatures or weather, so histories of El Niño are inevitably full of uncertainty. Trees, for example, can only grow (or stop growing) so much. It’s one reason why their rings can’t precisely measure the strength of past El Niño events (and one reason why we can’t easily pin down whether this year’s El Niño really is the strongest in a millennium).",
+      "zh": "社会档案和自然档案都无法提供海面温度或天气的直接测量结果，因此厄尔尼诺的历史不可避免地充满了不确定性。例如，树木只能生长（或停止生长）这么多。这就是为什么它们的光环无法精确测量过去厄尔尼诺事件强度的原因之一（也是我们无法轻易确定今年的厄尔尼诺现象是否真的是千年来最强的原因之一）。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Still, decades of research can now reveal three broad patterns in El Niño history that could give us a rough sense of what’s in store – not only in the coming year, but in our future on a warming world.",
+      "zh": "尽管如此，数十年的研究现在可以揭示厄尔尼诺历史上的三种主要模式，这可以让我们粗略地了解即将发生的事情——不仅是在来年，而且是在我们未来的变暖世界中。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Above all, El Niño shaped humanity’s past by suddenly changing where water was available, how much there was, and how people could use it.",
+      "zh": "最重要的是，厄尔尼诺现象突然改变了可用水的地点、水量以及人们使用水的方式，从而塑造了人类的过去。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "The foundations of human life – food, shelter and movement – depend to varying degrees on water. Human populations can use water in many different ways, so they have learned to thrive in very different environments. But it seems to have been much harder for them to adapt to the sudden disruptions in water that a strong El Niño – or that a trend towards stronger El Niño conditions overall – could bring about.",
+      "zh": "人类生命的基础——食物、住所和行动——在不同程度上依赖于水。人类可以通过多种不同的方式利用水，因此他们学会了在非常不同的环境中生存。但对它们来说，适应强烈的厄尔尼诺现象——或者总体上更强的厄尔尼诺现象的趋势——可能带来的水资源突然中断似乎要困难得多。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "This is the first pattern in El Niño’s human history.",
+      "zh": "这是人类历史上厄尔尼诺现象的首次出现。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "We can already see its outlines a little more than 4,000 years ago, when the first states and empires established themselves. At that time, El Niño conditions seem to have grown more frequent, intense and long-lasting. The reason may have been a multimillennial cycle in the wobble of Earth’s rotation that altered the amount of sunlight associated with different seasons, weakening the trade winds.",
+      "zh": "早在 4000 多年前，当第一个国家和帝国建立时，我们就已经可以看到它的轮廓。那时，厄尔尼诺现象似乎变得更加频繁、强烈和持久。原因可能是地球自转的数千年周期改变了与不同季节相关的阳光量，削弱了信风。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "It all sounds convincing until – inevitably – new evidence emerges",
+      "zh": "这一切听起来都令人信服，直到不可避免地出现新的证据",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "Natural and societal archives suggest that some communities withered as El Niño intensified. In Peru, for example, populations appear to have deserted temple mounds, giant platforms that supported elaborate buildings and plazas. It’s easy to imagine that torrential floods sparked by strong El Niño conditions made it impossible to maintain these structures. But archaeological evidence hints at other changes that might have been partly responsible for population movements, including new trade networks and newly cultivated plants. How much can the coincidence of two trends really tell us about causation?",
+      "zh": "自然和社会档案表明，随着厄尔尼诺现象的加剧，一些社区逐渐萎缩。例如，在秘鲁，人们似乎已经废弃了寺庙土丘、支撑着精致建筑和广场的巨大平台。很容易想象，强烈的厄尔尼诺现象引发的洪水使得这些建筑无法维持。但考古证据暗示其他变化可能是人口流动的部分原因，包括新的贸易网络​​和新种植的植物。两种趋势的巧合能真正告诉我们多少因果关系？",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Maybe quite a lot, if similar coincidences pop up elsewhere. And it seems they do. A little under 3,000 years ago, for example, settlers established a community at Teouma, on the island of Efate in today’s Vanuatu. Chemical traces of human waste and leaves in nearby swamp sediments show that the settlers cultivated taro, a root vegetable, during a period of increasing rainfall. By around 2,600 years ago, however, a trend towards stronger or more frequent El Niño conditions seems to have made local rainfall more erratic. The trend appears to correlate with a decline in settlement and cultivation on Efate.",
+      "zh": "如果其他地方也出现类似的巧合，也许会很多。看来他们确实如此。例如，不到 3000 年前，定居者在今天瓦努阿图埃法特岛上的特奥马建立了一个社区。附近沼泽沉积物中的人类排泄物和树叶的化学痕迹表明，定居者在降雨量增加的时期种植了芋头（一种根类蔬菜）。然而，到了大约 2,600 年前，厄尔尼诺现象变得更强或更频繁的趋势似乎使当地降雨更加不稳定。这一趋势似乎与埃法特岛定居和耕种的减少有关。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "You’ll notice a lot of conditional language about possible changes and potential correlations. Deep history is like that. Natural and societal archives can let us identify probable trends, figure out roughly when they happened, and craft convincing theories for how one trend caused another. It all sounds convincing until – inevitably – new evidence emerges that compels us to re-date a trend, or propose another cause for it.",
+      "zh": "您会注意到很多关于可能的变化和潜在关联的条件语言。深厚的历史就是这样。自然和社会档案可以让我们识别可能的趋势，大致弄清楚它们发生的时间，并就一种趋势如何导致另一种趋势提出令人信服的理论。这一切听起来都令人信服，直到不可避免地出现新的证据，迫使我们重新确定趋势的日期，或提出另一个趋势的原因。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "In general, evidence from the archives of nature and society is more abundant and precise the closer it dates to our present. Evidence from the previous millennium lets us identify not just trends in human and El Niño history, but discrete events.",
+      "zh": "一般来说，来自自然和社会档案的证据越接近我们现在的时代，就越丰富和准确。上一千年的证据不仅让我们确定了人类和厄尔尼诺历史的趋势，还让我们确定了离散事件。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "Catastrophic famines partly linked to strong El Niño conditions appear to have killed millions",
+      "zh": "部分与强烈厄尔尼诺现象有关的灾难性饥荒似乎已造成数百万人死亡",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "By the 16th century, for example, cave formations, tree rings and reports written by government officials let us reconstruct the likely impacts of individual El Niño years on the Indian summer monsoon. They reveal a series of devastating droughts across India in the late 16th century, the middle and end of the 17th century, and the late 18th century.",
+      "zh": "例如，到了 16 世纪，洞穴的形成、树木年轮和政府官员撰写的报告让我们能够重建个别厄尔尼诺年份对印度夏季季风的可能影响。它们揭示了 16 世纪末、17 世纪中末和 18 世纪末印度发生的一系列毁灭性干旱。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "It may be that a series of explosive volcanic eruptions were partly responsible for these droughts. The cooling effect of the sulphur they launched into the upper atmosphere altered temperature differences between latitudes, and between land and water. These differences in temperature help create the winds that bring monsoon rains; when they changed, the rains did too.",
+      "zh": "一系列火山喷发可能是造成这些干旱的部分原因。他们发射到高层大气中的硫的冷却效应改变了纬度之间以及陆地和水域之间的温差。这些温差有助于产生带来季风降雨的风。当它们改变时，雨水也改变了。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "But the droughts also coincided with El Niño conditions. In fact, there may be a connection, because the new wind patterns created by powerful eruptions seem to warm the eastern Pacific, relative to the west. Regardless, El Niño can also weaken the Indian monsoon by shifting warm water and rising air eastward across the tropical Pacific.",
+      "zh": "但干旱也与厄尔尼诺现象同时发生。事实上，可能存在某种联系，因为强烈的火山喷发产生的新风模式似乎使东太平洋相对于西太平洋变暖。无论如何，厄尔尼诺现象也会通过将温暖的海水和上升的空气向东转移穿过热带太平洋来削弱印度季风。",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "When the monsoon rains failed, harvests could too. Of course, rural populations and states had many ways of protecting themselves. Wells and granaries stored water and seeds, for instance, while trade networks could allow for emergency food imports. Still, these systems broke down when droughts lasted too long – and especially when states waged war.",
+      "zh": "当季风降雨停止时，收成也可能歉收。当然，农村人口和国家有很多保护自己的方法。例如，水井和粮仓可以储存水和种子，而贸易网络可以允许紧急粮食进口。尽管如此，当干旱持续太久时，特别是当国家发动战争时，这些系统就会崩溃。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "In some El Niño events and in some parts of India, droughts provoked widespread famine only when armies demanded food from the already depleted countryside. In other Indian regions, the death toll soared when widespread malnutrition joined migration from drought-stricken regions to encourage the spread of epidemic disease. All told, catastrophic famines partly linked to strong El Niño conditions appear to have killed millions across 16th-, 17th- and 18th-century India.",
+      "zh": "在一些厄尔尼诺事件和印度的一些地区，只有当军队向已经枯竭的乡村索要食物时，干旱才会引发大范围的饥荒。在印度其他地区，由于普遍的营养不良以及来自干旱地区的移民加剧了流行病的传播，死亡人数激增。总而言之，部分与强烈厄尔尼诺现象有关的灾难性饥荒似乎已导致 16、17 和 18 世纪印度数百万人死亡。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "Everywhere El Niño sparked extreme weather, communities suffered. Yet some prospered at their expense, and this is the second pattern we can discern in El Niño’s history.",
+      "zh": "厄尔尼诺现象在各地引发极端天气，社区都遭受苦难。然而，有些人却以牺牲自己的利益为代价而繁荣，这是我们在厄尔尼诺历史上可以看出的第二种模式。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "The collapse of China’s Ming dynasty in the 17th century seems to provide a striking example. Growth rings in trees and corals indicate that El Niño conditions repeatedly contributed to a weakening of the East Asian monsoon in the late 16th and early 17th centuries. At first, droughts afflicted both northeastern China – home of the loosely connected Jurchen peoples – and northern China, the Ming heartland.",
+      "zh": "17世纪中国明朝的灭亡似乎提供了一个引人注目的例子。树木和珊瑚的年轮表明，厄尔尼诺现象多次导致 16 世纪末和 17 世纪初东亚季风减弱。起初，干旱同时影响了中国东北地区——联系松散的女真民族的故乡——以及中国北方——明朝的腹地。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "In the diverse environments of northeastern China, the Jurchen hunted, fished and farmed, a varied subsistence strategy that gave them some protection from drought. They also raided across the Great Wall into Ming territory, where they seized stockpiled grain. Eventually, droughts intensified in northern China, where soaring food prices and famine helped to destabilise the Ming regime. But drought seems to have yielded to above-average rainfall in Jurchen territories. Food provided by plentiful rain may have aided efforts to consolidate Jurchen communities into a united ‘Manchu’ state that was strong enough to exploit the Ming dynasty’s weakness, conquer China, and establish a new Qing dynasty.",
+      "zh": "在中国东北多样化的环境中，女真人以狩猎、捕鱼和耕作为生，这种多样化的生存策略使他们在一定程度上免受干旱的影响。他们还越过长城袭击明朝领土，夺取了储存的粮食。最终，中国北方的干旱加剧，粮价飞涨和饥荒导致明朝政权不稳定。但女真地区的干旱似乎导致降雨量高于平均水平。充足的雨水提供的食物可能有助于将女真社区巩固为一个统一的“满族”国家，这个国家强大到足以利用明朝的弱点，征服中国并建立一个新的清朝。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "Indeed, conquest and colonialism created a means by which the impacts of El Niño could be amplified for some communities, but alleviated or even exploited for others. This redistribution of vulnerability was never clearer or more catastrophic than in the late 19th century, when exceptionally strong El Niño conditions coincided with a global age of imperialism.",
+      "zh": "事实上，征服和殖民主义创造了一种手段，可以放大厄尔尼诺现象对某些社区的影响，但对另一些社区则减轻甚至被利用。这种脆弱性的重新分配在 19 世纪末最为明显，也更具灾难性，当时异常强烈的厄尔尼诺现象与全球帝国主义时代同时发生。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "The exact connection between colonialism and crisis differed from place to place",
+      "zh": "殖民主义与危机之间的确切联系因地而异",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "In 1876, drought spread across India, then intensified with a strong El Niño in 1877-78. It was the heyday of the British Raj. Colonial officials had upended lives and livelihoods in many Indian farming communities by forcing them to plant cash crops such as tea or cotton. Now, there wasn’t enough food to go round. What grain could be harvested was either redirected from the poorest communities to areas where people could pay more, or exported out of India by colonial administrators who scorned market interventions.",
+      "zh": "1876 年，干旱席卷整个印度，随后因 1877-78 年强烈的厄尔尼诺现象而加剧。那是英国统治的鼎盛时期。殖民官员强迫许多印度农业社区种植茶叶或棉花等经济作物，从而改变了他们的生活和生计。现在，没有足够的食物可以流通。可以收获的粮食要么从最贫困的社区转移到人们可以支付更多费用的地区，要么由蔑视市场干预的殖民统治者从印度出口。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "Tens of millions died in the ensuing famines.",
+      "zh": "数以千万计的人死于随后发生的饥荒。",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "![Engraving depicting famine in India showing a man with a stick, a sitting child and a dying cow on barren land.](https://images.aeonmedia.co/user_image_upload/902994b3-b567-47e3-adc5-586b2247ca32/inset-fig-3-bellary_zilla_great_famine_of_1876_78.jpg?width=3840&quality=75&format=auto)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "‘The Last of the Herd’ by Horace Harral from the October 1877 edition of The Graphic. Courtesy Wikimedia",
+      "zh": "霍勒斯·哈拉尔 (Horace Harral) 的《The Last of the Herd》出自 1877 年 10 月版《The Graphic》。由维基媒体提供",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "Similar tragedies played out wherever El Niño sparked drought in the late 19th century, though the exact connection between colonialism and crisis differed from place to place. In Eritrea and Ethiopia, for instance, Italian invaders arrived with cattle infected by rinderpest, a deadly disease that spread to local cattle before the arrival of another strong El Niño in 1890-91. Widespread mortality among cattle intensified food shortages, as did the arrival of immense locust swarms.",
+      "zh": "19世纪末，厄尔尼诺现象引发干旱的地方都上演了类似的悲剧，尽管殖民主义与危机之间的确切联系因地而异。例如，在厄立特里亚和埃塞俄比亚，意大利入侵者带着感染牛瘟的牛抵达，这种致命疾病在 1890-91 年另一次强厄尔尼诺现象到来之前就传播到了当地的牛身上。牛群的普遍死亡和大量蝗虫的到来加剧了粮食短缺。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "Perhaps a third of Ethiopia’s population perished.",
+      "zh": "也许埃塞俄比亚三分之一的人口死亡。",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "The United States, however, often benefitted from El Niño conditions. As worldwide droughts drove up grain prices in 1877-78, US farmers exported enormous quantities of wheat to Europe. The resulting inflow of gold-backed credit strengthened US finances, and helped the government manage its Civil War debts. A century later, during another strong El Niño in 1972, the collapse of the Peruvian anchovy fishery, owing both to warming water and years of overfishing, deprived poultry producers of fishmeal. But that allowed US farmers to profit by planting soy, a substitute. In the even stronger 1982-83 event, torrential rains devastated California and other southern states, but overall, the US economy received a powerful stimulus from mild winter weather.",
+      "zh": "然而，美国经常受益于厄尔尼诺现象。 1877-78 年，全球干旱推高了谷物价格，美国农民向欧洲出口了大量小麦。由此产生的黄金支持信贷的流入增强了美国的财政状况，并帮助政府管理其内战债务。一个世纪后，在 1972 年另一场强烈的厄尔尼诺现象期间，由于海水变暖和多年的过度捕捞，秘鲁鳀鱼渔业崩溃，家禽生产商失去了鱼粉。但这使得美国农民可以通过种植大豆这种替代品来获利。 1982-83年的事件更为严重，暴雨摧毁了加利福尼亚州和其他南部各州，但总体而言，美国经济从温和的冬季天气中得到了强大的刺激。",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "It was around this time – the late 20th century – that scientists and journalists created the modern concept of El Niño as a global event that recurred every few years to cause predictable disasters. This is the third pattern in our history. El Niño is not just an environmental reality; it’s also a cultural reality: a manufactured threat that is a unique product of our time.",
+      "zh": "大约在这个时候——20世纪末——科学家和记者创造了厄尔尼诺现象的现代概念，将其视为每隔几年就会发生一次并造成可预测灾难的全球性事件。这是我们历史上的第三种模式。厄尔尼诺现象不仅是一个环境现实，也是一个现实现象。这也是一种文化现实：一种人为的威胁，是我们这个时代的独特产物。",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "In some respects, that threat was a creation of the 1957-58 International Geophysical Year (IGY). During the IGY, a global campaign to observe Earth and near-Earth space served as an arena for scientific and technological competition between the US and Soviet governments. The IGY fortuitously coincided with an El Niño, and unprecedented observations helped scientists begin to understand the true dimensions of Pacific Ocean warming.",
+      "zh": "在某些方面，这种威胁是 1957-58 国际地球物理年 (IGY) 造成的。 IGY期间，全球观测地球和近地空间的活动成为美国和苏联政府之间科技竞争的舞台。 IGY 偶然与厄尔尼诺现象同时发生，前所未有的观测帮助科学家开始了解太平洋变暖的真正规模。",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "It turned out that different El Niño events strengthened in different ways",
+      "zh": "事实证明，不同的厄尔尼诺事件以不同的方式加强",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "Cold War politics continued to shape El Niño science. The 1959 Cuban Revolution joined the growing importance – for poultry farmers – of the Peruvian anchovy fishery to spur US support for collaborations between US and Latin American scientists. These collaborations, many of which focused on the study of El Niño, were supposed to demonstrate the value of partnership with US institutions.",
+      "zh": "冷战政治继续影响厄尔尼诺科学。 1959 年古巴革命与秘鲁鳀鱼渔业对家禽养殖户日益重要的影响相结合，刺激了美国对美国与拉丁美洲科学家之间合作的支持。这些合作，其中许多集中于厄尔尼诺现象的研究，本应展示与美国机构合作的价值。",
+      "para_uid": ""
+    },
+    {
+      "index": 64,
+      "en": "When navies deployed nuclear submarines to reinforce newly developed nuclear arsenals, they began to fund oceanographic research partly to better understand the underwater battlespace. Until then, oceanographers had been able to visit marine environments only occasionally, in ships. Beginning in the 1950s, new funds and technology allowed them to deploy instruments to monitor environments continuously, for months or years at a time.",
+      "zh": "当海军部署核潜艇来加强新开发的核武库时，他们开始资助海洋学研究，部分目的是为了更好地了解水下战场。在此之前，海洋学家只能偶尔乘船考察海洋环境。从 20 世纪 50 年代开始，新的资金和技术使他们能够部署仪器来连续监测环境，一次持续数月或数年。",
+      "para_uid": ""
+    },
+    {
+      "index": 65,
+      "en": "The launch of Sputnik 1 during the IGY also heralded a new age in which weather satellites kept the oceans under constant supervision from above. And computer models soon seemed capable of forecasting not just global warming, but also the state of the Southern Oscillation. By the early 1980s, prominent scientists believed that El Niño could finally be predicted months in advance.",
+      "zh": "在 IGY 期间发射人造卫星 1 号也预示着一个新时代的到来，气象卫星使海洋受到来自上方的持续监控。计算机模型很快似乎不仅能够预测全球变暖，还能预测南方涛动的状态。到 20 世纪 80 年代初，著名科学家相信厄尔尼诺现象最终可以提前几个月预测。",
+      "para_uid": ""
+    },
+    {
+      "index": 66,
+      "en": "Yet the strong El Niño of 1982-83 came as a shock to the overwhelming majority of meteorologists and oceanographers. It turned out that different El Niño events strengthened in different ways, and each had distinct impacts on regional weather patterns. Because the unanticipated El Niño led to floods, droughts and storms that killed thousands of people, inflicted billions of dollars in damage, and cost the global economy trillions in estimated lost growth, scientists redoubled their efforts to forecast El Niño and its teleconnections.",
+      "zh": "然而 1982-83 年强烈的厄尔尼诺现象让绝大多数气象学家和海洋学家感到震惊。事实证明，不同的厄尔尼诺事件以不同的方式加强，并且每种事件对区域天气模式都有不同的影响。由于意外的厄尔尼诺现象导致了洪水、干旱和风暴，造成数千人死亡，造成数十亿美元的损失，并使全球经济损失数万亿美元的增长，因此科学家加倍努力预测厄尔尼诺现象及其遥相关。",
+      "para_uid": ""
+    },
+    {
+      "index": 67,
+      "en": "The concept of El Niño as a global disaster had deep roots in the history of US mass media",
+      "zh": "厄尔尼诺现象作为全球性灾难的概念深深扎根于美国大众媒体的历史中",
+      "para_uid": ""
+    },
+    {
+      "index": 68,
+      "en": "In 1985, the World Meteorological Organization – a United Nations agency – launched a decade-long project to scatter ocean-monitoring buoys across the tropical Pacific. Scientists also began to use both societal and natural archives to reconstruct the deep history of El Niño. In early 1997, they had learned enough to successfully predict another ocean warming months before it happened. Scientists from the US National Oceanic and Atmospheric Administration (NOAA) and the National Aeronautics and Space Administration (NASA) alerted US journalists, and they created a media sensation: an El Niño reimagined as a looming, worldwide catastrophe.",
+      "zh": "1985 年，联合国机构世界气象组织启动了一项为期十年的项目，在热带太平洋上散布海洋监测浮标。科学家们还开始利用社会和自然档案来重建厄尔尼诺现象的深层历史。 1997 年初，他们已经掌握了足够的知识，能够在另一场海洋变暖发生前几个月成功预测。美国国家海洋和大气管理局（NOAA）和国家航空航天局（NASA）的科学家向美国记者发出了警报，他们引起了媒体轰动：厄尔尼诺现象被重新想象为一场迫在眉睫的全球性灾难。",
+      "para_uid": ""
+    },
+    {
+      "index": 69,
+      "en": "It’s ironic that American journalists developed this threatening new view of El Niño. In the US, the economic benefits of the 1997-98 El Niño would again far outweigh the damage. But the concept of El Niño as a global disaster had deep roots in the history of US mass media.",
+      "zh": "具有讽刺意味的是，美国记者对厄尔尼诺现象提出了这种具有威胁性的新观点。在美国，1997-98 年厄尔尼诺现象的经济效益再次远远超过了损失。但厄尔尼诺现象作为全球性灾难的概念在美国大众媒体的历史中根深蒂固。",
+      "para_uid": ""
+    },
+    {
+      "index": 70,
+      "en": "Since the 19th century, US reporters had thrilled audiences by portraying natural phenomena as sensational, often threatening events – events that could be understood only by plucky scientists. A close but routine approach of a comet or planet to Earth, for example, became a brush with death recorded by swashbuckling scientists in far-flung observatories.",
+      "zh": "自 19 世纪以来，美国记者将自然现象描绘成耸人听闻、常常具有威胁性的事件，从而让观众兴奋不已，而这些事件只有勇敢的科学家才能理解。例如，一颗彗星或行星距离地球很近，但例行公事地接近地球，却被遥远天文台的虚张声势的科学家记录下来，与死亡擦肩而过。",
+      "para_uid": ""
+    },
+    {
+      "index": 71,
+      "en": "It was journalism that resonated in a culture shaped by religious concepts of a purifying apocalypse. And it helps explain why, in the 20th century, the scientific investigation of changes in the atmosphere – not just global warming, but also nuclear winter, the ozone hole, acid rain, and even the potential consequences of asteroid impacts or volcanic eruptions – relied on US funding and institutions, while coming to particularly alarm US citizens.",
+      "zh": "新闻业在由净化世界末日的宗教概念塑造的文化中产生了共鸣。这有助于解释为什么在20世纪，对大气变化的科学研究——不仅包括全球变暖，还包括核冬天、臭氧空洞、酸雨，甚至小行星撞击或火山爆发的潜在后果——依赖于美国的资金和机构，同时又特别引起美国公民的警惕。",
+      "para_uid": ""
+    },
+    {
+      "index": 72,
+      "en": "Now, some US journalists used the Spanish name of El Niño to conjure an image of a foreign menace that several compared to migrants from South America. As the 1997-98 El Niño warmed into the strongest event since the 19th century, ‘Blame it on El Niño’ and ‘Don’t blame me, blame El Niño!’ were common slogans on everything from bumper stickers to T-shirts. That was true even though scientists couldn’t predict exactly how El Niño would affect weather in most parts of the world, let alone how populations would react.",
+      "zh": "现在，一些美国记者用西班牙语名称“厄尔尼诺”来描绘一种外国威胁的形象，一些人将其与来自南美的移民进行了比较。随着 1997-98 年厄尔尼诺现象逐渐升温，成为 19 世纪以来最严重的事件，“都怪厄尔尼诺”和“别怪我，怪厄尔尼诺！”成为从保险杠贴纸到 T 恤等各种物品上常见的标语。尽管科学家无法准确预测厄尔尼诺现象将如何影响世界大部分地区的天气，更不用说人们的反应，但事实确实如此。",
+      "para_uid": ""
+    },
+    {
+      "index": 73,
+      "en": "It was in 1997 that today’s understanding of El Niño – part Cold War relic, part scientific achievement, and part media monster – was born.",
+      "zh": "1997 年，人们对厄尔尼诺现象的理解诞生了——部分是冷战遗迹，部分是科学成就，部分是媒体怪物。",
+      "para_uid": ""
+    },
+    {
+      "index": 74,
+      "en": "The patterns in El Niño’s past teach us that the warming of the tropical Pacific can be disastrous for communities exposed to droughts and floods. But they also reveal that El Niño disasters are caused less by the severity of weather extremes, and more by the brutality of how some communities are exploited by others. They suggest that today’s imagined El Niño – a global threat, with predictable impacts on weather – is less an accurate reflection of reality than a creation of modern science, media and geopolitics.",
+      "zh": "厄尔尼诺现象过去的模式告诉我们，热带太平洋变暖对于遭受干旱和洪水的社区来说可能是灾难性的。但他们也表明，厄尔尼诺灾害并不是由极端天气的严重性造成的，更多的是由一些社区被其他社区的残酷剥削造成的。他们认为，今天想象中的厄尔尼诺现象——一种对天气产生可预测影响的全球威胁——与其说是对现实的准确反映，不如说是现代科学、媒体和地缘政治的产物。",
+      "para_uid": ""
+    },
+    {
+      "index": 75,
+      "en": "In the coming years and decades, it’s likely that El Niño’s impacts on populations will be shaped primarily by human relationships and ideas, not by nature. But human actions now include greenhouse gas pollution on such a scale that Earth has warmed by about 1.5°C, relative to its average temperature in the late 19th century. This pollution is supercharging the impacts of El Niño on weather. Heatwaves are growing hotter, and intensifying evaporation means droughts are getting worse. Partly because a warm atmosphere holds more water, downpours are ever more intense.",
+      "zh": "在未来的几年和几十年里，厄尔尼诺现象对人口的影响很可能主要取决于人际关系和思想，而不是自然。但人类现在的行为包括温室气体污染，其规模使得地球相对于 19 世纪末的平均气温升高了约 1.5°C。这种污染加剧了厄尔尼诺现象对天气的影响。热浪越来越热，蒸发加剧意味着干旱越来越严重。部分原因是温暖的气氛容纳了更多的水，倾盆大雨变得更加猛烈。",
+      "para_uid": ""
+    },
+    {
+      "index": 76,
+      "en": "![Map of global sea surface temperature anomalies, showing varying temperature zones in red and blue shades.](https://images.aeonmedia.co/user_image_upload/18d798f6-08e5-489b-be24-6ebf5aa0e57f/fig-4-noaas-cfsv2.jpg?width=3840&quality=75&format=auto)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 77,
+      "en": "NOAA’s CFSv2 seasonal climate model shows what sea-surface temperatures could look like in December 2026, based on 1984-2009 model climatology. Revised from Tropical Tidbits",
+      "zh": "NOAA 的 CFSv2 季节性气候模型根据 1984-2009 年模型气候学显示了 2026 年 12 月的海面温度。改编自热带花絮",
+      "para_uid": ""
+    },
+    {
+      "index": 78,
+      "en": "Global warming doesn’t seem capable of ending the Southern Oscillation, and with it the age-old seesaw of El Niño and La Niña. Still, it could lead to even more intense El Niño events that cause even more extreme weather.",
+      "zh": "全球变暖似乎无法结束南方涛动，以及随之而来的古老的厄尔尼诺和拉尼娜现象。尽管如此，它仍可能导致更强烈的厄尔尼诺事件，从而导致更极端的天气。",
+      "para_uid": ""
+    },
+    {
+      "index": 79,
+      "en": "It’s never been more urgent to reduce greenhouse gas emissions. But El Niño’s past also teaches us a deeper lesson about adapting to climatic extremes. Today, the world seems increasingly shaped by renewed great power competition: by militarism and colonial relationships between superpowers and their patrons. History suggests that such a world could be one in which millions die unnecessarily, not just through war but in preventable climate disasters.",
+      "zh": "减少温室气体排放从未如此紧迫。但厄尔尼诺现象的过去也给我们上了关于适应极端气候的更深刻的教训。今天，世界似乎越来越受到新的大国竞争的影响：超级大国与其赞助人之间的军国主义和殖民关系。历史表明，这样一个世界可能会导致数百万人不必要地死亡，不仅是因为战争，而且是因为可预防的气候灾难。",
+      "para_uid": ""
+    },
+    {
+      "index": 80,
+      "en": "It’s a warning from the past that today’s governments would be wise to heed, as El Niño reshapes environments from one end of the world to another in the months and years to come.",
+      "zh": "这是过去的警告，当今的政府应该明智地注意这一点，因为厄尔尼诺现象将在未来数月乃至数年内重塑世界一端到另一端的环境。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "bring about",
+      "surface": "bring about",
+      "context_en": "But it seems to have been much harder for them to adapt to the sudden disruptions in water that a strong El Niño – or that a trend towards stronger El Niño conditions overall – could bring about.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "带来；导致",
+      "note": "外刊高频地道搭配",
+      "para_index": 34,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "in fact",
+      "surface": "In fact",
+      "context_en": "In fact, there may be a connection, because the new wind patterns created by powerful eruptions seem to warm the eastern Pacific, relative to the west.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "事实上",
+      "note": "外刊高频地道搭配",
+      "para_index": 45,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "above all",
+      "surface": "Above all",
+      "context_en": "Above all, El Niño shaped humanity’s past by suddenly changing where water was available, how much there was, and how people could use it.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "最重要的是",
+      "note": "外刊高频地道搭配",
+      "para_index": 33,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "temperatures",
+      "surface": "temperatures",
+      "context_en": "As I write these words, surface water temperatures across a great swath of the central and eastern Pacific Ocean have been rising for months.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "冷或热的测量，通常可以用温度计测量。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "ecosystems",
+      "surface": "ecosystems",
+      "context_en": "It’s still uncertain how the warming ocean will reshape global weather in the months to come, let alone how ecosystems – and human populations – will respond.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "生态群落及其环境作为一个单元而形成的系统。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "populations",
+      "surface": "populations",
+      "context_en": "It’s still uncertain how the warming ocean will reshape global weather in the months to come, let alone how ecosystems – and human populations – will respond.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "生活在政治或地理边界内的人们。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "scientists",
+      "surface": "scientists",
+      "context_en": "And not just the recent past, but also the deep past recently recovered by scientists, historians and archaeologists.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "其活动利用科学方法来回答有关可测量宇宙的问题。科学家可能参与原创研究，或利用他人的研究结果。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "historians",
+      "surface": "historians",
+      "context_en": "And not just the recent past, but also the deep past recently recovered by scientists, historians and archaeologists.",
+      "phonetic": "/hɪˈstɔːɹɪənz/",
+      "pos": "noun",
+      "meaning_zh": "历史作家；编年史家；编年史家。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "archaeologists",
+      "surface": "archaeologists",
+      "context_en": "And not just the recent past, but also the deep past recently recovered by scientists, historians and archaeologists.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "研究或从事考古学的人。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "sea-surface",
+      "surface": "sea-surface",
+      "context_en": "Global sea-surface temperature anomalies in November 2015, at the peak of the 2014-16 El Niño event, one of the strongest recorded by meteorological instruments.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "海面",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "temperature",
+      "surface": "temperature",
+      "context_en": "Global sea-surface temperature anomalies in November 2015, at the peak of the 2014-16 El Niño event, one of the strongest recorded by meteorological instruments.",
+      "phonetic": "/ˈtɛmp(ə)ɹətʃə(ɹ)/",
+      "pos": "noun",
+      "meaning_zh": "冷或热的测量，通常可以用温度计测量。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "meteorological",
+      "surface": "meteorological",
+      "context_en": "Global sea-surface temperature anomalies in November 2015, at the peak of the 2014-16 El Niño event, one of the strongest recorded by meteorological instruments.",
+      "phonetic": "/ˌmiːtɪəɹəˈlɒd͡ʒɪkl̩/",
+      "pos": "adj.",
+      "meaning_zh": "属于或关于气象学的。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "As I write these words, surface water temperatures across a great swath of the central and eastern Pacific Ocean have been rising for months.",
+      "structure": "并列/分句结构 · 共 24 词",
+      "zh": "当我写下这些文字时，太平洋中部和东部大片地区的地表水温已经连续几个月上升。"
+    },
+    {
+      "id": "s2",
+      "para_index": 1,
+      "en": "And temperatures are soaring to such highs, relative to their long-term averages, that the El Niño of 2026 may be the strongest in 1,000 years.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 25 词",
+      "zh": "相对于长期平均气温，气温飙升至如此高的水平，以至于 2026 年的厄尔尼诺现象可能是 1000 年来最强烈的一次。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "It’s still uncertain how the warming ocean will reshape global weather in the months to come, let alone how ecosystems – and human populations – will respond.",
+      "structure": "并列/分句结构 · 共 27 词",
+      "zh": "目前还不确定海洋变暖将如何在未来几个月重塑全球天气，更不用说生态系统和人类将如何应对。"
+    },
+    {
+      "id": "s4",
+      "para_index": 6,
+      "en": "It can show us that, while El Niño has contributed to the deaths of millions of people in the past, it has also enabled others to amass wealth and power.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while, that) · 共 30 词",
+      "zh": "它可以向我们表明，虽然厄尔尼诺现象在过去造成了数百万人的死亡，但它也使其他人能够积累财富和权力。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

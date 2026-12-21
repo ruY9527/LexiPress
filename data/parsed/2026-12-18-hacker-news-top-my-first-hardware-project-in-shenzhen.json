@@ -1,0 +1,541 @@
+{
+  "id": "2026-12-18-hacker-news-top-my-first-hardware-project-in-shenzhen",
+  "url_hash": "455fac982e70169e417043d92a4b719be44da877b9aa30ff9a856a3815465262",
+  "title": "My first hardware project in Shenzhen",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "meixg",
+  "published_at": "2026-12-18",
+  "original_url": "https://livingmechanisms.com/blog/piaf-in-shenzhen",
+  "cover_image": "https://livingmechanisms.com/share.png",
+  "local_cover": "media/2026-12-18-hacker-news-top-my-first-hardware-project-in-shenzhen/cover.webp",
+  "local_media": {
+    "https://livingmechanisms.com/share.png": "media/2026-12-18-hacker-news-top-my-first-hardware-project-in-shenzhen/cover.webp",
+    "https://livingmechanisms.com/inside.png": "media/2026-12-18-hacker-news-top-my-first-hardware-project-in-shenzhen/img_cefb4358.webp",
+    "https://livingmechanisms.com/_astro/concept.DY3qNXUe_ZOWtG1.webp": "media/2026-12-18-hacker-news-top-my-first-hardware-project-in-shenzhen/img_74b765fa.webp",
+    "https://livingmechanisms.com/_astro/layout.BEFjhGFd_22T1OR.webp": "media/2026-12-18-hacker-news-top-my-first-hardware-project-in-shenzhen/img_af10e2e4.webp",
+    "https://livingmechanisms.com/_astro/render.D97RIWkT_ZAknE1.webp": "media/2026-12-18-hacker-news-top-my-first-hardware-project-in-shenzhen/img_ab87d3cc.webp",
+    "https://livingmechanisms.com/_astro/board.sYFsN8Ce_Z1EjE7x.webp": "media/2026-12-18-hacker-news-top-my-first-hardware-project-in-shenzhen/img_8ca2be30.webp",
+    "https://livingmechanisms.com/_astro/connector.D5cfDCnt_IX24c.webp": "media/2026-12-18-hacker-news-top-my-first-hardware-project-in-shenzhen/img_c6fcd493.webp",
+    "https://livingmechanisms.com/_astro/boards.B6v-jHEk_Z2bN4H.webp": "media/2026-12-18-hacker-news-top-my-first-hardware-project-in-shenzhen/img_cb6ba263.webp"
+  },
+  "tags": [
+    "Software",
+    "Engineering"
+  ],
+  "primary_category": "engineering",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1155,
+  "read_time_min": 6,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-21T01:22:06+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "My first hardware project in Shenzhen",
+    "takeaways": [
+      "My first hardware project in Shenzhen",
+      "So I built my own. It’s not perfect, but it worked for me. It also kept track of the parts I bought and the volume quot…",
+      "Amounts and percentages are rounded independently."
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-18。",
+    "structure": "全文 49 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "My first hardware project in Shenzhen",
+      "zh": "我在深圳的第一个硬件项目",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "![Exploded view of Piaf showing the case, e-ink display, circuit board and backplate](https://livingmechanisms.com/inside.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "I went to Shenzhen to see what else I could do besides software, before it’s too late. I didn’t have anything specific in mind. I was looking into consumer hardware, logistics, manufacturing, furniture...",
+      "zh": "我去深圳看看除了软件我还能做什么，以免为时已晚。我心里没有什么具体的想法。我正在研究消费硬件、物流、制造、家具......",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "I was there for Mushenzhen, a month-long hardware event. After a few conversations, I figured the best way to get to know the city was to give myself a real project.",
+      "zh": "我参加了 Mushenzhen，这是一个为期一个月的硬件活动。经过几次交谈后，我认为了解这座城市的最佳方式就是给自己一个真正的项目。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "I wanted to go through the whole process of making a consumer product. I also had 15 days before my flight back to France, so I had to pick something simple enough to actually finish.",
+      "zh": "我想经历制造消费品的整个过程。距离返回法国的航班还有 15 天，所以我必须选择一些足够简单的事情来实际完成。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "I settled on an air quality monitor with an e-ink display. I still wanted to design my own PCB and have the case CNC machined out of aluminum. I wanted it to look and feel like a finished product.",
+      "zh": "我选择了带有电子墨水显示屏的空气质量监测仪。我仍然想设计自己的 PCB 并用铝材 CNC 加工外壳。我希望它看起来和感觉起来都像成品。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Probably worth mentioning at this point that I’d never designed a PCB or used CAD. My plan was to “vibe code” the whole thing with AI.",
+      "zh": "也许值得一提的是，我从未设计过 PCB 或使用过 CAD。我的计划是用人工智能对整个事情进行“振动编码”。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "I didn’t want to risk losing my Claude account by using it in China, so I used Gemini 4 Neon and Antigravity for the engineering work.",
+      "zh": "我不想冒在中国使用 Claude 帐户的风险，因此我使用 Gemini 4 Neon 和 Antigravity 进行工程工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "I posted the challenge on Twitter. It got enough attention that I started thinking about what it would take to make more than one.",
+      "zh": "我在 Twitter 上发布了挑战。它引起了足够的关注，我开始思考如何制作不止一个。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "I started by iterating on images with Nano Banana. Eventually I got one that I liked enough to use as the starting point for both the design and the features.",
+      "zh": "我首先使用 Nano Banana 迭代图像。最终我得到了一个我非常喜欢的东西，可以用作设计和功能的起点。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "![The concept image I started with](https://livingmechanisms.com/_astro/concept.DY3qNXUe_ZOWtG1.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "I figured the project was simple enough that I could skip the breadboard and go straight to the PCB. First I asked Gemini to draw just the schematics for each part of the device.",
+      "zh": "我认为该项目非常简单，我可以跳过面包板，直接进入 PCB。首先，我要求 Gemini 绘制设备每个部分的原理图。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Once a few subagents had reviewed the schematics, I moved on to the board layout. I’m still not sure exactly how the AI routed the traces. My best guess is that it used an existing autorouter and made some adjustments by hand.",
+      "zh": "一旦几个子代理审查了原理图，我就开始讨论电路板布局。我仍然不确定人工智能到底是如何路由痕迹的。我最好的猜测是它使用了现有的自动布线器并手动进行了一些调整。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "![The PCB layout](https://livingmechanisms.com/_astro/layout.BEFjhGFd_22T1OR.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "![The board in the 3D viewer](https://livingmechanisms.com/_astro/render.D97RIWkT_ZAknE1.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "I’ve since learned about another approach I’d like to try. You can have the AI write an autorouter specifically for your board, instead of spending its time tweaking the settings on an existing one.",
+      "zh": "从那时起，我了解到了另一种我想尝试的方法。您可以让人工智能专门为您的电路板编写一个自动布线器，而不必花时间调整现有电路板的设置。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "I didn’t know enough to review the board myself. I ran more subagents than I could count, gave them different review strategies and skills I’d found online, and asked them to run simulations.",
+      "zh": "我的了解不够，无法亲自审查董事会。我运行了多得数不过来的子代理，给他们提供了我在网上找到的不同的审查策略和技能，并要求他们运行模拟。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "It took three and a half days from starting the design to submitting the board for manufacturing and assembly. I ordered through JLCPCB’s domestic site. I paid €385 for five assembled boards, including €125 to rush the order.",
+      "zh": "从开始设计到提交电路板进行制造和组装，花了三天半的时间。我是通过JLCPCB国内网站订购的。我花了 385 欧元购买了 5 个组装好的板子，其中包括 125 欧元用于加急订单。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "I placed the order at noon.",
+      "zh": "我是中午下的单。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "While I waited, I checked whether the case could actually be machined. It needed some work. Even after making the changes, I wasn’t confident the PCB would fit, so I held off on ordering the aluminum case until I had a board in my hands.",
+      "zh": "在等待的同时，我检查了箱子是否真的可以加工。它需要一些工作。即使在进行了更改之后，我也不确定 PCB 是否适合，因此我推迟了订购铝制外壳，直到我手中有了一块板。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "I’d also started noticing that different AI conversations were drifting apart. The schematic and the board layout could disagree. A part in the design might be different from the one I’d picked out to buy.",
+      "zh": "我还开始注意到不同的人工智能对话正在逐渐疏远。原理图和电路板布局可能不一致。设计中的某个部件可能与我选择购买的部件不同。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "That got me thinking about hardware as code. What if the design lived in a set of linked files that I could track in Git, and every agent worked from those same files?",
+      "zh": "这让我开始思考硬件即代码。如果设计存在于一组我可以在 Git 中跟踪的链接文件中，并且每个代理都使用这些相同的文件工作，会怎么样？",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "So I built my own. It’s not perfect, but it worked for me. It also kept track of the parts I bought and the volume quotes I got from suppliers. I even had Gemini negotiate directly with merchants on Taobao.",
+      "zh": "所以我建立了自己的。它并不完美，但对我有用。它还跟踪我购买的零件以及我从供应商那里获得的批量报价。我什至让Gemini直接与淘宝上的商家进行谈判。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "The e-ink display cost me about $20 and the air quality sensor was $55.",
+      "zh": "电子墨水显示屏花了我大约 20 美元，空气质量传感器花了 55 美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "The boards arrived in the morning. I carefully tested one subsystem at a time. Everything worked except the e-ink display. I’d made a pretty dumb mistake. The connector on my board expected the gold contacts on the bottom of the ribbon cable. They were on top.",
+      "zh": "板子早上就到了。我一次仔细地测试了一个子系统。除了电子墨水显示屏之外，一切正常。我犯了一个非常愚蠢的错误。我板上的连接器期望带状电缆底部有金色触点。他们在上面。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "![The assembled PCB on day ten](https://livingmechanisms.com/_astro/board.sYFsN8Ce_Z1EjE7x.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "![The ribbon cable and the wrong connector](https://livingmechanisms.com/_astro/connector.D5cfDCnt_IX24c.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Someone had given me the contact details of a woman with a stall in Huaqiangbei, Shenzhen’s electronics market. I’d been told she could “find you anything there.” I messaged her the part I needed and got straight on the metro to pick it up.",
+      "zh": "有人给了我一位在深圳华强北电子市场摆摊的女士的联系方式。有人告诉我她可以“在那里找到你的任何东西”。我给她发了消息，告诉她我需要的部分，然后直接登上地铁去取。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "I found someone with the soldering equipment to replace the connectors on all five boards. All in, it took three hours and cost me $23 for all five boards.",
+      "zh": "我找到了一个有焊接设备的人来更换所有五块板上的连接器。总共花了我 3 个小时，花了 23 美元买了所有五块板。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "![The five boards after the repair](https://livingmechanisms.com/_astro/boards.B6v-jHEk_Z2bN4H.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "![Finding the connector over WeChat](https://livingmechanisms.com/_astro/wechat.RYJakee8_1Bbbfd.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "I still had time to get back to the coworking space, assemble everything in a 3D-printed case and confirm the order for two aluminum cases that Friday afternoon.",
+      "zh": "周五下午，我还有时间回到联合办公空间，将所有东西组装到 3D 打印的箱子中，并确认两个铝制箱子的订单。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "![Piaf running in the 3D-printed case](https://livingmechanisms.com/_astro/prototype.DeOmLGV9_26MdHi.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "By Monday the cases were ready, so I went to pick them up at the factory.",
+      "zh": "到周一，箱子已经准备好了，所以我去工厂取货。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "![The two aluminum cases at dinner with the factory owner](https://livingmechanisms.com/_astro/dinner.DJQL2_bT_1YStCD.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "The owner invited me to dinner. He didn’t speak English, and for a while we sat there with very little to say to each other. It was a bit awkward.",
+      "zh": "老板请我吃饭。他不会说英语，有一阵子我们坐在那里，彼此没什么可说的。有点尴尬。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "By the end of the meal, he’d brought up pricing for mass production. I thought we’d be negotiating the price. We ended up spending most of the time talking about how to simplify the machining so it would cost less.",
+      "zh": "用餐结束时，他提出了批量生产的定价。我以为我们会协商价格。我们最终花了大部分时间讨论如何简化加工，从而降低成本。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "Here’s how Piaf turned out after final assembly.",
+      "zh": "这是 Piaf 最终组装后的样子。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "![The parts I had on my desk for final assembly](https://livingmechanisms.com/_astro/parts.BNHLOhWx_ZQhl18.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "![Piaf and me at the airport](https://livingmechanisms.com/_astro/piaf.7Niul86c_1TDq1l.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "I’m pretty proud of what I managed to build in about two weeks. I also got lucky that the AI didn’t make a bigger mistake. I really didn’t have much time to fix anything.",
+      "zh": "我对我在大约两周内所构建的东西感到非常自豪。我也很幸运，人工智能没有犯下更大的错误。我真的没有太多时间来修复任何事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "I’m back in France now. After seeing the response on Twitter, I’m getting ready to launch Piaf on Kickstarter to fund the first production batch.",
+      "zh": "我现在回到法国了。在 Twitter 上看到回应后，我准备在 Kickstarter 上推出 Piaf，为第一批生产提供资金。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "| PCB and SMT assembly5 four-layer panels from JLCPCB, including €125 in rush fees | €385 | 54% |",
+      "zh": "| PCB和SMT组装5 JLCPCB的四层面板，包括125欧元的加急费| 385 欧元 | 54% |",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "| CNC aluminum enclosures2 bodies in 6061-T6 aluminum and 14 button caps | ~€200 | 28% |",
+      "zh": "| CNC 铝制外壳 2 个 6061-T6 铝制主体和 14 个按钮帽 | ~200 欧元 | 28% |",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "| Sensors and e-ink displaySEN66 air sensor, 4.26′′ e-ink display and 3 ambient light sensors | ~€84 | 12% |",
+      "zh": "|传感器和电子墨水显示屏SEN66 空气传感器、4.26 英寸电子墨水显示屏和 3 个环境光传感器 | ~84 欧元 | 12% |",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "| Prototyping supplies and passivesDevelopment board, HAT, cables, supercapacitors, speakers and tape | €50 | 7% |",
+      "zh": "|原型制作用品和无源开发板、HAT、电缆、超级电容器、扬声器和胶带 | 50 欧元 | 7% |",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "| Total5 assembled boards and 2 CNC enclosures | ~€718 | 100% |",
+      "zh": "|总共 5 个组装板和 2 个 CNC 外壳 | ~718 欧元 | 100% |",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "Amounts and percentages are rounded independently.",
+      "zh": "金额和百分比独立四舍五入。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "![](https://livingmechanisms.com/piaf-film.webp?v=AS3VqrbdE64) play film",
+      "zh": "![](https://livingmechanisms.com/piaf-film.webp?v=AS3VqrbdE64) 播放影片",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "manufacturing",
+      "surface": "manufacturing",
+      "context_en": "I was looking into consumer hardware, logistics, manufacturing, furniture...",
+      "phonetic": "/ˌmænjʊˈfækt͡ʃəɹɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "使用工具和体力劳动或机械来制造东西，通常是大规模的。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "mushenzhen",
+      "surface": "Mushenzhen",
+      "context_en": "I was there for Mushenzhen, a month-long hardware event.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "木深镇",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "month-long",
+      "surface": "month-long",
+      "context_en": "I was there for Mushenzhen, a month-long hardware event.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "长达一个月的",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "conversations",
+      "surface": "conversations",
+      "context_en": "After a few conversations, I figured the best way to get to know the city was to give myself a real project.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "通过与他人交谈表达和交流个人想法；此外，此类谈话的特定实例或场合。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "mentioning",
+      "surface": "mentioning",
+      "context_en": "Probably worth mentioning at this point that I’d never designed a PCB or used CAD.",
+      "phonetic": "/ˈmɛnʃənɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "对某事进行简短的提及。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "antigravity",
+      "surface": "Antigravity",
+      "context_en": "I didn’t want to risk losing my Claude account by using it in China, so I used Gemini 4 Neon and Antigravity for the engineering work.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "任何能够对抗或抵消重力的各种概念、系统或装置。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "engineering",
+      "surface": "engineering",
+      "context_en": "I didn’t want to risk losing my Claude account by using it in China, so I used Gemini 4 Neon and Antigravity for the engineering work.",
+      "phonetic": "/ˌen.dʒɪˈnɪə.ɹɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "以工程师的身份设计、建造或管理某物。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "eventually",
+      "surface": "Eventually",
+      "context_en": "Eventually I got one that I liked enough to use as the starting point for both the design and the features.",
+      "phonetic": "/ɪ.ˈvɛn.tjʊ.li/",
+      "pos": "adv.",
+      "meaning_zh": "到底;在后来的某个时间，特别是在很长一段时间之后，一系列的问题、挣扎、拖延或挫折。",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "breadboard",
+      "surface": "breadboard",
+      "context_en": "I figured the project was simple enough that I could skip the breadboard and go straight to the PCB.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "切菜板，专门用于切面包。",
+      "note": "",
+      "para_index": 11,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "schematics",
+      "surface": "schematics",
+      "context_en": "First I asked Gemini to draw just the schematics for each part of the device.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "科学家、工程师、技术人员和其他人用来抽象地说明系统的简化线条图。为了清晰起见，示意图通常使用标准符号。",
+      "note": "",
+      "para_index": 11,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "autorouter",
+      "surface": "autorouter",
+      "context_en": "My best guess is that it used an existing autorouter and made some adjustments by hand.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "自动布线器",
+      "note": "",
+      "para_index": 12,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "adjustments",
+      "surface": "adjustments",
+      "context_en": "My best guess is that it used an existing autorouter and made some adjustments by hand.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "调整某事的动作",
+      "note": "",
+      "para_index": 12,
+      "exam_tags": [
+        "考研"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 7,
+      "en": "I didn’t want to risk losing my Claude account by using it in China, so I used Gemini 4 Neon and Antigravity for the engineering work.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "我不想冒在中国使用 Claude 帐户的风险，因此我使用 Gemini 4 Neon 和 Antigravity 进行工程工作。"
+    },
+    {
+      "id": "s2",
+      "para_index": 15,
+      "en": "You can have the AI write an autorouter specifically for your board, instead of spending its time tweaking the settings on an existing one.",
+      "structure": "并列/分句结构 · 共 24 词",
+      "zh": "您可以让人工智能专门为您的电路板编写一个自动布线器，而不必花时间调整现有电路板的设置。"
+    },
+    {
+      "id": "s3",
+      "para_index": 16,
+      "en": "I ran more subagents than I could count, gave them different review strategies and skills I’d found online, and asked them to run simulations.",
+      "structure": "并列/分句结构 · 共 24 词",
+      "zh": "我运行了多得数不过来的子代理，给他们提供了我在网上找到的不同的审查策略和技能，并要求他们运行模拟。"
+    },
+    {
+      "id": "s4",
+      "para_index": 19,
+      "en": "Even after making the changes, I wasn’t confident the PCB would fit, so I held off on ordering the aluminum case until I had a board in my hands.",
+      "structure": "并列/分句结构 · 共 29 词",
+      "zh": "即使在进行了更改之后，我也不确定 PCB 是否适合，因此我推迟了订购铝制外壳，直到我手中有了一块板。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

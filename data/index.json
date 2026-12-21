@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T06:37:51+00:00",
-  "count": 68,
+  "generated_at": "2026-12-21T01:25:45+00:00",
+  "count": 73,
   "articles": [
     {
       "id": "2026-12-18-quanta-magazine-why-does-nature-rhyme",
@@ -151,6 +151,30 @@
       "parser_mode": "rule"
     },
     {
+      "id": "2026-12-18-hacker-news-top-my-first-hardware-project-in-shenzhen",
+      "url_hash": "455fac982e70169e417043d92a4b719be44da877b9aa30ff9a856a3815465262",
+      "canonical_url": "https://livingmechanisms.com/blog/piaf-in-shenzhen",
+      "title": "My first hardware project in Shenzhen",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-18",
+      "updated_at": "2026-12-21T01:25:45+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 1155,
+      "read_time_min": 6,
+      "tags": [
+        "Software",
+        "Engineering"
+      ],
+      "primary_category": "engineering",
+      "content_type": "deep-dive",
+      "cover_image": "https://livingmechanisms.com/share.png",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
       "id": "2026-12-18-mit-technology-review-why-people-arent-always-on-board-with-longevity-research",
       "url_hash": "6b8acd2a1d0146d5aea6219f8ad84b376a287cc7822b49280d85957f50ae8048",
       "canonical_url": "https://www.technologyreview.com/2026/12/18/1153942/why-people-arent-always-onboard-with-longevity-research",
@@ -250,6 +274,31 @@
       "parser_mode": "rule"
     },
     {
+      "id": "2026-12-16-mit-technology-review-making-data-security-an-advantage-in-the-ai-era",
+      "url_hash": "a89db8f6c16f0d6afa8464315093fb8b2f61b1b073cb173849215b9ad581be1a",
+      "canonical_url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era",
+      "title": "Making data security an advantage in the AI era",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-16",
+      "updated_at": "2026-12-21T01:25:45+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 2727,
+      "read_time_min": 14,
+      "tags": [
+        "AI",
+        "Sponsored",
+        "Quantum"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "deep-dive",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/MITTR-Capital-One-Software-social-card-1-v2.png?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
       "id": "2026-12-16-hacker-news-top-redis-confirms-breach-8-4-mb-of-backups-from-26-customer-dat",
       "url_hash": "1b120732bd2e080f5d992432c1ef89283191dc8d7aa9dc3a74b7f86e8101d456",
       "canonical_url": "https://redis.io/blog/security-incident-redis-development-systems-122026",
@@ -296,6 +345,32 @@
       "primary_category": "culture-ideas",
       "content_type": "explainer",
       "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/XFT2760_comp_ILM_v0008.1027.jpg?quality=90&strip=all&crop=8.6618056609735%2C7.0143745936492%2C90.708889898756%2C92.985625406351&w=1200",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-16-the-verge-even-apple-cant-make-health-age-a-good-idea",
+      "url_hash": "5ff646a66f0a1af1270dc10d6bfe3d5578f6166557efaa9b29bc66b3155b4deb",
+      "canonical_url": "https://www.theverge.com/column/1057587/optimizer-meta-apple-health-app",
+      "title": "Even Apple can’t make ‘health age’ a good idea",
+      "editorial_note": "",
+      "source": "The Verge",
+      "source_id": "the-verge",
+      "published_at": "2026-12-16",
+      "updated_at": "2026-12-21T01:25:45+00:00",
+      "score": 8.6,
+      "difficulty": "B1",
+      "word_count": 1417,
+      "read_time_min": 8,
+      "tags": [
+        "Column",
+        "Health",
+        "Optimizer",
+        "Science"
+      ],
+      "primary_category": "science",
+      "content_type": "essay",
+      "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/healthage.jpg?quality=90&strip=all&crop=0%2C9.756192857701%2C100%2C80.487614284598&w=1200",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -1434,6 +1509,30 @@
       "parser_mode": "rule"
     },
     {
+      "id": "2026-12-05-the-conversation-un-finding-of-likely-israeli-war-crimes-in-lebanon-may-be-no",
+      "url_hash": "642bfda01e8e0af56bbed002fd120b96bf978c0d477da53ab886fcc44726858a",
+      "canonical_url": "https://theconversation.com/un-finding-of-likely-israeli-war-crimes-in-lebanon-may-be-non-binding-but-that-doesnt-mean-it-isnt-important-298121",
+      "title": "UN finding of likely Israeli war crimes in Lebanon may be non-binding – but that doesn’t mean it isn’t important",
+      "editorial_note": "",
+      "source": "The Conversation",
+      "source_id": "the-conversation",
+      "published_at": "2026-12-05",
+      "updated_at": "2026-12-21T01:25:45+00:00",
+      "score": 8.44,
+      "difficulty": "B1",
+      "word_count": 1172,
+      "read_time_min": 6,
+      "tags": [
+        "World Affairs",
+        "Long Read"
+      ],
+      "primary_category": "world-affairs",
+      "content_type": "deep-dive",
+      "cover_image": "https://images.theconversation.com/files/776367/original/file-20261204-62-tc5h9.jpg?ixlib=rb-4.1.1&rect=0%2C1159%2C6941%2C3470&q=45&auto=format&w=1356&h=668&fit=crop",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
       "id": "2026-11-23-the-conversation-how-did-the-cop31-climate-agreement-fall-apart-and-what-happ",
       "url_hash": "427309178e0ec409a559e8e9e25f505c55e7b74e093b4332108d9de0713b13dd",
       "canonical_url": "https://theconversation.com/how-did-the-cop31-climate-agreement-fall-apart-and-what-happens-now-296994",
@@ -1497,6 +1596,30 @@
       "cover_image": "",
       "vocab_count": 15,
       "parser_mode": "llm"
+    },
+    {
+      "id": "2026-11-23-aeon-a-colossal-oscillation",
+      "url_hash": "a7736a7f2d1fcd096e34a6bcdbcafadf770a07a2ed40e7f7128417b4e43bf463",
+      "canonical_url": "https://aeon.co/essays/what-can-we-learn-from-the-past-experience-of-el-nino",
+      "title": "A colossal oscillation",
+      "editorial_note": "",
+      "source": "Aeon",
+      "source_id": "aeon",
+      "published_at": "2026-11-23",
+      "updated_at": "2026-12-21T01:25:45+00:00",
+      "score": 8.47,
+      "difficulty": "B1",
+      "word_count": 4297,
+      "read_time_min": 22,
+      "tags": [
+        "General",
+        "Essay"
+      ],
+      "primary_category": "general",
+      "content_type": "essay",
+      "cover_image": "https://images.aeonmedia.co/images/db143ee5-8693-43d5-a478-870c77a733a7/trevor-farrer-bom-.jpg?width=1200&quality=75&format=jpeg",
+      "vocab_count": 12,
+      "parser_mode": "rule"
     },
     {
       "id": "2026-11-22-quanta-the-constraint-that-replaced-a-paradox",
