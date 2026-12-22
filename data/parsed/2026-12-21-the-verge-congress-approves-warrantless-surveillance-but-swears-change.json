@@ -1,0 +1,316 @@
+{
+  "id": "2026-12-21-the-verge-congress-approves-warrantless-surveillance-but-swears-change",
+  "url_hash": "8e9a121d2cb8f843fad9344e22cbdb041bffd8a49f85632f202474b6377b7f28",
+  "title": "Congress approves warrantless surveillance — but swears change is coming",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Gaby Del Valle",
+  "published_at": "2026-12-21",
+  "original_url": "https://www.theverge.com/tech/1060653/fisa-section-702-extension-passed",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/STK471_Government_Surveillance_CVirginia_E.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "local_cover": "media/2026-12-21-the-verge-congress-approves-warrantless-surveillance-but-swears-change/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/STK471_Government_Surveillance_CVirginia_E.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200": "media/2026-12-21-the-verge-congress-approves-warrantless-surveillance-but-swears-change/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/STK471_Government_Surveillance_CVirginia_E.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-21-the-verge-congress-approves-warrantless-surveillance-but-swears-change/img_e669139c.webp"
+  },
+  "tags": [
+    "Analysis",
+    "Policy",
+    "Privacy",
+    "Report"
+  ],
+  "primary_category": "society-policy",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 842,
+  "read_time_min": 5,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-22T01:26:25+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying authority that lets the federal governme…",
+    "takeaways": [
+      "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Fo…",
+      "Until last weekend, Clayton, Patel, and Trump were seen as obstacles to reform, not champions of it. Clayton was report…",
+      "“Giving the government the power to bypass the courts to access our emails, text logs and location data for any period…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-21。",
+    "structure": "全文 14 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying authority that lets the federal government intercept foreigners’ communications without a warrant. The Senate’s 73-25 vote came early Sunday morning, not long after midnight. President Donald Trump is expected to sign the extension into law.",
+      "zh": "经过一场旷日持久的斗争和深夜投票，国会最终成功重新授权了《外国情报监视法》第 702 条，这是一个有争议的间谍机构，允许联邦政府在没有搜查令的情况下拦截外国人的通信。周日凌晨，午夜过后不久，参议院以 73 比 25 的投票结果进行了投票。唐纳德·特朗普总统预计将签署延期成为法律。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Congress approves warrantless surveillance — but swears change is coming",
+      "zh": "国会批准无证监视——但发誓变革即将到来",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "The Senate renewed Section 702 of FISA in a late-night weekend vote, but even its backers say reforms are right around the corner.",
+      "zh": "参议院在周末深夜投票中更新了《外国情报监视法案》第 702 条，但即使其支持者也表示改革即将到来。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![STK471_Government_Surveillance_CVirginia_E](https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/STK471_Government_Surveillance_CVirginia_E.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "But, as is often the case with FISA, there’s a catch: Section 702 is extended only until mid-June, at which point it will lapse unless Congress reauthorizes it again. This isn’t the first time Congress has kicked the FISA can down the road this year, but unlike previous short-term extensions, this one includes hints of future reforms.",
+      "zh": "但是，正如 FISA 的常见情况一样，有一个问题：第 702 条仅延长至 6 月中旬，届时除非国会再次重新授权，否则该条款将失效。这并不是国会今年第一次取消 FISA 的期限，但与之前的短期延期不同，这次包含了未来改革的暗示。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "The bill itself didn’t include the changes that privacy advocates have been asking for. There was neither a warrant requirement nor an end to the so-called “backdoor search” loophole that lets intelligence agencies sweep up Americans’ communications under the guise of surveilling foreign targets. After the extension passed in the House last week, Sen. Mike Lee (R-UT) said he’d hold up a vote in the Senate to get a warrant requirement on the books.",
+      "zh": "该法案本身并未包括隐私倡导者一直要求的改变。既没有搜查令要求，也没有结束所谓的“后门搜索”漏洞，该漏洞让情报机构以监视外国目标为幌子，全面扫荡美国的通讯。上周众议院通过延期后，参议员迈克·李（R-UT）表示，他将推迟参议院的投票，以将搜查令要求写入案文。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Lee relented after speaking with FBI director Kash Patel and director of national intelligence Jay Clayton. Shortly after midnight on Sunday, he dropped his objection to the Senate vote, allowing it to move forward. But Lee didn’t vote for the reauthorization, which he said lacked “nascent and necessary reforms” like a warrant requirement. “However, I look forward to supporting the version we will build over the next six months to protect the Fourth Amendment rights of all Americans,” he wrote on X. “We are all fortunate to have Jay Clayton, Kash Patel, and President Trump as willing partners in this ongoing effort.”",
+      "zh": "在与联邦调查局局长卡什·帕特尔和国家情报总监杰伊·克莱顿交谈后，李的态度软化了。周日午夜过后不久，他放弃了对参议院投票的反对，允许投票继续进行。但李并没有投票支持重新授权，他说重新授权缺乏像搜查令要求这样的“新生和必要的改革”。 “不过，我期待支持我们将在未来六个月内构建的版本，以保护所有美国人的第四修正案权利，”他在 X 上写道。“我们都很幸运，有杰伊·克莱顿、卡什·帕特尔和特朗普总统作为这项持续努力的自愿合作伙伴。”",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Until last weekend, Clayton, Patel, and Trump were seen as obstacles to reform, not champions of it. Clayton was reportedly pressuring lawmakers from both parties to pass an extension of Section 702 and challenged the idea that Congress could wait until the early months of the new year to renew the spying provisions. Surveillance hawks went on the offensive, even claiming FISA helped uncover Nvidia CEO Jensen Huang’s affair with an alleged Chinese spy. The White House said FISA “protects American lives” by thwarting drug cartels and terrorist networks. White House communications director Steven Cheung challenged privacy advocates’ claim that Section 702 is used to surveil US citizens — even though Trump himself previously claimed that the Biden administration used Section 702 to spy on his campaign.",
+      "zh": "直到上周末，克莱顿、帕特尔和特朗普还被视为改革的障碍，而不是改革的拥护者。据报道，克莱顿正在向两党议员施压，要求其通过延长第 702 条的期限，并对国会可以等到新年伊始才更新间谍条款的想法提出质疑。监控鹰派继续进攻，甚至声称 FISA 帮助揭露了 Nvidia 首席执行官黄仁勋与一名涉嫌中国间谍的恋情。白宫表示，FISA 通过挫败贩毒集团和恐怖分子网络来“保护美国人的生命”。白宫通讯主管史蒂文·张 (Steven Cheung) 对隐私权倡导者关于第 702 条用于监视美国公民的说法提出了质疑，尽管特朗普本人此前声称拜登政府使用第 702 条来监视他的竞选活动。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The idea that Congress will finally meaningfully reform FISA — and that Trump, of all people, is on board — may seem hard to believe, especially given congressional leaders’ yearlong effort to prevent lawmakers from voting on a warrant requirement. But privacy advocates on both sides of the aisle are cautiously optimistic that the incoming blue wave may finally give them the votes they need. The effort to reform FISA has been bipartisan — and so has the push to ram through a reauthorization before the end of the year. Whether newly elected Democrats move the needle is anyone’s guess.",
+      "zh": "国会最终将有意义地改革《外国情报监视法案》——而特朗普在所有人中也参与其中——的想法似乎很难相信，特别是考虑到国会领导人一年来一直努力阻止立法者就搜查令要求进行投票。但两党的隐私倡导者都谨慎乐观地认为，即将到来的蓝色浪潮可能最终会给他们带来所需的选票。两党都在努力改革《外国情报监视法案》，并推动在年底前通过重新授权。新当选的民主党人是否会有所作为，谁也说不准。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Other abuses of FISA may soon come to light. The recent extension doesn’t let the Foreign Intelligence Surveillance Court (FISC) recertify the powers of Section 702 again ahead of its June 17th expiration, which is the reason why the surveillance authority remained in place even though it technically lapsed in June, after Congress failed to reauthorize it beyond a short-term extension.",
+      "zh": "其他滥用 FISA 的行为可能很快就会曝光。最近的延期并没有让外国情报监视法院 (FISC) 在 6 月 17 日到期之前再次重新认证第 702 条的权力，这就是为什么在国会未能在短期延期后重新授权监视权后，尽管该监视权在 6 月技术上失效，但仍保留了下来。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "“When the bill date ends, FISA ends,” Rep. Pramila Jayapal (D-WA) said on the House floor on December 16th. The bill also requires the FISC to release opinions that lawmakers say reveal how the program is being abused.",
+      "zh": "12 月 16 日，众议员普拉米拉·贾亚帕尔 (D-WA) 在众议院表示：“法案日期结束后，FISA 也随之结束。”该法案还要求 FISC 发布立法者所说的意见，揭示该计划是如何被滥用的。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "“The administration has now finally agreed to end the suppression — the cover-up — of the spring 2026 Foreign Intelligence Surveillance Court opinion which reveals fundamental problems with the way the intelligence community has been treating our privacy interests, and our Fourth Amendment rights, in its use of the FISA database,” Rep. Jamie Raskin (D-MD) said on the House floor.",
+      "zh": "“政府现在终于同意结束对 2026 年春季外国情报监视法院意见的压制和掩盖，该意见揭示了情报界在使用 FISA 数据库时对待我们的隐私利益和第四修正案权利的方式存在根本问题，”众议员杰米·拉斯金 (D-MD) 在众议院表示。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Privacy advocates are cautiously optimistic that the revelations prompted by this short-term exemption will open the door to real reforms.",
+      "zh": "隐私权倡导者谨慎乐观地认为，这种短期豁免所引发的披露将为真正的改革打开大门。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "“Giving the government the power to bypass the courts to access our emails, text logs and location data for any period of time is a mistake. That being said, we’re now in a better position than ever to win real FISA reform with warrant requirements,” Hajar Hammado, senior policy advisor at the advocacy group Demand Progress, said in a statement. “The next six months will be crucial and our bipartisan coalition is prepared to hold Congress and the White House to their word. There is no viable next step on FISA that doesn’t involve real reform with real warrant requirements.”",
+      "zh": "“赋予政府在任何时间段内绕过法院访问我们的电子邮件、文本日志和位置数据的权力都是错误的。话虽如此，我们现在比以往任何时候都更有能力赢得真正的 FISA 改革，”需求进步倡导组织的高级政策顾问哈贾尔·哈马多 (Hajar Hammado) 在一份声明中表示。 “接下来的六个月至关重要，我们的两党联盟已准备好让国会和白宫信守诺言。如果不涉及真正的改革和真正的授权要求，FISA 的下一步就不可能可行。”",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "under the guise of",
+      "surface": "under the guise of",
+      "context_en": "There was neither a warrant requirement nor an end to the so-called “backdoor search” loophole that lets intelligence agencies sweep up Americans’ communications under the guise of surveilling foreign targets.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "假借…的名义",
+      "note": "外刊高频地道搭配",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "even though",
+      "surface": "even though",
+      "context_en": "White House communications director Steven Cheung challenged privacy advocates’ claim that Section 702 is used to surveil US citizens — even though Trump himself previously claimed that the Biden administration used Section 702 to spy on his campaign.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "尽管；即使",
+      "note": "外刊高频地道搭配",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "come to light",
+      "surface": "come to light",
+      "context_en": "Other abuses of FISA may soon come to light.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "显露；被发现",
+      "note": "外刊高频地道搭配",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "late-night",
+      "surface": "late-night",
+      "context_en": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying authority that lets the federal government intercept foreigners’ communications without a warrant.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "属于或与深夜时间有关的",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "reauthorizing",
+      "surface": "reauthorizing",
+      "context_en": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying authority that lets the federal government intercept foreigners’ communications without a warrant.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "重新授权",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "intelligence",
+      "surface": "Intelligence",
+      "context_en": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying authority that lets the federal government intercept foreigners’ communications without a warrant.",
+      "phonetic": "/ɪnˈtɛl.ɪ.d͡ʒəns/",
+      "pos": "n.",
+      "meaning_zh": "思维能力，特别是理解原理、真理、事实或意义、获取知识并将其应用于实践的能力；理解和学习的能力。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "surveillance",
+      "surface": "Surveillance",
+      "context_en": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying authority that lets the federal government intercept foreigners’ communications without a warrant.",
+      "phonetic": "/səɹˈveɪ.ləns/",
+      "pos": "n.",
+      "meaning_zh": "密切观察个人或群体；受到怀疑的人。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "controversial",
+      "surface": "controversial",
+      "context_en": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying authority that lets the federal government intercept foreigners’ communications without a warrant.",
+      "phonetic": "/kɒn.tɹə.ˈvɜː.sjəl/",
+      "pos": "adj.",
+      "meaning_zh": "【英】Arousing controversy—a debate or discussion of opposing opinions.（机翻暂不可用）",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "government",
+      "surface": "government",
+      "context_en": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying authority that lets the federal government intercept foreigners’ communications without a warrant.",
+      "phonetic": "/ˈɡʌvə(n)mənt/",
+      "pos": "n.",
+      "meaning_zh": "有权制定和/或执行法律以控制国家、土地、人民或组织的机构。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "warrantless",
+      "surface": "warrantless",
+      "context_en": "Congress approves warrantless surveillance — but swears change is coming",
+      "phonetic": "/ˈwɒɹəntləs/",
+      "pos": "adj.",
+      "meaning_zh": "（搜查、逮捕等）在没有搜查令的情况下进行。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "reauthorizes",
+      "surface": "reauthorizes",
+      "context_en": "But, as is often the case with FISA, there’s a catch: Section 702 is extended only until mid-June, at which point it will lapse unless Congress reauthorizes it again.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "重新授权",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "short-term",
+      "surface": "short-term",
+      "context_en": "This isn’t the first time Congress has kicked the FISA can down the road this year, but unlike previous short-term extensions, this one includes hints of future reforms.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "属于或关于不久的或不久的将来的。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "After a long, drawn-out battle and a late-night vote, Congress finally succeeded in reauthorizing Section 702 of the Foreign Intelligence Surveillance Act, a controversial spying authority that lets the federal government intercept foreigners’ communications without a warrant.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 37 词",
+      "zh": "经过一场旷日持久的斗争和深夜投票，国会最终成功重新授权了《外国情报监视法》第 702 条，这是一个有争议的间谍机构，允许联邦政府在没有搜查令的情况下拦截外国人的通信。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "But, as is often the case with FISA, there’s a catch: Section 702 is extended only until mid-June, at which point it will lapse unless Congress reauthorizes it again.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 29 词",
+      "zh": "但是，正如 FISA 的常见情况一样，有一个问题：第 702 条仅延长至 6 月中旬，届时除非国会再次重新授权，否则该条款将失效。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "This isn’t the first time Congress has kicked the FISA can down the road this year, but unlike previous short-term extensions, this one includes hints of future reforms.",
+      "structure": "并列/分句结构 · 共 28 词",
+      "zh": "这并不是国会今年第一次取消 FISA 的期限，但与之前的短期延期不同，这次包含了未来改革的暗示。"
+    },
+    {
+      "id": "s4",
+      "para_index": 5,
+      "en": "There was neither a warrant requirement nor an end to the so-called “backdoor search” loophole that lets intelligence agencies sweep up Americans’ communications under the guise of surveilling foreign targets.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 30 词",
+      "zh": "既没有搜查令要求，也没有结束所谓的“后门搜索”漏洞，该漏洞让情报机构以监视外国目标为幌子，全面扫荡美国的通讯。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

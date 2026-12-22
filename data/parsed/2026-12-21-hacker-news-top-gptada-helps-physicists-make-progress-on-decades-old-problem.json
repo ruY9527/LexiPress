@@ -1,0 +1,382 @@
+{
+  "id": "2026-12-21-hacker-news-top-gptada-helps-physicists-make-progress-on-decades-old-problem",
+  "url_hash": "446ffdd3202a17c57ae8693bda3e6d6d9657f7ed4f613fc3541b1dcf54cee1b3",
+  "title": "GPT‑Ada helps physicists make progress on decades-old problems",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "chaos_emergent",
+  "published_at": "2026-12-21",
+  "original_url": "https://openai.com/index/gpt-ada-physics",
+  "cover_image": "https://images.ctfassets.net/kftzwdyauwt9/40wYLXg7dbuWhmEG2LOvmS/b550ff57f9add47eb109352129400191/gpt-ada-physics-surface-social.jpg?w=1600&h=900&fit=fill",
+  "local_cover": "media/2026-12-21-hacker-news-top-gptada-helps-physicists-make-progress-on-decades-old-problem/cover.webp",
+  "local_media": {
+    "https://images.ctfassets.net/kftzwdyauwt9/40wYLXg7dbuWhmEG2LOvmS/b550ff57f9add47eb109352129400191/gpt-ada-physics-surface-social.jpg?w=1600&h=900&fit=fill": "media/2026-12-21-hacker-news-top-gptada-helps-physicists-make-progress-on-decades-old-problem/cover.webp",
+    "https://images.ctfassets.net/kftzwdyauwt9/6eb8Ewv0N2BCFj21ZovBYD/6b9cd6a573e666642b7c1a97c1158903/gpt-ada-casimir-force.jpg?w=3840&q=90&fm=webp": "media/2026-12-21-hacker-news-top-gptada-helps-physicists-make-progress-on-decades-old-problem/img_44014bc5.webp"
+  },
+  "tags": [
+    "AI",
+    "Quantum"
+  ],
+  "primary_category": "science",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 974,
+  "read_time_min": 5,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-22T01:24:54+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Accelerating scientific discovery is one of the most promising ways AI could benefit humanity. In two new preprints, physicists describe how they used GPT‐Ada, the first model available through the OpenAI Voyager progra…",
+    "takeaways": [
+      "Accelerating scientific discovery is one of the most promising ways AI could benefit humanity. In two new preprints, ph…",
+      "The three physicists worked with the model to devise a series of checks on the model’s stability and carry out the nume…",
+      "This advance could help physicists study the full real-time dynamics of the Standard Model on classical and quantum com…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-21。",
+    "structure": "全文 21 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Accelerating scientific discovery is one of the most promising ways AI could benefit humanity. In two new preprints, physicists describe how they used GPT‐Ada, the first model available through the OpenAI Voyager program, to make progress on problems that physicists have pursued for decades.",
+      "zh": "加速科学发现是人工智能造福人类最有前途的方式之一。在两份新的预印本中，物理学家描述了他们如何使用 GPT-Ada（通过 OpenAI Voyager 计划提供的第一个模型）来在物理学家数十年来追求的问题上取得进展。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "One paper builds on previous research by many physicists to synthesize the simplest model yet of an accelerating universe in M-theory, a leading approach to unifying gravity and quantum mechanics. Accelerated expansion depends on an intricate balance of forces, including those arising from quantum fluctuations, which the study authors were able to calculate with unusual precision.",
+      "zh": "一篇论文以许多物理学家之前的研究为基础，在 M 理论中合成了迄今为止最简单的加速宇宙模型，M 理论是统一引力和量子力学的领先方法。加速膨胀取决于复杂的力平衡，包括由量子涨落引起的力平衡，研究作者能够以异常精确的方式计算出量子涨落。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "The other describes a way to simulate the fundamental particles that comprise matter over time, while preventing unwanted particles from distorting those simulations. The advance brings physicists closer to simulating, in real-time, how all particles in the Standard Model interact.",
+      "zh": "另一种描述了一种随着时间的推移模拟构成物质的基本粒子的方法，同时防止不需要的粒子扭曲这些模拟。这一进步使物理学家更接近实时模拟标准模型中所有粒子如何相互作用。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "A simpler model of an accelerating universe",
+      "zh": "加速宇宙的更简单模型",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "In a new preprint(opens in a new window), physicists G. Bruno De Luca, Eva Silverstein, and Gonzalo Torroba describe how GPT‐Ada helped them develop a simpler model of accelerated cosmic expansion than researchers had seen before.",
+      "zh": "在一份新的预印本（在新窗口中打开）中，物理学家 G. Bruno De Luca、Eva Silverstein 和 Gonzalo Torroba 描述了 GPT-Ada 如何帮助他们开发出比研究人员以前见过的更简单的加速宇宙膨胀模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "In 1998, astronomers studying distant exploding stars(opens in a new window) discovered that the expansion of our universe is speeding up. For nearly three decades, physicists have investigated how that could happen within a theory that brings gravity and quantum mechanics together.",
+      "zh": "1998 年，研究遥远爆炸恒星(opens in a new window)的天文学家发现，我们的宇宙正在加速膨胀。近三十年来，物理学家一直在研究如何在将引力和量子力学结合在一起的理论中实现这一点。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "One leading candidate, M‐theory, includes extra dimensions of space that could be curled up too tightly for us to notice. One of the challenges is finding the right balance of forces to keep those dimensions small while the three familiar dimensions expand faster and faster. Many researchers have contributed important work toward this goal.",
+      "zh": "M 理论是一个主要的候选者，它包含了额外的空间维度，这些维度可能会卷得太紧以至于我们无法注意到。挑战之一是找到适当的力量平衡，以保持这些维度较小，同时三个熟悉的维度扩张得越来越快。许多研究人员为这一目标做出了重要的工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "In earlier work(opens in a new window), physicists De Luca, Silverstein, and Torroba showed how a force arising from quantum fluctuations in empty space, known as the Casimir force, could help maintain that balance.",
+      "zh": "在早期的工作中（在新窗口中打开），物理学家德卢卡、西尔弗斯坦和托罗巴展示了真空中量子涨落产生的力（称为卡西米尔力）如何帮助维持这种平衡。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "For the new work, the model combined their approach with ideas developed over decades by several other groups of physicists highlighted in the preprint, including elements of early works by Giddings, Kachru, and Polchinski(opens in a new window); Horava and Witten(opens in a new window); and many others. The result was the simplest model yet of stable, accelerating expansion in M-theory.",
+      "zh": "对于这项新工作，该模型将他们的方法与预印本中强调的其他几组物理学家几十年来发展的想法结合起来，包括吉丁斯、卡赫鲁和波尔钦斯基早期作品的元素（在新窗口中打开）；霍拉瓦和维滕（在新窗口中打开）；以及许多其他人。结果是 M 理论中迄今为止最简单的稳定、加速扩张的模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "This simplicity, along with the gentle spacetime curvature of the model, enables relatively precise calculations of its behavior.",
+      "zh": "这种简单性以及模型温和的时空曲率使得能够相对精确地计算其行为。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "The three physicists worked with the model to devise a series of checks on the model’s stability and carry out the numerical calculations. If one of the extra dimensions stretched slightly, for example, would it return to its original size or keep growing?",
+      "zh": "三位物理学家利用该模型设计了一系列对模型稳定性的检查并进行了数值计算。例如，如果其中一个额外维度稍微拉伸，它会恢复到原来的大小还是继续增长？",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "The result gives physicists a more precise way to study the phenomenon of accelerated expansion within a theory of quantum gravity. The goal is to move closer to a model that explains the accelerating expansion of our own universe.",
+      "zh": "这一结果为物理学家提供了一种更精确的方法来研究量子引力理论中的加速膨胀现象。我们的目标是更接近解释我们宇宙加速膨胀的模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "![A bright point at the bottom of a potential energy basin shows where the Casimir force helps stabilize the cosmological model.](https://images.ctfassets.net/kftzwdyauwt9/6eb8Ewv0N2BCFj21ZovBYD/6b9cd6a573e666642b7c1a97c1158903/gpt-ada-casimir-force.jpg?w=3840&q=90&fm=webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The surface shows how potential energy varies with two of the many variables in our cosmological model. The bright spot and waves are an artist’s impression of the Casimir force, which helps stabilize the system at the bottom of the basin, where the energy is positive and drives accelerated expansion.",
+      "zh": "表面显示了势能如何随宇宙学模型中众多变量中的两个而变化。亮点和波浪是卡西米尔力的艺术想象，它有助于稳定盆地底部的系统，那里的能量为正并驱动加速扩张。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "A step towards fully simulating fundamental forces",
+      "zh": "迈向完全模拟基本力的一步",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "In a new preprint(opens in a new window), physicist Nathaniel Craig describes how he worked with GPT‐Ada to construct a way to simulate the full Standard Model over time.",
+      "zh": "在新的预印本（在新窗口中打开）中，物理学家 Nathaniel Craig 描述了他如何与 GPT-Ada 合作构建一种随时间推移模拟完整标准模型的方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The Standard Model describes the fundamental particles that make up matter and three of the four forces that act on them. For more than 50 years, physicists have worked to express the full theory on a grid of space and time, called a lattice. On it, they can calculate what theory predicts even when their usual approximations break down.",
+      "zh": "标准模型描述了构成物质的基本粒子以及作用于它们的四种力中的三种。 50 多年来，物理学家一直致力于在空间和时间网格（称为晶格）上表达完整的理论。在此基础上，即使通常的近似值不成立，他们也可以计算出理论的预测结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Some particles have a property called handedness, left- or right-handed, much like a left-handed glove looks like a right-handed glove in a mirror. The simplest rules for putting a left-handed particle on a grid also introduce an unwanted right-handed partner. The weak force, which is responsible for some kinds of radioactive decay, treats the two differently, limiting physicists’ ability to fully simulate the Standard Model on a lattice.",
+      "zh": "有些粒子具有一种称为旋手性的属性，即左手或右手，就像左手手套在镜子中看起来像右手手套一样。将左手粒子放在网格上的最简单规则也会引入不需要的右手粒子。弱力负责某些类型的放射性衰变，对两者的处理方式不同，限制了物理学家在晶格上完全模拟标准模型的能力。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "There are two ways to put the theory on a lattice: by turning all of space and time into a four-dimensional grid, or by turning space into a grid while keeping time as a continuous parameter. The former yields something akin to a photograph of the physics while the latter produces a movie. In a November post on our science blog, Craig described how he and GPT‐6 Astra tackled the challenge of creating the photograph of the Standard Model. Physicists already had a way to remove unwanted particle partners but still needed a consistent rule for how to add up different quantum contributions. Craig found the rule by comparing the same forces on a series of finer and finer grids. Astra helped him turn that idea into a proposed definition of the full Standard Model on a lattice, but could not simulate real-time physics.",
+      "zh": "有两种方法可以将理论放在格子上：将所有空间和时间变成一个四维网格，或者将空间变成一个网格，同时将时间保持为连续参数。前者产生类似于物理照片的东西，而后者则产生电影。在我们的科学博客上的 11 月帖子中，Craig 描述了他和 GPT-6 Astra 如何应对创建标准模型照片的挑战。物理学家已经有办法去除不需要的粒子伙伴，但仍然需要一个一致的规则来计算不同的量子贡献。克雷格通过在一系列越来越精细的网格上比较相同的力，发现了这条规则。 Astra 帮助他将这个想法转化为晶格上完整标准模型的拟议定义，但无法模拟实时物理。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "The new work constructs the theory on a spatial lattice with continuous time. It presents a proof of principle that carefully designed interactions can prevent unwanted partners from appearing while preserving the required force laws. GPT‐Ada produced a proof that this could be done in principle while keeping the unwanted partners out of the calculation at low energies. Craig then worked with OpenAI models to put the method into practice.",
+      "zh": "这项新工作构建了具有连续时间的空间晶格理论。它提供了一个原理证明，即精心设计的交互可以防止不需要的伙伴出现，同时保留所需的力法。 GPT-Ada 证明了原则上可以做到这一点，同时将不需要的伙伴排除在低能量的计算之外。随后，Craig 使用 OpenAI 模型将该方法付诸实践。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "This advance could help physicists study the full real-time dynamics of the Standard Model on classical and quantum computers.",
+      "zh": "这一进展可以帮助物理学家研究经典和量子计算机上标准模型的完整实时动力学。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in principle",
+      "surface": "in principle",
+      "context_en": "GPT‐Ada produced a proof that this could be done in principle while keeping the unwanted partners out of the calculation at low energies.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "原则上",
+      "note": "外刊高频地道搭配",
+      "para_index": 19,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "break down",
+      "surface": "break down",
+      "context_en": "On it, they can calculate what theory predicts even when their usual approximations break down.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "分解；崩溃；出故障",
+      "note": "外刊高频地道搭配",
+      "para_index": 16,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "over time",
+      "surface": "over time",
+      "context_en": "The other describes a way to simulate the fundamental particles that comprise matter over time, while preventing unwanted particles from distorting those simulations.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "随着时间的推移",
+      "note": "外刊高频地道搭配",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "accelerating",
+      "surface": "Accelerating",
+      "context_en": "Accelerating scientific discovery is one of the most promising ways AI could benefit humanity.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "使移动得更快；加快…的运动；来增加速度。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "scientific",
+      "surface": "scientific",
+      "context_en": "Accelerating scientific discovery is one of the most promising ways AI could benefit humanity.",
+      "phonetic": "/ˌsaɪənˈtɪfɪk/",
+      "pos": "adj.",
+      "meaning_zh": "属于科学或与科学有关。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "physicists",
+      "surface": "physicists",
+      "context_en": "In two new preprints, physicists describe how they used GPT‐Ada, the first model available through the OpenAI Voyager program, to make progress on problems that physicists have pursued for decades.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "专门从事物理科学（尤其是专业水平）的人。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "synthesize",
+      "surface": "synthesize",
+      "context_en": "One paper builds on previous research by many physicists to synthesize the simplest model yet of an accelerating universe in M-theory, a leading approach to unifying gravity and quantum mechanics.",
+      "phonetic": "/ˈsɪnθəsaɪz/",
+      "pos": "v.",
+      "meaning_zh": "将两种或多种物质结合起来生产新产品。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "accelerated",
+      "surface": "Accelerated",
+      "context_en": "Accelerated expansion depends on an intricate balance of forces, including those arising from quantum fluctuations, which the study authors were able to calculate with unusual precision.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "使移动得更快；加快…的运动；来增加速度。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "fluctuations",
+      "surface": "fluctuations",
+      "context_en": "Accelerated expansion depends on an intricate balance of forces, including those arising from quantum fluctuations, which the study authors were able to calculate with unusual precision.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "像波浪一样的运动；朝这个和那个方向移动。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "fundamental",
+      "surface": "fundamental",
+      "context_en": "The other describes a way to simulate the fundamental particles that comprise matter over time, while preventing unwanted particles from distorting those simulations.",
+      "phonetic": "/ˌfʌndəˈmɛntəl/",
+      "pos": "adj.",
+      "meaning_zh": "与基础或基础有关；为基金会服务。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "preventing",
+      "surface": "preventing",
+      "context_en": "The other describes a way to simulate the fundamental particles that comprise matter over time, while preventing unwanted particles from distorting those simulations.",
+      "phonetic": "/pɹɪˈvɛntɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "停止（结果）；避免（做某事）。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "distorting",
+      "surface": "distorting",
+      "context_en": "The other describes a way to simulate the fundamental particles that comprise matter over time, while preventing unwanted particles from distorting those simulations.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "使某物变形、变形。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "In two new preprints, physicists describe how they used GPT‐Ada, the first model available through the OpenAI Voyager program, to make progress on problems that physicists have pursued for decades.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 30 词",
+      "zh": "在两份新的预印本中，物理学家描述了他们如何使用 GPT-Ada（通过 OpenAI Voyager 计划提供的第一个模型）来在物理学家数十年来追求的问题上取得进展。"
+    },
+    {
+      "id": "s2",
+      "para_index": 1,
+      "en": "One paper builds on previous research by many physicists to synthesize the simplest model yet of an accelerating universe in M-theory, a leading approach to unifying gravity and quantum mechanics.",
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "一篇论文以许多物理学家之前的研究为基础，在 M 理论中合成了迄今为止最简单的加速宇宙模型，M 理论是统一引力和量子力学的领先方法。"
+    },
+    {
+      "id": "s3",
+      "para_index": 1,
+      "en": "Accelerated expansion depends on an intricate balance of forces, including those arising from quantum fluctuations, which the study authors were able to calculate with unusual precision.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 26 词",
+      "zh": "加速膨胀取决于复杂的力平衡，包括由量子涨落引起的力平衡，研究作者能够以异常精确的方式计算出量子涨落。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "Bruno De Luca, Eva Silverstein, and Gonzalo Torroba describe how GPT‐Ada helped them develop a simpler model of accelerated cosmic expansion than researchers had seen before.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "Bruno De Luca、Eva Silverstein 和 Gonzalo Torroba 描述了 GPT-Ada 如何帮助他们开发出比研究人员以前见过的更简单的加速宇宙膨胀模型。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

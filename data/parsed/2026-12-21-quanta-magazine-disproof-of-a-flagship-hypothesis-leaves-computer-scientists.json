@@ -1,0 +1,672 @@
+{
+  "id": "2026-12-21-quanta-magazine-disproof-of-a-flagship-hypothesis-leaves-computer-scientists",
+  "url_hash": "1d9b9842e6a17293f8e65b4e2c821126d0d84c33b4ca0d19048941d00c6c8936",
+  "title": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+  "editorial_note": "",
+  "source": "Quanta Magazine",
+  "source_id": "quanta",
+  "author": "Erica Klarreich",
+  "published_at": "2026-12-21",
+  "original_url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221",
+  "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/eth-disproved-cr.Nash-Weerasekera-Social.webp",
+  "local_cover": "media/2026-12-21-quanta-magazine-disproof-of-a-flagship-hypothesis-leaves-computer-scientists/cover.webp",
+  "local_media": {
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/eth-disproved-cr.Nash-Weerasekera-Social.webp": "media/2026-12-21-quanta-magazine-disproof-of-a-flagship-hypothesis-leaves-computer-scientists/cover.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/eth-disproved-cr.Nash-Weerasekera-Lede-scaled.webp": "media/2026-12-21-quanta-magazine-disproof-of-a-flagship-hypothesis-leaves-computer-scientists/img_da0e0d84.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/RussellImpagialzzo-byJenniferSiegwart-BlueChairs-scaled.webp": "media/2026-12-21-quanta-magazine-disproof-of-a-flagship-hypothesis-leaves-computer-scientists/img_01bc7aa9.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/RyanWilliams-cr.KatherineTaylor-Window-scaled.webp": "media/2026-12-21-quanta-magazine-disproof-of-a-flagship-hypothesis-leaves-computer-scientists/img_afffac8a.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/Ryan-ODonnell_crCourtesy-of-Ryan-ODonnell-scaled.webp": "media/2026-12-21-quanta-magazine-disproof-of-a-flagship-hypothesis-leaves-computer-scientists/img_928fcce8.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/Bulb-end.webp": "media/2026-12-21-quanta-magazine-disproof-of-a-flagship-hypothesis-leaves-computer-scientists/img_56c8f7f0.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/12/FairDivision-crKristinaArmitage-srcNicolasPoussin-Default.webp": "media/2026-12-21-quanta-magazine-disproof-of-a-flagship-hypothesis-leaves-computer-scientists/img_6009d19b.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/11/net-resilience-cr.DVDP-Default.webp": "media/2026-12-21-quanta-magazine-disproof-of-a-flagship-hypothesis-leaves-computer-scientists/img_5c509253.webp"
+  },
+  "tags": [
+    "Computer science",
+    "AI"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2778,
+  "read_time_min": 14,
+  "score": 9.2,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-22T01:24:03+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "An AI model showed that 3SAT — a foundational problem involving on/off switches — is easier than anticipated. The consequences are vast.",
+    "takeaways": [
+      "An AI model showed that 3SAT — a foundational problem involving on/off switches — is easier than anticipated. The conse…",
+      "Since 3SAT connects to so many other problems, this hypothesis offered a new organizing principle that went beyond the…",
+      "Also in Computer Science"
+    ],
+    "background": "来自 Quanta Magazine，发布于 2026-12-21。",
+    "structure": "全文 71 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/eth-disproved-cr.Nash-Weerasekera-Lede-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "An AI model showed that 3SAT — a foundational problem involving on/off switches — is easier than anticipated. The consequences are vast.",
+      "zh": "人工智能模型表明，3SAT（涉及开关的基本问题）比预期更容易。后果是巨大的。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Nash Weerasekera for Quanta Magazine",
+      "zh": "纳什·韦拉塞克拉 (Nash Weerasekera) 为《Quanta》杂志拍摄",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "On October 21, the theoretical computer scientist Ryan Williams of the Massachusetts Institute of Technology emailed four prominent colleagues and asked them to entertain a hypothetical: Suppose OpenAI approached you about a momentous new breakthrough and asked you to “shepherd” it into a readable paper for human beings. What, he asked, would you do?",
+      "zh": "10 月 21 日，麻省理工学院的理论计算机科学家瑞安·威廉姆斯 (Ryan Williams) 给四位杰出同事发了电子邮件，要求他们考虑一个假设：假设 OpenAI 向您提出一项重大新突破，并要求您将其“引导”成人类可读的论文。他问，你会做什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "No one was fooled by his talk of hypotheticals. Whatever this breakthrough is, they urged, don’t hoard it — tell OpenAI to share it with the entire research community.",
+      "zh": "没有人被他的假设性言论所愚弄。他们敦促，无论这个突破是什么，都不要囤积它——告诉 OpenAI 与整个研究社区分享它。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Williams immediately called one of the four, Russell Impagliazzo of the University of California, San Diego, and told him the news: OpenAI had refuted a bedrock assumption about how quickly computer algorithms can solve problems, known as the exponential time hypothesis (ETH). The disproof confounded decades of work on understanding the difficulty of computational problems.",
+      "zh": "威廉姆斯立即给四人中的一位、加州大学圣地亚哥分校的 Russell Impagliazzo 打电话，告诉他这个消息：OpenAI 驳斥了关于计算机算法解决问题的速度的基本假设，即指数时间假说 (ETH)。这一反驳混淆了数十年来理解计算问题难度的工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "“I was very panicked,” Impagliazzo said. There’s “a big apparatus built on ETH that collapses.”",
+      "zh": "“我非常惊慌，”因帕利亚佐说。 “一个建立在 ETH 上的大型装置崩溃了”。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Five days later, OpenAI announced the news publicly. Within hours, Anthropic announced that it, too, had separately refuted the hypothesis.",
+      "zh": "五天后，OpenAI 公开宣布了这一消息。几个小时内，Anthropic 宣布它也单独驳斥了这一假设。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The news is one of the most shocking of the recent flood of AI-derived math and computer science discoveries. Many of these findings, most notably the proof of the famous Riemann hypothesis in November, have confirmed researchers’ widely held beliefs. Refuting ETH, by contrast, has upended one.",
+      "zh": "这一消息是最近人工智能衍生的数学和计算机科学发现中最令人震惊的消息之一。其中许多发现，尤其是 11 月著名的黎曼假设的证明，证实了研究人员广泛持有的信念。相比之下，反驳 ETH 则颠覆了这一点。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "“The whole field is turned a little bit upside down,” said Daniel Lokshtanov of the University of California, Santa Barbara.",
+      "zh": "“整个领域有点颠倒了，”加州大学圣巴巴拉分校的丹尼尔·洛克什塔诺夫说。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "The new work shows how to solve a problem called 3SAT much faster than most computer scientists thought was possible. 3SAT, which concerns how to satisfy certain logical rules, sits at the center of a web of interconnected computational questions ranging across all areas of science, mathematics, economics, and other disciplines. “3SAT equals computation,” said Emanuele Viola of Northeastern University. “It’s not a problem — it’s the problem.”",
+      "zh": "这项新工作展示了如何以比大多数计算机科学家想象的速度快得多的速度解决称为 3SAT 的问题。 3SAT 涉及如何满足某些逻辑规则，它位于科学、数学、经济学和其他学科所有领域的相互关联的计算问题网络的中心。 “3SAT 等于计算，”东北大学的 Emanuele Viola 说。 “这不是问题——这才是问题。”",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "![White-haired man sitting in a classroom.](https://www.quantamagazine.org/wp-content/uploads/2026/12/RussellImpagialzzo-byJenniferSiegwart-BlueChairs-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "When Russell Impagliazzo learned that a foundational conjecture he had posed in the late 1990s was wrong, he experienced a wave of panic: He’d have to reassess some of his most basic beliefs.",
+      "zh": "当 Russell Impagliazzo 得知他在 20 世纪 90 年代末提出的一个基本猜想是错误的时，他经历了一波恐慌：他必须重新评估自己的一些最基本的信念。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The exponential time hypothesis, which most computer scientists believed to be true until now, said roughly that there is no way to solve 3SAT that’s significantly faster than just trying every possible solution. Because 3SAT is connected to so many other problems, this hypothesis has become a load-bearing pillar in researchers’ efforts to understand the difficulty of a host of problems. In the quarter-century since ETH was formulated, computer scientists have proved hundreds, perhaps thousands, of results of the form, “If 3SAT is as hard as ETH says, then this other problem is hard too.”",
+      "zh": "到目前为止，大多数计算机科学家都相信指数时间假说是正确的，它粗略地说，解决 3SAT 的问题没有比尝试每一种可能的解决方案更快的方法。由于 3SAT 与许多其他问题相关，因此该假设已成为研究人员努力理解许多问题的难度的支撑支柱。自 ETH 提出以来的四分之一个世纪中，计算机科学家已经证明了数百甚至数千个以下形式的结果：“如果 3SAT 像 ETH 所说的那么难，那么其他问题也很难。”",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "With ETH refuted, the hardness of all these problems is now thrown into question. “We’re back to square one,” Impagliazzo said.",
+      "zh": "随着 ETH 被驳斥，所有这些问题的难度现在都受到质疑。 “我们又回到了原点，”因帕利亚佐说。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The development is perhaps most unsettling for cryptographers, who rely on hardness assumptions to guarantee secure encryption. Already, researchers have used the refutation of ETH to chip away at the hardness of several problems important to modern cryptography.",
+      "zh": "对于密码学家来说，这一发展可能是最令人不安的，他们依靠硬度假设来保证安全加密。研究人员已经利用 ETH 的反驳来消除对现代密码学重要的几个问题的难度。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The refutation has also made researchers question whether they have been too blithely confident in the central organizing principle of their field, an unproved hardness hypothesis called “P does not equal NP.”",
+      "zh": "这一反驳也让研究人员质疑他们是否对其领域的中心组织原则过于自信，即一种未经证实的硬度假设，称为“P 不等于 NP”。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "“We have to reevaluate all our beliefs,” said the MIT computer scientist Virginia Vassilevska Williams.",
+      "zh": "“我们必须重新评估我们所有的信念，”麻省理工学院计算机科学家维吉尼亚·瓦西列夫斯卡·威廉姆斯说。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Half a century ago, when computer scientists started classifying computational problems by hardness, they noticed what gradually emerged as a powerful dichotomy.",
+      "zh": "半个世纪前，当计算机科学家开始按硬度对计算问题进行分类时，他们注意到逐渐出现的强大二分法。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Some problems can be solved efficiently, which for computer scientists means there is an algorithm whose running time is at most “polynomial” — the size of the problem raised to some power. For example, you can alphabetize a list of n names in fewer than n2 steps. Such problems are said to belong to the class P.",
+      "zh": "有些问题可以有效解决，这对于计算机科学家来说意味着存在一种算法，其运行时间至多是“多项式”——问题的大小乘以某种幂。例如，您可以用不到 n2 个步骤按字母顺序排列 n 个姓名的列表。此类问题据说属于 P 类问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Other problems fit in an apparently different category: They seem hard to solve, but if someone hands you a proposed solution, you can easily check it. For instance, you might struggle to fit a bunch of items into a suitcase. But if someone else packs for you, then as long as you can get the suitcase to close, you know they were successful. Problems whose solutions are easy to check are said to belong to NP. This class includes both the problems in P and seemingly harder problems like suitcase packing.",
+      "zh": "其他问题属于明显不同的类别：它们似乎很难解决，但如果有人向您提供建议的解决方案，您可以轻松检查它。例如，您可能很难将一堆物品装入手提箱。但如果是别人帮你收拾行李，那么只要你能把行李箱关上，你就知道他们成功了。其解决方案易于检查的问题被称为属于 NP。本课程既包括 P 中的问题，也包括看似更难的问题（例如行李箱打包）。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The hardest problems in NP are extraordinarily diverse, ranging from finding a short route through a collection of cities to figuring out how a protein will fold to solving a large sudoku puzzle. But over the decades, computer scientists have discovered that nearly all these problems appear to be manifestations of the same underlying problem. “They stand and fall together,” said Ryan O’Donnell of Carnegie Mellon University.",
+      "zh": "NP 中最难的问题极其多样化，从寻找穿过一系列城市的捷径到弄清楚蛋白质如何折叠，再到解决大型数独难题。但几十年来，计算机科学家发现几乎所有这些问题似乎都是同一根本问题的表现。卡内基梅隆大学的瑞安·奥唐纳 (Ryan O’Donnell) 表示：“他们同甘共苦。”",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "At the heart of these interconnections is the problem known as SAT. Imagine a collection of light switches that can each be on or off. Suppose you have a set of rules the switches must obey, each of them something like, “If Switch 17 is off and Switch 22 is on, then Switch 152 must be on.” SAT asks: Is there a configuration of the switches that satisfies all the rules? (When each rule involves at most three switches, this problem is known as 3SAT.)",
+      "zh": "这些互连的核心是 SAT 问题。想象一下一组电灯开关，每个开关都可以打开或关闭。假设您有一组开关必须遵守的规则，每个规则都类似于“如果开关 17 关闭且开关 22 开启，则开关 152 必须开启”。 SAT询问：是否有满足所有规则的交换机配置？ （当每个规则最多涉及三个交换机时，此问题称为 3SAT。）",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "![Man sitting cross-legged on a windowsill.](https://www.quantamagazine.org/wp-content/uploads/2026/12/RyanWilliams-cr.KatherineTaylor-Window-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "When OpenAI reached out to Ryan Williams with a shocking result they had not yet made public, he sought the advice of some of his colleagues. Together, they helped the rest of the computer science community make sense of it.",
+      "zh": "当 OpenAI 联系 Ryan Williams 并得到一个尚未公开的令人震惊的结果时，他寻求了一些同事的建议。他们共同帮助计算机科学界的其他成员理解了这一点。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "In 1972, Richard Karp proved that 3SAT is “NP-complete,” meaning that every problem in NP can be efficiently translated into a 3SAT problem. So a fast algorithm for 3SAT — if one exists — would also solve all the other problems in NP.",
+      "zh": "1972年，理查德·卡普证明3SAT是“NP完全的”，这意味着NP中的每个问题都可以有效地转化为3SAT问题。因此，一种针对 3SAT 的快速算法（如果存在的话）也将解决 NP 中的所有其他问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "The 3SAT problem is “like a universal language,” Vassilevska Williams said.",
+      "zh": "Vassilevska Williams 表示，3SAT 问题“就像一种通用语言”。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Computer scientists often translate other problems into the language of 3SAT when trying to solve them. But though researchers have come up with powerful programs that efficiently solve most SAT puzzles that arise in the real world (they even hold an annual SAT-solving competition), no one has ever created a solver that is guaranteed to run in polynomial time for every possible 3SAT puzzle. The question of whether such a solver exists lies at the heart of the most prominent question in computer science: Are the hardest problems in NP genuinely harder than the problems in P? Or are NP and P actually the same class of problems?",
+      "zh": "计算机科学家在尝试解决其他问题时经常将其翻译成 3SAT 语言。但是，尽管研究人员已经开发出强大的程序，可以有效地解决现实世界中出现的大多数 SAT 难题（他们甚至举办一年一度的 SAT 解答竞赛），但没有人创建一个能够保证在多项式时间内运行每个可能的 3SAT 难题的求解器。这样的求解器是否存在的问题是计算机科学中最突出的问题的核心：NP 中最难的问题真的比 P 中的问题更难吗？或者 NP 和 P 实际上是同一类问题吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "If 3SAT has no fast solver, then neither do any of the other NP-complete problems, and P does not equal NP. That’s what most computer scientists believe. But they can’t prove it. As a rule, “it’s so much harder to prove a negative,” O’Donnell said.",
+      "zh": "如果 3SAT 没有快速求解器，那么任何其他 NP 完全问题也没有，并且 P 不等于 NP。这是大多数计算机科学家所相信的。但他们无法证明这一点。一般来说，“证明负面结果要困难得多，”奥唐纳说。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "But even if these problems truly are hard, that doesn’t mean they are all equally hard. If NP is indeed a larger world than P, researchers believe that it contains various domains. Mapping this territory is where the exponential time hypothesis comes in.",
+      "zh": "但即使这些问题确实很困难，也不意味着它们都同样困难。如果 NP 确实是一个比 P 更大的世界，研究人员认为它包含各种域。绘制这个区域的地图就是指数时间假说的用武之地。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "‘A Crazy Set of Coincidences’",
+      "zh": "“一系列疯狂的巧合”",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "If someone hands you a 3SAT puzzle, one way to check for a solution is simply to try every possible configuration of the switches. The trouble is that for n switches, you have 2n configurations to check — an “exponential” number, since the size of the puzzle is the exponent. Unlike polynomials, exponentials grow so quickly that they become unfathomably large as the size of the puzzle increases. For 300 switches, for instance, there are 2300 configurations, more than the estimated number of atoms in the observable universe.",
+      "zh": "如果有人给你一个 3SAT 难题，检查解决方案的一种方法就是尝试交换机的所有可能配置。问题在于，对于 n 个开关，您需要检查 2n 个配置——一个“指数”数，因为谜题的大小就是指数。与多项式不同，指数增长得如此之快，以至于随着谜题规模的增加，它们变得难以想象。例如，对于 300 个开关，就有 2300 种配置，超过了可观测宇宙中原子的估计数量。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Over the years, computer scientists figured out small improvements over this brute force approach, eventually creating a general 3SAT algorithm whose running time is about 1.307n. But that’s still exponential.",
+      "zh": "多年来，计算机科学家对这种强力方法进行了一些小的改进，最终创建了一个运行时间约为 1.307n 的通用 3SAT 算法。但这仍然是指数级的。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "No one expected a polynomial algorithm for 3SAT. But there are running times between exponential and polynomial — for instance, something like $latex 2^{\\sqrt{n}}$, which is called “subexponential.” Yet no one could find a subexponential algorithm for 3SAT either. In the late 1990s, Impagliazzo, along with Ramamohan Paturi of UCSD and Francis Zane, then at Bell Laboratories, codified this state of affairs into the exponential time hypothesis. ETH states that no 3SAT algorithm runs in less than exponential time.",
+      "zh": "没有人想到 3SAT 会出现一种多项式算法。但指数和多项式之间存在运行时间，例如 $latex 2^{\\sqrt{n}}$ 之类的东西，称为“次指数”。然而也没有人能找到 3SAT 的次指数算法。 20 世纪 90 年代末，Impagliazzo 与加州大学圣地亚哥分校的拉莫汉·帕图里 (Ramamohan Paturi) 以及当时在贝尔实验室的弗朗西斯·赞恩 (Francis Zane) 一起，将这种情况编入了指数时间假说。 ETH 规定 3SAT 算法的运行时间不低于指数时间。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Since 3SAT connects to so many other problems, this hypothesis offered a new organizing principle that went beyond the distinction between P and NP. Computer scientists have developed a more refined version of the web of interconnections among NP-complete problems in order to make hundreds of statements to the effect of: “If 3SAT needs exponential time, then this other problem does too.”",
+      "zh": "由于 3SAT 与许多其他问题相关，因此该假设提供了一种新的组织原则，超越了 P 和 NP 之间的区别。计算机科学家开发了一个更精细版本的 NP 完全问题之间的互连网络，以便做出数百个陈述，大意是：“如果 3SAT 需要指数时间，那么另一个问题也需要指数时间。”",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "It remained unknown whether 3SAT really did need exponential time. But for one problem after another, the best algorithm that researchers could find matched ETH’s prediction for what the best possible algorithm could be. Either this was “a crazy set of coincidences,” Lokshtanov said, or ETH was true.",
+      "zh": "目前尚不清楚 3SAT 是否真的需要指数时间。但对于一个又一个问题，研究人员能找到的最佳算法与 ETH 对最佳算法的预测相匹配。 Lokshtanov 表示，要么这是“一系列疯狂的巧合”，要么 ETH 是真的。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "Gradually, most computer scientists grew confident that the hypothesis was correct. “If you’d offered me a 1-to-1,000-odd bet the day before it was announced that [ETH] was refuted, this is a bet I would gladly take,” Lokshtanov said.",
+      "zh": "渐渐地，大多数计算机科学家开始相信这个假设是正确的。 “如果你在宣布 [ETH] 被驳斥的前一天向我提出 1 比 1,000 的赌注，我很乐意接受这个赌注，”Lokshtanov 说。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "All seemed well: Computer scientists had a framework with a huge amount of supporting evidence, that made strong predictions about the best algorithms for hundreds of computational problems. “We thought we had a pretty good understanding for many of the fundamental problems,” Lokshtanov said.",
+      "zh": "一切似乎都很好：计算机科学家拥有一个包含大量支持证据的框架，可以对数百个计算问题的最佳算法做出强有力的预测。 “我们认为我们对许多基本问题有了很好的理解，”洛克什塔诺夫说。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "Now, he said, “it turns out that all of that was completely flawed.”",
+      "zh": "现在，他说，“事实证明，这一切都是完全有缺陷的。”",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "A few weeks before OpenAI and Anthropic announced that ETH is false, a new discovery sent tremors through its foundations.",
+      "zh": "在 OpenAI 和 Anthropic 宣布 ETH 是假的几周前，一项新发现震惊了其基金会。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "ETH was the most powerful paradigm that computer scientists had for understanding hard problems, but it was not the only one. Over the years, researchers had proposed three additional fundamental hardness hypotheses. Each theorized that some particular problem was hard, and each formed a pillar that supported the hardness of an array of other problems.",
+      "zh": "ETH 是计算机科学家理解难题的最强大的范式，但它并不是唯一的范式。多年来，研究人员提出了另外三个基本硬度假设。每个人都认为某个特定问题很困难，并且每个人都形成了支撑一系列其他问题的难度的支柱。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "But on October 5, Vassilevska Williams and a colleague posted a paper describing a new Anthropic algorithm that undermined two of these pillars.",
+      "zh": "但 10 月 5 日，Vassilevska Williams 和一位同事发表了一篇论文，描述了一种新的人择算法，该算法破坏了其中两个支柱。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "After that, “we were all waiting for an attack on SAT,” Impagliazzo said, but most likely against a stronger — and therefore less plausible — version of ETH. “I don’t think we expected it to go all the way to negating ETH in one jump,” he said.",
+      "zh": "在那之后，“我们都在等待对 SAT 的攻击”，Impagliazzo 说，但很可能是针对更强大（因此不太可信）的 ETH 版本。他说：“我认为我们没想到它会一举否定 ETH。”",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "Yet that’s what happened. On October 26, OpenAI and Anthropic separately presented 3SAT algorithms that run in subexponential time, knocking down the broadest of the four hardness pillars. The new algorithms don’t just decide whether a given 3SAT puzzle has a solution — they even count the number of solutions, which O’Donnell calls “a much harder problem.”",
+      "zh": "然而事情就是这样发生的。 10 月 26 日，OpenAI 和 Anthropic 分别展示了在次指数时间内运行的 3SAT 算法，推翻了四个硬度支柱中最广泛的一个。新算法不仅决定给定的 3SAT 谜题是否有解决方案，甚至还计算解决方案的数量，奥唐纳称之为“一个更难的问题”。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "Within hours of the announcements, computer scientists were digging into the guts of the algorithms. O’Donnell has come to understand the OpenAI approach in terms of a translation from 3SAT to the problem of calculating the “permanent” of a certain type of matrix. Like 3SAT, the permanent problem — which computes a simple arithmetic combination of the entries in a matrix — had no known subexponential algorithm.",
+      "zh": "消息公布后的几个小时内，计算机科学家们就开始深入研究算法的核心内容。 O’Donnell 开始将 OpenAI 方法理解为从 3SAT 到计算某种类型矩阵的“永久”问题的转换。与 3SAT 一样，永久问题（计算矩阵中条目的简单算术组合）没有已知的次指数算法。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "To compute the relevant permanents quickly, the OpenAI strategy employed a standard technique called polynomial interpolation. The simplest version of this technique is familiar from high school algebra, where we learn that we can figure out the equation of a line if we know two points on it, or the equation of a parabola if we know three points.",
+      "zh": "为了快速计算相关的常量，OpenAI 策略采用了一种称为多项式插值的标准技术。这种技术的最简单版本在高中代数中很常见，我们知道如果我们知道直线上的两个点，就可以计算出直线的方程，如果我们知道三个点，就可以计算出抛物线的方程。",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "To compute the permanent of a matrix, the algorithm looks for a polynomial that has two important properties. It outputs the permanent you want when x = 0. And at certain other x values, it passes through what O’Donnell calls “islands of easiness,” spots where it outputs permanents that are easy to compute. The information you gather at these spots lets you reconstruct the entire polynomial (akin to how you use just a few points to determine those easier equations in high school). With the polynomial in hand, you can then calculate the permanent of your original matrix.",
+      "zh": "为了计算矩阵的常量，该算法寻找具有两个重要属性的多项式。当 x = 0 时，它会输出您想要的永久物。而在某些其他 x 值时，它会穿过奥唐纳所说的“轻松岛”，也就是它输出易于计算的永久物的地方。您在这些点收集的信息可以让您重建整个多项式（类似于您在高中时仅使用几个点来确定那些更简单的方程）。有了多项式，您就可以计算原始矩阵的永久值。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "All of this takes a subexponential amount of time — and then you translate it back to the language of 3SAT to answer your original question in subexponential time as well. (The Anthropic algorithm has some commonalities with this approach, but also important differences.)",
+      "zh": "所有这些都需要亚指数级的时间，然后您将其翻译回 3SAT 语言，以在亚指数级的时间内回答您的原始问题。 （人择算法与这种方法有一些共同点，但也有重要的区别。）",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "The algorithm combines ingredients that computer scientists have long known about. But there are thousands of such ingredients. How the OpenAI model found just the right recipe is “the part that really feels inhuman,” Lokshtanov said. It’s “a crazy thing inside a crazy thing inside a crazy thing. That their combination ends up working out is the thing that is mind-boggling to me.”",
+      "zh": "该算法结合了计算机科学家早已了解的成分。但这样的成分有数千种。 Lokshtanov 表示，OpenAI 模型如何找到正确的配方是“真正让人感觉不人道的部分”。这是“疯狂的事情里面疯狂的事情里面疯狂的事情。他们的结合最终成功了，这让我难以置信。”",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "Researchers must now figure out the implications of losing this central pillar of their theory of hardness. The refutation of ETH implies that some problems related to 3SAT also have subexponential algorithms.",
+      "zh": "研究人员现在必须弄清楚失去硬度理论这一核心支柱的影响。 ETH 的反驳暗示与 3SAT 相关的一些问题也有次指数算法。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "But for many problems, a subexponential algorithm for 3SAT doesn’t prove anything about their hardness, one way or the other — it just wipes out computer scientists’ strongest reason for believing they are hard.",
+      "zh": "但对于许多问题，3SAT 的次指数算法并不能以某种方式证明它们的硬度——它只是消除了计算机科学家相信它们是困难的最有力的理由。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "Researchers are now searching for — and in some cases finding — faster algorithms for these problems, harnessing techniques from the new 3SAT algorithms. “I think we’ll get very fast theoretical algorithms for a lot of problems very quickly,” Vassilevska Williams said. “A lot of us are working way harder now, because we feel like we’re so close to getting more things.” Probably, Lokshtanov said, some of the new techniques will eventually also find their way into practical SAT solvers.",
+      "zh": "研究人员现在正在寻找（在某些情况下发现）更快的算法来解决这些问题，利用新的 3SAT 算法的技术。 “我认为我们很快就会得到解决很多问题的非常快的理论算法，”瓦西列夫斯卡·威廉姆斯说。 “我们中的很多人现在都更加努力地工作，因为我们觉得我们已经非常接近获得更多的东西了。” Lokshtanov 说，一些新技术最终可能会进入实用的 SAT 求解器中。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "![Man standing in front of a wall.](https://www.quantamagazine.org/wp-content/uploads/2026/12/Ryan-ODonnell_crCourtesy-of-Ryan-ODonnell-scaled.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "Ryan O’Donnell immediately sought to understand OpenAI’s convoluted disproof of the exponential time hypothesis.",
+      "zh": "Ryan O’Donnell 立即试图理解 OpenAI 对指数时间假说的复杂反驳。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "Courtesy of Ryan O’Donnell",
+      "zh": "由瑞安·奥唐纳提供",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "It’s likely, computer scientists say, that algorithmic speedups will come for many of the supposedly hard problems that form the basis of cryptography. Already, researchers have posted papers that use the new techniques to create better algorithms for integer factorization, discrete logarithm problems, and structured lattice problems — all of which are central to important cryptographic protocols.",
+      "zh": "计算机科学家表示，算法加速很可能会解决许多所谓的构成密码学基础的难题。研究人员已经发表了论文，利用新技术为整数分解、离散对数问题和结构化晶格问题创建更好的算法——所有这些都是重要的密码协议的核心。",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "While these advances haven’t created immediate security concerns, “there’s really a zoo of conjectures in cryptography,” Viola said. “Most likely, many of them will fall now.”",
+      "zh": "虽然这些进步并没有立即引起安全问题，但“密码学领域确实有很多猜想，”维奥拉说。 “很可能，他们中的许多人现在就会倒下。”",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "With the loss of ETH as a unifying principle, the landscape of hard problems will likely prove more heterogeneous than people thought. In retrospect, Lokshtanov said, the “crazy set of coincidences” that researchers observed probably represents some kind of collective blind spot.",
+      "zh": "随着 ETH 作为统一原则的消失，难题的前景可能会比人们想象的更加多样化。洛克什塔诺夫说，回想起来，研究人员观察到的“一系列疯狂的巧合”可能代表了某种集体盲点。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "“The blind spot made an illusion of things being organized in a nice and neat way,” he said. “Probably reality is much more weird and jagged.”",
+      "zh": "“盲点让人产生一种错觉，以为事情正在以一种美好而整洁的方式组织起来，”他说。 “现实可能更加怪异和锯齿状。”",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "To date, one of the four hardness pillars still stands: the orthogonal vectors hypothesis, a conjecture about the hardness of a different problem. But some computer scientists anticipate that it too will soon fall.",
+      "zh": "迄今为止，四个硬度支柱之一仍然存在：正交向量假设，这是关于不同问题的硬度的猜想。但一些计算机科学家预计它也将很快下降。",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "“We’re waiting for it to be disproved now, rather than actually believing that it’s true,” Impagliazzo said. “My guess is orthogonal vectors won’t last until spring.”",
+      "zh": "“我们现在正在等待它被反驳，而不是真正相信它是真的，”因帕利亚佐说。 “我的猜测是正交向量不会持续到春天。”",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "The elephant in the room is the hypothesis that NP is larger than P. The new subexponential algorithms aren’t efficient enough to refute this hypothesis. Even so, by showing that certain problems are easier than they seemed, they have brought this core tenet into doubt.",
+      "zh": "房间里的大象是 NP 大于 P 的假设。新的次指数算法的效率不足以反驳这一假设。即便如此，通过证明某些问题比看起来更容易，他们对这一核心原则产生了怀疑。",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "“Our intuitions were wrong about the ability for algorithms to progress,” Impagliazzo said.",
+      "zh": "“我们对算法进步能力的直觉是错误的，”因帕利亚佐说。",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "Even the researchers who believe most staunchly that P does not equal NP are shaken by the new finding. In Lokshtanov’s mind, the likelihood that P equals NP has shifted from “never in a million years” to “at least a 1% chance.” A proof that P equals NP would usher in a transformed world: one where a host of problems in all areas of science would have efficient algorithms, and where many of the encryption methods underlying modern cryptography would likely break.",
+      "zh": "即使是最坚信 P 不等于 NP 的研究人员也对这一新发现感到震惊。在洛克什塔诺夫看来，P 等于 NP 的可能性已经从“一百万年内不会”转变为“至少有 1% 的机会”。 P 等于 NP 的证明将迎来一个转变的世界：在这个世界中，所有科学领域的许多问题都将有有效的算法，并且现代密码学背后的许多加密方法可能会被破解。",
+      "para_uid": ""
+    },
+    {
+      "index": 64,
+      "en": "Once the dust settles, computer scientists will have to assess which of their previous beliefs are salvageable.",
+      "zh": "一旦尘埃落定，计算机科学家将不得不评估他们之前的哪些信念是可以挽救的。",
+      "para_uid": ""
+    },
+    {
+      "index": 65,
+      "en": "“It might take a while to understand what is a safe hardness assumption to make,” said Ryan Williams, the MIT computer scientist who first got the news from OpenAI. “We probably need to wait a year or two at least, with AI models churning really hard at these problems, before we will really be assured of what the new foundation should be.”",
+      "zh": "最先从 OpenAI 获悉这一消息的麻省理工学院计算机科学家瑞安·威廉姆斯 (Ryan Williams) 表示：“可能需要一段时间才能理解什么是安全的硬度假设。” “我们可能至少需要等待一两年，人工智能模型在这些问题上会非常努力地搅动，然后我们才能真正确定新的基础应该是什么。”",
+      "para_uid": ""
+    },
+    {
+      "index": 66,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/Bulb-end.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 67,
+      "en": "Also in Computer Science",
+      "zh": "也在计算机科学领域",
+      "para_uid": ""
+    },
+    {
+      "index": 68,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/12/FairDivision-crKristinaArmitage-srcNicolasPoussin-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 69,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/11/net-resilience-cr.DVDP-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 70,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/11/LLMIntrospection-crKristinaArmitage-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "state of affairs",
+      "surface": "state of affairs",
+      "context_en": "In the late 1990s, Impagliazzo, along with Ramamohan Paturi of UCSD and Francis Zane, then at Bell Laboratories, codified this state of affairs into the exponential time hypothesis.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "事态；局面",
+      "note": "外刊高频地道搭配",
+      "para_index": 33,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "make sense of",
+      "surface": "make sense of",
+      "context_en": "Together, they helped the rest of the computer science community make sense of it.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "弄懂；理解",
+      "note": "外刊高频地道搭配",
+      "para_index": 24,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "rely on",
+      "surface": "rely on",
+      "context_en": "The development is perhaps most unsettling for cryptographers, who rely on hardness assumptions to guarantee secure encryption.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "依靠；取决于",
+      "note": "外刊高频地道搭配",
+      "para_index": 15,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "foundational",
+      "surface": "foundational",
+      "context_en": "An AI model showed that 3SAT — a foundational problem involving on/off switches — is easier than anticipated.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "一个或多个基金会的或与之相关的",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "anticipated",
+      "surface": "anticipated",
+      "context_en": "An AI model showed that 3SAT — a foundational problem involving on/off switches — is easier than anticipated.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "在（某人）之前采取行动，尤指阻止某项行动。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "考研"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "consequences",
+      "surface": "consequences",
+      "context_en": "The consequences are vast.",
+      "phonetic": "/ˈkɑnsɪkwɛnsɪz/",
+      "pos": "noun",
+      "meaning_zh": "跟随其所依赖的事物而来的事物；由因而产生的事物。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "theoretical",
+      "surface": "theoretical",
+      "context_en": "On October 21, the theoretical computer scientist Ryan Williams of the Massachusetts Institute of Technology emailed four prominent colleagues and asked them to entertain a hypothetical …",
+      "phonetic": "/ˌθi.əˈɹɛtɪkəl/",
+      "pos": "adj.",
+      "meaning_zh": "属于理论或与理论有关的；抽象的;不是经验性的。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "massachusetts",
+      "surface": "Massachusetts",
+      "context_en": "On October 21, the theoretical computer scientist Ryan Williams of the Massachusetts Institute of Technology emailed four prominent colleagues and asked them to entertain a hypothetical …",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "马萨诸塞州",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "technology",
+      "surface": "Technology",
+      "context_en": "On October 21, the theoretical computer scientist Ryan Williams of the Massachusetts Institute of Technology emailed four prominent colleagues and asked them to entertain a hypothetical …",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "colleagues",
+      "surface": "colleagues",
+      "context_en": "On October 21, the theoretical computer scientist Ryan Williams of the Massachusetts Institute of Technology emailed four prominent colleagues and asked them to entertain a hypothetical …",
+      "phonetic": "/ˈkɒliːɡz/",
+      "pos": "noun",
+      "meaning_zh": "专业人士、工作人员、学术人员或其他组织的资深成员；一个同事。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "hypothetical",
+      "surface": "hypothetical",
+      "context_en": "On October 21, the theoretical computer scientist Ryan Williams of the Massachusetts Institute of Technology emailed four prominent colleagues and asked them to entertain a hypothetical …",
+      "phonetic": "/ˌhaɪpəˈθɛtɪkl/",
+      "pos": "adj.",
+      "meaning_zh": "基于假设；推测性的",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "approached",
+      "surface": "approached",
+      "context_en": "On October 21, the theoretical computer scientist Ryan Williams of the Massachusetts Institute of Technology emailed four prominent colleagues and asked them to entertain a hypothetical …",
+      "phonetic": "/əˈpɹəʊtʃt/",
+      "pos": "verb",
+      "meaning_zh": "在地点或时间来到或走近；靠近；前进更近。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "考研",
+        "IELTS"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 3,
+      "en": "On October 21, the theoretical computer scientist Ryan Williams of the Massachusetts Institute of Technology emailed four prominent colleagues and asked them to entertain a hypothetical: Suppose OpenAI approached you about a momentous new breakthrough and asked you to “shepherd” it into a readable paper for human beings.",
+      "structure": "并列/分句结构 · 共 48 词",
+      "zh": "10 月 21 日，麻省理工学院的理论计算机科学家瑞安·威廉姆斯 (Ryan Williams) 给四位杰出同事发了电子邮件，要求他们考虑一个假设：假设 OpenAI 向您提出一项重大新突破，并要求您将其“引导”成人类可读的论文。"
+    },
+    {
+      "id": "s2",
+      "para_index": 5,
+      "en": "Williams immediately called one of the four, Russell Impagliazzo of the University of California, San Diego, and told him the news: OpenAI had refuted a bedrock assumption about how quickly computer algorithms can solve problems, known as the exponential time hypothesis (ETH).",
+      "structure": "并列/分句结构 · 共 42 词",
+      "zh": "威廉姆斯立即给四人中的一位、加州大学圣地亚哥分校的 Russell Impagliazzo 打电话，告诉他这个消息：OpenAI 驳斥了关于计算机算法解决问题的速度的基本假设，即指数时间假说 (ETH)。"
+    },
+    {
+      "id": "s3",
+      "para_index": 10,
+      "en": "The new work shows how to solve a problem called 3SAT much faster than most computer scientists thought was possible. 3SAT, which concerns how to satisfy certain logical rules, sits at the center of a web of interconnected computational questions ranging across all areas of science, mathematics, economics, and other disciplines.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 51 词",
+      "zh": "这项新工作展示了如何以比大多数计算机科学家想象的速度快得多的速度解决称为 3SAT 的问题。 3SAT 涉及如何满足某些逻辑规则，它位于科学、数学、经济学和其他学科所有领域的相互关联的计算问题网络的中心。"
+    },
+    {
+      "id": "s4",
+      "para_index": 12,
+      "en": "When Russell Impagliazzo learned that a foundational conjecture he had posed in the late 1990s was wrong, he experienced a wave of panic: He’d have to reassess some of his most basic beliefs.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when, that) · 共 33 词",
+      "zh": "当 Russell Impagliazzo 得知他在 20 世纪 90 年代末提出的一个基本猜想是错误的时，他经历了一波恐慌：他必须重新评估自己的一些最基本的信念。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

@@ -1,0 +1,606 @@
+{
+  "id": "2026-12-14-hacker-news-top-github-sponsors-is-still-not-paying-thousands-of-dollars-to",
+  "url_hash": "4c16f203507daadadf6b5b8c7d49452d48a7dab4f681778df1832c90bdeea6da",
+  "title": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "tadhglewis",
+  "published_at": "2026-12-14",
+  "original_url": "https://tadhglewis.dev/github-sponsors-not-paid",
+  "cover_image": "",
+  "local_cover": "",
+  "local_media": {},
+  "tags": [
+    "Engineering",
+    "Long Read"
+  ],
+  "primary_category": "engineering",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1018,
+  "read_time_min": 6,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-22T01:25:19+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+    "takeaways": [
+      "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+      "Original: Absolutely unprofessional and unacceptable form from them. I guess they only care when Hacker News flames the…",
+      "| @potatameister | #208563 | 24 Sep 2026 | 19 Oct 2026, after 3 to 4 months | not given | Ticket #4594910. GitHub flipp…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-14。",
+    "structure": "全文 61 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "GitHub Sponsors is still not paying thousands of dollars to open source devs",
+      "zh": "GitHub 赞助商仍未向开源开发者支付数千美元",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "TLDR: recently GitHub Sponsors took a $1k fee on a $1k donation from @hyperknot, while GitHub quickly fixed that bug due to bad publicity, they’re still ignoring another bug I reported in 2025 that’s withholding thousands of dollars from open source devs.",
+      "zh": "TLDR：最近 GitHub 赞助商从 @hyperknot 的 1000 美元捐款中收取了 1000 美元费用，尽管 GitHub 由于宣传不良而很快修复了该错误，但他们仍然忽略了我在 2025 年报告的另一个错误，该错误扣留了开源开发人员数千美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "In 2025, I had A$750 withheld for 131 days (months after their 60 day Terms of Service) and only received it after hassling support.",
+      "zh": "2025 年，我被扣留了 131 天（60 天服务条款后的几个月）750 澳元，并且在麻烦的支持后才收到。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "This bug is still present today and I tracked over A$5,553 that is unpaid or paid VERY late only after complaining. This is on the very low end and is likely tens of thousands as I only counted people complaining publicly.",
+      "zh": "这个错误今天仍然存在，我追踪到超过 5,553 澳元未支付或在投诉后才支付得很晚。这个数字非常低，可能有数万，因为我只统计了公开抱怨的人数。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "What’s worse is I directly contacted the COO and 2 other GitHub staff who apologised to @hyperknot and was blatantly ignored.",
+      "zh": "更糟糕的是，我直接联系了 COO 和另外​​ 2 名 GitHub 员工，他们向 @hyperknot 道歉，但被公然忽视。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "“Do I need to make a Hacker News post before you care?” ~me",
+      "zh": "“我需要在你关心之前发布一篇黑客新闻吗？” 〜我",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Backstory & triaging reports of missing funds",
+      "zh": "失踪资金的背景故事和分类报告",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "On Jul 24, 2025, I received my first A$750 sponsorship from Tailscale. Awesome right??",
+      "zh": "2025 年 7 月 24 日，我收到了 Tailscale 的第一笔 750 澳元赞助。很棒吧？？",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "So I waited... and waited.. to receive MY money for open source contributions. Still waiting after 60 days despite their own Terms of Service.",
+      "zh": "所以我等待……等待……收到我的开源贡献资金。尽管有自己的服务条款，但 60 天后仍在等待。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "GitHub will remit to you all Sponsored Developer Payments 60 days after the first sponsorship is initiated",
+      "zh": "GitHub 将在首次赞助开始后 60 天向您汇出所有赞助开发者付款",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "EDIT: this is also a violation of Stripe Connect terms of service",
+      "zh": "编辑：这也违反了 Stripe Connect 服务条款",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "You must pay out the funds within the time period specified below, based on the business’s country",
+      "zh": "您必须根据企业所在国家/地区，在下面指定的期限内支付资金",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "COUNTRY HOLDING PERIOD Thailand 10 days United States 2 years All other countries 90 days",
+      "zh": "国家 持有期限 泰国 10 天 美国 2 年 所有其他国家 90 天",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Okay benefit of the doubt, maybe it’s on the 1st of each month... NOPE 90 days later still waiting.",
+      "zh": "好吧，毫无疑问，也许是每个月 1 号……不，90 天后还在等待。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "After 123 days of waiting, I created",
+      "zh": "经过123天的等待，我创造了",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "- https://github.com/orgs/community/discussions/180328",
+      "zh": "- https://github.com/orgs/community/discussions/180328",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "- Tried contacting GitHub support on Twitter",
+      "zh": "- 尝试在 Twitter 上联系 GitHub 支持",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "It took a few weeks but I got a reply on the support ticket:",
+      "zh": "花了几周时间，我收到了支持票的回复：",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "It looks like your profile remained on manual payouts pending a manual review to ensure the integrity of the program",
+      "zh": "您的个人资料似乎仍处于手动付款状态，等待手动审核以确保计划的完整性",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "I've also checked that going forward you're set to receive funds automatically, monthly, around the 22nd.",
+      "zh": "我还检查过，今后您将在每月 22 日左右自动收到资金。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Weird considering I received an email saying my GitHub Sponsors account was APPROVED.",
+      "zh": "奇怪的是，我收到了一封电子邮件，说我的 GitHub 赞助商帐户已获批准。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "It seems there’s a bug that permanently puts your account in manual payout mode without notice AND they only fix it if you complain?? but whatever. I got paid after 131 days, 71 days past their own ToS.",
+      "zh": "似乎有一个错误会在没有通知的情况下将您的帐户永久置于手动付款模式，并且只有在您投诉时他们才会修复它？但无论如何。我在 131 天后收到了付款，比他们自己的服务条款晚了 71 天。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Then last week on Hacker News GitHub Sponsors took a $1k fee on a $1k donation. IT TOOK 2 YEARS AND BAD PUBLICITY before staff actually cared!",
+      "zh": "然后上周在黑客新闻上，GitHub 赞助商对 1000 美元的捐款收取了 1000 美元的费用。花了两年时间和糟糕的宣传，员工们才真正关心起来！",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "So I go back and check my original GitHub Discussion and surprise surprise other people are running into my issue since 2025 too! AND multiple other discussions on it",
+      "zh": "因此，我回去查看了我最初的 GitHub 讨论，令我惊讶的是，自 2025 年以来，其他人也遇到了我的问题！以及有关它的多个其他讨论",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "So if you don’t hassle support GitHub just keeps your money? On the low end, there are 13 people who ran into this same issue and over A$5,553 that was either paid VERY late or still NOT paid!",
+      "zh": "那么如果你不麻烦支持 GitHub 就可以保留你的钱吗？在低端，有 13 人遇到了同样的问题，并且超过 5,553 澳元，要么很晚才支付，要么仍未支付！",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Considering how helpful the COO and 2 staff members were to Hyperknot (AFTER the bad publicity), I thought I’d reach out to them multiple times across GitHub and Twitter...",
+      "zh": "考虑到 COO 和 2 名员工对 Hyperknot 的帮助（在负面宣传之后），我想我应该通过 GitHub 和 Twitter 多次联系他们......",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "![Screenshot of tweets: Zsolt Ero says GitHub paid him after his post spread, GitHub's COO apologises, and Tadhg asks GitHub to fix the related payout bug.](https://tadhglewis.dev/Attachments/69689637-1E26-4F75-B3C6-05EA0BFE4489.png) Post ref",
+      "zh": "！[推文截图：Zsolt Ero 表示 GitHub 在他的帖子传播后向他付款，GitHub 的 COO 道歉，Tadhg 要求 GitHub 修复相关的付款错误。](https://tadhglewis.dev/Attachments/69689637-1E26-4F75-B3C6-05EA0BFE4489.png) 帖子参考",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "- Asked @cassidoo for help - IGNORED",
+      "zh": "- 向@cassidoo寻求帮助 - 已忽略",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "- Asked @ashleywolf for help - IGNORED",
+      "zh": "- 向@ashleywolf 寻求帮助 - 已忽略",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "- Sent followup message - IGNORED",
+      "zh": "- 发送后续消息 - 已忽略",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Edit: maybe I was a little harsh. employees should be encouraged/resourced to proactively fix this stuff",
+      "zh": "编辑：也许我有点严厉。应该鼓励员工/提供资源来主动解决这个问题",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Original: Absolutely unprofessional and unacceptable form from them. I guess they only care when Hacker News flames them.",
+      "zh": "原创：他们的形式绝对不专业且不可接受。我猜他们只关心黑客新闻对他们的攻击。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "My request to GitHub",
+      "zh": "我对 GitHub 的请求",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "- Immediately pay all owed sponsorships from #180328, #187512 and #208563 which are all the same bug as me",
+      "zh": "- 立即支付 #180328、#187512 和 #208563 的所有欠赞助，这些都是和我一样的错误",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "- Fix the root cause and pay anybody who hit this bug",
+      "zh": "- 修复根本原因并支付任何遇到此错误的人",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "- Publish a postmortem including how many users had money withheld, how much and for how long",
+      "zh": "- 发布事后分析，包括有多少用户被扣钱、扣留金额和扣留时间",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "- Why does your Terms of Service state 60 days but the dashboard sometimes show 90 days payout? - Edit: also fyi >90 days also violates Stripe Connect Terms of Service",
+      "zh": "- 为什么您的服务条款规定 60 天，但仪表板有时显示 90 天付款？ - 编辑：仅供参考 >90 天也违反了 Stripe Connect 服务条款",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "In addition, bloody hell all of this could have been avoided if you actually cared enough to triage GitHub discussions. It’s not a lot of effort!",
+      "zh": "此外，如果你真的足够关心对 GitHub 讨论进行分类，那么这一切都可以避免。这并不费多少力气！",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "There are 11 total discussions on Sponsors five of which (#146835, #180328, #15446, #187512, #208563) result in financial loss to devs!!",
+      "zh": "关于赞助商的讨论共有 11 次，其中 5 次（#146835、#180328、#15446、#187512、#208563）导致开发者遭受经济损失！",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Data I found in 5 minutes and a basic af search - why am I doing GitHub’s job here??",
+      "zh": "我在 5 分钟内找到的数据和基本的 af 搜索 - 为什么我在这里做 GitHub 的工作？",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Unpaid as of their last post",
+      "zh": "截至上次发帖时尚未支付",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "| Handle | Thread | First posted | Last posted | Amount | Notes |",
+      "zh": "|手柄|主题 |首次发布 |最后发布 |金额 |笔记|",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "| @devcool20 | #180328, #208563 | 23 Sep 2026 | 27 Sep 2026 | about $1,000 (₹94,352.20 in Stripe) | First $ 26 Jun 2026. Stripe: manual, GitHub has to release. Ticket #4779738 ignored. Support \"literally non existent\" |",
+      "zh": "| @devcool20 | ＃180328，＃208563 | 2026 年 9 月 23 日 | 2026 年 9 月 27 日 |约 1,000 美元（Stripe 为 94,352.20 卢比）|首先是 2026 年 6 月 26 日。Stripe：手册，GitHub 已发布。票证 #4779738 被忽略。支持“根本不存在” |",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "| @mercuryy-1337 | #208563 | 24 Sep 2026 | 19 Oct 2026 | over $2,000 | Past 60 and 90 days. Tickets ignored. Flipped to automatic 19 Oct, never said if paid |",
+      "zh": "| @mercuryy-1337 | #208563 | 2026 年 9 月 24 日 | 2026 年 10 月 19 日 |超过 2,000 美元 |过去 60 天和 90 天。门票被忽略。 10 月 19 日转为自动，从未说过是否已付款 |",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "| @WILLFX | #180328 | 18 Nov 2026 | 18 Nov 2026 | not given | Payout started 28 Jun 2026. 144 days, nothing, no contact |",
+      "zh": "| @WILLFX | #180328 | 2026 年 11 月 18 日 | 2026 年 11 月 18 日 |未给出 |付款于 2026 年 6 月 28 日开始。144 天，什么都没有，没有联系 |",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "| @wallacemartinss | #208563 | 23 Nov 2026 | 23 Nov 2026 | about R$760 | Paid fine Apr 2025 to Aug 2026. Stopped after bank update 17 Aug. Tickets #4891807, #5028759 ignored |",
+      "zh": "| @wallacemartinss | #208563 | 2026 年 11 月 23 日 | 2026 年 11 月 23 日 |约 760 雷亚尔 | 2025 年 4 月至 2026 年 8 月已支付罚款。8 月 17 日银行更新后停止。票据#4891807、#5028759 被忽略 |",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "| @yatotm | #208563 | 30 Sep 2026 | 16 Nov 2026 | not given | Last paid 21/22 Jul. Jul 28, Aug 14, Aug 31 income never paid. Tickets #4780316, #4825217. Waits \"at least three to four months\" |",
+      "zh": "| @yatotm | #208563 | 2026 年 9 月 30 日 | 2026 年 11 月 16 日 |未给出 |最后支付日期为 7 月 21 日、7 月 28 日、8 月 14 日、8 月 31 日，收入从未支付。门票#4780316，#4825217。等待“至少三到四个月” |",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "| @gosom | #208563 | 8 Nov 2026 | 8 Nov 2026 | not given | Stuck since June. Ticket #4638654 |",
+      "zh": "| @gosom | #208563 | 2026 年 11 月 8 日 | 2026 年 11 月 8 日 |未给出 |从六月开始就陷入困境。票#4638654 |",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "| @SikandarJODD | #208563 | 24 Nov 2026 | 24 Nov 2026 | not given | 2 months no payout. Ticket #4910681 closed |",
+      "zh": "| @SikandarJODD | #208563 | 2026 年 11 月 24 日 | 2026 年 11 月 24 日 |未给出 | 2个月没有付款。票号 #4910681 已关闭 |",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "| @NevermindNilas | #208563(OP) | 22 Sep 2026 | 11 Oct 2026 | not given | ~2 months no payout. Stripe: manual. Ticket #4700909 open since 26 Aug |",
+      "zh": "| @NevermindNilas | #208563（OP）| 2026 年 9 月 22 日 | 2026 年 10 月 11 日 |未给出 | 〜2个月没有付款。条纹：手动。票号 #4700909 自 8 月 26 日起开放 |",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "| @mohan-bee | #208563 | 24 Sep 2026 | 19 Oct 2026 | not given | Payout date slid 22 Sep to 22 Oct. Funds sitting in Stripe, manual. Ticket ignored |",
+      "zh": "| @mohan-bee | #208563 | 2026 年 9 月 24 日 | 2026 年 10 月 19 日 |未给出 |付款日期从 9 月 22 日推迟到 10 月 22 日。资金存放在 Stripe 中，手动。票被忽略 |",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "| @bobsingor | #208563 | 28 Sep 2026 | 28 Sep 2026 | not given | Was being paid, then stopped. Stripe: \"Contact GitHub Sponsors to get paid out.\" Ticket #4722880 from 2 Sep |",
+      "zh": "| @bobsingor | #208563 | 2026 年 9 月 28 日 | 2026 年 9 月 28 日 |未给出 |本来是要付钱的，后来就停了。 Stripe：“联系 GitHub 赞助商以获得付款。” 9 月 2 日起门票#4722880 |",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "| @herobuxx | #180328, #208563 | 27 Sep 2026 | 27 Sep 2026 | not given | Sponsored 16 May 2026. 2 tickets (Jul, Aug), no reply |",
+      "zh": "| @herobxx | ＃180328，＃208563 | 2026 年 9 月 27 日 | 2026 年 9 月 27 日 |未给出 | 2026 年 5 月 16 日赞助。2 张门票（7 月、8 月），没有回复 |",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "| @Keavon | #180328 | 11 Sep 2026 | 11 Sep 2026 | not given | Support never answers. \"clearly requires a human\" |",
+      "zh": "| @Keavon | #180328 | 2026 年 9 月 11 日 | 2026 年 9 月 11 日 |未给出 |支持永远不会回应。 “显然需要一个人”|",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "| @GearsDatapacks (probably) | #208563 | 15 Nov 2026 | 15 Nov 2026 | not given | Asked how long others waited. Own ticket 2 weeks, no answer. Didn't say outright |",
+      "zh": "| @GearsDatapacks（可能）| #208563 | 2026 年 11 月 15 日 | 2026 年 11 月 15 日 |未给出 |问别人等了多久。自己的票2周了，没有回复。没有直接说|",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "Stale: last heard over a year ago",
+      "zh": "陈旧：最后一次听到是在一年多前",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "| @colecrouter | #180328 | 25 Nov 2025 | 4 Dec 2025 | \"Thousands of dollars\" | First $ late Jul/early Aug 2025, unpaid. Ticket #3923292. Stripe: nothing wrong on their end |",
+      "zh": "| @colecrouter | #180328 | 2025 年 11 月 25 日 | 2025 年 12 月 4 日 | “数千美元”| 2025 年 7 月下旬/8 月初第一美元，未付。票号#3923292。 Stripe：他们的结局没有任何问题|",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "Paid, but only after chasing support",
+      "zh": "付费，但仅在寻求支持后付费",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "| Handle | Thread | First posted | Paid | Amount | Notes |",
+      "zh": "|手柄|主题 |首次发布 |付费|金额 |笔记|",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "| @alyssaxuu (org @seriallabs) | #187512 | 19 Feb 2026 | Fixed 2 Mar 2026, ~116 days after first sponsorship (6 Nov 2025) | \"several thousand dollars\" | Ticket #4035595 ignored. 2nd ticket: org stuck on manual after probation. Didn't confirm money landed |",
+      "zh": "| @alyssaxuu (org @seriallabs) | #187512 | 2026 年 2 月 19 日 |于 2026 年 3 月 2 日修复，首次赞助后约 116 天（2025 年 11 月 6 日）| “几千美元”|票证 #4035595 被忽略。第二张票：试用期后组织陷入手动状态。未确认资金到账 |",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "| @potatameister | #208563 | 24 Sep 2026 | 19 Oct 2026, after 3 to 4 months | not given | Ticket #4594910. GitHub flipped manual to automatic |",
+      "zh": "| @potatameister | #208563 | 2026 年 9 月 24 日 | 2026 年 10 月 19 日，3 至 4 个月后 |未给出 |票号#4594910。 GitHub 将手动转为自动 |",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "due to",
+      "surface": "due to",
+      "context_en": "TLDR: recently GitHub Sponsors took a $1k fee on a $1k donation from @hyperknot, while GitHub quickly fixed that bug due to bad publicity …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "由于；因为",
+      "note": "外刊高频地道搭配",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "withholding",
+      "surface": "withholding",
+      "context_en": "TLDR: recently GitHub Sponsors took a $1k fee on a $1k donation from @hyperknot, while GitHub quickly fixed that bug due to bad publicity …",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "将（获得的物理物品）保留给自己，而不是将其归还给其所有者。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "complaining",
+      "surface": "complaining",
+      "context_en": "This bug is still present today and I tracked over A$5,553 that is unpaid or paid VERY late only after complaining.",
+      "phonetic": "/kəmˈpleɪnɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "表达痛苦、不满或怨恨的感受。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "CET-4"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "apologised",
+      "surface": "apologised",
+      "context_en": "What’s worse is I directly contacted the COO and 2 other GitHub staff who apologised to @hyperknot and was blatantly ignored.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "（通常后跟“for”）道歉或借口；承认某些错误或冒犯，并表示遗憾，以弥补错误",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "sponsorship",
+      "surface": "sponsorship",
+      "context_en": "On Jul 24, 2025, I received my first A$750 sponsorship from Tailscale.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "作为担保人的状态或做法。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "contributions",
+      "surface": "contributions",
+      "context_en": "So I waited... and waited.. to receive MY money for open source contributions.",
+      "phonetic": "/ˌkɒntɹɪˈbjuːʃənz/",
+      "pos": "noun",
+      "meaning_zh": "给予或提供的东西可以增加一个更大的整体。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "contacting",
+      "surface": "contacting",
+      "context_en": "Tried contacting GitHub support on Twitter",
+      "phonetic": "/kənˈtæktɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "触摸；进行身体接触。",
+      "note": "",
+      "para_index": 16,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "automatically",
+      "surface": "automatically",
+      "context_en": "I've also checked that going forward you're set to receive funds automatically, monthly, around the 22nd.",
+      "phonetic": "/ˈɔːtəʊˌmæt.ɪk(.ə)li/",
+      "pos": "adv.",
+      "meaning_zh": "以自动方式。",
+      "note": "",
+      "para_index": 19,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "considering",
+      "surface": "considering",
+      "context_en": "Weird considering I received an email saying my GitHub Sponsors account was APPROVED.",
+      "phonetic": "/kənˈsɪdəɹɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "要认真思考一下。",
+      "note": "",
+      "para_index": 20,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "permanently",
+      "surface": "permanently",
+      "context_en": "It seems there’s a bug that permanently puts your account in manual payout mode without notice AND they only fix it if you complain?? but whatever.",
+      "phonetic": "/ˈpɜːmənəntli/",
+      "pos": "adv.",
+      "meaning_zh": "以永久的方式；持久地。",
+      "note": "",
+      "para_index": 21,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "discussion",
+      "surface": "Discussion",
+      "context_en": "So I go back and check my original GitHub Discussion and surprise surprise other people are running into my issue since 2025 too!",
+      "phonetic": "/dɪsˈkʊʃən/",
+      "pos": "n.",
+      "meaning_zh": "关于特定主题的对话或辩论。",
+      "note": "",
+      "para_index": 23,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "discussions",
+      "surface": "discussions",
+      "context_en": "AND multiple other discussions on it",
+      "phonetic": "/dɪˈskʌʃənz/",
+      "pos": "noun",
+      "meaning_zh": "关于特定主题的对话或辩论。",
+      "note": "",
+      "para_index": 23,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "TLDR: recently GitHub Sponsors took a $1k fee on a $1k donation from @hyperknot, while GitHub quickly fixed that bug due to bad publicity, they’re still ignoring another bug I reported in 2025 that’s withholding thousands of dollars from open source devs.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while, that) · 共 42 词",
+      "zh": "TLDR：最近 GitHub 赞助商从 @hyperknot 的 1000 美元捐款中收取了 1000 美元费用，尽管 GitHub 由于宣传不良而很快修复了该错误，但他们仍然忽略了我在 2025 年报告的另一个错误，该错误扣留了开源开发人员数千美元。"
+    },
+    {
+      "id": "s2",
+      "para_index": 21,
+      "en": "It seems there’s a bug that permanently puts your account in manual payout mode without notice AND they only fix it if you complain?? but whatever.",
+      "structure": "并列/分句结构 · 含定语/状语引导词 (if, that) · 共 26 词",
+      "zh": "似乎有一个错误会在没有通知的情况下将您的帐户永久置于手动付款模式，并且只有在您投诉时他们才会修复它？但无论如何。"
+    },
+    {
+      "id": "s3",
+      "para_index": 24,
+      "en": "On the low end, there are 13 people who ran into this same issue and over A$5,553 that was either paid VERY late or still NOT paid!",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that, who) · 共 27 词",
+      "zh": "在低端，有 13 人遇到了同样的问题，并且超过 5,553 澳元，要么很晚才支付，要么仍未支付！"
+    },
+    {
+      "id": "s4",
+      "para_index": 25,
+      "en": "Considering how helpful the COO and 2 staff members were to Hyperknot (AFTER the bad publicity), I thought I’d reach out to them multiple times across GitHub and Twitter...",
+      "structure": "并列/分句结构 · 共 29 词",
+      "zh": "考虑到 COO 和 2 名员工对 Hyperknot 的帮助（在负面宣传之后），我想我应该通过 GitHub 和 Twitter 多次联系他们......"
+    }
+  ],
+  "translation_backend": "google_free"
+}
