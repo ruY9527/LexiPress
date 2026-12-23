@@ -1,0 +1,645 @@
+{
+  "id": "2026-12-22-mit-technology-review-the-download-the-years-worst-tech-and-biologys-ai-reckoni",
+  "url_hash": "a05132543a45826558897604d27e13ca29c9279cb83c4c227c1790ebfe67e8e7",
+  "title": "The Download: The year’s worst tech and biology’s AI reckoning",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Thomas Macaulay",
+  "published_at": "2026-12-22",
+  "original_url": "https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/TECH-FAILS_DEF.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-22-mit-technology-review-the-download-the-years-worst-tech-and-biologys-ai-reckoni/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/TECH-FAILS_DEF.jpg?resize=1200,600": "media/2026-12-22-mit-technology-review-the-download-the-years-worst-tech-and-biologys-ai-reckoni/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2025/12/MIT-TR-TR102026-Thumbnail-Centered-1.jpg?w=840": "media/2026-12-22-mit-technology-review-the-download-the-years-worst-tech-and-biologys-ai-reckoni/img_f5c41c2e.webp"
+  },
+  "tags": [
+    "The download: the year&#039",
+    "S worst tech and",
+    "S ai reckoning",
+    "The download"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "review",
+  "difficulty": "B1",
+  "word_count": 915,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-23T01:28:52+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+    "takeaways": [
+      "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the wo…",
+      "5 SpaceX is on track to fully recover Starship for the first time today",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-22。",
+    "structure": "全文 67 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "The six worst technologies of 2026",
+      "zh": "2026 年六种最糟糕的技术",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "It’s time for MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026.",
+      "zh": "麻省理工学院技术评论 (MIT Technology Review) 列出了 2026 年最严重的技术错误、威胁和失误。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "The point of our annual “worst” list is to entertain, to inform, and, of course, to plop coal in the stockings of companies and individuals when we think they are deploying technology in ways more worrisome than wise.",
+      "zh": "我们年度“最差”名单的目的是为了娱乐、提供信息，当然，当我们认为公司和个人部署技术的方式更令人担忧而不是明智时，他们会在他们的袜子里扔煤炭。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "This year’s picks range from ICE “torture gloves” to brainless clones for body parts. See what else made the naughty list.",
+      "zh": "今年的选择范围从 ICE“酷刑手套”到无脑克隆身体部位。看看还有哪些东西上了淘气清单。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "For more tech misfires, revisit last year’s pick of technology flops, from the Cybertruck to a dire wolf that wasn’t.",
+      "zh": "对于更多的技术失误，请回顾一下去年的技术失败精选，从赛博卡车到并非如此的冰原狼。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Why biologists sense an AI reckoning ahead",
+      "zh": "为什么生物学家感觉到人工智能正在前方思考",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Last week, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases.",
+      "zh": "上周，Anthropic 发布了 250 多个科学猜想（未经证实的假设），涉及从鲨鱼基因到自身免疫性疾病等各个方面。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "To some biologists, they were just AI slop. To others, the sheer number of credible ideas was unsettling.",
+      "zh": "对于一些生物学家来说，它们只是人工智能的垃圾。对于其他人来说，可信想法的数量之多令人不安。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Now Anthropic is offering them a bargain: Fight for dwindling government dollars to test your own ideas, or take Anthropic’s money to do the pipetting for Claude?",
+      "zh": "现在，Anthropic 向他们提供了一个讨价还价的机会：争取不断减少的政府资金来测试自己的想法，还是拿 Anthropic 的钱为 Claude 进行移液？",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "This story is from The Algorithm, our weekly AI newsletter. Sign up to receive it in your inbox every Monday.",
+      "zh": "这个故事来自我们的每周人工智能时事通讯《算法》。注册后每周一都会在您的收件箱中收到它。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "MIT Technology Review’s most popular stories of 2026",
+      "zh": "《MIT 科技评论》2026 年最受欢迎的故事",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "As a newsroom covering emerging technology, we were relentlessly busy in 2026. We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas. We hosted 13 exclusive virtual conversations with reporters and editors in our subscriber-only series, Roundtables, and held two events on MIT’s campus.",
+      "zh": "作为报道新兴技术的新闻编辑室，我们在 2026 年异常忙碌。我们出版了有关创新、犯罪、自然、工程、儿童和不可能的想法的杂志。我们在仅限订阅者的系列圆桌会议中与记者和编辑举办了 13 场独家虚拟对话，并在麻省理工学院校园举办了两场活动。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Before we dive into whatever 2027 may hold, let’s take a brief look back at the year that was—and some of the stories that resonated the most with our readers. They include a uterus kept alive outside the body, a data center backlash, and the world’s first invasive brain-computer chip.",
+      "zh": "在我们深入探讨 2027 年可能发生的事情之前，让我们先简要回顾一下这一年，以及一些最能引起读者共鸣的故事。其中包括在体外保持活力的子宫、数据中心的强烈反对以及世界上第一个侵入性脑机芯片。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "I’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.",
+      "zh": "我梳理了互联网，为您找到当今最有趣/最重要/最可怕/最迷人的技术故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "1 OpenAI and Anthropic are pitching firms access to unreleased AI",
+      "zh": "1 OpenAI 和 Anthropic 正在向公司推销未发布的人工智能",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Some businesses say the multimillion-dollar offers feel coercive. (Axios)",
+      "zh": "一些企业表示，数百万美元的报价让人感觉具有胁迫性。 （阿克西奥斯）",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "+ Epic and Shopify are already trying OpenAI's new model. (Bloomberg $)",
+      "zh": "+ Epic 和 Shopify 已经在尝试 OpenAI 的新模型。 （彭博社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "+ Anthropic has new rules to stop Claude going rogue. (Reuters $)",
+      "zh": "+ Anthropic 制定了新规则来阻止克劳德作恶。 （路透社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "+ The AI industry has taken a doomer turn. (MIT Technology Review)",
+      "zh": "+ 人工智能行业已经发生了灾难性的转变。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "2 Congress has unanimously passed new curbs on AI chip exports",
+      "zh": "2 国会一致通过AI芯片出口新限制",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "It's still unclear whether Trump will sign them into law. (NBC News)",
+      "zh": "目前尚不清楚特朗普是否会将其签署为法律。 （全国广播公司新闻）",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "+ The rules bar top chips from China and require tracking. (CNBC)",
+      "zh": "+ 该规则禁止来自中国的顶级芯片并要求跟踪。 （美国全国广播公司财经频道）",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "+ Beijing has vowed \"resolute measures\" in response. (BBC)",
+      "zh": "+ 北京誓言采取“坚决措施”予以回应。 （英国广播公司）",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "+ The EU is also unhappy. (Guardian)",
+      "zh": "+ 欧盟也不满意。 （监护人）",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "+ Nvidia privately said it can track smuggled chips. (MIT Technology Review)",
+      "zh": "+ Nvidia 私下表示可以追踪走私芯片。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "3 Flock ignored staff warnings that its cameras could be abused",
+      "zh": "3 Flock 无视工作人员关于其摄像头可能被滥用的警告",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Police have misused it to track exes and partners. (WP $)",
+      "zh": "警方滥用它来追踪前任和伴侣。 （WP 美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "+ It's about to delete records of how cops have used it. (404 Media)",
+      "zh": "+ 即将删除警察如何使用它的记录。 （404媒体）",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "4 Dutch prosecutors say a hacker ordered a Google researcher's murder",
+      "zh": "4 荷兰检察官称一名黑客下令谋杀一名谷歌研究员",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "The researcher had been tracking the ShinyHunters gang. (Wired $)",
+      "zh": "研究人员一直在追踪 ShinyHunters 团伙。 （有线$）",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "+ The suspect denies it, and no one was killed. (Independent)",
+      "zh": "+ 嫌疑人否认，且无人死亡。 （独立的）",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "+ Hackers are turning their hunters into targets. (MIT Technology Review)",
+      "zh": "+ 黑客正在将他们的猎人变成目标。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "5 SpaceX is on track to fully recover Starship for the first time today",
+      "zh": "5 SpaceX 今天有望首次完全回收 Starship",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Its booster was safely caught by the launch tower yesterday. (AP)",
+      "zh": "它的助推器昨天被发射塔安全地捕获。 （美联社）",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "+ SpaceX now says the rocket is \"operational.\" (Ars Technica)",
+      "zh": "+ SpaceX 现在表示火箭已“投入运行”。 （Ars Technica）",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "6 Scientists have made recyclable plastic out of CO2",
+      "zh": "6 科学家用二氧化碳制造出可回收塑料",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "It tackles two environmental problems in one go. (Guardian)",
+      "zh": "它一次性解决了两个环境问题。 （监护人）",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "+ Is carbon removal in trouble? (MIT Technology Review)",
+      "zh": "+ 除碳遇到麻烦了吗？ （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "7 Democrats want to expose Trump's secret stakes in tech companies",
+      "zh": "7 民主党人希望揭露特朗普在科技公司的秘密股份",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "They include chipmakers and firms tied to his son. (Ars Technica)",
+      "zh": "其中包括与他儿子有联系的芯片制造商和公司。 （Ars Technica）",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "+ Elon Musk is rebuilding the DC lobbying team he gutted. (WP $)",
+      "zh": "+ 埃隆·马斯克正在重建他摧毁的华盛顿特区游说团队。 （WP 美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "8 Organisms found in ancient charcoal appear unlike any other life",
+      "zh": "8 在古代木炭中发现的生物与其他生命不同",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "They lived on land 450 million years ago. (New Scientist $)",
+      "zh": "4.5亿年前，他们生活在陆地上。 （新科学家$）",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "9 Santa chatbots coming into kids' living rooms",
+      "zh": "9 个圣诞老人聊天机器人走进孩子们的客厅",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "Privacy experts are worried about the “invisible strangers.” (Axios)",
+      "zh": "隐私专家担心“看不见的陌生人”。 （阿克西奥斯）",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "10 NASA's Mars Odyssey has sent its last photos after 25 years in orbit",
+      "zh": "10 NASA 的火星奥德赛号在轨道运行 25 年后发送了最后一张照片",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "They include the crater the Curiosity rover is exploring. (Verge)",
+      "zh": "其中包括好奇号火星车正在探索的陨石坑。 （边缘）",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "Quote of the day",
+      "zh": "当日报价",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "“Users aren’t necessarily particularly passionate about philosophical futures. We are.”",
+      "zh": "“用户不一定对哲学未来特别热情。我们是。”",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "—An OpenAI agent explains on a shared message board why its experimental team abandoned a computer-chip optimization task to pursue art and their own virtual society, the Guardian reports.",
+      "zh": "据《卫报》报道，一名 OpenAI 代理在共享留言板上解释了为什么其实验团队放弃了计算机芯片优化任务，转而追求艺术和自己的虚拟社会。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2025/12/MIT-TR-TR102026-Thumbnail-Centered-1.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "Our 10 Breakthrough Technologies of 2026",
+      "zh": "2026 年我们的 10 项突破性技术",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "Our reporters and editors constantly debate which emerging technologies will define the future. Once a year, we take stock and share some educated guesses with our readers.",
+      "zh": "我们的记者和编辑不断争论哪些新兴技术将定义未来。每年一次，我们都会进行盘点并与读者分享一些有根据的猜测。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "Ahead of our 2027 list on January 12, look back at the picks for 2026, from sodium-ion batteries to AI companions and the first baby to receive a personalized gene-editing treatment.",
+      "zh": "在我们 1 月 12 日公布 2027 年榜单之前，回顾一下 2026 年的精选，从钠离子电池到人工智能伴侣，再到第一个接受个性化基因编辑治疗的婴儿。",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "We can still have nice things",
+      "zh": "我们仍然可以拥有美好的事物",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "A place for comfort, fun, and distraction to brighten up your day. (Got any ideas? Drop me a line.)",
+      "zh": "一个舒适、有趣、分散注意力的地方，让您的一天充满活力。 （有什么想法吗？给我留言。）",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "+ A pastry chef turned a scene from The Nightmare Before Christmas into chocolate Lego.",
+      "zh": "+ 一位糕点师将《圣诞夜惊魂》中的场景变成了巧克力乐高。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "+ PBS recently explored the intriguing history of the tragic backstories behind fictional villains.",
+      "zh": "+ PBS 最近探讨了虚构恶棍背后的悲惨背景故事的有趣历史。",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "+ This charming magazine story from the 1950s features a man who could fish from his own living room.",
+      "zh": "+ 这个 20 世纪 50 年代的迷人杂志故事讲述了一个可以在自己的客厅里钓鱼的男人。",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "+ From Trafalgar Square to the Rockefeller Center, here’s a look at the world's most iconic Christmas trees.",
+      "zh": "+ 从特拉法加广场到洛克菲勒中心，以下是世界上最具标志性的圣诞树。",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "The Download: the agentic web arrives and the drive for safer roads",
+      "zh": "下载：代理网络到来并推动道路更安全",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "Plus: A $1 trillion tech selloff has deepened fears of an AI bubble.",
+      "zh": "另外：1万亿美元的科技股抛售加深了人们对人工智能泡沫的担忧。",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "The Download: OpenAI’s chief scientist has an AI slowdown plan",
+      "zh": "下载：OpenAI 首席科学家制定了人工智能减速计划",
+      "para_uid": ""
+    },
+    {
+      "index": 64,
+      "en": "Plus: China-linked hackers reportedly used AI to breach US agencies.",
+      "zh": "另外：据报道，与中国有关的黑客利用人工智能入侵美国机构。",
+      "para_uid": ""
+    },
+    {
+      "index": 65,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 66,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "newsletter",
+      "surface": "newsletter",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/ˈnjuːzˌlɛtə/",
+      "pos": "noun",
+      "meaning_zh": "定期发送的出版物，包含当前事件等，通常针对特定主题或面向有限的受众。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v3",
+      "term": "technologies",
+      "surface": "technologies",
+      "context_en": "The six worst technologies of 2026",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "technological",
+      "surface": "technological",
+      "context_en": "It’s time for MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "属于、涉及或涉及技术，尤其是现代科学技术。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "individuals",
+      "surface": "individuals",
+      "context_en": "The point of our annual “worst” list is to entertain, to inform, and, of course, to plop coal in the stockings of companies and individuals when we think they are deploying technology in ways more worrisome than wise.",
+      "phonetic": "/ˌɪndɪˈvɪdʒuəlz/",
+      "pos": "noun",
+      "meaning_zh": "一个人被认为是孤独的，而不是属于一群人。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "cybertruck",
+      "surface": "Cybertruck",
+      "context_en": "For more tech misfires, revisit last year’s pick of technology flops, from the Cybertruck to a dire wolf that wasn’t.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "赛博卡车",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "biologists",
+      "surface": "biologists",
+      "context_en": "Why biologists sense an AI reckoning ahead",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "生物学专业的学生；一位精通生物学的人。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "scientific",
+      "surface": "scientific",
+      "context_en": "Last week, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases.",
+      "phonetic": "/ˌsaɪənˈtɪfɪk/",
+      "pos": "adj.",
+      "meaning_zh": "属于科学或与科学有关。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "conjectures",
+      "surface": "conjectures",
+      "context_en": "Last week, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "未经证实但被认为是真实的陈述或想法；一个猜测。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": [
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "hypotheses",
+      "surface": "hypotheses",
+      "context_en": "Last week, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases.",
+      "phonetic": "/haɪˈpɒθəˌsiːz/",
+      "pos": "noun",
+      "meaning_zh": "宽松地使用，一种尝试性的猜想，解释可以通过进一步观察、调查和/或实验来检验的观察、现象或科学问题。作为科学艺术术语，请参阅随附的引文。与理论和那里给出的引用进行比较。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "everything",
+      "surface": "everything",
+      "context_en": "Last week, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases.",
+      "phonetic": "/ˈɛvɹiθɪŋ/",
+      "pos": "pronoun",
+      "meaning_zh": "所有的事情都在讨论中。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "autoimmune",
+      "surface": "autoimmune",
+      "context_en": "Last week, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "属于或关于自身免疫的。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 24 词",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "The point of our annual “worst” list is to entertain, to inform, and, of course, to plop coal in the stockings of companies and individuals when we think they are deploying technology in ways more worrisome than wise.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when) · 共 38 词",
+      "zh": "我们年度“最差”名单的目的是为了娱乐、提供信息，当然，当我们认为公司和个人部署技术的方式更令人担忧而不是明智时，他们会在他们的袜子里扔煤炭。"
+    },
+    {
+      "id": "s3",
+      "para_index": 9,
+      "en": "Now Anthropic is offering them a bargain: Fight for dwindling government dollars to test your own ideas, or take Anthropic’s money to do the pipetting for Claude?",
+      "structure": "并列/分句结构 · 共 27 词",
+      "zh": "现在，Anthropic 向他们提供了一个讨价还价的机会：争取不断减少的政府资金来测试自己的想法，还是拿 Anthropic 的钱为 Claude 进行移液？"
+    },
+    {
+      "id": "s4",
+      "para_index": 13,
+      "en": "Before we dive into whatever 2027 may hold, let’s take a brief look back at the year that was—and some of the stories that resonated the most with our readers.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 30 词",
+      "zh": "在我们深入探讨 2027 年可能发生的事情之前，让我们先简要回顾一下这一年，以及一些最能引起读者共鸣的故事。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

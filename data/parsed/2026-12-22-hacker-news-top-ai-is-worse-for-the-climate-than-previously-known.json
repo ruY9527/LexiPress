@@ -1,0 +1,512 @@
+{
+  "id": "2026-12-22-hacker-news-top-ai-is-worse-for-the-climate-than-previously-known",
+  "url_hash": "58adffbf5c40c0cfff2130eb97254c6680d242683c450c6eb154b231541c5138",
+  "title": "AI is worse for the climate than previously known",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "lurtbancaster",
+  "published_at": "2026-12-22",
+  "original_url": "https://skepticalscience.com/ai-worse-for-climate.html",
+  "cover_image": "https://skepticalscience.com/public/assets/images/og/button_sks_200.jpg",
+  "local_cover": "media/2026-12-22-hacker-news-top-ai-is-worse-for-the-climate-than-previously-known/cover.webp",
+  "local_media": {
+    "https://skepticalscience.com/public/assets/images/og/button_sks_200.jpg": "media/2026-12-22-hacker-news-top-ai-is-worse-for-the-climate-than-previously-known/cover.webp",
+    "https://i0.wp.com/yaleclimateconnections.org/wp-content/uploads/2020/10/ycc-favicon.png?resize=100%2C100&ssl=1": "media/2026-12-22-hacker-news-top-ai-is-worse-for-the-climate-than-previously-known/img_99abf0b4.webp",
+    "https://yaleclimateconnections.org/wp-content/uploads/2026/12/Bistline-chart-1024x576.jpeg": "media/2026-12-22-hacker-news-top-ai-is-worse-for-the-climate-than-previously-known/img_5dbacb54.webp"
+  },
+  "tags": [
+    "Climate",
+    "Skeptics",
+    "Skepticism",
+    "Co2 emissions"
+  ],
+  "primary_category": "environment",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1701,
+  "read_time_min": 9,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-23T01:29:46+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "AI is worse for the climate than previously known, studies find",
+    "takeaways": [
+      "AI is worse for the climate than previously known, studies find",
+      "But AI doesn’t just help climate-friendly technologies. Companies like Microsoft develop custom AI tools to help the oi…",
+      "The Nature Climate Change study noted that so far, “Rapid scaling of data centre capacity and rollbacks of climate poli…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-22。",
+    "structure": "全文 45 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "AI is worse for the climate than previously known, studies find",
+      "zh": "研究发现人工智能对气候的影响比之前已知的更严重",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Posted on 21 December 2026 by dana1981",
+      "zh": "发表于 21 十二月 2026 由 dana1981",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "This article first appeared on Yale Climate Connections and is republished here under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.",
+      "zh": "本文首次发表于耶鲁气候连接，并根据知识共享署名-非商业性-无衍生品 4.0 国际许可证在此处重新发布。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![](https://i0.wp.com/yaleclimateconnections.org/wp-content/uploads/2020/10/ycc-favicon.png?resize=100%2C100&ssl=1)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Americans are increasingly worried about the data centers used to power artificial intelligence, as they demonstrated by voting to limit or prevent their development in 40 out of 41 ballot initiatives in last month’s election.",
+      "zh": "美国人越来越担心用于驱动人工智能的数据中心，上个月的选举中，他们在 41 项投票提案中的 40 项中投票限制或阻止了人工智能的发展。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Part of the concern is the climate pollution produced by these electricity-hungry, industrial-scale buildings. The developers behind 59 U.S. data centers have announced plans to install off-grid gas power. If built, those systems could increase climate pollution from the U.S. power sector by more than 10%.",
+      "zh": "部分担忧是这些耗电的工业规模建筑造成的气候污染。美国 59 个数据中心的开发商已宣布安装离网天然气发电的计划。如果建成，这些系统可能会使美国电力部门的气候污染增加 10% 以上。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "But AI may also worsen climate change in lesser-known ways that could dwarf the impact of electricity consumption – putting pressure on lawmakers to develop policies to address that pollution. A new paper just published in the journal Nature Climate Change found that AI could increase global climate pollution by as much as 11% over the next 15 years if governments fail to take action to align rapid AI development with climate goals. In the worst-case scenario, AI could increase emissions by an amount equivalent to adding another United States’ worth of climate pollution to the atmosphere each year.",
+      "zh": "但人工智能也可能以鲜为人知的方式加剧气候变化，从而使电力消耗的影响相形见绌——这给立法者施加压力，要求他们制定解决污染问题的政策。 《自然气候变化》杂志刚刚发表的一篇新论文发现，如果政府不采取行动使人工智能的快速发展与气候目标保持一致，人工智能可能会在未来 15 年内使全球气候污染增加多达 11%。在最坏的情况下，人工智能每年增加的排放量相当于增加一个美国的气候污染。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "![A bar chart showing that AI could raise or lower global emissions through 2040](https://yaleclimateconnections.org/wp-content/uploads/2026/12/Bistline-chart-1024x576.jpeg) Global climate pollution changes in four illustrative scenarios, from a best case of “climate-aligned AI” with strong climate policies that could reduce emissions to a worst case of “climate misaligned AI” with a rollback of climate policies that could dramatically increase global climate pollution. (Image credit: created by study co-author John Bistline with data from Beath et al. (2026), Nature Climate Change)",
+      "zh": "![显示人工智能到 2040 年可能增加或降低全球排放量的条形图](https://yaleclimateconnections.org/wp-content/uploads/2026/12/Bistline-chart-1024x576.jpeg)四种说明性情景中的全球气候污染变化，从“与气候相一致的人工智能”的最佳情况和强有力的气候政策可以减少排放，到最坏的情况“气候失调的人工智能”与气候政策的倒退可能会急剧增加全球气候污染。 （图片来源：由研究合著者 John Bistline 创建，数据来自 Beath 等人 (2026)，《自然气候变化》）",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Problems hiding in plain sight",
+      "zh": "问题隐藏在众目睽睽之下",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Other recent research has pointed to two indirect consequences of the artificial intelligence boom that could have enormous consequences for the climate. The first is that oil and gas companies are using custom-made AI tools to boost cheaper and faster fossil fuel extraction.",
+      "zh": "最近的其他研究指出了人工智能繁荣的两个间接后果，可能对气候产生巨大影响。首先，石油和天然气公司正在使用定制的人工智能工具来促进更便宜、更快的化石燃料开采。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "The other potential climate problem is the economic and consumption growth that AI may unleash.",
+      "zh": "另一个潜在的气候问题是人工智能可能带来的经济和消费增长。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Read on for three things you may not know about AI’s sprawling climate impacts.",
+      "zh": "继续阅读有关人工智能对气候影响的三件事，你可能不知道。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "1. Powering AI data centers is increasingly harmful to the climate",
+      "zh": "1. 为人工智能数据中心供电对气候的危害越来越大",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Until recently, AI data centers have usually connected to the power grid to supply their electricity needs.",
+      "zh": "直到最近，人工智能数据中心通常都连接到电网来满足其电力需求。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "But some proposed data centers are mind-boggling in size. Planned data center projects in Texas, Wyoming, and Ohio could each ultimately require 10 or more gigawatts of electricity – as much as New York City consumes during an extreme summer heat wave. Already, data centers’ thirst for power has begun to overwhelm the capacity of the grid.",
+      "zh": "但一些拟议的数据中心的规模令人难以置信。德克萨斯州、怀俄明州和俄亥俄州规划的数据中心项目最终可能需要 10 吉瓦或更多的电力，相当于纽约市在夏季极端热浪期间消耗的电力。数据中心对电力的需求已经开始超过电网的容量。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Read: America is hurtling toward a power grid crisis",
+      "zh": "阅读：美国正在陷入电网危机",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "As a result, data centers are increasingly resorting to building their own off-grid electricity sources powered by natural gas, which is primarily composed of climate-warming methane. Manufacturers of big, efficient gas turbines have been unable to keep up with surging demand, so data center developers have resorted to repurposing smaller and less-efficient gas turbines or engines that produce significantly more climate and air pollution.",
+      "zh": "因此，数据中心越来越多地采用建立自己的由天然气供电的离网电源，天然气主要由导致气候变暖的甲烷组成。大型高效燃气轮机的制造商无法满足不断增长的需求，因此数据中心开发商不得不重新利用小型且效率较低的燃气轮机或发动机，这些燃气轮机或发动机会产生更多的气候和空气污染。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "These inefficient off-grid gas generators produce at least 50% more climate pollution than the grid, according to climate scientist Zeke Hausfather, who has also been a Yale Climate Connections contributor. Hausfather estimated that off-grid gas could be about twice as bad for the climate as a grid connection over a data center’s 20-year lifetime.",
+      "zh": "气候科学家、耶鲁大学气候连接撰稿人 Zeke Hausfather 表示，这些低效的离网燃气发电机产生的气候污染比电网多至少 50%。 Hausfather 估计，在数据中心 20 年的使用寿命内，离网天然气对气候造成的危害大约是并网天然气的两倍。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Adding it all up, data centers could increase the country’s climate pollution by around 200 million tons of carbon dioxide per year – close to the emissions from the entire country of Spain.",
+      "zh": "总而言之，数据中心每年可能会导致该国的气候污染增加约 2 亿吨二氧化碳——接近西班牙整个国家的排放量。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "As a result, the climate pledges made by big AI developers like Google, Microsoft, and Amazon are quickly slipping out of reach. And those pledges don’t even account for a potentially larger source of climate pollution – the increase in fossil fuel production enabled by their AI tools.",
+      "zh": "结果，谷歌、微软和亚马逊等大型人工智能开发商做出的气候承诺很快就变得遥不可及。这些承诺甚至没有考虑到潜在的更大的气候污染源——人工智能工具带来的化石燃料产量的增加。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "2. AI is boosting the oil and gas industry more than clean technologies",
+      "zh": "2. 人工智能对石油和天然气行业的推动作用超过清洁技术",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Artificial intelligence holds the promise of advancing all kinds of technologies. For example, a 2024 report from the Department of Energy suggested that AI could accelerate the decarbonization of the power sector by enabling the discovery of new and more efficient materials for solar panels and batteries and by improving power grid planning.",
+      "zh": "人工智能有望推动各种技术的发展。例如，能源部 2024 年的一份报告表明，人工智能可以通过发现新的、更高效的太阳能电池板和电池材料以及改善电网规划来加速电力行业的脱碳。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "For this reason, many of the big AI developers tout the technology as a potential solution to climate change. A 2023 report commissioned by Google suggested that AI “has the potential to unlock insights that could help mitigate 5% to 10% of global greenhouse gas emissions by 2030.”",
+      "zh": "出于这个原因，许多大型人工智能开发商都将这项技术吹捧为应对气候变化的潜在解决方案。谷歌委托发布的 2023 年报告指出，人工智能“有潜力释放洞察力，有助于到 2030 年减少全球温室气体排放量的 5% 至 10%。”",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "But AI doesn’t just help climate-friendly technologies. Companies like Microsoft develop custom AI tools to help the oil and gas industry improve its efficiency at every stage of the fossil fuel extraction chain.",
+      "zh": "但人工智能不仅仅有助于气候友好型技术。微软等公司开发定制人工智能工具，帮助石油和天然气行业提高化石燃料开采链每个阶段的效率。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "For example, the Abu Dhabi National Oil Company reported in 2023 that it was already generating $500 million of additional value using AI, and recently signed an agreement with OpenAI to use its AI tools to optimize the company’s oil and gas extraction efforts. Rakesh Jaggi, who leads the digital business at SLB, the world’s largest oil-services company, also told Barron’s that the use of AI to rapidly process seismic images has already cut the time to find offshore oil deposits from 18 months to 18 days.",
+      "zh": "例如，阿布扎比国家石油公司在 2023 年报告称，它已经利用人工智能创造了 5 亿美元的额外价值，并且最近与 OpenAI 签署了一项协议，使用其人工智能工具来优化该公司的石油和天然气开采工作。全球最大石油服务公司 SLB 数字业务负责人 Rakesh Jaggi 也向《巴伦周刊》表示，利用人工智能快速处理地震图像已经将寻找海上石油矿藏的时间从 18 个月缩短到 18 天。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "The climate harms from this enhanced oil and gas productivity will overwhelm the climate benefits of clean technology advancements, according to a recent study.",
+      "zh": "最近的一项研究表明，石油和天然气生产力提高所带来的气候危害将超过清洁技术进步带来的气候效益。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "“Fossil fuels still supply over 80% of global primary energy, and renewables have so far been added alongside them rather than displacing them,” said Holly Alpine, one of the paper’s authors and co-founder and director of the Enabled Emissions Campaign, by email.",
+      "zh": "该论文的作者之一、Enabled Emissions Campaign 联合创始人兼主任 Holly Alpine 在电子邮件中表示：“化石燃料仍占全球一次能源的 80% 以上，而迄今为止，可再生能源已与化石燃料并列，而不是取代它们。”",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Alpine was an energy analyst on Microsoft’s data center team for several years until 2024, when she left in frustration over the company’s approach to AI tools for the oil and gas industry.",
+      "zh": "Alpine 曾在微软数据中心团队担任能源分析师数年，直到 2024 年，她因对该公司在石油和天然气行业的人工智能工具方面的做法感到失望而离开。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "The study concluded that if both fossil and clean industries simultaneously apply what they learn from artificial intelligence, global climate pollution will increase by between 470 million and 1.8 billion tons per year in 2035. The high end of that estimate is as much as annual climate pollution from Russia, the world’s fifth-largest emitter.",
+      "zh": "该研究得出的结论是，如果化石工业和清洁工业同时应用从人工智能中学到的知识，到 2035 年，全球气候污染每年将增加 4.7 亿至 18 亿吨。这一估计的上限相当于世界第五大排放国俄罗斯每年的气候污染量。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "It’s important to note that these estimates are highly uncertain. A faster transition to clean energy that begins to phase out fossil fuels could change the calculus. But in the near term, AI could contribute substantially to global climate pollution by making fossil fuel extraction more cost-effective. And so far, AI companies aren’t taking responsibility for the climate pollution they’re enabling oil and gas companies to produce.",
+      "zh": "值得注意的是，这些估计具有很大的不确定性。更快地向清洁能源过渡并开始逐步淘汰化石燃料可能会改变现状。但在短期内，人工智能可能会提高化石燃料开采的成本效益，从而对全球气候污染产生重大影响。到目前为止，人工智能公司还没有为石油和天然气公司造成的气候污染承担责任。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "3. AI may also boost the economy and energy consumption",
+      "zh": "3.人工智能还可能促进经济和能源消耗",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Many experts expect artificial intelligence to boost the economy by enabling efficiencies. But more economic growth and wealth tend to translate into more consumption of energy and products – and increased climate pollution.",
+      "zh": "许多专家预计人工智能将通过提高效率来促进经济发展。但更多的经济增长和财富往往会转化为更多的能源和产品消耗 — — 以及气候污染的加剧。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "“If, as the majority of people I have surveyed hope and expect, AI will boost economic growth, then the additional energy use and emissions will likely overwhelm these other sources of emissions and significantly accelerate and worsen climate change,” John Sterman, director of MIT’s System Dynamics Group and Sloan Sustainability Initiative, wrote in an email.",
+      "zh": "麻省理工学院系统动力学小组和斯隆可持续发展计划主任约翰·斯特曼在一封电子邮件中写道：“如果像我接受调查的大多数人所希望和期望的那样，人工智能将促进经济增长，那么额外的能源使用和排放可能会压倒其他排放源，并显着加速和恶化气候变化。”",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "A paper published in May by Sterman and his MIT colleague Jennifer Turliuk explored this effect, and they incorporated their findings into a simulator that illustrates the climate impacts of various climate influences and policies called En-ROADS.",
+      "zh": "Sterman 和他的麻省理工学院同事 Jennifer Turliuk 在 5 月发表的一篇论文探讨了这种效应，他们将他们的发现融入到一个模拟器中，该模拟器说明了各种气候影响和称为 En-ROADS 的政策对气候的影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "The simulator suggests that if artificial intelligence boosts global economic productivity by 5%, that would increase global climate pollution by an average of 670 million tons per year between now and 2050 – as much as Germany emits.",
+      "zh": "该模拟器表明，如果人工智能将全球经济生产力提高 5%，那么从现在到 2050 年，全球气候污染将平均每年增加 6.7 亿吨——相当于德国的排放量。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "The new Nature Climate Change paper estimated that a scenario with high data center growth powered exclusively by on-site fossil fuels without any new climate policies could increase global climate pollution by as much as 6%. But implementing climate policies and connecting data centers to the grid could substantially reduce that number.",
+      "zh": "新的《自然气候变化》论文估计，如果数据中心仅由现场化石燃料驱动而没有任何新的气候政策，数据中心的高速增长可能会使全球气候污染增加多达 6%。但实施气候政策并将数据中心连接到电网可以大大减少这个数字。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "So far, several countries and states have implemented policies to reel in the climate pollution associated with providing power to AI data centers.",
+      "zh": "到目前为止，一些国家和州已经实施了政策来应对与人工智能数据中心供电相关的气候污染。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "Ireland and Spain have passed laws requiring data centers to meet much of their electricity needs with renewable energy. In the U.S., Massachusetts Gov. Maura Healey signed an executive order requiring new data centers to procure clean energy, and other states are considering similar measures. Senators Sheldon Whitehouse, a Democrat of Rhode Island, and John Fetterman, a Democrat of Pennsylvania, also introduced a bill in 2025 called the Clean Cloud Act that would put a price on the carbon pollution generated to power data centers and cryptomining facilities.",
+      "zh": "爱尔兰和西班牙已通过法律，要求数据中心使用可再生能源满足大部分电力需求。在美国，马萨诸塞州州长莫拉·希利签署了一项行政命令，要求新数据中心采购清洁能源，其他州也在考虑采取类似措施。罗德岛州民主党参议员谢尔登·怀特豪斯 (Sheldon Whitehouse) 和宾夕法尼亚州民主党参议员约翰·费特曼 (John Fetterman) 也在 2025 年提出了一项名为《清洁云法案》的法案，该法案将为数据中心和加密货币挖矿设施供电所产生的碳污染定价。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "A recent poll found that about two-thirds of Americans support requiring data centers to use clean energy sources like wind or solar power.",
+      "zh": "最近的一项民意调查发现，约三分之二的美国人支持要求数据中心使用风能或太阳能等清洁能源。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Boosting U.S. power grid capacity could also encourage data centers to connect to the grid rather than building off-grid fossil fuel generation.",
+      "zh": "提高美国电网容量还可以鼓励数据中心连接到电网，而不是建设离网化石燃料发电。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "“Ultimately we need to make our grids more robust – with new generation met by low-carbon energy sources, a modernized transmission grid, and lots of grid-scale storage – if we want to avoid a world where massive amounts of islanded gas generation gets built in the coming decade,” Hausfather wrote.",
+      "zh": "豪斯法瑟写道：“如果我们想避免在未来十年内出现大量孤岛天然气发电的情况，最终我们需要让我们的电网更加强大——用低碳能源、现代化的输电网和大量电网规模的存储来满足新一代的需求。”",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "To prevent AI from giving oil and gas a leg up, policies must address AI-enabled boosts to fossil fuel extraction, Alpine wrote via email. Alpine has launched a project called the Enabled Emissions Campaign that names other actions that could be taken, such as shareholder resolutions urging more transparency from companies like Microsoft and OpenAI about the emissions their products enable.",
+      "zh": "Alpine 在电子邮件中写道，为了防止人工智能为石油和天然气提供帮助，政策必须解决人工智能对化石燃料开采的促进作用。 Alpine 启动了一个名为“Enabled Emissions Campaign”的项目，该项目列出了可以采取的其他行动，例如股东决议，敦促 Microsoft 和 OpenAI 等公司提高其产品所实现的排放的透明度。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "Policy at the local, state, national, and international level can also be used to decouple economic growth from climate pollution.",
+      "zh": "地方、州、国家和国际层面的政策也可用于使经济增长与气候污染脱钩。",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "“Strong policies should be implemented as rapidly as possible to boost efficiency and reduce the use of fossil fuels,” Sterman said via email.",
+      "zh": "斯特曼通过电子邮件表示：“应尽快实施强有力的政策，以提高效率并减少化石燃料的使用。”",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "The Nature Climate Change study noted that so far, “Rapid scaling of data centre capacity and rollbacks of climate policies” in the U.S. are more consistent with a high-emissions scenario. But there remains “substantial uncertainty over AI growth and the magnitude of emissions impacts.” In other words, there’s still time to implement new climate policies that can steer the economy towards a more sustainable, low-emissions pathway.",
+      "zh": "《自然气候变化》研究指出，到目前为止，美国“数据中心容量的快速扩张和气候政策的回滚”更符合高排放情景。但“人工智能的增长和排放影响的程度仍然存在很大的不确定性。”换句话说，我们仍有时间实施新的气候政策，引导经济走上更可持续、低排放的道路。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "account for",
+      "surface": "account for",
+      "context_en": "And those pledges don’t even account for a potentially larger source of climate pollution – the increase in fossil fuel production enabled by their AI tools.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "解释；占（比例）",
+      "note": "外刊高频地道搭配",
+      "para_index": 19,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "much as",
+      "surface": "much as",
+      "context_en": "A new paper just published in the journal Nature Climate Change found that AI could increase global climate pollution by as much as 11% over the next 15 years if governments fail to take action to align rapid …",
+      "phonetic": "/-əz/",
+      "pos": "phr.",
+      "meaning_zh": "尽管；非常像",
+      "note": "外刊高频地道搭配",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "out of reach",
+      "surface": "out of reach",
+      "context_en": "As a result, the climate pledges made by big AI developers like Google, Microsoft, and Amazon are quickly slipping out of reach.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "够不着；无法企及",
+      "note": "外刊高频地道搭配",
+      "para_index": 19,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "previously",
+      "surface": "previously",
+      "context_en": "AI is worse for the climate than previously known, studies find",
+      "phonetic": "/ˈpɹiːvi.əsli/",
+      "pos": "adv.",
+      "meaning_zh": "（使用现在时结构）第一；事先，提前。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "connections",
+      "surface": "Connections",
+      "context_en": "This article first appeared on Yale Climate Connections and is republished here under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.",
+      "phonetic": "/kəˈnɛkʃənz/",
+      "pos": "noun",
+      "meaning_zh": "连接的行为。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "republished",
+      "surface": "republished",
+      "context_en": "This article first appeared on Yale Climate Connections and is republished here under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "再次发布；印刷和分发先前已印刷和分发的作品的副本。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "attribution-noncommercial-noderivatives",
+      "surface": "Attribution-NonCommercial-NoDerivatives",
+      "context_en": "This article first appeared on Yale Climate Connections and is republished here under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "归属-非商业-非衍生品",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "international",
+      "surface": "International",
+      "context_en": "This article first appeared on Yale Climate Connections and is republished here under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License.",
+      "phonetic": "/ˌɪntəˈnæʃ(ə)n(ə)l/",
+      "pos": "adj.",
+      "meaning_zh": "代表国家参加某项特定运动的人。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "increasingly",
+      "surface": "increasingly",
+      "context_en": "Americans are increasingly worried about the data centers used to power artificial intelligence, as they demonstrated by voting to limit or prevent their development in 40 out of 41 ballot initiatives in last month’s election.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "数量或强度增加",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "artificial",
+      "surface": "artificial",
+      "context_en": "Americans are increasingly worried about the data centers used to power artificial intelligence, as they demonstrated by voting to limit or prevent their development in 40 out of 41 ballot initiatives in last month’s election.",
+      "phonetic": "/ɑː(ɹ)təˈfɪʃəl/",
+      "pos": "adj.",
+      "meaning_zh": "人造;的技巧。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "intelligence",
+      "surface": "intelligence",
+      "context_en": "Americans are increasingly worried about the data centers used to power artificial intelligence, as they demonstrated by voting to limit or prevent their development in 40 out of 41 ballot initiatives in last month’s election.",
+      "phonetic": "/ɪnˈtɛl.ɪ.d͡ʒəns/",
+      "pos": "n.",
+      "meaning_zh": "思维能力，特别是理解原理、真理、事实或意义、获取知识并将其应用于实践的能力；理解和学习的能力。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "demonstrated",
+      "surface": "demonstrated",
+      "context_en": "Americans are increasingly worried about the data centers used to power artificial intelligence, as they demonstrated by voting to limit or prevent their development in 40 out of 41 ballot initiatives in last month’s election.",
+      "phonetic": "/ˈdɛmənstɹeɪtɪd/",
+      "pos": "verb",
+      "meaning_zh": "展示如何使用（某物）。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "CET-4",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 4,
+      "en": "Americans are increasingly worried about the data centers used to power artificial intelligence, as they demonstrated by voting to limit or prevent their development in 40 out of 41 ballot initiatives in last month’s election.",
+      "structure": "并列/分句结构 · 共 35 词",
+      "zh": "美国人越来越担心用于驱动人工智能的数据中心，上个月的选举中，他们在 41 项投票提案中的 40 项中投票限制或阻止了人工智能的发展。"
+    },
+    {
+      "id": "s2",
+      "para_index": 6,
+      "en": "But AI may also worsen climate change in lesser-known ways that could dwarf the impact of electricity consumption – putting pressure on lawmakers to develop policies to address that pollution.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 30 词",
+      "zh": "但人工智能也可能以鲜为人知的方式加剧气候变化，从而使电力消耗的影响相形见绌——这给立法者施加压力，要求他们制定解决污染问题的政策。"
+    },
+    {
+      "id": "s3",
+      "para_index": 6,
+      "en": "A new paper just published in the journal Nature Climate Change found that AI could increase global climate pollution by as much as 11% over the next 15 years if governments fail to take action to align rapid AI development with climate goals.",
+      "structure": "并列/分句结构 · 含定语/状语引导词 (if, that) · 共 43 词",
+      "zh": "《自然气候变化》杂志刚刚发表的一篇新论文发现，如果政府不采取行动使人工智能的快速发展与气候目标保持一致，人工智能可能会在未来 15 年内使全球气候污染增加多达 11%。"
+    },
+    {
+      "id": "s4",
+      "para_index": 6,
+      "en": "In the worst-case scenario, AI could increase emissions by an amount equivalent to adding another United States’ worth of climate pollution to the atmosphere each year.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "在最坏的情况下，人工智能每年增加的排放量相当于增加一个美国的气候污染。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

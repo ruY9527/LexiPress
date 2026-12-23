@@ -1,0 +1,395 @@
+{
+  "id": "2026-12-13-the-verge-booxs-picco-takes-the-tiny-e-reader-crown",
+  "url_hash": "41831c64d0bc84a25fd08b3355b36f627452f91d1dec6667ce5d28d5995d3a4b",
+  "title": "Boox’s Picco takes the tiny e-reader crown",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Andrew Liszewski",
+  "published_at": "2026-12-13",
+  "original_url": "https://www.theverge.com/tech/1051683/boox-picco-e-ink-reader-crosspoint-reader-epub-ebook-hands-on",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco1.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
+  "local_cover": "media/2026-12-13-the-verge-booxs-picco-takes-the-tiny-e-reader-crown/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco1.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200": "media/2026-12-13-the-verge-booxs-picco-takes-the-tiny-e-reader-crown/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco1.jpg?quality=90&strip=all&crop=0.012500000000003%2C0%2C99.975%2C100&w=2400": "media/2026-12-13-the-verge-booxs-picco-takes-the-tiny-e-reader-crown/img_2ad88f89.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco12.jpg?quality=90&strip=all&crop=16.66%2C0%2C66.68%2C100&w=2400": "media/2026-12-13-the-verge-booxs-picco-takes-the-tiny-e-reader-crown/img_d4ecdbcd.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco12.jpg?quality=90&strip=all&crop=0%2C0.0099980003999178%2C100%2C99.9800039992&w=2400": "media/2026-12-13-the-verge-booxs-picco-takes-the-tiny-e-reader-crown/img_dbe12133.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco9.jpg?quality=90&strip=all&crop=0.012500000000003%2C0%2C99.975%2C100&w=2400": "media/2026-12-13-the-verge-booxs-picco-takes-the-tiny-e-reader-crown/img_1c690b68.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco10.jpg?quality=90&strip=all&crop=0.012500000000003%2C0%2C99.975%2C100&w=2400": "media/2026-12-13-the-verge-booxs-picco-takes-the-tiny-e-reader-crown/img_36a84a8a.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco6.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-13-the-verge-booxs-picco-takes-the-tiny-e-reader-crown/img_2a8fb9ff.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco5.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-13-the-verge-booxs-picco-takes-the-tiny-e-reader-crown/img_e0bf8814.webp"
+  },
+  "tags": [
+    "Deals",
+    "Gadgets",
+    "Hands-on",
+    "Reviews"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1229,
+  "read_time_min": 7,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-23T01:30:42+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Boox’s phone-sized Palma was one of the first pocketable e-readers, and Xteink’s devices quickly became a popular alternative over the past year for being smaller and cheaper. The Picco is Boox’s attempt to compete with…",
+    "takeaways": [
+      "Boox’s phone-sized Palma was one of the first pocketable e-readers, and Xteink’s devices quickly became a popular alter…",
+      "One of my long-standing complaints with every Xteink device is the company’s unpolished software that makes reading fee…",
+      "Photography by Andrew Liszewski / The Verge"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-13。",
+    "structure": "全文 25 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Boox’s phone-sized Palma was one of the first pocketable e-readers, and Xteink’s devices quickly became a popular alternative over the past year for being smaller and cheaper. The Picco is Boox’s attempt to compete with Xteink’s e-readers by trading Android for simplified software that focuses on reading instead of trying to replicate everything a phone can do. At $109.99 the Picco is more expensive than Xteink’s $99 touchscreen X4 Pro, but Boox’s device feels more premium, uses a standard USB-C port for charging, and arrives with software that doesn’t feel deliberately developed to frustrate you.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Boox’s Picco takes the tiny e-reader crown",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "The Picco’s hardware feels better than Xteink’s devices, and recent software updates make it worth paying a little more for.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![booxpicco1](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco1.jpg?quality=90&strip=all&crop=0.012500000000003%2C0%2C99.975%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "If you’ve been following Xteink’s steady output of tiny e-readers this year, you’re already familiar with the experience Boox is offering. The Picco features a 3.97-inch, 800 x 480 E Ink screen that’s slightly smaller than the X4 Pro’s display, giving Boox’s e-reader a slightly higher 235PPI. It doesn’t look as sharp as the higher-res display on modern Kindles and Kobos, but it’s hard to see a difference between the screens on the Picco and Xteink’s devices.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco12.jpg?quality=90&strip=all&crop=16.66%2C0%2C66.68%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco12.jpg?quality=90&strip=all&crop=0%2C0.0099980003999178%2C100%2C99.9800039992&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "The hardware distinguishes the Picco as a premium alternative to Xteink’s all-plastic devices. With its anti-glare glass screen cover, a USB-C port, aluminum frame, and two-tone back panel with a grip-improving texture, the Picco looks like a device from a company that’s been building and refining e-readers for over a decade.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco9.jpg?quality=90&strip=all&crop=0.012500000000003%2C0%2C99.975%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco10.jpg?quality=90&strip=all&crop=0.012500000000003%2C0%2C99.975%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Even the Picco’s buttons are made of metal, including a power/sleep button and a page-turning (or chapter-skipping) rocker on one side and a slider on the other that Boox calls the Function Switch. By default, it turns the Picco’s backlight on and off, but I prefer its alternate mode, switchable in the settings, that inverts the E Ink display while an ebook is open so it’s not as bright while reading in the dark.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "The screen light on the Xteink X4 Pro is brighter at its max setting, but the Picco’s lighting is more even and can be set to a slightly warmer color temperature. It’s better executed, but I miss features common on larger e-readers, like automatic brightness adjustments and the ability to schedule when the lighting shifts to warmer tones.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "![A close-up of the Boox Picco’s font selection and adjustment settings.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco6.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "One of my long-standing complaints with every Xteink device is the company’s unpolished software that makes reading feel more frustrating than relaxing. It’s a problem that can be easily fixed by installing the free CrossPoint Reader firmware, so instead of developing its own software from scratch, Boox started with the solution to Xteink’s biggest issue and uses a customized version of CrossPoint for its own tiny e-reader.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "![A person holds the Boox Picco in their left hand with a timer running on screen.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco5.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "CrossPoint Reader still doesn’t feel as polished as a Kindle or Kobo’s software, but being able to enjoy using a tiny e-reader right out of the box is a welcome change. I was surprised to find I prefer the changes Boox has made to CrossPoint. You’re presented with a scrollable cover view of the books you have installed right on the home screen, and while the functionality and customizability are similar to the standard version of CrossPoint, Boox’s upgrades make it a little easier to access settings like font, text size, and spacing while you read. Boox even includes a handful of basic apps like reading stats, a Pomodoro timer, and a to-do list, although I can’t see myself ever using the Picco as anything other than a reading device.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "![A comparison of the home button on the Xteink X4 Pro and the software home button on the Boox Picco.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco3.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "While Xteink opted for a dedicated homescreen button beneath the X4 Pro’s display, the Picco uses an onscreen home button in the upper left corner that appears in some parts of the UI. You can also swipe up from the bottom of the Picco’s screen to return home at any time, or swipe in from either edge to jump back in a menu.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "When I first started using the Picco I was extremely frustrated with Boox’s decision to overcomplicate the process of getting DRM-free ebooks onto the device. They can be transferred to the e-reader over Wi-Fi or while the Picco is tethered to a PC with a USB-C cable, but it requires using either the Boox Tiles mobile app or a website. According to an explanation the company shared to Reddit, Boox Tiles converts ebooks and documents to Boox’s OPUB format to help ensure they’re displayed properly on the Picco’s tiny screen.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "![The Boox Picco in a protective case with a magnetic ring sitting on top of an iPhone.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco11.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Although the Boox Tiles app and website do provide access to a large catalog of public domain titles, there’s no access to online bookstores or libraries. For modern titles it’s entirely a bring-your-own-books device, so having to rely on an app or website to transfer those files made the device hard to recommend. But in mid-November Boox released a Picco firmware update that added native EPUB support. You’ll still need to rely on the Boox Tiles app or website to import and convert other DRM-free document files (MOBI, TXT, RTF, HTML, AZW3, etc.), but you can skip those services altogether and now copy EPUB files directly to the e-reader.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "![A close-up of the back of th Xteink X4 Pro and the bottom of the Boox Picco.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/booxpicco2.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "If you’re a voracious reader, the Picco is definitely not a replacement for Amazon or Kobo’s e-readers. In addition to not having on-device access to a bookstore, it lacks features like syncing your reading progress between devices, a dictionary, and the option to highlight and save passages. You’ll also run into occasional usability quirks and an interface that feels like it doesn’t have enough processing power to keep it snappy and responsive.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "It’s best to think of the Picco as a sidekick for your Kindle or Kobo that you’ll be more likely to carry everywhere you go because of its size, and as an alternative to reading on a phone that’s constantly fighting to divert your attention elsewhere. Xteink’s tiny e-readers might be cheaper, but the Boox Picco is absolutely worth the splurge.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Photography by Andrew Liszewski / The Verge",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "rely on",
+      "surface": "rely on",
+      "context_en": "For modern titles it’s entirely a bring-your-own-books device, so having to rely on an app or website to transfer those files made the device hard to recommend.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "依靠；取决于",
+      "note": "外刊高频地道搭配",
+      "para_index": 20,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "phone-sized",
+      "surface": "phone-sized",
+      "context_en": "Boox’s phone-sized Palma was one of the first pocketable e-readers, and Xteink’s devices quickly became a popular alternative over the past year for being smaller and cheaper.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "pocketable",
+      "surface": "pocketable",
+      "context_en": "Boox’s phone-sized Palma was one of the first pocketable e-readers, and Xteink’s devices quickly became a popular alternative over the past year for being smaller and cheaper.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "alternative",
+      "surface": "alternative",
+      "context_en": "Boox’s phone-sized Palma was one of the first pocketable e-readers, and Xteink’s devices quickly became a popular alternative over the past year for being smaller and cheaper.",
+      "phonetic": "/ɒl.ˈtɜː(ɹ).nə.tɪv/",
+      "pos": "adj.",
+      "meaning_zh": "【英】Relating to a choice between two or more possibilities.（机翻暂不可用）",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "simplified",
+      "surface": "simplified",
+      "context_en": "The Picco is Boox’s attempt to compete with Xteink’s e-readers by trading Android for simplified software that focuses on reading instead of trying to replicate everything a phone can do.",
+      "phonetic": "/ˈsɪmpləfaɪd/",
+      "pos": "noun",
+      "meaning_zh": "简体中文的缩写。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "everything",
+      "surface": "everything",
+      "context_en": "The Picco is Boox’s attempt to compete with Xteink’s e-readers by trading Android for simplified software that focuses on reading instead of trying to replicate everything a phone can do.",
+      "phonetic": "/ˈɛvɹiθɪŋ/",
+      "pos": "pronoun",
+      "meaning_zh": "所有的事情都在讨论中。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "touchscreen",
+      "surface": "touchscreen",
+      "context_en": "At $109.99 the Picco is more expensive than Xteink’s $99 touchscreen X4 Pro, but Boox’s device feels more premium, uses a standard USB-C port for charging, and arrives with software that doesn’t feel deliberately developed to frustrate you.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "【英】An input/output device that allows the user to interact with the computer by touching the display screen.（机翻暂不可用）",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "experience",
+      "surface": "experience",
+      "context_en": "If you’ve been following Xteink’s steady output of tiny e-readers this year, you’re already familiar with the experience Boox is offering.",
+      "phonetic": "/ɪkˈspɪə.ɹɪəns/",
+      "pos": "n.",
+      "meaning_zh": "任何事件（无论是目睹还是参与）对判断或感受产生的影响；与描述或幻想相比的个人和直接印象；个人认识；实际的享受或痛苦。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "higher-res",
+      "surface": "higher-res",
+      "context_en": "It doesn’t look as sharp as the higher-res display on modern Kindles and Kobos, but it’s hard to see a difference between the screens on the Picco and Xteink’s devices.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "difference",
+      "surface": "difference",
+      "context_en": "It doesn’t look as sharp as the higher-res display on modern Kindles and Kobos, but it’s hard to see a difference between the screens on the Picco and Xteink’s devices.",
+      "phonetic": "/ˈdɪfəɹən(t)s/",
+      "pos": "n.",
+      "meaning_zh": "【英】The quality of being different.（机翻暂不可用）",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "distinguishes",
+      "surface": "distinguishes",
+      "context_en": "The hardware distinguishes the Picco as a premium alternative to Xteink’s all-plastic devices.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "【英】To recognize someone or something as different from others based on its characteristics.（机翻暂不可用）",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": [
+        "CET-4"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "all-plastic",
+      "surface": "all-plastic",
+      "context_en": "The hardware distinguishes the Picco as a premium alternative to Xteink’s all-plastic devices.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Boox’s phone-sized Palma was one of the first pocketable e-readers, and Xteink’s devices quickly became a popular alternative over the past year for being smaller and cheaper.",
+      "structure": "并列/分句结构 · 共 27 词",
+      "zh": "Boox 的手机大小的 Palma 是首批便携式电子阅读器之一，而 Xteink 的设备由于体积更小、价格更便宜，在过去的一年里迅速成为流行的替代品。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "The Picco is Boox’s attempt to compete with Xteink’s e-readers by trading Android for simplified software that focuses on reading instead of trying to replicate everything a phone can do.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 30 词",
+      "zh": "Picco 是 Boox 与 Xteink 电子阅读器竞争的尝试，将 Android 换成专注于阅读的简化软件，而不是试图复制手机所能做的一切。"
+    },
+    {
+      "id": "s3",
+      "para_index": 0,
+      "en": "At $109.99 the Picco is more expensive than Xteink’s $99 touchscreen X4 Pro, but Boox’s device feels more premium, uses a standard USB-C port for charging, and arrives with software that doesn’t feel deliberately developed to frustrate you.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 38 词",
+      "zh": "Picco 的价格为 109.99 美元，比 Xteink 的 99 美元触摸屏 X4 Pro 贵，但 Boox 的设备感觉更优质，使用标准 USB-C 端口充电，并且附带的软件不会让人觉得是故意开发来让你失望的。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "The Picco features a 3.97-inch, 800 x 480 E Ink screen that’s slightly smaller than the X4 Pro’s display, giving Boox’s e-reader a slightly higher 235PPI.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 26 词",
+      "zh": "Picco 配备 3.97 英寸、800 x 480 E Ink 屏幕，比 X4 Pro 的显示屏略小，为 Boox 的电子阅读器提供略高的 235PPI。"
+    }
+  ]
+}

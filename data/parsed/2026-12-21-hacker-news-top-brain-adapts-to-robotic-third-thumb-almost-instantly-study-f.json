@@ -1,0 +1,367 @@
+{
+  "id": "2026-12-21-hacker-news-top-brain-adapts-to-robotic-third-thumb-almost-instantly-study-f",
+  "url_hash": "0b17cf713c246d1fe60c5b7a83a180d49371dd48088f8339b94ede3462bba854",
+  "title": "Brain adapts to robotic 'Third Thumb' almost instantly, study finds",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "frostbyte7",
+  "published_at": "2026-12-21",
+  "original_url": "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
+  "cover_image": "https://www.cam.ac.ukTHIRD_THUMB_2024_2 dp.jpg",
+  "local_cover": "",
+  "local_media": {
+    "https://www.cam.ac.uk/sites/default/files/styles/content-885x432/public/2026-12/THIRD_THUMB_2024_2%20dp.jpg.webp?h=8af6b9d0&itok=hcmq0kmd": "media/2026-12-21-hacker-news-top-brain-adapts-to-robotic-third-thumb-almost-instantly-study-f/img_41e416bd.webp",
+    "https://www.cam.ac.uk/sites/www.cam.ac.uk/files/inner-images/cc-by-nc-sa-4-license.png": "media/2026-12-21-hacker-news-top-brain-adapts-to-robotic-third-thumb-almost-instantly-study-f/img_6935a06e.webp"
+  },
+  "tags": [
+    "Medical research council",
+    "Wellcome",
+    "European union tamar makin",
+    "Lucy dowdall neuroscience"
+  ],
+  "primary_category": "science",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 932,
+  "read_time_min": 5,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-23T01:30:27+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "The brain can incorporate sensory information from an extra robotic into its existing ‘map’ of the body almost immediately, researchers have shown, demonstrating its extraordinary adaptability.",
+    "takeaways": [
+      "The brain can incorporate sensory information from an extra robotic into its existing ‘map’ of the body almost immediat…",
+      "The groups that wore the Third Thumb also filled in a questionnaire before and after training asking how much the Thumb…",
+      "The text in this work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Licen…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-21。",
+    "structure": "全文 22 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "![](https://www.cam.ac.uk/sites/default/files/styles/content-885x432/public/2026-12/THIRD_THUMB_2024_2%20dp.jpg.webp?h=8af6b9d0&itok=hcmq0kmd)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "The brain can incorporate sensory information from an extra robotic into its existing ‘map’ of the body almost immediately, researchers have shown, demonstrating its extraordinary adaptability.",
+      "zh": "研究人员表明，大脑几乎可以立即将来自额外机器人的感官信息整合到其现有的身体“地图”中，这证明了其非凡的适应性。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Researchers at the University of Cambridge had more than 100 participants wear a 3D-printed robotic thumb, and found the brain could quickly interpret touch signals coming through it – even though the robotic thumb contains no touch sensors and participants were all beginners at wearing the device. Instead, the brain relied on sensory signals naturally transmitted through the contact between the robotic thumb and the wearer's hand.",
+      "zh": "剑桥大学的研究人员让 100 多名参与者佩戴了 3D 打印的机器人拇指，发现大脑可以快速解读通过它传来的触摸信号——尽管机器人拇指不包含触摸传感器，而且参与者都是佩戴该设备的初学者。相反，大脑依赖于通过机器人拇指和佩戴者的手之间的接触自然传输的感觉信号。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Study participants took part in different tasks, such as telling different materials apart while blindfolded, or picking up and moving objects of different sizes and shapes. After a week of training, functional magnetic resource imaging (fMRI) scans showed the brain treated the robotic thumb more like a real finger, incorporating it into its map of the body.",
+      "zh": "研究参与者参与了不同的任务，例如蒙着眼睛区分不同的材料，或者拾起并移动不同大小和形状的物体。经过一周的训练，功能性磁共振成像（fMRI）扫描显示，大脑将机器人拇指更像是真正的手指，并将其融入到身体地图中。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Prosthetics and other artificial limbs are usually assumed to be disconnected from the body’s sense of touch, but the Cambridge-led study suggests this isn’t the case. The results, reported in the journal Nature Communications, could have important implications for prosthetics and brain-computer interfaces.",
+      "zh": "假肢和其他假肢通常被认为与身体的触觉无关，但剑桥大学领导的研究表明情况并非如此。研究结果发表在《自然通讯》杂志上，可能对假肢和脑机接口产生重要影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "“It was surprising to see just how quickly people could make sense of the information coming through the Third Thumb. They were completely new to using it, but almost straightaway they could tell us things about what they were touching,” said first author Dr Lucy Dowdall, from Cambridge's Mind and Brain Institute.",
+      "zh": "“令人惊讶的是，人们能够以如此快的速度理解通过第三拇指传递的信息。他们对使用第三拇指完全陌生，但他们几乎可以立即告诉我们有关他们所触摸的东西，”第一作者、剑桥大学思维与大脑研究所的露西·道达尔博士说。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Our brains hold a map of the body in an area known as the somatosensory cortex, with different regions corresponding to different body parts. These maps are responsible for processing sensory information, such as touch, temperature and pain, as well as body position.",
+      "zh": "我们的大脑在体感皮层区域保存着一张身体地图，不同的区域对应不同的身体部位。这些地图负责处理感官信息，例如触摸、温度和疼痛，以及身体位置。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Dowdall and her colleagues investigated whether indirect feedback – like when we bump into something with a ring or how we feel the ground through our shoes – could be incorporated into these maps while wearing the Third Thumb.",
+      "zh": "多达尔和她的同事研究了佩戴第三拇指时是否可以将间接反馈（例如当我们撞到带有戒指的物体时或通过鞋子感觉地面时的感觉）纳入这些地图中。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The Third Thumb was designed by Dani Clode, a designer and collaborator working with Professor Tamar Makin’s lab. It is an extra robotic thumb worn on the opposite side of the palm to the biological thumb and controlled by a pressure sensor placed under each big toe or foot.",
+      "zh": "第三拇指由与 Tamar Makin 教授实验室合作的设计师和合作者 Dani Clode 设计。它是一个额外的机器人拇指，佩戴在手掌与生物拇指相对的一侧，并由放置在每个大脚趾或脚下的压力传感器控制。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Study participants were split into different groups. Some sat blindfolded and judged pairs of objects through the Thumb alone — telling apart materials by how squishy they were, or textures by how coarse they felt. Others went through a series of judgement tasks on the timing of vibrations felt through the Thumb versus their real fingers.",
+      "zh": "研究参与者被分为不同的组。有些人蒙着眼睛坐着，仅通过拇指来判断成对的物体——通过它们的柔软程度来区分材料，或者根据它们的粗糙程度来区分纹理。其他人则对拇指与真实手指感受到的振动时间进行了一系列判断任务。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "A separate group went through seven days of hands-on training, using the Thumb alongside their real fingers to pick up and move objects of different shapes and sizes, both in supervised sessions and at home in daily life. A control group did not wear the Third Thumb, but instead spent the same week learning to play the piano, to rule out that any brain changes were just down to a week of intensive hand practice rather than something specific to the robotic thumb.",
+      "zh": "另一个小组接受了 7 天的实践训练，在监督课程中和在日常生活中，使用拇指和真实的手指拾取和移动不同形状和大小的物体。对照组没有佩戴第三拇指，而是花了同一周学习弹钢琴，以排除任何大脑变化只是由于一周的密集手部练习而不是机器人拇指特有的东西。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "The groups that wore the Third Thumb also filled in a questionnaire before and after training asking how much the Thumb felt like part of their own body, and had their hand movements tracked by cameras and their brain activity scanned by fMRI before and after the training week.",
+      "zh": "佩戴第三拇指的小组还在训练前后填写了一份调查问卷，询问拇指在多大程度上感觉像是自己身体的一部分，并在训练周前后通过摄像头跟踪他们的手部动作，并通过功能磁共振成像扫描他们的大脑活动。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "“The brain just knows what to do with this information from scratch, and we can see it instantly organising in a meaningful way,” said Makin, also from the Mind and Brain Institute, who led the research. “We also found that after the training period, the brain assimilates the representation of the Thumb to be more similar to the biological fingers.”",
+      "zh": "“大脑从头开始就知道如何处理这些信息，我们可以看到它立即以有意义的方式组织起来，”领导这项研究的同样来自心灵与大脑研究所的马金说。 “我们还发现，训练期结束后，大脑会吸收拇指的表示，使其更类似于生物手指。”",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The perception of the Third Thumb comes purely from it being worn against the skin. This information is enough for the brain to know what to do with it.",
+      "zh": "第三拇指的感知纯粹来自于它与皮肤的接触。这些信息足以让大脑知道如何处理它。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "“It’s not like we have this new representation growing in the somatosensory cortex: instead, the way that the brain relates the information coming from the Third Thumb to the information coming through the fingers is now more closely tied,” said Makin.",
+      "zh": "“这并不是说我们在体感皮层中生长了这种新的表征：相反，大脑将来自第三拇指的信息与通过手指传递的信息联系起来的方式现在更加紧密地联系在一起，”马金说。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "“The brain seems to be really good at taking this information from the skin, working out what it means, and integrating it in a meaningful way,” said Dowdall. “It’s amazing just how quickly this is able to happen. People didn’t need lots of training, they could easily adapt and make sense of something completely new.”",
+      "zh": "“大脑似乎非常擅长从皮肤获取这些信息，弄清楚它的含义，并以有意义的方式整合它，”多达尔说。 “这一切发生的速度之快令人惊讶。人们不需要大量的培训，他们可以轻松适应并理解全新的事物。”",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The researchers are now investigating how the brain actually builds this new representation.",
+      "zh": "研究人员现在正在研究大脑实际上是如何构建这种新的表征的。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "The research was supported in part by UK Research and Innovation (UKRI), the Engineering and Physical Sciences Research Council (EPSRC), the Medical Research Council (MRC), Wellcome and the European Union. Lucy Dowdall is a Member of Murray Edwards College, Cambridge.",
+      "zh": "该研究得到了英国研究与创新 (UKRI)、工程和物理科学研究委员会 (EPSRC)、医学研究委员会 (MRC)、Wellcome 和欧盟的部分支持。露西·道达尔 (Lucy Dowdall) 是剑桥默里·爱德华兹学院的成员。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Reference:",
+      "zh": "参考：",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Lucy Dowdall et al. ‘Developing a Sensory Representation of an Artificial Body Part.’ Nature Communications (2026). DOI: 10.1038/s41467-026-79436-2",
+      "zh": "露西·道达尔等人。 “开发人造身体部位的感官表征。”《自然通讯》（2026）。 DOI：10.1038/s41467-026-79436-2",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "![Creative Commons License.](https://www.cam.ac.uk/sites/www.cam.ac.uk/files/inner-images/cc-by-nc-sa-4-license.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The text in this work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License. Images, including our videos, are Copyright ©University of Cambridge and licensors/contributors as identified. All rights reserved. We make our image and video content available in a number of ways – on our main website under its Terms and conditions, and on a range of channels including social media that permit your use and sharing of our content under their respective Terms.",
+      "zh": "The text in this work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License. Images, including our videos, are Copyright ©University of Cambridge and licensors/contributors as identified.版权所有。我们通过多种方式提供我们的图像和视频内容 - 根据其条款和条件在我们的主网站上提供，以及在一系列渠道上提供，包括社交媒体，允许您根据各自的条款使用和分享我们的内容。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "make sense of",
+      "surface": "make sense of",
+      "context_en": "“It was surprising to see just how quickly people could make sense of the information coming through the Third Thumb.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "弄懂；理解",
+      "note": "外刊高频地道搭配",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "rule out",
+      "surface": "rule out",
+      "context_en": "A control group did not wear the Third Thumb, but instead spent the same week learning to play the piano …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "排除；使不可能",
+      "note": "外刊高频地道搭配",
+      "para_index": 10,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "even though",
+      "surface": "even though",
+      "context_en": "Researchers at the University of Cambridge had more than 100 participants wear a 3D-printed robotic thumb …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "尽管；即使",
+      "note": "外刊高频地道搭配",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "incorporate",
+      "surface": "incorporate",
+      "context_en": "The brain can incorporate sensory information from an extra robotic into its existing ‘map’ of the body almost immediately, researchers have shown, demonstrating its extraordinary adaptability.",
+      "phonetic": "/ɪŋˈkɔɹpɚe(ɪ)t/",
+      "pos": "v.",
+      "meaning_zh": "将（某物）作为一部分包含在内。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "information",
+      "surface": "information",
+      "context_en": "The brain can incorporate sensory information from an extra robotic into its existing ‘map’ of the body almost immediately, researchers have shown, demonstrating its extraordinary adaptability.",
+      "phonetic": "/ˌɪnfəˈmeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "解决不确定性的东西；任何回答“给定实体是什么”问题的东西。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "immediately",
+      "surface": "immediately",
+      "context_en": "The brain can incorporate sensory information from an extra robotic into its existing ‘map’ of the body almost immediately, researchers have shown, demonstrating its extraordinary adaptability.",
+      "phonetic": "/əˈmiːdi.ətli/",
+      "pos": "adv.",
+      "meaning_zh": "立即；立即或毫不延迟。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "researchers",
+      "surface": "researchers",
+      "context_en": "The brain can incorporate sensory information from an extra robotic into its existing ‘map’ of the body almost immediately, researchers have shown, demonstrating its extraordinary adaptability.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "demonstrating",
+      "surface": "demonstrating",
+      "context_en": "The brain can incorporate sensory information from an extra robotic into its existing ‘map’ of the body almost immediately, researchers have shown, demonstrating its extraordinary adaptability.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "展示如何使用（某物）。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "extraordinary",
+      "surface": "extraordinary",
+      "context_en": "The brain can incorporate sensory information from an extra robotic into its existing ‘map’ of the body almost immediately, researchers have shown, demonstrating its extraordinary adaptability.",
+      "phonetic": "/ɪksˈtɹɔː(ɹ)dɪnəɹi/",
+      "pos": "noun",
+      "meaning_zh": "任何超越平常的事物。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "university",
+      "surface": "University",
+      "context_en": "Researchers at the University of Cambridge had more than 100 participants wear a 3D-printed robotic thumb …",
+      "phonetic": "/juːnɪˈvɜːsətiː/",
+      "pos": "n.",
+      "meaning_zh": "高等教育机构（通常接受 17 岁或 18 岁左右的学生，具体取决于国家/地区，但在某些特殊情况下也可以接受年龄较小的学生），对科目进行深入学习和研究并提供学位。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "participants",
+      "surface": "participants",
+      "context_en": "Researchers at the University of Cambridge had more than 100 participants wear a 3D-printed robotic thumb …",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "参与的人之一。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "transmitted",
+      "surface": "transmitted",
+      "context_en": "Instead, the brain relied on sensory signals naturally transmitted through the contact between the robotic thumb and the wearer's hand.",
+      "phonetic": "/tɹænsˈmɪtɪd/",
+      "pos": "verb",
+      "meaning_zh": "将某物从一个人、地点或事物发送或传达给另一个人、地点或事物。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "The brain can incorporate sensory information from an extra robotic into its existing ‘map’ of the body almost immediately, researchers have shown, demonstrating its extraordinary adaptability.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "研究人员表明，大脑几乎可以立即将来自额外机器人的感官信息整合到其现有的身体“地图”中，这证明了其非凡的适应性。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "Researchers at the University of Cambridge had more than 100 participants wear a 3D-printed robotic thumb, and found the brain could quickly interpret touch signals coming through it – even though the robotic thumb contains no touch sensors and participants were all beginners at wearing the device.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (though) · 共 47 词",
+      "zh": "剑桥大学的研究人员让 100 多名参与者佩戴了 3D 打印的机器人拇指，发现大脑可以快速解读通过它传来的触摸信号——尽管机器人拇指不包含触摸传感器，而且参与者都是佩戴该设备的初学者。"
+    },
+    {
+      "id": "s3",
+      "para_index": 3,
+      "en": "Study participants took part in different tasks, such as telling different materials apart while blindfolded, or picking up and moving objects of different sizes and shapes.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while) · 共 26 词",
+      "zh": "研究参与者参与了不同的任务，例如蒙着眼睛区分不同的材料，或者拾起并移动不同大小和形状的物体。"
+    },
+    {
+      "id": "s4",
+      "para_index": 3,
+      "en": "After a week of training, functional magnetic resource imaging (fMRI) scans showed the brain treated the robotic thumb more like a real finger, incorporating it into its map of the body.",
+      "structure": "并列/分句结构 · 共 31 词",
+      "zh": "经过一周的训练，功能性磁共振成像（fMRI）扫描显示，大脑将机器人拇指更像是真正的手指，并将其融入到身体地图中。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

@@ -1,0 +1,386 @@
+{
+  "id": "2026-12-22-mit-technology-review-mit-technology-reviews-most-popular-stories-of-2026",
+  "url_hash": "c51bed45baba837836d2b1c26b8b804d799150df95e5efae908f6552c7318470",
+  "title": "MIT Technology Review’s most popular stories of 2026",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "The Editors",
+  "published_at": "2026-12-22",
+  "original_url": "https://www.technologyreview.com/2026/12/22/1154348/mit-technology-reviews-most-popular-stories-2026",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/261216_MostRead.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-22-mit-technology-review-mit-technology-reviews-most-popular-stories-of-2026/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/261216_MostRead.jpg?resize=1200,600": "media/2026-12-22-mit-technology-review-mit-technology-reviews-most-popular-stories-of-2026/cover.webp"
+  },
+  "tags": [
+    "Culture",
+    "2026 year in review",
+    "APP"
+  ],
+  "primary_category": "culture-ideas",
+  "content_type": "review",
+  "difficulty": "B1",
+  "word_count": 931,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-23T01:29:25+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "As a newsroom covering emerging technology, we were relentlessly busy in 2026. We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas. We hosted 13 exclusive virtual conversat…",
+    "takeaways": [
+      "As a newsroom covering emerging technology, we were relentlessly busy in 2026. We published magazine issues on innovati…",
+      "“I think I have good news about the nature of neural networks.” With those simple words of optimism, Nick Cammarata, a…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-22。",
+    "structure": "全文 23 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "As a newsroom covering emerging technology, we were relentlessly busy in 2026. We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas. We hosted 13 exclusive virtual conversations with reporters and editors in our subscriber-only series, Roundtables, and hosted two events on MIT’s campus.",
+      "zh": "作为报道新兴技术的新闻编辑室，我们在 2026 年异常忙碌。我们出版了有关创新、犯罪、自然、工程、儿童和不可能的想法的杂志。我们在仅限订阅者的系列圆桌会议中与记者和编辑举办了 13 场独家虚拟对话，并在麻省理工学院校园举办了两场活动。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Before we dive into whatever 2027 may hold, let’s take a brief look back at the year that was—and some of the stories that resonated the most with our readers.",
+      "zh": "在我们深入探讨 2027 年可能发生的事情之前，让我们先简要回顾一下这一年，以及一些最能引起读者共鸣的故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "An icon, a legend, a staple of our newsroom. We’ve published the list for over 20 years, and readers love tearing into our carefully considered selection of technologies that will shape the future. This year, we deemed sodium-ion batteries, mechanistic interpretability, and embryo scoring as worthy items. Don’t worry: The 2027 edition is dropping on January 12, so you won’t be in suspense for long.",
+      "zh": "一个偶像，一个传奇，我们新闻编辑室的主要内容。我们已经发布该列表 20 多年了，读者喜欢深入了解我们精心挑选的将塑造未来的技术。今年，我们认为钠离子电池、机械可解释性和胚胎评分是有价值的项目。别担心：2027 年版本将于 1 月 12 日发布，所以您不会长期处于悬念之中。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "“Behold, the hyperscale data center!” editor in chief Mat Honan wrote. And boy, did we. The hyperscale data center is a marvel of our age. A masterstroke of engineering in multiple disciplines. They are nothing short of a technological wonder. People hate them.",
+      "zh": "“看哪，超大规模数据中心！”主编马特·霍南 (Mat Honan) 写道。男孩，我们做到了。超大规模数据中心是我们这个时代的奇迹。多学科工程的杰作。它们简直就是一个技术奇迹。人们讨厌他们。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "People hate them in Virginia, which leads the nation in their construction. They hate them in Nevada, where they slurp up the state’s precious water. They hate them in Michigan and Arizona and South Dakota. They hate them all around the world, it’s true. But they really hate them in the US. That’s why, 10 months after we published Mat’s piece, voters revolted against them in droves in November’s midterm elections.",
+      "zh": "弗吉尼亚州的人们讨厌它们，而弗吉尼亚州的建筑建设在全国处于领先地位。内华达州的人讨厌他们，因为他们在那里吞噬了该州宝贵的水。密歇根州、亚利桑那州和南达科他州的人们讨厌他们。全世界的人都讨厌他们，这是事实。但他们在美国真的很讨厌他们。这就是为什么在我们发表马特的文章 10 个月后，选民在 11 月的中期选举中成群结队地反对他们。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Ten years after AlphaGo’s match against the Go champion Lee Sedol, today’s AI still isn’t tapping into the machinery that made that win possible, Thore Graepel, chair of machine learning at University College London, argued in an opinion piece. He was a core member of the AlphaGo team at DeepMind. AlphaGo’s powers of reasoning made the creative choice behind the move that won the game—and these are powers that today’s AI lacks, he says.",
+      "zh": "伦敦大学学院机器学习系主任托雷·格雷佩尔 (Thore Graepel) 在一篇评论文章中指出，在 AlphaGo 与围棋冠军李世石 (Lee Sedol) 比赛十年后，今天的人工智能仍然没有利用使这场胜利成为可能的机制。他是 DeepMind AlphaGo 团队的核心成员。他说，AlphaGo 的推理能力做出了赢得比赛的创造性选择，而这些正是当今人工智能所缺乏的能力。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Online safety and censorship was another popular topic this year, and senior AI reporter James O’Donnell found Radiant Mobile taking a nuclear approach. Its founder told James the company wants to create an environment that is “Jesus-centric.” Some content categories are banned by default and cannot be accessed even by adult users. The trouble is that most websites don’t fit neatly into one category, leaving the network with enormous and subjective control over which are allowed or banned.",
+      "zh": "在线安全和审查是今年的另一个热门话题，资深 AI 记者 James O’Donnell 发现 Radiant Mobile 采取了核方法。它的创始人告诉詹姆斯，公司希望创造一个“以耶稣为中心”的环境。某些内容类别默认被禁止，甚至成人用户也无法访问。问题在于，大多数网站并不完全属于某一类别，这使得网络对允许或禁止哪些网站拥有巨大的主观控制权。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Reporter Amit Kawala spent some time this spring at a $50 million arena built in a casino parking lot in Las Vegas, where he witnessed a libertarian thought experiment come to life. The inaugural Enhanced Games were the first sporting competition where participants were encouraged to take performance-enhancing drugs. The games offered a glimpse of a future in which medical advances push the human race to new heights—and some people never have to get old.",
+      "zh": "今年春天，记者阿米特·卡瓦拉 (Amit Kawala) 在拉斯维加斯赌场停车场耗资 5000 万美元建造的竞技场度过了一段时间，在那里他亲眼目睹了自由主义思想实验的实现。首届增强运动会是第一个鼓励参赛者服用增强成绩药物的体育比赛。这些比赛让我们得以一睹未来的风采：医学进步将人类推向新的高度，而有些人永远不会变老。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "In 2025, reproductive health researchers placed a freshly donated human uterus inside a new device they call “Mother.” They connected the organ to the machine’s plastic veins and arteries and pumped in modified human blood. This year, we learned the experiment’s outcome: The device kept the uterus alive for a day, a feat that could lead to longer-term maintenance of wombs outside the body. Future versions of the technology could shine new light on pregnancy—and potentially even grow a human fetus.",
+      "zh": "2025 年，生殖健康研究人员将新捐赠的人类子宫放入他们称之为“母亲”的新装置中。他们将器官连接到机器的塑料静脉和动脉上，并泵入经过改造的人类血液。今年，我们得知了实验结果：该装置使子宫存活了一天，这一壮举可能导致子宫在体外得到更长期的维持。该技术的未来版本可能会给怀孕带来新的曙光，甚至有可能培育出人类胎儿。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "China wants to become a global leader in brain-computer interfaces. The growth of its brain-implant industry is accelerating thanks to government support and financial backing. And this year, it became the first country in the world to approve BCIs for use beyond clinical trials. However, scientists we spoke to caution against viewing Chinese and US efforts through the lens of a race.",
+      "zh": "中国希望成为脑机接口领域的全球领导者。由于政府的支持和财政支持，其大脑植入产业正在加速增长。今年，它成为世界上第一个批准脑机接口用于临床试验之外的国家。然而，我们采访的科学家警告不要通过种族的视角来看待中国和美国的努力。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Dozens of US states are considering legislation to allow people to install plug-in solar systems, often called balcony solar. These small arrays require little to no setup and could help cut emissions and power bills. Balcony solar is already popular in Europe, and proponents say that the systems could make solar power more accessible for more people in the US, including renters.",
+      "zh": "美国数十个州正在考虑立法允许人们安装插入式太阳能系统，通常称为阳台太阳能。这些小型阵列几乎不需要任何设置，可以帮助减少排放和电费。阳台太阳能在欧洲已经很流行，支持者表示，该系统可以让更多的美国人（包括租房者）更容易获得太阳能。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "“I think I have good news about the nature of neural networks.” With those simple words of optimism, Nick Cammarata, a researcher at the AI startup Goodfire, kicked off a 26,000-word blog post this October that turned the AI world on its head, sparking wild speculation as well as cautious (and not-so-cautious) celebration.",
+      "zh": "“我想我有关于神经网络本质的好消息。”人工智能初创公司 Goodfire 的研究员尼克·卡马拉塔 (Nick Cammarata) 在今年 10 月发表了一篇 26,000 字的博客文章，用这些简单的乐观话语开启了人工智能世界，引发了疯狂的猜测和谨慎（和不那么谨慎）的庆祝。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Cammarata claims that LLMs might be far easier to understand, and thus to monitor and control, than people previously thought. If true, it’s a huge deal. But not everyone is convinced. Will Douglas Heaven talked to Cammarata the day after his post blew up. They discussed what he thinks researchers are getting wrong, what his work actually shows, and why skeptics aren’t ready to celebrate just yet.",
+      "zh": "卡马拉塔声称，法学硕士可能比人们以前想象的更容易理解，从而更容易监控和控制。如果属实，那就是一件大事了。但并非所有人都相信。威尔·道格拉斯·天堂 (Will Douglas Heaven) 在卡马拉塔的帖子被爆后的第二天与他进行了交谈。他们讨论了他认为研究人员犯了哪些错误，他的研究实际上表明了什么，以及为什么怀疑论者还没有准备好庆祝。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "AI is straining America’s open records systems",
+      "zh": "人工智能正在给美国的开放记录系统带来压力",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Startups are mining public data for AI products, while citizens use chatbots to file more requests.",
+      "zh": "初创公司正在挖掘人工智能产品的公共数据，而公民则使用聊天机器人来提出更多请求。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "zh": "一份具有里程碑意义的报告预测人工智能将在 2030 年终结。我们检查了它是否步入正轨",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "The technical forecasts in “AI 2027” are mostly accurate. But we’ll see if its wilder predictions are prescient or science fiction.",
+      "zh": "《AI 2027》中的技术预测大多是准确的。但我们会看看它的更疯狂的预测是有先见之明还是科幻小说。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "nothing short of",
+      "surface": "nothing short of",
+      "context_en": "They are nothing short of a technological wonder.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "简直是；不亚于",
+      "note": "外刊高频地道搭配",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "thanks to",
+      "surface": "thanks to",
+      "context_en": "The growth of its brain-implant industry is accelerating thanks to government support and financial backing.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "多亏；由于",
+      "note": "外刊高频地道搭配",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "As a newsroom covering emerging technology, we were relentlessly busy in 2026.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "relentlessly",
+      "surface": "relentlessly",
+      "context_en": "As a newsroom covering emerging technology, we were relentlessly busy in 2026.",
+      "phonetic": "/ɹɪˈlɛntləsli/",
+      "pos": "adv.",
+      "meaning_zh": "以一种无情的方式。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "innovation",
+      "surface": "innovation",
+      "context_en": "We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas.",
+      "phonetic": "/ˌɪnəˈveɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "创新行为；在风俗、仪式等方面引入新事物",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "engineering",
+      "surface": "engineering",
+      "context_en": "We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas.",
+      "phonetic": "/ˌen.dʒɪˈnɪə.ɹɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "以工程师的身份设计、建造或管理某物。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "impossible",
+      "surface": "impossible",
+      "context_en": "We published magazine issues on innovation, crime, nature, engineering, kids, and impossible ideas.",
+      "phonetic": "/ɪmˈpɒs.ə.bəl/",
+      "pos": "adj.",
+      "meaning_zh": "不可能；无法完成或发生。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "conversations",
+      "surface": "conversations",
+      "context_en": "We hosted 13 exclusive virtual conversations with reporters and editors in our subscriber-only series, Roundtables, and hosted two events on MIT’s campus.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "通过与他人交谈表达和交流个人想法；此外，此类谈话的特定实例或场合。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "considered",
+      "surface": "considered",
+      "context_en": "We’ve published the list for over 20 years, and readers love tearing into our carefully considered selection of technologies that will shape the future.",
+      "phonetic": "/kənˈsɪdəd/",
+      "pos": "verb",
+      "meaning_zh": "要认真思考一下。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "technologies",
+      "surface": "technologies",
+      "context_en": "We’ve published the list for over 20 years, and readers love tearing into our carefully considered selection of technologies that will shape the future.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "sodium-ion",
+      "surface": "sodium-ion",
+      "context_en": "This year, we deemed sodium-ion batteries, mechanistic interpretability, and embryo scoring as worthy items.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "钠离子",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "mechanistic",
+      "surface": "mechanistic",
+      "context_en": "This year, we deemed sodium-ion batteries, mechanistic interpretability, and embryo scoring as worthy items.",
+      "phonetic": "/ˌmɛkəˈnɪstɪk/",
+      "pos": "adj.",
+      "meaning_zh": "具有机器的非人性和自动化特征。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "Before we dive into whatever 2027 may hold, let’s take a brief look back at the year that was—and some of the stories that resonated the most with our readers.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 30 词",
+      "zh": "在我们深入探讨 2027 年可能发生的事情之前，让我们先简要回顾一下这一年，以及一些最能引起读者共鸣的故事。"
+    },
+    {
+      "id": "s2",
+      "para_index": 5,
+      "en": "Ten years after AlphaGo’s match against the Go champion Lee Sedol, today’s AI still isn’t tapping into the machinery that made that win possible, Thore Graepel, chair of machine learning at University College London, argued in an opinion piece.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 39 词",
+      "zh": "伦敦大学学院机器学习系主任托雷·格雷佩尔 (Thore Graepel) 在一篇评论文章中指出，在 AlphaGo 与围棋冠军李世石 (Lee Sedol) 比赛十年后，今天的人工智能仍然没有利用使这场胜利成为可能的机制。"
+    },
+    {
+      "id": "s3",
+      "para_index": 5,
+      "en": "AlphaGo’s powers of reasoning made the creative choice behind the move that won the game—and these are powers that today’s AI lacks, he says.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 24 词",
+      "zh": "他说，AlphaGo 的推理能力做出了赢得比赛的创造性选择，而这些正是当今人工智能所缺乏的能力。"
+    },
+    {
+      "id": "s4",
+      "para_index": 6,
+      "en": "Its founder told James the company wants to create an environment that is “Jesus-centric.” Some content categories are banned by default and cannot be accessed even by adult users.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 29 词",
+      "zh": "它的创始人告诉詹姆斯，公司希望创造一个“以耶稣为中心”的环境。某些内容类别默认被禁止，甚至成人用户也无法访问。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
