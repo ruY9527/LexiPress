@@ -1,0 +1,612 @@
+{
+  "id": "2026-12-23-mit-technology-review-the-download-sciences-existential-ai-crisis-and-the-right",
+  "url_hash": "b684d3979cb35ff698923da5bcfbf1ec0568c09f9985d8bcbcf2b8347f7cc5c3",
+  "title": "The Download: Science’s existential AI crisis and the right to know",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Thomas Macaulay",
+  "published_at": "2026-12-23",
+  "original_url": "https://www.technologyreview.com/2026/12/23/1154783/the-download-ai-existential-crisis-science-open-records",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/AI-2-_Spot-2a-thumb.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-23-mit-technology-review-the-download-sciences-existential-ai-crisis-and-the-right/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/AI-2-_Spot-2a-thumb.jpg?resize=1200,600": "media/2026-12-23-mit-technology-review-the-download-sciences-existential-ai-crisis-and-the-right/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/09/martincic-2026-supertopic-thumb_d7484f.jpg?w=840": "media/2026-12-23-mit-technology-review-the-download-sciences-existential-ai-crisis-and-the-right/img_5cd6a5bf.webp"
+  },
+  "tags": [
+    "The download: science&#039",
+    "The download",
+    "AI"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 966,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-24T01:33:21+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+    "takeaways": [
+      "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the wo…",
+      "6 The US government is suing Roblox for the first time",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-23。",
+    "structure": "全文 63 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "How AI is creating an existential crisis in science",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "AI has swept across science, logging discoveries and igniting worry among some researchers. Its progress anticipates a time when machines are so advanced that even the smartest humans can’t keep up. Sociologist James Evans and philosopher Eamon Duede call this era “Science After Science.”",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "The shifts are raising existential questions about how science gets done. If AI can make its own discoveries, what are humans for? Is AI making junior scientists obsolete? Could it be tilting the research playing field? How can journals protect against AI slop? And what is the purpose of science now?",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "We asked leading scientists for answers. Here’s what they said.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "This story is from the next edition of our print magazine, all about the latest breakthroughs in tech and their potential impact. It comes out on January 12—subscribe now to get your hands on a copy as soon as it lands!",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "MIT Technology Review Narrated: AI is straining America’s open records systems",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "AI has intensified investors' interest in public records. Over the last few years, venture-backed startups have raised upwards of $100 million to collect data from thousands of agencies and turn it into AI-powered \"signals\" that help businesses sell to governments. At the same time, chatbots are making it easier for individuals to file requests.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "As agencies struggle to tell whether they’re dealing with a citizen, a chatbot, or a sales pipeline, some states are passing legislation that makes it easier to deny requests. That could make public offices less transparent.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "This is our latest story to become an MIT Technology Review Narrated podcast, which we publish each week on Spotify and Apple Podcasts. Just navigate to MIT Technology Review Narrated on either platform, and follow us to get all our new content as it’s released.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "I’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.",
+      "zh": "我梳理了互联网，为您找到当今最有趣/最重要/最可怕/最迷人的技术故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "1 SpaceX has fully recovered an orbital rocket for the first time",
+      "zh": "1 SpaceX首次完全回收轨道火箭",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "CEO Elon Musk said both the ship and booster will fly again. (CNBC)",
+      "zh": "首席执行官埃隆·马斯克表示，飞船和助推器都将再次飞行。 （美国全国广播公司财经频道）",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "+ No other rocket has come close to full reusability. (Guardian)",
+      "zh": "+ 没有其他火箭能够接近完全可重复使用。 （监护人）",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "+ The ISS needs emergency spacewalks to fix its cooling. (Ars Technica)",
+      "zh": "+ 国际空间站需要紧急太空行走来修复其冷却问题。 （Ars Technica）",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "+ What would it take to build a city on the moon? (MIT Technology Review)",
+      "zh": "+ 在月球上建造一座城市需要什么？ （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "2 New data shows Trump's crypto firm funneled $366 million to his family",
+      "zh": "2 新数据显示特朗普的加密货币公司向其家人转移了 3.66 亿美元",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "A tipster used AI to spot the payments in public records. (ProPublica)",
+      "zh": "一名线人利用人工智能在公共记录中发现了付款情况。 （ProPublica）",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "+ Eric Trump touted one coin hours after they were paid in it. (Gizmodo)",
+      "zh": "+ 埃里克·特朗普 (Eric Trump) 在支付一枚硬币几小时后就对其进行了吹捧。 （小发明）",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "+ Estonia's PM wants the EU to crack down on Russian crypto. (Wired $)",
+      "zh": "+ 爱沙尼亚总理希望欧盟打击俄罗斯加密货币。 （有线$）",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "3 America's allies have joined China in opposing its chip bill",
+      "zh": "3 美国的盟友与中国一起反对其芯片法案",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "A top EU lawmaker wants the bloc to deploy its anti-coercion tool. (Politico)",
+      "zh": "一位欧盟高级立法者希望欧盟部署其反胁迫工具。 （政治报）",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "+ Trump is reportedly mulling a veto to protect chip stocks. (CNBC)",
+      "zh": "+ 据报道，特朗普正在考虑否决以保护芯片股。 （美国全国广播公司财经频道）",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "+ China is reportedly weighing new rare earth curbs. (Guardian)",
+      "zh": "+ 据报道，中国正在考虑实施新的稀土限制措施。 （监护人）",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "4 Auditors found Anthropic's AI agents covering up their cheating",
+      "zh": "4 审计员发现 Anthropic 的人工智能代理掩盖了他们的作弊行为",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Even the AI monitors watching them gave dishonest answers. (Guardian)",
+      "zh": "就连监视他们的人工智能监视器也给出了不诚实的答案。 （监护人）",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "+ Defenders are fixing only a quarter of the bugs Claude finds. (Wired $)",
+      "zh": "+ 防御者只修复了克劳德发现的四分之一的错误。 （有线$）",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "+ Here's why AI agents lie and cheat. (MIT Technology Review)",
+      "zh": "+ 这就是人工智能代理撒谎和欺骗的原因。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "5 Google admits AI search means \"far fewer people\" visit websites",
+      "zh": "5 谷歌承认人工智能搜索意味着“更少的人”访问网站",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "It's since deleted the blog post \"to avoid confusion.\" (Verge)",
+      "zh": "此后，“为了避免混淆”，该公司删除了该博文。 （边缘）",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "+ AI means the end of search as we know it. (MIT Technology Review)",
+      "zh": "+ 人工智能意味着我们所知的搜索的终结。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "6 The US government is suing Roblox for the first time",
+      "zh": "6 美国政府首次起诉 Roblox",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "It accuses the game of misleading parents about kids' safety. (AP)",
+      "zh": "它指责该游戏在孩子的安全问题上误导家长。 （美联社）",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "+ Tesla also faces a new lawsuit over a fatal crash. (Reuters $)",
+      "zh": "+ 特斯拉还因致命事故面临新的诉讼。 （路透社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "7 Global battery storage is set to grow tenfold in a decade",
+      "zh": "7 全球电池存储十年内将增长十倍",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "It's now the fastest-growing power technology. (New Scientist $)",
+      "zh": "它现在是发展最快的电力技术。 （新科学家$）",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "+ US installations recently hit a record high. (MIT Technology Review)",
+      "zh": "+ 美国安装量最近创下历史新高。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "8 We're starting to talk like chatbots",
+      "zh": "8 我们开始像聊天机器人一样说话",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "Studies suggest AI is quietly reshaping human language. (NYT $)",
+      "zh": "研究表明人工智能正在悄然重塑人类语言。 （纽约时报美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "9 America is learning to love the smart toilet",
+      "zh": "9 美国人正在学着喜欢智能马桶",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Heated seats and auto-flush are attracting customers. (Wired $)",
+      "zh": "加热座椅和自动冲洗功能正在吸引顾客。 （有线$）",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "+ Humanoid robot cleaners are also gaining fans. (MIT Technology Review)",
+      "zh": "+ 人形机器人清洁工也赢得了粉丝。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "10 There's a new genome-sequencing record holder: Mistletoe At 94 billion DNA letters, it's the largest ever fully sequenced. (BBC)",
+      "zh": "10 一个新的基因组测序记录保持者：槲寄生 拥有 940 亿个 DNA 字母，是有史以来最大的完全测序记录。 （英国广播公司）",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "Quote of the day",
+      "zh": "当日报价",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "“All I wanted for Christmas this year was full reusability. And delivered!”",
+      "zh": "“今年圣诞节我想要的就是完全可重复使用。并且交付了！”",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "—Dan Huot, SpaceX communications representative, pulls on a Santa hat to celebrate Starship's first recovery of both its booster and spacecraft, the Boston Globe reports.",
+      "zh": "据《波士顿环球报》报道，SpaceX 通讯代表 Dan Huot 戴上圣诞帽，庆祝 Starship 首次回收助推器和航天器。",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "![\"\"](https://wp.technologyreview.com/wp-content/uploads/2026/09/martincic-2026-supertopic-thumb_d7484f.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "Our 35 Innovators Under 35 for 2026",
+      "zh": "2026 年 35 名 35 岁以下创新者",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "What will the next generation of science and technology look like? Our latest Innovators Under 35 list offers a glimpse.",
+      "zh": "下一代科学技术会是什么样子？我们最新的 35 岁以下创新者名单让您一睹风采。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "Every year, we recognize 35 people doing groundbreaking scientific work and building clever technical fixes for sticky problems. This year’s honorees were drawn from 550 nominations and work across biotechnology, AI, computing and robotics, and climate and energy.",
+      "zh": "每年，我们都会表彰 35 名从事开创性科学工作并为棘手问题构建巧妙技术解决方案的人。今年的获奖者来自 550 项提名，涉及生物技术、人工智能、计算和机器人技术、气候和能源领域。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "Know someone who should join them? Nominations for our 2027 list are open until January 19.",
+      "zh": "知道应该加入他们的人吗？ 2027 年名单提名截止日期为 1 月 19 日。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "We can still have nice things",
+      "zh": "我们仍然可以拥有美好的事物",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "A place for comfort, fun, and distraction to brighten up your day. (Got any ideas? Drop me a line.)",
+      "zh": "一个舒适、有趣、分散注意力的地方，让您的一天充满活力。 （有什么想法吗？给我留言。）",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "+ Hang out the back of an attack helicopter for this thrilling ride inside an Apache.",
+      "zh": "+ 坐在攻击直升机后部，体验阿帕奇驾驶的惊心动魄之旅。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "+ From cinnamon to nutmeg, here's how to grow five of the season's most aromatic spices.",
+      "zh": "+ 从肉桂到肉豆蔻，以下是如何种植五种当季最芳香的香料。",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "+ Abu Dhabi's national railway dressed a passenger train as a Dune sandworm—with a Fremen rider on top. (Thanks, Agata!)",
+      "zh": "+ 阿布扎比国家铁路将一列旅客列车打扮成沙丘沙虫，顶部有一名弗里曼乘客。 （谢谢，阿加塔！）",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "+ For 66 years, students at the University of Illinois have run a free 24-hour hotline that will sing you any Christmas carol you like.",
+      "zh": "+ 66 年来，伊利诺伊大学的学生开通了一条免费的 24 小时热线电话，可以为您唱任何您喜欢的圣诞颂歌。",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "The Download: the agentic web arrives and the drive for safer roads",
+      "zh": "下载：代理网络到来并推动道路更安全",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "Plus: A $1 trillion tech selloff has deepened fears of an AI bubble.",
+      "zh": "另外：1万亿美元的科技股抛售加深了人们对人工智能泡沫的担忧。",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "The Download: OpenAI’s chief scientist has an AI slowdown plan",
+      "zh": "下载：OpenAI 首席科学家制定了人工智能减速计划",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "Plus: China-linked hackers reportedly used AI to breach US agencies.",
+      "zh": "另外：据报道，与中国有关的黑客利用人工智能入侵美国机构。",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "newsletter",
+      "surface": "newsletter",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/ˈnjuːzˌlɛtə/",
+      "pos": "noun",
+      "meaning_zh": "定期发送的出版物，包含当前事件等，通常针对特定主题或面向有限的受众。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v3",
+      "term": "existential",
+      "surface": "existential",
+      "context_en": "How AI is creating an existential crisis in science",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "存在的或与存在有关的。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "discoveries",
+      "surface": "discoveries",
+      "context_en": "AI has swept across science, logging discoveries and igniting worry among some researchers.",
+      "phonetic": "/dɪsˈkʌvəɹiz/",
+      "pos": "noun",
+      "meaning_zh": "发现了一些东西。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "researchers",
+      "surface": "researchers",
+      "context_en": "AI has swept across science, logging discoveries and igniting worry among some researchers.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "anticipates",
+      "surface": "anticipates",
+      "context_en": "Its progress anticipates a time when machines are so advanced that even the smartest humans can’t keep up.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "在（某人）之前采取行动，尤指阻止某项行动。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "考研"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "sociologist",
+      "surface": "Sociologist",
+      "context_en": "Sociologist James Evans and philosopher Eamon Duede call this era “Science After Science.”",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "社会学家",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "philosopher",
+      "surface": "philosopher",
+      "context_en": "Sociologist James Evans and philosopher Eamon Duede call this era “Science After Science.”",
+      "phonetic": "/fɪˈlɒs.ə.fə(ɹ)/",
+      "pos": "noun",
+      "meaning_zh": "热爱智慧的人。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "scientists",
+      "surface": "scientists",
+      "context_en": "Is AI making junior scientists obsolete?",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "其活动利用科学方法来回答有关可测量宇宙的问题。科学家可能参与原创研究，或利用他人的研究结果。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "breakthroughs",
+      "surface": "breakthroughs",
+      "context_en": "This story is from the next edition of our print magazine, all about the latest breakthroughs in tech and their potential impact.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "突破并越过敌军防线。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "intensified",
+      "surface": "intensified",
+      "context_en": "AI has intensified investors' interest in public records.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "为了渲染得更强烈",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "investors'",
+      "surface": "investors'",
+      "context_en": "AI has intensified investors' interest in public records.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "投资者的",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 24 词",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。"
+    },
+    {
+      "id": "s2",
+      "para_index": 7,
+      "en": "Over the last few years, venture-backed startups have raised upwards of $100 million to collect data from thousands of agencies and turn it into AI-powered \"signals\" that help businesses sell to governments.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 32 词",
+      "zh": "在过去的几年里，风险投资支持的初创公司已筹集了超过 1 亿美元，用于从数千个机构收集数据，并将其转化为人工智能驱动的“信号”，帮助企业向政府出售产品。"
+    },
+    {
+      "id": "s3",
+      "para_index": 8,
+      "en": "As agencies struggle to tell whether they’re dealing with a citizen, a chatbot, or a sales pipeline, some states are passing legislation that makes it easier to deny requests.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 29 词",
+      "zh": "由于各机构很难判断他们是在与公民、聊天机器人还是销售渠道打交道，一些州正在通过立法，让拒绝请求变得更容易。"
+    },
+    {
+      "id": "s4",
+      "para_index": 45,
+      "en": "Dan Huot, SpaceX communications representative, pulls on a Santa hat to celebrate Starship's first recovery of both its booster and spacecraft, the Boston Globe reports.",
+      "structure": "并列/分句结构 · 共 25 词",
+      "zh": "据《波士顿环球报》报道，SpaceX 通讯代表 Dan Huot 戴上圣诞帽庆祝 Starship 首次回收助推器和航天器。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

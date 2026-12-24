@@ -1,0 +1,377 @@
+{
+  "id": "2026-12-20-hacker-news-top-eating-blueberries-increases-blood-flow-to-brain-regions-lin",
+  "url_hash": "38fe17c9ec9c9e82db2ad82b2161eddcc900d02198f3d585a928f99d88748cdc",
+  "title": "Eating blueberries increases blood flow to brain regions linked to cognition",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "giuliomagnifico",
+  "published_at": "2026-12-20",
+  "original_url": "https://www.kumc.edu/about/news/news-archive/blueberries-brain-health.html",
+  "cover_image": "https://www.kumc.edu/images/neurology/news/news-blueberries-brain-health.jpeg",
+  "local_cover": "media/2026-12-20-hacker-news-top-eating-blueberries-increases-blood-flow-to-brain-regions-lin/cover.webp",
+  "local_media": {
+    "https://www.kumc.edu/images/neurology/news/news-blueberries-brain-health.jpeg": "media/2026-12-20-hacker-news-top-eating-blueberries-increases-blood-flow-to-brain-regions-lin/cover.webp"
+  },
+  "tags": [
+    "Cognition",
+    "Health"
+  ],
+  "primary_category": "psychology",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 716,
+  "read_time_min": 4,
+  "score": 8.42,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-24T01:35:41+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Eating blueberries increases blood flow to brain regions linked to cognition, KU trial shows",
+    "takeaways": [
+      "Eating blueberries increases blood flow to brain regions linked to cognition, KU trial shows",
+      "The anterior cingulate cortex, a region involved in executive function and cognitive control, showed a significant incr…",
+      "“There are endless possibilities for the work that we can do together,” Sullivan said."
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-20。",
+    "structure": "全文 25 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Eating blueberries increases blood flow to brain regions linked to cognition, KU trial shows",
+      "zh": "KU 试验显示，吃蓝莓可以增加流向与认知相关的大脑区域的血流量",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Collaboration among KU Medical Center nutrition, neuroimaging and brain metabolism experts made this study possible.",
+      "zh": "KU 医学中心营养、神经影像和脑代谢专家之间的合作使这项研究成为可能。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "![A pile of blueberries with a spoon filled with blueberry powder](https://www.kumc.edu/images/neurology/news/news-blueberries-brain-health.jpeg)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Could blueberries — known for their antioxidants, fiber and low glycemic index — help slow or prevent cognitive decline?",
+      "zh": "蓝莓以其抗氧化剂、纤维和低血糖指数而闻名，它能帮助减缓或预防认知能力下降吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Newly published study outcomes from a team of University of Kansas Medical Center researchers yielded promising results.",
+      "zh": "堪萨斯大学医学中心研究人员团队最新发表的研究成果取得了有希望的结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "The trial showed that older adults who ate dried blueberries daily had increased cerebral blood flow, specifically in brain regions important for cognitive function yet prone to age-related decline. Findings may have broader implications in the quest to preserve cognitive abilities and reduce the risk of Alzheimer’s and neurodegenerative diseases.",
+      "zh": "该试验表明，每天吃蓝莓干的老年人脑血流量增加，特别是对认知功能很重要但容易出现与年龄相关的衰退的大脑区域。研究结果可能对保持认知能力和降低阿尔茨海默氏症和神经退行性疾病的风险具有更广泛的影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "“As we age, some parts of the brain get lower blood flow than in young people — particularly those areas that are vulnerable to Alzheimer’s and other neurodegenerative or neurological disorders,” said principal investigator In-Young Choi, Ph.D., professor of radiology and neurology and director of the Magnetic Resonance Science Program at Hoglund Biomedical Imaging Center at KU Medical Center.",
+      "zh": "“随着年龄的增长，大脑某些部位的血流量会比年轻人低，尤其是那些容易患阿尔茨海默病和其他神经退行性疾病或神经系统疾病的区域，”首席研究员、放射学和神经学教授、堪萨斯大学医学中心霍格伦德生物医学成像中心磁共振科学项目主任 In-Young Choi 博士说。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "![Portrait of In-Young Choi](https://www.kumc.edu/about/news/news-archive/images/_faculty/choi-in-young.jpg)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "“We wanted to see whether blueberries do improve blood flow in those areas.”",
+      "zh": "“我们想看看蓝莓是否能改善这些区域的血液流动。”",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "And they did.",
+      "zh": "他们做到了。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "One group of trial participants ate the equivalent of one cup of blueberries, in freeze-dried powder form, every day for three months. The other group consumed a placebo powder. The trial was double-blind, meaning neither participants nor investigators knew which participants received blueberry versus placebo powder until the study was finished and the data were analyzed. Sixty adults ages 65 to 89 completed the trial.",
+      "zh": "一组试验参与者在三个月内每天吃相当于一杯冻干粉的蓝莓。另一组则服用安慰剂粉。该试验是双盲的，这意味着在研究完成并分析数据之前，参与者和研究人员都不知道哪些参与者接受了蓝莓粉，哪些参与者接受了安慰剂粉。 60 名年龄在 65 岁至 89 岁之间的成年人完成了试验。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Investigators used advanced magnetic resonance imaging (MRI) techniques to scan participants’ brains at the beginning and end of the trial.",
+      "zh": "研究人员在试验开始和结束时使用先进的磁共振成像（MRI）技术扫描参与者的大脑。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Choi and her colleagues examined a number of brain regions, focusing particularly on areas relevant to age-related cognitive decline and dementia.",
+      "zh": "崔和她的同事检查了许多大脑区域，特别关注与年龄相关的认知能力下降和痴呆症相关的区域。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The anterior cingulate cortex, a region involved in executive function and cognitive control, showed a significant increase in blood flow in the blueberry group compared with the placebo group, Choi said. In the blueberry group, blood flow also increased in the caudate and putamen, brain regions involved in learning, memory, executive function and motor control.",
+      "zh": "Choi 说，与安慰剂组相比，蓝莓组前扣带皮层（涉及执行功能和认知控制的区域）的血流量显着增加。在蓝莓组中，尾状核和壳核（涉及学习、记忆、执行功能和运动控制的大脑区域）的血流量也增加。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "To explain the significance simply from a nutrition standpoint, “what’s good for your heart is good for your brain,” said Debra Sullivan, Ph.D., professor and chair of the Department of Dietetics and Nutrition at KU Medical Center and a senior author on the blueberry study. Just like a diet that improves heart health, a diet that improves blood flow to the brain is a good thing, because blood delivers oxygen and nutrients needed for brain functioning.",
+      "zh": "简单地从营养角度解释其重要性，“对心脏有益的东西对大脑也有好处，”堪萨斯大学医学中心饮食学与营养系教授兼系主任、蓝莓研究的资深作者黛布拉·沙利文博士说。就像改善心脏健康的饮食一样，改善大脑血液流动的饮食也是一件好事，因为血液提供大脑功能所需的氧气和营养。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Future studies could build on these findings by determining whether improved cerebral blood flow translates to changes in brain metabolism and, ultimately, cognitive function.",
+      "zh": "未来的研究可以基于这些发现，确定脑血流量的改善是否会转化为大脑新陈代谢的变化，并最终转化为认知功能的变化。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The American Journal of Clinical Nutrition published the trial online in late October. The study was funded by the U.S. Highbush Blueberry Council, which had no role in any aspect of the study, and was overseen by the United States Department of Agriculture.",
+      "zh": "《美国临床营养学杂志》于 10 月底在网上发表了该试验。该研究由美国高丛蓝莓委员会资助，该委员会在该研究的任何方面都没有参与，并由美国农业部监督。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "In addition to age-related cerebral blood flow reduction, declines in the brain’s antioxidant defenses have been linked to cognitive aging and increased risk of Alzheimer’s disease and other dementias.",
+      "zh": "除了与年龄相关的脑血流量减少之外，大脑抗氧化防御能力的下降还与认知衰老以及阿尔茨海默病和其他痴呆症的风险增加有关。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "![Debra Sullivan headshot](https://www.kumc.edu/about/news/news-archive/images/_faculty/sullivan-debra.jpg)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "of the Department of",
+      "zh": "部的",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "With that in mind, the KU blueberry trial also looked at whether eating blueberries would increase glutathione, a major antioxidant, in the brain. Researchers found that glutathione levels did not change, suggesting that blueberry consumption affects the brain’s blood flow more than antioxidant status.",
+      "zh": "考虑到这一点，KU 蓝莓试验还研究了吃蓝莓是否会增加大脑中的谷胱甘肽（一种主要的抗氧化剂）。研究人员发现谷胱甘肽水平没有变化，这表明食用蓝莓对大脑血流量的影响大于抗氧化状态。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "KU Medical Center is among relatively few places with the ability to measure glutathione in the brains of living people, thanks to a noninvasive advanced technology called magnetic resonance spectroscopic imaging.",
+      "zh": "得益于一种称为磁共振波谱成像的无创先进技术，KU 医疗中心是相对少数能够测量活人大脑中谷胱甘肽的地方之一。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Sullivan noted that the blueberry study highlights how KU Medical Center advances science by fostering collaboration by experts from different fields.",
+      "zh": "沙利文指出，蓝莓研究凸显了堪萨斯大学医学中心如何通过促进不同领域专家的合作来推动科学发展。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "KU nutrition and brain imaging experts also have teamed up on studies examining the effects of other foods on brain health, including milk, avocados, eggs, the Mediterranean diet and the ketogenic diet.",
+      "zh": "堪萨斯大学营养和脑成像专家还联手开展研究，研究其他食物对大脑健康的影响，包括牛奶、鳄梨、鸡蛋、地中海饮食和生酮饮食。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "“There are endless possibilities for the work that we can do together,” Sullivan said.",
+      "zh": "“我们可以一起做的工作有无限的可能性，”沙利文说。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "build on",
+      "surface": "build on",
+      "context_en": "Future studies could build on these findings by determining whether improved cerebral blood flow translates to changes in brain metabolism and, ultimately, cognitive function.",
+      "phonetic": "/bɪldɑn/",
+      "pos": "phr.",
+      "meaning_zh": "以…为基础；在此基础上发展",
+      "note": "外刊高频地道搭配",
+      "para_index": 15,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "thanks to",
+      "surface": "thanks to",
+      "context_en": "KU Medical Center is among relatively few places with the ability to measure glutathione in the brains of living people, thanks to a noninvasive advanced technology called magnetic resonance spectroscopic imaging.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "多亏；由于",
+      "note": "外刊高频地道搭配",
+      "para_index": 21,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "with that in mind",
+      "surface": "With that in mind",
+      "context_en": "With that in mind, the KU blueberry trial also looked at whether eating blueberries would increase glutathione, a major antioxidant, in the brain.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "牢记这一点",
+      "note": "外刊高频地道搭配",
+      "para_index": 20,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "blueberries",
+      "surface": "blueberries",
+      "context_en": "Eating blueberries increases blood flow to brain regions linked to cognition, KU trial shows",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一种可食用的圆形浆果，属于越橘属（越橘属蓝球菌属），末端有喇叭形的树冠，成熟时会变成蓝色。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "collaboration",
+      "surface": "Collaboration",
+      "context_en": "Collaboration among KU Medical Center nutrition, neuroimaging and brain metabolism experts made this study possible.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "合作",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "neuroimaging",
+      "surface": "neuroimaging",
+      "context_en": "Collaboration among KU Medical Center nutrition, neuroimaging and brain metabolism experts made this study possible.",
+      "phonetic": "/ˌnjʊəɹəʊˈɪmɪdʒɪŋ/",
+      "pos": "noun",
+      "meaning_zh": "生成显示大脑活动（或神经系统其他部分的活动）的图像。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "metabolism",
+      "surface": "metabolism",
+      "context_en": "Collaboration among KU Medical Center nutrition, neuroimaging and brain metabolism experts made this study possible.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "代谢",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "antioxidants",
+      "surface": "antioxidants",
+      "context_en": "Could blueberries — known for their antioxidants, fiber and low glycemic index — help slow or prevent cognitive decline?",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "任何能够减缓或防止另一种化学物质氧化的物质。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "university",
+      "surface": "University",
+      "context_en": "Newly published study outcomes from a team of University of Kansas Medical Center researchers yielded promising results.",
+      "phonetic": "/juːnɪˈvɜːsətiː/",
+      "pos": "n.",
+      "meaning_zh": "高等教育机构（通常接受 17 岁或 18 岁左右的学生，具体取决于国家/地区，但在某些特殊情况下也可以接受年龄较小的学生），对科目进行深入学习和研究并提供学位。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "researchers",
+      "surface": "researchers",
+      "context_en": "Newly published study outcomes from a team of University of Kansas Medical Center researchers yielded promising results.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "specifically",
+      "surface": "specifically",
+      "context_en": "The trial showed that older adults who ate dried blueberries daily had increased cerebral blood flow, specifically in brain regions important for cognitive function yet prone to age-related decline.",
+      "phonetic": "/spəˈsɪf.ɪk.li/",
+      "pos": "adv.",
+      "meaning_zh": "以特定的方式，明确地、明确地应用于或命名一个或多个特定事物",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "age-related",
+      "surface": "age-related",
+      "context_en": "The trial showed that older adults who ate dried blueberries daily had increased cerebral blood flow, specifically in brain regions important for cognitive function yet prone to age-related decline.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "与年龄有关的",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 5,
+      "en": "The trial showed that older adults who ate dried blueberries daily had increased cerebral blood flow, specifically in brain regions important for cognitive function yet prone to age-related decline.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that, who) · 共 29 词",
+      "zh": "该试验表明，每天吃蓝莓干的老年人脑血流量增加，特别是对认知功能很重要但容易出现与年龄相关的衰退的大脑区域。"
+    },
+    {
+      "id": "s2",
+      "para_index": 6,
+      "en": "“As we age, some parts of the brain get lower blood flow than in young people — particularly those areas that are vulnerable to Alzheimer’s and other neurodegenerative or neurological disorders,” said principal investigator In-Young Choi, Ph.D., professor of radiology and neurology and director of the Magnetic Resonance Science Program at Hoglund Biomedical Imaging Center at KU Medical Center.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 59 词",
+      "zh": "“随着年龄的增长，大脑某些部位的血流量会比年轻人低，尤其是那些容易患阿尔茨海默病和其他神经退行性疾病或神经系统疾病的区域，”首席研究员、放射学和神经学教授、堪萨斯大学医学中心霍格伦德生物医学成像中心磁共振科学项目主任 In-Young Choi 博士说。"
+    },
+    {
+      "id": "s3",
+      "para_index": 10,
+      "en": "The trial was double-blind, meaning neither participants nor investigators knew which participants received blueberry versus placebo powder until the study was finished and the data were analyzed.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 27 词",
+      "zh": "该试验是双盲的，这意味着在研究完成并分析数据之前，参与者和研究人员都不知道哪些参与者接受了蓝莓粉，哪些参与者接受了安慰剂粉。"
+    },
+    {
+      "id": "s4",
+      "para_index": 13,
+      "en": "The anterior cingulate cortex, a region involved in executive function and cognitive control, showed a significant increase in blood flow in the blueberry group compared with the placebo group, Choi said.",
+      "structure": "并列/分句结构 · 共 31 词",
+      "zh": "Choi 说，与安慰剂组相比，蓝莓组前扣带皮层（涉及执行功能和认知控制的区域）的血流量显着增加。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

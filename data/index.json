@@ -1,7 +1,33 @@
 {
-  "generated_at": "2026-12-23T01:31:24+00:00",
-  "count": 82,
+  "generated_at": "2026-12-24T01:36:36+00:00",
+  "count": 85,
   "articles": [
+    {
+      "id": "2026-12-23-mit-technology-review-the-problem-with-crop-based-jet-fuel",
+      "url_hash": "6398b3b0f81c6543ab82cdae207f5027d77e0b9e86147be0651b7b997e448da8",
+      "canonical_url": "https://www.technologyreview.com/2026/12/23/1153980/crop-based-jet-fuel-saf",
+      "title": "The problem with crop-based jet fuel",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-23",
+      "updated_at": "2026-12-24T01:36:36+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 839,
+      "read_time_min": 5,
+      "tags": [
+        "Climate change and energy",
+        "APP",
+        "Summary",
+        "The spark"
+      ],
+      "primary_category": "environment",
+      "content_type": "news-brief",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-618853990.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
     {
       "id": "2026-12-22-mit-technology-review-the-download-the-years-worst-tech-and-biologys-ai-reckoni",
       "url_hash": "a05132543a45826558897604d27e13ca29c9279cb83c4c227c1790ebfe67e8e7",
@@ -50,6 +76,30 @@
       "primary_category": "culture-ideas",
       "content_type": "review",
       "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/261216_MostRead.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-22-aeon-mapping-our-dynamic-minds",
+      "url_hash": "db0d65163de516cb30ae884de467bff39bde1af13d69c85c949a3d0f678b82bb",
+      "canonical_url": "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness",
+      "title": "Mapping our dynamic minds",
+      "editorial_note": "",
+      "source": "Aeon",
+      "source_id": "aeon",
+      "published_at": "2026-12-22",
+      "updated_at": "2026-12-24T01:36:36+00:00",
+      "score": 8.85,
+      "difficulty": "B1",
+      "word_count": 3335,
+      "read_time_min": 17,
+      "tags": [
+        "Culture & Ideas",
+        "Essay"
+      ],
+      "primary_category": "culture-ideas",
+      "content_type": "essay",
+      "cover_image": "https://images.aeonmedia.co/images/ef1898ec-b0f7-4f4a-9ed4-6f8ef5d80b92/gettyimages-3431874.jpg?width=1200&quality=75&format=jpeg",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -200,6 +250,30 @@
       "primary_category": "culture-ideas",
       "content_type": "essay",
       "cover_image": "https://images.aeonmedia.co/images/feb1a67f-d9e0-4577-b031-ba920abf738e/essay-gettyimages-1294965815.jpg?width=1200&quality=75&format=jpeg",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-20-hacker-news-top-eating-blueberries-increases-blood-flow-to-brain-regions-lin",
+      "url_hash": "38fe17c9ec9c9e82db2ad82b2161eddcc900d02198f3d585a928f99d88748cdc",
+      "canonical_url": "https://www.kumc.edu/about/news/news-archive/blueberries-brain-health.html",
+      "title": "Eating blueberries increases blood flow to brain regions linked to cognition",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-20",
+      "updated_at": "2026-12-24T01:36:36+00:00",
+      "score": 8.42,
+      "difficulty": "B1",
+      "word_count": 716,
+      "read_time_min": 4,
+      "tags": [
+        "Cognition",
+        "Health"
+      ],
+      "primary_category": "psychology",
+      "content_type": "news-brief",
+      "cover_image": "https://www.kumc.edu/images/neurology/news/news-blueberries-brain-health.jpeg",
       "vocab_count": 12,
       "parser_mode": "rule"
     },

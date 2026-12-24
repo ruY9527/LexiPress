@@ -1,0 +1,393 @@
+{
+  "id": "2026-12-23-mit-technology-review-the-problem-with-crop-based-jet-fuel",
+  "url_hash": "6398b3b0f81c6543ab82cdae207f5027d77e0b9e86147be0651b7b997e448da8",
+  "title": "The problem with crop-based jet fuel",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Casey Crownhart",
+  "published_at": "2026-12-23",
+  "original_url": "https://www.technologyreview.com/2026/12/23/1153980/crop-based-jet-fuel-saf",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-618853990.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-23-mit-technology-review-the-problem-with-crop-based-jet-fuel/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-618853990.jpg?resize=1200,600": "media/2026-12-23-mit-technology-review-the-problem-with-crop-based-jet-fuel/cover.webp"
+  },
+  "tags": [
+    "Climate change and energy",
+    "APP",
+    "Summary",
+    "The spark"
+  ],
+  "primary_category": "environment",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 839,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-24T01:32:47+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Jet fuel prices have basically doubled over the past year. Wouldn’t it be great if we could just ... grow more fuel to power our planes?",
+    "takeaways": [
+      "Jet fuel prices have basically doubled over the past year. Wouldn’t it be great if we could just ... grow more fuel to…",
+      "It’s not just jet fuel, either. A 2022 study found that corn-based ethanol for powering cars is worse for the climate t…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-23。",
+    "structure": "全文 25 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Jet fuel prices have basically doubled over the past year. Wouldn’t it be great if we could just ... grow more fuel to power our planes?",
+      "zh": "过去一年，航空燃油价格基本上翻了一番。如果我们能够……生产更多燃料来为我们的飞机提供动力，那不是很好吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "That’s the promise of some sustainable aviation fuels, or SAFs, which can be made from crops like corn and soybeans. But while these alternatives might seem eco-friendly because they’re made from plants, some come with a big emissions burden.",
+      "zh": "这就是一些可持续航空燃料（SAF）的前景，它可以由玉米和大豆等农作物制成。但是，虽然这些替代品可能看起来很环保，因为它们是由植物制成的，但有些替代品会带来很大的排放负担。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "SAFs are a wide category. The term can refer to fuel made from crops, used cooking oil, or carbon emissions captured from industrial facilities like steel mills. Basically, anything goes, except for the fossil fuels that most planes run on today.",
+      "zh": "SAF 是一个广泛的类别。该术语可以指由农作物、废食用油或从钢铁厂等工业设施捕获的碳排放制成的燃料。基本上，除了当今大多数飞机使用的化石燃料外，任何事情都会发生。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "The catch is that SAFs are in wildly different categories when it comes to their climate impacts. Used cooking oil? That’s a big improvement, cutting greenhouse--gas emissions by up to 80% compared with fossil fuels. E-fuels made with renewable electricity and captured atmospheric carbon? Even better. But, crucially, crop-based biofuels can actually end up producing more emissions than fossil jet fuel.",
+      "zh": "问题是，就气候影响而言，SAF 的类别截然不同。用过食用油吗？这是一个巨大的进步，与化石燃料相比，温室气体排放量减少了 80%。用可再生电力和捕获的大气碳制成的电子燃料？甚至更好。但至关重要的是，基于农作物的生物燃料实际上最终会比化石喷气燃料产生更多的排放。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Aviation accounts for roughly 2% of global carbon dioxide emissions. Alternative fuels are framed as an easy way to push that number down—no need to build new planes or replace the fueling infrastructure at airports. (Other strategies, like running planes on hydrogen, would be a different story.)",
+      "zh": "航空业约占全球二氧化碳排放量的 2%。替代燃料被认为是降低这一数字的简单方法——无需建造新飞机或更换机场的加油基础设施。 （其他策略，例如用氢气驱动飞机，则另当别论。）",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "To understand how these fuels could potentially help the climate, you need to wade through some pretty complicated carbon math.",
+      "zh": "要了解这些燃料如何潜在地帮助气候变化，您需要深入研究一些相当复杂的碳数学。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "When a plane burns fossil fuel, it’s essentially taking carbon that’s been locked away underground for millions of years and releasing it into the atmosphere. The net result is more carbon dioxide and other greenhouse gases floating around, warming up our planet.",
+      "zh": "当飞机燃烧化石燃料时，它本质上是吸收被锁在地下数百万年的碳并将其释放到大气中。最终结果是更多的二氧化碳和其他温室气体漂浮在周围，使我们的星球变暖。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Compare that with a fuel made from a crop like corn. During a corn plant’s life in a field, it soaks up carbon from the atmosphere. If that plant is harvested and turned into jet fuel, the greenhouse-gas emissions from burning the fuel are effectively canceled out by the carbon the plant previously absorbed.",
+      "zh": "将其与由玉米等农作物制成的燃料进行比较。玉米植株在田间生长期间，会从大气中吸收碳。如果该植物被收获并转化为航空燃料，那么燃烧燃料所产生的温室气体排放量将被植物先前吸收的碳有效地抵消。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "This calculation can get more complicated, though. Growing crops for fuels can cause emissions from what’s called land-use change. Essentially, when land gets cleared for farming, carbon that’s stored in the soil and existing plants gets released. An old-growth forest can store far more carbon than a cornfield.",
+      "zh": "不过，这个计算可能会变得更加复杂。种植燃料作物可能会因所谓的土地利用变化而产生排放。本质上，当土地被清理用于农业时，储存在土壤和现有植物中的碳就会被释放。古老的森林可以储存比玉米地更多的碳。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "By 2050, global demand for crops is set to rise more than 50% over 2010 levels, according to a report from the World Resources Institute. That could require an area of new farmland almost twice the size of India.",
+      "zh": "根据世界资源研究所的一份报告，到 2050 年，全球农作物需求将比 2010 年增长 50% 以上。这可能需要几乎是印度面积两倍的新农田。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Biofuels, including SAFs, could push this demand even higher. The UK wants SAFs to make up 22% of its jet fuel supply by 2040. If that target were met entirely with biofuels derived from food crops, it would require a growing area equivalent to nearly 40% of the land dedicated to crops in the country today. And even if you convert a field already in use for food to produce fuel, the need for food crops doesn’t go away, which means using even more land.",
+      "zh": "包括 SAF 在内的生物燃料可能会进一步推高这一需求。英国希望到 2040 年，SAF 占其航空燃油供应的 22%。如果完全使用源自粮食作物的生物燃料来实现这一目标，则需要相当于该国目前用于种植农作物的土地的近 40% 的种植面积。即使你将已经用于粮食生产的土地转变为生产燃料，对粮食作物的需求也不会消失，这意味着需要使用更多的土地。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Because of these land-use changes, some SAFs produced directly from crops cut emissions by only a bit, at best. Soybean-oil-derived jet fuel is about 27% lower in emissions than conventional alternatives. Palm oil, which is closely associated with deforestation in Southeast Asia, actually produces a fuel linked to more greenhouse-gas emissions than just burning fossil fuels.",
+      "zh": "由于这些土地利用的变化，一些直接由农作物生产的 SAF 充其量也只能减少一点点排放量。大豆油衍生的喷气燃料的排放量比传统替代品低约 27%。棕榈油与东南亚的森林砍伐密切相关，实际上，棕榈油生产的燃料比燃烧化石燃料排放的温室气体更多。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "It’s not just jet fuel, either. A 2022 study found that corn-based ethanol for powering cars is worse for the climate than gasoline. Rather than cutting emissions, the biofuel leads to more warming because of land-use change.",
+      "zh": "它也不仅仅是喷气燃料。 2022 年的一项研究发现，用于汽车动力的玉米乙醇对气候的影响比汽油更严重。由于土地利用的变化，生物燃料非但没有减少排放，反而导致了更严重的变暖。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "As countries set targets to help increase the world’s SAF supply, crop-derived fuels shouldn’t get the same support as cleaner sources.",
+      "zh": "随着各国制定目标以帮助增加全球 SAF 供应，作物衍生燃料不应获得与清洁能源相同的支持。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "The EU has already banned food-crop-based SAFs from counting toward its aviation sector’s ambitious goals. ReFuelEU set a binding target for the continent’s aviation industry: SAFs had to make up 2% of its fuel supply in 2025 (suppliers exceeded the goal, reaching 2.8%). That share is mandated to increase to 70% by 2050.",
+      "zh": "欧盟已经禁止以粮食作物为基础的 SAF 计入其航空业的宏伟目标。 ReFuelEU 为非洲大陆的航空业设定了一个具有约束力的目标：到 2025 年，SAF 必须占其燃油供应的 2%（供应商超出了目标，达到 2.8%）。到 2050 年，这一比例必须增加到 70%。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Other countries would do well to follow the EU’s lead, but right now, too many are not. Though the UK originally banned crop-based fuels in its climate targets, the country is now considering whether to allow them. The US currently includes SAF made from corn and soy in plans to develop new fuels for the industry.",
+      "zh": "其他国家最好效仿欧盟的做法，但目前有太多国家没有这样做。尽管英国最初在其气候目标中禁止使用农作物燃料，但该国现在正在考虑是否允许使用。美国目前将由玉米和大豆制成的 SAF 纳入该行业开发新燃料的计划中。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Using plants to power the planes that crisscross the globe might make us feel as though we’re making progress, but it’s only a mirage. Let’s leave corn on plates where it belongs.",
+      "zh": "使用植物为穿越全球的飞机提供动力可能会让我们感觉自己正在取得进步，但这只是海市蜃楼。让我们把玉米留在盘子里它该放的地方。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "This article is from The Spark, MIT Technology Review’s weekly climate newsletter. To receive it in your inbox every Wednesday, sign up here.",
+      "zh": "本文来自《麻省理工学院技术评论》的每周气候通讯《The Spark》。要每周三在您的收件箱中收到它，请在此处注册。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Climate change and energy",
+      "zh": "气候变化与能源",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "The shocking methane math of the data center boom",
+      "zh": "数据中心繁荣的令人震惊的甲烷数学",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Dozens of US data center proposals include plans to power the facilities off the grid, using engines known to release the powerful greenhouse gas.",
+      "zh": "美国数据中心的数十项提案包括计划将设施脱离电网供电，使用已知会释放强大温室气体的发动机。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "How solid-state transformers could help power the AI boom",
+      "zh": "固态变压器如何助力人工智能繁荣",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "New technology could help cut power losses and reinvent a staple of the grid.",
+      "zh": "新技术可以帮助减少电力损失并重塑电网的主要部分。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "at best",
+      "surface": "at best",
+      "context_en": "Because of these land-use changes, some SAFs produced directly from crops cut emissions by only a bit, at best.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "充其量",
+      "note": "外刊高频地道搭配",
+      "para_index": 11,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "sustainable",
+      "surface": "sustainable",
+      "context_en": "That’s the promise of some sustainable aviation fuels, or SAFs, which can be made from crops like corn and soybeans.",
+      "phonetic": "/səˈsteɪnəbəl/",
+      "pos": "adj.",
+      "meaning_zh": "能够维持下去。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "alternatives",
+      "surface": "alternatives",
+      "context_en": "But while these alternatives might seem eco-friendly because they’re made from plants, some come with a big emissions burden.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "允许在两种或多种可能性之间进行相互排斥的选择的情况；在两种或多种可能性之间进行选择。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "eco-friendly",
+      "surface": "eco-friendly",
+      "context_en": "But while these alternatives might seem eco-friendly because they’re made from plants, some come with a big emissions burden.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "环保的",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "industrial",
+      "surface": "industrial",
+      "context_en": "The term can refer to fuel made from crops, used cooking oil, or carbon emissions captured from industrial facilities like steel mills.",
+      "phonetic": "/ɪnˈdʌstɹɪəl/",
+      "pos": "adj.",
+      "meaning_zh": "属于或与工业有关的，特别是制造业。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "facilities",
+      "surface": "facilities",
+      "context_en": "The term can refer to fuel made from crops, used cooking oil, or carbon emissions captured from industrial facilities like steel mills.",
+      "phonetic": "/fəˈsɪlɪtiz/",
+      "pos": "noun",
+      "meaning_zh": "大小便设施：厕所；一个厕所。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "categories",
+      "surface": "categories",
+      "context_en": "The catch is that SAFs are in wildly different categories when it comes to their climate impacts.",
+      "phonetic": "/ˈkætɪɡ(ə)ɹiz/",
+      "pos": "noun",
+      "meaning_zh": "通常命名或编号的组，根据相似性或定义的标准将项目分配给该组。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "CET-4",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "improvement",
+      "surface": "improvement",
+      "context_en": "That’s a big improvement, cutting greenhouse--gas emissions by up to 80% compared with fossil fuels.",
+      "phonetic": "/ɪmˈpɹuːvmənt/",
+      "pos": "n.",
+      "meaning_zh": "改进的行为；进步或成长；一个更好的",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "greenhouse--gas",
+      "surface": "greenhouse--gas",
+      "context_en": "That’s a big improvement, cutting greenhouse--gas emissions by up to 80% compared with fossil fuels.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "温室气体",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "electricity",
+      "surface": "electricity",
+      "context_en": "E-fuels made with renewable electricity and captured atmospheric carbon?",
+      "phonetic": "/ɪˌlɛkˈtɹɪsɪti/",
+      "pos": "n.",
+      "meaning_zh": "最初，琥珀和某些其他非导电物质在摩擦时吸引轻质材料的特性，或该特性的原因；现在被理解为一种由带电亚原子粒子的分布和运动及其与电磁场相互作用引起的现象。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "atmospheric",
+      "surface": "atmospheric",
+      "context_en": "E-fuels made with renewable electricity and captured atmospheric carbon?",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "大气的",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "crop-based",
+      "surface": "crop-based",
+      "context_en": "But, crucially, crop-based biofuels can actually end up producing more emissions than fossil jet fuel.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "以作物为基础",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 4,
+      "en": "Alternative fuels are framed as an easy way to push that number down—no need to build new planes or replace the fueling infrastructure at airports.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 25 词",
+      "zh": "替代燃料被认为是降低这一数字的简单方法——无需建造新飞机或更换机场的加油基础设施。"
+    },
+    {
+      "id": "s2",
+      "para_index": 6,
+      "en": "When a plane burns fossil fuel, it’s essentially taking carbon that’s been locked away underground for millions of years and releasing it into the atmosphere.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when, that) · 共 25 词",
+      "zh": "当飞机燃烧化石燃料时，它本质上是吸收被锁在地下数百万年的碳并将其释放到大气中。"
+    },
+    {
+      "id": "s3",
+      "para_index": 7,
+      "en": "If that plant is harvested and turned into jet fuel, the greenhouse-gas emissions from burning the fuel are effectively canceled out by the carbon the plant previously absorbed.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, that) · 共 28 词",
+      "zh": "如果该植物被收获并转化为航空燃料，那么燃烧燃料所产生的温室气体排放量将被植物先前吸收的碳有效地抵消。"
+    },
+    {
+      "id": "s4",
+      "para_index": 10,
+      "en": "If that target were met entirely with biofuels derived from food crops, it would require a growing area equivalent to nearly 40% of the land dedicated to crops in the country today.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, that) · 共 32 词",
+      "zh": "如果完全利用源自粮食作物的生物燃料来实现这一目标，则需要相当于该国目前用于种植农作物的土地的近 40% 的种植面积。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

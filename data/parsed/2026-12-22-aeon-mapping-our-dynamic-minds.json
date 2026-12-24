@@ -1,0 +1,459 @@
+{
+  "id": "2026-12-22-aeon-mapping-our-dynamic-minds",
+  "url_hash": "db0d65163de516cb30ae884de467bff39bde1af13d69c85c949a3d0f678b82bb",
+  "title": "Mapping our dynamic minds",
+  "editorial_note": "",
+  "source": "Aeon",
+  "source_id": "aeon",
+  "author": "Morten L Kringelbach & Gustavo Deco",
+  "published_at": "2026-12-22",
+  "original_url": "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness",
+  "cover_image": "https://images.aeonmedia.co/images/ef1898ec-b0f7-4f4a-9ed4-6f8ef5d80b92/gettyimages-3431874.jpg?width=1200&quality=75&format=jpeg",
+  "local_cover": "media/2026-12-22-aeon-mapping-our-dynamic-minds/cover.webp",
+  "local_media": {
+    "https://images.aeonmedia.co/images/ef1898ec-b0f7-4f4a-9ed4-6f8ef5d80b92/gettyimages-3431874.jpg?width=1200&quality=75&format=jpeg": "media/2026-12-22-aeon-mapping-our-dynamic-minds/cover.webp",
+    "https://images.aeonmedia.co/user_image_upload/d2d90ad7-e6b5-4ad7-8ec0-9cfe34ab51ad/0-399.jpg?width=3840&quality=75&format=auto": "media/2026-12-22-aeon-mapping-our-dynamic-minds/img_75f6c28c.webp",
+    "https://images.aeonmedia.co/user_image_upload/429c3828-4ed4-477a-bc0f-177227dcfaf2/0_633.jpg?width=3840&quality=75&format=auto": "media/2026-12-22-aeon-mapping-our-dynamic-minds/img_3e365229.webp",
+    "https://images.aeonmedia.co/user_image_upload/c7d2a9ad-8336-40fc-be80-5c2f3f3663fe/inset-a_deluge_media_755897.jpg?width=3840&quality=75&format=auto": "media/2026-12-22-aeon-mapping-our-dynamic-minds/img_c6bc71ec.webp"
+  },
+  "tags": [
+    "Culture & Ideas",
+    "Essay"
+  ],
+  "primary_category": "culture-ideas",
+  "content_type": "essay",
+  "difficulty": "B1",
+  "word_count": 3335,
+  "read_time_min": 17,
+  "score": 8.85,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-24T01:34:09+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Listen to this essay",
+    "takeaways": [
+      "Listen to this essay",
+      "But these turbulent dynamics may do something even more remarkable, in that they may provide a fundamentally different…",
+      "The invitation it extends goes beyond neuroscience. It is an invitation to understand, with more rigour and more humili…"
+    ],
+    "background": "来自 Aeon，发布于 2026-12-22。",
+    "structure": "全文 36 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Listen to this essay",
+      "zh": "听听这篇文章",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Perhaps no other animal is so torn between alternatives. Man might be described fairly adequately, if simply, as a two-legged paradox. He has never become accustomed to the tragic miracle of consciousness. Perhaps, as has been suggested, his species is not set, has not jelled, but is still in a state of becoming, bound by his physical memories to a past of struggle and survival, limited in his futures by the uneasiness of thought and consciousness.",
+      "zh": "也许没有其他动物会如此左右为难。如果简单地说，人可以被相当充分地描述为两条腿的悖论。他始终不习惯意识的悲剧奇迹。也许，正如已经暗示的那样，他的物种还没有定型，没有凝固，但仍然处于一种变化的状态，他的身体记忆将他与过去的斗争和生存联系在一起，他的未来受到思想和意识的不安的限制。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "– from Sea of Cortez: A Leisurely Journal of Travel and Research (1941) by John Steinbeck and Ed Ricketts",
+      "zh": "– 摘自《科尔特斯之海：一本悠闲的旅行与研究杂志》（1941 年），作者：约翰·斯坦贝克 (John Steinbeck) 和埃德·里基茨 (Ed Ricketts)",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "In early spring of 1940, the American novelist John Steinbeck sailed the Sea of Cortez with his close friend Ed Ricketts, a marine biologist. During their six-week specimen-collecting expedition, they had deep conversations on philosophy, ecology and science; grappling with the many contradictions found within the storytelling animal struggling to find a place within the natural world.",
+      "zh": "1940 年初春，美国小说家约翰·斯坦贝克 (John Steinbeck) 与他的密友、海洋生物学家艾德·里基茨 (Ed Ricketts) 航行于科尔特斯海。在为期六周的标本采集考察中，他们就哲学、生态学和科学进行了深入的对话；努力解决讲故事的动物在自然世界中寻找一席之地时发现的许多矛盾。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "![Black and white photo of two men on the deck of a ship named Western Flyer, with a focus on the vessel's upper structure.](https://images.aeonmedia.co/user_image_upload/d2d90ad7-e6b5-4ad7-8ec0-9cfe34ab51ad/0-399.jpg?width=3840&quality=75&format=auto)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "John Steinbeck (right) aboard the Western Flyer during the Sea of Cortez trip in 1940. Courtesy the Center for Steinbeck Studies, San José State University",
+      "zh": "1940 年，约翰·斯坦贝克（右）在科尔特斯海之旅中登上西部飞行者号。由圣何塞州立大学斯坦贝克研究中心提供",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "![Black and white photo of starfish](https://images.aeonmedia.co/user_image_upload/429c3828-4ed4-477a-bc0f-177227dcfaf2/0_633.jpg?width=3840&quality=75&format=auto)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Starfish samples from Ed Ricketts’s collection. Courtesy the Center for Steinbeck Studies, San José State University",
+      "zh": "Ed Ricketts 收藏的海星样本。由圣何塞州立大学斯坦贝克研究中心提供",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Their book is a most unusual mix of narrative and biological records, circling the deep questions of what makes us human. Like the fire that Prometheus stole from the gods, consciousness is a gift that comes at a cost, leaving us vulnerable and prone to doubt and suffering. Our survival is helped by our unmatched ability and desire to predict an uncertain future based on a difficult past. The human tragicomedy is that our long-term predictions all too often stop us from flourishing. Ultimately, we are mortal, prone to suffering and therefore need help to make the most of our time here.",
+      "zh": "他们的书是叙事和生物记录的最不寻常的结合，围绕着什么使我们成为人类的深刻问题。就像普罗米修斯从众神那里偷来的火一样，意识是一种需要付出代价的礼物，它让我们变得脆弱，容易产生怀疑和痛苦。我们的生存得益于我们无与伦比的能力和愿望，即基于困难的过去来预测不确定的未来。人类的悲喜剧在于，我们的长期预测常常阻碍我们的繁荣。归根结底，我们都是凡人，容易遭受痛苦，因此需要帮助才能充分利用在这里的时间。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Whole-brain modelling is an emerging framework that could help to change this. It allows scientists to capture a person’s whole-brain activity and combine this with anatomy using principles from biology, mathematics and physics to create a causal model on a computer. In other words, a whole-brain model can regenerate the dynamics of an individual’s brain, where different parts can be probed and changed to understand the importance of the underlying mechanisms. This offers a principled way of discovering not only the brain’s fundamental workings but also new ways of alleviating suffering and illness. The framework is inspired by the sentence found on Richard Feynman’s blackboard ‘What I cannot create, I do not understand’ and the success of modern physics, where quantum electrodynamics can predict the measured magnetism of the electron to more than 10 decimal places, an achievement Feynman likened to measuring the distance from Los Angeles to New York to within the width of a human hair.",
+      "zh": "全脑建模是一个新兴的框架，可以帮助改变这一现状。它允许科学家捕获一个人的全脑活动，并利用生物学、数学和物理学原理将其与解剖学相结合，在计算机上创建因果模型。换句话说，全脑模型可以重新生成个体大脑的动态，可以探测和改变大脑的不同部分，以了解潜在机制的重要性。这不仅提供了一种原则性的方法，不仅可以发现大脑的基本运作方式，还可以提供减轻痛苦和疾病的新方法。该框架的灵感来自理查德·费曼黑板上的一句话“我无法创造的，我不明白”和现代物理学的成功，其中量子电动力学可以将测量到的电子磁性预测到小数点后十位以上，费曼将这一成就比作将洛杉矶到纽约的距离测量到人类头发的宽度内。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Still, neuroscience is far from mirroring these achievements – but some researchers have already started naming the personalised models ‘digital twins’. This is quite a poetic stretch, with ‘distant cousins’ a more appropriate and less hubristic term. After all, these models may be sophisticated mathematical silhouettes, but they are still able to capture only the large-scale patterns of our neural climates, while the individual weather of our subjective experience remains largely out of reach. At the same time, they have great potential for generating practical applications for new treatments. Many of the phenomena we care about – emotion, cognition, creativity, pathological rumination, and the transitions between conscious states – are starting to become understandable as emergent properties of brain dynamics. A deeper understanding of these dynamics can initiate a neuroscience of care, where whole-brain models predict where to intervene to reduce unnecessary suffering.",
+      "zh": "尽管如此，神经科学还远远没有反映出这些成就——但一些研究人员已经开始将个性化模型命名为“数字双胞胎”。这是一个相当诗意的延伸，“远房表兄弟”是一个更合适、不那么傲慢的术语。毕竟，这些模型可能是复杂的数学轮廓，但它们仍然只能捕捉我们神经气候的大规模模式，而我们主观体验的个体天气仍然在很大程度上遥不可及。与此同时，它们在新疗法的实际应用方面具有巨大的潜力。我们关心的许多现象——情感、认知、创造力、病态沉思以及意识状态之间的转变——开始变得可以理解为大脑动力学的新兴特性。对这些动态的更深入的了解可以启动护理的神经科学，全脑模型可以预测在哪里进行干预以减少不必要的痛苦。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Whole-brain modelling shows how the brain orchestrates interacting large-scale networks emerging from the wiring of the brain, with activity patterns forming and dissolving as the whole system hovers just below the tipping point balancing order and chaos. Here the repertoire of these possible states is maximally flexible. This is crucial for understanding how evolution has created a form of flexible, energy-efficient intelligence that artificial systems have yet to reproduce.",
+      "zh": "全脑模型展示了大脑如何协调从大脑连线中出现的大规模交互网络，当整个系统徘徊在秩序与混乱平衡的临界点以下时，活动模式就会形成和消失。这里，这些可能状态的全部是最大程度的灵活性。这对于理解进化如何创造出一种人工系统尚未复制的灵活、节能的智能至关重要。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Whole-brain modelling shares a kinship with climate modelling. Both take a system too vast to track in full, divide it into interacting regions, give each region a set of local dynamics, couple them through measured connections, and run the whole forward to make predictions for the future. A climate model divides the world into cells and integrates the coupled equations of atmosphere and ocean; meanwhile, a whole-brain model divides the brain into regions and integrates the coupled dynamics of large neural populations. Both are exercises in cartography, and both are wrong but useful. No climate model can predict the weather in a particular valley in the future, yet the democracy of different climate models is remarkably reliable in tracking the trajectory of the whole. This guards against the oldest error in cartography, the confusion of the map with the territory.",
+      "zh": "全脑建模与气候建模有着密切的关系。两者都采用了一个过于庞大而无法完全跟踪的系统，将其划分为相互作用的区域，为每个区域提供一组局部动态，通过测量的连接将它们耦合起来，并向前运行整个系统以对未来进行预测。气候模型将世界划分为多个单元，并整合了大气和海洋的耦合方程；同时，全脑模型将大脑划分为多个区域，并整合大型神经群体的耦合动态。两者都是制图学的练习，虽然都是错误的，但却很有用。没有气候模型可以预测未来特定山谷的天气，但不同气候模型的民主性在跟踪整体轨迹方面非常可靠。这可以防止制图学中最古老的错误，即地图与领土的混淆。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "At the same time, a climate model is almost entirely about prediction and not intervention. In contrast, a whole-brain model offers something more, namely the ability to intervene and rebalance the brain in disease. But, in order to arrive at a model that can regenerate and predict the brain’s dynamics, we have had to reverse-engineer how evolution made a human brain with startling frugality, operating on the energy from roughly four bananas a day. This means that an even bigger prize is on the horizon: not only to understand the brain but to learn how we can build intelligent systems that are not straining the climate by drawing water and megawatts of energy.",
+      "zh": "与此同时，气候模型几乎完全是关于预测而不是干预。相比之下，全脑模型提供了更多东西，即在疾病中干预和重新平衡大脑的能力。但是，为了建立一个可以再生和预测大脑动态的模型，我们必须对进化如何使人类大脑以惊人的节俭进行逆向工程，每天使用大约四根香蕉的能量进行运作。这意味着更大的奖励即将到来：不仅要了解大脑，还要了解如何构建不会因汲取水和兆瓦能源而导致气候紧张的智能系统。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Musical performance provides a different guiding metaphor for whole-brain-modelling. The human brain is like an orchestra in which various regions perform different types of processing. The hardest task is integration rather than performance; without coherent organisation, brilliant individual playing collapses into chaos. The brain solves this not through a single brilliant conductor but through a small group of wise elderly conductors at the top of the brain’s hierarchy. This global workspace of brain regions integrates perception, memory and emotion before broadcasting the result outwards across the whole hierarchy. Whole-brain modelling has identified this ensemble and, by systematically lesioning it in a computational model, confirmed its causal role. If we remove the model’s wise elders, the model brain’s capacity to organise itself breaks down. The whole-brain model could identify which of them are failing and predict which interventions might restore the concert in the real brain.",
+      "zh": "音乐表演为全脑建模提供了不同的指导隐喻。人脑就像一个管弦乐队，其中各个区域执行不同类型的处理。最困难的任务是集成而不是性能；如果没有连贯的组织，出色的个人比赛就会陷入混乱。大脑不是通过一个杰出的指挥来解决这个问题，而是通过一小群位于大脑层次结构顶部的明智的年长指挥来解决这个问题。这个大脑区域的全局工作空间整合了感知、记忆和情感，然后将结果向外传播到整个层次结构。全脑建模已经识别了这个整体，并通过在计算模型中系统地对其进行损伤，确认了其因果作用。如果我们移除模型中明智的长辈，模型大脑的自我组织能力就会崩溃。全脑模型可以识别哪些神经元出现故障，并预测哪些干预措施可以恢复真实大脑的协调性。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Evolution has entangled this economical form of computation with hierarchy and emotion",
+      "zh": "进化将这种经济的计算形式与层次结构和情感纠缠在一起",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Yet what the conductors orchestrate is itself a turbulent and constantly changing landscape. More than half a millennium ago, Leonardo da Vinci coined the word turbolenza while observing the patterns of water in streams, recognising in their self-organised complexity a principle he believed governed many natural systems. Only a few years ago, it became clear that the brain operates in an analogous mathematical regime, though one arising not from fluids but from networks of coupled neural oscillators. In the brain, turbulence arises from the brain’s oscillatory dynamics, like fireflies whose flashes continually fall into and out of step, and neural populations form changing pockets of local synchronisation whose rich variability across space and time constitutes a turbulent regime. This is not a dysfunction but the very condition that makes the brain’s extraordinary information-transmission possible, linking the fast timescales of millisecond neural activity to the slow timescales of deliberation and meaning-making. The brain’s metastability, hovering near criticality between order and disorder, is what allows both timescales to coexist in the same organ.",
+      "zh": "然而，指挥家所编排的本身就是一个动荡且不断变化的景观。半个多世纪前，列奥纳多·达·芬奇在观察溪流中水的模式时创造了“turbolenza”这个词，认识到溪流自组织的复杂性是他认为支配着许多自然系统的原则。仅仅几年前，人们就清楚地认识到大脑在一种类似的数学机制中运作，尽管这种机制不是由液体产生的，而是由耦合的神经振荡器网络产生的。在大脑中，湍流源自大脑的振荡动力学，就像萤火虫的闪光不断地同步和不同步一样，神经群体形成不断变化的局部同步区域，其在空间和时间上的丰富可变性构成了一个湍流状态。这不是一种功能障碍，而是使大脑非凡的信息传输成为可能的条件，将毫秒神经活动的快速时间尺度与深思熟虑和意义创造的缓慢时间尺度联系起来。大脑的亚稳定性徘徊在有序与无序之间的临界点，这使得两种时间尺度能够在同一器官中共存。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "![Sketch of swirling clouds and rocks in sepia tones, showcasing dramatic circular patterns in a landscape.](https://images.aeonmedia.co/user_image_upload/c7d2a9ad-8336-40fc-be80-5c2f3f3663fe/inset-a_deluge_media_755897.jpg?width=3840&quality=75&format=auto)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "A Deluge (c1517-18) by Leonardo da Vinci. Courtesy and © the Royal Collection",
+      "zh": "莱昂纳多·达·芬奇的《洪水》（c1517-18）。由皇家收藏提供",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "But these turbulent dynamics may do something even more remarkable, in that they may provide a fundamentally different and far more economical way of computing. Today, nearly all of our machines rely on the standard formalisation of computation, inherited from Turing machines and the implementation in Von Neumann architecture. In many ways, this computation is like having a mad accountant, relying on pure and expensive signalling to go through all possibilities obsessively. In contrast, interference allows competing possibilities to reinforce or cancel one another without having to compute and discard each alternative, avoiding much of the costly physical restoration required by conventional computing. Evolution has come up with a very different solution where the brain computes through interference through its coupled oscillators, which is far more economical than a Turing machine. This computation is made possible by the special topology of the brain, where local connections are interspersed with long-range connections amplifying criticality and non-local dynamics. New evidence suggests that, by chance, evolution made special kinds of networks that allowed for even more economical interference effects, best described by the mathematics of quantum physics. This new science of quantum-like computation holds great promise.",
+      "zh": "但这些动荡的动态可能会做出更引人注目的事情，因为它们可能提供一种根本不同且更加经济的计算方式。今天，我们几乎所有的机器都依赖于从图灵机继承的标准计算形式化和冯诺依曼架构的实现。在很多方面，这种计算就像一个疯狂的会计师，依靠纯粹而昂贵的信号来痴迷地检查所有可能性。相比之下，干扰允许相互竞争的可能性相互加强或抵消，而无需计算和丢弃每个替代方案，从而避免了传统计算所需的大量昂贵的物理恢复。进化提出了一种非常不同的解决方案，其中大脑通过耦合振荡器的干扰进行计算，这比图灵机要经济得多。这种计算是通过大脑的特殊拓扑实现的，其中局部连接散布着远程连接，从而放大了关键性和非局部动态。新的证据表明，进化偶然创造了特殊类型的网络，可以产生更经济的干扰效应，量子物理学的数学可以最好地描述这一点。这种类量子计算的新科学前景广阔。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Yet interference alone is not enough. Evolution has entangled this economical form of computation with hierarchy and emotion, allowing the brain to organise what matters, when it matters, and how much energy to invest. Emotion helps animals to make fast, compressed evaluations of whether something is worth pursuing or avoiding. This is present even in simple animals such as fruit flies; but, as the complexity of navigating the world grows, brain networks form a hierarchy, which helps prioritise what matters and for how long. This results in a pleasure cycle of wanting, liking and satiety that guides what to compute and for how long. Satiety offers evolution’s practical answer to the halting problem, allowing an organism to stop even pleasurable pursuits and redirect its limited energy towards what matters next.",
+      "zh": "然而，仅靠干预是不够的。进化将这种经济的计算形式与层次结构和情感纠缠在一起，使大脑能够组织重要的事情、何时重要以及投入多少能量。情感帮助动物对某件事是否值得追求或避免做出快速、压缩的评估。即使在果蝇等简单动物中也存在这种情况。但是，随着探索世界的复杂性不断增加，大脑网络形成了一个层次结构，这有助于确定重要事项和持续时间的优先顺序。这会形成一个由想要、喜欢和满足感组成的快乐循环，从而指导计算什么以及计算多长时间。饱足感为进化中的停顿问题提供了实际的答案，让有机体停止甚至令人愉悦的追求，并将其有限的能量转向接下来重要的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The underlying principles of emotion, interference and hierarchy can be said to be ‘entangled’, deeply dependent on each other to ensure that the organism survives. If one is changed, the other two will change also. This offers a way to think about the ideas of Aristotle, who recognised two aspects of what makes a life worth living: hedonia, the experience of pleasure, and eudaimonia, the deeper flourishing of a life embedded in meaningful values.",
+      "zh": "情感、干扰和等级的基本原理可以说是“纠缠”的，彼此深度依赖，以确保有机体的生存。如果其中一项发生变化，另外两项也会发生变化。这提供了一种思考亚里士多德思想的方式，亚里士多德认识到生活值得过的两个方面：享乐（快乐的体验）和幸福（嵌入有意义的价值观的生活的更深层次的繁荣）。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Whole-brain modelling can help us test what happens when the responsible brain networks break down and how best to rebalance the brain when the pleasure cycle is no longer able to regulate emotion. When wanting is dysregulated, addiction follows. When liking and wanting both collapse, the result is anhedonia, the affective core of depression. Whole-brain models can now capture how treatments for depression reconfigure the hierarchy of large-scale brain dynamics, revealing, for instance, that psilocybin and escitalopram work in different ways. Early studies using this approach have predicted, before treatment, which patients would respond to escitalopram and, separately, to psilocybin. This allows an identification of which wise elders need to be re-established near the top of the hierarchy for recovery to occur, and may offer new treatment options.",
+      "zh": "全脑建模可以帮助我们测试当负责的大脑网络崩溃时会发生什么，以及当快乐周期不再能够调节情绪时如何最好地重新平衡大脑。当需求失调时，成瘾就会随之而来。当喜欢和想要都崩溃时，结果就是快感缺乏，这是抑郁症的情感核心。全脑模型现在可以捕捉抑郁症的治疗如何重新配置​​大规模大脑动力学的层次结构，例如揭示裸盖菇素和艾司西酞普兰以不同的方式发挥作用。使用这种方法的早期研究在治疗前预测了哪些患者会对艾司西酞普兰和裸盖菇素分别产生反应。这使得可以确定哪些明智的长者需要在等级制度的顶部重新建立以便进行康复，并可能提供新的治疗选择。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "And since the architecture of the human brain is entangled, not only changes in emotion but also changes in interference and hierarchy should play a role in disease and disorder. This is consistent with what we found when measuring levels of interference in adolescents. Surprisingly for many of our colleagues, the levels of interference significantly predicted depression and anxiety symptoms a whole year later, as shown in our preprint ‘A Canary in the Mind’ (2026).",
+      "zh": "由于人类大脑的结构是纠缠在一起的，因此不仅情绪的变化，而且干扰和层次结构的变化也应该在疾病和紊乱中发挥作用。这与我们在测量青少年干扰水平时发现的结果一致。令我们许多同事惊讶的是，干扰水平显着预测了一整年后的抑郁和焦虑症状，如我们的预印本《心灵中的金丝雀》（2026 年）所示。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Yet the power to understand, rebalance and perhaps eventually recreate the dynamics of mind comes with its own dangers. Scientific power of this kind has always created temptations that can distort and pervert its potential for doing good in the world, and our ancestral stories are full of warnings and bargains. Pertinent to the potential of whole-brain modelling are the temptations of knowledge, a theme running from the Greek myth of Prometheus to the Faustian bargains of Goethe and the Mann family’s novels.",
+      "zh": "然而，理解、重新平衡甚至最终重建思维动态的能力也有其自身的危险。这种科学力量总是会产生诱惑，扭曲和歪曲其为世界做好事的潜力，而我们祖先的故事充满了警告和讨价还价。与全脑建模的潜力相关的是知识的诱惑，这一主题贯穿于希腊神话中的普罗米修斯、歌德的浮士德交易和曼家族的小说。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Prometheus steals fire from the gods and delivers it to humanity. The gift is real, but the theft alters the moral situation of everyone who receives it. Consciousness can be said to be our Promethean fire, arrived through evolutionary processes we did not choose, bringing with it the capacity for abstract thought, imagination and science – but, equally, for anticipatory dread and the narrative self that suffers when it fails to match its own ideals. The Steinbeck and Ricketts epigraph registers exactly this when they write of the ‘tragic miracle’. This is not an accident of individual psychology but a structural feature of what it means to be our kind of animal. As such, whole-brain modelling inherits the predicament. The knowledge it produces will inevitably alter how people understand, evaluate and attempt to modify their own minds.",
+      "zh": "普罗米修斯从众神那里盗取火种并将其传递给人类。礼物是真实的，但盗窃行为改变了每个收到礼物的人的道德状况。意识可以说是我们的普罗米修斯之火，通过我们没有选择的进化过程到达，带来了抽象思维、想象力和科学的能力——但同样，也带来了预期的恐惧和当无法符合自己的理想时遭受痛苦的叙事自我。斯坦贝克和里基茨的铭文在描述“悲剧奇迹”时准确地记录了这一点。这并不是个体心理的偶然，而是我们这种动物的结构特征。因此，全脑建模继承了这个困境。它产生的知识将不可避免地改变人们理解、评价和试图改变自己思想的方式。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Similarly, Goethe’s Faust longs for total knowledge and is not satisfied with incremental understanding. The dynamic brain offers a comparable temptation. If trajectories corresponding to wakefulness, depression or psychedelic states can be reproduced in silico, it is tempting to imagine the mystery dissolved. This idea is technically plausible at a distance and, in equal measure, philosophically dangerous. To possess a predictive mirror of one’s neural dynamics risks conflating explanation with ownership, and the map with the territory. A model that reproduces the large-scale dynamics of a depressive episode does not thereby know what depression feels like from the inside, any more than a weather model feels the cold. The temptation is sharpened further by the confusion between brain and contemporary artificial intelligence, and mistaking one for the other is the error of Goethe’s Faust, updated for the present century.",
+      "zh": "同样，歌德的《浮士德》渴望全面的知识，并不满足于渐进的理解。充满活力的大脑也提供了类似的诱惑。如果与清醒、抑郁或迷幻状态相对应的轨迹可以在计算机中重现，人们很容易想象这个谜团会被解开。从技术上看，这个想法是合理的，但在哲学上同样是危险的。拥有神经动力学的预测镜可能会将解释与所有权、地图与领土混为一谈。重现抑郁症发作的大规模动态的模型并不因此知道抑郁症的内部感觉是什么样的，就像天气模型无法感受到寒冷一样。大脑和当代人工智能之间的混淆进一步加剧了这种诱惑，而将其中一个误认为另一个就是歌德《浮士德》的错误，该错误已针对本世纪进行了更新。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Models of mental life that cannot accommodate the playful and the absurd will fail to capture what matters most about the terrain they map",
+      "zh": "无法容纳俏皮和荒谬的精神生活模型将无法捕捉到他们所绘制的地形中最重要的部分",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "Equally, but darker and more intimate, in Thomas Mann’s novel Doctor Faustus (1947), the composer Adrian Leverkühn buys 24 years of genius at a terrible price, the renunciation of human love and warmth. It is his growing emotional numbness, not any external punishment, that is the bargain itself. Klaus Mann (son of Thomas) had sharpened the danger in his novel Mephisto (1936), in which the actor Hendrik Höfgen discovers that talent and prestige can always be conscripted by power once conscience is set aside. Both warnings bear on a science that may come to predict a person’s response to pharmacological or electromagnetic intervention, which carries obvious clinical value and equally obvious potential for coercive use. The subtler peril is the one Leverkühn embodies, a knowledge so absorbed in its own power to predict and control that it grows cold to the person it was meant to serve.",
+      "zh": "同样，但更黑暗、更亲密的是，在托马斯·曼的小说《浮士德博士》（1947）中，作曲家阿德里安·勒沃库恩以惨痛的代价买下了天才的 24 年，即放弃人类的爱和温暖。他日益麻木的情绪，而不是任何外在的惩罚，才是讨价还价的本身。克劳斯·曼（托马斯的儿子）在他的小说《墨菲斯托》（Mephisto，1936）中加剧了这种危险，其中演员亨德里克·霍夫根发现，一旦良知被抛在一边，才华和声望总是可以被权力征用。这两个警告都涉及一门科学，该科学可能会预测一个人对药物或电磁干预的反应，这具有明显的临床价值和同样明显的强制使用潜力。更微妙的危险是勒沃库恩所体现的，一种知识如此专注于自己的预测和控制能力，以至于它对它本应服务的人变得冷漠。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Whole-brain modelling may be able to navigate knowledge and its temptations, but a far more dangerous territory is the potential for creation and, with it, a sense of responsibility in artificial beings. These beings have the potential to be far more human-like than current artificial intelligence, created to live like us, making time-critical decisions on a modest energy budget.",
+      "zh": "全脑建模也许能够驾驭知识及其诱惑，但更危险的领域是创造的潜力，以及随之而来的人工智能的责任感。这些生物有可能比当前的人工智能更加像人类，被创造为像我们一样生活，在适度的能源预算下做出时间紧迫的决策。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "This is illustrated by the Frankensteinian bargain, first offered in 1818 by Mary Shelley’s Dr Victor Frankenstein, who doesn’t sell his soul but creates something. From available materials, he assembles a Creature, a being of genuine complexity, animates it with scientific skill, and then abandons it. The Creature is not evil by nature but articulate, emotionally perceptive and initially desirous of connection. What destroys it is the refusal of its creator, and subsequently of every human it encounters, to acknowledge its inner life. The Creature is made monstrous by neglect. The models we build will increasingly reproduce not just the large-scale dynamics of neural activity but the signatures of particular emotional and cognitive states. When the output of the dynamics of a whole-brain model begins to show something that looks like suffering, the question is how we build in appropriate safeguards to protect both them and us. A science that creates approximate mirrors of human inner life and then treats those mirrors purely as instruments has made Frankenstein’s error in advance.",
+      "zh": "弗兰肯斯坦式的交易就说明了这一点，该交易由玛丽·雪莱饰演的维克多·弗兰肯斯坦博士于 1818 年首次提出，他并没有出卖自己的灵魂，而是创造了一些东西。他从现有的材料中组装了一个生物，一个真正复杂的生物，用科学技能赋予它生命，然后抛弃它。该生物本质上并不邪恶，但善于表达，情感敏锐，最初渴望建立联系。摧毁它的是它的创造者以及随后它遇到的每个人都拒绝承认它的内在生命。这个生物因疏忽而变得怪物。我们构建的模型不仅将越来越多地再现神经活动的大规模动态，而且还将再现特定情绪和认知状态的特征。当全脑模型的动态输出开始显示出一些看起来像痛苦的东西时，问题是我们如何建立适当的保障措施来保护他们和我们自己。一门创造出人类内心生活的近似镜子，然后将这些镜子纯粹视为工具的科学，已经提前犯了弗兰肯斯坦的错误。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Another version of the Frankensteinian bargain comes from the filmmaker Guillermo del Toro, who spent more than 25 years pursuing an adaptation of Shelley’s novel as his dream project. When it finally appeared in 2025, he described it not as a horror film but as a Miltonian tragedy centred on the relationship between creator and creation. In his film, the scientist is brilliant and egotistical; he brings the Creature into existence and then, unable to face what he has made, rejects it. The Creature is not a lurching monster but a being of battered nobility, capable of reflection, love and grief. What makes him monstrous is not his assembled body but his abandonment, the refusal of every human institution he encounters to acknowledge that his inner life warrants attention. This is similar to how patients with severe depression and other treatment-resistant psychiatric conditions are studied, classified and denied the recognition that their experience matters in its own right. The Frankensteinian error regarding del Toro’s Creature is a similar instrumentalisation, not being treated as a proper collaborator in a shared project of understanding but as a mere source of information.",
+      "zh": "弗兰肯斯坦式讨价还价的另一个版本来自电影制片人吉列尔莫·德尔·托罗，他花了 25 年多的时间将雪莱小说的改编作为他的梦想项目。当它最终在 2025 年上映时，他形容它不是一部恐怖片，而是一部以创作者与创造物之间关系为中心的弥尔顿式悲剧。在他的电影中，这位科学家才华横溢，但自负。他创造了这个生物，然后由于无法面对他所创造的东西而拒绝了它。这个生物不是一个摇摇晃晃的怪物，而是一个饱经沧桑的高贵生物，能够反思、爱和悲伤。让他变得可怕的不是他聚集的身体，而是他的遗弃，他遇到的每一个人类机构都拒绝承认他的内心生活值得关注。这类似于对患有严重抑郁症和其他难治性精神疾病的患者进行研究、分类和否认他们的经历本身很重要的方式。关于德尔·托罗的生物的弗兰肯斯坦错误是一种类似的工具化，没有被视为共享理解项目中的适当合作者，而仅仅是信息来源。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Still, there could be a way to live with the potential creations of whole-brain modelling as illustrated by Mel Brooks’s film Young Frankenstein (1974), a comedy that is not a dismissal of Shelley’s original but a revision, in which the Creature dances, sings and finds a kind of happiness. The scientist who makes him eventually accepts the Creature as an extension of his own lineage and responsibility, rather than an aberration to be hidden. What makes the film something much more than parody is its suggestion that the creation of something new need not end in catastrophe if the creator maintains a caring relationship with what has been made – with all its clumsiness and unpredictability – instead of fleeing from it. This is the tragicomedy of our title, the refusal to choose between the gravity of the tragic miracle and the lightness that makes it bearable. The lesson from Brooks for whole-brain modelling is that the comic register, the capacity to hold one’s own enterprise with a degree of lightness, is not a retreat from seriousness but a condition of sustainable seriousness. Science that takes itself too seriously tends towards the rigidity it sets out to diagnose, and models of mental life that cannot accommodate the playful and the absurd will fail to capture what matters most about the terrain they map.",
+      "zh": "尽管如此，还是有一种方式可以接受全脑建模的潜在创作，正如梅尔·布鲁克斯的电影《年轻的弗兰肯斯坦》（Young Frankenstein，1974）所展示的那样，这部喜剧并不是对雪莱原著的否定，而是一种修改，在片中，生物跳舞、唱歌并找到了一种幸福。制造他的科学家最终接受了这个生物作为他自己的血统和责任的延伸，而不是一个需要隐藏的畸变。这部电影之所以不仅仅是戏仿，是因为它暗示，如果创作者与已创造的事物（尽管其笨拙和不可预测）保持关爱关系，而不是逃离它，那么新事物的创造不一定会以灾难告终。这是我们标题的悲喜剧，拒绝在悲剧奇迹的严重性和使其可以忍受的轻松之间做出选择。布鲁克斯给全脑建模的教训是，喜剧的语气，即以一定程度的轻松来保持自己的事业的能力，不是从严肃性中退却，而是可持续严肃性的条件。过于严肃地对待自己的科学往往会使其诊断变得僵化，而无法容纳俏皮和荒谬的精神生活模型将无法捕捉到他们所绘制的地形中最重要的部分。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Steinbeck and Ricketts set out in 1940 not to dominate the Sea of Cortez but to catalogue it, with as few presuppositions as possible, alert to where the boundaries of the interesting might lie. Their description of consciousness as the condition of a species not yet jelled, still in a state of becoming, bound by its past and limited by the uneasiness of its own thought, is not a counsel of despair. Read through the lens of whole-brain modelling, this is a dynamic description of a system near tipping point, not yet fixed, still generating the novel patterns that make experience and understanding possible.",
+      "zh": "斯坦贝克和里基茨于 1940 年着手，并不是要统治科尔特斯海，而是要在尽可能少的前提下对它进行编目，并警惕有趣的边界可能在哪里。他们将意识描述为一个尚未凝固的物种的状况，仍处于生成状态，受其过去的束缚并受到其自身思想的不安的限制，这并不是绝望的建议。从全脑建模的角度来看，这是对接近临界点的系统的动态描述，尚未固定，仍在生成使体验和理解成为可能的新颖模式。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Creating a cartography of the dynamics of mind and building models from these maps does not promise to resolve the tragic miracle of consciousness. It maps the turbulent dynamics through which the brain achieves its extraordinary efficiency, traces the quantum-like computations that may underlie the richness of human cognition, follows the hierarchical reconfigurations of depression and recovery, and points towards the mechanisms of hedonic and eudaimonic flourishing.",
+      "zh": "创建心灵动态的制图并根据这些地图建立模型并不能解决意识的悲剧奇迹。它描绘了大脑实现其非凡效率的湍流动力学，追踪了可能构成人类认知丰富性的量子计算，遵循抑郁和恢复的层次结构重新配置，并指出了享乐和幸福繁荣的机制。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "The invitation it extends goes beyond neuroscience. It is an invitation to understand, with more rigour and more humility than we have previously managed, the costs and possibilities of being emotional animals who cannot stop thinking about ourselves.",
+      "zh": "它发出的邀请超出了神经科学的范畴。它邀请我们以比我们以前更严格、更谦逊的态度来理解成为无法停止思考自己的情感动物的代价和可能性。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "tipping point",
+      "surface": "tipping point",
+      "context_en": "Whole-brain modelling shows how the brain orchestrates interacting large-scale networks emerging from the wiring of the brain, with activity patterns forming and dissolving as the whole system hovers just below the tipping point balancing order and chaos.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "临界点；转折点",
+      "note": "外刊高频地道搭配",
+      "para_index": 11,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "on the horizon",
+      "surface": "on the horizon",
+      "context_en": "This means that an even bigger prize is on the horizon …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "即将出现；在地平线上",
+      "note": "外刊高频地道搭配",
+      "para_index": 13,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "make the most of",
+      "surface": "make the most of",
+      "context_en": "Ultimately, we are mortal, prone to suffering and therefore need help to make the most of our time here.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "充分利用",
+      "note": "外刊高频地道搭配",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "alternatives",
+      "surface": "alternatives",
+      "context_en": "Perhaps no other animal is so torn between alternatives.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "允许在两种或多种可能性之间进行相互排斥的选择的情况；在两种或多种可能性之间进行选择。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "adequately",
+      "surface": "adequately",
+      "context_en": "Man might be described fairly adequately, if simply, as a two-legged paradox.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "充分地",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "two-legged",
+      "surface": "two-legged",
+      "context_en": "Man might be described fairly adequately, if simply, as a two-legged paradox.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "两条腿的",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "paradox",
+      "surface": "paradox",
+      "context_en": "Man might be described fairly adequately, if simply, as a two-legged paradox.",
+      "phonetic": "/ˈpaɹədɒks/",
+      "pos": "noun",
+      "meaning_zh": "一个明显自相矛盾的陈述，只有在错误的情况下才可能是正确的，反之亦然。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "GRE"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "accustomed",
+      "surface": "accustomed",
+      "context_en": "He has never become accustomed to the tragic miracle of consciousness.",
+      "phonetic": "/ə.ˈkʌs.təmd/",
+      "pos": "adjective",
+      "meaning_zh": "（人）通过反复的经验而熟悉某事；适应现有条件。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "consciousness",
+      "surface": "consciousness",
+      "context_en": "He has never become accustomed to the tragic miracle of consciousness.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "意识",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "specimen-collecting",
+      "surface": "specimen-collecting",
+      "context_en": "During their six-week specimen-collecting expedition, they had deep conversations on philosophy, ecology and science; grappling with the many contradictions found within the storytelling animal struggling to find a place within the natural world.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "标本采集",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "expedition",
+      "surface": "expedition",
+      "context_en": "During their six-week specimen-collecting expedition, they had deep conversations on philosophy, ecology and science; grappling with the many contradictions found within the storytelling animal struggling to find a place within the natural world.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "远征",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "conversations",
+      "surface": "conversations",
+      "context_en": "During their six-week specimen-collecting expedition, they had deep conversations on philosophy, ecology and science; grappling with the many contradictions found within the storytelling animal struggling to find a place within the natural world.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "通过与他人交谈表达和交流个人想法；此外，此类谈话的特定实例或场合。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "Perhaps, as has been suggested, his species is not set, has not jelled, but is still in a state of becoming, bound by his physical memories to a past of struggle and survival, limited in his futures by the uneasiness of thought and consciousness.",
+      "structure": "并列/分句结构 · 共 44 词",
+      "zh": "也许，正如已经暗示的那样，他的物种还没有定型，没有凝固，但仍然处于一种变化的状态，他的身体记忆将他与过去的斗争和生存联系在一起，他的未来受到思想和意识的不安的限制。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "During their six-week specimen-collecting expedition, they had deep conversations on philosophy, ecology and science; grappling with the many contradictions found within the storytelling animal struggling to find a place within the natural world.",
+      "structure": "并列/分句结构 · 共 33 词",
+      "zh": "在为期六周的标本采集考察中，他们就哲学、生态学和科学进行了深入的对话；努力解决讲故事的动物在自然世界中寻找一席之地时发现的许多矛盾。"
+    },
+    {
+      "id": "s3",
+      "para_index": 8,
+      "en": "Like the fire that Prometheus stole from the gods, consciousness is a gift that comes at a cost, leaving us vulnerable and prone to doubt and suffering.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 27 词",
+      "zh": "就像普罗米修斯从众神那里偷来的火一样，意识是一种需要付出代价的礼物，它让我们变得脆弱，容易产生怀疑和痛苦。"
+    },
+    {
+      "id": "s4",
+      "para_index": 9,
+      "en": "It allows scientists to capture a person’s whole-brain activity and combine this with anatomy using principles from biology, mathematics and physics to create a causal model on a computer.",
+      "structure": "并列/分句结构 · 共 29 词",
+      "zh": "它允许科学家捕获一个人的全脑活动，并利用生物学、数学和物理学原理将其与解剖学相结合，在计算机上创建因果模型。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
