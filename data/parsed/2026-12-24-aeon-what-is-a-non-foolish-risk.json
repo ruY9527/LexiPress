@@ -1,0 +1,418 @@
+{
+  "id": "2026-12-24-aeon-what-is-a-non-foolish-risk",
+  "url_hash": "dc6aa8ee48a6df18a9f5059613d90e5ed49554dccc70a718d6db53f0575e3c57",
+  "title": "What is a non-foolish risk?",
+  "editorial_note": "",
+  "source": "Aeon",
+  "source_id": "aeon",
+  "author": "Duncan Pritchard",
+  "published_at": "2026-12-24",
+  "original_url": "https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk",
+  "cover_image": "https://images.aeonmedia.co/images/911607cc-e88d-4daf-b39e-5da431d46957/essay-dynamite.jpg?width=1200&quality=75&format=jpeg",
+  "local_cover": "media/2026-12-24-aeon-what-is-a-non-foolish-risk/cover.webp",
+  "local_media": {
+    "https://images.aeonmedia.co/images/911607cc-e88d-4daf-b39e-5da431d46957/essay-dynamite.jpg?width=1200&quality=75&format=jpeg": "media/2026-12-24-aeon-what-is-a-non-foolish-risk/cover.webp"
+  },
+  "tags": [
+    "Culture & Ideas",
+    "Essay"
+  ],
+  "primary_category": "culture-ideas",
+  "content_type": "essay",
+  "difficulty": "B1",
+  "word_count": 3040,
+  "read_time_min": 16,
+  "score": 9.15,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-25T01:33:32+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Listen to this essay",
+    "takeaways": [
+      "Listen to this essay",
+      "For an amateur to attempt such a climb would be wildly irrational, but the same doesn’t apply to Honnold",
+      "These points about risk and flourishing should remind us of something important about our human condition. We are falli…"
+    ],
+    "background": "来自 Aeon，发布于 2026-12-24。",
+    "structure": "全文 29 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Listen to this essay",
+      "zh": "听听这篇文章",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Taking risks is an essential part of life. If we want to make the most of our lives – if we want to flourish – then risk is inescapable. The cautious life is one of deep regret at the adventurous paths not taken. This means that, if we want to live well, then we need to learn how to take risks well too. But to do that, we need to have the correct understanding of what risk is. Unfortunately, the standard way of thinking about risk doesn’t work, as it misses out a crucial dimension to risk. In doing so, it prevents us from making sense of the role that taking risks plays in a flourishing life.",
+      "zh": "冒险是生活的重要组成部分。如果我们想要充分利用我们的生活——如果我们想要繁荣——那么风险就不可避免。谨慎的生活是一种对没有采取冒险道路的深深遗憾。这意味着，如果我们想生活得好，那么我们也需要学会如何承担风险。但要做到这一点，我们需要正确理解什么是风险。不幸的是，思考风险的标准方法不起作用，因为它忽略了风险的一个关键维度。这样做会让我们无法理解冒险在繁荣生活中所扮演的角色。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "When we are trying to decide whether an activity is risky, we have in mind a specific risk event that we want to avoid. Take juggling dynamite, for example. Here the risk event is easy to specify: being blown to pieces. According to the standard account of risk, the level of risk is determined by the probability of the risk event. So juggling dynamite is high risk, because the probability of the risk event is high. Repeat this activity 100 times, say, and in most of those scenarios you’ll be killed. In contrast, juggling oranges is low risk. Repeat this activity 100 times and you’ll be fine every time. No one gets blown up juggling oranges.",
+      "zh": "当我们试图确定一项活动是否有风险时，我们会想到要避免的特定风险事件。以杂耍炸药为例。这里的风险事件很容易指定：被炸成碎片。根据风险标准核算，风险级别由风险事件发生的概率决定。因此，玩弄炸药是高风险的，因为风险事件发生的概率很高。比如说，重复这个活动 100 次，在大多数情况下你都会被杀。相比之下，玩弄橙子的风险很低。重复此活动 100 次，每次都会很好。没有人会因玩弄橙子而被炸飞。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "The problem is that this cannot be the full story about how to understand risk. In 2017, Alex Honnold became world famous as the first person to free solo climb the 1,000-metre face of El Capitan, a granite monolith in Yosemite National Park in California. What made this feat so astonishing was that, as a free solo climber, he didn’t use any ropes or protective equipment whatsoever. This meant that, at the slightest mistake, he would have fallen to his death. It was just him on the mountain, hanging onto the precipice, with a sheer drop beneath him. What could possibly be riskier?",
+      "zh": "问题在于，这并不是如何理解风险的全部。 2017 年，亚历克斯·霍诺德 (Alex Honnold) 成为举世闻名的第一个徒手攀登加州优胜美地国家公园 El Capitan 1000 米花岗岩巨石的人。这一壮举之所以如此令人震惊，是因为作为一名自由攀登者，他没有使用任何绳索或防护装备。这意味着，稍有不慎，他就会摔死。山上只有他一个人，悬在悬崖上，脚下是陡峭的悬崖。什么可能风险更大？",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "If risk is just a matter of probabilities, however, then to treat Honnold’s ascent of El Capitan as high risk means that the likelihood of him dying on that mountain was very high. On this conception of risk, what Honnold did was on a par with juggling dynamite. Just as juggling dynamite will kill you most of the time, so would this climb have killed Honnold. Although Honnold happened to survive on this particular occasion, if we had repeated this scenario 100 times, then in most of those scenarios Honnold would have fallen to his death.",
+      "zh": "然而，如果风险只是一个概率问题，那么将霍诺德登上酋长岩视为高风险就意味着他死在这座山上的可能性非常高。在这种风险概念上，霍诺德所做的事情与玩炸药无异。就像玩炸药大多数时候会杀死你一样，这次攀爬也会杀死霍诺德。虽然霍诺德在这个特定的场合碰巧活了下来，但如果我们将这种情况重复 100 次，那么在大多数情况下，霍诺德都会摔死。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "But that doesn’t seem right. For one thing, Honnold’s skill at this specialised type of climbing is second to none, and his preparations for this ascent – as depicted in the Oscar-winning documentary Free Solo (2018) – had been meticulous. Moreover, he undertakes climbs of this general kind – even if not at this level of difficulty – all the time, and yet he is still, thankfully, with us. For Honnold at least, free solo climbing is not like juggling dynamite. Besides, if we really believed that it was likely that he would fall to his death on that mountain, then surely we should have stopped him?",
+      "zh": "但这似乎不对。一方面，霍诺德在这种特殊类型的攀登方面的技巧是首屈一指的，而且他为这次攀登所做的准备——正如奥斯卡获奖纪录片《Free Solo》（2018 年）中所描述的那样——非常细致。此外，他一直在进行这种一般性的攀登——即使不是在这种难度级别上——但幸运的是，他仍然和我们在一起。至少对于霍诺德来说，徒手攀岩并不像玩炸药杂耍。再说了，如果我们真的相信他很可能会摔死在那座山上，那我们是不是应该阻止他？",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "There are thus good reasons to think that the likelihood of Honnold dying on that mountain was low. In particular, that if we re-ran his climb 100 times, then he’d survive most of those ascents too. If we take this line, however, then on the standard probabilistic account of risk that would mean that his climb wasn’t risky at all. But that’s absurd. The slightest mistake on that climb would have killed him. Remember that the only thing keeping Honnold from falling to his death from that mountain is his tenacious grip on the rockface. If that fails, then he is done for. If anything, free solo climbing is a paradigm case of an activity that is essentially high risk.",
+      "zh": "因此有充分的理由认为霍诺德死在这座山上的可能性很低。特别是，如果我们重新进行他的攀登 100 次，那么他也会在大部分攀登中幸存下来。然而，如果我们采取这条路线，那么根据风险的标准概率解释，这将意味着他的攀登根本没有风险。但这是荒谬的。在那次攀爬中，哪怕是最轻微的失误都会让他丧命。请记住，阻止霍诺德从山上坠落身亡的唯一因素是他对岩壁的顽强抓握。如果失败了，那么他就完蛋了。如果说有什么不同的话，自由攀登是本质上高风险活动的一个典型案例。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "If there are lots of safeguards that would prevent the risk event from happening, then it isn’t fragile",
+      "zh": "如果有很多保障措施可以防止风险事件发生，那么它就不脆弱",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Moreover, if we really think that what Honnold was doing is low risk, then why are so many people impressed by his achievement at being the first to free solo climb this mountain? Indeed, if you subtract the risk, then it becomes mysterious why anyone would bother to make a documentary chronicling Honnold’s attempt at this feat. Isn’t a big part of the reason why people are so interested in this achievement related to the immense risks that Honnold was taking? The risk is a central element of the story.",
+      "zh": "此外，如果我们真的认为霍诺德所做的事情风险很低，那么为什么这么多人对他第一个徒手攀登这座山峰的成就印象深刻呢？事实上，如果你减去风险，那么为什么有人会费心制作一部纪录片来记录霍诺德的这一壮举就变得很神秘了。人们对这一成就如此感兴趣，很大一部分原因不正是与霍诺德所承担的巨大风险有关吗？风险是故事的核心要素。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "The upshot is that thinking about risk in terms of probabilities, as we usually do, can’t make sense of Honnold’s undoubtedly risky ascent of El Capitan. Treating it as high risk would entail that what Honnold is doing is like juggling dynamite, in that he was likely to die. Yet, not only does he survive this climb but, even if he repeated this climb 100 times, he would survive in most of those scenarios too. Conversely, if we embrace the thought that Honnold’s remarkable skill and preparation mean he isn’t likely to die on that mountain, then we are forced to say that what he’s doing is low risk. This doesn’t seem right either.",
+      "zh": "结果是，像我们通常所做的那样，从概率的角度思考风险，无法理解霍诺德毫无疑问的冒险攀登酋长岩的意义。将其视为高风险意味着霍诺德所做的事情就像玩炸药，因为他很可能会死。然而，他不仅在这次攀登中幸存下来，而且即使他重复这次攀登 100 次，他也能在大多数情况下幸存下来。相反，如果我们认为霍诺德卓越的技能和准备意味着他不太可能死在那座山上，那么我们就不得不说他所做的事情风险很低。这似乎也不对劲。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "So how then should we understand risk, if it isn’t just a matter of probabilities? I argue that what determines the level of risk is fragility. Fragility is concerned with what could easily happen. In particular, the idea is that the level of risk is determined by how easily the risk event could occur. If it wouldn’t take much for it to happen, then it is fragile; things could easily go wrong. In that case, we are dealing with a high level of risk. In contrast, if the risk event couldn’t easily occur – if things couldn’t easily go wrong – then it isn’t fragile. If, for example, there are lots of safeguards that would prevent the risk event from happening, then it isn’t fragile. We are then dealing with a low level of risk.",
+      "zh": "那么，如果风险不仅仅是概率问题，我们应该如何理解风险呢？我认为决定风险水平的是脆弱性。脆弱性涉及容易发生的事情。特别是，这个想法是风险级别由风险事件发生的容易程度决定。如果它不需要太多时间就能发生，那么它就是脆弱的；事情很容易出错。在这种情况下，我们面临着很高的风险。相比之下，如果风险事件不容易发生——如果事情不容易出错——那么它就不脆弱。例如，如果有很多保障措施可以防止风险事件的发生，那么它并不脆弱。然后我们面临的风险水平较低。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Generally speaking, if the risk event could easily occur, then it’s likely that it will occur. This is why probability is usually a good guide to fragility. It’s highly likely that juggling sticks of dynamite would get you blown up. It’s also true that if you juggle sticks of dynamite, then you could easily get blown up. Dynamite has to be handled carefully or it’s liable to explode. Crucially, however, the likelihood of a risk event and its fragility are not the same thing, as there are lots of scenarios where they come apart. Sometimes a risk event that is unlikely to occur could nonetheless occur very easily.",
+      "zh": "一般来说，如果风险事件很容易发生，那么它就有可能发生。这就是为什么概率通常可以很好地指导脆弱性。玩弄炸药棒很可能会让你被炸死。确实，如果你玩弄炸药棒，那么你很容易被炸毁。炸药必须小心处理，否则容易爆炸。然而，至关重要的是，风险事件发生的可能性及其脆弱性并不是一回事，因为在很多情况下它们是分开的。有时，不太可能发生的风险事件却很容易发生。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Honnold’s climb is a case in point. Free solo climbing, even when done by an expert like Honnold, is essentially high risk because the risk event is unavoidably fragile. It’s built into the very activity of free solo climbing that you could easily die on that mountain. If you put a foot wrong, or you lose your grip, or the part of the rockface you’re on begins to crumble, or any number of other things go wrong that could easily go wrong at any moment, then you will be hurtling to your death. You could dramatically lower the level of risk involved by introducing the safety equipment that other climbers use. That would ensure that the risk event of being killed on the mountain is no longer fragile. But the problem is that, if you make these changes, then what you are doing simply isn’t free solo climbing any more. This is why no amount of skill and preparation can change the inherent riskiness – the fragility – of free solo climbing, since the fact remains that it’s just you suspended there on that cliff face with nothing to prevent your fall if things go wrong.",
+      "zh": "霍诺德的攀登就是一个很好的例子。自由攀岩，即使是由霍诺德这样的专家完成，本质上也是高风险的，因为风险事件不可避免地是脆弱的。它是自由攀登活动的一部分，你很容易就会死在这座山上。如果你的脚踩错了，或者你失去了抓地力，或者你所在的岩壁部分开始崩塌，或者任何其他随时可能轻易出错的事情出了问题，那么你就会被冲向死亡。通过引入其他登山者使用的安全设备，您可以大大降低所涉及的风险水平。这将确保山上被杀的风险事件不再脆弱。但问题是，如果你做出这些改变，那么你所做的就不再是徒手攀岩了。这就是为什么再多的技巧和准备也无法改变徒手攀岩固有的风险——脆弱性——因为事实上，你只是悬浮在悬崖面上，如果出现问题，没有任何东西可以防止你跌倒。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Clearly, however, Honnold’s skill and preparation are relevant to the risks he’s taking, even if they can’t prevent this from being a high-risk activity. Far better to be doing a free solo climb with that expertise to draw upon than to be attempting it as an amateur. Here is where the probabilities become relevant. For, while the skill and preparation can’t eliminate the high level of risk involved in free solo climbing – nothing could do that – it can lower the likelihood that one dies on the mountain. This is why Honnold survives these climbs again and again, while someone who lacks his abilities would not be so fortunate.",
+      "zh": "然而，显然，霍诺德的技能和准备与他所承担的风险有关，即使它们无法阻止这是一项高风险活动。凭借专业知识进行自由攀登比作为业余爱好者尝试要好得多。这就是概率变得相关的地方。因为，虽然技巧和准备工作无法消除自由攀登的高风险——没有什么可以做到这一点——但它可以降低人们在山上死亡的可能性。这就是为什么霍诺德一次又一次地在攀登中幸存下来，而缺乏他能力的人就不会那么幸运了。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "For an amateur to attempt such a climb would be wildly irrational, but the same doesn’t apply to Honnold",
+      "zh": "对于业余爱好者来说，尝试这样的攀登是非常不理性的，但同样的情况不适用于霍诺德",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "What Honnold’s skill and preparation are doing is not lowering the level of risk but the depth of risk. A free solo climb undertaken with his great skill and care is still a risky undertaking, because the risk event is fragile – he could easily die on that mountain. But his skill and care ensure that the depth of risk is low. Unlike someone who attempts this climb without this expertise, Honnold is unlikely to die on the mountain. Repeat the climb 100 times, and on most of those occasions, perhaps even all of them, he will survive. In contrast, an amateur climber who completely lacks Honnold’s unique abilities would assuredly perish on a consistent basis in every iteration of these 100 attempts. For the amateur, there is both a high level of risk and also a high depth of risk involved in attempting a free solo climb.",
+      "zh": "霍诺德的技巧和准备所做的并不是降低风险水平，而是降低风险深度。以他高超的技术和细心进行的自由攀登仍然是一项危险的任务，因为风险事件很脆弱——他很容易就死在那座山上。但他的技巧和细心确保了风险的深度较低。与那些在没有专业知识的情况下尝试攀登的人不同，霍诺德不太可能死在山上。重复攀登 100 次，在大多数情况下，甚至可能是所有情况下，他都能活下来。相比之下，一个完全缺乏霍诺德独特能力的业余登山者肯定会在这 100 次尝试的每次迭代中都以一致的方式灭亡。对于业余爱好者来说，尝试自由攀登既存在高风险，也存在高深度风险。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "This distinction between the level and depth of risk can help us make sense of why many are so impressed by Honnold’s climb. Thinking of the risks he’s taking simply in terms of probability meant either treating him as likely to die on that mountain or else as not really taking any significant risks at all. Neither makes sense. But once we understand that the level of risk is determined by the fragility of the risk event, then we can appreciate why what he is doing is essentially risky. That doesn’t mean that his skill and preparation are irrelevant to how we assess the risks he is taking. They are important not because they do the impossible task of eliminating the high level of risk involved in free solo climbing, but because they reduce the depth of risk in play, which is the likelihood that this climb will kill him.",
+      "zh": "风险程度和深度之间的区别可以帮助我们理解为什么许多人对霍诺德的攀登印象深刻。简单地从概率的角度考虑他所冒的风险意味着要么把他视为有可能死在那座山上，要么就认为他根本没有真正冒任何重大风险。两者都没有道理。但一旦我们明白了风险的程度是由风险事件的脆弱性决定的，那么我们就能理解为什么他所做的事情本质上是有风险的。这并不意味着他的技能和准备与我们如何评估他所承担的风险无关。它们之所以重要，并不是因为它们完成了消除徒手攀登中涉及的高风险这一不可能完成的任务，而是因为它们降低了游戏中风险的深度，这就是这次攀爬会杀死他的可能性。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Distinguishing between the level and the depth of the risk enables us to explain the contrast between the skilful risk-taking of Honnold and the cavalier risk-taking of someone who lacks his expertise. It also explains why we might watch, enthralled, as Honnold attacks this climb, but we would prevent a rank amateur from even attempting the same feat. It’s not because what Honnold is doing isn’t risky – obviously it is monumentally risky – but because we recognise that the skill and preparation involved have minimised the depth of risk. For an amateur to attempt such a climb would be wildly irrational, but the same doesn’t apply to Honnold.",
+      "zh": "区分风险的水平和深度使我们能够解释霍诺德熟练的冒险行为和缺乏专业知识的人的漫不经心的冒险行为之间的对比。这也解释了为什么我们可能会着迷地观看 Honnold 进行攀登，但我们会阻止业余爱好者尝试同样的壮举。这并不是因为霍诺德所做的事情没有风险——显然这是非常危险的——而是因为我们认识到所涉及的技能和准备工作已经将风险的深度降至最低。对于业余爱好者来说，尝试这样的攀登是非常不合理的，但同样的情况不适用于霍诺德。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Indeed, for many, Honnold’s risky free solo endeavours don’t just avoid the charge of irrationality, but are admirable. I count myself among them. Whether you find this plausible depends on whether you value what Honnold is trying to achieve. Is this a life-affirming achievement or is the risk of death so great that nothing could make it worthwhile? I’m in the former camp, but perhaps you’re inclined to the latter. Regardless, insofar as we do regard Honnold’s risk-taking as admirable, then it’s because we think he’s skilfully undertaking an essentially risky activity in pursuit of something that we recognise as worthy of this level of risk.",
+      "zh": "事实上，对于许多人来说，霍诺德冒险的徒手攀岩尝试不仅避免了非理性的指责，而且令人钦佩。我把自己算作其中之一。您是否认为这合理取决于您是否重视霍诺德想要实现的目标。这是一项肯定生命的成就，还是死亡风险如此之大以至于没有什么值得的？我属于前一个阵营，但也许你倾向于后者。无论如何，只要我们确实认为霍诺德的冒险精神令人钦佩，那是因为我们认为他巧妙地进行了一项本质上有风险的活动，以追求我们认为值得冒这种风险的东西。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Once we understand these points about Honnold’s free solo exploits, then you can see similar examples everywhere. In fact, most sports illustrate the importance of thinking about risk in terms of fragility. The F1 racer who is driving his car at the absolute limit is taking huge risks. He could easily crash at any moment. If the front tyre misses the target point of the corner by just an inch, then the car is liable to go careering off into the barriers. But this high level of risk is a matter of fragility, not probability. Indeed, the exceptional skills of a top F1 driver ensure that failure is unlikely, in contrast to someone attempting to master an F1 car without the relevant expertise. Repeat this scenario 100 times, and in most of these iterations the expert F1 driver won’t crash. (Conversely, the non-expert will crash in most of them.) The depth of the risk is low, even if the kind of activity it is means that, just like free solo climbing, the level of risk is inevitably high. The prodigious skill involved that lowers the depth of risk explains why we find this risk-taking impressive. In fact, we may even find this skilful risk-taking admirable, if we think it is directed towards a goal that we regard as valuable enough to warrant the risks involved.",
+      "zh": "一旦我们理解了霍诺德徒手攀登的这些要点，那么你就可以在任何地方看到类似的例子。事实上，大多数运动都说明了从脆弱性角度思考风险的重要性。以绝对极限驾驶赛车的F1赛车手正在冒着巨大的风险。他随时都有可能崩溃。如果前轮胎仅偏离弯道目标点一英寸，那么汽车就有可能冲出障碍物。但这种高风险只是脆弱性问题，而不是概率问题。事实上，顶级 F1 车手的卓越技能确保了他们不太可能失败，这与试图在没有相关专业知识的情况下掌握 F1 赛车的人形成鲜明对比。重复这个场景 100 次，在大多数迭代中，专业的 F1 车手都不会发生车祸。 （相反，非专家会在大多数情况下崩溃。）风险的深度很低，即使这种活动意味着，就像自由攀登一样，风险水平也不可避免地很高。降低风险深度所涉及的惊人技巧解释了为什么我们认为这种冒险行为令人印象深刻。事实上，如果我们认为这种熟练的冒险精神是为了实现一个我们认为足够有价值、足以保证所涉及的风险的目标，那么我们甚至可能会觉得这种冒险精神令人钦佩。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "With these kinds of examples in mind, you could be forgiven for thinking that understanding risk in terms of fragility doesn’t have any relevance to our day-to-day lives. If you’re a cautious person like me, then you don’t ever engage in the kinds of extreme risks that free solo climbers and F1 drivers routinely take. Nonetheless, the fragility theory of risk has application to us all. This is because, to flourish, we need to live authentic lives where we are true to the things that we care about most. But living authentic lives requires us to take authenticity risks. These are life-changing decisions made in pursuit of the things that matter most deeply to you. Examples include getting married (or divorced!), starting a family, switching career, and emigrating to another part of the world.",
+      "zh": "考虑到这些例子，您可能会认为从脆弱性角度理解风险与我们的日常生活没有任何关系，这是情有可原的。如果你像我一样是一个谨慎的人，那么你就永远不会像自由攀登者和 F1 车手那样承担极端风险。尽管如此，风险的脆弱性理论对我们所有人都适用。这是因为，为了蓬勃发展，我们需要过真实的生活，忠于我们最关心的事情。但过真实的生活需要我们承担真实性的风险。这些是为了追求对你来说最重要的事情而做出的改变生活的决定。例如结婚（或离婚！）、组建家庭、转换职业以及移民到世界的另一个地方。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The big decisions we make in life are inherently risky. This is because there are so many unknown variables in play that you can never be sure that things will work out as you hope, no matter how carefully you plan. As the saying goes, even the best-laid schemes of mice and men could easily go awry. Consider some people I know who quit their well-paid jobs back in 2019 to realise their life-long dreams of opening a restaurant. Who could have foreseen that the COVID-19 pandemic that hit in 2020 would reduce the restaurant sector to rubble? This is the problem with the future and why it resists all attempts to map it out with confidence: it is always full of surprises.",
+      "zh": "我们在生活中做出的重大决定本质上都是有风险的。这是因为有太多未知的变量在起作用，无论你计划得多么仔细，你都无法确定事情会按照你的希望进行。俗话说，即使是老鼠和人精心策划的计划也很容易出差错。想想我认识的一些人，他们在 2019 年辞去了高薪工作，以实现开一家餐厅的毕生梦想。谁能预见到 2020 年爆发的新冠肺炎 (COVID-19) 疫情会让餐饮业化为废墟？这就是未来的问题，也是为什么它会抵制所有充满信心地规划未来的尝试：它总是充满惊喜。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Prompted by the inherent risk involved in making these life-altering choices, one might be tempted by a cautious life that assiduously avoids taking any authenticity risks. But the price of caution is a heavy one. It means watching your dreams drift away from you, to live with regret at what could have been. In short, caution is a barrier to our flourishing.",
+      "zh": "由于做出这些改变生活的选择所涉及的固有风险，人们可能会受到谨慎生活的诱惑，竭力避免承担任何真实性风险。但谨慎的代价是沉重的。这意味着看着你的梦想离你渐行渐远，对本来可以实现的事情感到遗憾。简而言之，谨慎是我们繁荣的障碍。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Authenticity risks can be not only reasonable but also admirable",
+      "zh": "真实性风险不仅是合理的，而且是令人钦佩的",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Once we realise how Honnold can take reasonable – possibly even admirable – risks on that mountain, however, then we also understand how we should take authenticity risks. Like Honnold, we need to accept the inherent riskiness of what we are doing. Just as there is nothing that Honnold can do to prevent free solo climbing from being high risk, so there is nothing that we can do to change the fact that authenticity risks are, well, risky. No amount of preparation can prevent the fragility involved in taking an authenticity risk, as the case of the new restaurateurs of 2019 illustrates.",
+      "zh": "然而，一旦我们意识到霍诺德如何能够在那座山上承担合理的——甚至可能是令人钦佩的——风险，那么我们也就明白了我们应该如何承担真实性风险。像霍诺德一样，我们需要接受我们所做的事情固有的风险。正如霍诺德无法采取任何措施来防止徒手攀岩的高风险一样，我们也无法采取任何措施来改变真实性风险确实存在风险的事实。正如 2019 年新餐厅老板的案例所表明的那样，再多的准备也无法阻止承担真实性风险所带来的脆弱性。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "But that doesn’t mean that we are powerless in the face of this risk. Through his skill and preparation, Honnold can reduce the depth of the risk he is taking. Similarly, we can reduce the depth of our authenticity risks by exercising due diligence. This will lower the likelihood that things go wrong, even if it cannot remove the essential fragility of what we are doing. We are not completely helpless riders on the wings of fate. Authenticity risks can be taken well or badly. But we must remember that these decisions are always risky.",
+      "zh": "但这并不意味着我们面对这种风险就无能为力。通过他的技巧和准备，霍诺德可以降低他所承担的风险的深度。同样，我们可以通过尽职调查来降低真实性风险的深度。这将降低出现问题的可能性，即使它不能消除我们正在做的事情的本质脆弱性。我们并不是命运之翼上完全无助的骑手。真实性风险可以被很好地接受，也可以被严重地接受。但我们必须记住，这些决定总是有风险的。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Understanding authenticity risks in this way explains how these risks can be admirable. This is because authenticity risks are aimed at something that we tend to think is of great value, which is living an authentic life. Of course, as with any question of value, one might question whether we should value the authentic life in this way. But, insofar as we do, then that would explain how authenticity risks can be not only reasonable but also admirable. What’s crucial is whether you skilfully take your authenticity risk to realise this valuable goal.",
+      "zh": "以这种方式理解真实性风险就解释了这些风险为何令人钦佩。这是因为真实性风险针对的是我们往往认为具有巨大价值的事物，即过真实的生活。当然，与任何价值问题一样，人们可能会质疑我们是否应该以这种方式珍视真实的生活。但是，就我们所做的而言，这就可以解释为什么真实性风险不仅是合理的，而且是令人钦佩的。关键是你是否巧妙地冒着真实性的风险来实现这个有价值的目标。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "If you quit your well-paid job purely on a whim because you’ve convinced yourself that you can write the Great American Novel, then we are unlikely to admire you. Perhaps this looks like a good life strategy in a Hollywood movie, but in real life it would be very unwise. The crux is that, for authenticity risks to be admirable, they must be done conscientiously, just like Honnold’s climb. On this matter (as with others), the movies are an unreliable guide to life. One should not take authenticity risks without thinking things through, any more than one should impulsively embark on a free solo climb. Both require skill, preparation and good judgment. When authenticity risks are done with due care, however, then they can contribute to our flourishing. These kinds of authenticity risks can be admirable.",
+      "zh": "如果你纯粹因为一时兴起而辞去高薪工作，因为你确信自己可以写出伟大的美国小说，那么我们不太可能钦佩你。也许这在好莱坞电影中看起来像是一个很好的人生策略，但在现实生活中却是非常不明智的。关键在于，为了使真实性风险令人钦佩，必须认真地进行，就像霍诺德的攀登一样。在这个问题上（和其他问题一样），电影是不可靠的生活指南。一个人不应该在没有经过深思熟虑的情况下冒真实性的风险，就像一个人不应该冲动地进行一次自由攀登一样。两者都需要技巧、准备和良好的判断力。然而，当真实性风险得到应有的谨慎处理时，它们就能为我们的繁荣做出贡献。这些真实性风险令人钦佩。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "These points about risk and flourishing should remind us of something important about our human condition. We are fallible creatures, with limited control over the world around us. That’s why our best-laid schemes are always liable to go awry. Such is the fragility inherent in our lives. To try to avoid risk altogether is a fool’s errand. It would guarantee that your life is full of regret. But that doesn’t mean that we should embrace recklessness instead. We flourish not by avoiding authenticity risks or by taking them in a slapdash fashion, but by treating them with the seriousness that they deserve. Like Honnold on that mountain, we must adroitly trace our steps with care, as the success of our endeavour is inevitably fragile.",
+      "zh": "这些关于风险和繁荣的观点应该提醒我们有关人类状况的一些重要事情。我们是容易犯错的生物，对周围世界的控制能力有限。这就是为什么我们精心设计的计划总是容易出错。这就是我们生命中固有的脆弱性。试图完全避免风险是愚蠢的行为。这将保证你的一生充满遗憾。但这并不意味着我们应该拥抱鲁莽。我们的繁荣不是通过回避真实性风险或草率地对待它们，而是通过以应有的严肃态度对待它们。就像那座山上的霍诺德一样，我们必须熟练地小心翼翼地追踪我们的脚步，因为我们努力的成功不可避免地是脆弱的。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in contrast to",
+      "surface": "in contrast to",
+      "context_en": "Indeed, the exceptional skills of a top F1 driver ensure that failure is unlikely, in contrast to someone attempting to master an F1 car without the relevant expertise.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "与…形成对比",
+      "note": "外刊高频地道搭配",
+      "para_index": 19,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "in the face of",
+      "surface": "in the face of",
+      "context_en": "But that doesn’t mean that we are powerless in the face of this risk.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "面对；不顾",
+      "note": "外刊高频地道搭配",
+      "para_index": 25,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "make sense of",
+      "surface": "make sense of",
+      "context_en": "The upshot is that thinking about risk in terms of probabilities, as we usually do, can’t make sense of Honnold’s undoubtedly risky ascent of El Capitan.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "弄懂；理解",
+      "note": "外刊高频地道搭配",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "flourish",
+      "surface": "flourish",
+      "context_en": "If we want to make the most of our lives – if we want to flourish – then risk is inescapable.",
+      "phonetic": "/ˈflʌ.ɹɪʃ/",
+      "pos": "verb",
+      "meaning_zh": "茁壮成长或成长良好。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "inescapable",
+      "surface": "inescapable",
+      "context_en": "If we want to make the most of our lives – if we want to flourish – then risk is inescapable.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "不可能（无法）避免或逃脱；无法逃脱。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "adventurous",
+      "surface": "adventurous",
+      "context_en": "The cautious life is one of deep regret at the adventurous paths not taken.",
+      "phonetic": "/ædˈvɛn.tʃɚ.ʌs/",
+      "pos": "adj.",
+      "meaning_zh": "（一个人）倾向于冒险；愿意承担风险；容易从事危险企业；鲁莽大胆。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "understanding",
+      "surface": "understanding",
+      "context_en": "But to do that, we need to have the correct understanding of what risk is.",
+      "phonetic": "/ʌndəˈstandɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "充分彻底地掌握一个概念，尤其是（词语、陈述、艺术等）意识到其含义和（人）意识到其意图。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "unfortunately",
+      "surface": "Unfortunately",
+      "context_en": "Unfortunately, the standard way of thinking about risk doesn’t work, as it misses out a crucial dimension to risk.",
+      "phonetic": "/ʌnˈfɔːtjʊnətli/",
+      "pos": "adv.",
+      "meaning_zh": "因运气不佳或因某些不幸事件而发生。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "flourishing",
+      "surface": "flourishing",
+      "context_en": "In doing so, it prevents us from making sense of the role that taking risks plays in a flourishing life.",
+      "phonetic": "/ˈflʌɹɪʃɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "茁壮成长或成长良好。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "determined",
+      "surface": "determined",
+      "context_en": "According to the standard account of risk, the level of risk is determined by the probability of the risk event.",
+      "phonetic": "/dɪˈtɜːmɪnd/",
+      "pos": "verb",
+      "meaning_zh": "设定边界或界限。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-4",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "probability",
+      "surface": "probability",
+      "context_en": "According to the standard account of risk, the level of risk is determined by the probability of the risk event.",
+      "phonetic": "/pɹɒbəˈbɪlɪti/",
+      "pos": "n.",
+      "meaning_zh": "可能的状态；可能性。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "考研"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "understand",
+      "surface": "understand",
+      "context_en": "The problem is that this cannot be the full story about how to understand risk.",
+      "phonetic": "/ˌɞndəɹˈstand/",
+      "pos": "verb",
+      "meaning_zh": "充分彻底地掌握一个概念，尤其是（词语、陈述、艺术等）意识到其含义和（人）意识到其意图。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 2,
+      "en": "When we are trying to decide whether an activity is risky, we have in mind a specific risk event that we want to avoid.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when, that) · 共 24 词",
+      "zh": "当我们试图确定一项活动是否有风险时，我们会想到要避免的特定风险事件。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "In 2017, Alex Honnold became world famous as the first person to free solo climb the 1,000-metre face of El Capitan, a granite monolith in Yosemite National Park in California.",
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "2017 年，亚历克斯·霍诺德 (Alex Honnold) 成为举世闻名的第一个徒手攀登加州优胜美地国家公园 El Capitan 1000 米花岗岩巨石的人。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "If risk is just a matter of probabilities, however, then to treat Honnold’s ascent of El Capitan as high risk means that the likelihood of him dying on that mountain was very high.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, that, however) · 共 33 词",
+      "zh": "然而，如果风险只是一个概率问题，那么将霍诺德登上酋长岩视为高风险就意味着他死在这座山上的可能性非常高。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "Although Honnold happened to survive on this particular occasion, if we had repeated this scenario 100 times, then in most of those scenarios Honnold would have fallen to his death.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (although, if) · 共 30 词",
+      "zh": "虽然霍诺德在这个特定的场合碰巧活了下来，但如果我们将这种情况重复 100 次，那么在大多数情况下，霍诺德都会摔死。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

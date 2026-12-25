@@ -1,0 +1,426 @@
+{
+  "id": "2026-12-23-mit-technology-review-this-astrophysicists-techniques-could-reveal-the-very-fir",
+  "url_hash": "505770846b081ca7e50bb46bef50d8152ddc6d1bd43333b922e50a1b79c24340",
+  "title": "This astrophysicist’s techniques could reveal the very first stars",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Jonathan O'Callaghan",
+  "published_at": "2026-12-23",
+  "original_url": "https://www.technologyreview.com/2026/12/23/1151461/seiji-fujimoto-astrophysicist-reveal-very-first-stars",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/DS_C1A8169_Final-thumb.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-23-mit-technology-review-this-astrophysicists-techniques-could-reveal-the-very-fir/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/DS_C1A8169_Final-thumb.jpg?resize=1200,600": "media/2026-12-23-mit-technology-review-this-astrophysicists-techniques-could-reveal-the-very-fir/cover.webp"
+  },
+  "tags": [
+    "Space",
+    "APP"
+  ],
+  "primary_category": "science",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1491,
+  "read_time_min": 8,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-25T01:35:05+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Seiji Fujimoto arrived in Copenhagen in the middle of winter in 2019, just before the outbreak of the covid-19 pandemic. With only a few hours of sunlight a day, it was an unnerving transition from his home in Japan. “I…",
+    "takeaways": [
+      "Seiji Fujimoto arrived in Copenhagen in the middle of winter in 2019, just before the outbreak of the covid-19 pandemic…",
+      "Fujimoto’s wife said the map looked like “cosmic grapes,” and the name stuck. “She is a professional ballerina, so she…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-23。",
+    "structure": "全文 29 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Seiji Fujimoto arrived in Copenhagen in the middle of winter in 2019, just before the outbreak of the covid-19 pandemic. With only a few hours of sunlight a day, it was an unnerving transition from his home in Japan. “I was very scared,” he says. “I didn’t know anyone.”",
+      "zh": "藤本精二 (Seiji Fujimoto) 于 2019 年仲冬抵达哥本哈根，就在 covid-19 大流行爆发之前。每天只有几个小时的阳光，从日本的家出发，这是一个令人不安的转变。 “我非常害怕，”他说。 “我谁都不认识。”",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "But it was here—as a postdoctoral researcher at the Cosmic Dawn Center, a hub focused on the beginnings of the cosmos and jointly operated by the University of Copenhagen and the Technical University of Denmark—that Fujimoto would make his name in astronomy. With plenty of time on his hands during lockdown, he submitted proposal after proposal for time on telescopes and built a vast network of international collaborators. His time in the dark yielded the discovery of an unusual distant object—still unexplained—and laid the groundwork for a new computational technique that could reveal how some of the universe’s earliest galaxies took shape, reconstructing their structure and motion in unprecedented detail.",
+      "zh": "但正是在这里——作为宇宙黎明中心的博士后研究员，该中心专注于宇宙的起源，由哥本哈根大学和丹麦技术大学联合运营——藤本在天文学上成名。在封锁期间，他有充足的时间，他提交了一个又一个关于望远镜时间的提案，并建立了一个庞大的国际合作者网络。他在黑暗中发现了一个不寻常的遥远物体（仍无法解释），并为一种新的计算技术奠定了基础，该技术可以揭示宇宙中一些最早的星系是如何形成的，以前所未有的细节重建它们的结构和运动。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Fujimoto has since moved to slightly sunnier climes—he is now an assistant professor at the University of Toronto—but he has maintained a relentless pace in his work, contributing to, all told, about 300 papers, 19 as lead author. “He’s always working on something,” says Jeyhan Kartaltepe, an associate professor of astrophysics at the Rochester Institute of Technology who has collaborated with Fujimoto. “I don’t know how he finds the time.”",
+      "zh": "此后，藤本搬到了阳光稍微充足的地方——他现在是多伦多大学的助理教授——但他在工作中一直保持着不懈的步伐，总共发表了约 300 篇论文，其中 19 篇是主要作者。 “他总是在做一些事情，”与藤本合作过的罗彻斯特理工学院天体物理学副教授 Jeyhan Kartaltepe 说。 “我不知道他是怎么找到时间的。”",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Not only are Fujimoto’s enthusiasm and ambition infectious, says Richard Ellis, another collaborator and a professor of astrophysics at University College London, but his work has had a big impact in the field. “He’s shown how many of the stories that we had about the early universe have turned out to be incorrect,” Ellis says.",
+      "zh": "另一位合作者、伦敦大学学院天体物理学教授理查德·埃利斯表示，藤本的热情和雄心不仅具有感染力，而且他的工作在该领域产生了巨大影响。 “他向我们展示了有多少关于早期宇宙的故事最终被证明是错误的，”埃利斯说。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Like many astronomers, Fujimoto examines distant objects by exploiting gravitational lensing, a celestial phenomenon in which the gravity of an object, such as a cluster of galaxies, can magnify the light of more distant objects as that light makes its way to Earth. With that bent light, he’s been able to peer far enough back to piece together how galaxies came together in the first billion years of the universe.",
+      "zh": "和许多天文学家一样，藤本通过利用引力透镜来检查遥远的物体，引力透镜是一种天体现象，当物体（例如星系团）的引力可以放大更远物体的光，当光到达地球时。借助这种弯曲的光线，他能够回溯到足够远的地方，拼凑出宇宙最初十亿年中星系是如何聚集在一起的。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "But he doesn’t plan on stopping there. Already well known for his productivity, Fujimoto was awarded time on the James Webb Space Telescope (JWST) in March 2025 for a massive project that will take his search even deeper, into the earliest moments of the cosmos. “I want to know when and how the first galaxies, the first stars, and the first black holes formed,” he says.",
+      "zh": "但他并不打算就此止步。藤本已经因其生产力而闻名，他于 2025 年 3 月获得了在詹姆斯·韦伯太空望远镜 (JWST) 上工作的机会，因为这是一项大型项目，该项目将使他的研究更加深入，深入了解宇宙的最初时刻。 “我想知道第一个星系、第一个恒星和第一个黑洞是何时以及如何形成的，”他说。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Fujimoto was born in Kyoto, Japan, in 1991. His parents ran a local patisserie, but he did not share their skill—“I’m not good at cooking,” he says—and he instead found himself increasingly interested in how the world works. The best way to learn more, he decided, was to pursue the mystery of the universe itself.",
+      "zh": "藤本 1991 年出生于日本京都。他的父母在当地经营一家糕点店，但他并没有分享他们的技能——“我不擅长烹饪，”他说——相反，他发现自己对世界如何运作越来越感兴趣。他认为，了解更多信息的最佳方式是探索宇宙本身的奥秘。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "He left Kyoto to study astronomy at the University of Tokyo in 2010 and was soon captivated by the cosmos. The move came at a perfect time. In the 2010s, astronomers began using the powerful Atacama Large Millimeter/submillimeter Array (ALMA), a vast network of antennas spread across the Atacama Desert in Chile, to study distant galaxies. “I was fascinated by the great power of ALMA,” Fujimoto says.",
+      "zh": "2010年，他离开京都前往东京大学学习天文学，很快就被宇宙迷住了。此举来得正是时候。 2010 年代，天文学家开始使用强大的阿塔卡马大型毫米/亚毫米阵列 (ALMA) 来研究遥远的星系，这是一个遍布智利阿塔卡马沙漠的庞大天线网络。 “我对 ALMA 的强大力量着迷，”藤本说。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "If it’s not possible to see the light from the universe’s very first stars, the effort might still be able to spot the flash from some going supernova as they sparked out of existence.",
+      "zh": "如果无法看到宇宙第一批恒星发出的光，那么这项努力也许仍然能够发现一些超新星爆发时发出的闪光。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "While working on his master’s degree and PhD in Tokyo, he explored topics such as how stars formed in distant galaxies. He ultimately decided he wanted to experience life outside Japan, so he applied to institutions abroad, settling on the Cosmic Dawn Center. It was in Denmark, as he holed up during covid, that he became known for his unrivaled work ethic. Over two years, he wrote 50 proposals to use many different telescopes, roughly half of which were accepted.",
+      "zh": "在东京攻读硕士学位和博士学位期间，他探索了诸如恒星如何在遥远的星系中形成等主题。他最终决定想要体验日本以外的生活，因此他向国外的机构提出了申请，最终选择了宇宙黎明中心。正是在丹麦，正如他在新冠疫情期间躲藏起来的那样，他以其无与伦比的职业道德而闻名。两年多的时间里，他写了 50 份使用多种不同望远镜的提案，其中大约一半被接受。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "As the astrophysics community eagerly awaited the launch of the James Webb Space Telescope in 2021, Fujimoto chipped away at our understanding of what happened soon after the Big Bang. Using time on the Hubble Space Telescope, for example, he published an influential finding in Nature that identified a small red object in the early universe. It appeared to be an extremely dusty or compact galaxy—perhaps the progenitor of a supermassive black hole. JWST would later find more such objects, nicknamed “little red dots,” that are unlike anything seen before and remain a mystery today.",
+      "zh": "当天体物理学界热切等待 2021 年詹姆斯·韦伯太空望远镜的发射时，藤本削弱了我们对大爆炸后不久发生的事情的理解。例如，他利用哈勃太空望远镜的时间，在《自然》杂志上发表了一项有影响力的发现，发现了早期宇宙中的一个红色小物体。它似乎是一个尘土飞扬或致密的星系——可能是超大质量黑洞的前身。詹姆斯韦伯太空望远镜后来发现了更多这样的物体，被昵称为“小红点”，它们与以前见过的任何东西都不同，至今仍然是一个谜。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Many of Fujimoto’s papers have focused on the structure and appearance of early galaxies. For example, he was part of a group of astronomers who worked on the ALMA Lensing Cluster Survey in 2018 and 2019. The effort combined ALMA’s powerful array with the effects of gravitational lensing to uncover and study distant or faint galaxies. It was through one of these galaxies that Fujimoto would do some of his most important work.",
+      "zh": "藤本的许多论文都集中于早期星系的结构和外观。例如，他是 2018 年和 2019 年参与 ALMA 透镜团巡天的天文学家小组的一员。这项工作将 ALMA 强大的阵列与引力透镜效应结合起来，以发现和研究遥远或微弱的星系。正是通过这些星系之一，藤本完成了他最重要的一些工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "In 2022, Fujimoto left the Cosmic Dawn Center to become a NASA Hubble Fellow at the University of Texas at Austin. There he created a computational technique that combined different observations into a 3D map of one of the galaxies captured in the ALMA Lensing Cluster Survey. The method merged JWST’s infrared images of a galaxy’s faint starlight and ALMA’s radio-wave observations, which discern how fast a galaxy is rotating as one side moves toward us and the other away from us. It revealed some strange characteristics.",
+      "zh": "2022 年，藤本离开宇宙黎明中心，成为德克萨斯大学奥斯汀分校的 NASA 哈勃研究员。在那里，他创建了一种计算技术，将不同的观测结果组合成 ALMA 透镜团巡天中捕获的一个星系的 3D 地图。该方法将 JWST 的星系微弱星光红外图像与 ALMA 的无线电波观测结果相结合，后者可以辨别星系一侧靠近我们而另一侧远离我们时的旋转速度。它揭示了一些奇怪的特征。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The galaxy, seen as it was just 930 million years after the Big Bang, had at least 15 dense, star-forming clumps, whereas earlier Hubble images had made it look like a single smooth object. That could have indicated an unusual galaxy resulting from a chaotic pile-up. But Fujimoto also showed that the clumps were calmly orbiting the center of the galaxy, which could suggest that galaxies simply grow in this clumpy manner. “Maybe this is very common in the early universe,” says Steven Finkelstein, his supervisor at the time. “It’s possible that all galaxies are like that.”",
+      "zh": "这个星系在大爆炸后仅 9.3 亿年，至少有 15 个致密的恒星形成团块，而早期的哈勃图像使它看起来像一个单一的光滑物体。这可能表明一个不寻常的星系是由混乱的堆积产生的。但藤本还表明，这些团块平静地绕着星系中心旋转，这可能表明星系只是以这种团块的方式生长。 “也许这在早期宇宙中很常见，”他当时的导师史蒂文·芬克尔斯坦说。 “有可能所有星系都是这样。”",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Fujimoto’s wife said the map looked like “cosmic grapes,” and the name stuck. “She is a professional ballerina, so she has a nice artistic sense,” he says.",
+      "zh": "藤本的妻子说这张地图看起来像“宇宙葡萄”，这个名字就这样被保留了下来。 “她是一名专业芭蕾舞演员，所以她有很好的艺术感，”他说。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The same technique could explore how other early galaxies developed, but Fujimoto, who left Austin for Toronto in 2025, wants to push even deeper into the universe’s past. He has a new project on JWST called VENUS (Vast Exploration for Nascent, Unexplored Sources) that is peering through the powerful gravitational lenses formed by 60 galaxy clusters to observe further back in time than ever before. This could, perhaps, help him see the first galaxies in the universe.",
+      "zh": "同样的技术可以探索其他早期星系是如何发展的，但 2025 年离开奥斯汀前往多伦多的藤本想要更深入地了解宇宙的过去。他在 JWST 上有一个名为 VENUS（对新生、未探索的来源的巨大探索）的新项目，该项目通过 60 个星系团形成的强大引力透镜进行观察，以比以往任何时候都更早地观察到时间。这也许可以帮助他看到宇宙中的第一个星系。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "VENUS is a mammoth project that has been allocated 300 hours of observing time. “The holy grail is to find a galaxy emerging from darkness,” says Ellis. Using JWST so far, astronomers have seen back to the first 250 million years after the Big Bang, he says, but models suggest that galaxies likely started to form even earlier.",
+      "zh": "VENUS 是一个庞大的项目，已分配了 300 小时的观测时间。 “圣杯是找到一个从黑暗中崛起的星系，”埃利斯说。他说，到目前为止，天文学家利用 JWST 观测到了大爆炸后最初 2.5 亿年的情况，但模型表明星系可能开始形成的时间甚至更早。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "If any such galaxies can be found, Fujimoto and a team of more than 175 collaborators might spot something never seen before: the very first stars that ever switched on. Known as Population III stars, these behemoths lived bright but brief lives. “Our ultimate goal is the first stars,” says Fujimoto. But if it’s not possible to see the light from those stars while they were alive, he thinks VENUS might still be able to spot the flash from some going supernova as they sparked out of existence. “There’s a little bit of luck involved,” says Kartaltepe, who is also working on the project. “But it has a lot of potential.”",
+      "zh": "如果能够找到这样的星系，藤本和超过 175 名合作者组成的团队可能会发现一些前所未见的东西：第一批开启的恒星。这些被称为第三族恒星的庞然大物，过着明亮但短暂的一生。 “我们的最终目标是第一批明星，”藤本说。但如果在这些恒星还活着的时候无法看到它们发出的光，他认为金星可能仍然能够发现一些即将消失的超新星在它们消失时发出的闪光。 “这里面有一点运气，”同样参与该项目的卡尔塔尔特佩说。 “但它有很大的潜力。”",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Even if those first stars aren’t found, Fujimoto has no plans to slow down. This past September, he finished submitting a fresh batch of proposals for time on JWST. “I stopped counting my ongoing projects,” he says. “I’m always juggling.”",
+      "zh": "即使没有找到第一批恒星，藤本也没有计划放慢脚步。去年九月，他完成了在 JWST 上提交的新一批提案。 “我不再计算我正在进行的项目，”他说。 “我总是在玩杂耍。”",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Being so prolific has been beneficial but also a challenge, Fujimoto says, particularly when it comes to handling the deadlines associated with applying to so many different telescopes. But he says he has enjoyed the collaborations that have sprung up through his myriad projects. “I used to think research was a battle of brainpower,” he says. “It turned out to be teamwork.”",
+      "zh": "藤本说，如此多产是有益的，但也是一个挑战，特别是在处理与申请如此多不同望远镜相关的最后期限时。但他表示，他很享受通过无数项目涌现的合作。 “我曾经认为研究是一场脑力之战，”他说。 “结果证明这是团队合作。”",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Jonathan O’Callaghan is a space and science journalist based in Bangkok.",
+      "zh": "乔纳森·奥卡拉汉 (Jonathan O’Callaghan) 是一名驻曼谷的太空和科学记者。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "zh": "一份具有里程碑意义的报告预测人工智能将在 2030 年终结。我们检查了它是否步入正轨",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "The technical forecasts in “AI 2027” are mostly accurate. But we’ll see if its wilder predictions are prescient or science fiction.",
+      "zh": "《AI 2027》中的技术预测大多是准确的。但我们会看看它的更疯狂的预测是有先见之明还是科幻小说。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "copenhagen",
+      "surface": "Copenhagen",
+      "context_en": "Seiji Fujimoto arrived in Copenhagen in the middle of winter in 2019, just before the outbreak of the covid-19 pandemic.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "哥本哈根",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "transition",
+      "surface": "transition",
+      "context_en": "With only a few hours of sunlight a day, it was an unnerving transition from his home in Japan.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "过渡",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "postdoctoral",
+      "surface": "postdoctoral",
+      "context_en": "But it was here—as a postdoctoral researcher at the Cosmic Dawn Center …",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "获得博士学位后；特别是学术研究或超出博士学位水平的研究。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "researcher",
+      "surface": "researcher",
+      "context_en": "But it was here—as a postdoctoral researcher at the Cosmic Dawn Center …",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "beginnings",
+      "surface": "beginnings",
+      "context_en": "But it was here—as a postdoctoral researcher at the Cosmic Dawn Center …",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "做任何事的开始的行为；动作、状态或时间空间的开始；进入存在或进入一个过程；一系列行为或状态的第一个行为、努力或状态。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "university",
+      "surface": "University",
+      "context_en": "But it was here—as a postdoctoral researcher at the Cosmic Dawn Center …",
+      "phonetic": "/juːnɪˈvɜːsətiː/",
+      "pos": "n.",
+      "meaning_zh": "高等教育机构（通常接受 17 岁或 18 岁左右的学生，具体取决于国家/地区，但在某些特殊情况下也可以接受年龄较小的学生），对科目进行深入学习和研究并提供学位。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "telescopes",
+      "surface": "telescopes",
+      "context_en": "With plenty of time on his hands during lockdown, he submitted proposal after proposal for time on telescopes and built a vast network of international collaborators.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一种单筒光学仪器，可以放大远处的物体，特别是在天文学中。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "maintained",
+      "surface": "maintained",
+      "context_en": "Fujimoto has since moved to slightly sunnier climes—he is now an assistant professor at the University of Toronto—but he has maintained a relentless pace in his work, contributing to, all told, about 300 papers, 19 as lead author.",
+      "phonetic": "/meɪnˈteɪnd/",
+      "pos": "verb",
+      "meaning_zh": "支持（某人）、支持或协助（某人）采取行动。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "relentless",
+      "surface": "relentless",
+      "context_en": "Fujimoto has since moved to slightly sunnier climes—he is now an assistant professor at the University of Toronto—but he has maintained a relentless pace in his work, contributing to, all told, about 300 papers, 19 as lead author.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "狠",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "contributing",
+      "surface": "contributing",
+      "context_en": "Fujimoto has since moved to slightly sunnier climes—he is now an assistant professor at the University of Toronto—but he has maintained a relentless pace in his work, contributing to, all told, about 300 papers, 19 as lead author.",
+      "phonetic": "/kənˈtɹɪbjuːtɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "给予属于或成为更大整体一部分的东西。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "kartaltepe",
+      "surface": "Kartaltepe",
+      "context_en": "“He’s always working on something,” says Jeyhan Kartaltepe, an associate professor of astrophysics at the Rochester Institute of Technology who has collaborated with Fujimoto.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "卡尔塔尔特佩",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "astrophysics",
+      "surface": "astrophysics",
+      "context_en": "“He’s always working on something,” says Jeyhan Kartaltepe, an associate professor of astrophysics at the Rochester Institute of Technology who has collaborated with Fujimoto.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "天文学或物理学的分支，研究天体的物理特性以及天体中及其之间的空间中物质与辐射之间的相互作用。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "But it was here—as a postdoctoral researcher at the Cosmic Dawn Center, a hub focused on the beginnings of the cosmos and jointly operated by the University of Copenhagen and the Technical University of Denmark—that Fujimoto would make his name in astronomy.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 42 词",
+      "zh": "但正是在这里——作为宇宙黎明中心的博士后研究员，该中心专注于宇宙的起源，由哥本哈根大学和丹麦技术大学联合运营——藤本在天文学上成名。"
+    },
+    {
+      "id": "s2",
+      "para_index": 1,
+      "en": "With plenty of time on his hands during lockdown, he submitted proposal after proposal for time on telescopes and built a vast network of international collaborators.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "在封锁期间，他有充足的时间，他提交了一个又一个关于望远镜时间的提案，并建立了一个庞大的国际合作者网络。"
+    },
+    {
+      "id": "s3",
+      "para_index": 1,
+      "en": "His time in the dark yielded the discovery of an unusual distant object—still unexplained—and laid the groundwork for a new computational technique that could reveal how some of the universe’s earliest galaxies took shape, reconstructing their structure and motion in unprecedented detail.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 42 词",
+      "zh": "他在黑暗中发现了一个不寻常的遥远物体（仍无法解释），并为一种新的计算技术奠定了基础，该技术可以揭示宇宙中一些最早的星系是如何形成的，以前所未有的细节重建它们的结构和运动。"
+    },
+    {
+      "id": "s4",
+      "para_index": 2,
+      "en": "Fujimoto has since moved to slightly sunnier climes—he is now an assistant professor at the University of Toronto—but he has maintained a relentless pace in his work, contributing to, all told, about 300 papers, 19 as lead author.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (since) · 共 38 词",
+      "zh": "此后，藤本搬到了阳光稍微充足的地方——他现在是多伦多大学的助理教授——但他在工作中一直保持着不懈的步伐，总共发表了约 300 篇论文，其中 19 篇是主要作者。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

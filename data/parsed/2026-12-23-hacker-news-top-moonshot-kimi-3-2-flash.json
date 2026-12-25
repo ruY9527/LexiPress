@@ -1,0 +1,521 @@
+{
+  "id": "2026-12-23-hacker-news-top-moonshot-kimi-3-2-flash",
+  "url_hash": "c2adbc2301fa766923655239f827fb8c30763fa165587a2d9c733cbcae7ff27a",
+  "title": "Moonshot Kimi 3.2 Flash",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "ma2kx",
+  "published_at": "2026-12-23",
+  "original_url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+  "cover_image": "https://platform.kimi.ai/og.png?v=1",
+  "local_cover": "media/2026-12-23-hacker-news-top-moonshot-kimi-3-2-flash/cover.webp",
+  "local_media": {
+    "https://platform.kimi.ai/og.png?v=1": "media/2026-12-23-hacker-news-top-moonshot-kimi-3-2-flash/cover.webp",
+    "https://mintcdn.com/moonshotai/mECbxzB_YWt8_G-r/assets/pics/k3-2-flash/benchmark-results.webp?fit=max&auto=format&n=mECbxzB_YWt8_G-r&q=85&s=178b63d61ae789d188413b6e5fa1f320": "media/2026-12-23-hacker-news-top-moonshot-kimi-3-2-flash/img_92a9639a.webp"
+  },
+  "tags": [
+    "Kimi k3.1 pro",
+    "Kimi-k3.1-pro",
+    "Kimi k3",
+    "Moonshot ai"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "review",
+  "difficulty": "B1",
+  "word_count": 1148,
+  "read_time_min": 6,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-25T01:35:50+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Kimi K3.2 Flash is Kimi’s first Flash model, designed with a focus on speed and cost efficiency for everyday, high-frequency, and latency-sensitive workloads. With a 1M-token context window and native support for image…",
+    "takeaways": [
+      "Kimi K3.2 Flash is Kimi’s first Flash model, designed with a focus on speed and cost efficiency for everyday, high-freq…",
+      "Load a calculator dynamically",
+      "reasoning_effort."
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-23。",
+    "structure": "全文 47 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Kimi K3.2 Flash is Kimi’s first Flash model, designed with a focus on speed and cost efficiency for everyday, high-frequency, and latency-sensitive workloads. With a 1M-token context window and native support for image and video inputs, it delivers strong performance across coding, reasoning, and agentic tasks. Within the Kimi model family, K3.2 Flash complements rather than replaces K3.1 Pro: K3.1 Pro remains stronger for complex planning, code review, and demanding tasks, while K3.2 Flash is built for high-volume, latency-sensitive execution and pairs well with K3.1 Pro as parallel subagents for codebase exploration, implementation, and verification. We evaluated K3.2 Flash across coding, agentic, reasoning, knowledge, and multimodal benchmarks. Among compared models, it leads on APEX-Agents (76.2), AutomationBench-AA (76.0), GDP.pdf v1.1 - AA (49.0), SWE-sweep (13.8), and on internal benchmarks such as Kimi Coding Bench 3.3b (74.0) and Kimi Finance Bench-Research (61.7), while maintaining strong scores on GPQA-Diamond (93.2), MMMU-Pro (83.9), and OSWorld v2.1 (82.1).",
+      "zh": "Kimi K3.2 Flash 是 Kimi 的首款闪存型号，其设计重点是日常、高频和延迟敏感型工作负载的速度和成本效率。凭借 1M 令牌上下文窗口以及对图像和视频输入的本机支持，它可以在编码、推理和代理任务方面提供强大的性能。在 Kimi 型号系列中，K3.2 Flash 是对 K3.1 Pro 的补充，而不是取代：K3.1 Pro 对于复杂的规划、代码审查和要求较高的任务而言仍然更强大，而 K3.2 Flash 专为大容量、延迟敏感的执行而构建，并与 K3.1 Pro 完美搭配，作为代码库探索、实施和验证的并行子代理。我们跨编码、代理、推理、知识和多模式基准评估了 K3.2 Flash。在比较模型中，它在 APEX-Agents (76.2)、AutomationBench-AA (76.0)、GDP.pdf v1.1 - AA (49.0)、SWE-sweep (13.8) 以及 Kimi Coding Bench 3.3b (74.0) 和 Kimi Finance Bench-Research (61.7) 等内部基准测试上领先，同时在 GPQA-Diamond 上保持强劲分数(93.2)、MMMU-Pro (83.9) 和 OSWorld v2.1 (82.1)。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "kimi-k3.2-flash uses flat pay-as-you-go pricing across the full 1M context window: $0.30 / MTok for input, $1.20 / MTok for output, and $0.006 / MTok for cached input (98% less than uncached input). See Model Pricing for full rates including cache writes.",
+      "zh": "kimi-k3.2-flash 在整个 1M 上下文窗口中使用统一的即用即付定价：输入为 0.30 美元/MTok，输出为 1.20 美元/MTok，缓存输入为 0.006 美元/MTok（比未缓存输入少 98%）。请参阅模型定价了解完整费率（包括缓存写入）。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "![Kimi K3.2 Flash benchmark results](https://mintcdn.com/moonshotai/mECbxzB_YWt8_G-r/assets/pics/k3-2-flash/benchmark-results.webp?fit=max&auto=format&n=mECbxzB_YWt8_G-r&q=85&s=178b63d61ae789d188413b6e5fa1f320)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "- High-volume workloads and parallel agentic coding: Fits high-throughput tasks such as document processing, information extraction, and classification, and pairs with K3.1 Pro in an orchestrator-executor workflow — K3.1 Pro handles planning, task decomposition, and code review while K3.2 Flash subagents explore codebases, implement changes, and run tests in parallel. In a 72-scene Blender reconstruction task, coordinating 10 Flash subagents with K3.1 Pro reduced execution time from 3.5 hours to 1.8 hours with roughly 65% fewer tokens than using K3.1 Pro alone.",
+      "zh": "- 大容量工作负载和并行代理编码：适合文档处理、信息提取和分类等高吞吐量任务，并在编排器-执行器工作流程中与 K3.1 Pro 配对 — K3.1 Pro 处理规划、任务分解和代码审查，而 K3.2 Flash 子代理则并行探索代码库、实施更改和运行测试。在 72 场景 Blender 重建任务中，将 10 个 Flash 子代理与 K3.1 Pro 协调，将执行时间从 3.5 小时减少到 1.8 小时，并且比单独使用 K3.1 Pro 减少了约 65% 的令牌。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "- Everyday scientific and investment research: Helps researchers review papers, clean datasets, generate publication-quality figures, and format manuscripts, and supports extracting financial metrics from filings, startup sourcing, and market mapping.",
+      "zh": "- 日常科学和投资研究：帮助研究人员审查论文、清理数据集、生成出版质量的数据和格式化手稿，并支持从文件、初创企业采购和市场地图中提取财务指标。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "- Browser automation: Browser workflows often involve hundreds of sequential interactions, where lower per-step inference latency meaningfully reduces total execution time across finance, legal, and sales operations such as lead enrichment, deduplication, and CRM data entry.",
+      "zh": "- 浏览器自动化：浏览器工作流程通常涉及数百个顺序交互，其中每步推理延迟较低，可有效减少财务、法律和销售业务（例如潜在客户丰富、重复数据删除和 CRM 数据输入）的总执行时间。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "- Video analysis and editing workflows: Combines native video understanding with fast inference for footage analysis, shot planning, storyboarding, and motion-graphics workflows.",
+      "zh": "- 视频分析和编辑工作流程：将原生视频理解与片段分析、镜头规划、故事板和动态图形工作流程的快速推理相结合。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Keep the following behaviors in mind when integrating K3.2 Flash:",
+      "zh": "集成 K3.2 Flash 时请记住以下行为：",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "- Specify output length or format (over-explaining): K3.2 Flash tends to over-explain and may return lengthy responses to brief questions. Specify the desired length or format explicitly in your prompt, or use Structured Output when you need concise results.",
+      "zh": "- 指定输出长度或格式（过度解释）：K3.2 Flash 倾向于过度解释，并且可能会针对简短问题返回冗长的响应。在提示中明确指定所需的长度或格式，或者在需要简洁的结果时使用结构化输出。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "- Match reasoning effort to task difficulty (overthinking at max): K3.2 Flash tends to overthink at max reasoning effort. Set reasoning_effort to low, medium, or high for everyday workloads, and reserve xhigh or max for the most challenging tasks.",
+      "zh": "- 将推理努力与任务难度相匹配（最大程度地过度思考）：K3.2 Flash 在最大推理努力下倾向于过度思考。对于日常工作负载，将 Reasoning_effort 设置为低、中或高，并为最具挑战性的任务保留 xhigh 或 max。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "- Enforce explicit workspace boundaries (scope overreach): In agentic or coding environments, K3.2 Flash may occasionally inspect files or directories outside the assigned scope. Set explicit boundaries in your prompt or AGENTS.md, and pair the model with sandboxing, directory permissions, or approval controls.",
+      "zh": "- 强制实施明确的工作区边界（范围超出范围）：在代理或编码环境中，K3.2 Flash 可能偶尔会检查指定范围之外的文件或目录。在提示或 AGENTS.md 中设置明确的边界，并将模型与沙箱、目录权限或审批控制配对。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "kimi-k3.2-flash isn’t available on the Kimi API Platform yet. Please contact sales for access.",
+      "zh": "kimi-k3.2-flash 尚未在 Kimi API 平台上使用。请联系销售人员获取访问权限。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Once available on the platform, Kimi K3.2 Flash will be unlocked after a successful top-up (minimum $1). Your cumulative top-up amount also determines your account tier and rate limits (concurrency, RPM, TPM, TPD) — see Recharge and Rate Limits.",
+      "zh": "一旦在平台上可用，Kimi K3.2 Flash 将在成功充值（最低 1 美元）后解锁。您的累计充值金额还决定了您的账户等级和费率限制（并发数、RPM、TPM、TPD）——请参阅充值和费率限制。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The examples require Python 3.9+ and the OpenAI SDK. Install the SDK and initialize the client once; later Python examples reuse client.",
+      "zh": "这些示例需要 Python 3.9+ 和 OpenAI SDK。安装SDK并初始化一次客户端；后面的 Python 示例重用客户端。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "reasoning_effort request field. Reasoning effort supports five levels: low, medium, high, xhigh, and max (default max). For everyday high-frequency or latency-sensitive tasks, pass low, medium, or high explicitly, and reserve xhigh or max for the most complex tasks. See Reasoning Effort for usage.",
+      "zh": "Reasoning_effort 请求字段。推理工作支持五个级别：低、中、高、xhigh 和 max（默认 max）。对于日常高频或延迟敏感的任务，明确传递低、中或高，并为最复杂的任务保留 xhigh 或 max。有关用法，请参阅推理工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "content.",
+      "zh": "内容。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Streaming responses provide separate reasoning_content and final-answer content deltas. See Streaming Output for details.",
+      "zh": "流式响应提供单独的 Reasoning_content 和最终答案内容增量。有关详细信息，请参阅流输出。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "content must be an array of objects, not a serialized string. See Vision Input for formats and limits.",
+      "zh": "内容必须是对象数组，而不是序列化字符串。有关格式和限制，请参阅视觉输入。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "json_schema with strict: true to constrain the final message.content. Parse only that field, not reasoning_content.",
+      "zh": "json_schema 与 strict: true 来约束最终的 message.content。仅解析该字段，而不解析 Reasoning_content。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Name and age schema",
+      "zh": "姓名和年龄架构",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "partial=True at the end of messages to continue from a text prefix. Prepend that prefix when displaying the final result.",
+      "zh": "消息末尾的partial=True 从文本前缀继续。显示最终结果时添加该前缀。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "tool_choice=\"required\" on the first turn to require at least one tool call. After executing every call, return the complete assistant message and append one tool result with the matching tool_call_id for each call.",
+      "zh": "tool_choice=\"required\" 在第一轮需要至少一次工具调用。执行每次调用后，返回完整的助手消息，并为每次调用附加一个工具结果以及匹配的 tool_call_id。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Minimal weather agent loop",
+      "zh": "最小天气代理循环",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "system message without content. The tool becomes available from that message onward.",
+      "zh": "系统消息无内容。该工具从该消息开始可用。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Load a calculator dynamically",
+      "zh": "动态加载计算器",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "- Include the complete name, description, and parameters definition.",
+      "zh": "- 包括完整的名称、描述和参数定义。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "- The declaration takes effect at its position in messages.",
+      "zh": "- 声明在消息中的位置生效。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "- Keep this message in later request history; the server does not retain it.",
+      "zh": "- 将此消息保留在以后的请求历史记录中；服务器不保留它。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "See Dynamic Tool Loading. Context caching is automatic for regular model requests — no manual cache creation: once an eligible prefix is written to the cache, hits are billed at the cached-input price, and each write incurs a one-time charge. TTL supports two values,",
+      "zh": "请参见动态工具加载。对于常规模型请求，上下文缓存是自动的 - 无需手动创建缓存：一旦将符合条件的前缀写入缓存，则按缓存输入价格对命中进行计费，并且每次写入都会产生一次性费用。 TTL支持两个值，",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "5m (default) and 1h; choose one based on your request interval — the default 5m is enough for rapid back-and-forth, while workloads with gaps over 5 minutes should pass prompt_cache_options.ttl to select the 1h tier and avoid repeated writes after expiration. The cache is stored in blocks; any partial block that does not fill a whole block cannot be written to the cache and is billed as a cache miss.",
+      "zh": "5m（默认）和1h；根据您的请求间隔选择一个 - 默认 5m 足以快速来回，而间隙超过 5 分钟的工作负载应通过 Prompt_cache_options.ttl 选择 1h 层并避免过期后重复写入。缓存是以块的形式存储的；任何未填充整个块的部分块都无法写入缓存，并按缓存未命中计费。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "- Fetch tool definitions from the Formula /tools endpoint.",
+      "zh": "- 从公式/工具端点获取工具定义。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "- Add those definitions to the Chat Completions tools field.",
+      "zh": "- 将这些定义添加到聊天完成工具字段。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "- When the model returns tool_calls, submit each function name and arguments to the Formula /fibers endpoint.",
+      "zh": "- 当模型返回 tool_calls 时，将每个函数名称和参数提交到 Formula / Fibers 端点。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "- Add the complete assistant message and Fiber output as the corresponding tool message.",
+      "zh": "- 添加完整的辅助消息和光纤输出作为相应的工具消息。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "- Call Chat Completions again until the model returns a final answer.",
+      "zh": "- 再次调用聊天完成，直到模型返回最终答案。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "See Official Tools for the complete client and API contract. Web search is being updated and is not recommended for use in the near term.",
+      "zh": "请参阅官方工具了解完整的客户端和 API 合同。网页搜索正在更新中，短期内不建议使用。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "- Reasoning effort is configured with the top-level reasoning_effort request field and supports five levels: low, medium, high, xhigh, and max (default max); K3.2 Flash always has thinking mode enabled. For everyday workloads, prefer low, medium, or high to keep latency and reasoning length in check, and reserve xhigh or max for the most demanding tasks.",
+      "zh": "- 推理工作量由顶级reasoning_effort请求字段配置，支持五个级别：low、medium、high、xhigh、max（默认max）； K3.2 Flash始终启用思维模式。对于日常工作负载，优先选择低、中或高以控制延迟和推理长度，并为最苛刻的任务保留 xhigh 或 max。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "- max_completion_tokens defaults to 131072 and can be set up to 1048576.",
+      "zh": "- max_completion_tokens 默认为 131072，可设置为 1048576。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "- temperature=1.0, top_p=0.95, n=1, presence_penalty=0, and frequency_penalty=0 are fixed; omit them from requests.",
+      "zh": "- 温度=1.0、top_p=0​​.95、n=1、存在_惩罚=0和频率_惩罚=0是固定的；从请求中省略它们。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "- Return the complete assistant message unchanged in multi-turn conversations and tool calls.",
+      "zh": "- 在多轮对话和工具调用中原样返回完整的助手消息。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "- Vision input does not support public image URLs. Use base64 or ms://<file-id>, and make content an array of objects.",
+      "zh": "- 视觉输入不支持公共图像 URL。使用 base64 或 ms://<file-id>，并使内容成为对象数组。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "- Web search is being updated and is not recommended for production workflows in the near term.",
+      "zh": "- 网络搜索正在更新，短期内不建议用于生产工作流程。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "How is Kimi K3.2 Flash billed?",
+      "zh": "Kimi K3.2 Flash如何计费？",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "How do I turn off Kimi K3.2 Flash's chain-of-thought?",
+      "zh": "如何关闭Kimi K3.2 Flash的思维链？",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "How should I choose between Kimi K3.2 Flash and Kimi K3.1 Pro?",
+      "zh": "Kimi K3.2 Flash和Kimi K3.1 Pro该如何选择？",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "Kimi K3.2 Flash Pricing",
+      "zh": "Kimi K3.2闪存定价",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "reasoning_effort.",
+      "zh": "推理_努力。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "efficiency",
+      "surface": "efficiency",
+      "context_en": "Kimi K3.2 Flash is Kimi’s first Flash model, designed with a focus on speed and cost efficiency for everyday, high-frequency, and latency-sensitive workloads.",
+      "phonetic": "/ɪˈfɪʃn̩si/",
+      "pos": "noun",
+      "meaning_zh": "时间在多大程度上被很好地用于预期任务。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "high-frequency",
+      "surface": "high-frequency",
+      "context_en": "Kimi K3.2 Flash is Kimi’s first Flash model, designed with a focus on speed and cost efficiency for everyday, high-frequency, and latency-sensitive workloads.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "属于或关于高频声音或其他辐射的。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "latency-sensitive",
+      "surface": "latency-sensitive",
+      "context_en": "Kimi K3.2 Flash is Kimi’s first Flash model, designed with a focus on speed and cost efficiency for everyday, high-frequency, and latency-sensitive workloads.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "延迟敏感",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "performance",
+      "surface": "performance",
+      "context_en": "With a 1M-token context window and native support for image and video inputs, it delivers strong performance across coding, reasoning, and agentic tasks.",
+      "phonetic": "[pə.ˈfɔː.məns]",
+      "pos": "n.",
+      "meaning_zh": "表演的行为；实施或采取行动；执行;成就;成就;以行动代表。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "complements",
+      "surface": "complements",
+      "context_en": "Within the Kimi model family, K3.2 Flash complements rather than replaces K3.1 Pro: K3.1 Pro remains stronger for complex planning, code review, and demanding tasks, while K3.2 Flash is built for high-volume …",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "存在于血清或其他体液中并能杀灭微生物的保护性物质；补充。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "high-volume",
+      "surface": "high-volume",
+      "context_en": "Within the Kimi model family, K3.2 Flash complements rather than replaces K3.1 Pro: K3.1 Pro remains stronger for complex planning, code review, and demanding tasks, while K3.2 Flash is built for high-volume …",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "高容量",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "pay-as-you-go",
+      "surface": "pay-as-you-go",
+      "context_en": "kimi-k3.2-flash uses flat pay-as-you-go pricing across the full 1M context window: $0.30 / MTok for input, $1.20 / MTok for output, and $0.006 / MTok for cached input (98% less than uncached input).",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一种财务政策，根据该政策，资本项目的资金来自运营预算中的当期收入，而不是通过借款。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "high-throughput",
+      "surface": "high-throughput",
+      "context_en": "High-volume workloads and parallel agentic coding: Fits high-throughput tasks such as document processing, information extraction, and classification, and pairs with K3.1 Pro in an orchestrator-executor workflow — K3.1 Pro handles planning, task decomposition …",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "高通量",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "processing",
+      "surface": "processing",
+      "context_en": "High-volume workloads and parallel agentic coding: Fits high-throughput tasks such as document processing, information extraction, and classification, and pairs with K3.1 Pro in an orchestrator-executor workflow — K3.1 Pro handles planning, task decomposition …",
+      "phonetic": "/ˈpɹəʊsɛsɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "对事物执行特定的过程。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "information",
+      "surface": "information",
+      "context_en": "High-volume workloads and parallel agentic coding: Fits high-throughput tasks such as document processing, information extraction, and classification, and pairs with K3.1 Pro in an orchestrator-executor workflow — K3.1 Pro handles planning, task decomposition …",
+      "phonetic": "/ˌɪnfəˈmeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "解决不确定性的东西；任何回答“给定实体是什么”问题的东西。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "extraction",
+      "surface": "extraction",
+      "context_en": "High-volume workloads and parallel agentic coding: Fits high-throughput tasks such as document processing, information extraction, and classification, and pairs with K3.1 Pro in an orchestrator-executor workflow — K3.1 Pro handles planning, task decomposition …",
+      "phonetic": "/ɪkˈstɹækʃən/",
+      "pos": "n.",
+      "meaning_zh": "提取的行为或被提取的条件。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "classification",
+      "surface": "classification",
+      "context_en": "High-volume workloads and parallel agentic coding: Fits high-throughput tasks such as document processing, information extraction, and classification, and pairs with K3.1 Pro in an orchestrator-executor workflow — K3.1 Pro handles planning, task decomposition …",
+      "phonetic": "/ˌklæsɪfɪˈkeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "形成一个或多个阶级的行为；根据一些共同的关系或属性，将其划分为不同的群体，如阶级、秩序、家族等。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Within the Kimi model family, K3.2 Flash complements rather than replaces K3.1 Pro: K3.1 Pro remains stronger for complex planning, code review, and demanding tasks, while K3.2 Flash is built for high-volume, latency-sensitive execution and pairs well with K3.1 Pro as parallel subagents for codebase exploration, implementation, and verification.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while) · 共 49 词",
+      "zh": "在 Kimi 型号系列中，K3.2 Flash 是对 K3.1 Pro 的补充，而不是取代：K3.1 Pro 对于复杂的规划、代码审查和要求较高的任务而言仍然更强大，而 K3.2 Flash 专为大容量、延迟敏感的执行而构建，并与 K3.1 Pro 完美搭配，作为代码库探索、实施和验证的并行子代理。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "Among compared models, it leads on APEX-Agents (76.2), AutomationBench-AA (76.0), GDP.pdf v1.1 - AA (49.0), SWE-sweep (13.8), and on internal benchmarks such as Kimi Coding Bench 3.3b (74.0) and Kimi Finance Bench-Research (61.7), while maintaining strong scores on GPQA-Diamond (93.2), MMMU-Pro (83.9), and OSWorld v2.1 (82.1).",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while) · 共 46 词",
+      "zh": "在比较模型中，它在 APEX-Agents (76.2)、AutomationBench-AA (76.0)、GDP.pdf v1.1 - AA (49.0)、SWE-sweep (13.8) 以及 Kimi Coding Bench 3.3b (74.0) 和 Kimi Finance Bench-Research (61.7) 等内部基准测试上领先，同时在 GPQA-Diamond 上保持强劲分数(93.2)、MMMU-Pro (83.9) 和 OSWorld v2.1 (82.1)。"
+    },
+    {
+      "id": "s3",
+      "para_index": 1,
+      "en": "kimi-k3.2-flash uses flat pay-as-you-go pricing across the full 1M context window: $0.30 / MTok for input, $1.20 / MTok for output, and $0.006 / MTok for cached input (98% less than uncached input).",
+      "structure": "并列/分句结构 · 共 33 词",
+      "zh": "kimi-k3.2-flash 在整个 1M 上下文窗口中使用统一的即用即付定价：输入为 0.30 美元/MTok，输出为 1.20 美元/MTok，缓存输入为 0.006 美元/MTok（比未缓存输入少 98%）。"
+    },
+    {
+      "id": "s4",
+      "para_index": 3,
+      "en": "High-volume workloads and parallel agentic coding: Fits high-throughput tasks such as document processing, information extraction, and classification, and pairs with K3.1 Pro in an orchestrator-executor workflow — K3.1 Pro handles planning, task decomposition, and code review while K3.2 Flash subagents explore codebases, implement changes, and run tests in parallel.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while) · 共 49 词",
+      "zh": "大容量工作负载和并行代理编码：适合文档处理、信息提取和分类等高吞吐量任务，并在编排器-执行器工作流程中与 K3.1 Pro 配对 — K3.1 Pro 处理规划、任务分解和代码审查，而 K3.2 Flash 子代理则探索代码库、实施更改并并行运行测试。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

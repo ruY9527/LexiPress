@@ -1,0 +1,489 @@
+{
+  "id": "2026-12-24-mit-technology-review-ai-is-giving-people-an-extreme-case-of-future-shock",
+  "url_hash": "85040f7b25602da6b9accc3f2bdf35931646bbb17707b9bea98973df2e558509",
+  "title": "AI is giving people an extreme case of future shock",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Lee Vinsel",
+  "published_at": "2026-12-24",
+  "original_url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/HR-thumb.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-24-mit-technology-review-ai-is-giving-people-an-extreme-case-of-future-shock/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/HR-thumb.jpg?resize=1200,600": "media/2026-12-24-mit-technology-review-ai-is-giving-people-an-extreme-case-of-future-shock/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/books.doctorow.jpg?w=840": "media/2026-12-24-mit-technology-review-ai-is-giving-people-an-extreme-case-of-future-shock/img_edf83a6e.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/books.kelty_.jpg?w=840": "media/2026-12-24-mit-technology-review-ai-is-giving-people-an-extreme-case-of-future-shock/img_5ef03cb9.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-2286055476.jpg?w=840": "media/2026-12-24-mit-technology-review-ai-is-giving-people-an-extreme-case-of-future-shock/img_21e675a1.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/AdobeStock_333412767.jpg?w=840": "media/2026-12-24-mit-technology-review-ai-is-giving-people-an-extreme-case-of-future-shock/img_05252e0e.webp"
+  },
+  "tags": [
+    "AI",
+    "APP",
+    "History"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2601,
+  "read_time_min": 14,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-25T01:34:17+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Cla…",
+    "takeaways": [
+      "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland,…",
+      "The economist Karl Polanyi memorably described a “double movement” in periods of economic change: In the first phase, c…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-24。",
+    "structure": "全文 41 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-person conference on AI and the history profession. Following Hyman’s directions, Claude’s agents built out the program, identified possible speakers, drafted emails, and more. Hyman makes one thing clear: If he didn’t have AI tools, the conference would never have happened. He prioritizes his son above all, and his job gives him the autonomy to do so. Using Claude enabled him to bring value into the world while also preserving his leisure and his family bonds.",
+      "zh": "去年八月，约翰·霍普金斯大学历史学教授路易斯·海曼在马里兰州大洋城的海滩上和儿子玩耍。当 Hyman 休息并享受一些美好时光时，Anthropic 的 AI 软件 Claude 正在埋头苦干，组织一场 1,600 多人的人工智能和历史专业会议。按照海曼的指示，克劳德的代理人制定了该计划，确定了可能的演讲者，起草了电子邮件等等。海曼明确了一件事：如果他没有人工智能工具，这次会议就不会举行。他把儿子放在第一位，而他的工作给了他这样做的自主权。使用克劳德使他能够为世界带来价值，同时也保留了他的闲暇和家庭纽带。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "A counterpoint—perhaps the most extreme counterpoint possible—to this story made headlines just a month later. An artificial-intelligence researcher named Jacob Coxon resigned from Anthropic, declaring on X that the leading AI labs are “racing straight to self-improving superintelligence and gambling with our lives.” Surprising some, Anthropic CEO Dario Amodei and then OpenAI CEO Sam Altman publicly agreed with Coxon and called for a slowdown in AI development.",
+      "zh": "一个月后，与这个故事相反的观点——也许是最极端的观点——就成为了头条新闻。一位名叫雅各布·考克森 (Jacob Coxon) 的人工智能研究员从 Anthropic 辞职，他在 X 上宣称，领先的人工智能实验室正在“直接赛跑自我完善的超级智能，并拿我们的生命进行赌博”。令人惊讶的是，Anthropic 首席执行官达里奥·阿莫迪 (Dario Amodei) 和时任 OpenAI 首席执行官萨姆·奥尔特曼 (Sam Altman) 公开同意 Coxon 的观点，并呼吁放慢人工智能的发展速度。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Some commentators saw that as a convenient ploy to offload responsibility for a deceleration that might come anyway if rising interest rates, data center cancellations, and worries about the AI firms’ mounting debts force the field to hit the brakes. Others saw industry calls for regulation as a strategy to control whatever rules end up being created and, for example, set up barriers to entry for competitors and upstarts.",
+      "zh": "一些评论人士认为，这是一种方便的策略，可以减轻经济减速的责任，如果利率上升、数据中心取消以及对人工智能公司不断增加的债务的担忧迫使该领域踩刹车，那么经济减速无论如何都可能发生。其他人则将行业对监管的呼吁视为一种战略，以控制最终制定的任何规则，例如为竞争对手和新贵设置进入壁垒。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "But clearly people in many corners of society believe that this technology poses very real threats. Our culture today is full of scary stories about the harms—some quite immediate—that it’s bringing into the world, including undermining education, killing critical thinking, destroying markets for art and design, exacerbating environmental destruction, spreading misinformation and algorithmic discrimination, making infrastructure more fragile, and amplifying cybersecurity threats. The list goes on.",
+      "zh": "但显然，社会许多角落的人们认为这项技术构成了非常现实的威胁。我们今天的文化充满了关于它给世界带来的危害的可怕故事，其中一些危害相当直接，包括破坏教育、扼杀批判性思维、破坏艺术和设计市场、加剧环境破坏、传播错误信息和算法歧视、使基础设施更加脆弱以及放大网络安全威胁。这样的例子还在继续。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Some sense that AI is changing our lives faster than technology ever has before, leaving our institutions, laws, and norms in the dust. Is it? The perception of an unusually rapid rate of progress is one the world has experienced before. And there is no one objective measure that can be used to rank the AI era against previous periods of upheaval like the early to mid-20th century, which in a few decades brought us cars, airplanes, widespread electrification, plastics, powerful pharmaceuticals and fertilizers, radio, television, computers, and more.",
+      "zh": "有些人认为，人工智能正在以前所未有的技术速度改变我们的生活，让我们的制度、法律和规范望​​尘莫及。是吗？这种进步速度异常之快的感觉是世界以前经历过的。没有一种客观的衡量标准可以用来将人工智能时代与之前的剧变时期（例如 20 世纪早期到中期）进行排名，二十世纪初期到中期，二十世纪中期为我们带来了汽车、飞机、广泛的电气化、塑料、强大的药品和化肥、广播、电视、计算机等。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "![book cover](https://wp.technologyreview.com/wp-content/uploads/2026/12/books.doctorow.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Regardless of how the coming years play out, though, many feel that the changes wrought by AI are already happening faster than we can really handle. A tremendous amount of uncertainty hangs over this moment. AI tools could open up new possibilities and create new value, all while giving us more free time—just as they have for Lou Hyman. But they could also ruin work for many people—making it more intense, stressful, mind-numbing, or scarce—or lead to even worse disasters, as Coxon and other AI researchers warn. Recent books, like Cory Doctorow’s The Reverse Centaur’s Guide to Life After AI: How to Think About Artificial Intelligence—Before It’s Too Late and Christopher Kelty’s The Internet We Could Have Had, make clear that these concerns reflect deeper issues around how societies adopt technologies. Perhaps our best available antidote to fear is understanding that both technological and political change come in recurring cycles, and we are only in the first stage. Often our creaky political systems and regulatory frameworks catch up as we watch, experiment, voice our likes and dislikes about technological systems, and advocate for reform.",
+      "zh": "然而，无论未来几年如何发展，许多人都认为人工智能带来的变化已经发生得比我们真正能够应对的还要快。这一刻笼罩着巨大的不确定性。人工智能工具可以开辟新的可能性并创造新的价值，同时为我们提供更多的空闲时间——就像它们为卢·海曼所做的那样。但正如考克森和其他人工智能研究人员警告的那样，它们也可能毁掉许多人的工作，使其工作更加紧张、压力更大、头脑麻木或稀缺，或者导致更严重的灾难。最近的书籍，例如科里·多克托罗（Cory Doctorow）的《反向半人马座》（The Reverse Centaur）的《人工智能之后的生活指南：如何思考人工智能——在为时已晚之前》和克里斯托弗·凯尔蒂（Christopher Kelty）的《我们本来可以拥有的互联网》（The Internet We Could Have Have），明确指出这些担忧反映了社会如何采用技术的更深层次问题。也许我们应对恐惧的最佳解药是了解技术和政治变革都是循环出现的，而我们仅处于第一阶段。当我们观察、实验、表达我们对技术系统的好恶以及倡导改革时，我们摇摇欲坠的政治体系和监管框架往往会迎头赶上。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "The feeling that technology is racing ahead, going beyond the control of even its makers, is hardly a new one. In the 1920s, the American sociologist William Fielding Ogburn coined the term “cultural lag” to describe periods when, as he put it, “the material conditions change and the changes in the adaptive culture follow later.” Lots of damage can fill that gap. In the 1960s, the futurist Alvin Toffler created another, more memorable term for this sensation, which became the title of his best-selling 1970 book, Future Shock. Future shock, as one dictionary defines it, is “the physical and psychological distress suffered by one who is unable to cope with the rapidity of social and technological changes.” Are you feeling it now? Many people clearly are.",
+      "zh": "技术正在飞速发展，甚至超出了其制造者的控制范围，这种感觉并不是什么新鲜事。 20 年代，美国社会学家威廉·菲尔丁·奥格本 (William Fielding Ogburn) 创造了“文化滞后”一词，用他的话来描述“物质条件发生变化，适应性文化随之发生变化”的时期。大量的伤害可以填补这个空白。 20 世纪 60 年代，未来学家阿尔文·托夫勒 (Alvin Toffler) 为这种轰动创造了另一个更令人难忘的术语，该术语成为他 1970 年最畅销书《未来的冲击》(Future Shock) 的标题。正如一本字典所定义的，未来冲击是“无法应对社会和技术快速变化的人所遭受的身心痛苦”。你现在感觉到了吗？很多人显然都是这样。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "There is a heightened state of tension in moments like the one we’re in. For one thing, the technology is still changing; we do not know the final forms it will take. Companies all over the world are pushing and experimenting on all fronts, and it will take years, maybe decades, for these experiments to settle down and yield something coherent.",
+      "zh": "在像我们现在这样的时刻，我们会感到高度紧张。一方面，技术仍在不断变化；另一方面，技术仍然在不断变化。我们不知道它的最终形式。世界各地的公司都在各个方面进行推动和实验，这些实验需要数年甚至数十年的时间才能稳定下来并产生连贯的成果。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Perhaps even more important, it is never clear how people—or organizations, like governments, that can foist systems on the public whether they like it or not—will end up using a new technology. Finding use cases is its own socially mediated process of experimentation, discovery, and learning. It takes time to learn where tools are genuinely useful and productivity-enhancing; maybe that’s even more true with something as nebulous, weird, and often unreliable as generative AI can be. In his famous 1990 essay, “The Dynamo and the Computer,” the economist Paul David argued that it takes decades for the full economic and social effects of a given technology to emerge.",
+      "zh": "或许更重要的是，人们——或像政府这样的组织，无论他们喜欢与否，都可以将系统强加给公众——最终将如何使用新技术，这一点永远不清楚。寻找用例本身就是一个以社交为媒介的实验、发现和学习过程。了解工具在哪些方面真正有用并提高生产力需要时间；也许对于像生成人工智能这样模糊、奇怪且常常不可靠的东西来说更是如此。经济学家保罗·大卫 (Paul David) 在 1990 年发表的著名论文《发电机和计算机》中指出，一项特定技术需要几十年的时间才能产生全面的经济和社会影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Perhaps the main place most of us will see these questions play out is at work, whether we are required to use a technology or opt to do so ourselves. (If your employer has never required you to use a crappy tool or software package that makes your life worse, you are very lucky indeed.) Experts currently have little sense of how much technology adoption in workplaces is bottom-up and how much is top-down. But it is clear that both types of processes are currently happening with AI.",
+      "zh": "也许我们大多数人会在工作中看到这些问题的主要表现，无论我们是被要求使用某种技术还是选择自己这样做。 （如果你的雇主从来没有要求你使用让你的生活变得更糟的蹩脚工具或软件包，那么你确实非常幸运。）目前，专家们不太清楚工作场所的技术采用有多少是自下而上的，有多少是自上而下的。但很明显，这两种类型的过程目前都在人工智能中发生。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "The feeling that technology is racing ahead, going beyond the control of even its makers, is hardly a new one.",
+      "zh": "技术正在飞速发展，甚至超出了其制造者的控制范围，这种感觉并不是什么新鲜事。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "You can see this tension play out in the opening pages of Doctorow’s book. As a successful author and activist, Doctorow is a lot like Louis Hyman. He can set his own agenda. He uses AI to benefit and enrich his life. One example he provides is that he used OpenAI’s Whisper, an open-source model that can transcribe speech, to search for a quotation in 30 or 40 hours of podcasts he listened to. The tool did just what Doctorow asked it to. It found the quote, which he then used in an article he was writing. He writes, “This was a great experience. It was a great AI experience.”",
+      "zh": "你可以在多克托罗的书的开头几页看到这种紧张局势。作为一位成功的作家和活动家，多克托罗很像路易斯·海曼。他可以制定自己的议程。他利用人工智能来造福并丰富他的生活。他举的一个例子是，他使用 OpenAI 的 Whisper（一种可以转录语音的开源模型）在他听过的 30 或 40 小时的播客中搜索引言。该工具完全按照多克托罗的要求执行。它找到了这句话，然后他在自己写的一篇文章中使用了这句话。他写道：“这是一次很棒的体验。这是一次很棒的人工智能体验。”",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "But Doctorow goes on to compare his experience with that of Marco Buscaglia, a Chicago-based freelance writer who briefly became internet famous in 2025 when the Chicago Sun-Times published a syndicated summer reading guide containing 10 books that did not exist. The reading guide was one of several lists in a 64-page “Best of Summer” newspaper supplement, most of which was produced by Buscaglia. Doctorow himself used to write lists and product reviews like this for Wired magazine, and he points out that doing one such feature properly can take a month of work, including lots of back and forth with editors and fact checkers.",
+      "zh": "但多克托罗接着将他的经历与芝加哥自由作家马可·布斯卡利亚 (Marco Buscaglia) 的经历进行了比较，后者于 2025 年在网络上短暂出名，当时《芝加哥太阳报》出版了一份联合夏季阅读指南，其中包含 10 本并不存在的书籍。该阅读指南是一份 64 页的“夏季最佳”报纸增刊中的几个列表之一，其中大部分是由布斯卡利亚制作的。多克托罗本人曾经为《连线》杂志撰写这样的列表和产品评论，他指出，正确地完成这样一个功能可能需要一个月的工作，其中包括与编辑和事实核查人员进行大量的来回交流。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "“To be frank, there’s no way that Buscaglia could have written all those lists and summer guides,” Doctorow concludes, suggesting that any editor who assigned such a volume of work is “either tacitly or explicitly” inviting a writer to use a chatbot. And we have lots of other stories about companies that are requiring their workers to use AI tools.",
+      "zh": "多克托罗总结道：“坦率地说，巴斯卡利亚不可能写出所有这些清单和夏季指南。”他建议任何分配如此大量工作的编辑都在“默认或明确”邀请作家使用聊天机器人。我们还有很多其他关于要求员工使用人工智能工具的公司的故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Such developments give rise to Doctorow’s concept of the “reverse centaur.” A “centaur,” as he defines it, is a person who uses technology to get things done. But a reverse centaur, Doctorow writes, “is a human who is conscripted into acting as an assistant to a machine.” Asking who will end up in a reverse centaur position requires us to examine what kinds of jobs people have—in particular, how much autonomy they have to set their pace and do the work the way they see fit.",
+      "zh": "这些发展催生了多克托罗的“反向半人马”概念。正如他所定义的，“半人马”是一个使用技术来完成任务的人。但多克托罗写道，反向半人马“是一个被征召充当机器助手的人类。”要问谁最终会处于相反的半人马位置，我们需要检查人们从事什么类型的工作，特别是他们有多少自主权来设定自己的节奏并按照自己认为合适的方式做工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Even people who feel they have autonomy can be affected. In a paper posted to the arXiv preprint server in 2025, Gabriel Alcaras and Donato Ricci, sociology and design experts based in France, studied professionals who were using LLMs and found that even those who considered the tools useful felt that their work had become what the researchers called “desaturated”—flatter, degraded, more boring.",
+      "zh": "即使是那些认为自己拥有自主权的人也会受到影响。在 2025 年发布到 arXiv 预印本服务器上的一篇论文中，法国社会学和设计专家加布里埃尔·阿尔卡拉斯 (Gabriel Alcaras) 和多纳托·里奇 (Donato Ricci) 对使用法学硕士的专业人士进行了研究，结果发现，即使是那些认为这些工具有用的人也觉得他们的工作已经变得像研究人员所说的“去饱和”——更平淡、更堕落、更无聊。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "And these technologies tend to have a ratcheting effect. In her 1983 book More Work for Mother, the historian Ruth Cowan famously argued that early-20th-century domestic cleaning technologies, like washing machines and vacuum cleaners, ushered in rising cleanliness standards, reinforcing the feeling that a woman’s work was never done. If AI tools are accompanied by expectations of increased output, will we all end up in this position? When I led a discussion about AI at Virginia Tech, where I teach, one of my colleagues worried, justifiably, that the productivity gains from AI tools would only further contribute to cultures of overwork.",
+      "zh": "这些技术往往会产生棘轮效应。历史学家露丝·考恩 (Ruth Cowan) 在其 1983 年出版的著作《为母亲做更多的工作》(More Work for Mother) 中提出了著名的观点，即 20 世纪早期的家用清洁技术，如洗衣机和吸尘器，带来了清洁标准的提高，强化了“女性的工作从未完成”的感觉。如果人工智能工具伴随着产量增加的期望，我们最终都会陷入这样的境地吗？当我在我任教的弗吉尼亚理工大学主持一场关于人工智能的讨论时，我的一位同事担心人工智能工具带来的生产力提升只会进一步助长过度工作文化，这是有道理的。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Often enough, new technologies have consequences that harm not only users, including workers, but also nonusers. Early steam boilers, trains, cars, planes, electrical systems, and so many other technologies killed, maimed, and polluted, among other injurious effects. Moreover, taking the lead in using or producing a technology can enable firms to gain monopolistic power, which they can use to jack up prices and degrade product quality.",
+      "zh": "通常，新技术所产生的后果不仅会伤害包括工人在内的用户，还会伤害非用户。早期的蒸汽锅炉、火车、汽车、飞机、电力系统和许多其他技术造成了死亡、致残和污染，以及其他有害影响。此外，率先使用或生产一项技术可以使企业获得垄断权力，从而抬高价格并降低产品质量。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "The economist Karl Polanyi memorably described a “double movement” in periods of economic change: In the first phase, capitalists introduce innovations that break free of traditional bonds and norms. These innovations can also cause damage. Only then, in reaction, does a second movement emerge, as activists and influential elites tame the change and bring it more in line with their values. Put another way, regulation typically takes time. This is perhaps particularly true in the United States. The US legislative system was designed to be conservative, slow, and built upon consensus—both about what a problem is and about how it might be solved. For example, it took Congress 58 years to establish federal automotive standards after the introduction of the Model T Ford, and meaningful automotive pollution regulations took even longer.",
+      "zh": "经济学家卡尔·波兰尼（Karl Polanyi）对经济变革时期的“双重运动”进行了令人难忘的描述：在第一阶段，资本家引入了打破传统束缚和规范的创新。这些创新也可能造成损害。只有到那时，作为回应，第二次运动才会出现，活动家和有影响力的精英会驯服这种变化，使其更符合他们的价值观。换句话说，监管通常需要时间。这在美国或许尤其如此。美国的立法体系被设计得保守、缓慢，并且建立在共识之上——无论是关于问题是什么还是如何解决问题。例如，在福特 T 型车推出后，国会花了 58 年时间才制定联邦汽车标准，而有意义的汽车污染法规则花费了更长的时间。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "This lack of hope, the belief that industrial elites will have their way, is probably the darkest and most worrying aspect of AI’s emergence.",
+      "zh": "这种缺乏希望，相信工业精英会为所欲为，可能是人工智能出现时最黑暗、最令人担忧的方面。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "If anything, we should be impressed by how quickly people have mobilized against data center construction and by how many are calling for immediate regulation of AI. Part of the speedy and widespread backlash against AI no doubt stems from our current understanding of the way technology influences economic and social power.",
+      "zh": "如果说有什么不同的话，那就是人们如此迅速地动员起来反对数据中心建设，以及有多少人呼吁立即对人工智能进行监管。毫无疑问，对人工智能迅速而广泛的抵制部分源于我们目前对技术影响经济和社会力量方式的理解。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Public outcry against Big Tech and influential writings on the subject have been rolling for a good decade or so already. In The Internet We Could Have Had, one of the latest entries, the information studies scholar Christopher Kelty reminds readers of the values that surrounded early thinking about the internet. “It was open, participatory, decentralized, flexible, modifiable, extensible, complex, emergent, spontaneous: a space of endless possibility,” he writes. What we got instead, Kelty argues, were giant firms like Google, Amazon, and Meta; walled gardens; centralized, monopolistic platforms; surveillance capitalism that tracks our every click; and “social media” that feels a lot more like traditional broadcast media than something participatory.",
+      "zh": "公众对大型科技公司的强烈抗议以及有关该主题的有影响力的著作已经持续了大约十年。在最新条目之一《我们本来可以拥有的互联网》中，信息研究学者克里斯托弗·凯尔蒂（Christopher Kelty）提醒读者注意早期互联网思维的价值观。 “它是开放的、参与性的、去中心化的、灵活的、可修改的、可扩展的、复杂的、突发的、自发的：一个充满无限可能性的空间，”他写道。凯尔蒂认为，我们得到的是像谷歌、亚马逊和 Meta 这样的巨头公司；有围墙的花园；集中、垄断的平台；监视资本主义追踪我们的每一次点击；以及“社交媒体”，感觉更像是传统的广播媒体，而不是参与性的媒体。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "![book cover](https://wp.technologyreview.com/wp-content/uploads/2026/12/books.kelty_.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "The current dominance of oligopolistic “frontier labs” in AI has spurred others to imagine and advocate for alternative visions of how the technology might be structured. Activists like Doctorow have called for more focus on open-source AI systems. More than 270 companies and organizations, including powerful firms like Microsoft and Nvidia, have signed an open letter arguing for the importance of open-weight AI models in achieving a thriving economy. And a wide variety of governments—including the European Union, Canada, and India—have called for so-called “sovereign AI,” homegrown systems that would enhance national independence from American tech firms.",
+      "zh": "目前寡头垄断“前沿实验室”在人工智能领域的主导地位促使其他人想象并倡导如何构建该技术的替代愿景。像多克托罗这样的活动家呼吁更多地关注开源人工智能系统。超过 270 家公司和组织，包括微软和英伟达等实力雄厚的公司，签署了一封公开信，主张开放权重人工智能模型对于实现繁荣经济的重要性。包括欧盟、加拿大和印度在内的许多国家政府都呼吁建立所谓的“主权人工智能”，即本土系统，以增强国家对美国科技公司的独立性。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "$260 billion: An October estimate of the value of US data center contracts canceled in 2026",
+      "zh": "2600 亿美元：10 月份对 2026 年取消的美国数据中心合同价值的估计",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "There are plenty of reasons to believe that the dominance of our current “tech oligarchs” will be temporary. Being a first mover in an industry is no guarantee you will survive. To assume that OpenAI and Anthropic will remain leaders of the pack in a decade, you must take as given that these firms’ models will remain must-have services. If users come to find open-weight or open-source models or cheaper Chinese versions perfectly serviceable, these frontier firms, with their mountains of debt, may end up on the ash piles of history.",
+      "zh": "有充分的理由相信，我们当前的“科技寡头”的主导地位将是暂时的。成为某个行业的先行者并不能保证您能够生存。假设 OpenAI 和 Anthropic 在十年内仍将保持领先地位，你必须认为这些公司的模型仍将是必备服务。如果用户发现开放权重或开源模型或更便宜的中国版本完全可用，那么这些负债累累的前沿公司可能最终会被扔进历史的灰烬堆中。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "AI elites face precarious political futures too. Local revolts led to the cancellation of at least $260 billion worth of data center projects in the United States in 2026, according to an October estimate from Heatmap. And Democratic politicians shoveling out heaping servings of anti–Big Tech rhetoric performed exceedingly well in the US midterm elections.",
+      "zh": "人工智能精英也面临着不稳定的政治前景。根据 Heatmap 10 月份的估计，当地的反抗导致 2026 年美国至少价值 2600 亿美元的数据中心项目被取消。民主党政客们在美国中期选举中发表了大量反科技巨头的言论，表现非常出色。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "![\"\"](https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-2286055476.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Some thinkers have argued that there are more direct ways for societies to shape technologies than the slow, reactive path of regulation. Figures like Alondra Nelson, a professor of social science at the Institute of Advanced Study who served in the Office of Science and Technology Policy during the Biden administration, envision a more participatory way of making decisions about federal research spending and government policy. Others argue that democratically controlled investment mechanisms, such as public forms of venture capital, would allow societies to develop beneficial technologies free from the profit-seeking corporate logic that gives rise to harmful phenomena like surveillance capitalism and addictive algorithms. I find many of these ideas appealing, but many of them have been around for at least 60 years—some much longer. Voters have rarely, if ever, embraced them in a thoroughgoing fashion.",
+      "zh": "一些思想家认为，社会有更直接的方式来塑造技术，而不是缓慢的、反应性的监管路径。像高级研究所社会科学教授阿隆德拉·尼尔森（Alondra Nelson）这样的人物设想了一种更具参与性的方式来制定有关联邦研究支出和政府政策的决策。阿隆德拉·尼尔森在拜登政府期间曾在科学技术政策办公室任职。其他人则认为，民主控制的投资机制，例如公共形式的风险投资，将使社会能够开发有益的技术，摆脱逐利的企业逻辑，这种逻辑会导致监视资本主义和令人上瘾的算法等有害现象。我发现其中许多想法很有吸引力，但其中许多已经存在了至少 60 年，有些甚至更长。选民很少（如果有的话）彻底接受它们。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "![Vintage Ford Model T Automobile](https://wp.technologyreview.com/wp-content/uploads/2026/12/AdobeStock_333412767.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Even more modest goals, like new labor laws that would protect workers from job degradation, can seem out of reach these days. In theory, if generative AI turns out to greatly enhance productivity it could improve most people’s lives—for example, by expanding free time and leisure. But few seem to imagine that this will happen. Perhaps that’s because people intuitively know what scholars have shown: that one major impact of digital tools, including things as simple as email, has been to expand work into every facet and moment of our lives. And to date, at least in the United States, there has been no legal or regulatory pushback.",
+      "zh": "即使是更温和的目标，比如保护工人免受工作退化的新劳动法，如今似乎也遥不可及。理论上，如果生成式人工智能能够极大地提高生产力，那么它就可以改善大多数人的生活——例如，通过增加空闲时间和休闲时间。但似乎很少有人想到这会发生。也许这是因为人们直观地知道学者们所展示的内容：数字工具（包括像电子邮件这样简单的东西）的一个主要影响是将工作扩展到我们生活的各个方面和时刻。迄今为止，至少在美国，还没有出现法律或监管方面的阻力。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Lee Vinsel is an associate professor of science, technology, and society at Virginia Tech and host of the technology studies podcasts Peoples & Things and How to Think About Technology.",
+      "zh": "Lee Vinsel 是弗吉尼亚理工大学科学、技术和社会学副教授，也是技术研究播客《Peoples & Things》和《How to Think About Technology》的主持人。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "zh": "一份具有里程碑意义的报告预测人工智能将在 2030 年终结。我们检查了它是否步入正轨",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "The technical forecasts in “AI 2027” are mostly accurate. But we’ll see if its wilder predictions are prescient or science fiction.",
+      "zh": "《AI 2027》中的技术预测大多是准确的。但我们会看看它的更疯狂的预测是有先见之明还是科幻小说。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "give rise to",
+      "surface": "give rise to",
+      "context_en": "Such developments give rise to Doctorow’s concept of the “reverse centaur.” A “centaur,” as he defines it, is a person who uses technology to get things done.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "引起；导致",
+      "note": "外刊高频地道搭配",
+      "para_index": 15,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "turn out to be",
+      "surface": "turn out to be",
+      "context_en": "While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-person conference on AI and the history profession.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "结果是；证明是",
+      "note": "外刊高频地道搭配",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "free from",
+      "surface": "free from",
+      "context_en": "Others argue that democratically controlled investment mechanisms, such as public forms of venture capital …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "不受…影响；免于",
+      "note": "外刊高频地道搭配",
+      "para_index": 29,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "university",
+      "surface": "University",
+      "context_en": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son.",
+      "phonetic": "/juːnɪˈvɜːsətiː/",
+      "pos": "n.",
+      "meaning_zh": "高等教育机构（通常接受 17 岁或 18 岁左右的学生，具体取决于国家/地区，但在某些特殊情况下也可以接受年龄较小的学生），对科目进行深入学习和研究并提供学位。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "organizing",
+      "surface": "organizing",
+      "context_en": "While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-person conference on AI and the history profession.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "要按工作顺序安排。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "conference",
+      "surface": "conference",
+      "context_en": "While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-person conference on AI and the history profession.",
+      "phonetic": "/ˈkɒn.fə.ɹəns/",
+      "pos": "n.",
+      "meaning_zh": "正式共同协商的行为；严肃的谈话或讨论；交换意见。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "profession",
+      "surface": "profession",
+      "context_en": "While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-person conference on AI and the history profession.",
+      "phonetic": "/pɹəˈfɛʃən/",
+      "pos": "n.",
+      "meaning_zh": "信仰、信念或个人观点的宣言，无论是真实的还是假装的。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "GRE"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "directions",
+      "surface": "directions",
+      "context_en": "Following Hyman’s directions, Claude’s agents built out the program, identified possible speakers, drafted emails, and more.",
+      "phonetic": "/daɪˈɹɛk.ʃənz/",
+      "pos": "noun",
+      "meaning_zh": "从出发点到目的地的理论路线（身体上或精神上）。可能是相对的（例如上、左、向外、背）、地理的（例如北）、旋转的（例如顺时针）或相对于物体或位置的（例如朝向波士顿）。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "counterpoint",
+      "surface": "counterpoint",
+      "context_en": "A counterpoint—perhaps the most extreme counterpoint possible—to this story made headlines just a month later.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "添加到现有旋律中的一种旋律，尤其是为了提供和谐而添加的旋律，同时每个旋律都保留其同时的身份；由这种对位旋律组成的作品。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "artificial-intelligence",
+      "surface": "artificial-intelligence",
+      "context_en": "An artificial-intelligence researcher named Jacob Coxon resigned from Anthropic, declaring on X that the leading AI labs are “racing straight to self-improving superintelligence and gambling with our lives.” Surprising some …",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "人工智能",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "researcher",
+      "surface": "researcher",
+      "context_en": "An artificial-intelligence researcher named Jacob Coxon resigned from Anthropic, declaring on X that the leading AI labs are “racing straight to self-improving superintelligence and gambling with our lives.” Surprising some …",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "self-improving",
+      "surface": "self-improving",
+      "context_en": "An artificial-intelligence researcher named Jacob Coxon resigned from Anthropic, declaring on X that the leading AI labs are “racing straight to self-improving superintelligence and gambling with our lives.” Surprising some …",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "自我完善",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son.",
+      "structure": "并列/分句结构 · 共 24 词",
+      "zh": "去年八月，约翰·霍普金斯大学历史学教授路易斯·海曼在马里兰州大洋城的海滩上和儿子玩耍。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-person conference on AI and the history profession.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while) · 共 33 词",
+      "zh": "当 Hyman 休息并享受一些美好时光时，Anthropic 的 AI 软件 Claude 正在埋头苦干，组织一场 1,600 多人的人工智能和历史专业会议。"
+    },
+    {
+      "id": "s3",
+      "para_index": 1,
+      "en": "An artificial-intelligence researcher named Jacob Coxon resigned from Anthropic, declaring on X that the leading AI labs are “racing straight to self-improving superintelligence and gambling with our lives.” Surprising some, Anthropic CEO Dario Amodei and then OpenAI CEO Sam Altman publicly agreed with Coxon and called for a slowdown in AI development.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 52 词",
+      "zh": "一位名叫雅各布·考克森 (Jacob Coxon) 的人工智能研究员从 Anthropic 辞职，他在 X 上宣称，领先的人工智能实验室正在“直接赛跑自我完善的超级智能，并拿我们的生命进行赌博”。令人惊讶的是，Anthropic 首席执行官达里奥·阿莫迪 (Dario Amodei) 和时任 OpenAI 首席执行官萨姆·奥尔特曼 (Sam Altman) 公开同意 Coxon 的观点，并呼吁放慢人工智能的发展速度。"
+    },
+    {
+      "id": "s4",
+      "para_index": 2,
+      "en": "Some commentators saw that as a convenient ploy to offload responsibility for a deceleration that might come anyway if rising interest rates, data center cancellations, and worries about the AI firms’ mounting debts force the field to hit the brakes.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, that) · 共 40 词",
+      "zh": "一些评论人士认为，这是一种方便的策略，可以减轻经济减速的责任，如果利率上升、数据中心取消以及对人工智能公司不断增加的债务的担忧迫使该领域踩刹车，那么经济减速无论如何都可能发生。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
