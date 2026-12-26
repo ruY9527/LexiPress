@@ -1,0 +1,644 @@
+{
+  "id": "2026-12-22-mit-technology-review-ai-in-science-5-existential-questions-answered",
+  "url_hash": "4caad70aeebeb5e081c026cc0ed2278e693e004072284ccc57c04bb2d7010dc9",
+  "title": "AI in science: 5 existential questions, answered",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Daniel Grushkin",
+  "published_at": "2026-12-22",
+  "original_url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/AI-2-_Spot-2a-thumb.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-22-mit-technology-review-ai-in-science-5-existential-questions-answered/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/AI-2-_Spot-2a-thumb.jpg?resize=1200,600": "media/2026-12-22-mit-technology-review-ai-in-science-5-existential-questions-answered/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/rosenfeld.png": "media/2026-12-22-mit-technology-review-ai-in-science-5-existential-questions-answered/img_778e1657.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/AI-2-_Spot-1a.jpg?w=840": "media/2026-12-22-mit-technology-review-ai-in-science-5-existential-questions-answered/img_495b8637.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/xu.png": "media/2026-12-22-mit-technology-review-ai-in-science-5-existential-questions-answered/img_8f6ab068.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/AI-2-_Spot-2a.jpg?w=840": "media/2026-12-22-mit-technology-review-ai-in-science-5-existential-questions-answered/img_28f53884.webp"
+  },
+  "tags": [
+    "AI",
+    "APP",
+    "Features and investigations"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2453,
+  "read_time_min": 13,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-26T02:44:20+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts. B…",
+    "takeaways": [
+      "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a f…",
+      "AI also creates unintended consequences, says that study’s lead author, Stefano Bianchini, an economist at the Universi…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-22。",
+    "structure": "全文 68 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts. Back in the mid-aughts, asked to study unknown facets of yeast genetics, Adam performed admirably: It generated and proved 19 hypotheses, 12 of which had not been posed before. Adam was the first machine credited with making and physically testing its own discoveries.",
+      "zh": "第一个设计用于完全独立进行科学研究的机器人叫做 Adam。它不完全是一个带有遮羞布的机器人，它拥有三个机械臂、一台离心机和一个装载着科学事实的人工智能大脑。早在 20 世纪中期，Adam 就被要求研究酵母遗传学的未知方面，表现令人钦佩：它提出并证明了 19 个假设，其中 12 个假设以前从未提出过。亚当是第一台因制造和物理测试自己的发现而受到赞誉的机器。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Two decades later, AI has swept across science, logging discoveries and igniting worry among some researchers that the tech could swipe their ideas. But every headline about a grand math challenge solved or a predictive model made more precise also anticipates a time when machines have advanced so far that even the smartest human beings can’t hope to keep up. Sociologist James Evans and philosopher Eamon Duede call this era “Science After Science.”",
+      "zh": "二十年后，人工智能席卷了科学界，记录了一些发现，并引发了一些研究人员的担忧，担心这项技术可能会取代他们的想法。但每一个关于数学挑战已解决或预测模型变得更加精确的头条新闻也都预示着机器已经进步到即使是最聪明的人类也无法跟上的时代。社会学家詹姆斯·埃文斯和哲学家埃蒙·杜德将这个时代称为“科学之后的科学”。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "As for top-shelf research? “AIs are not there yet,” says Ross King, the Cambridge University professor who created Adam. “They don’t understand the big picture well enough. Not yet.” But he’s paving the way. King co-organizes the Nobel Turing Challenge, an effort to program an AI that could produce science at the level of a Nobel laureate. The idea had an initial target date of 2050. King now predicts that Nobel Turing will be solved before 2040.",
+      "zh": "至于顶级研究？ “人工智能还没有出现，”创造了 Adam 的剑桥大学教授罗斯·​​金 (Ross King) 说。 “他们对大局了解不够。还没有。”但他正在铺平道路。金与他人共同组织了诺贝尔图灵挑战赛，旨在对人工智能进行编程，使其能够产生诺贝尔奖获得者水平的科学成果。这个想法的初始目标日期是 2050 年。King 现在预测诺贝尔图灵问题将在 2040 年之前得到解决。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "A (human) generation may separate us from that future. But the shifts are already underway, and they’re raising existential questions about how science gets done.",
+      "zh": "（人类）一代人可能会将我们与那个未来分开。但这些转变已经开始，它们引发了关于科学如何完成的存在主义问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "If an AI can make its own discoveries, what are humans for?",
+      "zh": "如果人工智能可以做出自己的发现，人类还有什么用呢？",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Models are finding solutions humans would never conceive of.",
+      "zh": "模型正在寻找人类永远无法想象的解决方案。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Sometimes, however, we can’t quite grasp the results.",
+      "zh": "然而，有时我们无法完全掌握结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Krenn’s work has become a high-profile illustration of AI’s ability to make discoveries that confound its creators. In 2021, a group of physicists reached out to him about generating new configurations for LIGO—the Laser Interferometer Gravitational-Wave Observatory, an instrument featuring sets of mirrors in two pairs of 2.5-mile vacuum tubes, each arranged in an “L,” that detects the stretching and shrinking of space and time. Patterns in this flexing provide evidence of massive stellar events like the collision of black holes.",
+      "zh": "克伦的工作已经成为人工智能有能力做出令其创造者感到困惑的发现的高调例证。 2021 年，一群物理学家联系他，希望为 LIGO（激光干涉引力波天文台）生成新配置，该仪器在两对 2.5 英里真空管中装有镜子，每对真空管呈“L”形排列，可检测空间和时间的拉伸和收缩。这种弯曲的模式提供了黑洞碰撞等大规模恒星事件的证据。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The problem is knowing how, exactly, to tune the instrument when the configurations for its elements are endless. Krenn fed the parameters to an algorithm he created called Urania, and after 1.5 million CPU hours (roughly six months), it came back with configurations that could multiply by 50 the volume of the universe LIGO could observe.",
+      "zh": "问题是当乐器元素的配置无穷无尽时，要知道如何准确地调音乐器。 Krenn 将参数输入到他创建的名为 Urania 的算法中，经过 150 万个 CPU 小时（大约六个月）后，它返回的配置可以是 LIGO 可以观测到的宇宙体积的 50 倍。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "There was just one wrinkle: No one could figure out why they worked. The math was impeccable, but no concept in physics could explain them. “There’s some weird magical parameter that just works, and when you change one bit, it doesn’t work anymore,” Krenn says. After six months, Krenn and the LIGO team gave up and submitted the paper to Physical Review X without offering a narrative-based explanation. It was a bittersweet milestone: Urania had produced unprecedented blueprints but no new scientific insights. “[In the past] we’ve had examples of solutions that seemed very weird, that shouldn’t even work. But when we looked into them after a couple of days or weeks, we were able to generalize them and saw a big picture behind them,” Krenn says.",
+      "zh": "只有一个问题：没有人能弄清楚它们为什么起作用。数学是无可挑剔的，但物理学中没有任何概念可以解释它们。 “有一些奇怪的神奇参数可以正常工作，但当你改变一点点时，它就不再工作了，”克伦说。六个月后，Krenn 和 LIGO 团队放弃了，并将论文提交给 Physical Review X，但没有提供基于叙述的解释。这是一个苦乐参半的里程碑：乌拉尼亚绘制了前所未有的蓝图，但没有新的科学见解。 “（过去）我们有一些解决方案的例子，看起来非常奇怪，甚至不应该起作用。但是当我们在几天或几周后研究它们时，我们能够概括它们并看到它们背后的大局，”克伦说。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "He’s far from the only one questioning the roles of humans and machines in discovery. In May 2026, Nature published an editorial that asked “Does science need humanity?” alongside two papers, one from Google and the other from the nonprofit AI research laboratory FutureHouse. Both groups had created AI scientist systems capable of devising meaningful hypotheses and then designing experiments to test them.",
+      "zh": "他并不是唯一一个质疑人类和机器在发现中的作用的人。 2026年5月，《自然》杂志发表社论，问道“科学需要人性吗？”还有两篇论文，一篇来自谷歌，另一篇来自非营利人工智能研究实验室 FutureHouse。两个小组都创建了人工智能科学家系统，能够设计有意义的假设，然后设计实验来测试它们。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "In a 2025 survey of doctoral students published in Nature, 75% thought AI helped them work more efficiently; 65% thought that it might weaken their critical thinking, research, and writing skills.",
+      "zh": "《自然》杂志发表的 2025 年博士生调查显示，75% 的人认为人工智能帮助他们提高工作效率； 65% 的人认为这可能会削弱他们的批判性思维、研究和写作技能。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Nature’s question was rhetorical. Of course humans are necessary. But in what capacity? For FutureHouse’s system, Robin, which sought out new treatments for macular degeneration, humans played the part of hands, performing lab tasks, while AI played the brain, proposing new experiments and interpreting results. In the case of Google’s Co-Scientist, humans were advisors, offering guidance as the AI scoured the literature for off-label treatments for 34 different kinds of cancer.",
+      "zh": "大自然的问题是反问的。当然，人类是必要的。但以什么身份呢？ FutureHouse 的 Robin 系统致力于寻找黄斑变性的新疗法，人类扮演手的角色，执行实验室任务，而人工智能扮演大脑，提出新的实验并解释结果。就 Google 的联合科学家而言，人类是顾问，在人工智能搜索文献中寻找针对 34 种不同癌症的标签外治疗方法时提供指导。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "For Krenn, the role humans play might just be that of student to the machine. To overcome the challenge of decipherability, he imagines building an AI version of a professor to incrementally introduce concepts and assign exercises, and “at the end of the course, you understand the solution.”",
+      "zh": "对于克伦来说，人类扮演的角色可能只是机器的学生。为了克服可破译性的挑战，他想象建立一个人工智能版本的教授来逐步介绍概念并分配练习，并且“在课程结束时，你会理解解决方案。”",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Is AI making junior scientists obsolete?",
+      "zh": "人工智能会让初级科学家过时吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Scientists are going whole hog on AI because it does real work.",
+      "zh": "科学家们正在全力研究人工智能，因为它确实有效。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "It’s stealing the tasks on which fledgling scientists are trained.",
+      "zh": "它窃取了初出茅庐的科学家所接受的培训任务。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "That makes sense. LLMs can digest and organize massive amounts of information, mirroring the scholarly work of a PhD student—at least on the surface. Alongside lab work, a good portion of that job requires studying: parsing literature, struggling to interpret context, and zeroing in on the research that will move the field forward. A few years ago, grad students had Google Scholar, PubMed, and the library. Now they also have AI.",
+      "zh": "这是有道理的。法学硕士可以消化和组织大量信息，至少在表面上反映了博士生的学术工作。除了实验室工作外，这项工作的很大一部分还需要学习：解析文献、努力解释背景以及专注于推动该领域向前发展的研究。几年前，研究生拥有 Google Scholar、PubMed 和图书馆。现在他们也有了人工智能。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/rosenfeld.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "‟In our culture, preferring an algorithm to a trainee feels like a betrayal of the academic mission. Yet I see these calculations shaping the labs around me.”",
+      "zh": "“在我们的文化中，选择算法而不是实习生感觉像是对学术使命的背叛。然而我看到这些计算正在塑造我周围的实验室。”",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Ariel Rosenfeld, computer scientist, Bar-Ilan University",
+      "zh": "Ariel Rosenfeld，巴伊兰大学计算机科学家",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "For fledgling scientists, AI presents a double-edged sword. It can shortcut literature reviews, speed up data analysis, and even design experiments. But it can’t figure out when it’s wrong, and without doing the kind of work that gradually turns a novice into an expert, junior scientists may not be able to tell either. Doctoral students’ ambivalence reflects their predicament: In a 2025 survey in Nature, 75% thought AI helped them work more efficiently, but 65% thought that it might weaken their critical thinking, research, and writing skills. “I worry about people losing their analytical skills,” says Marian Shaw, a PhD candidate in biomedical engineering at Columbia University. “It’s on each of us to try and stay sharp.”",
+      "zh": "对于初出茅庐的科学家来说，人工智能是一把双刃剑。它可以缩短文献综述、加快数据分析，甚至设计实验。但它无法弄清楚什么时候出错了，而且如果不做那种逐渐将新手变成专家的工作，初级科学家可能也无法分辨。博士生的矛盾心理反映了他们的困境：在《自然》杂志 2025 年的一项调查中，75% 的人认为人工智能帮助他们提高工作效率，但 65% 的人认为人工智能可能会削弱他们的批判性思维、研究和写作技能。 “我担心人们会失去分析能力，”哥伦比亚大学生物医学工程博士生玛丽安·肖 (Marian Shaw) 说。 “我们每个人都有责任努力保持敏锐。”",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Meanwhile, senior scientists have access to the same tools, and “AI requires no ramp-ups, no meetings, and absolutely no emotional support,” Ariel Rosenfeld, a computer scientist at Bar-Ilan University, wrote in Science last March. “In our culture, preferring an algorithm to a trainee feels like a betrayal of the academic mission. Yet I see these calculations shaping the labs around me.”",
+      "zh": "与此同时，资深科学家也可以使用相同的工具，并且“人工智能不需要加速，不需要会议，也绝对不需要情感支持，”巴伊兰大学计算机科学家阿里尔·罗森菲尔德 (Ariel Rosenfeld) 去年三月在《科学》杂志上写道。 “在我们的文化中，选择算法而不是实习生感觉像是对学术使命的背叛。但我看到这些计算正在塑造我周围的实验室。”",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "The situation presents a potential crisis for the next generation of scientists. “If we automate their jobs, how will they complete their learning curve?” says Fengli Xu, a researcher at Tsinghua University in Beijing who studies AI and the scientific process. “The more you learn from a textbook rather than develop an embodied skill, the more exposed you are.”",
+      "zh": "这种情况给下一代科学家带来了潜在的危机。 “如果我们将他们的工作自动化，他们将如何完成他们的学习曲线？”北京清华大学研究人工智能和科学过程的研究员徐峰立说道。 “你从教科书中学到的越多，而不是培养具体的技能，你暴露的风险就越大。”",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/AI-2-_Spot-1a.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Could AI be tilting the research playing field?",
+      "zh": "人工智能会改变研究竞争环境吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "AI may catapult scientific careers.",
+      "zh": "人工智能可能会推动科学事业的发展。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Hello, groupthink?",
+      "zh": "你好，集体思维吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "But there were downsides, too. AI lowered engagement with their colleagues by 22% and narrowed the scope of their research by nearly 5%, which may not sound like much, but it can create blind spots. An image of the prototypical AI-using scientist took shape: ambitious, prolific, but also aloof and so laser-focused as to miss the unexpected lines of inquiry that can lead to paradigm shifts in science. What’s good for the individual isn’t necessarily good for the whole, says Xu, the study’s coauthor.",
+      "zh": "但也有缺点。 AI 使他们与同事的互动度降低了 22%，并将研究范围缩小了近 5%，这听起来可能不多，但它可能会产生盲点。使用人工智能的科学家的典型形象已经形成：雄心勃勃、多产，但也很冷漠，注意力高度集中，以至于错过了可能导致科学范式转变的意想不到的探究线索。该研究的合著者徐说，对个人有利的事情不一定对整体有利。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Xu attributes the narrowing of scientific scope to the nature of the current AI tools. “It’s like putting an elevator on a very popular mountain. You can get to the top very quickly and conveniently. It just doesn’t help you explore the unknown ones,” he says.",
+      "zh": "徐将科学范围的缩小归因于当前人工智能工具的本质。 “这就像在一座非常受欢迎的山上安装电梯一样。你可以非常快速、方便地到达山顶。但它并不能帮助你探索未知的地方，”他说。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Those findings correspond with a larger narrative about AI’s role in mature scientific fields. For the last 20 years, some researchers have lamented the slowing pace of discovery, in part blaming increasing complexity and the sheer volume of literature: The more that is known about a subject, the longer it takes to synthesize, and thus the slower a field may be to advance. Even as the number of publications increased, the pace of breakthroughs slackened. In 2020 a team from Stanford and MIT asked in the American Economic Review, “Are ideas getting harder to find?” AI unlocks a way to analyze enormous datasets and help recognize patterns across literature. As such, it presents a way forward.",
+      "zh": "这些发现与关于人工智能在成熟科学领域的作用的更广泛的叙述相对应。在过去的 20 年里，一些研究人员对发现速度的缓慢感到遗憾，部分原因是将其归咎于不断增加的复杂性和文献数量的庞大：对一个主题的了解越多，综合所需的时间就越长，因此一个领域的发展可能会越慢。尽管出版物数量增加，突破的步伐却放缓了。 2020 年，斯坦福大学和麻省理工学院的一个团队在《美国经济评论》上问道：“想法是否变得越来越难找到？”人工智能开启了一种分析海量数据集并帮助识别文献中模式的方法。因此，它提出了一条前进的道路。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/xu.png)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "‟It’s like putting an elevator on a very popular mountain. You can get to the top very quickly and conveniently. It just doesn’t help you explore the unknown ones.”",
+      "zh": "“这就像在一座非常受欢迎的山上安装电梯一样。您可以非常快速、方便地到达顶部。它只是无助于你探索未知事物。”",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Fengli Xu, researcher, Tsinghua University, Beijing",
+      "zh": "徐峰立，研究员，清华大学，北京",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "So far, it has succeeded unevenly. Xu points to Google DeepMind’s AlphaFold (the Nobel-winning model that predicts the 3D structure of proteins) as an illustration: If you’re not in structural biology—say, you’re an animal behaviorist—it won’t advance your field or your career. In fields with large datasets, like astronomy and bioinformatics, AI-assisted papers are more likely to introduce new concepts than they are in fields with smaller datasets, like cell biology, according to a 2026 analysis in Research Policy.",
+      "zh": "到目前为止，它的成功程度参差不齐。 Xu 以 Google DeepMind 的 AlphaFold（预测蛋白质 3D 结构的诺贝尔奖获奖模型）为例：如果你不是结构生物学领域的——比如说，你是一名动物行为学家——它不会推进你的领域或你的职业生涯。根据《研究政策》 2026 年的分析，在天文学和生物信息学等拥有大型数据集的领域，人工智能辅助论文比在细胞生物学等数据集较小的领域更有可能引入新概念。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "AI also creates unintended consequences, says that study’s lead author, Stefano Bianchini, an economist at the University of Strasbourg in France. As research becomes more complex, scientists tend to specialize, and AI has only hastened that process, he explains. Paradoxically, when scientists become too specialized, machines are more likely to replace them.",
+      "zh": "该研究的主要作者、法国斯特拉斯堡大学经济学家斯特凡诺·比安奇尼 (Stefano Bianchini) 表示，人工智能还会产生意想不到的后果。他解释说，随着研究变得更加复杂，科学家倾向于专业化，而人工智能只会加速这一过程。矛盾的是，当科学家变得过于专业时，机器更有可能取代他们。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "The antidote Bianchini offers is the advice he gives his PhD students: “Be curious about something.” Machines share no appetite to explore the universe or unlock nature’s mysteries; the sense of wonder still resides with humans.",
+      "zh": "比安奇尼提供的解药是他给博士生的建议：“对某件事保持好奇。”机器没有兴趣探索宇宙或解开自然的奥秘；惊奇感仍然存在于人类之中。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/AI-2-_Spot-2a.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "How can journals protect against AI slop?",
+      "zh": "期刊如何防范人工智能流失？",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "LLMs accelerate analysis and writing.",
+      "zh": "法学硕士可以加速分析和写作。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "They also open the floodgates to shoddy papers.",
+      "zh": "他们还为劣质报纸打开了闸门。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "Beyond questions about plagiarism and the ethics of putting a price on authorship, Metysis typifies a burgeoning concern among publishers: It’s increasingly easy to churn out papers.",
+      "zh": "除了有关抄袭和为作者定价的道德问题之外，Metysis 还代表了出版商中日益增长的担忧：大量生产论文变得越来越容易。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "The corpus of academic papers constitutes the sum of scientific knowledge, and an increasingly overstretched group of unpaid peer reviewers holds the line against “AI slop,” says Matthew Spick, a biochemist at the University of Surrey and a leading voice in the fight against AI paper mills.",
+      "zh": "萨里大学生物化学家、反对人工智能造纸厂的主要声音马修·斯皮克 (Matthew Spick) 表示，学术论文的语料库构成了科学知识的总和，而越来越多的无偿同行评审员则坚持反对“人工智能失范”。",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "Spick believes that some researchers are feeding open datasets to LLMs and pumping out papers that rest on weak correlations. He noticed a string of nearly identical submissions at Scientific Reports, where he serves as an editor. Each connected cardiovascular disease to a marker of insulin resistance using data from the National Health and Nutrition Examination Survey. In all, he identified 341 papers that drew correlations between a single disease and a single health factor. Before 2022, journals published an average of four such studies each year; by 2024, that number had leaped to 190.",
+      "zh": "斯皮克认为，一些研究人员正在向法学硕士提供开放数据集，并发表基于弱相关性的论文。他注意到他在《科学报告》担任编辑时收到了一系列几乎相同的投稿。每项研究都利用国家健康和营养检查调查的数据将心血管疾病与胰岛素抵抗标志物联系起来。他总共找到了 341 篇论文，这些论文绘制了单一疾病和单一健康因素之间的相关性。 2022年之前，期刊平均每年发表四篇此类研究；到 2024 年，这个数字已跃升至 190 个。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "While Spick did not review every paper for quality—and there is no foolproof way to determine if a paper is AI generated—his team did review 28 of them and found that fewer than half actually produced results that were statistically significant.",
+      "zh": "虽然 Spick 并未审查每篇论文的质量，并且没有万无一失的方法来确定一篇论文是否是人工智能生成的，但他的团队确实审查了其中 28 篇论文，发现只有不到一半的论文真正产生了具有统计显着性的结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "To ward off the slop, journals including PLOS and Frontiers changed their submission policies in 2025. They now require researchers to include original data in their submissions. Within a month of implementing this policy, PLOS rejected 94% of submissions derived from public health data, up from 40%.",
+      "zh": "为了避免这种情况发生，包括 PLOS 和 Frontiers 在内的期刊在 2025 年改变了提交政策。他们现在要求研究人员在提交的材料中包含原始数据。在实施这项政策的一个月内，PLOS 拒绝了 94% 的来自公共卫生数据的提交内容，高于 40%。",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "Before 2022, journals published an average of four studies per year that referenced the NHANES database. By 2024, that number had leaped to 190.",
+      "zh": "2022 年之前，期刊平均每年发表四篇引用 NHANES 数据库的研究。到 2024 年，这个数字已跃升至 190 个。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "Cinching off a handful of outlets will not be enough. “If you stick a giant boulder down in the middle of the river, it actually makes no difference at all. The water will just flow around it,” Spick says. “The literature is only defended if everybody defends it.”",
+      "zh": "关闭少数几家销售点是不够的。 “如果你把一块巨石放在河中央，实际上根本没有什么区别。水只会绕着它流动，”斯皮克说。 “只有每个人都捍卫文学，文学才能得到捍卫。”",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "What is the purpose of science now?",
+      "zh": "现在科学的目的是什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "AI may give us more predictive power and control.",
+      "zh": "人工智能可能会给我们带来更多的预测能力和控制力。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "It’s not clear what role humans will maintain.",
+      "zh": "目前尚不清楚人类将扮演什么角色。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "AI has proved its power to analyze and predict natural phenomena. For example, a May 2026 preprint paper from Google showed that its AI could predict the seasonal snowmelt in California’s watershed—critical for forecasting the state’s water supply—more accurately than existing methods. Industry, meanwhile, is betting that autonomous labs will improve today’s technologies, whether they’re honing more precise drugs or inventing new materials.",
+      "zh": "人工智能已经证明了其分析和预测自然现象的能力。例如，谷歌 2026 年 5 月发表的一篇预印本论文表明，其人工智能可以比现有方法更准确地预测加利福尼亚州分水岭的季节性融雪，这对于预测该州的供水至关重要。与此同时，工业界押注自主实验室将改进当今的技术，无论是研制更精确的药物还是发明新材料。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "But on balance, will AI meet Bacon’s criterion and do science that improves the human condition? Dario Amodei, Anthropic’s CEO, warned in September 2025 that there’s a one in four chance “things go really, really badly.” Those aren’t great odds when “good” could mean curing cancer and “really, really badly” could mean the plot of Terminator.",
+      "zh": "但总的来说，人工智能会满足培根的标准并从事改善人类状况的科学吗？ Anthropic 首席执行官达里奥·阿莫迪 (Dario Amodei) 在 2025 年 9 月警告说，有四分之一的机会“事情会变得非常非常糟糕”。当“好”可能意味着治愈癌症，而“非常非常糟糕”可能意味着《终结者》的情节时，这些可能性并不大。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "Conversely, if Krenn’s experience with LIGO becomes a norm and one day AI performs science beyond human comprehension, does Aristotle lose the day? Krenn describes the feeling of being stumped by his own creation as “extremely annoying—nearly unacceptable, really.”",
+      "zh": "相反，如果克伦在 LIGO 上的经历成为一种常态，并且有一天人工智能能够进行超出人类理解的科学，那么亚里士多德会输掉这一天吗？克伦将被自己的创造物难住的感觉描述为“极其烦人——真的几乎无法接受”。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "Florian Boge, a physicist and philosopher of science at TU Dortmund University in Germany, believes that AI has led us to terra incognita: “It’s clear that AI will play an important role in science. But to most of us, it’s not really clear what that role will be.”",
+      "zh": "德国多特蒙德工业大学的物理学家和科学哲学家弗洛里安·博格 (Florian Boge) 认为，人工智能已将我们带入未知领域：“很明显，人工智能将在科学中发挥重要作用。但对我们大多数人来说，并不清楚这个角色将是什么。”",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "To describe the ambivalence, Krenn and a number of scientists point to a short story by Ted Chiang that was published in Nature in 2000. In the story, called “Catching Crumbs from the Table,” metahumans—which could be seen as stand-ins for AI—have created a science too complex for human understanding. Humans can, at best, try to reverse engineer or, at worst, simply marvel at inventions they took no part in.",
+      "zh": "为了描述这种矛盾心理，克伦和一些科学家引用了特德·姜 (Ted Jiang) 2000 年在《自然》杂志上发表的一篇短篇小说。在这篇名为《从桌子上抓面包屑》的故事中，超人类——可以被视为人工智能的替身——创造了一种过于复杂而人类无法理解的科学。人类充其量可以尝试进行逆向工程，或者最坏的情况是只是对他们没有参与的发明感到惊讶。",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "AI has yet to transport us to Chiang’s future. But perhaps embedded in the speculation is a stranger existential question: Who says science has to be a purely human endeavor? Because it no longer is—and probably never will be again.",
+      "zh": "人工智能尚未将我们带入蒋的未来。但也许这个猜测中隐藏着一个奇怪的存在问题：谁说科学必须是纯粹人类的努力？因为它不再是——而且可能永远不会再是。",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "Daniel Grushkin is a veteran science journalist and founder of Genspace and Biodesign Challenge, two science education nonprofits that have been running for over a decade.",
+      "zh": "丹尼尔·格鲁什金 (Daniel Grushkin) 是一位资深科学记者，也是 Genspace 和 Biodesign Challenge 的创始人，这两个科学教育非营利组织已经运行了十多年。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "AI is straining America’s open records systems",
+      "zh": "人工智能正在给美国的开放记录系统带来压力",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "Startups are mining public data for AI products, while citizens use chatbots to file more requests.",
+      "zh": "初创公司正在挖掘人工智能产品的公共数据，而公民则使用聊天机器人来提出更多请求。",
+      "para_uid": ""
+    },
+    {
+      "index": 64,
+      "en": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "zh": "一份具有里程碑意义的报告预测人工智能将在 2030 年终结。我们检查了它是否步入正轨",
+      "para_uid": ""
+    },
+    {
+      "index": 65,
+      "en": "The technical forecasts in “AI 2027” are mostly accurate. But we’ll see if its wilder predictions are prescient or science fiction.",
+      "zh": "《AI 2027》中的技术预测大多是准确的。但我们会看看它的更疯狂的预测是有先见之明还是科幻小说。",
+      "para_uid": ""
+    },
+    {
+      "index": 66,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 67,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "on balance",
+      "surface": "on balance",
+      "context_en": "But on balance, will AI meet Bacon’s criterion and do science that improves the human condition?",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "权衡之后；总的来说",
+      "note": "外刊高频地道搭配",
+      "para_index": 52,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "at best",
+      "surface": "at best",
+      "context_en": "Humans can, at best, try to reverse engineer or, at worst, simply marvel at inventions they took no part in.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "充其量",
+      "note": "外刊高频地道搭配",
+      "para_index": 55,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "at worst",
+      "surface": "at worst",
+      "context_en": "Humans can, at best, try to reverse engineer or, at worst, simply marvel at inventions they took no part in.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "最坏情况下",
+      "note": "外刊高频地道搭配",
+      "para_index": 55,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "scientific",
+      "surface": "scientific",
+      "context_en": "The first robot designed to perform scientific research all on its own was called Adam.",
+      "phonetic": "/ˌsaɪənˈtɪfɪk/",
+      "pos": "adj.",
+      "meaning_zh": "属于科学或与科学有关。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "mechanical",
+      "surface": "mechanical",
+      "context_en": "Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts.",
+      "phonetic": "/mɪˈkanɪk(ə)l/",
+      "pos": "adj.",
+      "meaning_zh": "手动创建的艺术品布局，可供相机进行摄影复制。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "centrifuge",
+      "surface": "centrifuge",
+      "context_en": "Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts.",
+      "phonetic": "/ˈsɛntɹɪˌfjuːdʒ/",
+      "pos": "noun",
+      "meaning_zh": "一种装置，其中较密和较轻的材料（通常分散在液体中）的混合物通过绕中心轴高速旋转而被分离。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "mid-aughts",
+      "surface": "mid-aughts",
+      "context_en": "Back in the mid-aughts, asked to study unknown facets of yeast genetics, Adam performed admirably: It generated and proved 19 hypotheses, 12 of which had not been posed before.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "八月中旬",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "hypotheses",
+      "surface": "hypotheses",
+      "context_en": "Back in the mid-aughts, asked to study unknown facets of yeast genetics, Adam performed admirably: It generated and proved 19 hypotheses, 12 of which had not been posed before.",
+      "phonetic": "/haɪˈpɒθəˌsiːz/",
+      "pos": "noun",
+      "meaning_zh": "宽松地使用，一种尝试性的猜想，解释可以通过进一步观察、调查和/或实验来检验的观察、现象或科学问题。作为科学艺术术语，请参阅随附的引文。与理论和那里给出的引用进行比较。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "physically",
+      "surface": "physically",
+      "context_en": "Adam was the first machine credited with making and physically testing its own discoveries.",
+      "phonetic": "/ˈfɪzɪkli/",
+      "pos": "adv.",
+      "meaning_zh": "以物理方式。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "discoveries",
+      "surface": "discoveries",
+      "context_en": "Two decades later, AI has swept across science, logging discoveries and igniting worry among some researchers that the tech could swipe their ideas.",
+      "phonetic": "/dɪsˈkʌvəɹiz/",
+      "pos": "noun",
+      "meaning_zh": "发现了一些东西。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "researchers",
+      "surface": "researchers",
+      "context_en": "Two decades later, AI has swept across science, logging discoveries and igniting worry among some researchers that the tech could swipe their ideas.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "predictive",
+      "surface": "predictive",
+      "context_en": "But every headline about a grand math challenge solved or a predictive model made more precise also anticipates a time when machines have advanced so far that even the smartest human beings can’t hope to keep up.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "对于预测很有用。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Back in the mid-aughts, asked to study unknown facets of yeast genetics, Adam performed admirably: It generated and proved 19 hypotheses, 12 of which had not been posed before.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 29 词",
+      "zh": "早在 20 世纪中期，Adam 就被要求研究酵母遗传学的未知方面，表现令人钦佩：它提出并证明了 19 个假设，其中 12 个假设以前从未提出过。"
+    },
+    {
+      "id": "s2",
+      "para_index": 1,
+      "en": "But every headline about a grand math challenge solved or a predictive model made more precise also anticipates a time when machines have advanced so far that even the smartest human beings can’t hope to keep up.",
+      "structure": "并列/分句结构 · 含定语/状语引导词 (when, that) · 共 37 词",
+      "zh": "但每一个关于数学挑战已解决或预测模型变得更加精确的头条新闻也都预示着机器已经进步到即使是最聪明的人类也无法跟上的时代。"
+    },
+    {
+      "id": "s3",
+      "para_index": 7,
+      "en": "In 2021, a group of physicists reached out to him about generating new configurations for LIGO—the Laser Interferometer Gravitational-Wave Observatory, an instrument featuring sets of mirrors in two pairs of 2.5-mile vacuum tubes, each arranged in an “L,” that detects the stretching and shrinking of space and time.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 48 词",
+      "zh": "2021 年，一群物理学家联系他，希望为 LIGO（激光干涉引力波天文台）生成新配置，该仪器在两对 2.5 英里真空管中装有镜子，每对真空管呈“L”形排列，可检测空间和时间的拉伸和收缩。"
+    },
+    {
+      "id": "s4",
+      "para_index": 8,
+      "en": "Krenn fed the parameters to an algorithm he created called Urania, and after 1.5 million CPU hours (roughly six months), it came back with configurations that could multiply by 50 the volume of the universe LIGO could observe.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 38 词",
+      "zh": "Krenn 将参数输入到他创建的名为 Urania 的算法中，经过 150 万个 CPU 小时（大约六个月）后，它返回的配置可以是 LIGO 可以观测到的宇宙体积的 50 倍。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

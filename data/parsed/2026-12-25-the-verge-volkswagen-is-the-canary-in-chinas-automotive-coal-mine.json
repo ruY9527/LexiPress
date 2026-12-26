@@ -1,0 +1,505 @@
+{
+  "id": "2026-12-25-the-verge-volkswagen-is-the-canary-in-chinas-automotive-coal-mine",
+  "url_hash": "e52401df817437464e314ee99b4fe4ee0eae3ebcb2a2b56362ab357333e8774d",
+  "title": "Volkswagen is the canary in China’s automotive coal mine",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Tim Stevens",
+  "published_at": "2026-12-25",
+  "original_url": "https://www.theverge.com/transportation/1058612/vw-china-ev-crisis-western-automakers-warning",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2306572063.jpg?quality=90&strip=all&crop=0%2C10.737892056687%2C100%2C78.524215886627&w=1200",
+  "local_cover": "media/2026-12-25-the-verge-volkswagen-is-the-canary-in-chinas-automotive-coal-mine/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2306572063.jpg?quality=90&strip=all&crop=0%2C10.737892056687%2C100%2C78.524215886627&w=1200": "media/2026-12-25-the-verge-volkswagen-is-the-canary-in-chinas-automotive-coal-mine/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2306572063.jpg?quality=90&strip=all&crop=16.6625%2C0%2C66.675%2C100&w=2400": "media/2026-12-25-the-verge-volkswagen-is-the-canary-in-chinas-automotive-coal-mine/img_512a8632.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309397718.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-25-the-verge-volkswagen-is-the-canary-in-chinas-automotive-coal-mine/img_70506d35.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2248015646.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-25-the-verge-volkswagen-is-the-canary-in-chinas-automotive-coal-mine/img_2a1caff4.webp"
+  },
+  "tags": [
+    "Cars",
+    "Policy",
+    "Report",
+    "Transportation"
+  ],
+  "primary_category": "society-policy",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 1709,
+  "read_time_min": 9,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-26T02:45:44+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Volkswagen Group is in crisis right now. The German auto giant is reeling from a $6.5 billion quarterly loss — and facing an existential threat that money alone can’t fix. Some have even questioned whether it will live…",
+    "takeaways": [
+      "Volkswagen Group is in crisis right now. The German auto giant is reeling from a $6.5 billion quarterly loss — and faci…",
+      "Future Plan 2030 calls for cutting VW Group’s model portfolio in half, reducing overall model complexity (options packa…",
+      "So things may not turn around for Volkswagen quite as quickly as they did post-Dieselgate, but there will still be a VW…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-25。",
+    "structure": "全文 45 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Volkswagen Group is in crisis right now. The German auto giant is reeling from a $6.5 billion quarterly loss — and facing an existential threat that money alone can’t fix. Some have even questioned whether it will live to see its 90th anniversary next year.",
+      "zh": "大众汽车集团目前正处于危机之中。这家德国汽车巨头正遭受 65 亿美元的季度亏损，并面临着单靠金钱无法解决的生存威胁。一些人甚至质疑它是否能活到明年的 90 周年纪念日。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Volkswagen is the canary in China’s automotive coal mine",
+      "zh": "大众汽车是中国汽车煤矿里的金丝雀",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "It survived Dieselgate’s $33.3 billion fallout, but slow software and fast-moving Chinese rivals are forcing VW into a fight for relevance.",
+      "zh": "它在柴油门事件带来的 333 亿美元损失中幸存下来，但缓慢的软件和快速发展的中国竞争对手正迫使大众汽车为相关性而战。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![Inside The Volkswagen AG Autostadt Delivery Towers](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2306572063.jpg?quality=90&strip=all&crop=16.6625%2C0%2C66.675%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Given this is a corporation that breezed through Dieselgate and the $33.3 billion in penalties that came along with it, that’s truly saying something. That regulatory debacle, stemming from the EPA’s 2015 discovery that VW’s diesel engines could detect regulatory emissions tests and run more cleanly to pass them, was surely expensive, but the fallout never broke VW’s core business. This new situation is far more pervasive.",
+      "zh": "考虑到这家公司轻而易举地度过了柴油门事件以及随之而来的 333 亿美元的罚款，这确实说明了一些问题。 2015 年 EPA 发现大众的柴油发动机可以检测监管排放测试并以更清洁的方式运行以通过这些测试，由此引发的监管失败无疑代价高昂，但其后果从未破坏大众的核心业务。这种新情况更为普遍。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "“The underlying economic engine of Volkswagen was still functioning,” says Ambrose Conroy, auto supply chain expert and founder of consulting firm Seraph. “Dieselgate threatened Volkswagen’s reputation and balance sheet. The current crisis threatens its relevance.”",
+      "zh": "汽车供应链专家兼咨询公司 Seraph 创始人安布罗斯·康罗伊 (Ambrose Conroy) 表示：“大众汽车的基本经济引擎仍在发挥作用。” “柴油门威胁到了大众汽车的声誉和资产负债表。当前的危机威胁到了它的相关性。”",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "![Members of the IG Metall metalworkers’ union demonstrate in Zwickau, Germany, on December 15th, as the second round of collective bargaining talks with Volkswagen gets under way.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2309397718.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Until this year, VW had stayed profitable in the decade since Dieselgate.",
+      "zh": "直到今年，大众汽车在柴油门事件之后的十年里一直保持盈利。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "But in Q3 of 2026, the automaker posted a €5.8 billion (about $6.5 billion) loss. Christoph Oemisch, a spokesperson for finance and sales at VW Group, attributes this to a few key factors: “The very weak market environment in China, increasing global pricing and competitive pressure, the increased share of lower-margin electric vehicles in vehicle sales, and U.S. tariffs also weighed on earnings.”",
+      "zh": "但在 2026 年第三季度，该汽车制造商公布了 58 亿欧元（约合 65 亿美元）的亏损。大众集团财务和销售发言人克里斯托夫·奥米施(Christoph Oemisch)将其归因于几个关键因素：“中国市场环境非常疲弱、全球定价和竞争压力不断加大、利润率较低的电动汽车在汽车销售中所占份额不断增加，以及美国的关税也影响了盈利。”",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "It’s the Chinese market situation that has been particularly problematic of late.",
+      "zh": "中国市场的情况最近尤其成问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "“In 2019, Volkswagen delivered more than 4.2 million vehicles in China, and its Chinese joint ventures generated approximately €4.4 billion in proportional operating profits,” Seraph’s Conroy says. So far in 2026, those sales are down 30 percent, and those businesses are losing money.",
+      "zh": "Seraph 的 Conroy 表示：“2019 年，大众汽车在中国交付了超过 420 万辆汽车，其中国合资企业的营业利润约为 44 亿欧元。”到 2026 年到目前为止，这些销售额下降了 30%，而且这些企业正在亏损。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "This decline has been devastating to Porsche; VW Group’s highest-margin brand wooed buyers with a prestigious, historic brand and then presented them with a thick catalog full of expensive options. Where wealthy Chinese buyers formerly coveted the sleek, stylish machines from Stuttgart, they’re increasingly wooed by homegrown powerhouses like BYD.",
+      "zh": "这种下滑对保时捷来说是毁灭性的。大众集团利润率最高的品牌以久负盛名、历史悠久的品牌吸引买家，然后向他们提供了一份厚厚的目录，其中充满了昂贵的选择。富有的中国买家以前觊觎斯图加特的时尚机器，但现在他们越来越受到比亚迪等本土巨头的青睐。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "“Dieselgate threatened Volkswagen’s reputation and balance sheet. The current crisis threatens its relevance.”",
+      "zh": "“柴油门威胁到了大众汽车的声誉和资产负债表。当前的危机威胁到了它的相关性。”",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "“The consumers in the market have shifted to a clear preference towards native brands,” says Stephanie Brinley, associate director of auto intelligence at Mobility Global.",
+      "zh": "Mobility Global 汽车智能副总监 Stephanie Brinley 表示：“市场上的消费者已经明显偏爱本土品牌。”",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "“It may be that the Chinese brands have become so competitive that legacy brands have turned into marketing baggage,” says Adam Bernard, founder and principal at AutoPerspectives, and former head of competitor intelligence at General Motors.",
+      "zh": "AutoPerspectives 创始人兼负责人、通用汽车前竞争对手情报主管亚当·伯纳德 (Adam Bernard) 表示：“中国品牌的竞争力可能已经变得如此之强，以至于传统品牌已经变成了营销包袱。”",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "VW’s collection of familiar brands certainly carry more weight elsewhere in the world. However, those brands are often building too many of the wrong cars, especially for the US market. “VW needs hybrids, Audi needs momentum, and the Group lacks exposure to some of the large SUVs and pickups that generate substantial profits here,” says Erin Keating, executive analyst and senior director of economic and industry insights at Cox Automotive.",
+      "zh": "大众汽车旗下一系列熟悉的品牌无疑在世界其他地方具有更大的影响力。然而，这些品牌经常生产太多错误的汽车，尤其是针对美国市场。考克斯汽车公司执行分析师兼经济和行业洞察高级总监艾琳·基廷 (Erin Keating) 表示：“大众需要混合动力车，奥迪需要动力，而该集团缺乏一些能够在这里产生可观利润的大型 SUV 和皮卡。”",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "“VW Group of America is now on its fifth CEO in the past 10 years, which seems to reflect their failure to grasp what American buyers want,” Bernard says.",
+      "zh": "伯纳德表示：“美国大众集团现在已经是过去 10 年来的第五任首席执行官，这似乎反映出他们未能抓住美国买家的需求。”",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "That includes a major push toward electrification, which stems from the earlier Dieselgate settlement to a degree.",
+      "zh": "这包括大力推动电气化，这在一定程度上源于早期的柴油门解决方案。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "The launch of EV charging subsidiary Electrify America, plus a wave of EV optimism, saw many VW Group brands pledge to be fully electric by 2030. The result was a few iconic EVs, like the Porsche Taycan, mixed in with a whole raft of middling ones. A major problem in developing many of these uncompetitive EVs was speed — not acceleration, but time to market.",
+      "zh": "电动汽车充电子公司 Electrify America 的推出，加上一波电动汽车乐观情绪，大众集团的许多品牌都承诺到 2030 年实现完全电动化。结果是保时捷 Taycan 等一些标志性电动汽车与大量中等水平的电动汽车混在一起。开发许多缺乏竞争力的电动汽车的一个主要问题是速度——不是加速度，而是上市时间。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "The company’s Cariad software division has received the bulk of the blame. Intended to be an in-house technology leader that would usher the brand into a bold new generation of electrified, software-defined vehicles, it instead floundered, burdened by the need to support too many cars in too many places.",
+      "zh": "该公司的 Cariad 软件部门受到了大部分指责。它本想成为一个内部技术领导者，带领该品牌进入大胆的新一代电动化、软件定义汽车，但由于需要在太多地方支持太多汽车而陷入困境。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Incomplete software delayed new vehicle launches for years at a time when upstart Chinese brands were wholly rebooting their product lines every few months. VW’s products looked dated as soon as they hit dealership lots.",
+      "zh": "当新贵的中国品牌每隔几个月就完全重新启动其产品线时，不完整的软件将新车的发布推迟了数年。大众汽车的产品一进入经销店就显得过时了。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Big cuts, big launches",
+      "zh": "大削减，大发布",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "To fix its broader financial situation, Volkswagen Group announced a sweeping proposal of cuts and changes called Future Plan 2030. Its name is reminiscent of the optimistic 2030 EV goals the Group’s various brands were pledging a decade ago, but the details here are more bleak.",
+      "zh": "为了解决更广泛的财务状况，大众汽车集团宣布了一项名为“2030 年未来计划”的全面削减和变革提案。它的名字让人想起十年前该集团各个品牌承诺的乐观的 2030 年电动汽车目标，但这里的细节更加黯淡。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Future Plan 2030 calls for cutting VW Group’s model portfolio in half, reducing overall model complexity (options packages, trims, etc.) by 75 percent, and eliminating 50,000 jobs. If the plan goes through, it would be one of the largest mass layoffs in corporate history.",
+      "zh": "2030 年未来计划要求将大众集团的车型组合削减一半，将整体车型复杂性（选项包、内饰等）降低 75%，并裁减 50,000 个工作岗位。如果该计划获得通过，这将是公司历史上最大规模的裁员之一。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "“They are theoretically making the right moves to compete,” Bernard says. “However, they’ve done that before, so the question now is how well they’ll be able to execute their plans.”",
+      "zh": "“从理论上讲，他们正在采取正确的竞争举措，”伯纳德说。 “然而，他们以前就这样做过，所以现在的问题是他们能够如何执行他们的计划。”",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Some parts will be harder than others. Cost-cutting negotiations with its labor union are going nowhere, raising the potential of a strike in the new year. VW will somehow need to get the local government on board as well. The German region of Lower Saxony carries 20 percent of VW’s voting rights and more than 10 percent equity, a legacy of the brand’s origins as part of the German state in the lead-up to WWII before its eventual privatization in 1960. Bernard says this, plus the company’s union relationship and high labor costs, “put the company in a corner.”",
+      "zh": "有些部分会比其他部分更难。与工会的成本削减谈判毫无进展，增加了新年罢工的可能性。大众汽车还需要以某种方式让当地政府参与其中。德国下萨克森州拥有大众汽车 20% 的投票权和超过 10% 的股权，这是该品牌起源于二战前作为德国国家一部分的遗产，后来于 1960 年最终私有化。伯纳德表示，这一点，加上公司的工会关系和高昂的劳动力成本，“使公司陷入了困境”。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Beyond limiting models and options packages, VW Group’s historically expansive portfolio of brands could shrink to match. “Closing factories is how you get to closing brands sometimes,” Brinley says.",
+      "zh": "除了限制车型和选项包之外，大众集团历史上广泛的品牌组合可能会相应缩小。 “有时关闭工厂就是关闭品牌的方式，”布林利说。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Some have already had their aspirations trimmed. Cupra, the sporty and largely electrified brand that spun off from SEAT, had been aiming for a launch on the American market by 2030. That idea was put on the shelf last year thanks in large part to America’s increasing tariffs on imported cars, plus the reduction of interest in EVs.",
+      "zh": "有些人的愿望已经被削减了。 Cupra 是从西雅特 (SEAT) 分拆出来的运动型电动品牌，一直计划在 2030 年之前在美国市场推出。这个想法去年被搁置，这在很大程度上要归功于美国对进口汽车关税的提高，以及人们对电动汽车兴趣的减少。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "![The Scout Motors Terra pickup Truck and Traveler SUV showcased during the 2025 Los Angeles Auto Show.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2248015646.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Scout Motors soldiers on",
+      "zh": "侦察兵汽车士兵",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Like a big, burly 4x4 charging into a turbulent river crossing, things are full speed ahead for VW subsidiary Scout Motors. The classic off-roading brand was announced for an all-electric reboot back in 2022, while its first models have been pushed back until 2028 at least. Even as VW slashes costs elsewhere, it’s still trying to diversify its lineup.",
+      "zh": "就像一辆魁梧的四驱车冲进汹涌的河道一样，大众子公司 Scout Motors 的一切都在全速前进。这个经典越野品牌早在 2022 年就宣布推出全电动车型，而其首款车型则被推迟到至少 2028 年。尽管大众削减了其他方面的成本，但它仍在努力实现产品阵容多元化。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Yet that diversification isn’t looking as purely electric as originally planned. Scout has pivoted hard to emphasize internal combustion in the form of extended-range EVs (EREVs). The company says more than 80 percent of its reservations include the “Harvester” option, a small-displacement onboard generator that promises longer range and uncompromised performance.",
+      "zh": "然而，这种多元化并不像最初计划的那样纯粹是电动的。 Scout 大力转向以增程电动汽车 (EREV) 的形式强调内燃。该公司表示，超过 80% 的预订都包括“Harvester”选项，这是一种小排量车载发电机，可保证更远的航程和不受影响的性能。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Even as VW slashes costs elsewhere, it’s still trying to diversify its lineup.",
+      "zh": "尽管大众削减了其他方面的成本，但它仍在努力实现产品阵容多元化。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "More significantly, Scout Motors presents Volkswagen Group with a golden opportunity. Keating says that even if Scout reaches its planned 200,000 production capacity, that won’t really impact VW’s bottom line. “What could be more meaningful is Scout giving VW Group a U.S. body-on-frame platform and manufacturing capability that might ultimately extend beyond Scout,” she says.",
+      "zh": "更重要的是，Scout Motors 为大众集团提供了一个千载难逢的机会。 Keating 表示，即使 Scout 达到计划的 20 万辆产能，也不会真正影响大众的利润。她说：“更有意义的是，Scout 为大众集团提供了美国的非承载式车身平台和制造能力，而这些能力最终可能会超出 Scout 的范围。”",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "A rugged, American-assembled line of trucks and SUVs could be a major opportunity. The American truck market is huge, and the VW Group’s brands desperately want a piece.",
+      "zh": "坚固耐用的美国组装卡车和 SUV 系列可能是一个重大机会。美国卡车市场巨大，大众集团旗下品牌迫切希望分一杯羹。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "At the core of those rugged machines will be software optimized for Western markets, a major shift from the ill-fated Cariad days of a one-size-fits-all digital platform. VW’s $5.8 billion Rivian partnership will provide the foundational software within Scout models, plus the production version of the low-cost ID. EVERY1, slated for 2027, and other future models destined for Western markets.",
+      "zh": "这些坚固耐用的机器的核心将是针对西方市场优化的软件，这是与不幸的 Cariad 时代一刀切的数字平台的重大转变。大众汽车价值 58 亿美元的 Rivian 合作伙伴关系将为 Scout 车型提供基础软件，以及低成本 ID 的量产版本。 EVERY1 计划于 2027 年推出，以及其他面向西方市场的未来车型。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "For Chinese-market machines, VW is partnering with Guangzhou-based XPeng to develop a new zonal architecture for software-defined vehicles, and with Beijing-based Horizon Robotics for advanced active safety and driver-assistance systems.",
+      "zh": "对于中国市场的机器，大众汽车正在与广州的小鹏汽车合作，为软件定义车辆开发新的区域架构，并与北京的地平线机器人公司合作开发先进的主动安全和驾驶辅助系统。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "This effectively means splitting VW Group’s product offerings in two based on software stack, and sets in motion an interesting role reversal. “Volkswagen went into China with technology, capital and industrial competence. Today, it increasingly finds itself looking to Chinese companies for the technologies and capabilities it needs to remain competitive,” Conroy says.",
+      "zh": "这实际上意味着根据软件堆栈将大众集团的产品一分为二，并引发有趣的角色逆转。 “大众汽车带着技术、资本和工业能力进入中国。如今，它越来越多地向中国企业寻求保持竞争力所需的技术和能力，”康罗伊说。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "Though VW Group plans to deploy some of these Chinese-developed technologies elsewhere in the world, the current state of export restrictions means anything developed there will have a limited international footprint.",
+      "zh": "尽管大众集团计划在世界其他地方部署一些中国开发的技术，但目前的出口限制意味着在那里开发的任何技术的国际影响力都有限。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Positive signs and silver linings",
+      "zh": "积极的迹象和一线希望",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "So, is Volkswagen Group set to become the first legacy brand to fall in the face of the onslaught of fast-moving Chinese brands, a gigantic canary in the coal mine that is the global automotive landscape? Not likely. It may be smaller and leaner, but it will survive. “The company still has considerable financial resources, valuable brands, engineering capabilities, and manufacturing infrastructure,” Conroy says.",
+      "zh": "那么，大众汽车集团是否会成为第一个在快速发展的中国品牌的冲击下倒下的传统品牌，成为全球汽车格局中煤矿里的巨型金丝雀呢？不太可能。它可能更小、更精简，但它会生存下来。 “该公司仍然拥有可观的财务资源、有价值的品牌、工程能力和制造基础设施，”康罗伊说。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "And will other Western manufacturers find themselves in a crisis like this? Again, unlikely. While plenty of Western automotive companies are facing the same global tariffs and Chinese competition, this nexus of bad news is unique to VW.",
+      "zh": "其他西方制造商会发现自己陷入这样的危机吗？再说一遍，不太可能。尽管许多西方汽车公司都面临着同样的全球关税和中国竞争，但这种坏消息的联系是大众独有的。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "It’s not all bad, though. Chris Hauss, head of international communications at Volkswagen Group China, says that October was VW’s best-ever month for sales of so-called new energy vehicles (NEVs) in that market, a category that includes full EVs, plug-in hybrids, and extended-range EVs. Sales were up 250 percent year over year, despite the overall Chinese NEV market declining 13.7 percent.",
+      "zh": "不过，这也不全是坏事。大众汽车集团（中国）国际传播主管克里斯·豪斯（Chris Hauss）表示，10月份是大众汽车在该市场上所谓新能源汽车（NEV）销量有史以来最好的月份，该类别包括纯电动汽车、插电式混合动力汽车和增程式电动汽车。尽管中国新能源汽车市场整体下滑 13.7%，但销量仍同比增长 250%。",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "And VW Group’s Automotive Division cash flow in the first nine months of 2026 was €4.4 billion ($4.7 billion). That’s up 145 percent over the year before, according to VW Group’s Oemisch.",
+      "zh": "大众集团汽车部门 2026 年前 9 个月的现金流为 44 亿欧元（47 亿美元）。据大众集团的 Oemisch 称，这一数字比前一年增长了 145%。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "So things may not turn around for Volkswagen quite as quickly as they did post-Dieselgate, but there will still be a VW in the years to come. It’ll surely be smaller, but it’ll also be much more global, a melting pot of the best engineering, design, and development the world has to offer.",
+      "zh": "因此，大众汽车的情况可能不会像柴油门事件后那样迅速好转，但在未来几年仍然会有大众汽车。它肯定会更小，但也将更加全球化，成为世界上最好的工程、设计和开发的熔炉。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in the face of",
+      "surface": "in the face of",
+      "context_en": "So, is Volkswagen Group set to become the first legacy brand to fall in the face of the onslaught of fast-moving Chinese brands, a gigantic canary in the coal mine that is the global automotive landscape?",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "面对；不顾",
+      "note": "外刊高频地道搭配",
+      "para_index": 40,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "under way",
+      "surface": "under way",
+      "context_en": "",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "在进行中",
+      "note": "外刊高频地道搭配",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "in that",
+      "surface": "in that",
+      "context_en": "Chris Hauss, head of international communications at Volkswagen Group China, says that October was VW’s best-ever month for sales of so-called new energy vehicles (NEVs) in that market, a category that includes full EVs, plug-in hybrids …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "因为；在于",
+      "note": "外刊高频地道搭配",
+      "para_index": 42,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "volkswagen",
+      "surface": "Volkswagen",
+      "context_en": "Volkswagen Group is in crisis right now.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "大众汽车公司",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "existential",
+      "surface": "existential",
+      "context_en": "The German auto giant is reeling from a $6.5 billion quarterly loss — and facing an existential threat that money alone can’t fix.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "存在的或与存在有关的。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "questioned",
+      "surface": "questioned",
+      "context_en": "Some have even questioned whether it will live to see its 90th anniversary next year.",
+      "phonetic": "/ˈkwɛst͡ʃənd/",
+      "pos": "verb",
+      "meaning_zh": "询问有关的问题；审问；来查询信息。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "anniversary",
+      "surface": "anniversary",
+      "context_en": "Some have even questioned whether it will live to see its 90th anniversary next year.",
+      "phonetic": "/ˌænɪˈvɜːs(ə)ɹi/",
+      "pos": "noun",
+      "meaning_zh": "某天是自给定重大事件发生以来的确切年数（截至该日）。通常前面有表示年数的序数。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "automotive",
+      "surface": "automotive",
+      "context_en": "Volkswagen is the canary in China’s automotive coal mine",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "具有自行移动的能力；自走式或自走式。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "fast-moving",
+      "surface": "fast-moving",
+      "context_en": "It survived Dieselgate’s $33.3 billion fallout, but slow software and fast-moving Chinese rivals are forcing VW into a fight for relevance.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "快速移动",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "corporation",
+      "surface": "corporation",
+      "context_en": "Given this is a corporation that breezed through Dieselgate and the $33.3 billion in penalties that came along with it, that’s truly saying something.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "由法律或法律授权设立的法人团体，独立于其成员的存在而持续存在，并具有与其成员不同的权力和责任。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "dieselgate",
+      "surface": "Dieselgate",
+      "context_en": "Given this is a corporation that breezed through Dieselgate and the $33.3 billion in penalties that came along with it, that’s truly saying something.",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning_zh": "柴油门",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "regulatory",
+      "surface": "regulatory",
+      "context_en": "That regulatory debacle, stemming from the EPA’s 2015 discovery that VW’s diesel engines could detect regulatory emissions tests and run more cleanly to pass them, was surely expensive, but the fallout never broke VW’s core business.",
+      "phonetic": "/ˈɹɛɡjələtɹi/",
+      "pos": "adjective",
+      "meaning_zh": "属于或与监管有关的。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 4,
+      "en": "That regulatory debacle, stemming from the EPA’s 2015 discovery that VW’s diesel engines could detect regulatory emissions tests and run more cleanly to pass them, was surely expensive, but the fallout never broke VW’s core business.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 36 词",
+      "zh": "2015 年 EPA 发现大众的柴油发动机可以检测监管排放测试并以更清洁的方式运行以通过这些测试，由此引发的监管失败无疑代价高昂，但其后果从未破坏大众的核心业务。"
+    },
+    {
+      "id": "s2",
+      "para_index": 8,
+      "en": "Christoph Oemisch, a spokesperson for finance and sales at VW Group, attributes this to a few key factors: “The very weak market environment in China, increasing global pricing and competitive pressure, the increased share of lower-margin electric vehicles in vehicle sales, and U.S. tariffs also weighed on earnings.”",
+      "structure": "并列/分句结构 · 共 48 词",
+      "zh": "大众集团财务和销售发言人克里斯托夫·奥米施(Christoph Oemisch)将其归因于几个关键因素：“中国市场环境非常疲弱、全球定价和竞争压力不断加大、利润率较低的电动汽车在汽车销售中所占份额不断增加，以及美国的关税也影响了盈利。”"
+    },
+    {
+      "id": "s3",
+      "para_index": 10,
+      "en": "“In 2019, Volkswagen delivered more than 4.2 million vehicles in China, and its Chinese joint ventures generated approximately €4.4 billion in proportional operating profits,” Seraph’s Conroy says.",
+      "structure": "并列/分句结构 · 共 27 词",
+      "zh": "Seraph 的 Conroy 表示：“2019 年，大众汽车在中国交付了超过 420 万辆汽车，其中国合资企业的营业利润约为 44 亿欧元。”"
+    },
+    {
+      "id": "s4",
+      "para_index": 11,
+      "en": "This decline has been devastating to Porsche; VW Group’s highest-margin brand wooed buyers with a prestigious, historic brand and then presented them with a thick catalog full of expensive options.",
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "这种下滑对保时捷来说是毁灭性的。大众集团利润率最高的品牌以久负盛名、历史悠久的品牌吸引买家，然后向他们提供了一份厚厚的目录，其中充满了昂贵的选择。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

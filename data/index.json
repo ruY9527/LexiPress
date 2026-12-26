@@ -1,7 +1,57 @@
 {
-  "generated_at": "2026-12-25T01:38:25+00:00",
-  "count": 89,
+  "generated_at": "2026-12-26T02:47:42+00:00",
+  "count": 94,
   "articles": [
+    {
+      "id": "2026-12-25-hacker-news-top-coinbase-hack-80m-stolen",
+      "url_hash": "7fb737792ab7bcbab679a560311684414baefb775d3f648542ff7e44de90fd1e",
+      "canonical_url": "https://crypto.news/coinbase-confirms-corporate-funds-theft",
+      "title": "Coinbase Hack – $80M+ Stolen",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-25",
+      "updated_at": "2026-12-26T02:47:42+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 863,
+      "read_time_min": 5,
+      "tags": [
+        "Coinbase",
+        "Business & Econ"
+      ],
+      "primary_category": "business-econ",
+      "content_type": "news-brief",
+      "cover_image": "https://media.crypto.news/2026/06/Coinbasenew2.webp",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-25-the-verge-volkswagen-is-the-canary-in-chinas-automotive-coal-mine",
+      "url_hash": "e52401df817437464e314ee99b4fe4ee0eae3ebcb2a2b56362ab357333e8774d",
+      "canonical_url": "https://www.theverge.com/transportation/1058612/vw-china-ev-crisis-western-automakers-warning",
+      "title": "Volkswagen is the canary in China’s automotive coal mine",
+      "editorial_note": "",
+      "source": "The Verge",
+      "source_id": "the-verge",
+      "published_at": "2026-12-25",
+      "updated_at": "2026-12-26T02:47:42+00:00",
+      "score": 8.6,
+      "difficulty": "B1",
+      "word_count": 1709,
+      "read_time_min": 9,
+      "tags": [
+        "Cars",
+        "Policy",
+        "Report",
+        "Transportation"
+      ],
+      "primary_category": "society-policy",
+      "content_type": "news-brief",
+      "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2306572063.jpg?quality=90&strip=all&crop=0%2C10.737892056687%2C100%2C78.524215886627&w=1200",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
     {
       "id": "2026-12-24-aeon-what-is-a-non-foolish-risk",
       "url_hash": "dc6aa8ee48a6df18a9f5059613d90e5ed49554dccc70a718d6db53f0575e3c57",
@@ -48,6 +98,32 @@
       "primary_category": "ai-tech",
       "content_type": "deep-dive",
       "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/HR-thumb.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-24-the-verge-the-night-sky-is-not-your-server-farm",
+      "url_hash": "34700f698502ae967394cb0a9a04d1781e24ae99e76f21bebb3fcae4d357b15a",
+      "canonical_url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
+      "title": "The night sky is not your server farm",
+      "editorial_note": "",
+      "source": "The Verge",
+      "source_id": "the-verge",
+      "published_at": "2026-12-24",
+      "updated_at": "2026-12-26T02:47:42+00:00",
+      "score": 8.6,
+      "difficulty": "B1",
+      "word_count": 2218,
+      "read_time_min": 12,
+      "tags": [
+        "AI",
+        "Report",
+        "Science",
+        "Space"
+      ],
+      "primary_category": "science",
+      "content_type": "news-brief",
+      "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STKS529_DATA_CENTERS_IN_SPACE_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -128,6 +204,31 @@
       "parser_mode": "rule"
     },
     {
+      "id": "2026-12-23-mit-technology-review-see-the-data-behind-our-investigation-of-deaths-at-the-bo",
+      "url_hash": "5a9800605d49b0f96b7de49b698617ca0e1a07c919e2fe1596776d2c021b9f82",
+      "canonical_url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border",
+      "title": "See the data behind our investigation of deaths at the border",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-23",
+      "updated_at": "2026-12-26T02:47:42+00:00",
+      "score": 8.47,
+      "difficulty": "B1",
+      "word_count": 683,
+      "read_time_min": 4,
+      "tags": [
+        "AI",
+        "APP",
+        "Border towers"
+      ],
+      "primary_category": "world-affairs",
+      "content_type": "deep-dive",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/AP22270725694999.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
       "id": "2026-12-22-mit-technology-review-the-download-the-years-worst-tech-and-biologys-ai-reckoni",
       "url_hash": "a05132543a45826558897604d27e13ca29c9279cb83c4c227c1790ebfe67e8e7",
       "canonical_url": "https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning",
@@ -175,6 +276,31 @@
       "primary_category": "culture-ideas",
       "content_type": "review",
       "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/261216_MostRead.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-22-mit-technology-review-ai-in-science-5-existential-questions-answered",
+      "url_hash": "4caad70aeebeb5e081c026cc0ed2278e693e004072284ccc57c04bb2d7010dc9",
+      "canonical_url": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered",
+      "title": "AI in science: 5 existential questions, answered",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-22",
+      "updated_at": "2026-12-26T02:47:42+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 2453,
+      "read_time_min": 13,
+      "tags": [
+        "AI",
+        "APP",
+        "Features and investigations"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "deep-dive",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/AI-2-_Spot-2a-thumb.jpg?resize=1200,600",
       "vocab_count": 12,
       "parser_mode": "rule"
     },

@@ -1,0 +1,459 @@
+{
+  "id": "2026-12-25-hacker-news-top-coinbase-hack-80m-stolen",
+  "url_hash": "7fb737792ab7bcbab679a560311684414baefb775d3f648542ff7e44de90fd1e",
+  "title": "Coinbase Hack – $80M+ Stolen",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "frostbyte64",
+  "published_at": "2026-12-25",
+  "original_url": "https://crypto.news/coinbase-confirms-corporate-funds-theft",
+  "cover_image": "https://media.crypto.news/2026/06/Coinbasenew2.webp",
+  "local_cover": "media/2026-12-25-hacker-news-top-coinbase-hack-80m-stolen/cover.webp",
+  "local_media": {
+    "https://media.crypto.news/2026/06/Coinbasenew2.webp": "media/2026-12-25-hacker-news-top-coinbase-hack-80m-stolen/cover.webp",
+    "https://media.crypto.news/2026/06/Coinbasenew2-1380x776.webp": "media/2026-12-25-hacker-news-top-coinbase-hack-80m-stolen/img_61772fb8.webp",
+    "https://crypto.news/banners/rail-assets/rail-app-icon.webp?v=1": "media/2026-12-25-hacker-news-top-coinbase-hack-80m-stolen/img_94ef0d35.webp"
+  },
+  "tags": [
+    "Coinbase",
+    "Business & Econ"
+  ],
+  "primary_category": "business-econ",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 863,
+  "read_time_min": 5,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-26T02:45:17+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Coinbase has confirmed that individuals exploited a vulnerability in its cryptocurrency trading platform to steal corporate funds, while maintaining that customer assets remain unaffected.",
+    "takeaways": [
+      "Coinbase has confirmed that individuals exploited a vulnerability in its cryptocurrency trading platform to steal corpo…",
+      "Coinbase maintains separate financial records for corporate assets and funds held on behalf of customers. Its quarterly…",
+      "The exchange has also introduced single-use signing keys across its Bitcoin cold wallets, with outgoing transactions tr…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-25。",
+    "structure": "全文 36 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "![Coinbase confirms corporate funds stolen amid reports of $80M in crypto withdrawals](https://media.crypto.news/2026/06/Coinbasenew2-1380x776.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "![Rail](https://crypto.news/banners/rail-assets/rail-app-icon.webp?v=1) The payment rail for your crypto. One card. Every chain. No limits. Spend with Apple Pay or Google Pay in 180+ countries.",
+      "zh": "![Rail](https://crypto.news/banners/rail-assets/rail-app-icon.webp?v=1) 您的加密货币的支付方式。一张卡。每一条链。没有限制。在 180 多个国家/地区使用 Apple Pay 或 Google Pay 进行消费。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Coinbase has confirmed that individuals exploited a vulnerability in its cryptocurrency trading platform to steal corporate funds, while maintaining that customer assets remain unaffected.",
+      "zh": "Coinbase 已确认，有人利用其加密货币交易平台中的漏洞窃取公司资金，同时坚称客户资产不受影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "- Coinbase confirmed corporate funds were stolen through a vulnerability in its platform.",
+      "zh": "- Coinbase 确认公司资金通过其平台的漏洞被盗。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "- Reports estimated $80 million in withdrawals, but Coinbase did not confirm the figure.",
+      "zh": "- 据报道估计提款金额为 8000 万美元，但 Coinbase 并未证实这一数字。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "- The withdrawn assets were reportedly converted into 38,000 ETH and 18.7 million DAI.",
+      "zh": "- 据报道，撤回的资产已转换为 38,000 ETH 和 1870 万 DAI。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "- Coinbase patched the vulnerability and is pursuing those responsible for the theft.",
+      "zh": "- Coinbase 修复了该漏洞，并正在追捕盗窃事件的责任人。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "- The exchange said customer funds, accounts and corporate operations remain unaffected.",
+      "zh": "- 该交易所表示，客户资金、账户和公司运营不受影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "In a December 25 statement on X, Coinbase Support addressed reports of suspicious cryptocurrency withdrawals involving nearly $80 million in digital assets. The exchange said it had resolved the underlying vulnerability and was working to recover the stolen funds.",
+      "zh": "在 12 月 25 日的 X 声明中，Coinbase 支持部门解决了涉及近 8000 万美元数字资产的可疑加密货币提款的报告。该交易所表示，它已经解决了潜在的漏洞，并正在努力追回被盗的资金。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "“There was no access to Coinbase systems or accounts. A small amount of Coinbase corporate cash was taken through a bug in the platform,” Coinbase stated.",
+      "zh": "Coinbase 表示：“无法访问 Coinbase 系统或账户。少量 Coinbase 公司现金是通过平台中的错误被盗取的。”",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Coinbase addresses reports of $80 million in crypto withdrawals",
+      "zh": "Coinbase 解决了 8000 万美元加密货币提款的报告",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "The exchange’s response followed reports of unusual cryptocurrency transactions involving several wallet addresses believed to be associated with the same entity.",
+      "zh": "该交易所的回应是在有报道称涉及多个钱包地址的异常加密货币交易据信与同一实体相关联后做出的。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "The initial report claimed that almost $80 million worth of digital assets had been withdrawn from Coinbase within a few hours. Most of the withdrawals consisted of USDC, alongside a smaller quantity of Coinbase Wrapped Bitcoin (cbBTC).",
+      "zh": "最初的报告称，价值近 8000 万美元的数字资产在几个小时内就从 Coinbase 被撤走。大部分提款都是 USDC，还有少量的 Coinbase Wrapped 比特币 (cbBTC)。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The withdrawn cryptocurrencies were subsequently exchanged for nearly 38,000 ETH, valued at $61 million at the time of the transactions, and 18.7 million DAI.",
+      "zh": "撤回的加密货币随后兑换了近 38,000 ETH（交易时价值 6100 万美元）和 1870 万 DAI。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Although Coinbase acknowledged that its corporate funds had been stolen, the company did not confirm the reported $80 million figure. Instead, it characterized the amount taken as a small portion of its corporate cash.",
+      "zh": "尽管 Coinbase 承认其公司资金被盗，但该公司并未证实所报道的 8000 万美元的数字。相反，该公司将这笔金额描述为公司现金的一小部分。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The exchange also did not specify whether the entire volume of cryptocurrency withdrawals identified in the report was connected to the platform vulnerability.",
+      "zh": "该交易所也没有具体说明报告中确定的加密货币提款总量是否与平台漏洞有关。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Coinbase patches vulnerability and begins recovery efforts",
+      "zh": "Coinbase 修补漏洞并开始恢复工作",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Coinbase said it had corrected the software bug that allowed individuals to withdraw company funds. However, the exchange did not disclose which platform function contained the vulnerability or how long the flaw had existed before its discovery.",
+      "zh": "Coinbase 表示，它已经纠正了允许个人提取公司资金的软件错误。不过，该交易所没有透露哪个平台功能包含该漏洞，也没有透露该漏洞在发现之前存在了多长时间。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "“The bug has been patched, and we are pursuing the individuals responsible and working to recover the funds,” the company said.",
+      "zh": "该公司表示：“该漏洞已被修复，我们正在追查责任人并努力追回资金。”",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Coinbase maintains separate financial records for corporate assets and funds held on behalf of customers. Its quarterly filing with the United States Securities and Exchange Commission showed that the company held $8.6 billion in cash and cash equivalents as of September 30, 2026.",
+      "zh": "Coinbase 为代表客户持有的公司资产和资金保留单独的财务记录。其向美国证券交易委员会提交的季度文件显示，截至 2026 年 9 月 30 日，该公司持有 86 亿美元现金和现金等价物。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Meanwhile, customer custodial funds stood at $4.46 billion, with an equivalent amount recorded as liabilities representing Coinbase’s obligation to return those funds to customers.",
+      "zh": "与此同时，客户托管资金为 44.6 亿美元，相当于 Coinbase 有义务将这些资金返还给客户的负债。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Coinbase also held or managed $376.65 billion worth of digital assets and payment stablecoins on behalf of customers at the end of September. Bitcoin accounted for $252.48 billion of that amount, followed by Ethereum at $53.25 billion.",
+      "zh": "截至 9 月底，Coinbase 还代表客户持有或管理价值 3766.5 亿美元的数字资产和支付稳定币。其中比特币占 2524.8 亿美元，其次是以太坊，占 532.5 亿美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Regarding the latest incident, Coinbase emphasized that “This incident does not impact Coinbase’s corporate operations, or any customer funds.”",
+      "zh": "对于最新事件，Coinbase强调，“该事件不会影响Coinbase的公司运营，或任何客户资金。”",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "How Coinbase safeguards customer cryptocurrency holdings",
+      "zh": "Coinbase 如何保护客户持有的加密货币",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Earlier in November, Coinbase outlined its security arrangements, explaining how it manages cryptocurrency holdings and monitors transfers between its wallets.",
+      "zh": "11 月初，Coinbase 概述了其安全安排，解释了其如何管理加密货币持有量并监控钱包之间的转账。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "At the time, the exchange disclosed that it kept more than 99% of customer assets in cold storage, where private keys remain offline. The remaining assets are held in internet-connected wallets to accommodate customers’ deposits and withdrawals.",
+      "zh": "当时，该交易所披露，其将超过 99% 的客户资产保存在冷库中，私钥仍处于离线状态。其余资产存放在联网钱包中，以适应客户的存款和取款。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Coinbase continually adjusts the balances of these wallets depending on demand, transferring excess funds into offline storage. Its institutional custody service, meanwhile, keeps assets entirely in cold storage with separate on-chain holdings.",
+      "zh": "Coinbase 根据需求不断调整这些钱包的余额，将多余的资金转移到离线存储中。与此同时，其机构托管服务将资产完全存放在冷库中，并进行单独的链上持有。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "The company also uses distributed cryptographic keys, transaction limits and monitoring systems to identify unusual withdrawal activity. When transfers trigger security alerts, its wallet operations team investigates before allowing the affected transactions to proceed.",
+      "zh": "该公司还使用分布式加密密钥、交易限制和监控系统来识别异常提款活动。当转账触发安全警报时，其钱包运营团队会进行调查，然后才允许受影响的交易继续进行。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "Coinbase can also suspend certain asset movements by taking transaction-signing keys offline. Under its custody policy, digital assets held on behalf of customers remain their property and are backed at a one-to-one ratio.",
+      "zh": "Coinbase 还可以通过使交易签名密钥离线来暂停某些资产移动。根据其托管政策，代表客户持有的数字资产仍然是其财产，并以一对一的比例提供支持。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Coinbase continues strengthening security infrastructure",
+      "zh": "Coinbase 继续加强安全基础设施",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "The latest incident follows a separate security disclosure involving one of Coinbase’s external identity verification providers.",
+      "zh": "最新事件是在涉及 Coinbase 外部身份验证提供商之一的单独安全披露之后发生的。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "On December 18, Coinbase confirmed that it had contacted customers affected by a data breach at AU10TIX. The provider detected unauthorized access to identity verification records on November 25, prompting Coinbase to notify potentially affected individuals directly.",
+      "zh": "12 月 18 日，Coinbase 确认已联系受 AU10TIX 数据泄露影响的客户。该提供商于 11 月 25 日检测到对身份验证记录的未经授权的访问，促使 Coinbase 直接通知可能受影响的个人。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Coinbase said the incident did not expose customer login credentials, Social Security numbers, banking details or payment information. The exchange had already removed AU10TIX from its list of identity verification providers on December 15.",
+      "zh": "Coinbase 表示，该事件并未暴露客户登录凭据、社会安全号码、银行详细信息或付款信息。该交易所已于 12 月 15 日将 AU10TIX 从其身份验证提供商列表中删除。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Beyond addressing vulnerabilities within its existing services, Coinbase has been working on cryptographic upgrades to protect digital assets against emerging security threats.",
+      "zh": "除了解决现有服务中的漏洞之外，Coinbase 还一直致力于加密升级，以保护数字资产免受新出现的安全威胁。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Chief Security Officer Jeff Lunglhofer disclosed on December 21 that 92% of Bitcoin stored on Coinbase had received protection against quantum computing and other known cryptographic attacks.",
+      "zh": "首席安全官 Jeff Lunglhofer 于 12 月 21 日透露，存储在 Coinbase 上的 92% 的比特币已获得针对量子计算和其他已知加密攻击的保护。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "The exchange has also introduced single-use signing keys across its Bitcoin cold wallets, with outgoing transactions triggering the migration of remaining funds to fresh addresses. Coinbase is targeting January 19, 2027, to complete its remaining Bitcoin migrations, while upgrades covering other digital assets are scheduled to continue through February.",
+      "zh": "该交易所还在其比特币冷钱包中引入了一次性签名密钥，传出交易会触发剩余资金迁移到新地址。 Coinbase 的目标是在 2027 年 1 月 19 日完成剩余的比特币迁移，而涵盖其他数字资产的升级计划将持续到 2 月份。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "on demand",
+      "surface": "on demand",
+      "context_en": "Coinbase continually adjusts the balances of these wallets depending on demand, transferring excess funds into offline storage.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "按需；一经要求",
+      "note": "外刊高频地道搭配",
+      "para_index": 26,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "on behalf of",
+      "surface": "on behalf of",
+      "context_en": "Coinbase maintains separate financial records for corporate assets and funds held on behalf of customers.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "代表",
+      "note": "外刊高频地道搭配",
+      "para_index": 19,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "individuals",
+      "surface": "individuals",
+      "context_en": "Coinbase has confirmed that individuals exploited a vulnerability in its cryptocurrency trading platform to steal corporate funds, while maintaining that customer assets remain unaffected.",
+      "phonetic": "/ˌɪndɪˈvɪdʒuəlz/",
+      "pos": "noun",
+      "meaning_zh": "一个人被认为是孤独的，而不是属于一群人。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "vulnerability",
+      "surface": "vulnerability",
+      "context_en": "Coinbase has confirmed that individuals exploited a vulnerability in its cryptocurrency trading platform to steal corporate funds, while maintaining that customer assets remain unaffected.",
+      "phonetic": "/ˌvʌlnəɹəˈbɪlɪti/",
+      "pos": "n.",
+      "meaning_zh": "容易受到攻击或伤害；虚弱或防御不力的状态或状况。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "cryptocurrency",
+      "surface": "cryptocurrency",
+      "context_en": "Coinbase has confirmed that individuals exploited a vulnerability in its cryptocurrency trading platform to steal corporate funds, while maintaining that customer assets remain unaffected.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "基于密码系统的数字货币。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "maintaining",
+      "surface": "maintaining",
+      "context_en": "Coinbase has confirmed that individuals exploited a vulnerability in its cryptocurrency trading platform to steal corporate funds, while maintaining that customer assets remain unaffected.",
+      "phonetic": "/meɪnˈteɪnɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "支持（某人）、支持或协助（某人）采取行动。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "unaffected",
+      "surface": "unaffected",
+      "context_en": "Coinbase has confirmed that individuals exploited a vulnerability in its cryptocurrency trading platform to steal corporate funds, while maintaining that customer assets remain unaffected.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "（非常罕见）不影响。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "withdrawals",
+      "surface": "withdrawals",
+      "context_en": "Reports estimated $80 million in withdrawals, but Coinbase did not confirm the figure.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "从某人那里接收某人先前托付给他们的东西。通常指的是金钱。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "reportedly",
+      "surface": "reportedly",
+      "context_en": "The withdrawn assets were reportedly converted into 38,000 ETH and 18.7 million DAI.",
+      "phonetic": "/ɹɪˈpɔːtɪdli/",
+      "pos": "adv.",
+      "meaning_zh": "根据报道或谣言；据推测。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "responsible",
+      "surface": "responsible",
+      "context_en": "Coinbase patched the vulnerability and is pursuing those responsible for the theft.",
+      "phonetic": "/ɹɪˈspɒnsəbl̩/",
+      "pos": "adj.",
+      "meaning_zh": "（后接“for”）有义务照顾某事；对所实施的行为或其后果负责；负责；服从，特别是在法律或政治上。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "operations",
+      "surface": "operations",
+      "context_en": "The exchange said customer funds, accounts and corporate operations remain unaffected.",
+      "phonetic": "/ˌɒpəˈɹeɪʃənz/",
+      "pos": "noun",
+      "meaning_zh": "设备执行其功能的方法。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "suspicious",
+      "surface": "suspicious",
+      "context_en": "In a December 25 statement on X, Coinbase Support addressed reports of suspicious cryptocurrency withdrawals involving nearly $80 million in digital assets.",
+      "phonetic": "/səˈspɪ.ʃəs/",
+      "pos": "adj.",
+      "meaning_zh": "引起怀疑。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 2,
+      "en": "Coinbase has confirmed that individuals exploited a vulnerability in its cryptocurrency trading platform to steal corporate funds, while maintaining that customer assets remain unaffected.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while, that) · 共 24 词",
+      "zh": "Coinbase 已确认，有人利用其加密货币交易平台中的漏洞窃取公司资金，同时坚称客户资产不受影响。"
+    },
+    {
+      "id": "s2",
+      "para_index": 19,
+      "en": "Its quarterly filing with the United States Securities and Exchange Commission showed that the company held $8.6 billion in cash and cash equivalents as of September 30, 2026.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 28 词",
+      "zh": "其向美国证券交易委员会提交的季度文件显示，截至 2026 年 9 月 30 日，该公司持有 86 亿美元现金和现金等价物。"
+    },
+    {
+      "id": "s3",
+      "para_index": 34,
+      "en": "Chief Security Officer Jeff Lunglhofer disclosed on December 21 that 92% of Bitcoin stored on Coinbase had received protection against quantum computing and other known cryptographic attacks.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 27 词",
+      "zh": "首席安全官 Jeff Lunglhofer 于 12 月 21 日透露，存储在 Coinbase 上的 92% 的比特币已获得针对量子计算和其他已知加密攻击的保护。"
+    },
+    {
+      "id": "s4",
+      "para_index": 35,
+      "en": "The exchange has also introduced single-use signing keys across its Bitcoin cold wallets, with outgoing transactions triggering the migration of remaining funds to fresh addresses.",
+      "structure": "并列/分句结构 · 共 25 词",
+      "zh": "该交易所还在其比特币冷钱包中引入了一次性签名密钥，传出交易会触发剩余资金迁移到新地址。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

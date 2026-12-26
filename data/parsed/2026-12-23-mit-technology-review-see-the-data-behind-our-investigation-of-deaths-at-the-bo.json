@@ -1,0 +1,350 @@
+{
+  "id": "2026-12-23-mit-technology-review-see-the-data-behind-our-investigation-of-deaths-at-the-bo",
+  "url_hash": "5a9800605d49b0f96b7de49b698617ca0e1a07c919e2fe1596776d2c021b9f82",
+  "title": "See the data behind our investigation of deaths at the border",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "James O'Donnell",
+  "published_at": "2026-12-23",
+  "original_url": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/AP22270725694999.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-23-mit-technology-review-see-the-data-behind-our-investigation-of-deaths-at-the-bo/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/AP22270725694999.jpg?resize=1200,600": "media/2026-12-23-mit-technology-review-see-the-data-behind-our-investigation-of-deaths-at-the-bo/cover.webp"
+  },
+  "tags": [
+    "AI",
+    "APP",
+    "Border towers"
+  ],
+  "primary_category": "world-affairs",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 683,
+  "read_time_min": 4,
+  "score": 8.47,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-26T02:46:54+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data. Now, MIT Technology Review is making that dat…",
+    "takeaways": [
+      "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches t…",
+      "To access the records and view our guide to them, visit our GitHub.",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-23。",
+    "structure": "全文 18 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data. Now, MIT Technology Review is making that data accessible for others to analyze and build upon. We believe this information could be broadly useful to a variety of researchers, including forensic anthropologists identifying remains and people working on immigration policy.",
+      "zh": "我们对为什么在美国和墨西哥边境使用该国最先进的监控技术监视人们死亡的情况进行调查，这意味着我们需要使用大量数据。现在，《麻省理工学院技术评论》正在将这些数据提供给其他人进行分析和构建。我们相信这些信息可能对各种研究人员广泛有用，包括鉴定遗骸的法医人类学家和从事移民政策工作的人员。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Our dataset includes records on surveillance towers and the locations of human remains found along the border. Our surveillance tower records originated with data from the Electronic Frontier Foundation. We built upon EFF's records by analyzing satellite imagery for each tower to determine when it was built and when, if ever, it was moved or taken down.",
+      "zh": "我们的数据集包括监视塔的记录以及边境沿线发现的人类遗骸的位置。我们的监控塔记录源自电子前沿基金会的数据。我们根据 EFF 的记录，分析每座塔的卫星图像，以确定其建造时间以及何时（如果有的话）被移动或拆除。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "This story is part of Dying on Camera, a collaboration between MIT Technology Review and Times of San Diego. Journalists in both newsrooms spent the past year examining the failures of border surveillance technology and uncovering the stories of the people who die in the borderlands.",
+      "zh": "这个故事是《Dying on Camera》的一部分，该书是《MIT 科技评论》和《圣地亚哥时报》合作出版的。过去一年里，两个新闻编辑室的记者都在研究边境监控技术的失败，并揭露在边境地区死亡的人们的故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "For information on where and when people died crossing the border, we relied on records collected by existing groups—like the nonprofit No More Deaths and the Pima County Office of the Medical Examiner in Arizona—but also requested some ourselves. We received more than 4,000 pages of documents from 14 different sheriff's offices in Texas, a state where migrant deaths have historically been undercounted. The newly requested records helped us analyze more than 1,000 deaths that had not been publicly documented.",
+      "zh": "对于人们在越过边境时死亡的地点和时间的信息，我们依赖于现有团体收集的记录，例如非营利组织“不再死亡”和亚利桑那州皮马县法医办公室，但我们自己也要求提供一些记录。我们收到了来自德克萨斯州 14 个不同治安官办公室的 4,000 多页文件，该州的移民死亡人数历来被低估。新请求的记录帮助我们分析了 1,000 多起尚未公开记录的死亡事件。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "We are now making public our analysis of all these records. In it, MIT Technology Review plotted every known case where someone died within the range of a tower since 2015. It includes details on each case, including the distance from the tower to the place where a body was found and whether or not the tower is thought to have had a clear view of where the individual died. This analysis is what's behind our interactive map of deaths along the border, but we are now making it available as a standalone dataset.",
+      "zh": "我们现在公开对所有这些记录的分析。 《MIT 科技评论》在其中绘制了自 2015 年以来每一个已知的有人在塔楼范围内死亡的案例。其中包括每个案例的详细信息，包括从塔楼到发现尸体的地点的距离，以及塔楼是否被认为可以清楚地看到死者的死亡地点。这种分析是我们边境死亡人数交互式地图的基础，但我们现在将其作为独立的数据集提供。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Additional records include the original documents received from the various sheriff’s offices in Texas, the full database of migrant deaths (which includes cases where the individual was not found near a tower), and records that indicate where each surveillance tower is located, when it was first built, and how much of its theoretical surveillance area is actually visible and not blocked by the nearby terrain. These can be made available on request.",
+      "zh": "其他记录包括从德克萨斯州各个治安官办公室收到的原始文件、移民死亡的完整数据库（其中包括在塔附近没有发现该人的案例），以及表明每个监视塔的位置、首次建造时间以及其理论监视区域有多少实际上可见且未被附近地形阻挡的记录。这些可以根据要求提供。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "According to several officials at Customs and Border Protection, the government has never performed a comparable analysis to understand how many individuals have died where its cameras watch or to identify the broader gaps in its virtual wall system.",
+      "zh": "据海关和边境保护局的几位官员称，政府从未进行过类似的分析来了解在其摄像头监视下有多少人死亡，或确定其虚拟墙系统中更广泛的漏洞。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "In a recent follow-up investigation, we revealed that local law enforcement agencies tasked with investigating these deaths do not request or review footage from the cameras, even when people died in plain view of them. Investigators from more than a dozen agencies across California, Texas, and New Mexico told MIT Technology Review and Times of San Diego that they’ve never reviewed such footage, despite it being typical in other death investigations.",
+      "zh": "在最近的一项后续调查中，我们透露，负责调查这些死亡事件的当地执法机构不会要求或查看摄像机的录像，即使人们在众目睽睽之下死亡。来自加利福尼亚州、德克萨斯州和新墨西哥州十多个机构的调查人员告诉《MIT 科技评论》和《圣地亚哥时报》，他们从未看过这样的镜头，尽管它在其他死亡调查中很常见。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Investigators, such as medical examiners or law enforcement officials, can now use records made public by MIT Technology Review to identify which surveillance systems may have been watching a particular death, and then request relevant footage or data from the government.",
+      "zh": "法医或执法官员等调查人员现在可以使用《麻省理工学院技术评论》公开的记录来识别哪些监视系统可能正在监视特定的死亡事件，然后向政府请求相关镜头或数据。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "To access the records and view our guide to them, visit our GitHub.",
+      "zh": "要访问记录并查看我们的指南，请访问我们的 GitHub。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "zh": "一份具有里程碑意义的报告预测人工智能将在 2030 年终结。我们检查了它是否步入正轨",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The technical forecasts in “AI 2027” are mostly accurate. But we’ll see if its wilder predictions are prescient or science fiction.",
+      "zh": "《AI 2027》中的技术预测大多是准确的。但我们会看看它的更疯狂的预测是有先见之明还是科幻小说。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "investigation",
+      "surface": "investigation",
+      "context_en": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data.",
+      "phonetic": "/ɪnˌvɛstəˈɡeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "调查行为；调查或跟进的过程；研究，尤其是耐心或彻底的询问或检查",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "surveillance",
+      "surface": "surveillance",
+      "context_en": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data.",
+      "phonetic": "/səɹˈveɪ.ləns/",
+      "pos": "n.",
+      "meaning_zh": "密切观察个人或群体；受到怀疑的人。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "accessible",
+      "surface": "accessible",
+      "context_en": "Now, MIT Technology Review is making that data accessible for others to analyze and build upon.",
+      "phonetic": "/əkˈsɛs.ə.bəl/",
+      "pos": "adj.",
+      "meaning_zh": "易于访问或接近。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "information",
+      "surface": "information",
+      "context_en": "We believe this information could be broadly useful to a variety of researchers, including forensic anthropologists identifying remains and people working on immigration policy.",
+      "phonetic": "/ˌɪnfəˈmeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "解决不确定性的东西；任何回答“给定实体是什么”问题的东西。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "researchers",
+      "surface": "researchers",
+      "context_en": "We believe this information could be broadly useful to a variety of researchers, including forensic anthropologists identifying remains and people working on immigration policy.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "originated",
+      "surface": "originated",
+      "context_en": "Our surveillance tower records originated with data from the Electronic Frontier Foundation.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "使存在，使存在；产生，发起。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "electronic",
+      "surface": "Electronic",
+      "context_en": "Our surveillance tower records originated with data from the Electronic Frontier Foundation.",
+      "phonetic": "/ɪˌlɛkˈtɹɒn.ɪk/",
+      "pos": "adj.",
+      "meaning_zh": "：属于或关于一个或多个电子。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "foundation",
+      "surface": "Foundation",
+      "context_en": "Our surveillance tower records originated with data from the Electronic Frontier Foundation.",
+      "phonetic": "/faʊnˈdeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "建立、固定、建立或开始建立的行为。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "collaboration",
+      "surface": "collaboration",
+      "context_en": "This story is part of Dying on Camera, a collaboration between MIT Technology Review and Times of San Diego.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "合作",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "journalists",
+      "surface": "Journalists",
+      "context_en": "Journalists in both newsrooms spent the past year examining the failures of border surveillance technology and uncovering the stories of the people who die in the borderlands.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "个人日记的保管者，定期在日记中写作。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "uncovering",
+      "surface": "uncovering",
+      "context_en": "Journalists in both newsrooms spent the past year examining the failures of border surveillance technology and uncovering the stories of the people who die in the borderlands.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "从中拆下盖子。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Our investigation into why people are dying where some of the country’s most advanced surveillance technology watches the US-Mexico border meant we worked with lots of data.",
+      "structure": "简单句结构 · 共 27 词",
+      "zh": "我们对为什么在美国和墨西哥边境使用该国最先进的监控技术监视人们死亡的情况进行调查，这意味着我们需要使用大量数据。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "We believe this information could be broadly useful to a variety of researchers, including forensic anthropologists identifying remains and people working on immigration policy.",
+      "structure": "并列/分句结构 · 共 24 词",
+      "zh": "我们相信这些信息可能对各种研究人员广泛有用，包括鉴定遗骸的法医人类学家和从事移民政策工作的人员。"
+    },
+    {
+      "id": "s3",
+      "para_index": 1,
+      "en": "We built upon EFF's records by analyzing satellite imagery for each tower to determine when it was built and when, if ever, it was moved or taken down.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, when) · 共 28 词",
+      "zh": "我们根据 EFF 的记录，分析每座塔的卫星图像，以确定其建造时间以及何时（如果有的话）被移动或拆除。"
+    },
+    {
+      "id": "s4",
+      "para_index": 2,
+      "en": "Journalists in both newsrooms spent the past year examining the failures of border surveillance technology and uncovering the stories of the people who die in the borderlands.",
+      "structure": "简单句结构 · 含定语/状语引导词 (who) · 共 27 词",
+      "zh": "过去一年里，两个新闻编辑室的记者都在研究边境监控技术的失败，并揭露在边境地区死亡的人们的故事。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

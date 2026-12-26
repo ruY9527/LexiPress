@@ -1,0 +1,570 @@
+{
+  "id": "2026-12-24-the-verge-the-night-sky-is-not-your-server-farm",
+  "url_hash": "34700f698502ae967394cb0a9a04d1781e24ae99e76f21bebb3fcae4d357b15a",
+  "title": "The night sky is not your server farm",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Georgina Torbet",
+  "published_at": "2026-12-24",
+  "original_url": "https://www.theverge.com/science/1058124/spacex-orbital-data-centers-starmind-astronomy-night-sky",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STKS529_DATA_CENTERS_IN_SPACE_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "local_cover": "media/2026-12-24-the-verge-the-night-sky-is-not-your-server-farm/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STKS529_DATA_CENTERS_IN_SPACE_B.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200": "media/2026-12-24-the-verge-the-night-sky-is-not-your-server-farm/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STKS529_DATA_CENTERS_IN_SPACE_B.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400": "media/2026-12-24-the-verge-the-night-sky-is-not-your-server-farm/img_721b906f.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/gettyimages-2269595068.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-24-the-verge-the-night-sky-is-not-your-server-farm/img_36a40c70.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/nasa-roman-first-images-carina-featured.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-24-the-verge-the-night-sky-is-not-your-server-farm/img_471fbe70.webp"
+  },
+  "tags": [
+    "AI",
+    "Report",
+    "Science",
+    "Space"
+  ],
+  "primary_category": "science",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 2218,
+  "read_time_min": 12,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-26T02:46:20+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Everyone hates data centers. Or at least everyone hates having data centers near them. But we all apparently want more and more compute power, so what’s the solution?",
+    "takeaways": [
+      "Everyone hates data centers. Or at least everyone hates having data centers near them. But we all apparently want more…",
+      "Then there’s the problem of communication between satellites. SpaceX says the Starmind project will use laser-based com…",
+      "“The sky does not belong to any individual, certainly not to any company, or to any nation,” says Agüeros. “You’re talk…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-24。",
+    "structure": "全文 54 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Everyone hates data centers. Or at least everyone hates having data centers near them. But we all apparently want more and more compute power, so what’s the solution?",
+      "zh": "每个人都讨厌数据中心。或者至少每个人都讨厌在他们附近建数据中心。但我们显然都想要越来越多的计算能力，那么解决方案是什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "The night sky is not your server farm",
+      "zh": "夜空不是你的服务器场",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Tech companies want to dodge NIMBY backlash by launching giant data centers into orbit. Scientists warn we’re trading local problems for a global catastrophe.",
+      "zh": "科技公司希望通过将巨型数据中心送入轨道来避免邻避的强烈反对。科学家警告说，我们正在用局部问题换取全球灾难。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![STKS529_DATA_CENTERS_IN_SPACE_B](https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/STKS529_DATA_CENTERS_IN_SPACE_B.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Why not just blast the data centers where no one is living? Put them in orbit. Problem solved.",
+      "zh": "为什么不直接炸毁无人居住的数据中心呢？将它们送入轨道。问题解决了。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "That’s what SpaceX plans to do, having recently received approval from the Federal Communications Commission to launch up to 1 million data center satellites into a sun-synchronous low Earth orbit as part of its Starmind program.",
+      "zh": "这就是 SpaceX 计划做的事情，作为其 Starmind 计划的一部分，SpaceX 最近获得了美国联邦通信委员会的批准，将多达 100 万颗数据中心卫星发射到太阳同步近地轨道。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "The FCC seems to have fully drunk the orbital data center Kool-Aid, promising that the plan will “bring the human race closer to a Kardashev II civilization” — a reference to a theoretical measurement of an alien civilization’s development in terms of its ability to harness the energy output of its home star — with Chairman Brendan Carr calling it a “bold new frontier for the computing infrastructure needed to power America’s leadership and growth.”",
+      "zh": "美国联邦通信委员会似乎已经喝醉了轨道数据中心的酷爱计划，承诺该计划将“让人类更接近卡尔达肖夫二号文明”——这是指根据其利用母星能量输出的能力来衡量外星文明发展的理论衡量标准——主席布伦丹·卡尔称其为“推动美国领导力和增长所需的计算基础设施的大胆新领域”。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Outside the federal government, however, experts are dubious that the technology is actually ready. Finance watchers aren’t sure it makes economic sense. And astronomers are horrified by the damage that could be done to the night sky. Because all of that potential compute power could scar the night sky, as well as hamstring our ability to learn about the cosmos around us.",
+      "zh": "然而，在联邦政府之外，专家们怀疑这项技术是否真的已经准备好。金融观察人士不确定这是否具有经济意义。天文学家对夜空可能遭受的破坏感到震惊。因为所有潜在的计算能力可能会损害夜空，并削弱我们了解周围宇宙的能力。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "A classic land grab",
+      "zh": "经典的抢地行为",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Plenty of people have expressed skepticism about the 1 million satellites number, seeing it as deeply unrealistic. There are issues with orbital data centers from the cost of launch to difficulties in maintenance — not to mention dealing with space radiation — but the biggest obstacle is cooling.",
+      "zh": "许多人对 100 万颗卫星的数字表示怀疑，认为这个数字非常不现实。轨道数据中心存在从发射成本到维护困难等问题，更不用说处理空间辐射了，但最大的障碍是冷却。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "SpaceX has a history of wildly overstating its aims and putting forward unrealistic timelines, but “If even some tiny part of this comes true,” astronomer Andy Lawrence of the University of Edinburgh tells The Verge, “it’s not good news.”",
+      "zh": "SpaceX 历来夸大其目标并提出不切实际的时间表，但爱丁堡大学的天文学家安迪·劳伦斯 (Andy Lawrence) 告诉 The Verge，“即使其中的一小部分实现了，这也不是好消息。”",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "He says the SpaceX move could be seen as “a classic land grab,” with companies rushing to lay claim to particular orbits without concern for the environmental impacts: “It’s treating a common good as something you can just go and grab and trash.”",
+      "zh": "他表示，SpaceX 的举动可以被视为“典型的土地掠夺”，各公司争先恐后地声称拥有特定的轨道，而不关心环境影响：“它把公共利益视为你可以直接去抢夺和扔掉的东西。”",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "There are currently over 17,000 active satellites in orbit around our planet, and astronomers are worried both about the sheer number of objects being sent into orbit and the possibility of overcrowding.",
+      "zh": "目前，我们星球周围的轨道上有超过 17,000 颗活跃卫星，天文学家担心被送入轨道的物体数量庞大以及过度拥挤的可能性。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "That number could increase by a factor of 10 within the next few years, not only because of SpaceX, but also rivals like Amazon launching its Leo internet satellites and many other startups getting in on the action as well. Soon, when you look up at night, you’ll likely see more satellites than stars — as is already the case in some towns.",
+      "zh": "未来几年内，这个数字可能会增加 10 倍，这不仅是因为 SpaceX，还因为亚马逊等竞争对手发射了 Leo 互联网卫星，以及许多其他初创公司也加入了这一行动。很快，当你在晚上抬头时，你可能会看到比星星还多的卫星——就像一些城镇已经发生的情况一样。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "All of that metal whizzing around in space bounces light back toward Earth and causes streaks in images and interruptions in astronomical data. Right now, those interruptions can be mitigated, but if the predicted boom in satellite numbers occurs, “basically, we go from an annoyance” to something “that could be a disaster for optical astronomy,” says Olivier Hainaut of the European Southern Observatory (ESO), an expert in light pollution caused by satellites.",
+      "zh": "所有在太空中呼啸而过的金属都会将光线反射回地球，并导致图像中出现条纹和天文数据中断。目前，这些干扰可以得到缓解，但如果卫星数量出现预期的激增，“基本上，我们就会从烦恼”变成“对光学天文学来说可能是一场灾难”，欧洲南方天文台（ESO）的卫星光污染专家奥利维尔·埃诺（Olivier Hainaut）说。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "![A SpaceX rocket launch exhaust plume lights up the twilight sky above a highway. Maintaining tens of thousands of orbital data center satellites could require a few rocket launches every day, raising fresh concerns about atmospheric damage and ozone depletion.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/gettyimages-2269595068.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The unbearable chonk of data centers",
+      "zh": "数据中心难以忍受的拥挤",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "SpaceX’s orbital data centers will also be noticeably larger than the average satellite. Each satellite will be around 75 meters across, compared to the couple of meters typical for a Starlink satellite, and will weigh over 2 metric tons. The mass of each satellite is constrained by what can be realistically launched by available rockets, so an individual satellite will still be much smaller than a typical data center on the ground, which is why SpaceX will need to launch so many of them for this to be feasible.",
+      "zh": "SpaceX 的轨道数据中心也将明显大于普通卫星。每颗卫星的直径约为 75 米，而星链卫星的直径通常为几米，重量将超过 2 吨。每颗卫星的质量都受到可用火箭实际发射能力的限制，因此单个卫星仍然比地面上的典型数据中心小得多，这就是为什么 SpaceX 需要发射如此多的卫星才能实现这一目标。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "While developments in technology have allowed many types of satellites to shrink, with small sats capable of doing science coming in sizes as small as suitcases, the essential advantage of putting a data center in space is access to sunlight — and for that, you need large solar panels.",
+      "zh": "虽然技术的发展使许多类型的卫星变得越来越小，能够进行科学研究的小型卫星的尺寸只有手提箱那么小，但将数据中心放置在太空中的基本优势是获得阳光——为此，您需要大型太阳能电池板。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "“It’s treating a common good as something you can just go and grab and trash.”",
+      "zh": "“它将共同利益视为你可以随手抓走和扔掉的东西。”",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "“The issue with data centers is that they need huge solar panels to power the computers. And all that power that goes in needs to go out as heat, and therefore they will also need huge radiators,” explains Hainaut.",
+      "zh": "“数据中心的问题在于，它们需要巨大的太阳能电池板来为计算机供电。所有输入的电力都需要以热量的形式散发出去，因此它们还需要巨大的散热器，”海诺解释道。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "When it comes to light pollution, not all satellites are created equal. The factors that affect brightness are complex, including a satellite’s size, its material color and reflectiveness, its orientation, and its altitude. Satellites that are closer to Earth will be brighter, but will also move faster, which makes them less disruptive to astronomical images.",
+      "zh": "就光污染而言，并非所有卫星都是一样的。影响亮度的因素很复杂，包括卫星的大小、材料颜色和反射率、方向和高度。距离地球越近的卫星会更亮，但移动速度也会更快，这使得它们对天文图像的干扰较小。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "SpaceX’s proposed data centers will sit at higher altitudes than Starlink satellites, so they would be visible for a longer time.",
+      "zh": "SpaceX 提议的数据中心将位于比星链卫星更高的高度，因此它们的可见时间会更长。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Hope is not a plan",
+      "zh": "希望不是计划",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "In trying to model the potential effects of these satellites on astronomical observations, however, Hainaut and his colleagues ran into a problem. SpaceX hasn’t publicly shared the technical details of its proposed hardware: “All we have at this stage is some 3D renderings on a SpaceX webpage,” he says. “We can reverse engineer to a certain point from an image, but we don’t have hard data.”",
+      "zh": "然而，在试图模拟这些卫星对天文观测的潜在影响时，海诺和他的同事遇到了一个问题。 SpaceX 尚未公开分享其拟议硬件的技术细节：“现阶段我们拥有的只是 SpaceX 网页上的一些 3D 渲染图，”他说。 “我们可以对图像中的某个点进行逆向工程，但我们没有硬数据。”",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Proponents of the data-centers-in-orbit plan argue that satellites will be aligned so that their solar panels face the sun for maximum energy collection, minimizing the reflections toward Earth. Ideally they’ll make use of some kind of coating to reduce the amount of light they reflect. But it’s impossible to tell the extent of the tradeoff between size and attitude without information about exactly how the satellites will be constructed and how they’ll be operated.",
+      "zh": "在轨数据中心计划的支持者认为，卫星将被对齐，使其太阳能电池板面向太阳，以最大限度地收集能量，最大限度地减少对地球的反射。理想情况下，它们会利用某种涂层来减少反射的光量。但如果没有关于卫星将如何建造和如何操作的确切信息，就不可能判断尺寸和姿态之间的权衡程度。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "The sticky technical issues include the fact that it’s extraordinarily expensive to repair or upgrade anything in orbit, which is why even precious and beloved instruments like the Hubble Space Telescope are only repaired in exceptional circumstances. And if newer, more efficient chips come along after a data center satellite is deployed, which they almost certainly will, they can’t simply be retrofitted into the existing hardware.",
+      "zh": "棘手的技术问题包括修理或升级轨道上的任何东西都非常昂贵，这就是为什么即使是像哈勃太空望远镜这样珍贵和受人喜爱的仪器也只能在特殊情况下进行修理。如果数据中心卫星部署后出现更新、更高效的芯片（几乎肯定会出现），那么它们就不能简单地改装到现有硬件中。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Then there’s the problem of communication between satellites. SpaceX says the Starmind project will use laser-based communications, which is a thing, but is far from established technology.",
+      "zh": "然后是卫星之间的通信问题。 SpaceX 表示 Starmind 项目将使用基于激光的通信，这是一个事实，但距离成熟的技术还很远。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "There’s a kind of techno-optimism that says new developments will come along that will enable the proposed satellites to be less disruptive to the space environment. But this underestimates the huge technological challenges of launching anything into orbit. “Nothing gets better when you put it in space. The environment is not great for anything,” points out Marcel Agüeros, president of the American Astronomical Society (AAS).",
+      "zh": "有一种技术乐观主义认为，新的发展将会出现，这将使拟议的卫星对太空环境的破坏更少。但这低估了将任何东西发射到轨道的巨大技术挑战。美国天文学会 (AAS) 主席马塞尔·阿奎罗斯 (Marcel Agüeros) 指出：“当你把它放入太空时，一切都不会变得更好。那里的环境对任何事情都不利。”",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Experts call for concrete plans for how to deal with issues like the disposal of excess heat and the development of sufficiently efficient solar panels. And sheer optimism will not suffice for addressing technical challenges, Agüeros says. “Hope is not a plan. So the plan needs to include some discussion of how you’re going to address some of these very fundamental questions.”",
+      "zh": "专家呼吁制定具体计划，解决如何处理余热和开发足够高效的太阳能电池板等问题。阿圭罗斯说，纯粹的乐观不足以解决技术挑战。 “希望不是计划。因此计划需要包括一些讨论，讨论如何解决其中一些非常基本的问题。”",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "![An image of the Carina Nebula Complex from NASA’s Roman Space Telescope](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/nasa-roman-first-images-carina-featured.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Emitting all night long",
+      "zh": "整夜散发",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "The brightness isn’t the only issue. It’s also all that pesky heat these orbital data centers generate, which causes many problems. In data centers on the Earth’s surface, that heat is carried away by water cooling systems, which is why they’re such water guzzlers. In space, that infrared radiation is a problem for astronomy too, as waste heat “would increase the infrared background of the sky and threaten the efficacy of sensitive instruments used in regular astronomy research,” the AAS warns.",
+      "zh": "亮度并不是唯一的问题。这些轨道数据中心产生的令人讨厌的热量也导致了许多问题。在地球表面的数据中心中，热量由水冷却系统带走，这就是它们如此耗水的原因。美国宇航局警告说，在太空中，红外辐射对天文学来说也是一个问题，因为废热“会增加天空的红外背景，威胁到常规天文学研究中使用的敏感仪器的功效”。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Data centers will be pumping out heat constantly, and satellites also generate radio noise, which impacts radio astronomy. Put together, all of these emissions from satellites “would hinder humankind’s ability to observe faint cosmic targets, like far-away galaxies, some Earth-like planets around other stars, and even asteroids potentially dangerous to Earth,” says the ESO.",
+      "zh": "数据中心将不断散发热量，卫星也会产生射电噪声，这会影响射电天文学。欧洲南方天文台表示，总而言之，卫星发出的所有这些辐射“将阻碍人类观察微弱宇宙目标的能力，例如遥远的星系、其他恒星周围的一些类地行星，甚至对地球有潜在危险的小行星”。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Rocket launches every day forever",
+      "zh": "火箭永远每天发射",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "Experts are also worried about the number of rocket launches this plan involves.",
+      "zh": "专家们还对该计划涉及的火箭发射次数感到担忧。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "Not only does placing tens of thousands of satellites into orbit require a large number of launches, but maintaining them requires even more. That’s because satellites break, fall into lower orbits, and degrade over time. When they are no longer in use, they need to be disposed of by bringing them down so they burn up in the atmosphere, lest they become space junk — which SpaceX has at least been diligent about with its Starlink satellites. So each data center satellite will eventually need to be replaced — typically every five to 10 years.",
+      "zh": "不仅将数以万计的卫星送入轨道需要大量的发射，而且维护它们也需要更多的发射。这是因为卫星会破裂，落入较低的轨道，并随着时间的推移而退化。当它们不再使用时，需要将它们击落，在大气中燃烧，以免它们成为太空垃圾——SpaceX 至少在其星链卫星上一直在努力做到这一点。因此，每颗数据中心卫星最终都需要更换——通常每五到十年更换一次。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "The math on that doesn’t look great. Even with the more conservative estimate of 100,000 satellites in orbit in the next decade, if these last 10 years each, that means 10,000 satellites need to be launched per year. “It’s a few rocket launches every day, forever,” says Hainaut.",
+      "zh": "数学看起来不太好。即使更保守地估计未来十年将有 100,000 颗卫星在轨道上运行，如果每个持续 10 年，也意味着每年需要发射 10,000 颗卫星。 “每天都会有几次火箭发射，永远如此，”海诺说。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "“Nothing gets better when you put it in space. The environment is not great for anything.”",
+      "zh": "“当你把它放在太空中时，一切都不会变得更好。环境对任何东西都不好。”",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "And while emissions from rocket launches currently pale in comparison to emissions from sources like the aviation industry, that will change as the pace of rocket launches ramps up. That involves not only carbon dioxide created when rocket fuel is burnt, but also damage to the atmosphere done by chemicals deposited into the air as a rocket rises.",
+      "zh": "虽然目前火箭发射的排放量与航空业等来源的排放量相比相形见绌，但随着火箭发射步伐的加快，这种情况将会改变。这不仅涉及火箭燃料燃烧时产生的二氧化碳，还涉及火箭上升时沉积到空气中的化学物质对大气造成的破坏。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Aluminium is a particular worry, as are chlorine and black soot. “We know that aluminium, in the form of aluminium oxide, interferes with the ozone layer,” says Hainaut.",
+      "zh": "铝尤其令人担忧，氯和黑烟灰也是如此。 “我们知道，以氧化铝形式存在的铝会干扰臭氧层，”海诺说。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "The effects of rocket emissions on the ozone layer is an understudied topic, but the evidence so far doesn’t look good. Halting the depletion of the ozone layer since the 1980s was one of the great environmental achievements of recent decades. Now, we risk undoing that progress by ramping up rocket launches to staggering new levels.",
+      "zh": "火箭排放对臭氧层的影响是一个尚未得到充分研究的话题，但迄今为止的证据看起来并不好。自 20 世纪 80 年代以来阻止臭氧层消耗是近几十年来在环境方面取得的伟大成就之一。现在，我们冒着毁掉这一进展的风险，将火箭发射增加到惊人的新水平。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "We have sunlight at home",
+      "zh": "我们家有阳光",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "The push for orbital data centers “is partially a response to the rejection of data centers in people’s backyards. I think we’ve seen in the US elections that was a major concern for people,” Agüeros says. He is certainly sympathetic to that view, but displacing the issue into orbit won’t make it go away: “I would just say this is everyone’s backyard,” he points out.",
+      "zh": "推动轨道数据中心的发展“部分是对人们拒绝在后院建立数据中心的回应。我认为我们在美国大选中看到了人们最关心的问题，”阿圭罗斯说。他当然赞同这种观点，但将这个问题转移到轨道上并不会让它消失：“我只想说这是每个人的后院，”他指出。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "There are plenty of ways that data centers on the ground could be made less environmentally and personally harmful, from reducing their use of water with closed-loop systems to building them farther from populated areas to reduce the noises that plague local communities. Ultimately, trying to meet an ever-increasing demand for computational power will always come at a cost. But with sufficient political will, some of the destructive effects could be lessened through regulation.",
+      "zh": "有很多方法可以减少地面数据中心对环境和个人的危害，从利用闭环系统减少用水量，到将数据中心建在远离人口稠密地区的地方，以减少困扰当地社区的噪音。最终，试图满足对计算能力不断增长的需求总是要付出代价的。但只要有足够的政治意愿，一些破坏性影响就可以通过监管来减轻。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "Pushing data centers into orbit just means that those destructive effects will be harder to manage and will affect the entire globe. And for what benefit?",
+      "zh": "将数据中心推入轨道只会意味着这些破坏性影响将更难以管理，并将影响整个全球。又有什么好处呢？",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "“It’s silly, in the sense that we have sunlight on Earth,” Hainaut says, suggesting that investment could be made into creating more efficient solar panels, for example.",
+      "zh": "埃诺特说：“从某种意义上说，这很愚蠢，因为地球上有阳光。”他建议可以投资制造更高效的太阳能电池板。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "Lawrence isn’t convinced of the case in favor of orbital data centers either. “We can certainly have a booming technological economy without trashing space,” he says.",
+      "zh": "劳伦斯也不相信有利于轨道数据中心的情况。 “我们当然可以在不浪费空间的情况下拥有蓬勃发展的技术经济，”他说。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "A right to the sky",
+      "zh": "天空的权利",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "Light pollution from satellites is complicated, but “we understand the problem a lot better than we did a few years ago,” Hainaut says, thanks to dedicated research and better communications with engineers.",
+      "zh": "卫星造成的光污染很复杂，但“我们比几年前更了解这个问题”，海诺说，这要归功于专门的研究以及与工程师更好的沟通。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "As for how to proceed further, he’s hopeful that raising the issue in international forums can lead to eventual laws to protect the space environment for all. “The United Nations and multilateralism is not very fashionable these days,” he says, “but nonetheless it’s a forum where people communicate and exchange ideas.”",
+      "zh": "至于如何进一步推进，他希望在国际论坛上提出这个问题能够最终制定法律来保护所有人的太空环境。 “联合国和多边主义现在已经不太流行了，”他说，“但它仍然是人们沟通和交流思想的论坛。”",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "Hainaut also points to the development of best practices for satellite providers who do want to limit their impacts on astronomy. That aim is assisted by development of standardizations for optical brightness for satellites, which Lawrence and colleagues are working on, aiming to create standards that address both the brightness levels that are acceptable for an individual satellite and the total brightness created by constellations.",
+      "zh": "埃诺还指出，为那些确实希望限制其对天文学影响的卫星提供商制定了最佳实践。劳伦斯和同事正在开发卫星光学亮度标准化，以帮助实现这一目标，旨在制定标准来解决单个卫星可接受的亮度水平和星座产生的总亮度。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "Still, standards are voluntary, and are only useful if companies are willing to abide by them and participate in the process. It requires a degree of communal, global thinking that can be hard to come by in the current political environment, but which is the only way that common goods like space can be protected.",
+      "zh": "尽管如此，标准是自愿的，只有当公司愿意遵守并参与这一过程时才有用。它需要一定程度的公共、全球思维，这在当前的政治环境中很难实现，但这是保护空间等公共物品的唯一方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "“The sky does not belong to any individual, certainly not to any company, or to any nation,” says Agüeros. “You’re talking about removing that right to look up into the sky and be amazed by what you see.”",
+      "zh": "“天空不属于任何个人，当然不属于任何公司，也不属于任何国家，”阿奎罗斯说。 “你说的是取消抬头仰望天空并对所看到的事物感到惊讶的权利。”",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "far from",
+      "surface": "far from",
+      "context_en": "SpaceX says the Starmind project will use laser-based communications, which is a thing, but is far from established technology.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "远非；完全不",
+      "note": "外刊高频地道搭配",
+      "para_index": 27,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "no longer",
+      "surface": "no longer",
+      "context_en": "When they are no longer in use, they need to be disposed of by bringing them down so they burn up in the atmosphere …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "不再",
+      "note": "外刊高频地道搭配",
+      "para_index": 36,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "not to mention",
+      "surface": "not to mention",
+      "context_en": "There are issues with orbital data centers from the cost of launch to difficulties in maintenance — not to mention dealing with space radiation — but the biggest obstacle is cooling.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "更不用说",
+      "note": "外刊高频地道搭配",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "apparently",
+      "surface": "apparently",
+      "context_en": "But we all apparently want more and more compute power, so what’s the solution?",
+      "phonetic": "/əˈpaɹəntli/",
+      "pos": "adv.",
+      "meaning_zh": "说白了；清楚地;明显地；显然。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "scientists",
+      "surface": "Scientists",
+      "context_en": "Scientists warn we’re trading local problems for a global catastrophe.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "其活动利用科学方法来回答有关可测量宇宙的问题。科学家可能参与原创研究，或利用他人的研究结果。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "catastrophe",
+      "surface": "catastrophe",
+      "context_en": "Scientists warn we’re trading local problems for a global catastrophe.",
+      "phonetic": "/kəˈtæstɹəfi/",
+      "pos": "noun",
+      "meaning_zh": "任何具有重大意义的大型灾难性事件",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "communications",
+      "surface": "Communications",
+      "context_en": "That’s what SpaceX plans to do, having recently received approval from the Federal Communications Commission to launch up to 1 million data center satellites into a sun-synchronous low Earth orbit as part of its Starmind program.",
+      "phonetic": "/kəˌmjuːnɪˈkeɪʃənz/",
+      "pos": "noun",
+      "meaning_zh": "传达任何信息的行为或事实；传播。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "commission",
+      "surface": "Commission",
+      "context_en": "That’s what SpaceX plans to do, having recently received approval from the Federal Communications Commission to launch up to 1 million data center satellites into a sun-synchronous low Earth orbit as part of its Starmind program.",
+      "phonetic": "/kəˈmɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "派遣或使命（去做或完成某事）。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "satellites",
+      "surface": "satellites",
+      "context_en": "That’s what SpaceX plans to do, having recently received approval from the Federal Communications Commission to launch up to 1 million data center satellites into a sun-synchronous low Earth orbit as part of its Starmind program.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "绕较大天体运行的卫星或其他较小天体。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "sun-synchronous",
+      "surface": "sun-synchronous",
+      "context_en": "That’s what SpaceX plans to do, having recently received approval from the Federal Communications Commission to launch up to 1 million data center satellites into a sun-synchronous low Earth orbit as part of its Starmind program.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "太阳同步",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "civilization",
+      "surface": "civilization",
+      "context_en": "The FCC seems to have fully drunk the orbital data center Kool-Aid …",
+      "phonetic": "[ˌsɪv.ə.lɑeˈzæɪ.ʃən]",
+      "pos": "n.",
+      "meaning_zh": "包含许多社区的有组织的文化，通常是一个国家或一个民族的规模；社会、政治或技术发展的阶段或系统。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "theoretical",
+      "surface": "theoretical",
+      "context_en": "The FCC seems to have fully drunk the orbital data center Kool-Aid …",
+      "phonetic": "/ˌθi.əˈɹɛtɪkəl/",
+      "pos": "adj.",
+      "meaning_zh": "属于理论或与理论有关的；抽象的;不是经验性的。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 5,
+      "en": "That’s what SpaceX plans to do, having recently received approval from the Federal Communications Commission to launch up to 1 million data center satellites into a sun-synchronous low Earth orbit as part of its Starmind program.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 36 词",
+      "zh": "这就是 SpaceX 计划做的事情，作为其 Starmind 计划的一部分，SpaceX 最近获得了美国联邦通信委员会的批准，将多达 100 万颗数据中心卫星发射到太阳同步近地轨道。"
+    },
+    {
+      "id": "s2",
+      "para_index": 7,
+      "en": "Because all of that potential compute power could scar the night sky, as well as hamstring our ability to learn about the cosmos around us.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (because, that) · 共 25 词",
+      "zh": "因为所有潜在的计算能力可能会损害夜空，并削弱我们了解周围宇宙的能力。"
+    },
+    {
+      "id": "s3",
+      "para_index": 9,
+      "en": "There are issues with orbital data centers from the cost of launch to difficulties in maintenance — not to mention dealing with space radiation — but the biggest obstacle is cooling.",
+      "structure": "简单句结构 · 共 31 词",
+      "zh": "轨道数据中心存在从发射成本到维护困难等问题，更不用说处理空间辐射了，但最大的障碍是冷却。"
+    },
+    {
+      "id": "s4",
+      "para_index": 10,
+      "en": "SpaceX has a history of wildly overstating its aims and putting forward unrealistic timelines, but “If even some tiny part of this comes true,” astronomer Andy Lawrence of the University of Edinburgh tells The Verge, “it’s not good news.”",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 39 词",
+      "zh": "SpaceX 历来夸大其目标并提出不切实际的时间表，但爱丁堡大学的天文学家安迪·劳伦斯 (Andy Lawrence) 告诉 The Verge，“即使其中的一小部分实现了，这也不是好消息。”"
+    }
+  ],
+  "translation_backend": "google_free"
+}
