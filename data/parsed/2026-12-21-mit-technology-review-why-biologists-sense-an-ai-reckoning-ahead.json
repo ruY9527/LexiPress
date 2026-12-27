@@ -1,0 +1,395 @@
+{
+  "id": "2026-12-21-mit-technology-review-why-biologists-sense-an-ai-reckoning-ahead",
+  "url_hash": "ee1c08d1485d9edbb495c66ef5de62a28ed580c936007625f511e656cb3a8417",
+  "title": "Why biologists sense an AI reckoning ahead",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "James O'Donnell",
+  "published_at": "2026-12-21",
+  "original_url": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/asterisk-slide2.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-21-mit-technology-review-why-biologists-sense-an-ai-reckoning-ahead/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/asterisk-slide2.jpg?resize=1200,600": "media/2026-12-21-mit-technology-review-why-biologists-sense-an-ai-reckoning-ahead/cover.webp"
+  },
+  "tags": [
+    "AI",
+    "APP",
+    "The algorithm"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 1100,
+  "read_time_min": 6,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-27T03:07:19+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here.",
+    "takeaways": [
+      "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox fi…",
+      "Here’s how the biologists most skeptical of Anthropic see it: The company is benefiting from open access to scientific…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-21。",
+    "structure": "全文 27 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here.",
+      "zh": "这个故事最初出现在我们关于人工智能的每周通讯《算法》中。要首先在您的收件箱中收到此类故事，请在此处注册。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases. It generated them by instructing Claude to examine available genomic data and find things that were “novel, unusual, or unprecedented that would, if true, change our understanding of biology or provide us with a lead for a new tool.”",
+      "zh": "上周四，Anthropic 发布了 250 多个科学猜想（未经证实的假设），涉及从鲨鱼基因到自身免疫性疾病等各个方面。它通过指示克劳德检查可用的基因组数据并发现“新颖的、不寻常的或前所未有的东西，如果属实，将改变我们对生物学的理解或为我们提供新工具的线索”来生成它们。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "They were all any biologist could talk about last week. To some they were just AI slop—one professor at Johns Hopkins called the conjectures “trivialities” and a waste of time. Anthropic’s competition piled on too: “Science isn’t bottlenecked by a shortage of unverified conjectures,” a researcher at Google DeepMind wrote on X.",
+      "zh": "这些都是上周所有生物学家都能谈论的话题。对于一些人来说，它们只是人工智能的废话——约翰·霍普金斯大学的一位教授称这些猜想“微不足道”，而且是浪费时间。 Anthropic 的竞争也愈演愈烈：“科学并不会因缺乏未经证实的猜想而成为瓶颈，”谷歌 DeepMind 的一位研究人员在 X 上写道。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "But to Nikolay Kukushkin, a researcher who studies cell memory at New York University, the sheer number of credible ideas was unsettling. “It’s like somebody walked into your house and is walking around finding stuff that you haven’t found before, and pointing out all these problems,” he told me.",
+      "zh": "但对于纽约大学研究细胞记忆的研究员尼古拉·库库什金来说，可信想法的数量之多令人不安。 “这就像有人走进你的房子，四处走动，寻找你以前从未发现过的东西，并指出所有这些问题，”他告诉我。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "He felt a mixture of awe and anxiety about his own relevance: “You’re like, okay, well—great that these problems are being pointed out. But can I still live here? Is this still my house or or am I going to get pushed out?”",
+      "zh": "他对自己的相关性感到既敬畏又焦虑：“你会说，好吧，好吧——这些问题被指出了，真是太棒了。但是我还能住在这里吗？这还是我的房子吗，还是我会被赶出去？”",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Anthropic’s decision to flood the zone clearly struck a nerve with biologists, who have been hearing for months from AI boosters—including the company’s CEO, Dario Amodei—that the progress seen in mathematics this year is now coming for their field too. Some biologists are skeptical, pointing to a hurdle they face that mathematicians don’t: Math results can be proved, on paper, but breakthroughs in life sciences usually require years of experimentation with cells, tissues, or living organisms. To know whether Claude is exceptionally good at generating scientific ideas, in other words, someone has to do the experiments.",
+      "zh": "Anthropic 淹没该区域的决定显然触动了生物学家的神经，几个月来，他们一直从人工智能支持者（包括该公司首席执行官达里奥·阿莫迪 (Dario Amodei)）那里听到，今年数学领域的进步现在也将出现在他们的领域。一些生物学家对此表示怀疑，指出他们面临着数学家所没有的障碍：数学结果可以在纸上得到证明，但生命科学的突破通常需要对细胞、组织或活体进行多年的实验。换句话说，要知道克劳德是否特别擅长产生科学想法，就必须有人做实验。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "What’s generating the most division among biologists is not a dispute over whether Claude’s ideas are good, but the fact Anthropic is now paying scientists to test them and, in doing so, may increasingly dominate how science is done. The company is offering a bargain that biologists are now debating: Fight for dwindling government dollars to test your own ideas, or take Anthropic’s money to do the pipetting for Claude?",
+      "zh": "生物学家之间产生最大分歧的不是关于克劳德的想法是否好的争论，而是人类现在付钱给科学家来测试这些想法的事实，并且在这样做的过程中，可能会越来越主导科学的开展方式。该公司正在提供一项生物学家正在争论的讨价还价：争取不断减少的政府资金来测试自己的想法，还是拿 Anthropic 的钱为克劳德做移液？",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Central to that bargain will be the number of scientists who think Claude’s nearly 300 leads are worth pursuing. Michael Eisen, a professor of genetics at UC Berkeley, wrote on X that Anthropic has essentially created “an automated way to generate top notch graduate student thesis proposals,” which he described as “legitimately cool.” Others have compared them to the sorts of questions a first-year postdoc might bring. They are, in other words, sharp questions. (Though it’s also worth noting how much whittling down the human scientists at Anthropic did: Claude generated 2.3 million leads and presented 60,000 to human scientists, who showed only 690 to a team of experts.)",
+      "zh": "这一交易的核心是有多少科学家认为克劳德的近 300 条线索值得探索。加州大学伯克利分校遗传学教授迈克尔·艾森 (Michael Eisen) 在 X 上写道，Anthropic 本质上创造了“一种自动化的方式来生成一流的研究生论文提案”，他形容这种方式“非常酷”。其他人将它们与一年级博士后可能提出的问题进行比较。换句话说，它们是尖锐的问题。 （尽管同样值得注意的是 Anthropic 对人类科学家的削减程度：克劳德产生了 230 万条线索，并向人类科学家展示了 60,000 个线索，而人类科学家只向专家团队展示了 690 个线索。）",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "To test them, scientists outside Anthropic can now apply for grants of up to $120,000 (the company plans to give away one grant per conjecture and spend up to $100 million on the program). Labs can design and run their own experiments, and Anthropic says it won’t dictate what they publish. But biologists have bristled at one provision in particular: Anthropic asks its recipients to publish results within six months.",
+      "zh": "为了测试它们，Anthropic 之外的科学家现在可以申请高达 12 万美元的资助（该公司计划为每个猜想赠送一笔资助，并在该项目上花费最多 1 亿美元）。实验室可以设计和运行自己的实验，Anthropic 表示不会决定他们发表什么内容。但生物学家对一项条款特别愤怒：Anthropic 要求其接收者在六个月内公布结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "“It’s definitely too short,” Tom Ellis, a genomics researcher at Imperial College London, told me.",
+      "zh": "“这绝对太短了，”伦敦帝国理工学院的基因组学研究员汤姆·埃利斯告诉我。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "“I’d guess that 90% of their conjectures won’t be testable in six months with $100K,” he says, simply because most of them are based on “finding weird stuff” in organisms that labs don’t commonly study: “No way our microbial lab could suddenly do a project on hummingbird immunology, for example.”",
+      "zh": "他说：“我猜想，他们 90% 的猜想在 6 个月内无法用 10 万美元进行验证。”原因很简单，因为大多数猜想都是基于在实验室不常研究的生物体中“发现奇怪的东西”：“例如，我们的微生物实验室不可能突然开展一个关于蜂鸟免疫学的项目。”",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "On top of the $120,000, Anthropic is offering $100,000 in credits for Claude. But the release of the conjectures has made some biologists less inclined to use Claude, for fear that their work might become fodder for its discoveries.",
+      "zh": "除了 120,000 美元之外，Anthropic 还为 Claude 提供 100,000 美元的积分。但这些猜想的公布使得一些生物学家不太愿意使用克劳德，因为担心他们的工作可能成为其发现的素材。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "One researcher at Berkeley noticed similarities between one of the conjectures and what he had been talking about with the chatbot and alleged that Anthropic had allowed Claude to steal from his conversations (an Anthropic researcher denied this). A biologist at MIT suggested that Anthropic might be trying to find novel scientific insights by scouring messages the system flags for potential biosafety risk. A biologist at Seoul National University, among others, wrote on LinkedIn that he’s moving his lab away from Anthropic entirely because he no longer trusts that the company isn’t stealing his ideas. (Anthropic did not immediately respond to my requests for comment.)",
+      "zh": "伯克利的一位研究人员注意到其中一个猜想与他与聊天机器人谈论的内容之间存在相似之处，并声称 Anthropic 允许克劳德窃取他的谈话内容（一位 Anthropic 研究人员否认了这一点）。麻省理工学院的一位生物学家表示，Anthropic 可能试图通过搜索系统标记的潜在生物安全风险信息来寻找新颖的科学见解。首尔国立大学的一位生物学家等人在 LinkedIn 上写道，他将实验室从 Anthropic 搬走完全是因为他不再相信该公司不会窃取他的想法。 （Anthropic 没有立即回复我的置评请求。）",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Here’s how the biologists most skeptical of Anthropic see it: The company is benefiting from open access to scientific data to build increasingly smart models, but then shutting the door behind it, using the smartest models for its own discoveries and making scientists pay to use less capable ones. (The allegations of snooping, coupled with the hubris of Silicon Valley types talking about “solving biology,” have only hardened that animosity.)",
+      "zh": "对 Anthropic 最持怀疑态度的生物学家是这样看待的：该公司受益于科学数据的开放获取，以构建越来越智能的模型，但随后关上了大门，使用最智能的模型来进行自己的发现，并让科学家付费使用能力较差的模型。 （对窥探的指控，加上硅谷人谈论“解决生物学问题”的傲慢态度，只会加剧这种敌意。）",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "But Kukushkin at NYU is reluctant to cast Anthropic as the villain when many scientists feel that academia itself is broken. “It’s not like the system that we have is functioning incredibly,” he says. Biologists often cater to the research interests of a select few prestigious for-profit journals. Government funding for science has plummeted under the Trump administration.",
+      "zh": "但纽约大学的库库什金不愿意将人类视为恶棍，因为许多科学家认为学术界本身已经崩溃。 “我们现有的系统并没有发挥出令人难以置信的作用，”他说。生物学家经常迎合少数著名的营利性期刊的研究兴趣。在特朗普政府的领导下，政府对科学的资助大幅减少。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Anthropic and other AI companies are stepping into the void. Anthropic’s proffered arrangement—an agreement to test Claude’s ideas in what one post called a Y Combinator for science—isn’t Kukushkin’s dream vision of discovery. But increasingly, he told me, “I just don’t think that we have any leverage.\"",
+      "zh": "Anthropic 和其他人工智能公司正在步入这一空白。 Anthropic 提出的安排——在一篇被称为“科学 Y 组合器”的帖子中测试克劳德想法的协议——并不是库库什金的梦想发现愿景。但他越来越多地告诉我，“我只是认为我们没有任何影响力。”",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "“What do we have to offer from that world to the frontier labs?” he told me. “I guess just our hands.”",
+      "zh": "“我们必须从那个世界向前沿实验室提供什么？”他告诉我。 “我想只是我们的手。”",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "AI is straining America’s open records systems",
+      "zh": "人工智能正在给美国的开放记录系统带来压力",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Startups are mining public data for AI products, while citizens use chatbots to file more requests.",
+      "zh": "初创公司正在挖掘人工智能产品的公共数据，而公民则使用聊天机器人来提出更多请求。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "zh": "一份具有里程碑意义的报告预测人工智能将在 2030 年终结。我们检查了它是否步入正轨",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "The technical forecasts in “AI 2027” are mostly accurate. But we’ll see if its wilder predictions are prescient or science fiction.",
+      "zh": "《AI 2027》中的技术预测大多是准确的。但我们会看看它的更疯狂的预测是有先见之明还是科幻小说。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "no longer",
+      "surface": "no longer",
+      "context_en": "A biologist at Seoul National University, among others, wrote on LinkedIn that he’s moving his lab away from Anthropic entirely because he no longer trusts that the company isn’t stealing his ideas.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "不再",
+      "note": "外刊高频地道搭配",
+      "para_index": 12,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "worth noting",
+      "surface": "worth noting",
+      "context_en": "(Though it’s also worth noting how much whittling down the human scientists at Anthropic did: Claude generated 2.3 million leads and presented 60,000 to human scientists, who showed only 690 to a team of experts.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "值得注意的是",
+      "note": "外刊高频地道搭配",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "originally",
+      "surface": "originally",
+      "context_en": "This story originally appeared in The Algorithm, our weekly newsletter on AI.",
+      "phonetic": "/əˈɹɪdʒnəli/",
+      "pos": "adv.",
+      "meaning_zh": "就像一开始一样。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "newsletter",
+      "surface": "newsletter",
+      "context_en": "This story originally appeared in The Algorithm, our weekly newsletter on AI.",
+      "phonetic": "/ˈnjuːzˌlɛtə/",
+      "pos": "noun",
+      "meaning_zh": "定期发送的出版物，包含当前事件等，通常针对特定主题或面向有限的受众。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "scientific",
+      "surface": "scientific",
+      "context_en": "Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases.",
+      "phonetic": "/ˌsaɪənˈtɪfɪk/",
+      "pos": "adj.",
+      "meaning_zh": "属于科学或与科学有关。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "conjectures",
+      "surface": "conjectures",
+      "context_en": "Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "未经证实但被认为是真实的陈述或想法；一个猜测。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "GRE"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "hypotheses",
+      "surface": "hypotheses",
+      "context_en": "Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases.",
+      "phonetic": "/haɪˈpɒθəˌsiːz/",
+      "pos": "noun",
+      "meaning_zh": "宽松地使用，一种尝试性的猜想，解释可以通过进一步观察、调查和/或实验来检验的观察、现象或科学问题。作为科学艺术术语，请参阅随附的引文。与理论和那里给出的引用进行比较。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "everything",
+      "surface": "everything",
+      "context_en": "Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases.",
+      "phonetic": "/ˈɛvɹiθɪŋ/",
+      "pos": "pronoun",
+      "meaning_zh": "所有的事情都在讨论中。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "autoimmune",
+      "surface": "autoimmune",
+      "context_en": "Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "属于或关于自身免疫的。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "instructing",
+      "surface": "instructing",
+      "context_en": "It generated them by instructing Claude to examine available genomic data and find things that were “novel, unusual, or unprecedented that would, if true …",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "通过给予指示来教导。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "trivialities",
+      "surface": "trivialities",
+      "context_en": "To some they were just AI slop—one professor at Johns Hopkins called the conjectures “trivialities” and a waste of time.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "琐碎或不重要的品质。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "competition",
+      "surface": "competition",
+      "context_en": "Anthropic’s competition piled on too: “Science isn’t bottlenecked by a shortage of unverified conjectures,” a researcher at Google DeepMind wrote on X.",
+      "phonetic": "/ˌkɒmpəˈtɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "竞争的动作。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "It generated them by instructing Claude to examine available genomic data and find things that were “novel, unusual, or unprecedented that would, if true, change our understanding of biology or provide us with a lead for a new tool.”",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if, that) · 共 39 词",
+      "zh": "它通过指示克劳德检查可用的基因组数据并发现“新颖的、不寻常的或前所未有的东西，如果属实，将改变我们对生物学的理解或为我们提供新工具的线索”来生成它们。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "“It’s like somebody walked into your house and is walking around finding stuff that you haven’t found before, and pointing out all these problems,” he told me.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 27 词",
+      "zh": "“这就像有人走进你的房子，四处走动，寻找你以前从未发现过的东西，并指出所有这些问题，”他告诉我。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "He felt a mixture of awe and anxiety about his own relevance: “You’re like, okay, well—great that these problems are being pointed out.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 23 词",
+      "zh": "他对自己的相关性感到既敬畏又焦虑：“你会说，好吧，这些问题被指出真是太好了。"
+    },
+    {
+      "id": "s4",
+      "para_index": 5,
+      "en": "Anthropic’s decision to flood the zone clearly struck a nerve with biologists, who have been hearing for months from AI boosters—including the company’s CEO, Dario Amodei—that the progress seen in mathematics this year is now coming for their field too.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that, who) · 共 40 词",
+      "zh": "Anthropic 淹没该区域的决定显然触动了生物学家的神经，几个月来，他们一直从人工智能支持者（包括该公司首席执行官达里奥·阿莫迪 (Dario Amodei)）那里听到，今年数学领域的进步现在也将出现在他们的领域。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

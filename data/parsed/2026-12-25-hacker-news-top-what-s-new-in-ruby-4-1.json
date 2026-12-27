@@ -1,0 +1,255 @@
+{
+  "id": "2026-12-25-hacker-news-top-what-s-new-in-ruby-4-1",
+  "url_hash": "f8cfc5eec96764f61aced94dd6472009d887ec426d560d6535e8807eb16a6fa6",
+  "title": "What's New in Ruby 4.1",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "nithinbekal",
+  "published_at": "2026-12-25",
+  "original_url": "https://nithinbekal.com/posts/ruby-4-1",
+  "cover_image": "https://s3.amazonaws.com/nithinbekal.com/og/ruby-4-1.png",
+  "local_cover": "media/2026-12-25-hacker-news-top-what-s-new-in-ruby-4-1/cover.webp",
+  "local_media": {
+    "https://s3.amazonaws.com/nithinbekal.com/og/ruby-4-1.png": "media/2026-12-25-hacker-news-top-what-s-new-in-ruby-4-1/cover.webp"
+  },
+  "tags": [
+    "Engineering",
+    "News & Trends"
+  ],
+  "primary_category": "engineering",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 704,
+  "read_time_min": 4,
+  "score": 8.37,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-27T03:09:02+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "What's new in Ruby 4.1 As is the tradition, the next version of Ruby, 4.1.0, will be released today, on Christmas Day. This brings a few more stdlib methods and performance wins. (This is only a list of things I found m…",
+    "takeaways": [
+      "What's new in Ruby 4.1 As is the tradition, the next version of Ruby, 4.1.0, will be released today, on Christmas Day.…",
+      "# n = 1 # n = 2 # n = 3 #=> [1, 3] String#tr with a hash This method replaces each character in a string with a corresp…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-25。",
+    "structure": "全文 2 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "What's new in Ruby 4.1\nAs is the tradition, the next version of Ruby, 4.1.0, will be released today, on Christmas Day. This brings a few more stdlib methods and performance wins.\n(This is only a list of things I found most interesting about this release. If you’re looking for a more complete list, take a look at the release announcement.)\nZJIT\nZJIT was added to Ruby last year and has made rapid progress. In Ruby 4.0, YJIT was still the recommended JIT compiler, but now things are a bit more hazy. ZJIT is now production ready. It has surpassed YJIT on many benchmarks, and is only slightly behind on others. YJIT has continued to improve and is noticeably faster during warmup. Pick whichever one performs better for your workloads.\nRactors\nLast year, Ractors seemed a long way away from being viable in production. Although I wouldn’t run a production app on ractors yet, they are significantly closer to working for Rails apps than I would have expected. Today, you can scaffold a brand new Rails app and see it rendered via ractors, although don’t expect a more complex app to work.\nRactors also handle their own garbage collection now, which will help even more with performance.\nBoot time is 3.8x faster!\nGems that are used for error display (error_highlight, syntax_suggest, did_you_mean) are now loaded lazily. According to hsbt, who wrote the patch, this dropped boot time for a Ruby script on an Apple M1 Pro from 114ms to 30ms - an improvement of 3.8x!\nTrailing commas in method params\nThis is something I’ve wanted for a long time.\nIn the following example, the comma after third would have caused an error in previous Rubies, even though it was allowed when passing arguments to method calls.\nThis change will keep diffs cleaner when adding new parameters to methods with lots of params.\ndef foo(\nfirst,\nsecond,\nthird,\n)\n# ...\nend\nAbstractMethodError\nA couple of years ago, I wrote about why we shouldn’t use NotImplementedError when defining abstract methods.\nWe now have a clear path forward for designing abstract methods - raise AbstractMethodError if the method should be implemented by a subclass. (Issue)\nEnumerator::Lazy#tap_each\nA new method called tap_each has been introduced to debug lazy enumerators.\n(1..).lazy\n.tap_each { |n| puts \"n = #{n}\" }\n.select(&:odd?)\n.first(2)",
+      "zh": "Ruby 4.1 中的新增功能\n按照惯例，Ruby 的下一个版本 4.1.0 将于今天圣诞节发布。这带来了更多的 stdlib 方法和性能优势。\n（这只是我发现此版本中最有趣的事情的列表。如果您正在寻找更完整的列表，请查看发布公告。）\n浙江理工大学\nZJIT 去年被添加到 Ruby 中，并取得了快速进展。在 Ruby 4.0 中，YJIT 仍然是推荐的 JIT 编译器，但现在事情有点模糊了。 ZJIT 现已做好生产准备。它在许多基准测试中都超过了 YJIT，仅略落后于其他基准测试。 YJIT 持续改进，并且在热身期间明显更快。选择对您的工作负载表现更好的一项。\n猛禽\n去年，Ractors 似乎距离投入生产还有很长的路要走。尽管我还不会在 ractor 上运行生产应用程序，但它们比我预期的更接近于 Rails 应用程序。今天，您可以构建一个全新的 Rails 应用程序并查看它通过 ractor 渲染的效果，尽管不要指望更复杂的应用程序能够工作。\nRactor 现在还可以处理自己的垃圾收集，这将有助于提高性能。\n启动时间快了 3.8 倍！\n用于错误显示的 Gem（error_highlight、syntax_suggest、did_you_mean）现在会延迟加载。据编写该补丁的 hsbt 称，这将 Apple M1 Pro 上的 Ruby 脚本的启动时间从 114 毫秒缩短至 30 毫秒，缩短了 3.8 倍！\n方法参数中的尾随逗号\n这是我长期以来想要的东西。\n在下面的示例中，即使在将参数传递给方法调用时允许使用，在前面的 Rubies 中，第三个后面的逗号也会导致错误。\n当向具有大量参数的方法添加新参数时，此更改将使差异保持清晰。\ndef foo(\n首先，\n第二，\n第三，\n）\n# ...\n结束\n抽象方法错误\n几年前，我写了一篇关于为什么我们在定义抽象方法时不应该使用 NotImplementedError 的文章。\n现在，我们有了设计抽象方法的清晰路径 - 如果该方法应由子类实现，则引发 AbstractMethodError。 （问题）\n枚举器::Lazy#tap_each\n引入了一种名为 tap_each 的新方法来调试惰性枚举器。\n(1..).懒惰\n.tap_each { |n|放“n = #{n}”}\n.select(&:奇数？)\n.第一个(2)",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "# n = 1\n# n = 2\n# n = 3\n#=> [1, 3]\nString#tr with a hash\nThis method replaces each character in a string with a corresponding replacement. Now you can pass a hash with single character keys with their replacements in the value.\n# Before\n\"hello\".tr(\"el\", \"ip\")\n# After\n\"hello\".tr(\"e\" => \"i\", \"l\" => \"p\")\nModule#descendants\nA counterpart to ancestors, this method returns all the modules and classes that include or inherit from the current module or class.\nmodule A; end\nmodule B\ninclude A\nend\nclass C\ninclude B\nend\nclass D < C; end\nA.descendants #=> [B, C, D]\nB.descendants #=> [C, D]\nC.descendants #=> [D]\nautoload_relative\nautoload_relative has been added so that you can autoload a constant from a file relative to the current file.\nThis is a nice counterpart to require_relative.\n# Before\nautoload :Foo, File.expand_path(\"foo\", __dir__)\n# After\nautoload_relative :Foo, \"foo\"\nSymbol#to_s is frozen\nWhen converting a symbol to a string, the result is frozen by default.\n# Before\n:foo.to_s.frozen? # false\n# After\n:foo.to_s.frozen? # true\nENV.fetch_values\nFetches multiple env values, and fails if one of them is missing.\nENV.fetch_values(\"USER\")\n#=> [\"nithin\"]\nENV.fetch_values(\"USER\", \"FOO\")\n#=> 💥 in 'fetch_values': key not found: \"FOO\" (KeyError)\nMatchData#integer_at\nThis new method avoids an intermediate string allocation by directly returning the integer.\nregexp = /(?<year>\\d{4})-(?<month>\\d{2})-(?<day>\\d{2})/\nmatch = '2026-12-25'.match(regexp)\n# => #<MatchData \"2026-12-25\" year:\"2026\" month:\"12\" day:\"25\">\nmatch[0] # => \"2026-12-25\"\nmatch.integer_at(0) # => 2026\nOther\n- def foo(&nil) will explicitly reject blocks from methods rather than ignoring them\n- Range#clamp can restrict ranges to specific bounds.\n- Array#index, Array#find_index and Array#rindex now accept an offset keyword argument.\nFurther reading\nThis post highlights changes that I personally found most interesting and skips over features I might not use. If you’re looking for a more comprehensive look at the release, I highly recommend looking at the release announcement and changelog.",
+      "zh": "# n = 1\n# n = 2\n# n = 3\n#=> [1, 3]\n带哈希值的 String#tr\n此方法将字符串中的每个字符替换为相应的替换字符。现在，您可以传递带有单字符键的哈希值及其替换值。\n# 之前\n\"你好\".tr(\"el\", \"ip\")\n# 之后\n\"你好\".tr(\"e\" => \"i\", \"l\" => \"p\")\n模块#后代\n与祖先相对应，此方法返回包含或继承当前模块或类的所有模块和类。\n模块A；结束\n模块B\n包括A\n结束\nC级\n包括B\n结束\nD 级 < C 级；结束\nA.后代#=> [B, C, D]\nB.后代#=> [C, D]\nC.后代#=> [D]\n自动加载相对\n添加了 autoload_relative，以便您可以从相对于当前文件的文件自动加载常量。\n这是 require_relative 的一个很好的对应。\n# 之前\n自动加载 :Foo, File.expand_path(\"foo\", __dir__)\n# 之后\nautoload_relative ：Foo，“foo”\nSymbol#to_s 被冻结\n将符号转换为字符串时，默认情况下结果会被冻结。\n# 之前\n：foo.to_s.冻结？ # 假\n# 之后\n：foo.to_s.冻结？ # 正确\nENV.fetch_values\n获取多个环境值，如果缺少其中之一，则会失败。\nENV.fetch_values(“用户”)\n#=> [“尼丁”]\nENV.fetch_values(\"USER\", \"FOO\")\n#=> 💥 在 'fetch_values' 中：找不到密钥：“FOO”（KeyError）\n匹配数据#integer_at\n这种新方法通过直接返回整数来避免中间字符串分配。\n正则表达式 = /(?<年>\\d{4})-(?<月>\\d{2})-(?<日>\\d{2})/\n匹配 = '2026-12-25'.match(regexp)\n# => #<MatchData \"2026-12-25\" 年：\"2026\" 月：\"12\" 日：\"25\">\n匹配[0] # =>“2026-12-25”\nmatch.integer_at(0) # => 2026\n其他\n- def foo(&nil) 将显式拒绝方法中的块而不是忽略它们\n- Range#clamp 可以将范围限制在特定范围内。\n- Array#index、Array#find_index 和 Array#rindex 现在接受 offset 关键字参数。\n进一步阅读\n这篇文章重点介绍了我个人认为最有趣的更改，并跳过了我可能不会使用的功能。如果您想更全面地了解该版本，我强烈建议您查看发布公告和变更日志。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "even though",
+      "surface": "even though",
+      "context_en": "In the following example, the comma after third would have caused an error in previous Rubies, even though it was allowed when passing arguments to method calls.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "尽管；即使",
+      "note": "外刊高频地道搭配",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "performance",
+      "surface": "performance",
+      "context_en": "This brings a few more stdlib methods and performance wins.",
+      "phonetic": "[pə.ˈfɔː.məns]",
+      "pos": "n.",
+      "meaning_zh": "表演的行为；实施或采取行动；执行;成就;成就;以行动代表。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "interesting",
+      "surface": "interesting",
+      "context_en": "(This is only a list of things I found most interesting about this release.",
+      "phonetic": "/ˈɪnt(ə)ɹɛstɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "吸引……的注意力；唤醒兴趣；代表某人或某事激发情感或激情。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "announcement",
+      "surface": "announcement",
+      "context_en": "If you’re looking for a more complete list, take a look at the release announcement.) ZJIT ZJIT was added to Ruby last year and has made rapid progress.",
+      "phonetic": "/əˈnaʊns.mɛnt/",
+      "pos": "n.",
+      "meaning_zh": "宣布或发出通知的行为。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "recommended",
+      "surface": "recommended",
+      "context_en": "In Ruby 4.0, YJIT was still the recommended JIT compiler, but now things are a bit more hazy.",
+      "phonetic": "/ˌɹɛkəˈmɛndɪd/",
+      "pos": "verb",
+      "meaning_zh": "给予表扬；积极代表；建议、认可或鼓励作为适当的选择。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "production",
+      "surface": "production",
+      "context_en": "ZJIT is now production ready.",
+      "phonetic": "/pɹəˈdʌkʃən/",
+      "pos": "n.",
+      "meaning_zh": "生产、制作或创造某物的行为。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "benchmarks",
+      "surface": "benchmarks",
+      "context_en": "It has surpassed YJIT on many benchmarks, and is only slightly behind on others.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "评估或测量某事物的标准。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "corresponding",
+      "surface": "corresponding",
+      "context_en": "# n = 1 # n = 2 # n = 3 #=> [1, 3] String#tr with a hash This method replaces each character in a string with a corresponding replacement.",
+      "phonetic": "/ˌkɒɹəˈspɒndɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "（与to构成）在性质、数量、质量、来源、结构、功能等方面相同或相似。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "replacement",
+      "surface": "replacement",
+      "context_en": "# n = 1 # n = 2 # n = 3 #=> [1, 3] String#tr with a hash This method replaces each character in a string with a corresponding replacement.",
+      "phonetic": "/ɹɪˈpleɪsmənt/",
+      "pos": "n.",
+      "meaning_zh": "代替另一个人或事物的人或事物；一个替代品。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "replacements",
+      "surface": "replacements",
+      "context_en": "Now you can pass a hash with single character keys with their replacements in the value. # Before \"hello\".tr(\"el\", \"ip\") # After \"hello\".tr(\"e\" => \"i\", \"l\" => \"p\") Module#descendants A counterpart to ancestors …",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "代替另一个人或事物的人或事物；一个替补。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "descendants",
+      "surface": "descendants",
+      "context_en": "Now you can pass a hash with single character keys with their replacements in the value. # Before \"hello\".tr(\"el\", \"ip\") # After \"hello\".tr(\"e\" => \"i\", \"l\" => \"p\") Module#descendants A counterpart to ancestors …",
+      "phonetic": "/dɪˈsɛndənts/",
+      "pos": "noun",
+      "meaning_zh": "是特定人的后裔，无论时间长短或代数不限。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "counterpart",
+      "surface": "counterpart",
+      "context_en": "Now you can pass a hash with single character keys with their replacements in the value. # Before \"hello\".tr(\"el\", \"ip\") # After \"hello\".tr(\"e\" => \"i\", \"l\" => \"p\") Module#descendants A counterpart to ancestors …",
+      "phonetic": "/ˈkaʊntəˌpɑːt/",
+      "pos": "noun",
+      "meaning_zh": "装配在一起或相互补充的两个部分之一。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "If you’re looking for a more complete list, take a look at the release announcement.) ZJIT ZJIT was added to Ruby last year and has made rapid progress.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 28 词",
+      "zh": "如果您正在寻找更完整的列表，请查看发布公告。） ZJIT ZJIT 去年被添加到 Ruby 中，并且取得了快速进展。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "Although I wouldn’t run a production app on ractors yet, they are significantly closer to working for Rails apps than I would have expected.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (although) · 共 24 词",
+      "zh": "尽管我还不会在 ractor 上运行生产应用程序，但它们比我预期的更接近于 Rails 应用程序。"
+    },
+    {
+      "id": "s3",
+      "para_index": 0,
+      "en": "Today, you can scaffold a brand new Rails app and see it rendered via ractors, although don’t expect a more complex app to work.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (although) · 共 24 词",
+      "zh": "今天，您可以构建一个全新的 Rails 应用程序并查看它通过 ractor 渲染的效果，尽管不要指望更复杂的应用程序能够工作。"
+    },
+    {
+      "id": "s4",
+      "para_index": 0,
+      "en": "According to hsbt, who wrote the patch, this dropped boot time for a Ruby script on an Apple M1 Pro from 114ms to 30ms - an improvement of 3.8x!",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (who) · 共 29 词",
+      "zh": "据编写该补丁的 hsbt 称，这将 Apple M1 Pro 上的 Ruby 脚本的启动时间从 114 毫秒缩短至 30 毫秒，缩短了 3.8 倍！"
+    }
+  ],
+  "translation_backend": "google_free"
+}

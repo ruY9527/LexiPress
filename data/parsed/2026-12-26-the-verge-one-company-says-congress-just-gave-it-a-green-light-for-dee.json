@@ -1,0 +1,351 @@
+{
+  "id": "2026-12-26-the-verge-one-company-says-congress-just-gave-it-a-green-light-for-dee",
+  "url_hash": "5033ff6cca0bb9661e7702c40ee7570a1c57dc2031ffabb486a491ea25914174",
+  "title": "One company says Congress just gave it a green light for deep-sea mining",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Justine Calma",
+  "published_at": "2026-12-26",
+  "original_url": "https://www.theverge.com/report/1062338/deep-sea-mining-battery-minerals-tmc-trump-baaja-permit",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2288683903.jpg?quality=90&strip=all&crop=0%2C10.737892056687%2C100%2C78.524215886627&w=1200",
+  "local_cover": "media/2026-12-26-the-verge-one-company-says-congress-just-gave-it-a-green-light-for-dee/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2288683903.jpg?quality=90&strip=all&crop=0%2C10.737892056687%2C100%2C78.524215886627&w=1200": "media/2026-12-26-the-verge-one-company-says-congress-just-gave-it-a-green-light-for-dee/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2288683903.jpg?quality=90&strip=all&crop=0%2C0.0062492188476426%2C100%2C99.987501562305&w=2400": "media/2026-12-26-the-verge-one-company-says-congress-just-gave-it-a-green-light-for-dee/img_cd38dce9.webp"
+  },
+  "tags": [
+    "Analysis",
+    "Environment",
+    "Policy",
+    "Report"
+  ],
+  "primary_category": "business-econ",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 1232,
+  "read_time_min": 7,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-27T03:07:46+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "The Trump administration just certified one company’s plans to mine the deep sea, the latest step in a contentious saga over what rules would govern such an endeavor. Democrats and lawmakers from other countries have cr…",
+    "takeaways": [
+      "The Trump administration just certified one company’s plans to mine the deep sea, the latest step in a contentious saga…",
+      "After NOAA certified TMC’s application last week, Chairman and CEO Gerard Barron said in a press release that BAAJA wil…",
+      "The Deep Sea Conservation Coalition, which is advocating for a deep-sea mining moratorium, maintains that any unilatera…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-26。",
+    "structure": "全文 19 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "The Trump administration just certified one company’s plans to mine the deep sea, the latest step in a contentious saga over what rules would govern such an endeavor. Democrats and lawmakers from other countries have criticized the Trump administration for attempting to unilaterally allow mining companies to raid the seafloor while international negotiations are still underway to develop global standards.",
+      "zh": "特朗普政府刚刚批准了一家公司的深海采矿计划，这是有关此类活动应遵循哪些规则的争议性事件的最新一步。来自其他国家的民主党人和立法者批评特朗普政府试图单方面允许矿业公司袭击海底，而制定全球标准的国际谈判仍在进行中。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "One company says Congress just gave it a green light for deep-sea mining",
+      "zh": "一家公司表示国会刚刚为其深海采矿开了绿灯",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Congress passed legislation to speed up big infrastructure projects. One company argues that will allow it to mine in international waters with Trump’s blessing, but legal experts are unconvinced.",
+      "zh": "国会通过立法加速大型基础设施项目。一家公司声称，这将允许其在特朗普的支持下在国际水域进行采矿，但法律专家并不相信。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![Trump Touts $3 Billion In Minerals Projects To Counter China](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2288683903.jpg?quality=90&strip=all&crop=0%2C0.0062492188476426%2C100%2C99.987501562305&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Now, The Metals Company (TMC) — which just received the certification — argues that newly passed bipartisan infrastructure legislation will make it harder for future administrations to revoke any permits the Trump administration grants. That’s far from a foregone conclusion, legal experts say. But it places Congress’ recent overhaul of federal permitting rules at the center of a legal debate with consequences for marine life and coastal communities around the world.",
+      "zh": "现在，刚刚获得认证的金属公司 (TMC) 辩称，新通过的两党基础设施​​立法将使未来政府更难撤销特朗普政府授予的任何许可证。法律专家表示，这还远未成定局。但这将国会最近对联邦许可规则的全面改革置于法律辩论的中心，这对世界各地的海洋生物和沿海社区产生了影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "The certification takes TMC one step closer to exploiting a 65,000-square-kilometer swath (25,000 square miles) of the Pacific between Hawaii and Mexico. The area is part of what’s known as the Clarion-Clipperton Zone, which is rich in both sea life and rock-like polymetallic nodules containing critical minerals used in rechargeable batteries. The proposed project still needs to undergo an environmental review before TMC can get the permit it needs to break ground. But the company is already arguing that should it get the permit, the new bipartisan permitting law could prevent a future administration or court from canceling it.",
+      "zh": "该认证使 TMC 距离开发夏威夷和墨西哥之间 65,000 平方公里（25,000 平方英里）的太平洋地带又近了一步。该地区是克拉里昂-克利珀顿区的一部分，该区拥有丰富的海洋生物和含有可充电电池所用关键矿物质的岩石状多金属结核。在 TMC 获得破土动工所需的许可证之前，拟议项目仍需接受环境审查。但该公司已经辩称，如果它获得许可，新的两党许可法可能会阻止未来的政府或法院取消它。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "It places Congress’ recent overhaul of federal permitting rules at the center of a legal debate with consequences for marine life and coastal communities around the world",
+      "zh": "它将国会最近对联邦许可规则的全面改革置于法律辩论的中心，这对世界各地的海洋生物和沿海社区产生了影响",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "The area TMC is eyeing happens to be in waters outside of US jurisdiction where any mining would typically be regulated by the International Seabed Authority (ISA), which the National Oceanic and Atmospheric Administration (NOAA) itself acknowledged on its website until the Trump administration took the page down in 2025. The ISA considers any natural resources in waters outside of national jurisdiction a “common heritage of humankind” under the United Nations Convention on the Law of the Sea.",
+      "zh": "TMC 关注的区域恰好位于美国管辖范围之外的水域，那里的任何采矿活动通常都会受到国际海底管理局 (ISA) 的监管，美国国家海洋和大气管理局 (NOAA) 自己在其网站上承认这一点，直到特朗普政府于 2025 年撤下该页面。ISA 认为，根据《联合国海洋法公约》，国家管辖范围之外水域中的任何自然资源都是“人类的共同遗产”。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "But since taking office for the second time, President Trump has taken unprecedented actions to bypass the ISA’s efforts to develop an international mining code. Dozens of governments have called for a moratorium on deep-sea mining at least until those rules are in place, while some conservationists and researchers want an all-out ban in order to protect deep-sea ecosystems that scientists are still trying to understand. Nevertheless, Trump signed an executive order in 2025 attempting to open international waters to commercial deep-sea mining for the first time, directing NOAA to expedite permitting “in areas beyond national jurisdiction” under the 1980 US Deep Seabed Hard Mineral Resources Act (DSHMRA).",
+      "zh": "但自第二次上任以来，特朗普总统采取了前所未有的行动，绕过 ISA 制定国际采矿法规的努力。数十个国家的政府呼吁至少在这些规则到位之前暂停深海采矿，而一些自然资源保护主义者和研究人员希望全面禁止，以保护科学家仍在试图了解的深海生态系统。尽管如此，特朗普还是在 2025 年签署了一项行政命令，试图首次向商业深海采矿开放国际水域，指示 NOAA 根据 1980 年《美国深海海底硬矿产资源法案》(DSHMRA) 加快“国家管辖范围以外区域”的许可。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Earlier this month, Trump signed the Bipartisan American Affordability and Jobs Act (BAAJA), an overhaul of the federal permitting system for major infrastructure projects. To speed construction, the law places new limits on environmental reviews and makes it harder to challenge projects in court. The law is also supposed to prevent federal agencies from canceling permits they’ve already approved in most cases. It’s a provision created in response to the Trump administration attempting to kill renewable energy projects, as well as Democrats trying to stop the construction of controversial fossil fuel pipelines.",
+      "zh": "本月早些时候，特朗普签署了两党《美国负担能力和就业法案》(BAAJA)，对重大基础设施项目的联邦许可制度进行了彻底改革。为了加快建设速度，该法律对环境审查设置了新的限制，并加大了在法庭上质疑项目的难度。该法律还应该防止联邦机构取消他们在大多数情况下已经批准的许可证。这项条款是为了回应特朗普政府试图扼杀可再生能源项目以及民主党试图阻止有争议的化石燃料管道的建设而制定的。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "After NOAA certified TMC’s application last week, Chairman and CEO Gerard Barron said in a press release that BAAJA will likely make any permits it receives harder to reverse. “That durability is what America needs to break China’s decades-long grip on the metals in our nodules,” Barron said.",
+      "zh": "上周 NOAA 批准了 TMC 的申请后，董事长兼首席执行官杰拉德·巴伦 (Gerard Barron) 在一份新闻稿中表示，BAAJA 可能会使其获得的任何许可更难撤销。巴伦说：“美国需要这种耐用性来打破中国数十年来对我们结核金属的控制。”",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "TMC didn’t immediately respond to a press inquiry from The Verge, and the company still doesn’t have the permits it would need to begin mining. Last week’s certification was a procedural step that now moves the company’s application into an environmental review. NOAA will have to create an Environmental Impact Statement for public comment before making a decision on whether to issue a commercial recovery permit.",
+      "zh": "TMC 没有立即回应 The Verge 的媒体询问，该公司仍然没有开始采矿所需的许可证。上周的认证是一个程序步骤，现在该公司的申请将进入环境审查阶段。在决定是否颁发商业回收许可证之前，NOAA 必须制定环境影响声明以征求公众意见。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "In an email to The Verge, NOAA communications director Kim Doster says that while BAAJA doesn’t specifically mention deep-sea mining, it “will apply to certain associated environmental reviews.” Some major environmental groups have warned that BAAJA guts federal environmental protections, including the National Environmental Policy Act that requires federal agencies like NOAA to prepare Environmental Impact Statements. As a result of BAAJA, a NEPA violation alone would no longer be enough to stop construction of a project.",
+      "zh": "NOAA 通讯总监 Kim Doster 在给 The Verge 的一封电子邮件中表示，虽然 BAAJA 没有具体提及深海采矿，但它“将适用于某些相关的环境审查”。一些主要环保组织警告说，BAAJA 破坏了联邦环境保护，包括《国家环境政策法案》，该法案要求 NOAA 等联邦机构准备环境影响报告。由于 BAAJA，仅违反 NEPA 已不足以阻止项目建设。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Nevertheless, legal experts tell The Verge that it’s not clear whether BAAJA will actually shield TMC from a future administration backtracking on Trump’s efforts to allow deep-sea mining. The company wants to make its plans look like a less risky venture for investors, but BAAJA doesn’t materially change anything, environmental lawyer Lori Osmundsen tells The Verge. Osmundsen co-authored a legal assessment making the case that other statutes create backstops that would still allow federal agencies and courts to potentially stop the project if the Trump administration were to grant it a permit.",
+      "zh": "尽管如此，法律专家告诉 The Verge，目前尚不清楚 BAAJA 是否真的会保护 TMC 免受未来政府对特朗普允许深海采矿的努力出尔反尔的影响。环境律师洛里·奥斯蒙森 (Lori Osmundsen) 告诉 The Verge，该公司希望使其计划对投资者来说看起来风险较小，但 BAAJA 并没有实质性改变任何东西。奥斯蒙森与人共同撰写了一份法律评估报告，认为其他法规设立了保障措施，如果特朗普政府授予许可，联邦机构和法院仍然可以阻止该项目。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "“It didn’t surprise us that TMC would come out with some kind of statement trying to build up BAAJA as being their golden ticket to Willy Wonka’s Chocolate Factory in terms of regulatory security,” Osmundsen says. “We wanted to make the counterpoint, basically, to say, ‘Hey, not so fast, it’s not the great de-risking mechanism that you think it is.’”",
+      "zh": "Osmundsen 表示：“TMC 会发表某种声明，试图将 BAAJA 打造为他们通往威利旺卡巧克力工厂的黄金门票，这让我们感到惊讶。” “基本上，我们想提出相反的观点，就是说，‘嘿，别那么快，这不是你认为的伟大的去风险机制。’”",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The Trump administration makes the case that since it hasn’t signed onto the United Nations Convention on the Law of the Sea, it can unilaterally issue licenses and permits in areas beyond national jurisdiction under the DSHMRA. But DSHMRA still mandates extensive environmental reviews. And the Administrative Procedure Act gives courts the ability to halt a project if an agency makes a decision deemed “arbitrary and capricious.”",
+      "zh": "特朗普政府声称，由于它尚未签署《联合国海洋法公约》，因此它可以根据 DSHMRA 在国家管辖范围以外的区域单方面颁发许可证和许可证。但 DSHMRA 仍然要求进行广泛的环境审查。如果机构做出被认为“任意且反复无常”的决定，《行政程序法》赋予法院暂停项目的能力。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "“BAAJA has the potential to make it harder for the government to change course on permit or authorization decisions, but whether it would do so regarding a particular authorization or a particular project is hard to say at this point,” Erika Kranz, an attorney in the Environmental & Energy Law Program at Harvard Law School, says in an email to The Verge. Since BAAJA is so new, courts have yet to weigh in on how to interpret the law. And if there’s disagreement, it could take a Supreme Court decision to ultimately decide how far BAAJA goes to insulate permit holders, she says.",
+      "zh": "哈佛法学院环境与能源法项目律师埃里卡·克兰兹 (Erika Kranz) 在给 The Verge 的电子邮件中表示：“BAAJA 有可能使政府更难改变许可或授权决定的方针，但目前很难说它是否会对特定授权或特定项目做出改变。”由于 BAAJA 太新，法院尚未权衡如何解释该法律。她说，如果存在分歧，最高法院可能会做出裁决，最终决定 BAAJA 在多大程度上隔离许可证持有者。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "If NOAA decides to grant TMC a permit to start mining, Osmundsen says that would put the US government on “a direct collision course” with the ISA currently drafting a global mining code.",
+      "zh": "奥斯蒙森表示，如果 NOAA 决定授予 TMC 开始采矿的许可，这将使美国政府与目前正在起草全球采矿法规的 ISA 发生“直接冲突”。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "The Deep Sea Conservation Coalition, which is advocating for a deep-sea mining moratorium, maintains that any unilateral deep-sea mining in international waters would be unlawful. Duncan Currie, a legal adviser for the coalition who co-authored the legal assessment of BAAJA with Osmundsen, decried the policy in a press release last week after TMC’s procedural certification. “Allowing a unilateral national process to determine who can exploit these resources would seriously undermine the principle of the common heritage of humankind and set a deeply damaging precedent for international ocean governance,” Currie said.",
+      "zh": "主张暂停深海采矿的深海保护联盟坚持认为，在国际水域进行的任何单方面深海采矿都是非法的。该联盟的法律顾问 Duncan Currie 与 Osmundsen 共同撰写了 BAAJA 的法律评估报告，上周在 TMC 获得程序认证后，他在一份新闻稿中谴责了该政策。柯里说：“允许单方面的国家程序来决定谁可以开发这些资源将严重破坏人类共同遗产的原则，并为国际海洋治理树立一个具有严重破坏性的先例。”",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "far from",
+      "surface": "far from",
+      "context_en": "That’s far from a foregone conclusion, legal experts say.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "远非；完全不",
+      "note": "外刊高频地道搭配",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "no longer",
+      "surface": "no longer",
+      "context_en": "As a result of BAAJA, a NEPA violation alone would no longer be enough to stop construction of a project.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "不再",
+      "note": "外刊高频地道搭配",
+      "para_index": 12,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "as a result of",
+      "surface": "As a result of",
+      "context_en": "As a result of BAAJA, a NEPA violation alone would no longer be enough to stop construction of a project.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "由于；作为…的结果",
+      "note": "外刊高频地道搭配",
+      "para_index": 12,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "administration",
+      "surface": "administration",
+      "context_en": "The Trump administration just certified one company’s plans to mine the deep sea, the latest step in a contentious saga over what rules would govern such an endeavor.",
+      "phonetic": "/ədˌmɪnəˈstɹeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "管理行为；公共事务政府；在处理事务时提供的服务或承担的职责；进行任何办公室或工作；方向。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "contentious",
+      "surface": "contentious",
+      "context_en": "The Trump administration just certified one company’s plans to mine the deep sea, the latest step in a contentious saga over what rules would govern such an endeavor.",
+      "phonetic": "/kənˈtɛn.ʃəs/",
+      "pos": "adj.",
+      "meaning_zh": "以激烈的争论或争议为标志。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "criticized",
+      "surface": "criticized",
+      "context_en": "Democrats and lawmakers from other countries have criticized the Trump administration for attempting to unilaterally allow mining companies to raid the seafloor while international negotiations are still underway to develop global standards.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "挑衅（某事）。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "attempting",
+      "surface": "attempting",
+      "context_en": "Democrats and lawmakers from other countries have criticized the Trump administration for attempting to unilaterally allow mining companies to raid the seafloor while international negotiations are still underway to develop global standards.",
+      "phonetic": "/əˈtɛmp.tɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "去尝试。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "unilaterally",
+      "surface": "unilaterally",
+      "context_en": "Democrats and lawmakers from other countries have criticized the Trump administration for attempting to unilaterally allow mining companies to raid the seafloor while international negotiations are still underway to develop global standards.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "以单方面的方式。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "international",
+      "surface": "international",
+      "context_en": "Democrats and lawmakers from other countries have criticized the Trump administration for attempting to unilaterally allow mining companies to raid the seafloor while international negotiations are still underway to develop global standards.",
+      "phonetic": "/ˌɪntəˈnæʃ(ə)n(ə)l/",
+      "pos": "adj.",
+      "meaning_zh": "代表国家参加某项特定运动的人。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "legislation",
+      "surface": "legislation",
+      "context_en": "Congress passed legislation to speed up big infrastructure projects.",
+      "phonetic": "/ˌlɛd͡ʒɪsˈleɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "立法行为；制定和颁布法律；颁布的法律。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "infrastructure",
+      "surface": "infrastructure",
+      "context_en": "Congress passed legislation to speed up big infrastructure projects.",
+      "phonetic": "/ˈɪnfɹəˌstɹʌk(t)ʃɚ/",
+      "pos": "noun",
+      "meaning_zh": "（系统理论）特别是组织或系统的基础或基础。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "unconvinced",
+      "surface": "unconvinced",
+      "context_en": "One company argues that will allow it to mine in international waters with Trump’s blessing, but legal experts are unconvinced.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "不相信或缺乏信念",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "The Trump administration just certified one company’s plans to mine the deep sea, the latest step in a contentious saga over what rules would govern such an endeavor.",
+      "structure": "并列/分句结构 · 共 28 词",
+      "zh": "特朗普政府刚刚批准了一家公司的深海采矿计划，这是有关此类活动应遵循哪些规则的争议性事件的最新一步。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "Democrats and lawmakers from other countries have criticized the Trump administration for attempting to unilaterally allow mining companies to raid the seafloor while international negotiations are still underway to develop global standards.",
+      "structure": "简单句结构 · 含定语/状语引导词 (while) · 共 32 词",
+      "zh": "来自其他国家的民主党人和立法者批评特朗普政府试图单方面允许矿业公司袭击海底，而制定全球标准的国际谈判仍在进行中。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "Now, The Metals Company (TMC) — which just received the certification — argues that newly passed bipartisan infrastructure legislation will make it harder for future administrations to revoke any permits the Trump administration grants.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which, that) · 共 34 词",
+      "zh": "现在，刚刚获得认证的金属公司 (TMC) 辩称，新通过的两党基础设施​​立法将使未来政府更难撤销特朗普政府授予的任何许可证。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "But it places Congress’ recent overhaul of federal permitting rules at the center of a legal debate with consequences for marine life and coastal communities around the world.",
+      "structure": "简单句结构 · 共 28 词",
+      "zh": "但这将国会最近对联邦许可规则的全面改革置于法律辩论的中心，这对世界各地的海洋生物和沿海社区产生了影响。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
