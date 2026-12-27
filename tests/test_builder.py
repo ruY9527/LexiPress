@@ -405,19 +405,63 @@ def test_rss_feed_is_valid_rss2(built):
     assert feed.exists()
     xml = feed.read_text(encoding="utf-8")
     assert xml.startswith('<?xml version="1.0" encoding="UTF-8"?>')
-    assert '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">' in xml
+    assert '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">' in xml
     assert xml.count("<item>") == 3
     assert "<title>Test Article Number 3</title>" in xml
     origin = load_settings().site.public_origin
     assert f'<guid isPermaLink="true">{origin}/LexiPress/articles/2026-11-23-test-article-3/</guid>' in xml
     assert "<pubDate>Sat, 21 Nov 2026 00:00:00 +0000</pubDate>" in xml
     assert f'<atom:link href="{origin}/LexiPress/feed.xml" rel="self"' in xml
+    assert "<content:encoded>" in xml
     # XML 必须可解析
     import xml.etree.ElementTree as ET
 
     root = ET.fromstring(xml)
     assert root.tag == "rss"
     assert len(root.findall("./channel/item")) == 3
+
+
+def test_json_feed_is_valid_v11(built):
+    out, _ = built
+    jf = out / "feed.json"
+    assert jf.exists()
+    data = json.loads(jf.read_text(encoding="utf-8"))
+    assert data["version"] == "https://jsonfeed.org/version/1.1"
+    assert len(data["items"]) == 3
+    first = data["items"][0]
+    assert first["id"] == first["url"]
+    assert first["url"].endswith("/articles/2026-11-23-test-article-3/")
+    assert "content_html" in first and "阅读双语精读" in first["content_html"]
+    assert first["_lexipress"]["word_count"] > 0
+
+
+def test_topic_specific_feeds_are_generated(built):
+    out, _ = built
+    topic_xmls = list((out / "topics").glob("*/feed.xml"))
+    topic_jsons = list((out / "topics").glob("*/feed.json"))
+    assert topic_xmls, "应为每个专题生成独立 feed.xml"
+    assert len(topic_xmls) == len(topic_jsons)
+    import xml.etree.ElementTree as ET
+
+    sample = topic_xmls[0]
+    root = ET.fromstring(sample.read_text(encoding="utf-8"))
+    assert root.tag == "rss"
+    assert len(root.findall("./channel/item")) >= 1
+    page_html = (sample.parent / "index.html").read_text(encoding="utf-8")
+    assert 'type="application/rss+xml"' in page_html
+    assert 'data-action="copy-feed"' in page_html
+
+
+def test_site_exposes_subscribe_modal_and_discovery(built):
+    out, _ = built
+    home_html = (out / "index.html").read_text(encoding="utf-8")
+    assert 'type="application/rss+xml"' in home_html
+    assert 'type="application/feed+json"' in home_html
+    assert 'data-action="open-subscribe"' in home_html
+    assert 'data-role="subscribe-modal"' in home_html
+    assert 'data-feed-path="/feed.xml"' in home_html
+    assert 'data-feed-path="/feed.json"' in home_html
+    assert 'data-feed-path="/podcast.xml"' in home_html
 
 
 def test_rss_escapes_xml_special_characters():

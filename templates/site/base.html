@@ -40,6 +40,7 @@
   <link rel="apple-touch-icon" href="{{ base_url }}/static/icons/icon-192.svg">
   <meta name="theme-color" content="#FAF8F5">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }} · Feed" href="{{ base_url }}/feed.xml">
+  <link rel="alternate" type="application/feed+json" title="{{ site.title }} · JSON Feed" href="{{ base_url }}/feed.json">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }} · Podcast" href="{{ base_url }}/podcast.xml">
   {% block head_extra %}{% endblock %}
 </head>
@@ -84,11 +85,71 @@
 <footer class="site-footer">
   <div class="shell site-footer__inner">
     <span>{{ site.title }} · {{ build_time }}</span>
-    <span>
-      <a href="{{ base_url }}/about/">About</a> · Curated from open sources · Original rights belong to each publication
+    <span class="site-footer__links">
+      <button class="footer-link-btn" type="button" data-action="open-subscribe">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
+        RSS 订阅
+      </button>
+      <span aria-hidden="true">·</span>
+      <a href="{{ base_url }}/podcast.xml">播客</a>
+      <span aria-hidden="true">·</span>
+      <a href="{{ base_url }}/about/">About</a>
+      <span aria-hidden="true">·</span>
+      <span>Original rights belong to each publication</span>
     </span>
   </div>
 </footer>
+
+{# ---------------- RSS 订阅中心弹窗 ---------------- #}
+<div class="overlay" data-role="overlay" data-target="subscribe" hidden></div>
+<div class="subscribe-modal" data-role="subscribe-modal" role="dialog" aria-modal="true" aria-labelledby="subscribe-modal-title" hidden>
+  <div class="subscribe-modal__head">
+    <div>
+      <span class="subscribe-modal__kicker">SUBSCRIBE</span>
+      <h2 class="subscribe-modal__title" id="subscribe-modal-title">订阅 {{ site.title }}</h2>
+    </div>
+    <button class="icon-button" type="button" data-action="close-subscribe" aria-label="关闭订阅弹窗">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </div>
+  <p class="subscribe-modal__intro">复制以下链接粘贴到你常用的 RSS 阅读器或播客客户端，即可第一时间收到更新。每条均附导读、主编按与精选生词预览。</p>
+  <div class="subscribe-list">
+    <div class="subscribe-item">
+      <div class="subscribe-item__meta">
+        <span class="subscribe-item__name">RSS 2.0 文章订阅</span>
+        <span class="subscribe-item__desc">通用标准 · 兼容 Feedly / Inoreader / NetNewsWire</span>
+      </div>
+      <div class="subscribe-item__row">
+        <input class="subscribe-item__url" type="text" readonly value="{{ (site.public_origin|default('')).rstrip('/') ~ base_url ~ '/feed.xml' }}" aria-label="RSS 2.0 订阅地址">
+        <button class="btn-subscribe-copy" type="button" data-action="copy-feed" data-feed-path="/feed.xml">复制</button>
+        <a class="btn-ghost subscribe-item__open" href="{{ base_url }}/feed.xml" target="_blank" rel="noopener">预览</a>
+      </div>
+    </div>
+    <div class="subscribe-item">
+      <div class="subscribe-item__meta">
+        <span class="subscribe-item__name">JSON Feed 1.1</span>
+        <span class="subscribe-item__desc">现代格式 · 兼容 Follow / Reeder / NetNewsWire</span>
+      </div>
+      <div class="subscribe-item__row">
+        <input class="subscribe-item__url" type="text" readonly value="{{ (site.public_origin|default('')).rstrip('/') ~ base_url ~ '/feed.json' }}" aria-label="JSON Feed 订阅地址">
+        <button class="btn-subscribe-copy" type="button" data-action="copy-feed" data-feed-path="/feed.json">复制</button>
+        <a class="btn-ghost subscribe-item__open" href="{{ base_url }}/feed.json" target="_blank" rel="noopener">预览</a>
+      </div>
+    </div>
+    <div class="subscribe-item">
+      <div class="subscribe-item__meta">
+        <span class="subscribe-item__name">Podcast 播客源</span>
+        <span class="subscribe-item__desc">iTunes 标准 · 兼容 Apple Podcasts / 小宇宙 / Pocket Casts</span>
+      </div>
+      <div class="subscribe-item__row">
+        <input class="subscribe-item__url" type="text" readonly value="{{ (site.public_origin|default('')).rstrip('/') ~ base_url ~ '/podcast.xml' }}" aria-label="Podcast 播客订阅地址">
+        <button class="btn-subscribe-copy" type="button" data-action="copy-feed" data-feed-path="/podcast.xml">复制</button>
+        <a class="btn-ghost subscribe-item__open" href="{{ base_url }}/podcast.xml" target="_blank" rel="noopener">预览</a>
+      </div>
+    </div>
+  </div>
+  <p class="subscribe-modal__tip">提示：你也可以进入任意 <a class="link-underline" href="{{ base_url }}/topics/">Topics 专题页</a>，单独订阅该领域的 RSS 源。</p>
+</div>
 
 {# ---------------- 全局搜索命令面板 ---------------- #}
 <div class="overlay" data-role="overlay" data-target="palette" hidden></div>

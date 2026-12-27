@@ -4,6 +4,10 @@
 {% block description %}{{ site.title }} 专题「{{ topic.label }}」下的 {{ topic.count }} 篇外刊精读{% endblock %}
 {% block og_title %}{{ topic.label }} · {{ site.title }}{% endblock %}
 {% block body_class %}page-topic{% endblock %}
+{% block head_extra %}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }} · {{ topic.label }} RSS" href="{{ base_url }}/topics/{{ topic.slug }}/feed.xml">
+  <link rel="alternate" type="application/feed+json" title="{{ site.title }} · {{ topic.label }} JSON Feed" href="{{ base_url }}/topics/{{ topic.slug }}/feed.json">
+{% endblock %}
 
 {% block content %}
 <main class="shell" id="main">
@@ -16,8 +20,13 @@
       {%- if topic.difficulties %} · {{ topic.difficulties|join(' / ') }}{% endif %}
       · {{ "{:,}".format(topic.word_total) }} words
     </p>
-    <p class="collection-hero__back">
+    <p class="collection-hero__back collection-hero__actions">
       <a class="link-underline" href="{{ base_url }}/topics/">← 全部专题</a>
+      <button class="topic-rss-btn" type="button" data-action="copy-feed" data-feed-path="/topics/{{ topic.slug }}/feed.xml" title="复制本专题 RSS 2.0 订阅链接">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1"></circle></svg>
+        订阅本专题 RSS
+      </button>
+      <a class="link-underline topic-rss-link" href="{{ base_url }}/topics/{{ topic.slug }}/feed.xml" target="_blank" rel="noopener">预览 XML</a>
     </p>
   </header>
 

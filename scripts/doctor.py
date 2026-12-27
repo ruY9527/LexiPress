@@ -52,6 +52,7 @@ REQUIRED_DIST_FILES: tuple[str, ...] = (
     "manifest.webmanifest",
     "sw.js",
     "feed.xml",
+    "feed.json",
     "podcast.xml",
     "archive/index.html",
     "topics/index.html",

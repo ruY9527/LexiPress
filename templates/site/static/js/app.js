@@ -571,6 +571,85 @@
   LP.closeDrawer = closeDrawer;
 
   /* ----------------------------------------------------------------------
+     RSS 订阅中心弹窗与一键复制
+     ---------------------------------------------------------------------- */
+  function resolveFeedUrl(path) {
+    var base = (LP.baseUrl || '').replace(/\/+$/, '');
+    var origin = (LP.publicOrigin || '').replace(/\/+$/, '') || window.location.origin;
+    var rel = path.charAt(0) === '/' ? path : '/' + path;
+    return origin + base + rel;
+  }
+
+  function openSubscribeModal() {
+    var modal = document.querySelector('[data-role="subscribe-modal"]');
+    var overlay = document.querySelector('[data-role="overlay"][data-target="subscribe"]');
+    if (!modal || !overlay) return;
+    modal.querySelectorAll('.subscribe-item__url').forEach(function (input) {
+      var btn = input.parentElement && input.parentElement.querySelector('[data-feed-path]');
+      if (btn) input.value = resolveFeedUrl(btn.getAttribute('data-feed-path') || '/feed.xml');
+    });
+    modal.hidden = false;
+    overlay.hidden = false;
+    requestAnimationFrame(function () {
+      overlay.classList.add('is-open');
+      modal.classList.add('is-open');
+    });
+  }
+
+  function closeSubscribeModal() {
+    var modal = document.querySelector('[data-role="subscribe-modal"]');
+    var overlay = document.querySelector('[data-role="overlay"][data-target="subscribe"]');
+    if (!modal || !overlay) return;
+    overlay.classList.remove('is-open');
+    modal.classList.remove('is-open');
+    modal.hidden = true;
+    overlay.hidden = true;
+  }
+
+  function copyFeedUrl(btn) {
+    var path = btn.getAttribute('data-feed-path') || '/feed.xml';
+    var url = resolveFeedUrl(path);
+    var originalText = btn.getAttribute('data-orig-label') || btn.textContent;
+    btn.setAttribute('data-orig-label', originalText);
+
+    function markCopied() {
+      btn.textContent = '已复制';
+      btn.classList.add('is-copied');
+      toast('订阅链接已复制：' + path);
+      setTimeout(function () {
+        btn.textContent = originalText;
+        btn.classList.remove('is-copied');
+      }, 1800);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(markCopied).catch(function () {
+        fallbackCopy(url, markCopied);
+      });
+    } else {
+      fallbackCopy(url, markCopied);
+    }
+  }
+
+  function fallbackCopy(text, onDone) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok && onDone) onDone();
+      else toast('请手动复制：' + text);
+    } catch (e) {
+      toast('请手动复制：' + text);
+    }
+  }
+
+  /* ----------------------------------------------------------------------
      事件绑定
      ---------------------------------------------------------------------- */
   function bindGlobal() {
@@ -578,6 +657,18 @@
       var actionEl = event.target.closest('[data-action]');
       if (actionEl) {
         var action = actionEl.getAttribute('data-action');
+        if (action === 'open-subscribe') {
+          openSubscribeModal();
+          return;
+        }
+        if (action === 'close-subscribe') {
+          closeSubscribeModal();
+          return;
+        }
+        if (action === 'copy-feed') {
+          copyFeedUrl(actionEl);
+          return;
+        }
         if (action === 'cycle-theme') {
           cycleTheme();
           return;
@@ -617,6 +708,7 @@
       if (overlay) {
         var target = overlay.getAttribute('data-target');
         if (target === 'drawer') closeDrawer();
+        if (target === 'subscribe') closeSubscribeModal();
         if (target === 'palette' && typeof window.lexipressCloseSearch === 'function') window.lexipressCloseSearch();
         if (target === 'sheet' && typeof window.lexipressCloseSheet === 'function') window.lexipressCloseSheet();
       }
@@ -630,6 +722,7 @@
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape') {
         closeDrawer();
+        closeSubscribeModal();
         if (typeof window.lexipressCloseSheet === 'function') window.lexipressCloseSheet();
       }
     });

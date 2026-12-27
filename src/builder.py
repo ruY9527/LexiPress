@@ -436,11 +436,36 @@ class SiteBuilder:
                 ),
             )
             page_count += 1
+            topic_title = f"{self.settings.site.title} · {topic['label']}"
+            topic_desc = f"{self.settings.site.title} 专题「{topic['label']}」下的精选外刊精读"
+            atomic_write_text(
+                topic_dir / "feed.xml",
+                self.render_feed_xml(
+                    topic["articles"],
+                    feed_title=topic_title,
+                    feed_description=topic_desc,
+                    feed_path=f"/topics/{topic['slug']}/feed.xml",
+                    home_path=f"/topics/{topic['slug']}/",
+                ),
+            )
+            atomic_write_text(
+                topic_dir / "feed.json",
+                self.render_json_feed(
+                    topic["articles"],
+                    feed_title=topic_title,
+                    feed_description=topic_desc,
+                    feed_path=f"/topics/{topic['slug']}/feed.json",
+                    home_path=f"/topics/{topic['slug']}/",
+                ),
+            )
+            asset_count += 2
 
         # --------------------------------------------------------------
-        # v2.2 · RSS 2.0 订阅源 feed.xml & v3.3 · 播客订阅源 podcast.xml
+        # v2.2 · RSS 2.0 订阅源 feed.xml & JSON Feed 1.1 & v3.3 · podcast.xml
         # --------------------------------------------------------------
         atomic_write_text(out / "feed.xml", self.render_feed_xml(articles))
+        asset_count += 1
+        atomic_write_text(out / "feed.json", self.render_json_feed(articles))
         asset_count += 1
         atomic_write_text(out / "podcast.xml", self.render_podcast_xml(articles))
         asset_count += 1
@@ -919,7 +944,79 @@ class SiteBuilder:
             return f"{origin}{self.settings.base_url}{normalized}"
         return f"{self.settings.base_url}{normalized}"
 
-    def render_feed_xml(self, articles: list[dict[str, Any]]) -> str:
+    def _render_feed_content_html(self, a: dict[str, Any]) -> str:
+        """为 RSS / JSON Feed 生成精炼的富文本导读 HTML（不泄露全文，兼顾体验与原刊版权）。"""
+
+        parts: list[str] = []
+        cover_src = str(a.get("cover_src") or "").strip()
+        if cover_src:
+            if re.match(r"^https?://", cover_src, re.IGNORECASE):
+                abs_cover = cover_src
+            else:
+                origin = (self.settings.site.public_origin or "").strip().rstrip("/")
+                abs_cover = f"{origin}{cover_src}" if origin else cover_src
+            parts.append(
+                f'<p><img src="{_xml_escape(abs_cover)}" alt="{_xml_escape(a.get("title") or "")}" style="max-width:100%;height:auto;" /></p>'
+            )
+
+        meta_bits: list[str] = []
+        if a.get("source"):
+            meta_bits.append(f"来源：{_xml_escape(a['source'])}")
+        if a.get("difficulty"):
+            meta_bits.append(f"难度：{_xml_escape(a['difficulty'])}")
+        if a.get("word_count"):
+            meta_bits.append(f"{int(a['word_count'])} words")
+        if a.get("read_time_min"):
+            meta_bits.append(f"约 {int(a['read_time_min'])} 分钟")
+        if meta_bits:
+            parts.append(f"<p><small>{' · '.join(meta_bits)}</small></p>")
+
+        excerpt = (a.get("excerpt") or "").strip()
+        if excerpt:
+            parts.append(f"<p>{_xml_escape(excerpt)}</p>")
+
+        note = (a.get("editorial_note") or "").strip()
+        if note:
+            parts.append(f"<blockquote><strong>主编按：</strong>{_xml_escape(note)}</blockquote>")
+
+        vocab_items = [v for v in (a.get("vocab") or []) if isinstance(v, dict)][:5]
+        if vocab_items:
+            li_html = []
+            for v in vocab_items:
+                term = str(v.get("term") or "").strip()
+                meaning = str(v.get("meaning_zh") or v.get("meaning") or "").strip()
+                if term and meaning:
+                    li_html.append(f"<li><strong>{_xml_escape(term)}</strong> — {_xml_escape(meaning)}</li>")
+                elif term:
+                    li_html.append(f"<li><strong>{_xml_escape(term)}</strong></li>")
+            if li_html:
+                parts.append(f"<p><strong>精选生词预告</strong></p><ul>{''.join(li_html)}</ul>")
+
+        article_url = _xml_escape(self.absolute_url(f"/articles/{a['id']}/"))
+        links = [f'<a href="{article_url}">前往 { _xml_escape(self.settings.site.title) } 阅读双语精读 →</a>']
+        orig_url = str(a.get("original_url") or "").strip()
+        if orig_url and re.match(r"^https?://", orig_url, re.IGNORECASE):
+            links.append(f'<a href="{_xml_escape(orig_url)}">查看原文</a>')
+        parts.append(f"<p>{' ｜ '.join(links)}</p>")
+        return "\n".join(parts)
+
+    def _collect_feed_categories(self, a: dict[str, Any]) -> list[str]:
+        cats: list[str] = []
+        for raw in (a.get("source"), a.get("category_label"), *(a.get("tags") or [])):
+            val = str(raw or "").strip()
+            if val and val not in cats:
+                cats.append(val)
+        return cats[:8]
+
+    def render_feed_xml(
+        self,
+        articles: list[dict[str, Any]],
+        *,
+        feed_title: str | None = None,
+        feed_description: str | None = None,
+        feed_path: str = "/feed.xml",
+        home_path: str = "/",
+    ) -> str:
         items: list[str] = []
         for a in articles[:RSS_ITEM_LIMIT]:
             description = a.get("excerpt") or ""
@@ -927,33 +1024,47 @@ class SiteBuilder:
             if note:
                 description = f"{description} — {note}" if description else note
             link = _xml_escape(self.absolute_url("/articles/{0}/".format(a["id"])))
-            items.append(
-                "\n".join(
-                    [
-                        "    <item>",
-                        f"      <title>{_xml_escape(a.get('title') or '')}</title>",
-                        f"      <link>{link}</link>",
-                        f'      <guid isPermaLink="true">{link}</guid>',
-                        f"      <pubDate>{_xml_escape(_rfc822(a.get('published_at') or ''))}</pubDate>",
-                        f"      <category>{_xml_escape(a.get('source') or '')}</category>",
-                        f"      <description>{_xml_escape(description)}</description>",
-                        "    </item>",
-                    ]
-                )
-            )
+            content_html = self._render_feed_content_html(a)
+            item_lines = [
+                "    <item>",
+                f"      <title>{_xml_escape(a.get('title') or '')}</title>",
+                f"      <link>{link}</link>",
+                f'      <guid isPermaLink="true">{link}</guid>',
+                f"      <pubDate>{_xml_escape(_rfc822(a.get('published_at') or ''))}</pubDate>",
+            ]
+            author = str(a.get("author") or "").strip()
+            if author:
+                item_lines.append(f"      <author>{_xml_escape(author)}</author>")
+            for cat in self._collect_feed_categories(a):
+                item_lines.append(f"      <category>{_xml_escape(cat)}</category>")
+            item_lines.append(f"      <description>{_xml_escape(description)}</description>")
+            if content_html:
+                item_lines.append(f"      <content:encoded>{_xml_escape(content_html)}</content:encoded>")
+            audio_url = str(a.get("audio_url") or "").strip()
+            if audio_url:
+                enclosure_url = self._absolute_audio_url(audio_url)
+                if enclosure_url:
+                    stem = safe_audio_stem(str(a.get("id") or ""))
+                    local_mp3 = AUDIO_DIR / f"{stem}.mp3"
+                    byte_len = local_mp3.stat().st_size if local_mp3.is_file() else 0
+                    item_lines.append(
+                        f'      <enclosure url="{_xml_escape(enclosure_url)}" length="{byte_len}" type="audio/mpeg" />'
+                    )
+            item_lines.append("    </item>")
+            items.append("\n".join(item_lines))
 
         last_build = _rfc822(articles[0]["published_at"]) if articles and articles[0].get("published_at") else _rfc822(date.today().isoformat())
         channel = "\n".join(
             [
                 '<?xml version="1.0" encoding="UTF-8"?>',
-                '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+                '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">',
                 "  <channel>",
-                f"    <title>{_xml_escape(self.settings.site.title)}</title>",
-                f"    <link>{_xml_escape(self.absolute_url('/'))}</link>",
-                f"    <description>{_xml_escape(self.settings.site.description)}</description>",
+                f"    <title>{_xml_escape(feed_title or self.settings.site.title)}</title>",
+                f"    <link>{_xml_escape(self.absolute_url(home_path))}</link>",
+                f"    <description>{_xml_escape(feed_description or self.settings.site.description)}</description>",
                 "    <language>zh-CN</language>",
                 f"    <lastBuildDate>{_xml_escape(last_build)}</lastBuildDate>",
-                f'    <atom:link href="{_xml_escape(self.absolute_url("/feed.xml"))}" rel="self" type="application/rss+xml" />',
+                f'    <atom:link href="{_xml_escape(self.absolute_url(feed_path))}" rel="self" type="application/rss+xml" />',
                 *items,
                 "  </channel>",
                 "</rss>",
@@ -961,6 +1072,80 @@ class SiteBuilder:
             ]
         )
         return channel
+
+    def render_json_feed(
+        self,
+        articles: list[dict[str, Any]],
+        *,
+        feed_title: str | None = None,
+        feed_description: str | None = None,
+        feed_path: str = "/feed.json",
+        home_path: str = "/",
+    ) -> str:
+        """标准 JSON Feed 1.1（适配 Follow / Reeder / NetNewsWire 等现代阅读器）。"""
+
+        items: list[dict[str, Any]] = []
+        for a in articles[:RSS_ITEM_LIMIT]:
+            url = self.absolute_url(f"/articles/{a['id']}/")
+            summary = (a.get("excerpt") or "").strip()
+            note = (a.get("editorial_note") or "").strip()
+            if note:
+                summary = f"{summary} — {note}" if summary else note
+            item: dict[str, Any] = {
+                "id": url,
+                "url": url,
+                "title": str(a.get("title") or ""),
+                "summary": summary,
+                "content_html": self._render_feed_content_html(a),
+                "date_published": str(a.get("published_at") or ""),
+            }
+            orig_url = str(a.get("original_url") or "").strip()
+            if orig_url and re.match(r"^https?://", orig_url, re.IGNORECASE):
+                item["external_url"] = orig_url
+            author = str(a.get("author") or "").strip()
+            if author:
+                item["authors"] = [{"name": author}]
+            cats = self._collect_feed_categories(a)
+            if cats:
+                item["tags"] = cats
+            cover_src = str(a.get("cover_src") or "").strip()
+            if cover_src:
+                if re.match(r"^https?://", cover_src, re.IGNORECASE):
+                    item["image"] = cover_src
+                else:
+                    origin = (self.settings.site.public_origin or "").strip().rstrip("/")
+                    item["image"] = f"{origin}{cover_src}" if origin else cover_src
+            audio_url = str(a.get("audio_url") or "").strip()
+            if audio_url:
+                enclosure_url = self._absolute_audio_url(audio_url)
+                if enclosure_url:
+                    stem = safe_audio_stem(str(a.get("id") or ""))
+                    local_mp3 = AUDIO_DIR / f"{stem}.mp3"
+                    item["attachments"] = [
+                        {
+                            "url": enclosure_url,
+                            "mime_type": "audio/mpeg",
+                            "size_in_bytes": local_mp3.stat().st_size if local_mp3.is_file() else 0,
+                        }
+                    ]
+            item["_lexipress"] = {
+                "source": str(a.get("source") or ""),
+                "difficulty": str(a.get("difficulty") or ""),
+                "word_count": int(a.get("word_count") or 0),
+                "read_time_min": int(a.get("read_time_min") or 0),
+            }
+            items.append(item)
+
+        payload = {
+            "version": "https://jsonfeed.org/version/1.1",
+            "title": feed_title or self.settings.site.title,
+            "home_page_url": self.absolute_url(home_path),
+            "feed_url": self.absolute_url(feed_path),
+            "description": feed_description or self.settings.site.description,
+            "language": "zh-CN",
+            "items": items,
+        }
+        return json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
 
     def _absolute_audio_url(self, audio_url: str) -> str:
         src = self.resolve_audio_src(audio_url)
