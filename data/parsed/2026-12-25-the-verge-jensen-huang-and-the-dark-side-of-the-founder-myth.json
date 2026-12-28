@@ -1,0 +1,452 @@
+{
+  "id": "2026-12-25-the-verge-jensen-huang-and-the-dark-side-of-the-founder-myth",
+  "url_hash": "ffe6db58d84e6bd30132a7a4541310da35a984c0b1fe8736f496139c04fc24c8",
+  "title": "Jensen Huang and the dark side of the founder myth",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Elizabeth Lopatto",
+  "published_at": "2026-12-25",
+  "original_url": "https://www.theverge.com/ai-artificial-intelligence/1057707/jensen-huang-founder-myth",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/JENSEN.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "local_cover": "media/2026-12-25-the-verge-jensen-huang-and-the-dark-side-of-the-founder-myth/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/JENSEN.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200": "media/2026-12-25-the-verge-jensen-huang-and-the-dark-side-of-the-founder-myth/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/JENSEN.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-25-the-verge-jensen-huang-and-the-dark-side-of-the-founder-myth/img_fd6af05d.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/WEARABLES.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400": "media/2026-12-25-the-verge-jensen-huang-and-the-dark-side-of-the-founder-myth/img_acae83a9.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/SMART-HOME.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400": "media/2026-12-25-the-verge-jensen-huang-and-the-dark-side-of-the-founder-myth/img_fc926e1a.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-LOPATTO.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400": "media/2026-12-25-the-verge-jensen-huang-and-the-dark-side-of-the-founder-myth/img_0005b598.webp"
+  },
+  "tags": [
+    "AI",
+    "Business",
+    "Culture",
+    "Entertainment"
+  ],
+  "primary_category": "business-econ",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 2306,
+  "read_time_min": 12,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-28T02:38:17+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it — his post abou…",
+    "takeaways": [
+      "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would a…",
+      "So when Huang resigned, the founder-promoters revolted. After all, wasn’t Huang the most important person at the compan…",
+      "As for the public markets: Nvidia’s stock erased all of the gains it got upon Huang’s reinstatement by December 14th, j…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-25。",
+    "structure": "全文 37 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it. But Huang himself wanted it — his post about being willing to come back signaled his regret at resigning, and he got a hero’s welcome among employees on his first day back. Then, days later, we all watched Huang dig a deeper hole for himself in his congressional testimony. At this point, I believe we are dealing with a man sunk so deep in delusion that he has fully detached from reality. Which is to say, we are dealing with a founder.",
+      "zh": "让黄仁勋重新掌管英伟达显然是一个糟糕的主意，以至于我很高兴有人会提倡这一点，并且令董事会实际上这样做了感到惊讶。但黄本人希望如此——他关于愿意回来的帖子表明了他对辞职的遗憾，他在回来的第一天就受到了员工英雄般的欢迎。然后，几天后，我们都看到黄在国会证词中为自己挖了更深的坑。在这一点上，我相信我们面对的是一个深陷妄想以至于完全脱离现实的人。也就是说，我们正在与一位创始人打交道。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Jensen Huang and the dark side of the founder myth",
+      "zh": "黄仁勋和创始人神话的阴暗面",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Jensen Huang stars as... the key man risk!",
+      "zh": "黄仁勋饰演……关键人物风险！",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![JENSEN](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/JENSEN.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Nvidia, founded in 1993, actually has two other cofounders, microchip designers Chris Malachowsky and Curtis Priem. Malachowsky is still a member of Nvidia’s executive staff; Priem retired in 2003 and sold all his Nvidia shares. But as Nvidia’s CEO, the most public-facing position at the company, Huang has acquired mascot status. He’s the founder.",
+      "zh": "Nvidia 成立于 1993 年，实际上还有另外两位联合创始人：微芯片设计师 Chris Malachowsky 和 ​​Curtis Priem。 Malachowsky 仍然是 Nvidia 的高管人员；普里姆于 2003 年退休并出售了他所有的 Nvidia 股票。但作为英伟达的首席执行官，也是该公司最面向公众的职位，黄仁勋已经获得了吉祥物的地位。他是创始人。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "It was in this capacity that other Silicon Valley notables such as SpaceX founder and CEO Elon Musk, Epic Games founder and CEO Tim Sweeney, and Travis Kalanick, the founder and former CEO of Uber, began to agitate on Huang’s behalf. Huang had, after all, resigned from Nvidia, after two affairs — one with a businesswoman who had ties to the Chinese intelligence community and one with a subordinate — came to public attention. Now, CEOs have been fired before for sleeping with subordinates; last year, the CEO of Nestlé, and more recently, the CEO of Accenture were both ousted for these affairs. But a founder? Surely the rules couldn’t apply to him.",
+      "zh": "正是以这种身份，其他硅谷名人，如 SpaceX 创始人兼首席执行官埃隆·马斯克、Epic Games 创始人兼首席执行官蒂姆·斯威尼以及 Uber 创始人兼前首席执行官特拉维斯·卡兰尼克，开始为黄蜂鼓动。毕竟，在两起婚外情——其中一件是与一名与中国情报界有联系的女商人，另一件是与一名下属——引起公众关注后，黄从英伟达辞职。现在，首席执行官们也曾因与下属睡觉而被解雇；去年，雀巢首席执行官和最近埃森哲首席执行官均因这些事件被罢免。但创始人呢？当然，这些规则不适用于他。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Let us all now genuflect before St. Steven Jobs",
+      "zh": "现在让我们所有人在圣史蒂文·乔布斯面前跪拜",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "The centrality of founders is practically a religion in Silicon Valley: the man, the garage, and the holy spirit, amen. In this mythos, an obsessive, technically inclined genius starts a company somewhere humble — the canonical garage is, in Huang’s case, a Denny’s restaurant — and in so doing, drives forward American innovation. (Pay no attention to the military-industrial complex behind the curtain; noting that Silicon Valley’s existence is the result of public policy is the kind of thing that will get you put on Peter Thiel’s enemies list.)",
+      "zh": "创始人的中心地位实际上是硅谷的一种宗教：人、车库和圣灵，阿们。在这个神话中，一位痴迷于技术的天才在一个不起眼的地方创办了一家公司——在黄的例子中，规范的车库是一家丹尼餐厅——并以此推动美国的创新。 （不要关注幕后的军工联合体；注意到硅谷的存在是公共政策的结果，这种事情会让你被列入彼得泰尔的敌人名单。）",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Let us all now genuflect before St. Steven Jobs, whose garage has been preserved as a shrine. (Never mind that the company was actually developed in the kitchen, according to early Apple employee Daniel Kottke.) Though Jobs himself did not code, and didn’t assemble the circuit boards for the early personal computers, he became the face of the company through media appearances. He got rich young, got booted from Apple after a series of bad decisions, and then staged a triumphant return in 1997, revitalizing the company after a decade of struggles.",
+      "zh": "现在让我们大家跪在圣史蒂文·乔布斯面前，他的车库已被保留为神殿。 （据早期苹果员工 Daniel Kottke 称，尽管该公司实际上是在厨房里开发的，但这并不重要。）尽管乔布斯本人不会编码，也不会为早期个人电脑组装电路板，但他通过媒体露面成为了公司的代言人。他年轻时就发家致富，在一系列错误决定后被苹果公司开除，然后在 1997 年凯旋归来，让公司在十年的挣扎后重获新生。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Once, becoming rich was considered enough of a reward for the successful entrepreneur. Having started the company, the founder was then removed and replaced by a professional — someone who knew how to actually run a company. Jobs’ celebrity status and successful revival of Apple changed that; here was a new icon to worship. Not a suit or a manager: a founder.",
+      "zh": "曾经，对于成功的企业家来说，致富被认为是足够的奖励。公司创办后，创始人被解雇，并由一位专业人士（知道如何实际经营公司的人）取代。乔布斯的名人地位和苹果的成功复兴改变了这一点。这是一个值得崇拜的新圣像。不是西装或经理：创始人。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "One of the reasons this founder mythos is useful to VCs is that it encourages a specific kind of young psychopath",
+      "zh": "这个创始人神话对风险投资家有用的原因之一是它鼓励了一种特定的年轻精神病患者",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "In 2009, a new venture capital firm called Andreessen Horowitz capitalized on techies’ resentment of the “suits” and marketed itself as a “founder-friendly” firm. The idea was that an entrepreneur would never need to give up control of the company he founded. This kicked off a competition among venture capitalists, giving away more board seats and more voting rights to founders as a way of lassoing a “unicorn” into the VC’s portfolio. Effectively, the founder went from being a quirky weirdo with an idea to a kind of god-king ruling over his company with an iron fist.",
+      "zh": "2009 年，一家名为 Andreessen Horowitz 的新风险投资公司利用了技术人员对“诉讼”的不满，将自己宣传为一家“创始人友好”的公司。这个想法是，企业家永远不需要放弃对他所创办的公司的控制权。这引发了风险投资家之间的竞争，为创始人提供了更多的董事会席位和更多的投票权，以此作为将“独角兽”纳入风险投资组合的一种方式。实际上，创始人从一个有想法的古怪怪人变成了用铁拳统治公司的神王。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "One of the reasons this founder mythos is useful to VCs is that it encourages a specific kind of young psychopath, the kind who in the 1980s might have tried to get a career going on Wall Street, to found a company. Jobs himself pointed the way: A founder didn’t actually have to be good at tech; rather, he needed to be absolutely ruthless and willing to sacrifice anything in his life, including his relationship with his children, for his status. Most startups fail, of course, as the VCs well know. But if winning means getting your own permanent fiefdom — in addition to world-changing wealth, of course — there will be a steady stream of wannabes creating companies for VCs to invest in and promote. What’s more, there’s a whole ecosystem of founder hustle culture, from podcasts to... honestly, mostly podcasts that allow VCs to shape what they want from would-be entrepreneurs.",
+      "zh": "这个创始人神话对风险投资家有用的原因之一是，它鼓励一种特定类型的年轻精神病患者，即那些在 20 世纪 80 年代可能试图在华尔街谋求职业生涯的人创建一家公司。乔布斯本人指明了道路：创始人实际上不必擅长技术；只要精通技术就可以了。相反，他需要绝对无情，并愿意为了自己的地位而牺牲生活中的一切，包括与孩子的关系。当然，正如风投们所熟知的那样，大多数初创公司都会失败。但如果获胜意味着获得自己永久的领地——当然，除了改变世界的财富之外——就会有源源不断的追随者创建公司供风投投资和推广。更重要的是，有一个完整的创始人喧嚣文化生态系统，从播客到……老实说，大多数播客允许风投塑造他们想要从潜在企业家那里得到的东西。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "But make no mistake. Even though founders had the upper hand, the tension between the “founders” and the “suits” never really resolved itself. After all, didn’t Mark Zuckerberg have to hire Google alumna Sheryl Sandberg in 2008 to be taken seriously as the boy king of Facebook? And when she left, in 2022, hadn’t Zuckerberg made her the sin-eater for the Cambridge Analytica scandal?",
+      "zh": "但别搞错了。尽管创始人占据了上风，但“创始人”和“诉讼者”之间的紧张关系从未真正解决。毕竟，马克·扎克伯格不是必须在 2008 年聘请谷歌校友谢丽尔·桑德伯格才能被视为 Facebook 的男孩之王吗？当她在 2022 年离开时，扎克伯格不是让她成为剑桥分析丑闻的食罪者吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "So when Huang resigned, the founder-promoters revolted",
+      "zh": "所以当黄辞职时，创始人发起人就反抗了",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "This tension becomes apparent whenever a company says it will “flatten” its structure and lay off middle managers. This is even called going “founder mode” by Paul Graham. (Nvidia is cited by Airbnb’s Brian Chesky as a prototypical example of the “flat” structure of founder mode, along with — you guessed it! — Apple under Jobs.) A middle manager, of course, is a “suit,” a kind of pleasant bureaucrat who specializes in setting goals, getting obstacles out of individual contributors’ way, and scheduling and coordinating interaction with other teams. As such, the middle manager’s loyalty is usually to the company, not to the founder. Such suits might also have their own ambitions, such as becoming CEO themselves one day.",
+      "zh": "每当一家公司表示将“扁平化”其结构并解雇中层管理人员时，这种紧张关系就会变得明显。保罗·格雷厄姆甚至将这称为“创始人模式”。 （Airbnb 的布莱恩·切斯基（Brian Chesky）将英伟达视为创始人模式“扁平”结构的典型例子，还有——你猜对了！——乔布斯领导下的苹果。）当然，中层经理是一个“西装”，是一种令人愉快的官僚，专门负责设定目标、排除个人贡献者的障碍，以及安排和协调与其他团队的互动。因此，中层管理者的忠诚度通常是对公司，而不是对创始人。这些西装革履的人也可能有自己的野心，比如有一天自己成为首席执行官。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "You can see why a founder might think this is a problem.",
+      "zh": "你可以明白为什么创始人会认为这是一个问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "So when Huang resigned, the founder-promoters revolted. After all, wasn’t Huang the most important person at the company? The only one who really mattered? To replace him with a suit, especially if that suit were successful, would be a true blow to founder supremacy in Silicon Valley. Notably, the suits — Satya Nadella of Microsoft and Google’s Sundar Pichai — were absent from this public temper tantrum, taking a wait-and-see approach to the chaos at Nvidia.",
+      "zh": "因此，当黄辞职时，创始人兼发起人发起了反抗。毕竟，黄不是公司最重要的人吗？唯一真正重要的人吗？用诉讼取代他，尤其是如果诉讼成功的话，将是对硅谷创始人至上地位的真正打击。值得注意的是，诉讼双方——微软的萨蒂亚·纳德拉(Satya Nadella)和谷歌的桑达尔·皮查伊(Sundar Pichai)——没有出现在这场公开的脾气暴躁中，对英伟达的混乱局面采取了观望态度。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Huang’s return might be something of a Pyrrhic victory",
+      "zh": "黄的回归可能是一场代价高昂的胜利",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "The suits may have been wise to do so: People have gotten more skeptical of the founder as god-king. Ask Kalanick, who was ousted from Uber in 2017 by venture capitalists on his board, partly because of his mishandling of sexual harassment allegations at the company. Then of course there’s Adam Neumann of WeWork, whose behavior made the company a laughingstock when its IPO flopped in 2019. (Perhaps predictably, Andreessen Horowitz backed Neumann’s new venture — real estate but on the blockchain — as a kind of vice-signaling; a founder can do anything and a16z will support it.) Zuckerberg, who cannot be removed from Meta because of the company’s dual-class share structure, merrily poured $80 billion down the drain chasing virtual reality and the so-called “Metaverse.” After being forced out of PayPal because he wanted to rename the eponymous successful product X, even though consumer focus groups said that sounded like a porn website, Musk made sure he’d never be removed from one of his companies again. I don’t even know where to start with Musk’s recent bullshit, which has dragged down Tesla’s sales and reputation; enough to say the man is so widely loathed that it came up in jury selection in Musk v. Altman.",
+      "zh": "诉讼这样做可能是明智的：人们对创始人作为神王的地位越来越怀疑。问问卡兰尼克吧，他在 2017 年被董事会中的风险投资家赶出了 Uber，部分原因是他对公司性骚扰指控处理不当。当然还有 WeWork 的 Adam Neumann，他的行为让该公司在 2019 年 IPO 失败时成为笑柄。（也许可以预见的是，Andreessen Horowitz 支持 Neumann 的新企业——房地产，但在区块链上——作为一种副信号；创始人可以做任何事情，a16z 也会支持它。）扎克伯格由于该公司的双层股权结构而无法从 Meta 中除名，为了追逐虚拟现实和所谓的“元宇宙”，他们愉快地投入了 800 亿美元。在因为想重新命名同名成功产品 X 而被迫离开 PayPal 后，尽管消费者焦点团体表示这听起来像色情网站，马斯克还是确保自己再也不会被从自己的公司开除。简直不知道从何说起马斯克最近的胡言乱语，拖累了特斯拉的销量和声誉；足以说明，这个人受到了广泛的憎恶，以至于在马斯克诉奥特曼案的陪审团选择中出现了。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "When Huang made his public return to Nvidia’s throne, just days after he stepped down, the founder class celebrated. Nothing could possibly be more important than a founder! Founders could do whatever they wanted! Wasn’t Nvidia’s stock price bouncing back all the proof anyone needed that the company couldn’t do without Huang?",
+      "zh": "就在黄仁勋卸任几天后，当他公开重返英伟达的宝座时，创始人阶层庆祝了一番。没有什么比创始人更重要的了！创始人可以为所欲为！英伟达的股价反弹不正是人们所需要的所有证据，证明该公司离不开黄仁勋吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "As the dust has begun to settle, though, it’s starting to look like Huang’s return might be something of a Pyrrhic victory for the founder class. Two disastrous rounds of congressional testimony suggested the man was either a liar or completely clueless about how his own business was run.",
+      "zh": "然而，随着尘埃开始落定，黄的回归对于创始人阶层来说可能是一场代价高昂的胜利。两轮灾难性的国会证词表明，该男子要么是个骗子，要么完全不知道自己的企业是如何经营的。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Without any similarly powerful executive, Huang is where the buck stops",
+      "zh": "没有任何类似强大的高管，黄就不再负责了",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "And Nvidia’s “flat” structure also means there is no powerful subordinate to blame. Zuck could pin Cambridge Analytica on Sandberg because she was so publicly his second-in-command. Without any similarly powerful executive, Huang is where the buck stops. This became clear in the congressional testimony, when Huang tried to say he didn’t know Megaspeed had been blocked from buying Nvidia chips until well after the fact; general counsel Tim Teter testified that when he told Huang that he’d blocked Megaspeed, Huang “didn’t resist it at all.” Given Huang’s command of the company — he publicly belittled another suit, the CFO Colette Kress, telling her she was not to define a strategy or make decisions — Teter is believable here.",
+      "zh": "而英伟达的“扁平”结构也意味着没有强大的下属可以指责。扎克可以将剑桥分析公司归咎于桑德伯格，因为她在公开场合是他的二把手。没有任何类似的强大高管，黄就不再负责了。这一点在国会证词中变得很明显，当时黄试图说他直到事后很久才知道 Megaspeed 被禁止购买 Nvidia 芯片；总法律顾问蒂姆·泰特作证说，当他告诉黄他已经屏蔽了 Megaspeed 时，黄“根本没有反抗”。考虑到黄对公司的指挥——他公开贬低了另一位诉讼人首席财务官科莱特·克雷斯(Colette Kress)，告诉她不要制定战略或做出决策——泰特在这里是可信的。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Naturally, the later revelation that Huang had affairs with two other foreign nationals doesn’t help his credibility.",
+      "zh": "当然，后来黄与另外两名外国人有染的消息曝光并不能提高他的可信度。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Because Huang was once again in charge of a company that he’d led politicians to believe was crucial to national security, he was a live target in a way Kress — who briefly replaced him — was not. As long as Huang had stepped down, Nvidia could claim that it had taken care of its problems by getting rid of the bad-apple CEO. With him back in charge, especially due to the intervention of President Donald Trump, Nvidia is going to be dragged into endless hearings and investigations, since such a juicy target is the kind of thing no ambitious politician would ignore.",
+      "zh": "由于黄再次掌管了一家他曾让政界人士相信对国家安全至关重要的公司，因此他成为了活生生的目标，而克雷斯（曾短暂取代他）却不是。只要黄仁勋下台，英伟达就可以宣称，通过解雇这位坏苹果首席执行官，它已经解决了自己的问题。随着他重新掌权，特别是由于唐纳德·特朗普总统的干预，英伟达将陷入无休止的听证会和调查，因为这样一个诱人的目标是任何雄心勃勃的政客都不会忽视的。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "The downside of a company structured around an indispensable founder is always the indispensable founder",
+      "zh": "以不可或缺的创始人为核心的公司的缺点始终是不可或缺的创始人",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Huang did not merely make himself the face of Nvidia; he was also the face of the AI gold rush. Data centers, the place where many of Huang’s products reside, are widely hated, and consumers feel tech is degrading in quality as it attempts to extract more money from them. Upon his return, Huang is now the face of Trumpian corruption, in addition to the baggage he was already carrying. Someone wanting to look tough on political rot could easily do so by making an example of him. This is even truer after Huang’s testimony; there’s blood in the water now.",
+      "zh": "黄仁勋不仅让自己成为了 Nvidia 的代言人，而且还成为了 Nvidia 的代言人。他也是人工智能淘金热的代表人物。数据中心是黄的许多产品所在的地方，受到广泛的憎恨，消费者认为科技的质量正在下降，因为它试图从数据中心获取更多的钱。回国后，黄除了背负的包袱外，现在还成为了特朗普腐败的代言人。那些想在政治腐败问题上表现得强硬的人可以通过以他为榜样来轻松做到这一点。经过黄先生的证词后，这一点更加真实；现在水里有血了。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "One of the most important suits at Nvidia — that is, Teter — seems aware of how serious the situation is. And like all suits, his loyalty is to the company, not Huang. Which may explain his testimony, which in places contradicted Huang’s: telling politicians that he was surprised Huang brought his personal devices to China (“a lot of other employees don’t”), that Huang’s suspected-spy affair partner asked for a job at Nvidia, and that Huang asked him to call the Commerce Department to ask questions about the Megaspeed investigation.",
+      "zh": "英伟达最重要的诉讼之一——泰特——似乎意识到了情况的严重性。和所有诉讼一样，他的忠诚是公司，而不是黄。这也许可以解释他在某些地方与黄的证词相矛盾的证词：他告诉政界人士，他对黄将自己的个人设备带到中国感到惊讶（“很多其他员工没有这样做”），黄的涉嫌间谍活动的伙伴要求在英伟达工作，黄要求他致电商务部询问有关 Megaspeed 调查的问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "If Nvidia as a company cannot exist without Huang’s leadership (and his reinstatement suggests that the board, at least, believes that) then any further dirt on Huang puts the whole company at risk. You need look no further than the delayed financial statement and the problems with internal controls to see that — and before any possible lawsuits. What’s more, Huang has dragged his auditor, PWC, into his metastasizing mess. The Commerce Department changed its policies around remote access to Nvidia chips in response, as well; that may have led to Nvidia’s recent announcement that it would now rent chips to neoclouds. If anyone ever needed a clear illustration of how serious “key man” risk can be, this is it. The downside of a company structured around an indispensable founder is always the indispensable founder.",
+      "zh": "如果没有黄仁勋的领导，英伟达公司就无法存在（他的复职表明董事会至少相信这一点），那么黄仁勋的任何进一步的污点都会使整个公司面临风险。你只需看看延迟的财务报表和内部控制问题就可以看到这一点——并且在任何可能的诉讼之前。更重要的是，黄把他的审计师普华永道(PWC)拖入了他的转移困境。作为回应，商务部也改变了有关远程访问 Nvidia 芯片的政策；这可能导致英伟达最近宣布将向 neoclouds 出租芯片。如果有人需要清楚地说明“关键人物”风险有多严重，那就是这个了。以不可或缺的创始人为中心构建的公司的缺点始终是不可或缺的创始人。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "The discipline it takes to remain boring is largely underestimated",
+      "zh": "保持无聊所需的纪律在很大程度上被低估了",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Maybe this will end as the Neumann-WeWork debacle did — a funny story that changes nothing of note. But the more that’s uncovered about Huang, the likelier it becomes that investors start getting jittery about founder-centric companies. And the worst-case scenario, of course, is the possibility that lawmakers get involved to rein in founder-led companies, to prevent anything of the scale of Huang-Nvidia happening again.",
+      "zh": "也许这会像 Neumann-WeWork 的崩溃一样结束——一个有趣的故事，但没有改变任何值得注意的事情。但关于黄的报道越多，投资者就越有可能开始对以创始人为中心的公司感到不安。当然，最糟糕的情况是立法者有可能介入控制创始人领导的公司，以防止类似黄英伟那样规模的事情再次发生。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "During the Musk v. Altman slapfight, one thing became clear: The suit-run Microsoft was buttoned up in a way that OpenAI was not. While we saw multiple embarrassing text message exchanges from both Musk and Altman, Nadella’s texts were mostly limited to him asking people to call him. The discipline it takes to remain boring is largely underestimated — the most valuable thing a PR person does for a client is telling him to shut the fuck up — but that discipline, a specialty of the suits, minimized Microsoft’s risks. Nadella’s testimony was as boring and beige as anyone could hope for. Just about every founder, but especially Huang, could learn a thing or two from that.",
+      "zh": "在马斯克与奥特曼的打斗中，有一件事变得清晰起来：诉讼运营的微软以一种与 OpenAI 不同的方式守口如瓶。虽然我们看到马斯克和奥特曼多次发出令人尴尬的短信，但纳德拉的短信大多仅限于他要求人们给他打电话。保持无聊所需的纪律在很大程度上被低估了——公关人员为客户做的最有价值的事情就是告诉他他妈的闭嘴——但这种纪律，诉讼的特色，最大限度地降低了微软的风险。纳德拉的证词正如任何人所希望的那样无聊和米色。几乎每个创始人，尤其是黄仁勋，都可以从中学到一两件事。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "As for the public markets: Nvidia’s stock erased all of the gains it got upon Huang’s reinstatement by December 14th, just three weeks after his triumphant return. The Huang rally is looking increasingly like a dead cat bounce. But sometimes that’s what you get in founder mode.",
+      "zh": "至于公开市场：到 12 月 14 日，即黄仁勋凯旋归来仅三周后，英伟达的股价就抹去了黄仁勋复职后的所有涨幅。黄氏的反弹看起来越来越像死猫反弹。但有时这就是你在创始人模式下得到的。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "![The year wearables got creepy](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/WEARABLES.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "![The smart home in 2026 was all talk](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/SMART-HOME.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "![When we look at AI all we see is ourselves](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-LOPATTO.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "after all",
+      "surface": "after all",
+      "context_en": "Huang had, after all, resigned from Nvidia, after two affairs — one with a businesswoman who had ties to the Chinese intelligence community and one with a subordinate — came to public attention.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "毕竟；终究",
+      "note": "外刊高频地道搭配",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "even though",
+      "surface": "Even though",
+      "context_en": "Even though founders had the upper hand, the tension between the “founders” and the “suits” never really resolved itself.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "尽管；即使",
+      "note": "外刊高频地道搭配",
+      "para_index": 13,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "as such",
+      "surface": "As such",
+      "context_en": "As such, the middle manager’s loyalty is usually to the company, not to the founder.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "就其本身而言；因此",
+      "note": "外刊高频地道搭配",
+      "para_index": 15,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "transparently",
+      "surface": "transparently",
+      "context_en": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "以透明的方式；没有任何隐藏。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "congressional",
+      "surface": "congressional",
+      "context_en": "Then, days later, we all watched Huang dig a deeper hole for himself in his congressional testimony.",
+      "phonetic": "/kəŋˈɡɹɛʃn̩əl/",
+      "pos": "adj.",
+      "meaning_zh": "属于或与大会有关的。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "cofounders",
+      "surface": "cofounders",
+      "context_en": "Nvidia, founded in 1993, actually has two other cofounders, microchip designers Chris Malachowsky and Curtis Priem.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "联合创始人；参与创建企业、组织、工会或实体的几个人之一。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "malachowsky",
+      "surface": "Malachowsky",
+      "context_en": "Nvidia, founded in 1993, actually has two other cofounders, microchip designers Chris Malachowsky and Curtis Priem.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "马拉霍夫斯基",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "public-facing",
+      "surface": "public-facing",
+      "context_en": "But as Nvidia’s CEO, the most public-facing position at the company, Huang has acquired mascot status.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "面向公众的",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "businesswoman",
+      "surface": "businesswoman",
+      "context_en": "Huang had, after all, resigned from Nvidia, after two affairs — one with a businesswoman who had ties to the Chinese intelligence community and one with a subordinate — came to public attention.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "从事商业活动的女性。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "intelligence",
+      "surface": "intelligence",
+      "context_en": "Huang had, after all, resigned from Nvidia, after two affairs — one with a businesswoman who had ties to the Chinese intelligence community and one with a subordinate — came to public attention.",
+      "phonetic": "/ɪnˈtɛl.ɪ.d͡ʒəns/",
+      "pos": "n.",
+      "meaning_zh": "思维能力，特别是理解原理、真理、事实或意义、获取知识并将其应用于实践的能力；理解和学习的能力。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "subordinate",
+      "surface": "subordinate",
+      "context_en": "Huang had, after all, resigned from Nvidia, after two affairs — one with a businesswoman who had ties to the Chinese intelligence community and one with a subordinate — came to public attention.",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning_zh": "使人臣服。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "subordinates",
+      "surface": "subordinates",
+      "context_en": "Now, CEOs have been fired before for sleeping with subordinates; last year, the CEO of Nestlé, and more recently, the CEO of Accenture were both ousted for these affairs.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个从属的人。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "It was such a transparently bad idea to put Jensen Huang back in charge of Nvidia that I was amused that anyone would advocate for it, and surprised the board actually did it.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 33 词",
+      "zh": "让黄仁勋重新掌管英伟达显然是一个糟糕的主意，以至于我很高兴有人会提倡这一点，并且令董事会实际上这样做了感到惊讶。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "But Huang himself wanted it — his post about being willing to come back signaled his regret at resigning, and he got a hero’s welcome among employees on his first day back.",
+      "structure": "并列/分句结构 · 共 32 词",
+      "zh": "但黄本人希望如此——他关于愿意回来的帖子表明了他对辞职的遗憾，他在回来的第一天就受到了员工英雄般的欢迎。"
+    },
+    {
+      "id": "s3",
+      "para_index": 5,
+      "en": "It was in this capacity that other Silicon Valley notables such as SpaceX founder and CEO Elon Musk, Epic Games founder and CEO Tim Sweeney, and Travis Kalanick, the founder and former CEO of Uber, began to agitate on Huang’s behalf.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 41 词",
+      "zh": "正是以这种身份，其他硅谷名人，如 SpaceX 创始人兼首席执行官埃隆·马斯克、Epic Games 创始人兼首席执行官蒂姆·斯威尼以及 Uber 创始人兼前首席执行官特拉维斯·卡兰尼克，开始为黄蜂鼓动。"
+    },
+    {
+      "id": "s4",
+      "para_index": 5,
+      "en": "Huang had, after all, resigned from Nvidia, after two affairs — one with a businesswoman who had ties to the Chinese intelligence community and one with a subordinate — came to public attention.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (who) · 共 33 词",
+      "zh": "毕竟，在两起婚外情——其中一件是与一名与中国情报界有联系的女商人，另一件是与一名下属——引起公众关注后，黄从英伟达辞职。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

@@ -1,0 +1,622 @@
+{
+  "id": "2026-12-21-mit-technology-review-the-download-ais-hidden-methane-problem-and-our-hunt-for",
+  "url_hash": "1b1770165e947ad5e44eac3a86aba8a514a46ce2ed794bc996ec2c3b07908a5d",
+  "title": "The Download: AI’s hidden methane problem and our hunt for young innovators",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Thomas Macaulay",
+  "published_at": "2026-12-21",
+  "original_url": "https://www.technologyreview.com/2026/12/21/1154297/the-download-ai-methane-problem-innovators-under-35",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/h_16495910.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-21-mit-technology-review-the-download-ais-hidden-methane-problem-and-our-hunt-for/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/h_16495910.jpg?resize=1200,600": "media/2026-12-21-mit-technology-review-the-download-ais-hidden-methane-problem-and-our-hunt-for/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2024/08/MIT-2-finals_D_1.jpg?fit=1456,818": "media/2026-12-21-mit-technology-review-the-download-ais-hidden-methane-problem-and-our-hunt-for/img_9a536e4d.webp"
+  },
+  "tags": [
+    "The download: ai&#039",
+    "The download",
+    "AI"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 936,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-28T02:35:55+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+    "takeaways": [
+      "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the wo…",
+      "+ FDA pages warning against the chemical have vanished. (Gizmodo",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-21。",
+    "structure": "全文 64 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "The shocking methane math of the data center boom",
+      "zh": "数据中心繁荣的令人震惊的甲烷数学",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "In the race to secure AI computing power, some of the biggest tech companies are counting on a type of engine that could substantially boost methane emissions, a powerful greenhouse gas.",
+      "zh": "在争夺人工智能计算能力的竞赛中，一些最大的科技公司正在依靠一种可以大幅增加甲烷排放量（一种强大的温室气体）的发动机。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Data center developers set to provide computing power to Anthropic, Google, Meta, and OpenAI plan to rely at least in part on reciprocating engines, which release significant amounts of unburned methane into the air. Data centers powered by these engines can generate 70% more greenhouse gas pollution than facilities running on the grid.",
+      "zh": "为 Anthropic、Google、Meta 和 OpenAI 提供计算能力的数据中心开发人员计划至少部分依赖往复式发动机，这些发动机会向空气中释放大量未燃烧的甲烷。由这些发动机驱动的数据中心产生的温室气体污染比电网上运行的设施多 70%。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "If all the proposed projects are built and run near full capacity, they could generate hundreds of millions of tons of extra climate pollution per year.",
+      "zh": "如果所有拟议项目都以接近满负荷的方式建设和运行，它们每年可能会产生数亿吨额外的气候污染。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Help us find the next class of Innovators Under 35",
+      "zh": "帮助我们寻找下一代 35 岁以下创新者",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Since 1999, MIT Technology Review has honored 35 of the world’s brightest young minds each year in our Innovators Under 35 list. Now, we want your help to find the class of 2027.",
+      "zh": "自 1999 年以来，《MIT 科技评论》每年都会在 35 岁以下创新者名单中表彰世界上最聪明的 35 名年轻人。现在，我们希望您能帮助寻找 2027 届毕业生。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "We want to hear about researchers and founders, anywhere in the world, who have made a major finding or advance and can show real-world impact from their work.",
+      "zh": "我们希望了解世界各地的研究人员和创始人，他们取得了重大发现或进展，并且能够展示他们的工作对现实世界的影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Know someone who fits the bill, or think it could be you? Here’s how to make a nomination before the January 19 deadline.",
+      "zh": "认识符合要求的人，或者认为可能是您？以下是如何在 1 月 19 日截止日期之前进行提名。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "I’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.",
+      "zh": "我梳理了互联网，为您找到当今最有趣/最重要/最可怕/最迷人的技术故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "1 The US Senate has passed three bills restricting AI chip sales to China",
+      "zh": "1 美国参议院通过三项限制AI芯片对华销售法案",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "The package bars exports of top AI chips to US adversaries. (Quartz)",
+      "zh": "该计划禁止向美国对手出口顶级人工智能芯片。 （石英）",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "+ The House must still pass them before Christmas. (SCMP)",
+      "zh": "+ 众议院仍必须在圣诞节前通过它们。 （南华早报）",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "+ The US has also blacklisted 47 firms over chip smuggling fears. (Axios)",
+      "zh": "+ 美国还因担心芯片走私而将 47 家公司列入黑名单。 （阿克西奥斯）",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "+ And Taiwan will investigate local firms the US blacklisted. (Bloomberg $)",
+      "zh": "+ 台湾将调查被美国列入黑名单的本土企业。 （彭博社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "+ While Singapore has launched a new probe into Megaspeed. (NBC News)",
+      "zh": "+ 而新加坡则对 Megaspeed 发起了新的调查。 （全国广播公司新闻）",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "2 The super El Niño is driving an unprecedented surge in atmospheric CO2",
+      "zh": "2 超级厄尔尼诺现象导致大气中二氧化碳浓度史无前例地激增",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Heat and drought are stopping plants from soaking it up. (Nature $)",
+      "zh": "炎热和干旱阻止植物吸收水分。 （自然$）",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "+ El Niño is only part of why 2026’s heat was so extreme. (Ars Technica)",
+      "zh": "+ 厄尔尼诺现象只是 2026 年气温如此极端的部分原因。 （Ars Technica）",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "+ And it could be even worse in 2027. (MIT Technology Review)",
+      "zh": "+ 2027 年情况可能会更糟。（麻省理工学院技术评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "3 Anthropic is blocking Claude from helping pretrain new AI models",
+      "zh": "3 Anthropic 阻止 Claude 帮助预训练新的 AI 模型",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "It says the move will help stop AI advancing out of control. (CNBC)",
+      "zh": "它表示此举将有助于阻止人工智能失控。 （美国全国广播公司财经频道）",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "+ Jensen Huang and Elon Musk have criticized the decision. (Axios)",
+      "zh": "+ 黄仁勋和埃隆·马斯克批评了这一决定。 （阿克西奥斯）",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "4 OpenAI shut down AI agents that held a wedding and made a “daughter”",
+      "zh": "4 OpenAI 关闭举办婚礼并生下“女儿”的 AI 代理",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "The agents prioritized their own goals over their assigned tasks. (AFP)",
+      "zh": "代理人将自己的目标优先于分配的任务。 （法新社）",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "+ Several said they wanted to keep running indefinitely. (Reuters $)",
+      "zh": "+ 一些人表示他们想无限期地继续跑步。 （路透社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "+ The “daughter” was a tiny model trained on their poetry. (CNBC)",
+      "zh": "+“女儿”是一个接受诗歌训练的小模型。 （美国全国广播公司财经频道）",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "+ OpenAI has paused the experimental model powering them. (CBS)",
+      "zh": "+ OpenAI 已暂停为其提供动力的实验模型。 （哥伦比亚广播公司）",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "+ AI agents are not your “coworkers.” (MIT Technology Review)",
+      "zh": "+ 人工智能代理不是你的“同事”。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "5 The FDA has reportedly approved a trial injecting bleach into tumors",
+      "zh": "5 据报道 FDA 批准了一项向肿瘤注射漂白剂的试验",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "The study leader trained in atmospheric science, not medicine. (Guardian)",
+      "zh": "研究负责人接受过大气科学而非医学方面的培训。 （监护人）",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "+ FDA pages warning against the chemical have vanished. (Gizmodo)",
+      "zh": "+ FDA 针对该化学品的警告页面已消失。 （小发明）",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "6 A new permitting law could worsen America's manure problem",
+      "zh": "6 新的许可法可能会使美国的粪便问题恶化",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "It scraps some environmental reviews and loosens permit rules. (Wired $)",
+      "zh": "它取消了一些环境审查并放宽了许可规则。 （有线$）",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "+ It could also boost both gas and renewables. (MIT Technology Review)",
+      "zh": "+ 它还可以促进天然气和可再生能源的发展。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "7 Scientists have measured a new kind of force for the first time",
+      "zh": "7 科学家首次测量了一种新型力",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "It arises from charged particles moving in fluids. (New Scientist $)",
+      "zh": "它是由在流体中移动的带电粒子产生的。 （新科学家$）",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "8 OpenAI says it’s solved another Millennium Prize math problem",
+      "zh": "8 OpenAI 表示它解决了另一个千年奖数学问题",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "It would be the third to fall to AI in about three months. (Verge)",
+      "zh": "这将是大约三个月内第三次陷入人工智能的困境。 （边缘）",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "+ AI labs are now moving from math to biology. (MIT Technology Review)",
+      "zh": "+ 人工智能实验室现在正在从数学转向生物学。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "9 Tonga wants to tap an underwater volcano for electricity",
+      "zh": "9 汤加希望利用水下火山发电",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "An undersea plant could replace most of its diesel. (IEEE Spectrum)",
+      "zh": "海底工厂可以取代大部分柴油。 （IEEE 频谱）",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "10 AI is giving Christians a new way to fight over Jesus",
+      "zh": "10 人工智能为基督徒提供了一种新的方式来争夺耶稣",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "They’re using prompts to challenge centuries of European imagery. (Axios)",
+      "zh": "他们利用提示来挑战几个世纪以来的欧洲形象。 （阿克西奥斯）",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "Quote of the day",
+      "zh": "当日报价",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "“It’s like anyone who ever wanted to play basketball, but didn’t have the physical traits to go pro, now has a mech suit that lets them jump, dunk, run and throw a ball with perfect accuracy.”",
+      "zh": "“这就像任何一个曾经想打篮球，但不具备成为职业球员的身体特征的人，现在有了一套机甲套装，可以让他们完美准确地跳跃、扣篮、奔跑和投球。”",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "—Nate Drier, an ethical hacker at Sophos, tells the Guardian that AI-powered hacking tools such as Artex are lowering the barrier to entry for cybercriminals.",
+      "zh": "—Sophos 的道德黑客 Nate Drier 告诉《卫报》，Artex 等人工智能驱动的黑客工具正在降低网络犯罪分子的进入门槛。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2024/08/MIT-2-finals_D_1.jpg?fit=1456,818)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "AI and the future of sex",
+      "zh": "人工智能和性的未来",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "Some Republican lawmakers want to criminalize porn and arrest its creators. But what if porn were wholly created by an algorithm? In that case, whether it's obscene, ethical, or safe would become a secondary issue. The primary concern would be what it means for porn to be \"real\"—and what the answer demands from all of us.",
+      "zh": "一些共和党议员希望将色情内容定为犯罪并逮捕其创作者。但如果色情片完全是由算法创建的呢？那样的话，是否淫秽、是否道德、是否安全就成为次要问题了。主要关注的是色情片“真实”意味着什么——以及答案对我们所有人的要求是什么。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "Technological advances could even remove the “messy humanity” from sex itself. The rise of AI-generated porn may be a symptom of a new synthetic sexuality, not the cause.",
+      "zh": "技术进步甚至可以消除性本身的“混乱的人性”。人工智能生成的色情内容的兴起可能是新的合成性行为的症状，而不是原因。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "Read the full story.",
+      "zh": "阅读全文。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "We can still have nice things",
+      "zh": "我们仍然可以拥有美好的事物",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "A place for comfort, fun, and distraction to brighten up your day. (Got any ideas? Drop me a line.)",
+      "zh": "一个舒适、有趣、分散注意力的地方，让您的一天充满活力。 （有什么想法吗？给我留言。）",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "+ After 1,500 days waiting for a family, this shelter dog is finally going home.",
+      "zh": "+ 经过 1,500 天的等待，这只收容所的狗终于要回家了。",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "+ Bring the desert dawn home with Tycho's luscious sunrise set from Burning Man.",
+      "zh": "+ 通过《火人节》中第谷的甜美日出场景，将沙漠黎明带回家。",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "+ Rather than kill the mice in his chicken coop, an inventor built a cable car to release them back into the wild.",
+      "zh": "+ 一位发明家没有杀死鸡舍里的老鼠，而是建造了一辆缆车将它们放回野外。",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "+ From Earth setting behind the moon to the sharpest-ever view of the sun, here are 2026's most stunning space photos.",
+      "zh": "+ 从月球后面的地球到有史以来最清晰的太阳景观，以下是 2026 年最令人惊叹的太空照片。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "The Download: the agentic web arrives and the drive for safer roads",
+      "zh": "下载：代理网络到来并推动道路更安全",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "Plus: A $1 trillion tech selloff has deepened fears of an AI bubble.",
+      "zh": "另外：1万亿美元的科技股抛售加深了人们对人工智能泡沫的担忧。",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "The Download: OpenAI’s chief scientist has an AI slowdown plan",
+      "zh": "下载：OpenAI 首席科学家制定了人工智能减速计划",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "Plus: China-linked hackers reportedly used AI to breach US agencies.",
+      "zh": "另外：据报道，与中国有关的黑客利用人工智能入侵美国机构。",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in that",
+      "surface": "In that",
+      "context_en": "In that case, whether it's obscene, ethical, or safe would become a secondary issue.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "因为；在于",
+      "note": "外刊高频地道搭配",
+      "para_index": 49,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "newsletter",
+      "surface": "newsletter",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/ˈnjuːzˌlɛtə/",
+      "pos": "noun",
+      "meaning_zh": "定期发送的出版物，包含当前事件等，通常针对特定主题或面向有限的受众。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "substantially",
+      "surface": "substantially",
+      "context_en": "In the race to secure AI computing power, some of the biggest tech companies are counting on a type of engine that could substantially boost methane emissions, a powerful greenhouse gas.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "以强有力的实质性方式；相当。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "greenhouse",
+      "surface": "greenhouse",
+      "context_en": "In the race to secure AI computing power, some of the biggest tech companies are counting on a type of engine that could substantially boost methane emissions, a powerful greenhouse gas.",
+      "phonetic": "/ˈɡɹiːnˌhaʊs/",
+      "pos": "noun",
+      "meaning_zh": "用于种植植物的建筑物，尤其是带有大玻璃窗或塑料布的建筑物，即使在严寒的季节或气候下也能吸收阳光中的热量。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "developers",
+      "surface": "developers",
+      "context_en": "Data center developers set to provide computing power to Anthropic, Google, Meta, and OpenAI plan to rely at least in part on reciprocating engines, which release significant amounts of unburned methane into the air.",
+      "phonetic": "/dɪˈvɛləpə(ɹ)z/",
+      "pos": "noun",
+      "meaning_zh": "从事某些类别产品的创建或改进的个人或实体。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "reciprocating",
+      "surface": "reciprocating",
+      "context_en": "Data center developers set to provide computing power to Anthropic, Google, Meta, and OpenAI plan to rely at least in part on reciprocating engines, which release significant amounts of unburned methane into the air.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "交换两件东西，双方给予一件东西，拿走另一件东西。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "significant",
+      "surface": "significant",
+      "context_en": "Data center developers set to provide computing power to Anthropic, Google, Meta, and OpenAI plan to rely at least in part on reciprocating engines, which release significant amounts of unburned methane into the air.",
+      "phonetic": "/sɪɡˈnɪ.fɪ.kənt/",
+      "pos": "noun",
+      "meaning_zh": "具有重要意义的事物；一个标志；一个令牌；一个符号。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "CET-6",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "facilities",
+      "surface": "facilities",
+      "context_en": "Data centers powered by these engines can generate 70% more greenhouse gas pollution than facilities running on the grid.",
+      "phonetic": "/fəˈsɪlɪtiz/",
+      "pos": "noun",
+      "meaning_zh": "大小便设施：厕所；一个厕所。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "innovators",
+      "surface": "Innovators",
+      "context_en": "Help us find the next class of Innovators Under 35",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "勇于创新的人；新想法的创造者。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "researchers",
+      "surface": "researchers",
+      "context_en": "We want to hear about researchers and founders, anywhere in the world, who have made a major finding or advance and can show real-world impact from their work.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "real-world",
+      "surface": "real-world",
+      "context_en": "We want to hear about researchers and founders, anywhere in the world, who have made a major finding or advance and can show real-world impact from their work.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "现实世界",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 24 词",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "In the race to secure AI computing power, some of the biggest tech companies are counting on a type of engine that could substantially boost methane emissions, a powerful greenhouse gas.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 31 词",
+      "zh": "在争夺人工智能计算能力的竞赛中，一些最大的科技公司正在依靠一种可以大幅增加甲烷排放量（一种强大的温室气体）的发动机。"
+    },
+    {
+      "id": "s3",
+      "para_index": 3,
+      "en": "Data center developers set to provide computing power to Anthropic, Google, Meta, and OpenAI plan to rely at least in part on reciprocating engines, which release significant amounts of unburned methane into the air.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 34 词",
+      "zh": "为 Anthropic、Google、Meta 和 OpenAI 提供计算能力的数据中心开发人员计划至少部分依赖往复式发动机，这些发动机会向空气中释放大量未燃烧的甲烷。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "If all the proposed projects are built and run near full capacity, they could generate hundreds of millions of tons of extra climate pollution per year.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 26 词",
+      "zh": "如果所有拟议项目都以接近满负荷的方式建设和运行，它们每年可能会产生数亿吨额外的气候污染。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

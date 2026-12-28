@@ -1,0 +1,451 @@
+{
+  "id": "2026-12-27-hacker-news-top-new-stool-test-detects-90-of-colorectal-cancer-cases",
+  "url_hash": "7daf4610eadb4a1442d63b88807edc56e84aaff5c3785d88175c99b3c276331f",
+  "title": "New stool test detects 90% of colorectal cancer cases",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "brandonb",
+  "published_at": "2026-12-27",
+  "original_url": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
+  "cover_image": "https://www.sciencedaily.com/images/1920/colon-cancer.webp",
+  "local_cover": "media/2026-12-27-hacker-news-top-new-stool-test-detects-90-of-colorectal-cancer-cases/cover.webp",
+  "local_media": {
+    "https://www.sciencedaily.com/images/1920/colon-cancer.webp": "media/2026-12-27-hacker-news-top-new-stool-test-detects-90-of-colorectal-cancer-cases/cover.webp"
+  },
+  "tags": [
+    "Diabetes",
+    "Colon cancer",
+    "Today&amp",
+    "S healthcare"
+  ],
+  "primary_category": "general",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 936,
+  "read_time_min": 5,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-28T02:36:58+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "No colonoscopy needed? New stool test detects 90% of colorectal cancer cases",
+    "takeaways": [
+      "No colonoscopy needed? New stool test detects 90% of colorectal cancer cases",
+      "Creating a detailed inventory of human gut bacteria required the researchers to process enormous quantities of biologic…",
+      "Cite This Page:"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-27。",
+    "structure": "全文 34 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "No colonoscopy needed? New stool test detects 90% of colorectal cancer cases",
+      "zh": "不需要肠镜检查吗？新粪便检测可检测出 90% 的结直肠癌病例",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "- Date:",
+      "zh": "- 日期：",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "- Source:",
+      "zh": "- 来源：",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "- Université de Genève",
+      "zh": "- 日内瓦大学",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "- Summary:",
+      "zh": "- 概括：",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "- Scientists have discovered that subtle differences in gut bacteria can reveal the presence of colorectal cancer with remarkable accuracy. Their machine learning tool detected 90% of cancer cases using simple stool samples, potentially opening the door to easier, cheaper, and earlier screening.",
+      "zh": "- 科学家发现，肠道细菌的细微差异可以非常准确地揭示结直肠癌的存在。他们的机器学习工具使用简单的粪便样本检测出 90% 的癌症病例，这可能为更简单、更便宜和更早的筛查打开大门。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "- Share:",
+      "zh": "- 分享：",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "![New Stool Test Nearly Rivals Colonoscopy](https://www.sciencedaily.com/images/1920/colon-cancer.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "A simple stool sample could offer a new way to detect colorectal cancer almost as effectively as a colonoscopy. Researchers at the University of Geneva (UNIGE) have used machine learning to create an unprecedentedly detailed catalog of human gut bacteria, revealing subtle differences between microbial subgroups that could help identify cancer.",
+      "zh": "简单的粪便样本可以提供一种检测结直肠癌的新方法，几乎​​与结肠镜检查一样有效。日内瓦大学 (UNIGE) 的研究人员利用机器学习创建了前所未有的详细人类肠道细菌目录，揭示了有助于识别癌症的微生物亚群之间的细微差异。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Colorectal cancer, which develops in the colon or rectum, is the second leading cause of cancer death worldwide. Although treatment can be highly effective when the disease is caught early, the expense and discomfort associated with colonoscopy can discourage screening and delay diagnosis.",
+      "zh": "结直肠癌发生在结肠或直肠中，是全世界癌症死亡的第二大原因。虽然早期发现疾病时治疗非常有效，但结肠镜检查相关的费用和不适可能会阻碍筛查并延误诊断。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "By analyzing the bacteria found in stool samples, researchers hope to make cancer screening more affordable, accessible, and less invasive. Their approach could also help detect other forms of cancer and deepen our understanding of how the trillions of microorganisms living in the gut influence human health. The findings were published in Cell Host & Microbe.",
+      "zh": "通过分析粪便样本中发现的细菌，研究人员希望使癌症筛查变得更加经济、方便且侵入性更小。他们的方法还可以帮助检测其他形式的癌症，并加深我们对生活在肠道中的数万亿微生物如何影响人类健康的理解。研究结果发表在《细胞宿主与微生物》杂志上。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Hidden Signs of Cancer in Gut Bacteria",
+      "zh": "肠道细菌中隐藏的癌症迹象",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Colorectal cancer is frequently discovered after it has reached an advanced stage, when fewer treatment options are available. The need for more accessible screening methods has become increasingly urgent as cases continue to rise among young adults for reasons that remain poorly understood.",
+      "zh": "结直肠癌通常是在晚期才发现的，此时可用的治疗选择较少。由于年轻人中的病例持续增加，而其原因仍知之甚少，因此对更容易获得的筛查方法的需求变得越来越迫切。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Scientists have long recognized a connection between the gut microbiota, the community of microorganisms inhabiting the digestive tract, and colorectal cancer. However, turning that knowledge into a reliable diagnostic tool has proven difficult. Even bacteria belonging to the same species can behave very differently. Some may contribute to cancer development, while others may have no such effect.",
+      "zh": "科学家们早就认识到肠道微生物群（栖息在消化道中的微生物群落）与结直肠癌之间的联系。然而，事实证明，将这些知识转化为可靠的诊断工具很困难。即使属于同一物种的细菌的行为也可能有很大不同。有些可能会导致癌症的发展，而另一些则可能没有这种作用。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "To overcome this problem, the Geneva researchers focused on bacterial subspecies. These are distinct groups within a species that can share important biological characteristics while remaining genetically and functionally different from other members of the same species.",
+      "zh": "为了克服这个问题，日内瓦研究人员将重点放在细菌亚​​种上。这些是一个物种内的不同群体，可以共享重要的生物学特征，同时在遗传和功能上与同一物种的其他成员保持不同。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "\"Instead of relying on the analysis of the various species composing the microbiota, which does not capture all meaningful differences, or of bacterial strains, which vary greatly from one individual to another, we focused on an intermediate level of the microbiota, the subspecies,\" explains Mirko Trajkovski, full professor in the Department of Cell Physiology and Metabolism and in the Diabetes Centre at the UNIGE Faculty of Medicine, who led this research. \"The subspecies resolution is specific and can capture the differences in how bacteria function and contribute to diseases including cancer, while remaining general enough to detect these changes among different groups of individuals, populations, or countries.\"",
+      "zh": "领导这项研究的 UNIGE 医学院细胞生理学和代谢系及糖尿病中心正教授 Mirko Trajkovski 解释说：“我们不是依赖于对组成微生物群的各个物种的分析，因为这并不能捕捉到所有有意义的差异，也不是依赖于细菌菌株的分析，而细菌菌株在个体之间差异很大，而是专注于微生物群的中间水平，即亚种。” “亚种分辨率是特定的，可以捕捉细菌功能和导致包括癌症在内的疾病的差异，同时保持足够的普遍性，以检测不同个体、人群或国家之间的这些变化。”",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Machine Learning Detects 90% of Cancer Cases",
+      "zh": "机器学习可检测出 90% 的癌症病例",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Creating a detailed inventory of human gut bacteria required the researchers to process enormous quantities of biological data. To accomplish this, they turned to machine learning, a branch of artificial intelligence that can recognize complex patterns in large datasets.",
+      "zh": "创建人类肠道细菌的详细清单需要研究人员处理大量的生物数据。为了实现这一目标，他们求助于机器学习，这是人工智能的一个分支，可以识别大型数据集中的复杂模式。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "\"As a bioinformatician, the challenge was to come up with an innovative approach for mass data analysis,\" recalls Matija Trickovic, PhD student in the laboratory of Mirko Trajkovski and first author of this study. \"We successfully developed the first comprehensive catalogue of human gut microbiota subspecies, together with a precise and efficient method to use it both for research and in the clinic.\"",
+      "zh": "“作为一名生物信息学家，面临的挑战是提出一种创新的海量数据分析方法，”Mirko Trajkovski 实验室的博士生、本研究的第一作者 Matija Trickovic 回忆道。 “我们成功开发了第一个人类肠道微生物亚种的综合目录，以及将其用于研究和临床的精确有效的方法。”",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "The researchers then combined their bacterial catalog with existing clinical data to train a computer model capable of identifying signatures of colorectal cancer. Remarkably, the model needed only information about the bacteria present in a patient's stool sample.",
+      "zh": "然后，研究人员将他们的细菌目录与现有的临床数据相结合，训练一个能够识别结直肠癌特征的计算机模型。值得注意的是，该模型只需要有关患者粪便样本中存在的细菌的信息。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "\"Although we were confident in our strategy, the results were striking,\" enthuses Matija Trickovic. \"Our method detected 90% of cancer cases, a result very close to the 94% detection rate achieved by colonoscopies and better than all current non-invasive detection methods.\"",
+      "zh": "“尽管我们对自己的策略充满信心，但结果却是惊人的，”Matija Trickovic 兴奋地说。 “我们的方法检测出了 90% 的癌症病例，这一结果非常接近结肠镜检查达到的 94% 的检测率，并且优于目前所有的非侵入性检测方法。”",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Could a Stool Test Reduce the Need for Colonoscopy?",
+      "zh": "粪便测试可以减少结肠镜检查的需要吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "The researchers believe that incorporating additional clinical data could further improve the model's performance, potentially bringing its detection rate in line with that of colonoscopy.",
+      "zh": "研究人员认为，纳入额外的临床数据可以进一步提高模型的性能，有可能使其检出率与结肠镜检查的检出率一致。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Rather than replacing colonoscopies entirely, the method could eventually serve as a routine screening tool. Patients whose results indicate a possible cancer could then undergo a colonoscopy to confirm the diagnosis. This would help identify individuals who are most likely to benefit from the procedure while making initial screening simpler and more accessible.",
+      "zh": "该方法最终可以作为常规筛查工具，而不是完全取代结肠镜检查。结果表明可能患有癌症的患者可以接受结肠镜检查以确认诊断。这将有助于确定最有可能从该程序中受益的个人，同时使初始筛查更简单、更容易进行。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "A clinical trial is now being organized in collaboration with the Geneva University Hospitals (HUG). The trial will help establish which stages of colorectal cancer the method can reliably identify, as well as which types of lesions, or abnormal areas of tissue, it can detect.",
+      "zh": "目前正在与日内瓦大学医院 (HUG) 合作组织一项临床试验。该试验将有助于确定该方法可以可靠地识别结直肠癌的哪个阶段，以及它可以检测哪些类型的病变或异常组织区域。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Beyond Colorectal Cancer Detection",
+      "zh": "超越结直肠癌检测",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "The implications of the research extend well beyond cancer screening. By distinguishing between closely related groups of gut bacteria, scientists can begin to pinpoint the biological processes through which individual microbial groups influence human health and disease.",
+      "zh": "这项研究的意义远远超出了癌症筛查的范围。通过区分密切相关的肠道细菌群，科学家可以开始查明单个微生物群影响人类健康和疾病的生物过程。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "The bacterial catalog could also lay the groundwork for a new generation of diagnostic tools capable of identifying multiple health conditions through a single stool sample.",
+      "zh": "细菌目录还可以为新一代诊断工具奠定基础，该工具能够通过单个粪便样本识别多种健康状况。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "\"The same method could soon be used to develop non-invasive diagnostic tools for a wide range of diseases, all based on a single microbiota analysis,\" concludes Mirko Trajkovski.",
+      "zh": "Mirko Trajkovski 总结道：“同样的方法很快就能用于开发针对多种疾病的非侵入性诊断工具，所有这些都基于单一微生物群分析。”",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Story Source:",
+      "zh": "故事来源：",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Materials provided by Université de Genève. Note: Content may be edited for style and length.",
+      "zh": "材料由日内瓦大学提供。注意：内容的风格和长度可能会被编辑。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Journal Reference:",
+      "zh": "期刊参考：",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "- Matija Tričković, Silas Kieser, Evgeny M. Zdobnov, Mirko Trajkovski. Subspecies of the human gut microbiota carry implicit information for in-depth microbiome research. Cell Host, 2025; 33 (8): 1446 DOI: 10.1016/j.chom.2025.07.015",
+      "zh": "- Matija Tričković、Silas Kieser、Evgeny M. Zdobnov、Mirko Trajkovski。人类肠道微生物群的亚种携带着深入微生物组研究的隐含信​​息。细胞宿主，2025； 33（8）：1446 DOI：10.1016/j.chom.2025.07.015",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Cite This Page:",
+      "zh": "引用此页：",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in line with",
+      "surface": "in line with",
+      "context_en": "The researchers believe that incorporating additional clinical data could further improve the model's performance, potentially bringing its detection rate in line with that of colonoscopy.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "与…一致；符合",
+      "note": "外刊高频地道搭配",
+      "para_index": 22,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "colonoscopy",
+      "surface": "colonoscopy",
+      "context_en": "No colonoscopy needed?",
+      "phonetic": "/kɑləˈnɑskəpi/",
+      "pos": "noun",
+      "meaning_zh": "使用结肠镜检查结肠。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "colorectal",
+      "surface": "colorectal",
+      "context_en": "New stool test detects 90% of colorectal cancer cases",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "属于或关于结直肠的",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "scientists",
+      "surface": "Scientists",
+      "context_en": "Scientists have discovered that subtle differences in gut bacteria can reveal the presence of colorectal cancer with remarkable accuracy.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "其活动利用科学方法来回答有关可测量宇宙的问题。科学家可能参与原创研究，或利用他人的研究结果。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "discovered",
+      "surface": "discovered",
+      "context_en": "Scientists have discovered that subtle differences in gut bacteria can reveal the presence of colorectal cancer with remarkable accuracy.",
+      "phonetic": "/dɪsˈkʌvəd/",
+      "pos": "verb",
+      "meaning_zh": "第一次发现或学习一些东西。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "differences",
+      "surface": "differences",
+      "context_en": "Scientists have discovered that subtle differences in gut bacteria can reveal the presence of colorectal cancer with remarkable accuracy.",
+      "phonetic": "/ˈdɪfɹənsɪz/",
+      "pos": "noun",
+      "meaning_zh": "与众不同的品质。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "remarkable",
+      "surface": "remarkable",
+      "context_en": "Scientists have discovered that subtle differences in gut bacteria can reveal the presence of colorectal cancer with remarkable accuracy.",
+      "phonetic": "/ɹɪˈmɑːkəbl̩/",
+      "pos": "adj.",
+      "meaning_zh": "值得被评论或注意的；值得注意的",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "potentially",
+      "surface": "potentially",
+      "context_en": "Their machine learning tool detected 90% of cancer cases using simple stool samples, potentially opening the door to easier, cheaper, and earlier screening.",
+      "phonetic": "/pəˈtɛnʃ(ə)li/",
+      "pos": "adv.",
+      "meaning_zh": "以一种显示出巨大潜力的方式；具有以给定方式发生的可能性。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "高中",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "effectively",
+      "surface": "effectively",
+      "context_en": "A simple stool sample could offer a new way to detect colorectal cancer almost as effectively as a colonoscopy.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "以高效或有效的方式；具有强大的功效。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": [
+        "CET-4",
+        "考研"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "researchers",
+      "surface": "Researchers",
+      "context_en": "Researchers at the University of Geneva (UNIGE) have used machine learning to create an unprecedentedly detailed catalog of human gut bacteria, revealing subtle differences between microbial subgroups that could help identify cancer.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "university",
+      "surface": "University",
+      "context_en": "Researchers at the University of Geneva (UNIGE) have used machine learning to create an unprecedentedly detailed catalog of human gut bacteria, revealing subtle differences between microbial subgroups that could help identify cancer.",
+      "phonetic": "/juːnɪˈvɜːsətiː/",
+      "pos": "n.",
+      "meaning_zh": "高等教育机构（通常接受 17 岁或 18 岁左右的学生，具体取决于国家/地区，但在某些特殊情况下也可以接受年龄较小的学生），对科目进行深入学习和研究并提供学位。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "unprecedentedly",
+      "surface": "unprecedentedly",
+      "context_en": "Researchers at the University of Geneva (UNIGE) have used machine learning to create an unprecedentedly detailed catalog of human gut bacteria, revealing subtle differences between microbial subgroups that could help identify cancer.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "前所未有的",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 8,
+      "en": "Researchers at the University of Geneva (UNIGE) have used machine learning to create an unprecedentedly detailed catalog of human gut bacteria, revealing subtle differences between microbial subgroups that could help identify cancer.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 32 词",
+      "zh": "日内瓦大学 (UNIGE) 的研究人员利用机器学习创建了前所未有的详细人类肠道细菌目录，揭示了有助于识别癌症的微生物亚群之间的细微差异。"
+    },
+    {
+      "id": "s2",
+      "para_index": 9,
+      "en": "Although treatment can be highly effective when the disease is caught early, the expense and discomfort associated with colonoscopy can discourage screening and delay diagnosis.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (although, when) · 共 25 词",
+      "zh": "虽然早期发现疾病时治疗非常有效，但结肠镜检查相关的费用和不适可能会阻碍筛查并延误诊断。"
+    },
+    {
+      "id": "s3",
+      "para_index": 10,
+      "en": "Their approach could also help detect other forms of cancer and deepen our understanding of how the trillions of microorganisms living in the gut influence human health.",
+      "structure": "简单句结构 · 共 27 词",
+      "zh": "他们的方法还可以帮助检测其他形式的癌症，并加深我们对生活在肠道中的数万亿微生物如何影响人类健康的理解。"
+    },
+    {
+      "id": "s4",
+      "para_index": 12,
+      "en": "The need for more accessible screening methods has become increasingly urgent as cases continue to rise among young adults for reasons that remain poorly understood.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 25 词",
+      "zh": "由于年轻人中的病例持续增加，而其原因仍知之甚少，因此对更容易获得的筛查方法的需求变得越来越迫切。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

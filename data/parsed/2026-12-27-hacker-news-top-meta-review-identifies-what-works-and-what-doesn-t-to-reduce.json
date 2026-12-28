@@ -1,0 +1,372 @@
+{
+  "id": "2026-12-27-hacker-news-top-meta-review-identifies-what-works-and-what-doesn-t-to-reduce",
+  "url_hash": "347add1c54ca3942d8f518f7f5468b97ab163a8199fa6af474d0daca72243b42",
+  "title": "Meta-review identifies what works and what doesn't, to reduce crime and violence",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "gmays",
+  "published_at": "2026-12-27",
+  "original_url": "https://bsos.umd.edu/featured-content/largest-ever-meta-review-identifies-what-works-and-what-doesnt-reduce-crime-and",
+  "cover_image": "",
+  "local_cover": "",
+  "local_media": {},
+  "tags": [
+    "Policy",
+    "Society & Policy"
+  ],
+  "primary_category": "society-policy",
+  "content_type": "review",
+  "difficulty": "B1",
+  "word_count": 923,
+  "read_time_min": 5,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-28T02:37:23+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Largest Ever Meta-Review Identifies What Works and What Doesn’t, to Reduce Crime and Violence",
+    "takeaways": [
+      "Largest Ever Meta-Review Identifies What Works and What Doesn’t, to Reduce Crime and Violence",
+      "Across all categories evaluated, the authors identified six “themes of effectiveness.” Strategies aimed at the people a…",
+      "Published on Mon, Dec 21, 2026 - 10:30AM"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-27。",
+    "structure": "全文 22 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Largest Ever Meta-Review Identifies What Works and What Doesn’t, to Reduce Crime and Violence",
+      "zh": "有史以来最大规模的元审查确定了哪些有效、哪些无效，以减少犯罪和暴力",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Eleven strategies, ranging from early intervention to policing, have strong evidence of effectiveness. Punishment alone tends to fail.",
+      "zh": "从早期干预到治安管理，有十一种策略具有强有力的有效性证据。仅靠惩罚往往会失败。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "An extensive analysis of 169 systematic reviews, synthesizing thousands of studies, has identified that 11 strategies have strong evidence of reducing crime, violence, or both. This groundbreaking meta-review, “Reducing Community Violence: A Meta-Review of What Works,” was published in Campbell Systematic Reviews. It was conducted by David Wilson, Catherine Kimbrell, and William Johnson at George Mason University’s Center for Evidence-Based Crime Policy (CEBCP) and Thomas Abt from the University of Maryland’s Center for the Study and Practice of Violence Reduction (VRC).",
+      "zh": "对 169 项系统评价的广泛分析，综合了数千项研究，发现 11 项策略具有减少犯罪和/或暴力的有力证据。这篇开创性的元评论“减少社区暴力：有效方法的元评论”发表在《坎贝尔系统评论》上。该研究由乔治梅森大学循证犯罪政策中心 (CEBCP) 的 David Wilson、Catherine Kimbrell 和 William Johnson 以及马里兰大学减少暴力研究与实践中心 (VRC) 的 Thomas Abt 主持。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "The study updates a 2016 meta-review, led by Thomas Abt and Christopher Winship, that covered 43 systematic reviews. The new study covers nearly four times as many reviews, published between 1990 and 2023. The authors sorted the evidence into 58 categories of interventions and rated each one using a new grading system called GEAR (Grading Evidence Across Reviews). GEAR scores two things: how strong the evidence is and the pattern of effects on reducing crime.",
+      "zh": "该研究更新了 Thomas Abt 和 Christopher Winship 领导的 2016 年元综述，涵盖了 43 项系统综述。这项新研究涵盖的评论数量几乎是 1990 年至 2023 年间发表的四倍。作者将证据分为 58 类干预措施，并使用名为 GEAR（跨评论的证据分级）的新评分系统对每一项进行评级。 GEAR 对两点进行评分：证据的强度以及对减少犯罪的影响模式。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Eleven intervention categories earned the top rating, referred to as “high-positive,” meaning strong evidence and positive results for reducing crime, violence, or both. The list includes both law enforcement and non-law-enforcement strategies:",
+      "zh": "十一个干预类别获得了最高评级，被称为“高积极”，这意味着在减少犯罪、暴力或两者方面都有强有力的证据和积极成果。该列表包括执法和非执法策略：",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "• Disorder policing and pedestrian stops",
+      "zh": "• 治安治安和行人停车",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "• Drug and alcohol treatment",
+      "zh": "• 药物和酒精治疗",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "It should be noted that one of these interventions, pedestrian stops, warrants caution. Authors of the underlying review found harms to those stopped, including more negative attitudes toward police, and concluded those harms make the strategy hard to recommend over less damaging approaches.",
+      "zh": "应该指出的是，其中一项干预措施，即行人停车，值得谨慎对待。基础审查的作者发现了对那些被拦截的人的伤害，包括对警察的更消极态度，并得出结论，这些伤害使得该策略很难推荐，而不是损害较小的方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Other categories, including focused deterrence, drug courts, and reentry programs, were rated “moderate-positive.” The authors call these promising candidates for investment that should be paired with careful evaluation.",
+      "zh": "其他类别，包括集中威慑、毒品法庭和重返项目，被评为“中等积极”。作者称这些有前途的投资候选者应该与仔细的评估相结合。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "No category had strong evidence of harm, but four had moderate evidence of no effect or harm. These include custodial sanctions, correctional boot camps, community policing, and shall-issue concealed-carry laws and stand-your-ground laws. Custodial sanctions, compared with community sanctions, were associated with more reoffending. Correctional boot camps did no better than prison. Community policing did not measurably reduce crime, though it improved public satisfaction with police. Finally, shall-issue concealed-carry laws and stand-your-ground laws were found to increase firearm homicides.",
+      "zh": "没有一个类别有强有力的损害证据，但有四个类别有中等程度的证据表明没有影响或损害。其中包括监禁制裁、惩教训练营、社区治安以及应颁布的隐藏携带法和坚守阵地法。与社区制裁相比，拘留制裁会导致更多的再犯罪。惩教新兵训练营的情况并不比监狱好。社区治安并没有显着减少犯罪，尽管它提高了公众对警察的满意度。最后，人们发现，应颁布的隐藏携带法和坚守阵地法会增加枪支凶杀案。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "What makes for an effective intervention",
+      "zh": "怎样才能进行有效的干预",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Across all categories evaluated, the authors identified six “themes of effectiveness.” Strategies aimed at the people and places at highest risk tend to work better. Proactive problem-solving tends to work. Punishment without treatment or support tends not to. Diversion from formal systems, when appropriate, tends to reduce reoffending. Implementation matters: effective programs depend on training, supervision, and fidelity to the model. Finally, there are no silver bullets – a balanced, a multi-factored approach appears best.",
+      "zh": "在评估的所有类别中，作者确定了六个“有效性主题”。针对风险最高的人群和地区的策略往往效果更好。积极主动地解决问题往往会奏效。没有治疗或支持的惩罚往往不会。在适当的情况下，脱离正式系统往往会减少重新犯罪。实施很重要：有效的计划取决于培训、监督和对模型的忠诚度。最后，没有灵丹妙药——平衡的、多因素的方法似乎是最好的。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "“As noted in the review, the key challenge here is not discovery but disciplined application,” said Thomas Abt, founding director of the VRC and a co-author of the study. “To stop violence and save lives, policymakers should take a straightforward approach, prioritizing what works, avoiding what doesn’t, and building the infrastructure necessary to apply what we know effectively and equitably.”",
+      "zh": "“正如评论中所指出的，这里的关键挑战不是发现，而是严格的应用，”VRC 的创始主任、该研究的合著者托马斯·阿布特 (Thomas Abt) 说。 “为了制止暴力和拯救生命，政策制定者应该采取直接的方法，优先考虑有效的方法，避免无效的方法，并建立必要的基础设施，以有效和公平地应用我们所知道的知识。”",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Lead author, David B. Wilson of George Mason University, notes “This meta-review reflects substantial growth in community violence research, nearly tripling the number of eligible reviews analyzed in Abt and Winship’s original review. While several areas show strong evidence of success, the evidence base for many other areas remains weak or incomplete—providing a clear roadmap for future scholars in this area. As more evidence accumulates, we will be able to update and refine community violence recommendations.”",
+      "zh": "主要作者、乔治梅森大学的 David B. Wilson 指出，“这项元审查反映了社区暴力研究的大幅增长，几乎是 Abt 和 Winship 最初审查中分析的合格审查数量的三倍。虽然一些领域显示出强有力的成功证据，但许多其他领域的证据基础仍然薄弱或不完整，为该领域的未来学者提供了清晰的路线图。随着更多证据的积累，我们将能够更新和完善社区暴力建议。”",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "What the review cannot say",
+      "zh": "评论不能说什么",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The authors urge caution on several points. First, only 35 of the 169 reviews, about one in five, measured violence specifically. The rest measured crime in general, so a strategy shown to reduce crime may not reduce violence to the same degree. Second, GEAR rates the strength and direction of the evidence, not the size of the effect. Third, only 18 of the 58 categories rely on evidence the authors rate as high quality. Fourth, eight categories, including cognitive behavioral interventions and mentoring, rely on reviews more than 10 years old. Fifth, most of the underlying research comes from North America and Europe and may not apply elsewhere. Finally, the review covers only strategies that have been the subject of a systematic review (published between 1990 and 2023), so newer approaches or reviews may be missing.",
+      "zh": "作者敦促在几点上保持谨慎。首先，169 条评论中只有 35 条（约五分之一）专门衡量了暴力行为。其余的则衡量总体犯罪情况，因此减少犯罪的策略可能无法同等程度地减少暴力。其次，GEAR 对证据的强度和方向进行评分，而不是效果的大小。第三，58 个类别中只有 18 个类别依赖于作者评定为高质量的证据。第四，包括认知行为干预和指导在内的八个类别依赖于 10 多年的评论。第五，大部分基础研究来自北美和欧洲，可能不适用于其他地方。最后，该综述仅涵盖系统综述（1990 年至 2023 年间发表）主题的策略，因此可能会遗漏较新的方法或综述。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "“Reducing community violence: A meta-review of what works” was written by David B. Wilson, Thomas Abt, Catherine S. Kimbrell, and William Johnson. Arnold Ventures funded the study. The authors report no financial conflicts of interest.",
+      "zh": "《减少社区暴力：对有效方法的元回顾》由 David B. Wilson、Thomas Abt、Catherine S. Kimbrell 和 William Johnson 撰写。阿诺德风险投资公司资助了这项研究。作者报告没有经济利益冲突。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "The full review is available here.",
+      "zh": "完整的评论可以在这里找到。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "A policy summary is available here.",
+      "zh": "政策摘要可在此处获取。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "The Center for the Study and Practice of Violence Reduction (VRC) at the University of Maryland seeks to save lives by stopping violence, using science. It gathers and synthesizes rigorous research on community violence and gives practical instruction to local, state, and federal leaders. The VRC is nonpartisan, has no financial interest in the strategies it recommends, and provides its products and services for free. Learn more at https://vrc.umd.edu/.",
+      "zh": "马里兰大学减少暴力研究与实践中心 (VRC) 致力于利用科学制止暴力来拯救生命。它收集并综合了有关社区暴力的严格研究，并向地方、州和联邦领导人提供实用指导。 VRC 是无党派的，对其推荐的策略没有经济利益，并且免费提供其产品和服务。了解更多信息，请访问 https://vrc.umd.edu/。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "The Center for Evidence-Based Crime Policy (CEBCP), housed within the Department of Criminology, Law and Society at George Mason University, seeks to make scientific research a key component in decisions about crime and justice policies. Established in 2008, the CEBCP carries out this mission by advancing rigorous studies in criminal justice and criminology through research-practice collaborations, and proactively serving as an informational and translational link to practitioners and the policy community. Learn more at https://cebcp.org/.",
+      "zh": "循证犯罪政策中心 (CEBCP) 位于乔治梅森大学犯罪学、法律与社会系，致力于使科学研究成为犯罪和司法政策决策的关键组成部分。 CEBCP 成立于 2008 年，为履行这一使命，通过研究与实践合作推进刑事司法和犯罪学的严格研究，并积极充当从业者和政策界的信息和转化纽带。了解更多信息，请访问 https://cebcp.org/。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Published on Mon, Dec 21, 2026 - 10:30AM",
+      "zh": "发布于 2026 年 12 月 21 日星期一 - 上午 10:30",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "rely on",
+      "surface": "rely on",
+      "context_en": "Third, only 18 of the 58 categories rely on evidence the authors rate as high quality.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "依靠；取决于",
+      "note": "外刊高频地道搭配",
+      "para_index": 15,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "meta-review",
+      "surface": "Meta-Review",
+      "context_en": "Largest Ever Meta-Review Identifies What Works and What Doesn’t, to Reduce Crime and Violence",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "元审查",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "identifies",
+      "surface": "Identifies",
+      "context_en": "Largest Ever Meta-Review Identifies What Works and What Doesn’t, to Reduce Crime and Violence",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "确定某人或某物的身份。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "strategies",
+      "surface": "strategies",
+      "context_en": "Eleven strategies, ranging from early intervention to policing, have strong evidence of effectiveness.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "军事指挥的科学和艺术应用于战争的总体规划和实施。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "intervention",
+      "surface": "intervention",
+      "context_en": "Eleven strategies, ranging from early intervention to policing, have strong evidence of effectiveness.",
+      "phonetic": "/ɪntəˈvɛnʃən/",
+      "pos": "n.",
+      "meaning_zh": "干预行动；干涉某些事件的进程。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "effectiveness",
+      "surface": "effectiveness",
+      "context_en": "Eleven strategies, ranging from early intervention to policing, have strong evidence of effectiveness.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "有效、取得成果的特性。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "punishment",
+      "surface": "Punishment",
+      "context_en": "Punishment alone tends to fail.",
+      "phonetic": "/ˈpʌnɪʃmənt/",
+      "pos": "n.",
+      "meaning_zh": "惩罚、实施和/或实施制裁的行为或过程。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "systematic",
+      "surface": "systematic",
+      "context_en": "An extensive analysis of 169 systematic reviews, synthesizing thousands of studies, has identified that 11 strategies have strong evidence of reducing crime, violence, or both.",
+      "phonetic": "/ˌsɪs.təˈmæt.ɪk/",
+      "pos": "adj.",
+      "meaning_zh": "使用有计划、有序的程序进行。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "synthesizing",
+      "surface": "synthesizing",
+      "context_en": "An extensive analysis of 169 systematic reviews, synthesizing thousands of studies, has identified that 11 strategies have strong evidence of reducing crime, violence, or both.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "将两种或多种物质结合起来生产新产品。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "identified",
+      "surface": "identified",
+      "context_en": "An extensive analysis of 169 systematic reviews, synthesizing thousands of studies, has identified that 11 strategies have strong evidence of reducing crime, violence, or both.",
+      "phonetic": "/aɪˈdɛn.tɪ.faɪd/",
+      "pos": "verb",
+      "meaning_zh": "确定某人或某物的身份。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "groundbreaking",
+      "surface": "groundbreaking",
+      "context_en": "This groundbreaking meta-review, “Reducing Community Violence: A Meta-Review of What Works,” was published in Campbell Systematic Reviews.",
+      "phonetic": "/ˈɡɹaʊndbɹeɪkɪŋ/",
+      "pos": "noun",
+      "meaning_zh": "标志着施工开始的仪式。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "christopher",
+      "surface": "Christopher",
+      "context_en": "The study updates a 2016 meta-review, led by Thomas Abt and Christopher Winship, that covered 43 systematic reviews.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "克里斯托弗",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 2,
+      "en": "It was conducted by David Wilson, Catherine Kimbrell, and William Johnson at George Mason University’s Center for Evidence-Based Crime Policy (CEBCP) and Thomas Abt from the University of Maryland’s Center for the Study and Practice of Violence Reduction (VRC).",
+      "structure": "并列/分句结构 · 共 39 词",
+      "zh": "该研究由乔治梅森大学循证犯罪政策中心 (CEBCP) 的 David Wilson、Catherine Kimbrell 和 William Johnson 以及马里兰大学减少暴力研究与实践中心 (VRC) 的 Thomas Abt 主持。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "The authors sorted the evidence into 58 categories of interventions and rated each one using a new grading system called GEAR (Grading Evidence Across Reviews).",
+      "structure": "简单句结构 · 共 25 词",
+      "zh": "作者将证据分为 58 类干预措施，并使用名为 GEAR（跨评论的证据分级）的新评分系统对每一类进行评级。"
+    },
+    {
+      "id": "s3",
+      "para_index": 7,
+      "en": "Authors of the underlying review found harms to those stopped, including more negative attitudes toward police, and concluded those harms make the strategy hard to recommend over less damaging approaches.",
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "基础审查的作者发现了对那些被拦截的人的伤害，包括对警察的更消极态度，并得出结论，这些伤害使得该策略很难推荐，而不是损害较小的方法。"
+    },
+    {
+      "id": "s4",
+      "para_index": 8,
+      "en": "Other categories, including focused deterrence, drug courts, and reentry programs, were rated “moderate-positive.” The authors call these promising candidates for investment that should be paired with careful evaluation.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 28 词",
+      "zh": "其他类别，包括集中威慑、毒品法庭和重返项目，被评为“中等积极”。作者称这些有前途的投资候选者应该与仔细的评估相结合。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
