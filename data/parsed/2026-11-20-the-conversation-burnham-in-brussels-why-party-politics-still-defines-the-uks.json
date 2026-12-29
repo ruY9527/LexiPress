@@ -1,0 +1,338 @@
+{
+  "id": "2026-11-20-the-conversation-burnham-in-brussels-why-party-politics-still-defines-the-uks",
+  "url_hash": "1535d0ec1dbd32aa89471dc17bea54ba7c91e307eed4eaba2c19c8136274edbc",
+  "title": "Burnham in Brussels: why party politics still defines the UK’s relationship with Europe",
+  "editorial_note": "",
+  "source": "The Conversation",
+  "source_id": "the-conversation",
+  "author": "Martin Steven, Senior Lecturer, School of Global Affairs, Lancaster University",
+  "published_at": "2026-11-20",
+  "original_url": "https://theconversation.com/burnham-in-brussels-why-party-politics-still-defines-the-uks-relationship-with-europe-297081",
+  "cover_image": "https://images.theconversation.com/files/773277/original/file-20261120-62-6lf57l.jpg?ixlib=rb-4.1.1&rect=0%2C252%2C2165%2C1082&q=45&auto=format&w=1356&h=668&fit=crop",
+  "local_cover": "",
+  "local_media": {},
+  "tags": [
+    "Climate & Energy",
+    "Explainer"
+  ],
+  "primary_category": "world-affairs",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 831,
+  "read_time_min": 5,
+  "score": 8.36,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-29T01:37:37+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Andy Burnham has attended his first EU-UK summit in Brussels with major agreements reached on youth mobility, food exports and carbon emissions. Ultimately though, the prime minister will have understood that this was m…",
+    "takeaways": [
+      "Andy Burnham has attended his first EU-UK summit in Brussels with major agreements reached on youth mobility, food expo…",
+      "The UK is not going to rejoin the EU in the near future. Burnham even said when standing in the Makerfield byelection t…",
+      "He may or may not truly want to see the UK rejoin the EU at some point – he has sometimes sent out mixed signals on the…"
+    ],
+    "background": "来自 The Conversation，发布于 2026-11-20。",
+    "structure": "全文 17 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Andy Burnham has attended his first EU-UK summit in Brussels with major agreements reached on youth mobility, food exports and carbon emissions. Ultimately though, the prime minister will have understood that this was merely the start of new political negotiations. Back home in the UK, he has started a “national conversation” on the future of UK-EU relations that gained momentum rapidly.",
+      "zh": "安迪·伯纳姆 (Andy Burnham) 出席了在布鲁塞尔举行的首次欧盟-英国峰会，并就青年流动性、食品出口和碳排放达成了重要协议。但最终，首相会明白这只是新政治谈判的开始。回到英国后，他开始了一场关于英国与欧盟关系未来的“全国对话”，对话势头迅速增强。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Burnham held talks with European Council president Antonio Costa and president of the European Commission Ursula von der Leyen. Both Burnham and Costa come from sister social democratic parties and both are former mayors – Burnham of Greater Manchester and Costa of Lisbon. This could make for smoother meetings in future than in the months and years after the 2016 Brexit referendum.",
+      "zh": "伯纳姆与欧洲理事会主席安东尼奥·科斯塔和欧盟委员会主席乌苏拉·冯德莱恩举行了会谈。伯纳姆和科斯塔都来自姐妹社会民主党，并且都是前市长——大曼彻斯特的伯纳姆和里斯本的科斯塔。与 2016 年英国脱欧公投后的几个月和几年相比，这可能会使未来的会议更加顺利。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "In the run up to the talks, the prime minister had repeatedly claimed that the Conservatives failed to get a good deal from the EU. As part of former prime minister Keir Starmer’s “reset” of relations with Europe, then-business secretary, Peter Kyle, and European Commission vice-president Teresa Ribera signed a deal committing the UK and the EU to closer cooperation on trade.",
+      "zh": "在会谈前夕，首相一再声称保守党未能从欧盟获得一份好的协议。作为前首相基尔·斯塔默“重置”与欧洲关系的一部分，时任商务大臣彼得·凯尔和欧盟委员会副主席特蕾莎·里贝拉签署了一项协议，承诺英国和欧盟在贸易方面加强合作。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Like Costa and Burnham, Ribera is also from a European social democratic party (the Spanish Socialist Workers Party, or PSOE). Senior figures in Labour have long admired the electoral success of social democrats in both Spain and Portugal.",
+      "zh": "与科斯塔和伯纳姆一样，里贝拉也来自欧洲社会民主党（西班牙社会主义工人党，简称 PSOE）。工党高层长期以来一直对西班牙和葡萄牙社会民主党的选举成功表示钦佩。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "When it comes to claims of the UK having had a bad deal, there is one explanation that is under-discussed. It has its roots in the internal party politics of the centre-right in Europe. Ahead of the 2009 European Parliament elections, the then-Conservative leader David Cameron decided to leave the European People’s Party (a bloc of centre-right pro-European parties).",
+      "zh": "当谈到英国达成一项糟糕协议的说法时，有一种解释尚未得到充分讨论。它的根源在于欧洲中右翼的内部政党政治。在 2009 年欧洲议会选举之前，时任保守党领袖戴维·卡梅伦决定退出欧洲人民党（一个由中右翼亲欧政党组成的集团）。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Cameron went on to set up a new right-of-centre eurosceptic faction with parties from Poland and the Czech Republic. But he underestimated how hurt highly influential EU figures like German chancellor Angela Merkel were by the move. So when it came to negotiating a better deal with the EU ahead of the 2016 referendum, Merkel and other figures had not forgotten Cameron’s betrayal. As such, they felt disinclined to meet him half way.",
+      "zh": "卡梅伦随后与波兰和捷克共和国的政党建立了一个新的中间偏右欧洲怀疑派。但他低估了此举对德国总理默克尔等极具影响力的欧盟人物造成的伤害。因此，当谈到2016年公投前与欧盟谈判一项更好的协议时，默克尔和其他人物并没有忘记卡梅伦的背叛。所以，他们都不愿意半路相迎。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Burnham is walking a fine line",
+      "zh": "伯纳姆正在谨慎行事",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Youth mobility, migration, food exports and emissions are all important issues. But the broader discussion is increasingly about the politics around Brexit rather than the rights and wrongs of Brexit itself.",
+      "zh": "青年流动性、移民、粮食出口和排放都是重要问题。但更广泛的讨论越来越多地涉及英国脱欧的政治，而不是英国脱欧本身的是非。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The UK is not going to rejoin the EU in the near future. Burnham even said when standing in the Makerfield byelection that first and foremost he wants to sort the consequences of Brexit rather than necessarily the outcome.",
+      "zh": "英国不会在不久的将来重新加入欧盟。伯纳姆甚至在参加梅克菲尔德补选时表示，他首先要解决的是英国退欧的后果，而不是结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Now Burnham is increasingly focused on the claim that Brexit hasn’t worked for British voters – without saying it was completely wrong. He may understand that aiming to reverse Brexit in a binary way could simply open up new problems. It could even finish his premiership in the same way that it ended the tenures of multiple prime ministers before him.",
+      "zh": "现在，伯纳姆越来越关注英国脱欧对英国选民没有好处的说法，但他并没有说这是完全错误的。他可能明白，以二元方式扭转英国脱欧可能只会引发新问题。它甚至可以像结束他之前多位总理的任期一样结束他的总理任期。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "In contrast, however, Burnham understands that he has the political capital to discuss the downsides of Brexit. For now, at least, he can do this in a way that is unlikely to result in much political damage to his government. While not completely without risk, he has calculated that the benefits of discussing Brexit outweigh any costs.",
+      "zh": "然而，相比之下，伯纳姆明白他有政治资本来讨论英国脱欧的负面影响。至少目前，他可以以不太可能对其政府造成太大政治损害的方式做到这一点。虽然并非完全没有风险，但他计算出讨论英国退欧的好处超过了任何成本。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "![row of terraced houses in makerfield with reform uk posters outside the homes, one of which reads makerfield needs reform.](https://images.theconversation.com/files/773282/original/file-20261120-62-qo9qmw.jpg?ixlib=rb-4.1.1&q=45&auto=format&w=754&fit=clip)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "These costs could include the fragile “red wall” of Labour seats in northern England and the Midlands. The party knows all too well that this could flip to Reform UK the next time the country goes to the polls.",
+      "zh": "这些成本可能包括英格兰北部和中部地区工党席位脆弱的“红墙”。该党非常清楚，下次英国大选时，情况可能会转向改革英国。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "But those voters who have already moved to Reform are something of a sunk cost for Labour. For now, it seems Burnham sees more advantages in drawing voters away from the Liberal Democrats and the Greens than he sees disadvantages in alienating supporters of Reform. Conservative leader Kemi Badenoch appears to be sensitive to the fact that many people disapprove of how the Tories handled Brexit – whether they voted Remain or Leave.",
+      "zh": "但那些已经转向改革的选民对工党来说是某种沉没成本。目前看来，伯纳姆认为吸引选民远离自由民主党和绿党的好处多于疏远改革派支持者的坏处。保守党领袖凯米·巴德诺克似乎对这样一个事实很敏感：许多人不赞成保守党处理英国脱欧的方式——无论他们投票留欧还是脱欧。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "At the height of the Brexit chaos, however, Burnham was mayor of Greater Manchester and so can revisit the issue in a fresh way, untainted by the Westminister turbulence of that time.",
+      "zh": "然而，在英国脱欧混乱最严重的时候，伯纳姆担任大曼彻斯特市长，因此可以以一种新的方式重新审视这个问题，而不受当时威斯敏斯特动荡的影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "His predecessor Starmer was frequently seen as being paralysed by caution. Burnham appears to know how to talk about difficult issues lightly and fluently – his own parliamentary seat overwhelmingly voted Leave in 2016.",
+      "zh": "他的前任斯塔默经常被视为因谨慎而瘫痪。伯纳姆似乎知道如何轻松而流利地谈论困难问题——他自己的议会席位在 2016 年以压倒性多数投票支持脱欧。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "He may or may not truly want to see the UK rejoin the EU at some point – he has sometimes sent out mixed signals on the issue. But he certainly has the firm aim of removing the toxicity from the issue and having a “national conversation”. To do this, the prime minister will have to consider how Westminster relates to Brussels as well as how it relates to constituencies like his own in Makerfield.",
+      "zh": "他可能真的想看到英国在某个时候重新加入欧盟，也可能不想——他有时会在这个问题上发出混合信号。但他确实有一个坚定的目标，即消除这个问题的毒性并进行“全国对话”。为此，首相必须考虑威斯敏斯特与布鲁塞尔的关系，以及与他在梅克菲尔德的选区的关系。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "for now",
+      "surface": "For now",
+      "context_en": "For now, at least, he can do this in a way that is unlikely to result in much political damage to his government.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "眼下；暂时",
+      "note": "外刊高频地道搭配",
+      "para_index": 10,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "as such",
+      "surface": "As such",
+      "context_en": "As such, they felt disinclined to meet him half way.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "就其本身而言；因此",
+      "note": "外刊高频地道搭配",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "agreements",
+      "surface": "agreements",
+      "context_en": "Andy Burnham has attended his first EU-UK summit in Brussels with major agreements reached on youth mobility, food exports and carbon emissions.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "实体之间达成共识以遵循特定的行为方针。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "ultimately",
+      "surface": "Ultimately",
+      "context_en": "Ultimately though, the prime minister will have understood that this was merely the start of new political negotiations.",
+      "phonetic": "/ˈʌltɪmətli/",
+      "pos": "adv.",
+      "meaning_zh": "表示最后一项。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "understood",
+      "surface": "understood",
+      "context_en": "Ultimately though, the prime minister will have understood that this was merely the start of new political negotiations.",
+      "phonetic": "/ʌndəɹˈstʊd/",
+      "pos": "verb",
+      "meaning_zh": "充分彻底地掌握一个概念，尤其是（词语、陈述、艺术等）意识到其含义和（人）意识到其意图。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "negotiations",
+      "surface": "negotiations",
+      "context_en": "Ultimately though, the prime minister will have understood that this was merely the start of new political negotiations.",
+      "phonetic": "/nɪˌɡəʊʃiˈeɪʃənz/",
+      "pos": "noun",
+      "meaning_zh": "通过讨论达成一致的过程。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "conversation",
+      "surface": "conversation",
+      "context_en": "Back home in the UK, he has started a “national conversation” on the future of UK-EU relations that gained momentum rapidly.",
+      "phonetic": "/ˌkɒn.vəˈseɪ.ʃən/",
+      "pos": "n.",
+      "meaning_zh": "通过与他人交谈表达和交流个人想法；此外，此类谈话的特定实例或场合。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "commission",
+      "surface": "Commission",
+      "context_en": "Burnham held talks with European Council president Antonio Costa and president of the European Commission Ursula von der Leyen.",
+      "phonetic": "/kəˈmɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "派遣或使命（去做或完成某事）。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "democratic",
+      "surface": "democratic",
+      "context_en": "Both Burnham and Costa come from sister social democratic parties and both are former mayors – Burnham of Greater Manchester and Costa of Lisbon.",
+      "phonetic": "/dɛməˈkɹætɪk/",
+      "pos": "adj.",
+      "meaning_zh": "与民主有关；赞成民主，或建立在人民执政的原则之上。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "manchester",
+      "surface": "Manchester",
+      "context_en": "Both Burnham and Costa come from sister social democratic parties and both are former mayors – Burnham of Greater Manchester and Costa of Lisbon.",
+      "phonetic": "/ˈmæntʃɪstə/",
+      "pos": "noun",
+      "meaning_zh": "一种棉织物，或由这种织物制成的一件衣服。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "referendum",
+      "surface": "referendum",
+      "context_en": "This could make for smoother meetings in future than in the months and years after the 2016 Brexit referendum.",
+      "phonetic": "/ˌɹɛfəˈɹɛndəm/",
+      "pos": "noun",
+      "meaning_zh": "对拟议的法律或宪法修正案进行直接全民投票。 on 通常用在相关投票主题之前。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "repeatedly",
+      "surface": "repeatedly",
+      "context_en": "In the run up to the talks, the prime minister had repeatedly claimed that the Conservatives failed to get a good deal from the EU.",
+      "phonetic": "/ɹɪˈpiːtɪdli/",
+      "pos": "adv.",
+      "meaning_zh": "进行多次或重复进行。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "GRE"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 2,
+      "en": "In the run up to the talks, the prime minister had repeatedly claimed that the Conservatives failed to get a good deal from the EU.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 25 词",
+      "zh": "在会谈前夕，首相一再声称保守党未能从欧盟获得一份好的协议。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "As part of former prime minister Keir Starmer’s “reset” of relations with Europe, then-business secretary, Peter Kyle, and European Commission vice-president Teresa Ribera signed a deal committing the UK and the EU to closer cooperation on trade.",
+      "structure": "并列/分句结构 · 共 37 词",
+      "zh": "作为前首相基尔·斯塔默“重置”与欧洲关系的一部分，时任商务大臣彼得·凯尔和欧盟委员会副主席特蕾莎·里贝拉签署了一项协议，承诺英国和欧盟在贸易方面加强合作。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "Ahead of the 2009 European Parliament elections, the then-Conservative leader David Cameron decided to leave the European People’s Party (a bloc of centre-right pro-European parties).",
+      "structure": "并列/分句结构 · 共 25 词",
+      "zh": "在 2009 年欧洲议会选举之前，时任保守党领袖戴维·卡梅伦决定退出欧洲人民党（一个由中右翼亲欧政党组成的集团）。"
+    },
+    {
+      "id": "s4",
+      "para_index": 5,
+      "en": "So when it came to negotiating a better deal with the EU ahead of the 2016 referendum, Merkel and other figures had not forgotten Cameron’s betrayal.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when) · 共 26 词",
+      "zh": "因此，当谈到2016年公投前与欧盟谈判一项更好的协议时，默克尔和其他人物并没有忘记卡梅伦的背叛。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

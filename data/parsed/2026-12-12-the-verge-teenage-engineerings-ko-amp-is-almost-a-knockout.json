@@ -1,0 +1,392 @@
+{
+  "id": "2026-12-12-the-verge-teenage-engineerings-ko-amp-is-almost-a-knockout",
+  "url_hash": "a9077a1cc86118d1f9252fe4ecd0c4f04e8ef7dd6228ec9333a31da34d25d3d1",
+  "title": "Teenage Engineering’s KO-Amp is almost a knockout",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Terrence O’Brien",
+  "published_at": "2026-12-12",
+  "original_url": "https://www.theverge.com/tech/1054701/teenage-engineering-ko-amp-35-review",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1479.jpg?quality=90&strip=all&crop=0%2C10.751163467132%2C100%2C78.497673065736&w=1200",
+  "local_cover": "media/2026-12-12-the-verge-teenage-engineerings-ko-amp-is-almost-a-knockout/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1479.jpg?quality=90&strip=all&crop=0%2C10.751163467132%2C100%2C78.497673065736&w=1200": "media/2026-12-12-the-verge-teenage-engineerings-ko-amp-is-almost-a-knockout/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1479.jpg?quality=90&strip=all&crop=0%2C0.023148148148152%2C100%2C99.953703703704&w=2400": "media/2026-12-12-the-verge-teenage-engineerings-ko-amp-is-almost-a-knockout/img_5212898d.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1498.jpg?quality=90&strip=all&crop=16.651227420102%2C0%2C66.697545159796%2C100&w=2400": "media/2026-12-12-the-verge-teenage-engineerings-ko-amp-is-almost-a-knockout/img_c969dc45.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1482.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-12-the-verge-teenage-engineerings-ko-amp-is-almost-a-knockout/img_4e27271a.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1509.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-12-the-verge-teenage-engineerings-ko-amp-is-almost-a-knockout/img_f38e6e1f.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1485.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-12-the-verge-teenage-engineerings-ko-amp-is-almost-a-knockout/img_b6f3c5b1.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1507.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-12-the-verge-teenage-engineerings-ko-amp-is-almost-a-knockout/img_36937fe6.webp"
+  },
+  "tags": [
+    "Design",
+    "Entertainment",
+    "Gadgets",
+    "Music"
+  ],
+  "primary_category": "engineering",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1365,
+  "read_time_min": 7,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-29T01:37:03+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "The KO-Amp 35 is your typical Teenage Engineering product. In some ways it’s much better than it has any right to be. And in others, it’s a head-scratcher the way only a Teenage Engineering product can be. And, of cours…",
+    "takeaways": [
+      "The KO-Amp 35 is your typical Teenage Engineering product. In some ways it’s much better than it has any right to be. A…",
+      "It differs from more traditional options in how it approaches tone building. Instead of picking an amp sim, dialing in…",
+      "But, with limited control over guitar sounds and no easy way to adjust the mix straight from the amp, it’s hard to full…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-12。",
+    "structure": "全文 25 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "The KO-Amp 35 is your typical Teenage Engineering product. In some ways it’s much better than it has any right to be. And in others, it’s a head-scratcher the way only a Teenage Engineering product can be. And, of course, it looks cool as hell.",
+      "zh": "KO-Amp 35 是典型的青少年工程产品。在某些方面，它比它应有的要好得多。而在其他方面，这是一个令人头疼的问题，只有青少年工程产品才能做到这一点。当然，它看起来酷极了。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Teenage Engineering’s KO-Amp is almost a knockout",
+      "zh": "Teenage Engineering 的 KO-Amp 几乎是一场淘汰赛",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "The KO-Amp 35 is fun and sounds great, but lacks some essential hands-on controls.",
+      "zh": "KO-Amp 35 很有趣，听起来很棒，但缺乏一些必要的手动控制。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![teenage engineering KO-Amp](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1479.jpg?quality=90&strip=all&crop=0%2C0.023148148148152%2C100%2C99.953703703704&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "The smartest thing TE did, though, was avoid pitching the KO-Amp purely as a guitar amp. Guitar players are a fickle bunch. Instead, the company is framing it as a do-everything battery-powered amplifier for guitar, bass, synths, and voice. It’s got six inputs (1/4-inch, 1/8-inch, XLR, Bluetooth audio, and two USB-C) plus a whole host of accessories ranging from useful to silly. On paper, it’s basically a busker’s dream. But in classic TE fashion, there are a few quirks that keep it from living up to its potential.",
+      "zh": "不过，TE 所做的最明智的事情是避免将 KO-Amp 纯粹用作吉他放大器。吉他手是一群善变的人。相反，该公司将其定位为一款万能的电池供电放大器，适用于吉他、贝斯、合成器和人声。它有六个输入（1/4 英寸、1/8 英寸、XLR、蓝牙音频和两个 USB-C）以及一整套从有用到愚蠢的配件。从理论上讲，这基本上是街头艺人的梦想。但在经典的 TE 时尚中，有一些怪癖使其无法发挥其潜力。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "![Teenage Engineering KO-Amp on a desk.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1498.jpg?quality=90&strip=all&crop=16.651227420102%2C0%2C66.697545159796%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "- Lots of connectivity options",
+      "zh": "- 许多连接选项",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "- $99 footswitch needed to unlock features",
+      "zh": "- 解锁功能需要 99 美元的脚踏开关",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "- Pricier than comparable practice amps",
+      "zh": "- 比同类练习放大器更贵",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "The $399 KO-Amp (EP-35) is, as you might have guessed from the name, a 35-watt amp. That means it’s really better suited for practicing at home than playing out and about. It can definitely get loud enough to annoy a neighbor if you share a wall, but Doris down the block isn’t going to be calling the police on you even if you crank it up to 11. (And yes, these go to 11.) At higher volumes, the speaker in the KO-Amp can struggle a bit, and with certain settings, the game-console-esque plastic chassis rattles a bit. You can boost your volume a bit by pairing multiple KO-Amps using Auracast, if you feel like spending another $399 every time.",
+      "zh": "正如您可能从名字中猜到的那样，售价 399 美元的 KO-Amp (EP-35) 是一款 35 瓦的放大器。这意味着它确实更适合在家练习，而不是在外面玩耍。如果你们共用一堵墙，它的声音肯定会大到足以惹恼邻居，但即使你把音量调到 11，街区的 Doris 也不会报警找你。（是的，调到 11。）音量较高时，KO-Amp 中的扬声器可能会有点吃力，在某些设置下，游戏机式的塑料底盘会发出一点嘎嘎声。如果您想每次多花 399 美元，您可以通过使用 Auracast 配对多个 KO-Amp 来提高音量。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "On the whole, though, it’s hard to complain too much about the tone coming out of the KO-Amp. It’s a little boxy, as many smaller practice amps like this can be, but it holds its own against other similarly sized amps from Boss, Fender, and upstarts like Positive Grid. It covers a lot of ground, from clean country twang to reverb-drenched rock and auto-wah funk. Though it is a bit pricier than similarly specced competitors that sit closer to the $250 to $300 range.",
+      "zh": "不过，总的来说，我们很难对 KO-Amp 发出的音色有太多抱怨。它有点四四方方，就像许多像这样的小型练习放大器一样，但与 Boss、Fender 和 Positive Grid 等新贵的其他类似尺寸的放大器相比，它有自己的特色。它涵盖了很多领域，从干净的乡村音乐到混响浸透的摇滚乐和自动哇放克音乐。尽管它比价格接近 250 至 300 美元的类似规格竞争对手要贵一些。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "![The Teenage Engineering KO-Amp volume knob showing that it goes past “max” to 11.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1482.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "It differs from more traditional options in how it approaches tone building. Instead of picking an amp sim, dialing in drive, and choosing from built-in effects, the EP-35 just has a dial with genre presets — like blues, indie, or twang — and another one for intensity. For example, the Twang setting starts as a plucky, compressed country sound, but as you turn up the amount knob, it becomes a reverb-heavy surf tone. The indie setting gradually piles on drive, reverb, tremolo, and flanger as you turn it up. If you don’t like the flanger, there’s really nothing you can do to remove it.",
+      "zh": "它与更传统的选项的不同之处在于它如何构建音调。 EP-35 不需要选择放大器模拟卡、拨入驱动器并从内置效果中进行选择，而是只有一个带有流派预设的拨盘（如布鲁斯、独立音乐或鼻音）和另一个用于强度的拨盘。例如，Twang 设置一开始是一种勇敢、压缩的乡村声音，但当您调高音量旋钮时，它会变成混响较重的冲浪音。当您将其调高时，独立设置会逐渐增加驱动器、混响、颤音和镶边效果。如果您不喜欢镶边，那么您实际上无法将其移除。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Because of the extremely simplified approach, I wouldn’t recommend the EP-35 if you’re just looking for a practice amp. There are far cheaper, far more versatile options. What makes the KO-Amp a bit more appealing is its pile of available accessories and the way it ties into the broader TE ecosystem.",
+      "zh": "由于方法极其简化，如果您只是在寻找练习放大器，我不会推荐 EP-35。还有更便宜、更通用的选择。 KO-Amp 更具吸引力的原因在于其丰富的可用配件以及它与更广泛的 TE 生态系统的联系方式。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "There is the optional $99 Bluetooth footswitch, which isn’t like your standard guitar pedal footswitches. It’s a pair of large round plastic buttons that are just as comfortable to operate with your hand as with your feet. They also articulate front to back, letting you use them as an expression pedal for certain effects or to change the volume of different inputs.",
+      "zh": "有可选的 99 美元蓝牙脚踏开关，它与标准吉他踏板脚踏开关不同。它是一对大的圆形塑料按钮，用手和脚操作都一样舒适。它们还从前到后连接，让您可以将它们用作某些效果的表情踏板或改变不同输入的音量。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "![The Teenage Engineering KO Footswitch in front of the KO amp on a desk.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1509.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The footswitch does give you a bit more control over the effects, like turning on and off the Phaser in Blues mode or controlling the tempo of the delay in AG (acoustic guitar) mode. But you can’t really customize it. The biggest reason to get the pedal, though, is that it’s the only way to unlock the EP-35’s built-in looper. It’s very basic, but it gets the job done and lets you record a riff to jam over, or overdub and build up a full song.",
+      "zh": "脚踏开关确实可以让您对效果有更多的控制，例如在蓝调模式下打开和关闭移相器或在 AG（原声吉他）模式下控制延迟的节奏。但你无法真正定制它。不过，使用踏板的最大原因是它是解锁 EP-35 内置循环器的唯一方法。这是非常基本的，但它可以完成工作，让你可以录制一段即兴演奏，或者叠录并构建一首完整的歌曲。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "The other accessories feel a little less essential. The $29 Amptenna connects to the USB-C port on top and turns the amp into an FM radio. It’s a fun gimmick, but little more. If you could record from the radio to the looper, it might be a little more useful. Or if you could process it through the built-in effects. But instead it just lets you listen to or jam along with live radio broadcasts. There’s also a $29 matching USB drive that comes preloaded with loops for you to play along with. Though you can apparently connect any USB-C drive loaded with .wav, mp3, or .aiff files and play them back.",
+      "zh": "其他配件感觉不太重要。售价 29 美元的 Amptenna 连接到顶部的 USB-C 端口，将放大器变成 FM 收音机。这是一个有趣的噱头，但仅此而已。如果您可以从收音机录制到循环器，它可能会更有用一些。或者如果你可以通过内置效果来处理它。但它只是让您收听或即兴演奏现场广播。还有一个价值 29 美元的配套 USB 驱动器，其中预装了循环供您一起演奏。不过，您显然可以连接任何加载了 .wav、mp3 或 .aiff 文件的 USB-C 驱动器并播放它们。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "There’s no way to adjust the radio or USB playback volume directly on the amp. Instead, you need to either use the footswitch or a MIDI controller.",
+      "zh": "无法直接在放大器上调节收音机或 USB 播放音量。相反，您需要使用脚踏开关或 MIDI 控制器。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "![A top down view of the Teenage Engineering KO-Amp on a desk surrounded by its accessories showing the volume going to 11 and the style knob set to Twang.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1485.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "In addition to the guitar / instrument input, Amptenna, and audio over USB, the KO-Amp supports Bluetooth audio and MIDI, and has a 3.5mm input for small synths and samplers, like Teenage Engineering’s own OP-XY or the EP-133, which can mount directly to the amp with a $15 Dock Kit. It also has an XLR input with phantom power for connecting a microphone. You can use any mic you want, but of course TE sells a matching $29 Handy Mic with a push-to-talk / sing button on it.",
+      "zh": "除了吉他/乐器输入、Amptenna 和 USB 音频之外，KO-Amp 还支持蓝牙音频和 MIDI，并具有用于小型合成器和采样器的 3.5 毫米输入，例如 Teenage Engineering 自己的 OP-XY 或 EP-133，可以使用 15 美元的底座套件直接安装到放大器上。它还具有一个带幻象电源的 XLR 输入，用于连接麦克风。您可以使用任何您想要的麦克风，当然 TE 还出售一款配套的便携式麦克风，价格为 29 美元，上面有按键通话/唱歌按钮。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The XLR mic input has its own separate effects section, but it’s far less impressive than the guitar circuit. This amount knob mostly just dials in reverb and/or delay for the various modes, with only a couple of exceptions, like the pretty useless Bass Synth mode. Here it adds phaser, but it doesn’t really matter since the KO-Amp does a pretty crap job turning your humming or singing into usable bass. Similarly, Frog mode, which makes you sound like a cyborg bullfrog, is just a silly gimmick with little practical application as far as I can tell. The megaphone mode is kind of fun, but if you’re singing, chances are you’ll want to stick to the pop or rock modes, which, honestly, are pretty hard to tell apart with the amount set below four.",
+      "zh": "XLR 麦克风输入有自己独立的效果部分，但它远没有吉他电路那么令人印象深刻。这个量旋钮大多只是调节各种模式的混响和/或延迟，只有几个例外，比如非常无用的低音合成器模式。这里它添加了移相器，但这并不重要，因为 KO-Amp 在将你的嗡嗡声或歌唱变成可用的低音方面做得非常糟糕。同样，青蛙模式让你听起来像一只机器人牛蛙，据我所知，这只是一个愚蠢的噱头，几乎没有实际应用。扩音器模式很有趣，但如果你在唱歌，你很可能会想坚持流行或摇滚模式，老实说，当数量设置在四以下时，很难区分这两种模式。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "![The KO-II sampler attached to the KO-Amp with the optional docking kit.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1507.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "The versatility of inputs here is impressive and makes the EP-35 a compelling all-in-one performance amp. You could attach the KO-II sampler to the front to play back one-shots and drums, sync that up with a backing track over Bluetooth or from a USB drive, then loop guitar parts over top, and sing into a mic. And the battery life is pretty decent too. TE says it will get 12 hours with volume at five. I was able to get about seven hours with the volume at eight.",
+      "zh": "输入的多功能性令人印象深刻，使 EP-35 成为一款引人注目的一体化性能放大器。您可以将 KO-II 采样器连接到前面来播放单音和鼓声，通过蓝牙或 USB 驱动器将其与背景音轨同步，然后将吉他部件循环到顶部，然后对着麦克风唱歌。电池寿命也相当不错。 TE 表示，音量为 5 时可播放 12 小时。在音量为八的情况下，我能够获得大约七个小时的时间。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "But, with limited control over guitar sounds and no easy way to adjust the mix straight from the amp, it’s hard to fully recommend. While I had fun jamming along to prerecorded loops, the radio, and my own KO sampler, the experience was just clunky enough that I can’t imagine turning to this setup for live performances. If you’re more concerned with just jamming around in your bedroom, it’s a bit of an easier sell. Just don’t skip the footswitch.",
+      "zh": "但是，由于对吉他声音的控制有限，并且没有直接从放大器调整混音的简单方法，因此很难完全推荐。虽然我很享受随着预先录制的循环、收音机和我自己的 KO 采样器进行即兴演奏，但这种体验太笨拙了，我无法想象在现场表演中使用这种设置。如果你更关心的是在卧室里闲逛，那就更容易接受了。只是不要跳过脚踏开关。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "on the whole",
+      "surface": "On the whole",
+      "context_en": "On the whole, though, it’s hard to complain too much about the tone coming out of the KO-Amp.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "总体上",
+      "note": "外刊高频地道搭配",
+      "para_index": 10,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "as far as",
+      "surface": "as far as",
+      "context_en": "Similarly, Frog mode, which makes you sound like a cyborg bullfrog, is just a silly gimmick with little practical application as far as I can tell.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "就…而言；远至",
+      "note": "外刊高频地道搭配",
+      "para_index": 21,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "engineering",
+      "surface": "Engineering",
+      "context_en": "The KO-Amp 35 is your typical Teenage Engineering product.",
+      "phonetic": "/ˌen.dʒɪˈnɪə.ɹɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "以工程师的身份设计、建造或管理某物。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "head-scratcher",
+      "surface": "head-scratcher",
+      "context_en": "And in others, it’s a head-scratcher the way only a Teenage Engineering product can be.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "令人头疼的",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "do-everything",
+      "surface": "do-everything",
+      "context_en": "Instead, the company is framing it as a do-everything battery-powered amplifier for guitar, bass, synths, and voice.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "做一切事",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "battery-powered",
+      "surface": "battery-powered",
+      "context_en": "Instead, the company is framing it as a do-everything battery-powered amplifier for guitar, bass, synths, and voice.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "配有一个或多个电池，提供操作设备的电源。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "accessories",
+      "surface": "accessories",
+      "context_en": "It’s got six inputs (1/4-inch, 1/8-inch, XLR, Bluetooth audio, and two USB-C) plus a whole host of accessories ranging from useful to silly.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "属于另一个主要事物一部分的事物；附加的和从属的东西，附件。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "CET-6"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "connectivity",
+      "surface": "connectivity",
+      "context_en": "Lots of connectivity options",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "正在连接的状态",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "footswitch",
+      "surface": "footswitch",
+      "context_en": "$99 footswitch needed to unlock features",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "脚踏开关",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "comparable",
+      "surface": "comparable",
+      "context_en": "Pricier than comparable practice amps",
+      "phonetic": "/kəmˈpæɹəbl̩/",
+      "pos": "adj.",
+      "meaning_zh": "（常与to）能够进行比较（to）。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": [
+        "GRE"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "practicing",
+      "surface": "practicing",
+      "context_en": "That means it’s really better suited for practicing at home than playing out and about.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "修行者的行为。",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "definitely",
+      "surface": "definitely",
+      "context_en": "It can definitely get loud enough to annoy a neighbor if you share a wall, but Doris down the block isn’t going to be calling the police on you even if you crank it up to 11.",
+      "phonetic": "/ˈdɛf.nɪt.li/",
+      "pos": "adv.",
+      "meaning_zh": "毫无疑问且毫无疑问。",
+      "note": "",
+      "para_index": 9,
+      "exam_tags": [
+        "CET-4",
+        "考研",
+        "IELTS"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 9,
+      "en": "It can definitely get loud enough to annoy a neighbor if you share a wall, but Doris down the block isn’t going to be calling the police on you even if you crank it up to 11.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 37 词",
+      "zh": "如果你们共用一堵墙，声音肯定会吵到邻居，但即使你把声音调到 11 分，街区的多丽丝也不会报警找你。"
+    },
+    {
+      "id": "s2",
+      "para_index": 9,
+      "en": "(And yes, these go to 11.) At higher volumes, the speaker in the KO-Amp can struggle a bit, and with certain settings, the game-console-esque plastic chassis rattles a bit.",
+      "structure": "并列/分句结构 · 共 29 词",
+      "zh": "（是的，这些数字为 11。）在较高音量下，KO-Amp 中的扬声器可能会有点吃力，并且在某些设置下，游戏机式的塑料底盘会有点嘎嘎作响。"
+    },
+    {
+      "id": "s3",
+      "para_index": 10,
+      "en": "It’s a little boxy, as many smaller practice amps like this can be, but it holds its own against other similarly sized amps from Boss, Fender, and upstarts like Positive Grid.",
+      "structure": "并列/分句结构 · 共 31 词",
+      "zh": "它有点四四方方，就像许多像这样的小型练习放大器一样，但与 Boss、Fender 和 Positive Grid 等新贵的其他类似尺寸的放大器相比，它有自己的特色。"
+    },
+    {
+      "id": "s4",
+      "para_index": 12,
+      "en": "Instead of picking an amp sim, dialing in drive, and choosing from built-in effects, the EP-35 just has a dial with genre presets — like blues, indie, or twang — and another one for intensity.",
+      "structure": "并列/分句结构 · 共 35 词",
+      "zh": "EP-35 不需要选择放大器模拟卡、拨入驱动器并从内置效果中进行选择，而是只有一个带有流派预设的拨盘（如布鲁斯、独立音乐或鼻音）和另一个用于强度的拨盘。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

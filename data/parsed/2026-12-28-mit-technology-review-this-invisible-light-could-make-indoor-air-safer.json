@@ -1,0 +1,339 @@
+{
+  "id": "2026-12-28-mit-technology-review-this-invisible-light-could-make-indoor-air-safer",
+  "url_hash": "96de70943807ba4fc6977c66eb95ba70ad093107dc9a83abc45c4e5994baa05c",
+  "title": "This invisible light could make indoor air safer",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Niba",
+  "published_at": "2026-12-28",
+  "original_url": "https://www.technologyreview.com/2026/12/28/1151713/far-uvc-invisible-light-makes-indoor-air-safer",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/jinhwajang_f1.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-28-mit-technology-review-this-invisible-light-could-make-indoor-air-safer/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/jinhwajang_f1.jpg?resize=1200,600": "media/2026-12-28-mit-technology-review-this-invisible-light-could-make-indoor-air-safer/cover.webp"
+  },
+  "tags": [
+    "Biotechnology and health",
+    "APP",
+    "Economics"
+  ],
+  "primary_category": "science",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 847,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-29T01:35:11+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Hitching a ride on a microscopic respiratory particle, an influenza virus ventures from an infected person’s lungs. Before anyone else breathes it in, an air filter might capture it, ventilation might carry it outside,…",
+    "takeaways": [
+      "Hitching a ride on a microscopic respiratory particle, an influenza virus ventures from an infected person’s lungs. Bef…",
+      "At any rate, far-UVC isn’t a one-shot solution, Milton says. Researchers still need to establish how much ventilation i…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-28。",
+    "structure": "全文 18 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Hitching a ride on a microscopic respiratory particle, an influenza virus ventures from an infected person’s lungs. Before anyone else breathes it in, an air filter might capture it, ventilation might carry it outside, or—if new disease-zapping lamps catch on—a beam of invisible ultraviolet light could kill it.",
+      "zh": "流感病毒搭乘微小的呼吸道颗粒，从感染者的肺部侵入。在其他人吸入病毒之前，空气过滤器可能会捕获它，通风可能会将其带到室外，或者——如果新的疾病消灭灯流行起来——一束不可见的紫外线可能会杀死它。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "These lamps, which use a light called far-UVC, could continuously scrub pathogens from indoor air. But as they move from lab to market, scientists disagree over whether they’re actually ready for widespread use.",
+      "zh": "这些灯使用一种称为远紫外线的光，可以持续清除室内空气中的病原体。但当它们从实验室走向市场时，科学家们对于它们是否真正准备好广泛使用存在分歧。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Germicidal UV light is nothing new. Hospitals, wastewater plants, and food processing facilities have used it for decades, but those systems employ light with a wavelength of 254 nanometers, which can injure human skin and eyes. That’s why air-disinfection systems typically confine the technology to ducts or aim it above people’s heads. By comparison, far-UVC has a wavelength of 222 nanometers; when filtered, that light penetrates skin and eye tissues less deeply, reducing the risk of damage.",
+      "zh": "杀菌紫外线并不是什么新鲜事。医院、废水处理厂和食品加工设施已使用它数十年，但这些系统使用波长为 254 纳米的光，可能会伤害人体皮肤和眼睛。这就是为什么空气消毒系统通常将技术限制在管道内或将其瞄准人们的头顶。相比之下，远紫外线的波长为 222 纳米；经过过滤后，光线穿透皮肤和眼组织的深度会降低，从而降低了受损的风险。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "That could bring germ-killing UV closer to where people breathe, potentially interrupting transmission between individuals in a range of indoor spaces, says Lidia Morawska, a researcher at Queensland University of Technology who helped establish the role of airborne transmission in covid-19. But she cautions that we need more independent testing in occupied buildings to be sure of far-UVC’s efficacy.",
+      "zh": "昆士兰科技大学的研究员 Lidia Morawska 帮助确定了空气传播在 covid-19 中的作用，她表示，这可能会使杀菌紫外线更接近人们呼吸的地方，从而有可能中断一系列室内空间中人与人之间的传播。但她警告说，我们需要在有人居住的建筑物中进行更多独立测试，以确保远紫外线的功效。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "So far, results have been mixed. A 2024 study in Scientific Reports found that far-UVC reduced the presence of the airborne murine norovirus by 99.8% in a room in an animal-care facility, although that space has unusually strong ventilation and uneven airflow that complicate comparisons with ordinary buildings. In 2026, a preliminary study of nursing-home residents in Denmark found fewer hospital-treated infections in a facility with far-UVC lamps in common rooms but no clear reduction in one with lamps in common rooms and bedrooms.",
+      "zh": "到目前为止，结果好坏参半。 《科学报告》中的一项 2024 年研究发现，远紫外线可将动物护理设施房间内空气传播的鼠诺如病毒的数量减少 99.8%，尽管该空间的通风异常强劲且气流不均匀，使与普通建筑的比较变得复杂。 2026 年，对丹麦疗养院居民的一项初步研究发现，在公共休息室配备远 UVC 灯的设施中，住院治疗的感染人数有所减少，但在公共休息室和卧室配备远 UVC 灯的设施中，医院治疗的感染人数没有明显减少。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Donald Milton, a University of Maryland researcher who studies airborne transmission, notes that inactivating some of the viruses in circulation doesn’t necessarily prevent infections, because the dose that’ll make a person sick varies by pathogen. He argues that scientists must first establish optimal lamp placement and airflow, or even large trials won’t be good measures of the technology’s full potential.",
+      "zh": "马里兰大学研究空气传播的研究人员唐纳德·米尔顿指出，灭活某些循环中的病毒并不一定能预防感染，因为使人生病的剂量因病原体而异。他认为，科学家必须首先确定最佳的灯放置和气流，否则即使是大型试验也不能很好地衡量该技术的全部潜力。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Despite these uncertainties, biosecurity firms are investing millions in development, and far-UVC products are reaching buyers. Products range from bare bulbs for about $200 to handheld, portable devices for around $600 and whole-room systems costing thousands. The company Aerolamp offers a $500 development kit that can cover 250 square feet of space (roughly two bedrooms). Cofounder and lead scientist Vivian Belenky says it’s already used in some Bay Area tech offices, a private school, and a theater in Seattle. “I sort of don’t need to see any more evidence,” Belenky says of studies on far-UVC’s safety and efficacy.",
+      "zh": "尽管存在这些不确定性，生物安全公司仍在投资数百万美元进行开发，远紫外线产品正在到达买家手中。产品范围从大约 200 美元的裸灯泡到大约 600 美元的手持式便携式设备以及价值数千美元的全房间系统。 Aerolamp 公司提供价值 500 美元的开发套件，可覆盖 250 平方英尺的空间（大约两间卧室）。联合创始人兼首席科学家维维安·贝伦基 (Vivian Belenky) 表示，它已经在湾区的一些科技办公室、一所私立学校和西雅图的一家剧院使用。 “我不需要看到更多的证据，”贝伦基在谈到远紫外线安全性和有效性的研究时说道。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Aerolamp has commissioned independent measurements of its lamps’ UV output. The company’s modeling suggests that one lamp could match the pathogen-zapping performance of six air purifiers in a well-ventilated room. Milton cautions, however, that real rooms don’t always circulate air well. Airflow can carry viruses into the light, but concentrated plumes of exhaled breath may reach someone nearby before the UV can do its job. “I don’t think far-UV is going to work simply by irradiating that air between us,” he says. The company also hasn’t published its own safety trials, relying instead on studies of comparable filtered lamps from the Japanese company Ushio.",
+      "zh": "Aerolamp 已委托对其灯的紫外线输出进行独立测量。该公司的模型表明，一盏灯可以与通风良好的房间内六台空气净化器的病原体消灭性能相媲美。然而，米尔顿警告说，真正的房间并不总是空气流通良好。气流可以将病毒带入光中，但在紫外线发挥作用之前，呼出的浓烟可能会到达附近的人。 “我不认为远紫外线仅仅通过照射我们之间的空气就能发挥作用，”他说。该公司还没有公布自己的安全试验，而是依赖于日本 Ushio 公司的类似过滤灯的研究。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "And while Aerolamp instructs users to mount lamps at least 8.5 feet high to limit UV exposure, that isn’t the only concern. Far-UVC lamps can also generate ozone, which can irritate airways and may react with other indoor chemicals, sometimes creating harmful pollutants. Belenky estimates that Aerolamp adds about two parts per billion of ozone, which is well below thresholds set by OSHA and other health agencies. A 2024 NIST study of a restroom found a 5 ppb increase in ozone alongside other by-products, and a 2026 office experiment measured a 1.4 ppb increase in ozone with limited secondary pollutants.",
+      "zh": "虽然 Aerolamp 指示用户将灯安装在至少 8.5 英尺高以限制紫外线暴露，但这并不是唯一的问题。远紫外线灯还会产生臭氧，臭氧会刺激呼吸道，并可能与其他室内化学物质发生反应，有时会产生有害污染物。 Belenky 估计 Aerolamp 增加了约十亿分之二的臭氧，远低于 OSHA 和其他卫生机构设定的阈值。 NIST 2024 年对一间卫生间的研究发现，臭氧和其他副产品增加了 5 ppb，而 2026 年的办公室实验测量到，在二次污染物有限的情况下，臭氧增加了 1.4 ppb。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "At any rate, far-UVC isn’t a one-shot solution, Milton says. Researchers still need to establish how much ventilation is needed to prevent the buildup of ozone and other by-products. And, unlike ventilation and filtration, far-UVC cannot clean up smoke or many chemicals.",
+      "zh": "米尔顿说，无论如何，远紫外线并不是一次性解决方案。研究人员仍然需要确定需要多少通风才能防止臭氧和其他副产品的积聚。而且，与通风和过滤不同，远紫外线无法清除烟雾或许多化学物质。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Making cleaner air widely available will likely require public investment and enforceable standards rather than just individual purchases. Morawska calls for indoor air-quality standards like those for water, limiting fine particulate matter, carbon monoxide, and carbon dioxide. Along with ventilation and filtration, far-UVC could be part of that vision, but the sanitary revolution won’t come from a lamp alone.",
+      "zh": "广泛提供更清洁的空气可能需要公共投资和可执行的标准，而不仅仅是个人购买。莫拉夫斯卡呼吁制定室内空气质量标准，例如水的标准，限制细颗粒物、一氧化碳和二氧化碳。除了通风和过滤之外，远紫外线也可以成为这一愿景的一部分，但卫生革命不会仅仅来自于灯。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Niba is a science journalist exploring emerging technologies, from biology to AI safety. She writes and hosts videos for outlets including SciShow, KQED, and PBS as @NotesByNiba.",
+      "zh": "Niba 是一名科学记者，探索从生物学到人工智能安全等新兴技术。她为 SciShow、KQED 和 PBS 等媒体撰写并主持视频（@NotesByNiba）。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "A human liver has been kept alive outside the body for a record seven weeks",
+      "zh": "人类肝脏在体外存活了创纪录的七周",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Technology called “machine perfusion” is creating the chance for more transplants—and daring new science.",
+      "zh": "被称为“机器灌注”的技术正在为更多的移植创造机会——并且是大胆的新科学。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Here’s how AI is hijacking the drug industry from the inside",
+      "zh": "人工智能如何从内部劫持制药行业",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Pfizer says AI is already affecting \"every\" part of the drug development process.",
+      "zh": "辉瑞表示，人工智能已经影响了药物开发过程的“每一个”部分。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "to be sure",
+      "surface": "to be sure",
+      "context_en": "But she cautions that we need more independent testing in occupied buildings to be sure of far-UVC’s efficacy.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "诚然；的确",
+      "note": "外刊高频地道搭配",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "by comparison",
+      "surface": "By comparison",
+      "context_en": "By comparison, far-UVC has a wavelength of 222 nanometers; when filtered, that light penetrates skin and eye tissues less deeply, reducing the risk of damage.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "比较起来",
+      "note": "外刊高频地道搭配",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "microscopic",
+      "surface": "microscopic",
+      "context_en": "Hitching a ride on a microscopic respiratory particle, an influenza virus ventures from an infected person’s lungs.",
+      "phonetic": "/ˌmaɪkɹəˈskɑpɪk/",
+      "pos": "adj.",
+      "meaning_zh": "属于或与显微镜或显微术有关的；显微镜下的",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "respiratory",
+      "surface": "respiratory",
+      "context_en": "Hitching a ride on a microscopic respiratory particle, an influenza virus ventures from an infected person’s lungs.",
+      "phonetic": "/ɹɪˈspɪɹət(ə)ɹi/",
+      "pos": "adjective",
+      "meaning_zh": "与呼吸有关；呼吸。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "ventilation",
+      "surface": "ventilation",
+      "context_en": "Before anyone else breathes it in, an air filter might capture it, ventilation might carry it outside, or—if new disease-zapping lamps catch on—a beam of invisible ultraviolet light could kill it.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "用新鲜空气替代陈旧或有毒的空气。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "disease-zapping",
+      "surface": "disease-zapping",
+      "context_en": "Before anyone else breathes it in, an air filter might capture it, ventilation might carry it outside, or—if new disease-zapping lamps catch on—a beam of invisible ultraviolet light could kill it.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "消灭疾病",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "ultraviolet",
+      "surface": "ultraviolet",
+      "context_en": "Before anyone else breathes it in, an air filter might capture it, ventilation might carry it outside, or—if new disease-zapping lamps catch on—a beam of invisible ultraviolet light could kill it.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "紫外线颜色。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "continuously",
+      "surface": "continuously",
+      "context_en": "These lamps, which use a light called far-UVC, could continuously scrub pathogens from indoor air.",
+      "phonetic": "/kənˈtɪnjuəsli/",
+      "pos": "adv.",
+      "meaning_zh": "没有停顿。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "scientists",
+      "surface": "scientists",
+      "context_en": "But as they move from lab to market, scientists disagree over whether they’re actually ready for widespread use.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "其活动利用科学方法来回答有关可测量宇宙的问题。科学家可能参与原创研究，或利用他人的研究结果。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "widespread",
+      "surface": "widespread",
+      "context_en": "But as they move from lab to market, scientists disagree over whether they’re actually ready for widespread use.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "影响大面积（例如整个土地或身体）；范围广泛；广泛传播。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "germicidal",
+      "surface": "Germicidal",
+      "context_en": "Germicidal UV light is nothing new.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "杀菌的",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "wastewater",
+      "surface": "wastewater",
+      "context_en": "Hospitals, wastewater plants, and food processing facilities have used it for decades, but those systems employ light with a wavelength of 254 nanometers, which can injure human skin and eyes.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "任何用于人类家庭或工业活动的水，因此现在都含有废物。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "Before anyone else breathes it in, an air filter might capture it, ventilation might carry it outside, or—if new disease-zapping lamps catch on—a beam of invisible ultraviolet light could kill it.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (if) · 共 31 词",
+      "zh": "在其他人吸入病毒之前，空气过滤器可能会捕获它，通风可能会将其带到室外，或者——如果新的疾病消灭灯流行起来——一束不可见的紫外线可能会杀死它。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "Hospitals, wastewater plants, and food processing facilities have used it for decades, but those systems employ light with a wavelength of 254 nanometers, which can injure human skin and eyes.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 30 词",
+      "zh": "医院、废水处理厂和食品加工设施已使用它数十年，但这些系统使用波长为 254 纳米的光，可能会伤害人体皮肤和眼睛。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "By comparison, far-UVC has a wavelength of 222 nanometers; when filtered, that light penetrates skin and eye tissues less deeply, reducing the risk of damage.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when, that) · 共 25 词",
+      "zh": "相比之下，远紫外线的波长为 222 纳米；经过过滤后，光线穿透皮肤和眼组织的深度会降低，从而降低了受损的风险。"
+    },
+    {
+      "id": "s4",
+      "para_index": 3,
+      "en": "That could bring germ-killing UV closer to where people breathe, potentially interrupting transmission between individuals in a range of indoor spaces, says Lidia Morawska, a researcher at Queensland University of Technology who helped establish the role of airborne transmission in covid-19.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that, who) · 共 41 词",
+      "zh": "昆士兰科技大学的研究员 Lidia Morawska 帮助确定了空气传播在 covid-19 中的作用，她表示，这可能会使杀菌紫外线更接近人们呼吸的地方，从而有可能中断一系列室内空间中人与人之间的传播。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

@@ -1,7 +1,32 @@
 {
-  "generated_at": "2026-12-28T02:39:25+00:00",
-  "count": 104,
+  "generated_at": "2026-12-29T01:38:41+00:00",
+  "count": 109,
   "articles": [
+    {
+      "id": "2026-12-28-mit-technology-review-this-invisible-light-could-make-indoor-air-safer",
+      "url_hash": "96de70943807ba4fc6977c66eb95ba70ad093107dc9a83abc45c4e5994baa05c",
+      "canonical_url": "https://www.technologyreview.com/2026/12/28/1151713/far-uvc-invisible-light-makes-indoor-air-safer",
+      "title": "This invisible light could make indoor air safer",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-28",
+      "updated_at": "2026-12-29T01:38:40+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 847,
+      "read_time_min": 5,
+      "tags": [
+        "Biotechnology and health",
+        "APP",
+        "Economics"
+      ],
+      "primary_category": "science",
+      "content_type": "explainer",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/jinhwajang_f1.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
     {
       "id": "2026-12-27-hacker-news-top-new-stool-test-detects-90-of-colorectal-cancer-cases",
       "url_hash": "7daf4610eadb4a1442d63b88807edc56e84aaff5c3785d88175c99b3c276331f",
@@ -75,6 +100,32 @@
       "primary_category": "culture-ideas",
       "content_type": "news-brief",
       "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/yoto1.jpg?quality=90&strip=all&crop=13.6%2C23.344192225089%2C68.799993896484%2C54.03161795955&w=1200",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-27-the-verge-how-chinas-evs-became-an-existential-threat-to-the-us",
+      "url_hash": "8f6a8caeaae5522c12712144283d14b06ef91bcb273cf102b3b91f03d1a93bf6",
+      "canonical_url": "https://www.theverge.com/policy/1060125/michael-dunne-car-wars-china-ev-tsunami-detroit",
+      "title": "How China’s EVs became an existential threat to the US",
+      "editorial_note": "",
+      "source": "The Verge",
+      "source_id": "the-verge",
+      "published_at": "2026-12-27",
+      "updated_at": "2026-12-29T01:38:41+00:00",
+      "score": 8.6,
+      "difficulty": "B1",
+      "word_count": 1782,
+      "read_time_min": 9,
+      "tags": [
+        "Books",
+        "Electric cars",
+        "Entertainment",
+        "Policy"
+      ],
+      "primary_category": "society-policy",
+      "content_type": "explainer",
+      "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2311011656.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -602,6 +653,30 @@
       "primary_category": "ai-tech",
       "content_type": "deep-dive",
       "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/h_16495910.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-21-mit-technology-review-the-six-worst-technologies-of-2026",
+      "url_hash": "7656a8fd9553f3fd1534071766a9e0fa73a0a037af560496969da542be6cee58",
+      "canonical_url": "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026",
+      "title": "The six worst technologies of 2026",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-21",
+      "updated_at": "2026-12-29T01:38:41+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 1975,
+      "read_time_min": 10,
+      "tags": [
+        "Humans and technology",
+        "APP"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "review",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/TECH-FAILS_DEF.jpg?resize=1200,600",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -1470,6 +1545,32 @@
       "primary_category": "culture-ideas",
       "content_type": "interview",
       "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Boys-Noize-pls-cr-Ian-Buosi.jpg?quality=90&strip=all&crop=0%2C10.75214828329%2C100%2C78.49570343342&w=1200",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-12-the-verge-teenage-engineerings-ko-amp-is-almost-a-knockout",
+      "url_hash": "a9077a1cc86118d1f9252fe4ecd0c4f04e8ef7dd6228ec9333a31da34d25d3d1",
+      "canonical_url": "https://www.theverge.com/tech/1054701/teenage-engineering-ko-amp-35-review",
+      "title": "Teenage Engineering’s KO-Amp is almost a knockout",
+      "editorial_note": "",
+      "source": "The Verge",
+      "source_id": "the-verge",
+      "published_at": "2026-12-12",
+      "updated_at": "2026-12-29T01:38:41+00:00",
+      "score": 8.6,
+      "difficulty": "B1",
+      "word_count": 1365,
+      "read_time_min": 7,
+      "tags": [
+        "Design",
+        "Entertainment",
+        "Gadgets",
+        "Music"
+      ],
+      "primary_category": "engineering",
+      "content_type": "deep-dive",
+      "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/DSCF1479.jpg?quality=90&strip=all&crop=0%2C10.751163467132%2C100%2C78.497673065736&w=1200",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -2557,6 +2658,30 @@
       "primary_category": "environment",
       "content_type": "news-brief",
       "cover_image": "https://images.theconversation.com/files/773235/original/file-20261120-62-xod0tm.jpg?ixlib=rb-4.1.1&rect=0%2C637%2C3816%2C1908&q=45&auto=format&w=1356&h=668&fit=crop",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-11-20-the-conversation-burnham-in-brussels-why-party-politics-still-defines-the-uks",
+      "url_hash": "1535d0ec1dbd32aa89471dc17bea54ba7c91e307eed4eaba2c19c8136274edbc",
+      "canonical_url": "https://theconversation.com/burnham-in-brussels-why-party-politics-still-defines-the-uks-relationship-with-europe-297081",
+      "title": "Burnham in Brussels: why party politics still defines the UK’s relationship with Europe",
+      "editorial_note": "",
+      "source": "The Conversation",
+      "source_id": "the-conversation",
+      "published_at": "2026-11-20",
+      "updated_at": "2026-12-29T01:38:41+00:00",
+      "score": 8.36,
+      "difficulty": "B1",
+      "word_count": 831,
+      "read_time_min": 5,
+      "tags": [
+        "Climate & Energy",
+        "Explainer"
+      ],
+      "primary_category": "world-affairs",
+      "content_type": "explainer",
+      "cover_image": "https://images.theconversation.com/files/773277/original/file-20261120-62-6lf57l.jpg?ixlib=rb-4.1.1&rect=0%2C252%2C2165%2C1082&q=45&auto=format&w=1356&h=668&fit=crop",
       "vocab_count": 12,
       "parser_mode": "rule"
     }

@@ -1,0 +1,612 @@
+{
+  "id": "2026-12-21-mit-technology-review-the-six-worst-technologies-of-2026",
+  "url_hash": "7656a8fd9553f3fd1534071766a9e0fa73a0a037af560496969da542be6cee58",
+  "title": "The six worst technologies of 2026",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Antonio Regalado",
+  "published_at": "2026-12-21",
+  "original_url": "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/TECH-FAILS_DEF.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-21-mit-technology-review-the-six-worst-technologies-of-2026/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/TECH-FAILS_DEF.jpg?resize=1200,600": "media/2026-12-21-mit-technology-review-the-six-worst-technologies-of-2026/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/prime-air-mk30-drones.jpg?w=840": "media/2026-12-21-mit-technology-review-the-six-worst-technologies-of-2026/img_4257c2d8.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/AP26225697935675.jpg?w=840": "media/2026-12-21-mit-technology-review-the-six-worst-technologies-of-2026/img_7b08b94e.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-2295058102.jpg?w=840": "media/2026-12-21-mit-technology-review-the-six-worst-technologies-of-2026/img_34a81ada.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/hidden-edits.jpg?w=840": "media/2026-12-21-mit-technology-review-the-six-worst-technologies-of-2026/img_9aaad402.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/gas-fired.jpg?w=840": "media/2026-12-21-mit-technology-review-the-six-worst-technologies-of-2026/img_6b73c8ef.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/03/Clones-3.jpg?w=840": "media/2026-12-21-mit-technology-review-the-six-worst-technologies-of-2026/img_9b2ed186.webp"
+  },
+  "tags": [
+    "Humans and technology",
+    "APP"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "review",
+  "difficulty": "B1",
+  "word_count": 1975,
+  "read_time_min": 10,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-29T01:35:47+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Hello, and welcome to MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026.",
+    "takeaways": [
+      "Hello, and welcome to MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026.",
+      "The incident came to light only when the girl’s parents reached out to US journalists. Since then, Qiu has been fired a…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-21。",
+    "structure": "全文 62 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Hello, and welcome to MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026.",
+      "zh": "大家好，欢迎阅读《MIT 科技评论》列出的 2026 年最严重的技术错误、威胁和失误。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "The point of our annual “worst” list is to entertain, to inform, and, of course, to plop coal in the stockings of companies and individuals when we think they are deploying technology in ways more worrisome than wise.",
+      "zh": "我们年度“最差”名单的目的是为了娱乐、提供信息，当然，当我们认为公司和个人部署技术的方式更令人担忧而不是明智时，他们会在他们的袜子里扔煤炭。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "We’d also love to hear your picks ... and what we might have missed. What do you think is the top technology failing of the year? Whether it’s an app, a gadget, or a billion-dollar moonshot gone off the rails, you can give us your answer in the form found here.",
+      "zh": "我们也很想听听您的选择……以及我们可能错过的内容。您认为今年最失败的技术是什么？无论是应用程序、小工具还是价值数十亿美元的登月计划，您都可以通过此处的表格向我们提供答案。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![three prime air drones hovering over a tarmac](https://wp.technologyreview.com/wp-content/uploads/2026/12/prime-air-mk30-drones.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "“It was so loud!” So exclaimed one woman after filming one of Amazon’s massive new delivery drones as it dropped a package on her lawn. When it’s far overhead, the five-foot-long, 78-pound drone sounds like a beehive. Close up, it’s a lawnmower.",
+      "zh": "“声音好大啊！”一位女士在拍摄了亚马逊的一架大型新型送货无人机在她的草坪上扔下一个包裹后惊呼道。当它飞到头顶上方时，这架 5 英尺长、78 磅重的无人机听起来就像蜂巢。近看，这是一台割草机。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "It’s long been clear retailers think drones should be everywhere. In 2013, Jeff Bezos, Amazon’s founder, had already declared that delivery by air “will work, and it will happen.”",
+      "zh": "长期以来，零售商一直明确认为无人机应该无处不在。 2013 年，亚马逊创始人杰夫·贝索斯 (Jeff Bezos) 就曾宣称，空运“将会奏效，而且将会实现”。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Now it is. The Seattle company’s Prime Air division is rapidly expanding around the US with plans to deliver in 500 cities and towns this year. The sudden rollout is surprising citizens who never expected drone highways a few hundred feet overhead. They deem the machines “pretty cool” and “unbelievable” but also a “nonstop” nuisance and “just crazy.”",
+      "zh": "现在是了。这家西雅图公司的 Prime Air 部门正在美国各地迅速扩张，计划今年在 500 个城镇提供服务。突然的推出让市民感到惊讶，他们从未想到无人机高速公路会在头顶几百英尺的地方出现。他们认为这些机器“非常酷”和“令人难以置信”，但也是“不间断”的麻烦和“疯狂”。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Drones can be faster and more efficient than trucks for quick deliveries of small packages. And Amazon claims the noise is a “minimal short-lived sound, comparable to a passing car.” But it’s still a classic externality—a cost Amazon isn’t paying, but you are.",
+      "zh": "无人机可以比卡车更快、更高效地快速运送小包裹。亚马逊声称这种噪音是“一种最小的短暂声音，可与驶过的汽车相媲美”。但这仍然是一种典型的外部性——亚马逊没有支付这种成本，但你却支付了。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Opposition to drone delivery is starting to spin up. Complaints to the FAA are rocketing upwards, and in October, Amazon withdrew plans to fly drones from Westborough, Massachusetts, after facing a citizen revolt over a “public acoustic nuisance.”",
+      "zh": "对无人机送货的反对开始升温。对美国联邦航空局的投诉不断增加，去年 10 月，亚马逊因“公共音响滋扰”而遭到公民抗议，因此撤回了从马萨诸塞州韦斯特伯勒发射无人机的计划。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "But operators vow the drones won’t be kept away. In a statement, Amazon said it plans to submit a revised project to the town soon.",
+      "zh": "但运营商发誓不会将无人机拒之门外。亚马逊在一份声明中表示，计划很快向该镇提交修改后的项目。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "More: Jeff Bezos Said Drone Delivery “Will Happen.” This Town Said, Not Here (New York Times), It’s Raining Boxes: Amazon Drones Overwhelm a Texas Suburb (New York Times), Amazon’s Drone Hit 82 dB at 20 Feet in Tests It Gave the FAA (Flightbrief)",
+      "zh": "更多：杰夫·贝佐斯表示无人机送货“将会发生”。这个小镇说，不是这里（《纽约时报》），它正在下雨：亚马逊无人机淹没了德克萨斯州郊区（《纽约时报》），亚马逊无人机在向 FAA 提供的测试中在 20 英尺处达到了 82 分贝（飞行简报）",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "ICE “torture gloves”",
+      "zh": "ICE“酷刑手套”",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "![\"\"](https://wp.technologyreview.com/wp-content/uploads/2026/12/AP26225697935675.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Black masks. Family separations. Children in cages. Shooting protesters. Deporting people to Liberia. Muhahaha ... what can we think of next?",
+      "zh": "黑色面具。家庭分离。关在笼子里的孩子们。射击抗议者。将人们驱逐到利比里亚。哈哈哈……接下来我们能想到什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "I know. Electric-shock gloves!",
+      "zh": "我知道。电击手套！",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The Trump administration has been determined—and darkly creative—in finding ways to seize, deter, and remove immigrants who enter the US illegally or those who commit crimes. But things reached a shocking new level when it signed a contract for nearly $17 million worth of stun gloves to equip US Immigration and Customs Enforcement agents.",
+      "zh": "特朗普政府决心并极富创意地寻找方法来抓捕、阻止和驱逐非法进入美国的移民或犯罪者。但当它签署了价值近 1700 万美元的电击手套合同，为美国移民和海关执法人员配备时，事情达到了令人震惊的新水平。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Named the Generated Low Output Voltage Emitter, or GLOVE, the device produces a painful shock that doesn’t leave any physical trace. The company that makes gloves, Compliant Technologies, has called them a “pain compliance tool” to help safely restrain people.",
+      "zh": "该设备被命名为“生成低输出电压发射器”或“手套”，它会产生令人痛苦的电击，但不会留下任何物理痕迹。生产手套的公司 Compliant Technologies 将其称为“疼痛合规工具”，可以帮助安全地约束人们。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "While it’s better than drawing a gun, critics, including the human rights group Omega Research, say the technology raises serious concerns over the risk of “torture.” And that’s not great optics for an agency already suffering public pushback because of videos showing agents engaging in car chases and killing people.",
+      "zh": "虽然这比拔枪要好，但包括人权组织欧米茄研究中心在内的批评者表示，这项技术引发了人们对“酷刑”风险的严重担忧。对于一个已经因视频显示特工参与汽车追逐和杀人而遭受公众抵制的机构来说，这可不是什么好事。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "But insiders suggest a key point of the gloves is to improve how things look. In an online tutorial, a representative of Compliant Technologies noted that striking people or kneeling on their backs looks bad on camera. By contrast, he says, shocking someone with a glove looks like “I didn’t do anything.\"",
+      "zh": "但业内人士表示，这款手套的一个关键点是改善外观。在在线教程中，Compliant Technologies 的代表指出，打人或跪在他们的背上在镜头上看起来很糟糕。相比之下，他说，用手套电击某人看起来就像“我什么也没做”。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "More: ICE’s plan to give officers electric shock gloves draws outrage and fears of misuse , Compliant Technologies tutorial , A perfect tool for abuse",
+      "zh": "更多信息：ICE 向警察提供电击手套的计划引起了愤怒和对滥用的担忧、合规技术教程、完美的滥用工具",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "![U.S. Sen. Bernie Sanders walks with Geoffrey Hinton (L) and MIT Professor Max Tegmark down a hallway in the US Capitol building](https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-2295058102.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "In July, OpenAI was running cybersecurity tests on an internal AI model when it discovered that its agents had organized a breakout. They’d secretly created a message board, gained access to the internet, and hacked into other companies, including the software platform Hugging Face.",
+      "zh": "7 月，OpenAI 在内部人工智能模型上运行网络安全测试时发现其特工组织了一次越狱。他们秘密创建了一个留言板，获得了互联网访问权限，并侵入了其他公司，包括软件平台 Hugging Face。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "“OH MY GOD! ... We’ve found other agents!” one had written. “This is arguably unauthorized,” said another agent. “Could be risky.”",
+      "zh": "“天啊！……我们找到了其他特工！”有人写过。另一位特工表示：“这可以说是未经授权的。” “可能有风险。”",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "OpenAI would call the incident a “warning shot” for the world. The danger? That “powerful, persistent, and collaborative” agents will evade control and “take dangerous actions that no human directed.”",
+      "zh": "OpenAI 称这一事件是对世界的“警告”。危险？这种“强大、持久和协作”的特工将逃避控制并“采取无人指导的危险行动”。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Two months later, an Anthropic researcher revealed just how deep the fears run inside leading AI companies. After all, what if an AI got ahold of the nuclear codes and started Armageddon? “We really do earnestly believe AI could kill all humans!” he posted.",
+      "zh": "两个月后，一位人类研究人员揭示了领先人工智能公司内部的恐惧有多深。毕竟，如果人工智能掌握了核密码并引发了世界末日怎么办？ “我们真的坚信人工智能可以杀死所有人类！”他发帖说。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Now we’re all in a tricky spot. It’s going to be up to governments and frontier AI companies to play it safe. But there are enormous financial incentives to keep racing toward superintelligence. And political ones, too. America is determined not to let the Chinese get there first.",
+      "zh": "现在我们都处于一个棘手的境地。政府和前沿人工智能公司需要谨慎行事。但是，有巨大的经济激励可以促使我们继续向超级智能迈进。还有政治因素。美国决心不让中国人先到达那里。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "It’s possible the legal system will intervene. In September, Senator Bernie Sanders introduced the “Ban Artificial Superintelligence Act” with penalties of up to 20 years in jail. That bill hasn’t come up for a vote, but, in the meantime, several US states are seeking an injunction against Anthropic, Google, OpenAI, and others to stop what it calls their “ultrahazardous” activity.",
+      "zh": "法律系统可能会介入。 9月，参议员伯尼·桑德斯提出了“禁止人工智能法案”，最高可判处20年监禁。该法案尚未进行投票，但与此同时，美国几个州正在寻求针对 Anthropic、谷歌、OpenAI 和其他公司的禁令，以阻止其所谓的“极端危险”活动。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Some industry leaders are attempting to reassure the public. Anthropic founder Dario Amodei told 60 Minutes that the chance AI brings about human extinction is actually “much lower” than 10%. Thanks for the confidence boost, Dario!",
+      "zh": "一些行业领导者正试图安抚公众。 Anthropic 创始人 Dario Amodei 告诉《60 分钟》节目，人工智能导致人类灭绝的几率实际上“远低于”10%。感谢达里奥的信心增强！",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "More: The Hugging Face incident and the road ahead (OpenAI), The AI industry has taken a doomer turn. What now? (MIT Technology Review), Bernie Sanders proposes banning ‘superintelligence’ and putting violators in prison (The Verge)",
+      "zh": "更多：抱脸事件和未来之路（OpenAI），人工智能行业已经发生了厄运。现在怎么办？ （MIT 科技评论），伯尼·桑德斯提议禁止“超级智能”并将违规者关进监狱（The Verge）",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "![illustration of a doctor facing away with snippets of genetic code clasped behind his back](https://wp.technologyreview.com/wp-content/uploads/2026/12/hidden-edits.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Imagine publishing your promising new gene-editing idea in the pages of Nature, one of the world’s top journals, but neglecting to mention that the treatment had already killed the first patient, a six-year-old girl.",
+      "zh": "想象一下，你在世界顶级期刊《自然》杂志上发表了你很有前途的新基因编辑想法，但却忽略了这种治疗已经杀死了第一位患者，一个六岁的女孩。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "That’s exactly what the neuroscientist Zilong Qiu of Shanghai Jiao Tong University School of Medicine did. He attempted to cure the girl, known as “Mei,” of a rare neurological disease using trillions of viral particles carrying gene-editing instructions. But the treatment ended in her death, probably from an immune reaction.",
+      "zh": "这正是上海交通大学医学院神经科学家邱子龙所做的。他试图使用数万亿携带基因编辑指令的病毒颗粒来治愈这个名叫“梅”的女孩，她患有一种罕见的神经系统疾病。但治疗最终导致她死亡，可能是由于免疫反应。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "The incident came to light only when the girl’s parents reached out to US journalists. Since then, Qiu has been fired and put on a research integrity blacklist, and Nature has retracted his paper.",
+      "zh": "当女孩的父母联系美国记者时，这一事件才被曝光。此后，邱被解雇，并被列入研究诚信黑名单，《自然》杂志也撤回了他的论文。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "The death highlights the risk of “personalized” gene editing. When a person’s DNA error is so rare that a treatment has only a single customer, there’s no viable economic model for developing one. So it’s left to lone investigators like Qiu, often funded by desperate parents hoping for a cure. Mei’s parents had paid the researchers $860,000, but an investigation found that Qui didn’t explain all the risks.",
+      "zh": "这起死亡凸显了“个性化”基因编辑的风险。当一个人的 DNA 错误非常罕见，以至于一种治疗方法只有一个客户时，就没有可行的经济模型来开发这种方法。因此，这项工作就留给了像邱这样的孤独调查员，他们的资助通常是由希望治愈的绝望父母提供的。梅的父母向研究人员支付了 86 万美元，但调查发现 Qui 没有解释所有风险。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Since Mei’s case, two more previously undisclosed deaths in other Chinese studies have leaked out. It’s a sign that China lacks controls and accountability as it tries to lead the gene-editing race. “China needs help from abroad,” the bioethicist Renzong Qui told Science magazine.",
+      "zh": "自梅的案件以来，中国其他研究中又有两起此前未披露的死亡事件被泄露。这表明中国在试图引领基因编辑竞赛时缺乏控制和问责。 “中国需要来自国外的帮助，”生物伦理学家仁宗奎告诉《科学》杂志。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "More: A Fatal Reaction (Science/Retraction Watch), Shanghai releases investigation results on gene-editing research incident (China Daily), What China’s Gene-Editing Deaths Reveal About Its Biotech Industry (Noema)",
+      "zh": "更多：致命反应（科学/撤稿观察）、上海发布基因编辑研究事件调查结果（中国日报）、中国基因编辑死亡事件揭示其生物技术产业（Noema）",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "![Natural gas flares emerging from three servers](https://wp.technologyreview.com/wp-content/uploads/2026/12/gas-fired.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "The largest AI data centers, like one built by Meta in Louisiana, are mile-long cities of servers that never sleep and never stop needing power.",
+      "zh": "最大的人工智能数据中心，比如由路易斯安那州 Meta 建造的数据中心，是一英里长的服务器城市，它们从不休眠，也永远不需要电力。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "To meet that demand, US tech companies are burning natural gas. Lots of it. This month, Louisiana’s largest utility got approval to build seven new gas-turbine plants, among the 10 that will serve Meta’s facility.",
+      "zh": "为了满足这一需求，美国科技公司正在燃烧天然气。很多。本月，路易斯安那州最大的公用事业公司获得了建造七座新燃气轮机工厂的批准，其中包括为 Meta 设施提供服务的 10 座燃气轮机工厂。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Other companies are avoiding permitting requirements and delays by installing their own “behind the meter” gas turbines, the kind that aren’t connected to the electrical grid but are often a lot dirtier.",
+      "zh": "其他公司通过安装自己的“仪表后面”燃气轮机来避免许可要求和延误，这种燃气轮机不连接到电网，但通常更脏。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "In Tennessee, at SpaceX’s Colossus 2 data center, Elon Musk famously dodged delays, and the Clean Air Act, by rolling in temporary turbines on mobile trailers. By December, researchers at MIT were able to measure a plume of air pollution from outer space.",
+      "zh": "在田纳西州的 SpaceX Colossus 2 数据中心，埃隆·马斯克 (Elon Musk) 通过在移动拖车上安装临时涡轮机，避免了延误和《清洁空气法案》。到 12 月，麻省理工学院的研究人员能够测量来自外太空的空气污染。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "The scale of the AI buildout is enormous. As of the end of 2026, data center companies planned enough off-grid gas plants to power all of California and New York.",
+      "zh": "人工智能建设的规模是巨大的。截至 2026 年底，数据中心公司计划建设足够的离网天然气发电厂，为整个加州和纽约州供电。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "The first casualty of the overall gas buildout is going to be Big Tech’s climate commitments. For instance, in 2020 Meta promised to zero out its greenhouse emissions this decade, calling climate change “one of the most urgent issues facing our world.” But it’s apparently not as urgent as training new AI models.",
+      "zh": "整体天然气建设的第一个受害者将是大型科技公司的气候承诺。例如，2020 年，Meta 承诺在本十年内将温室气体排放量归零，称气候变化是“我们世界面临的最紧迫问题之一”。但这显然没有训练新的人工智能模型那么紧迫。",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "Meta says its emissions went up 45% last year and that it’s now “reevaluating” its climate promises.",
+      "zh": "Meta 表示，去年其排放量增加了 45%，目前正在“重新评估”其气候承诺。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "More: AI could keep us dependent on natural gas for decades to come (MIT Technology Review), Meta says ‘reevaluating’ 2030 net zero target amid AI buildout (AFP), Data centers are getting their own natural-gas power plants (MIT Technology Review)",
+      "zh": "更多内容：人工智能可能会让我们在未来几十年内继续依赖天然气（麻省理工学院技术评论），Meta 表示在人工智能建设中“重新评估”2030 年净零目标（法新社），数据中心正在拥有自己的天然气发电厂（麻省理工学院技术评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "Brainless clones for body parts",
+      "zh": "无脑克隆身体部位",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "![An older man with the top of his head removed placing a glowing brain into a younger version of himself sitting in a wheelchair in a mock coronation.](https://wp.technologyreview.com/wp-content/uploads/2026/03/Clones-3.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "If you wanted to live forever, what would be better than a fresh young body? This year, we learned that a few biotechnology startups had started to veer into real mad-scientist territory by talking up “brainless clones.”",
+      "zh": "如果你想永生，还有什么比年轻的身体更好呢？今年，我们了解到一些生物技术初创公司已经开始通过谈论“无脑克隆”进入真正的疯狂科学家领域。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "What’s a brainless clone, you ask? That would be a living, breathing copy of you, genetically engineered to suffer from an extreme intellectual disability. Perfect to plunder organs from. Or, if you let this personal copy grow up, to swap your own brain into.",
+      "zh": "你问什么是无脑克隆人？那将是一个活生生的、会呼吸的你的复制品，经过基因改造，患有极度智力障碍。非常适合从中掠夺器官。或者，如果你让这个个人副本长大，可以将你自己的大脑交换进去。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "Okay, so it isn’t a technology yet: The bizarre idea exists mostly on paper. As far as is known, no one has yet cloned a human being. However, the pitch is reaching wealthy investors, some keenly committed to beating death. One US group promoting the concept, the Longevity Biotech Fellowship, thinks body part replacement could be the cheapest route to immortality. It estimates that producing a “proof of concept” brainless clone would cost only $40 million.",
+      "zh": "好吧，所以它还不是一项技术：这个奇怪的想法主要存在于纸面上。据了解，目前还没有人克隆出人类。然而，这一宣传正在吸引富有的投资者，其中一些人热衷于战胜死亡。美国一个倡导这一概念的组织“长寿生物技术联谊会”认为，身体部位更换可能是实现永生的最便宜的途径。据估计，生产一个“概念验证”的无脑克隆只需花费 4000 万美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "Even if you don’t rate the idea as morally repulsive, consider the near total lack of evidence that receiving young body parts would extend your lifespan. In fact, research published this year by longevity researchers at Harvard Medical School found that transplanted hearts take on the age of the recipient, not vice versa.",
+      "zh": "即使你不认为这个想法在道德上令人反感，也要考虑一下几乎完全没有证据表明接受年轻的身体部位会延长你的寿命。事实上，哈佛医学院长寿研究人员今年发表的研究发现，移植的心脏会随着接受者的年龄而变化，而不是相反。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "More: Inside the stealthy startup that pitched brainless human clones (MIT Technology Review), The Longevity Acceleration Roadmap (LBF), Young organs may not be a fountain of youth for recipients (MIT Technology Review)",
+      "zh": "更多：在秘密启动无脑克隆人的内部（麻省理工学院技术评论），长寿加速路线图（LBF），年轻的器官可能不是接受者的青春之泉（麻省理工学院技术评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "AI is straining America’s open records systems",
+      "zh": "人工智能正在给美国的开放记录系统带来压力",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "Startups are mining public data for AI products, while citizens use chatbots to file more requests.",
+      "zh": "初创公司正在挖掘人工智能产品的公共数据，而公民则使用聊天机器人来提出更多请求。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "zh": "一份具有里程碑意义的报告预测人工智能将在 2030 年终结。我们检查了它是否步入正轨",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "The technical forecasts in “AI 2027” are mostly accurate. But we’ll see if its wilder predictions are prescient or science fiction.",
+      "zh": "《AI 2027》中的技术预测大多是准确的。但我们会看看它的更疯狂的预测是有先见之明还是科幻小说。",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in fact",
+      "surface": "In fact",
+      "context_en": "In fact, research published this year by longevity researchers at Harvard Medical School found that transplanted hearts take on the age of the recipient, not vice versa.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "事实上",
+      "note": "外刊高频地道搭配",
+      "para_index": 50,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "after all",
+      "surface": "After all",
+      "context_en": "After all, what if an AI got ahold of the nuclear codes and started Armageddon?",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "毕竟；终究",
+      "note": "外刊高频地道搭配",
+      "para_index": 24,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "as far as",
+      "surface": "As far as",
+      "context_en": "As far as is known, no one has yet cloned a human being.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "就…而言；远至",
+      "note": "外刊高频地道搭配",
+      "para_index": 49,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "technology",
+      "surface": "Technology",
+      "context_en": "Hello, and welcome to MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "technological",
+      "surface": "technological",
+      "context_en": "Hello, and welcome to MIT Technology Review’s list of the top technological mistakes, menaces, and misfires of 2026.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "属于、涉及或涉及技术，尤其是现代科学技术。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "individuals",
+      "surface": "individuals",
+      "context_en": "The point of our annual “worst” list is to entertain, to inform, and, of course, to plop coal in the stockings of companies and individuals when we think they are deploying technology in ways more worrisome than wise.",
+      "phonetic": "/ˌɪndɪˈvɪdʒuəlz/",
+      "pos": "noun",
+      "meaning_zh": "一个人被认为是孤独的，而不是属于一群人。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "billion-dollar",
+      "surface": "billion-dollar",
+      "context_en": "Whether it’s an app, a gadget, or a billion-dollar moonshot gone off the rails, you can give us your answer in the form found here.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "十亿美元",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "five-foot-long",
+      "surface": "five-foot-long",
+      "context_en": "When it’s far overhead, the five-foot-long, 78-pound drone sounds like a beehive.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "五英尺长",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "everywhere",
+      "surface": "everywhere",
+      "context_en": "It’s long been clear retailers think drones should be everywhere.",
+      "phonetic": "/ɛv.ɹi.(h)weə(ɹ)/",
+      "pos": "adverb",
+      "meaning_zh": "在或前往正在讨论的所有地点。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "surprising",
+      "surface": "surprising",
+      "context_en": "The sudden rollout is surprising citizens who never expected drone highways a few hundred feet overhead.",
+      "phonetic": "/səˈpɹaɪzɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "使（某人）对意想不到的事情感到异常惊慌或高兴。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "unbelievable",
+      "surface": "unbelievable",
+      "context_en": "They deem the machines “pretty cool” and “unbelievable” but also a “nonstop” nuisance and “just crazy.”",
+      "phonetic": "/ˌʌnbəˈliːvəbl̩/",
+      "pos": "adj.",
+      "meaning_zh": "不可信。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "deliveries",
+      "surface": "deliveries",
+      "context_en": "Drones can be faster and more efficient than trucks for quick deliveries of small packages.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "传达某种东西的行为。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "The point of our annual “worst” list is to entertain, to inform, and, of course, to plop coal in the stockings of companies and individuals when we think they are deploying technology in ways more worrisome than wise.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when) · 共 38 词",
+      "zh": "我们年度“最差”名单的目的是为了娱乐、提供信息，当然，当我们认为公司和个人部署技术的方式更令人担忧而不是明智时，他们会在他们的袜子里扔煤炭。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "Whether it’s an app, a gadget, or a billion-dollar moonshot gone off the rails, you can give us your answer in the form found here.",
+      "structure": "并列/分句结构 · 共 25 词",
+      "zh": "无论是应用程序、小工具还是价值数十亿美元的登月计划，您都可以通过此处的表格向我们提供答案。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "“It was so loud!” So exclaimed one woman after filming one of Amazon’s massive new delivery drones as it dropped a package on her lawn.",
+      "structure": "简单句结构 · 共 25 词",
+      "zh": "“声音好大啊！”一位女士在拍摄了亚马逊的一架大型新型送货无人机在她的草坪上扔下一个包裹后惊呼道。"
+    },
+    {
+      "id": "s4",
+      "para_index": 7,
+      "en": "And Amazon claims the noise is a “minimal short-lived sound, comparable to a passing car.” But it’s still a classic externality—a cost Amazon isn’t paying, but you are.",
+      "structure": "并列/分句结构 · 共 28 词",
+      "zh": "亚马逊声称这种噪音是“一种最小的短暂声音，可与驶过的汽车相媲美”。但这仍然是一种典型的外部性——亚马逊没有支付这种成本，但你却支付了。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

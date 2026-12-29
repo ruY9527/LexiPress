@@ -1,0 +1,426 @@
+{
+  "id": "2026-12-27-the-verge-how-chinas-evs-became-an-existential-threat-to-the-us",
+  "url_hash": "8f6a8caeaae5522c12712144283d14b06ef91bcb273cf102b3b91f03d1a93bf6",
+  "title": "How China’s EVs became an existential threat to the US",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Andrew J. Hawkins",
+  "published_at": "2026-12-27",
+  "original_url": "https://www.theverge.com/policy/1060125/michael-dunne-car-wars-china-ev-tsunami-detroit",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2311011656.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+  "local_cover": "media/2026-12-27-the-verge-how-chinas-evs-became-an-existential-threat-to-the-us/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2311011656.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200": "media/2026-12-27-the-verge-how-chinas-evs-became-an-existential-threat-to-the-us/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2311011656.jpg?quality=90&strip=all&crop=7.8125%2C0%2C84.375%2C100&w=2400": "media/2026-12-27-the-verge-how-chinas-evs-became-an-existential-threat-to-the-us/img_78783ef4.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Michael-Dunne_-credit-Tanya-Mercado.jpg.jpeg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-27-the-verge-how-chinas-evs-became-an-existential-threat-to-the-us/img_a826755c.webp"
+  },
+  "tags": [
+    "Books",
+    "Electric cars",
+    "Entertainment",
+    "Policy"
+  ],
+  "primary_category": "society-policy",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 1782,
+  "read_time_min": 9,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-29T01:36:36+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Few people have watched the global auto industry transform from as close range as Michael Dunne.",
+    "takeaways": [
+      "Few people have watched the global auto industry transform from as close range as Michael Dunne.",
+      "Detroit’s had a run, as you say, at software and at autonomous driving and at navigation systems and that whole interfa…",
+      "The one thing I might add, to just expand the picture is, I could talk to Detroit, but really we’re talking about a nee…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-27。",
+    "structure": "全文 33 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Few people have watched the global auto industry transform from as close range as Michael Dunne.",
+      "zh": "很少有人能像迈克尔·邓恩（Michael Dunne）那样近距离观察全球汽车行业的转变。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "How China’s EVs became an existential threat to the US",
+      "zh": "中国的电动汽车如何成为美国的生存威胁",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "In a wide-ranging Q&A, auto industry veteran and Car Wars author Michael Dunne explains how Tesla accidentally sparked China’s EV boom, why legacy automakers are stumbling on software, and what Detroit needs to do to survive.",
+      "zh": "在一场内容广泛的问答中，汽车行业资深人士、《汽车大战》作者迈克尔·邓恩 (Michael Dunne) 解释了特斯拉如何意外引发了中国的电动汽车热潮、传统汽车制造商为何在软件方面步履维艰，以及底特律需要采取哪些措施才能生存。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![BYD Cargo Ship Loads Vehicles For Export At Taicang Port](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/gettyimages-2311011656.jpg?quality=90&strip=all&crop=7.8125%2C0%2C84.375%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "The son of legendary Popular Mechanics car spy Jim Dunne, Michael grew up in Detroit driving his father’s getaway car as they hunted for camouflaged prototypes. After studying the languages of China in college, Michael Dunne moved there in 1990 — when the country was still mostly on bicycles — and went on to build a market research firm later acquired by J.D. Power. He also served as president of GM’s operations in Indonesia before relocating to California in 2015, where he watched Silicon Valley reshape the car business firsthand.",
+      "zh": "迈克尔是《大众机械》传奇汽车间谍吉姆·邓恩 (Jim Dunne) 的儿子，他在底特律长大，驾驶着父亲的逃跑用车，寻找伪装的原型车。迈克尔·邓恩 (Michael Dunne) 在大学学习了中国的语言后，于 1990 年搬到了那里——当时这个国家还主要骑自行车——并继续建立了一家市场研究公司，后来被 J.D. Power 收购。他还曾担任通用汽车在印度尼西亚的运营总裁，然后于 2015 年搬到加利福尼亚州，在那里他亲眼目睹了硅谷重塑汽车业务的过程。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Now the head of advisory firm Dunne Insights, Dunne has spent years warning Western automakers about the “tsunami” of Chinese electric vehicles reshaping global markets — even as those cars remain largely invisible on American roads. I spoke with him about his new book, Car Wars, to understand how China pulled ahead in EVs, why legacy automakers are struggling to keep up, and what’s at stake for Detroit.",
+      "zh": "现任咨询公司 Dunne Insights 负责人的邓恩多年来一直警告西方汽车制造商，中国电动汽车将掀起重塑全球市场的“海啸”，尽管这些汽车在美国道路上基本上看不见。我与他谈论了他的新书《汽车战争》，了解中国如何在电动汽车领域取得领先，为什么传统汽车制造商正在努力跟上，以及底特律面临的利害关系。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "This transcript has been condensed and lightly edited for clarity.",
+      "zh": "为了清晰起见，本文字记录经过精简和轻微编辑。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "![Car Wars author Michael Dunne explains how Tesla sparked a “receive and duplicate” boom, why legacy automakers are playing defense, and why the future of American cars might be built outside Detroit.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Michael-Dunne_-credit-Tanya-Mercado.jpg.jpeg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "What do you see as the inflection point where China went from being a middling player — and even a student of Western automakers — to an existential threat?",
+      "zh": "您认为中国从一个中等参与者——甚至是西方汽车制造商的学生——转变为生存威胁的拐点是什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "There are a couple of moments in time. One was Xi Jinping comes to power in 2012. 2014, he sits down with his top lieutenants and maps out what we now know is Made in China 2025, this blueprint that would say we’re no longer satisfied catching up with the West. We’re going to lead in next generation technologies. And they identified in particular EVs and batteries and autonomous technologies and said by 2025, we’re going to invest hundreds of billions of dollars to set in motion investments in batteries and EVs and other technologies so that we’re the winners 10 years out.",
+      "zh": "有几个时刻。其中之一是习近平在2012年上台。2014年，他与他的高级副手坐下来，制定了我们现在所知的“中国制造2025”，这个蓝图表明我们不再满足于赶上西方。我们将引领下一代技术。他们特别指出了电动汽车、电池和自动驾驶技术，并表示到 2025 年，我们将投资数千亿美元启动对电池、电动汽车和其他技术的投资，以便我们成为 10 年后的赢家。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "And then the second big moment after Made in China 2025 is when they invited Tesla in to establish the Gigafactory in Shanghai. Because for the first time, Chinese consumers saw an electric vehicle in a totally different light. There’s like a before Tesla and after Tesla moment in China, where they said, “This car is modern, technologically advanced, fast, sexy, attractive. And when I pull up in it, my social status goes way up.”",
+      "zh": "中国制造2025之后的第二个重要时刻是他们邀请特斯拉在上海建立超级工厂。因为中国消费者第一次以完全不同的角度看待电动汽车。在中国，有一个特斯拉之前和特斯拉之后的时刻，他们说，“这辆车很现代，技术先进，速度快，性感，有吸引力。当我把车停下来时，我的社会地位就会直线上升。”",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "I think they sold over 100,000 Model 3s in the first year. And then there was an almost immediate knock-on effect where Chinese consumers changed their notions of what an EV could be. And at the same time, there’s this blossoming of tech billionaires who entered the auto industry inspired by Tesla and started offering really attractive cars, too.",
+      "zh": "我认为他们第一年就售出了超过 10 万辆 Model 3。然后几乎立即产生了连锁反应，中国消费者改变了他们对电动汽车的看法。与此同时，受特斯拉启发进入汽车行业的科技亿万富翁也如雨后春笋般涌现，并开始提供真正有吸引力的汽车。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "“There’s like a before Tesla and after Tesla moment in China.”",
+      "zh": "“中国有一个特斯拉之前和特斯拉之后的时刻。”",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "The other one, of course, is Tesla brought a lot of its own suppliers into China. There was leakage, let’s call it. And almost immediately, as they say in China, R&D is “receive and duplicate.” I asked a Chinese supply chain manager at one of these companies. I said, “How long would it take for Tesla suppliers, who are set up in China, now for Chinese companies to get access to that technology and those things?” He said, “The next day.”",
+      "zh": "另外一个当然是特斯拉把很多自己的供应商引入中国。发生了泄漏，我们就这么称呼它吧。正如中国人所说，研发几乎立刻就是“接收和复制”。我询问了其中一家公司的一位中国供应链经理。我说：“特斯拉在中国设立的供应商现在需要多长时间才能让中国公司获得这项技术和这些东西？”他说：“第二天。”",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "So Tesla is highly significant in helping China turn the corner. The Chinese knew exactly what they hoped to get from Tesla and they got even more than they bargained for.",
+      "zh": "因此，特斯拉对于帮助中国渡过难关具有非常重要的意义。中国人清楚地知道他们希望从特斯拉得到什么，而且他们得到的甚至超出了他们的预期。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Legacy automakers in the US and Europe have spent the last decade trying — and mostly stumbling — to become software companies. Why have companies like Xiaomi, Huawei, and BYD been so much faster at turning cars into consumer electronics?",
+      "zh": "过去十年来，美国和欧洲的传统汽车制造商一直在尝试成为软件公司，但大多都遇到了挫折。为什么小米、华为和比亚迪等公司在将汽车转变为消费电子产品方面速度如此之快？",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "I think Xiaomi’s the Apple of China. I call it in the book, the new American auto industry won’t be centered in Detroit. It has to be led by tech companies like Apple, Tesla, Waymo, of course, Nvidia and Qualcomm support, maybe even Microsoft in there saying that the car of the future is a robot on wheels driven by computer sensors, software, and chips. And then Detroit would need to pivot to a new role, and they’ll do it kicking and screaming the whole way. But as manufacturers of those vehicles that are designed and engineered outside of Detroit.",
+      "zh": "我认为小米是中国的苹果。我在书中称，新的美国汽车工业不会以底特律为中心。它必须由苹果、特斯拉、Waymo 等科技公司领导，当然还有英伟达和高通的支持，甚至可能有微软在里面说，未来的汽车是由计算机传感器、软件和芯片驱动的带轮子的机器人。然后底特律需要转向一个新的角色，他们会一路踢着、尖叫着做到这一点。但作为那些在底特律以外设计和制造的车辆的制造商。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Detroit’s had a run, as you say, at software and at autonomous driving and at navigation systems and that whole interface, and they’ve failed spectacularly. Billions of dollars, $50 billion in write-offs in EVs alone, nevermind the efforts to go into software, nevermind Cruise and Argo AI. It’s like they’re fluent in Mandarin Chinese, and they’re now asked to speak high German.",
+      "zh": "正如你所说，底特律在软件、自动驾驶、导航系统和整个界面方面进行了一次尝试，但他们都失败了。数十亿美元，仅电动汽车就冲销了 500 亿美元，更不用说在软件领域的努力，更不用说 Cruise 和 Argo AI 了。就好像他们能说流利的普通话，现在却被要求说高地德语。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "And I think one of the least well-understood aspects of that Made in China 2025 program is up until then, China had strictly limited who could get a license to play in the auto industry. But the decision was made, we’re gonna open things up and allow even non-automotive, non-traditional private companies to enter, and that was a monumental decision that’s really paid off because the cars have gotten so much better as these billionaire tech entrepreneurs have entered the auto industry and brought all their knowledge with them.",
+      "zh": "我认为“中国制造 2025”计划中最不为人所知的方面之一是，到目前为止，中国严格限制了谁可以获得汽车行业的许可。但我们已经做出了决定，我们将开放一切，甚至允许非汽车、非传统的私营公司进入，这是一个具有里程碑意义的决定，而且确实得到了回报，因为随着这些亿万富翁科技企业家进入汽车行业并带来了他们所有的知识，汽车已经变得更好了。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "China has lapped the US on EVs and in-vehicle software, but there’s still a serious race in autonomous driving. Who has the edge right now — and is it a tech advantage or a regulatory one?",
+      "zh": "中国在电动汽车和车载软件方面已经领先于美国，但在自动驾驶方面仍然存在激烈的竞争。目前谁拥有优势——这是技术优势还是监管优势？",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "It’s a recurring theme between the United States and China where the US is first to invent and the Chinese are first to commercialize and scale. So today my assessment is Tesla and Waymo can hold their own with anybody in the world, and I feel that they’re world leaders in autonomy.",
+      "zh": "这是美国和中国之间反复出现的主题，美国率先发明，中国率先商业化和规模化。所以今天我的评估是特斯拉和 Waymo 可以在世界上任何人中保持自己的地位，而且我觉得他们是自动驾驶领域的世界领导者。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "“[T]he cars have gotten so much better as these billionaire tech entrepreneurs have entered the auto industry and brought all their knowledge with them.”",
+      "zh": "“随着这些亿万富翁科技企业家进入汽车行业并带来了他们所有的知识，汽车已经变得越来越好。”",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "The danger is that the Chinese will very pragmatically find ways to get regulatory support to put autonomy into the commercial sphere, into the market, and scale it quickly with support at local government, provincial government levels. Whereas in the United States, I think it’s a much more mixed picture where some regulators are concerned about safety and as a result tend to slow the process down. So China wins on that regulatory front and it wins on its ability to scale quickly, move to the commercial sphere and scale quickly.",
+      "zh": "危险在于，中国人将非常务实地寻找方法来获得监管支持，将自主权引入商业领域、市场，并在地方政府、省级政府层面的支持下迅速扩大规模。而在美国，我认为情况要复杂得多，一些监管机构担心安全，因此往往会放慢这一进程。因此，中国在监管方面获胜，并在快速扩张、进入商业领域和快速扩张的能力上获胜。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Lawmakers in Congress are pushing to formally ban Chinese cars in the US, often citing national security and data privacy. Is that argument legitimate, or is it just protectionism?",
+      "zh": "国会议员经常以国家安全和数据隐私为由，推动正式禁止中国汽车进入美国。这种说法合理吗，还是只是保护主义？",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "I think it’s legitimate, but it’s secondary. There’s a different national security argument that’s even stronger and more compelling. And that is that the auto industry happens to consist of thousands of tiers of smaller companies, materials makers, and forgings and castings and machine tools, etc., across the Midwest, across the country that supply not only the auto industry, but also the defense industry. Imagine a day where the US doesn’t have its own auto industry and almost thousands of suppliers. Where does the Defense Department go for its weapons? Who’s going to manufacture them? Our adversary?",
+      "zh": "我认为这是合法的，但这是次要的。还有一种不同的国家安全论点，甚至更强大、更有说服力。那就是，汽车工业恰好由中西部和全国各地数千家规模较小的公司、材料制造商、锻件、铸件和机床等组成，它们不仅供应汽车工业，还供应国防工业。想象一下，有一天美国没有自己的汽车工业和几乎数千家供应商。国防部从哪里获取武器？谁来制造它们？我们的对手？",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "So I think there’s a bigger risk that China deploys its playbook, where they target an industry. They enter an industry, they overproduce, they slash prices, and they drive margins to nothing. It’s a war of attrition. They did that in buttons, they did it in steel, they did it in shipbuilding, solar panels, electronics, and now autos are in their crosshairs, and we’re seeing exactly the same thing play out where they eventually take control of the industry, and then importantly, they can reset pricing and determine availability. I would suggest that the Chinese have bigger ambitions at play here—they’re not here to solve America’s affordability problem. They’re here to essentially take over an industry, and we’re seeing it play out in Europe right now.",
+      "zh": "因此，我认为中国针对某个行业部署其剧本的风险更大。他们进入一个行业，生产过剩，大幅降价，最终将利润压得只剩下零。这是一场消耗战。他们在纽扣、钢铁、造船、太阳能电池板、电子产品中做到了这一点，现在汽车成为了他们的目标，我们看到完全相同的事情在他们最终控制整个行业的地方上演，然后重要的是，他们可以重新定价并确定可用性。我认为中国人在这里有更大的野心——他们来这里不是为了解决美国的负担能力问题。他们来这里本质上是为了接管一个行业，我们现在看到它在欧洲上演。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "China has the manufacturing capacity to build around 55 million cars a year, leaving 15 million to 20 million in excess capacity. How sustainable is that for China’s auto industry right now?",
+      "zh": "中国拥有每年生产约5500万辆汽车的制造能力，尚有1500万至2000万辆产能过剩。目前中国汽车行业的可持续性如何？",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Absent exports, they’d be drowning in their own overcapacity. It would be absolute devastation for the industry. However, they have this release valve called exports — they have gone from a million in 2020 to almost 12 million this year. That’s twice as many exports as Japan had in its peak year. It’s more vehicles than America will produce this year.",
+      "zh": "如果没有出口，它们就会陷入产能过剩的困境。这对这个行业来说绝对是毁灭性的。然而，他们有一个称为出口的释放阀——数量已从 2020 年的 100 万增加到今年的近 1200 万。这是日本高峰年出口量的两倍。这比美国今年生产的汽车还要多。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "So there’s tough times at home, but when I talk to Chinese manufacturers, I’ve never seen their confidence at a higher point than right now. They feel extremely confident, almost arrogant about their prospects globally.",
+      "zh": "因此，国内正经历着艰难时期，但当我与中国制造商交谈时，我从未看到他们的信心比现在更高。他们对自己的全球前景感到极其自信，甚至近乎傲慢。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "If you could send your book to the CEOs of Ford, GM, and Stellantis, what’s the one takeaway you’d want them to get from it?",
+      "zh": "如果你可以将你的书寄给福特、通用汽车和 Stellantis 的首席执行官，你希望他们从中得到什么？",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "I would say it’s been too long since Detroit has been on the offensive, far too long. We’re shrinking back into North America, playing defense, making profits on large trucks and SUVs — full stop, that’s your business. That’s not a winning formula for the future. Today, start today, right now, to take profits from your trucks and SUVs and plow it into new car programs that are competitive, not in North America, but globally.",
+      "zh": "我想说，底特律已经很久没有发起进攻了，太久了。我们正在收缩回北美，进行防御，在大型卡车和SUV上赚取利润——完全停止，那是你的事。这不是未来的制胜法宝。从今天开始，从现在开始，从您的卡车和 SUV 中获取利润，并将其投入到具有竞争力的新车项目中，这些项目不是在北美，而是在全球范围内。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "And ironically, it seems like there’s more of a willingness in Detroit to look to China for inspiration than to look in its own backyard at Tesla and say, “My goodness, a player on our own team here, at home, is already proof of concept. Why don’t we just get together with them and learn from that?”",
+      "zh": "具有讽刺意味的是，底特律人似乎更愿意向中国寻求灵感，而不是在自己的特斯拉后院看看并说：“我的天啊，我们自己团队中的一名球员，在家里，已经证明了概念。我们为什么不与他们聚在一起并从中学习呢？”",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "The one thing I might add, to just expand the picture is, I could talk to Detroit, but really we’re talking about a need for national leadership. Where are we going as a nation? What do we wanna do with our auto industry? And then you turn to Detroit and say, “You have the mission, now you gotta get in gear, because right now you’re just coasting on someone else’s hard work from the past.”",
+      "zh": "为了扩大视野，我可以补充的一件事是，我可以与底特律交谈，但实际上我们正在谈论国家领导力的需要。作为一个国家，我们将走向何方？我们想对我们的汽车工业做什么？然后你转向底特律说：“你肩负着使命，现在你必须行动起来，因为现在你只是靠着别人过去的辛勤工作而顺风顺水。”",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "at stake",
+      "surface": "at stake",
+      "context_en": "I spoke with him about his new book, Car Wars, to understand how China pulled ahead in EVs, why legacy automakers are struggling to keep up, and what’s at stake for Detroit.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "岌岌可危；利害攸关",
+      "note": "外刊高频地道搭配",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "set in motion",
+      "surface": "set in motion",
+      "context_en": "And they identified in particular EVs and batteries and autonomous technologies and said by 2025 …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "使开始；启动",
+      "note": "外刊高频地道搭配",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "no longer",
+      "surface": "no longer",
+      "context_en": "One was Xi Jinping comes to power in 2012. 2014, he sits down with his top lieutenants and maps out what we now know is Made in China 2025 …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "不再",
+      "note": "外刊高频地道搭配",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "existential",
+      "surface": "existential",
+      "context_en": "How China’s EVs became an existential threat to the US",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "存在的或与存在有关的。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "wide-ranging",
+      "surface": "wide-ranging",
+      "context_en": "In a wide-ranging Q&A, auto industry veteran and Car Wars author Michael Dunne explains how Tesla accidentally sparked China’s EV boom, why legacy automakers are stumbling on software, and what Detroit needs to do to survive.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "发生范围广泛；出现在广阔的地区，或延伸到多种可能性。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "accidentally",
+      "surface": "accidentally",
+      "context_en": "In a wide-ranging Q&A, auto industry veteran and Car Wars author Michael Dunne explains how Tesla accidentally sparked China’s EV boom, why legacy automakers are stumbling on software, and what Detroit needs to do to survive.",
+      "phonetic": "/ˌæksəˈdɛnt(ə)li/",
+      "pos": "adv.",
+      "meaning_zh": "以一种偶然的方式；偶然地，意外地。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "automakers",
+      "surface": "automakers",
+      "context_en": "In a wide-ranging Q&A, auto industry veteran and Car Wars author Michael Dunne explains how Tesla accidentally sparked China’s EV boom, why legacy automakers are stumbling on software, and what Detroit needs to do to survive.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "制造汽车的人；通常用于指代通用汽车等大公司。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "camouflaged",
+      "surface": "camouflaged",
+      "context_en": "The son of legendary Popular Mechanics car spy Jim Dunne, Michael grew up in Detroit driving his father’s getaway car as they hunted for camouflaged prototypes.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "通过掩盖或改变其外观来隐藏或伪装某物。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "prototypes",
+      "surface": "prototypes",
+      "context_en": "The son of legendary Popular Mechanics car spy Jim Dunne, Michael grew up in Detroit driving his father’s getaway car as they hunted for camouflaged prototypes.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "原始形式或对象，是其他形式或对象（特别是制成品）或其概括和模型的基础。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "operations",
+      "surface": "operations",
+      "context_en": "He also served as president of GM’s operations in Indonesia before relocating to California in 2015, where he watched Silicon Valley reshape the car business firsthand.",
+      "phonetic": "/ˌɒpəˈɹeɪʃənz/",
+      "pos": "noun",
+      "meaning_zh": "设备执行其功能的方法。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "relocating",
+      "surface": "relocating",
+      "context_en": "He also served as president of GM’s operations in Indonesia before relocating to California in 2015, where he watched Silicon Valley reshape the car business firsthand.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "将（某物）从一个地方移动到另一个地方。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "california",
+      "surface": "California",
+      "context_en": "He also served as president of GM’s operations in Indonesia before relocating to California in 2015, where he watched Silicon Valley reshape the car business firsthand.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "加利福尼亚州",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 2,
+      "en": "In a wide-ranging Q&A, auto industry veteran and Car Wars author Michael Dunne explains how Tesla accidentally sparked China’s EV boom, why legacy automakers are stumbling on software, and what Detroit needs to do to survive.",
+      "structure": "并列/分句结构 · 共 36 词",
+      "zh": "在一场内容广泛的问答中，汽车行业资深人士、《汽车大战》作者迈克尔·邓恩 (Michael Dunne) 解释了特斯拉如何意外引发了中国的电动汽车热潮、传统汽车制造商为何在软件方面步履维艰，以及底特律需要采取哪些措施才能生存。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "The son of legendary Popular Mechanics car spy Jim Dunne, Michael grew up in Detroit driving his father’s getaway car as they hunted for camouflaged prototypes.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "迈克尔是《大众机械》传奇汽车间谍吉姆·邓恩 (Jim Dunne) 的儿子，他在底特律长大，驾驶着父亲的逃跑用车，寻找伪装的原型车。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "After studying the languages of China in college, Michael Dunne moved there in 1990 — when the country was still mostly on bicycles — and went on to build a market research firm later acquired by J.D.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when) · 共 37 词",
+      "zh": "迈克尔·邓恩 (Michael Dunne) 在大学学习了中国的语言后，于 1990 年搬到了那里——当时这个国家还主要骑自行车——并继续建立了一家市场研究公司，后来被 J.D. 收购。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "He also served as president of GM’s operations in Indonesia before relocating to California in 2015, where he watched Silicon Valley reshape the car business firsthand.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "他还曾担任通用汽车在印度尼西亚的运营总裁，然后于 2015 年搬到加利福尼亚州，在那里他亲眼目睹了硅谷重塑汽车业务的过程。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
