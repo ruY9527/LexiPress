@@ -1,0 +1,487 @@
+{
+  "id": "2026-11-20-quanta-magazine-network-researchers-nail-down-theory-of-perfect-resilience",
+  "url_hash": "4745835fdb4923e5846abc25c199c1a82b4c36472ce1a8860b7ed1cdfccba6bb",
+  "title": "Network Researchers Nail Down Theory of ‘Perfect Resilience’",
+  "editorial_note": "",
+  "source": "Quanta Magazine",
+  "source_id": "quanta",
+  "author": "Ben Brubaker",
+  "published_at": "2026-11-20",
+  "original_url": "https://www.quantamagazine.org/network-researchers-nail-down-theory-of-perfect-resilience-20261120",
+  "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/11/net-resilience-cr.DVDP-Social.jpg",
+  "local_cover": "media/2026-11-20-quanta-magazine-network-researchers-nail-down-theory-of-perfect-resilience/cover.webp",
+  "local_media": {
+    "https://www.quantamagazine.org/wp-content/uploads/2026/11/net-resilience-cr.DVDP-Social.jpg": "media/2026-11-20-quanta-magazine-network-researchers-nail-down-theory-of-perfect-resilience/cover.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/11/Stefan-Schmid-2-cr-Christian-Kielmann.webp": "media/2026-11-20-quanta-magazine-network-researchers-nail-down-theory-of-perfect-resilience/img_6edc0200.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/11/Mattias-Bentert-3-cr-Alexander-Maack.webp": "media/2026-11-20-quanta-magazine-network-researchers-nail-down-theory-of-perfect-resilience/img_a104b7cc.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/11/LLMIntrospection-crKristinaArmitage-Default.webp": "media/2026-11-20-quanta-magazine-network-researchers-nail-down-theory-of-perfect-resilience/img_494f2de8.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/10/Moritz-Hardt-QA-cr.Jerrit-Peinelt-Default.webp": "media/2026-11-20-quanta-magazine-network-researchers-nail-down-theory-of-perfect-resilience/img_c183f466.webp",
+    "https://www.quantamagazine.org/wp-content/uploads/2026/10/Qualia-Attention-cr.Lisett-Ledon-Default.webp": "media/2026-11-20-quanta-magazine-network-researchers-nail-down-theory-of-perfect-resilience/img_f7b7085c.webp"
+  },
+  "tags": [
+    "General",
+    "Long Read"
+  ],
+  "primary_category": "general",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1760,
+  "read_time_min": 9,
+  "score": 8.36,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-30T01:39:26+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "One evening in the fall of 1969, a team of researchers sent a historic message from a computer in Los Angeles to one in Menlo Park, California. Or rather, they sent part of the message: the “L” and “O” in “LOGIN.” The f…",
+    "takeaways": [
+      "One evening in the fall of 1969, a team of researchers sent a historic message from a computer in Los Angeles to one in…",
+      "These operations never make it more likely that packets will get routed in endless loops. If a graph is perfectly resil…",
+      "Also in Computer Science"
+    ],
+    "background": "来自 Quanta Magazine，发布于 2026-11-20。",
+    "structure": "全文 41 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "One evening in the fall of 1969, a team of researchers sent a historic message from a computer in Los Angeles to one in Menlo Park, California. Or rather, they sent part of the message: the “L” and “O” in “LOGIN.” The first transmission over the first link in Arpanet, the prototype for the modern internet, lasted all of two characters before the network crashed.",
+      "zh": "1969 年秋天的一个晚上，一组研究人员从洛杉矶的一台计算机向加利福尼亚州门洛帕克的一台计算机发送了一条历史性消息。或者更确切地说，他们发送了部分消息：“LOGIN”中的“L”和“O”。阿帕网（现代互联网的原型）中第一个链路上的第一次传输在网络崩溃之前持续了全部两个字符。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Computer networks have grown much more reliable since that first test nearly 60 years ago. But we also demand a lot more of them. When you watch a movie online, the video data gets divided into a series of tiny “packets” that hop between way stations called routers on their way to your computer. Links between routers sometimes fail. One reason our videos aren’t constantly glitching out is that each router has a thorough contingency plan — a set of rules for redirecting packets in case a link goes down.",
+      "zh": "自近 60 年前的第一次测试以来，计算机网络已经变得更加可靠。但我们对它们的要求也更高。当您在线观看电影时，视频数据会被分成一系列微小的“数据包”，这些数据包在称为路由器的中间站之间跳跃，然后到达您的计算机。路由器之间的链路有时会失败。我们的视频不会经常出现故障的一个原因是每个路由器都有一个全面的应急计划——一组在链路出现故障时重定向数据包的规则。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "If a large outage cuts off every path between two points, there’s no way a packet can get through. But ideally, a network would be able to withstand any pattern of link failures short of this worst-case scenario. Researchers call this property “perfect resilience.” For over a decade, computer scientists have sought to understand what kinds of networks can be made perfectly resilient under realistic conditions.",
+      "zh": "如果大规模断电切断了两点之间的所有路径，则数据包将无法通过。但理想情况下，网络能够承受除这种最坏情况之外的任何链路故障模式。研究人员称这种特性为“完美的弹性”。十多年来，计算机科学家一直试图了解什么样的网络可以在现实条件下具有完美的弹性。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Now, in a paper that was presented at the Symposium on Theory of Computing in June 2026, two researchers have settled the question with a comprehensive proof. They showed that there are exactly four minimal network structures that can thwart perfect resilience. In networks that lack these structures, you can always concoct rules that will reliably deliver packets from any source to any destination, regardless of which links fail.",
+      "zh": "现在，在 2026 年 6 月计算理论研讨会上发表的一篇论文中，两位研究人员通过全面的证明解决了这个问题。他们表明，恰恰有四种最小的网络结构可以阻碍完美的弹性。在缺乏这些结构的网络中，您始终可以制定规则，将数据包从任何源可靠地传送到任何目的地，无论哪些链路发生故障。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "“It’s a very elegant contribution,” said Michael Schapira, a computer scientist at the Hebrew University of Jerusalem who was not involved in the result. “It’s pretty rare that you get a complete understanding of something.”",
+      "zh": "“这是一个非常优雅的贡献，”耶路撒冷希伯来大学的计算机科学家迈克尔·夏皮拉（Michael Schapira）说，他没有参与这一结果。 “你能够完全理解某件事是非常罕见的。”",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Think Globally, Act Locally",
+      "zh": "全球思考，本地行动",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Imagine you have a network of routers in which each device can direct data packets bound for any other point in the network. You can then ask yourself: What instructions should the routers follow?",
+      "zh": "想象一下，您有一个路由器网络，其中每个设备都可以将数据包定向到网络中的任何其他点。然后您可以问自己：路由器应该遵循什么指令？",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "One simple approach would be to map out the shortest path between every pair of points in the network, and then give each router a copy of the map. If the network ever changes — if even a single link fails — start over and do it again.",
+      "zh": "一种简单的方法是绘制网络中每对点之间的最短路径，然后为每个路由器提供该地图的副本。如果网络发生变化 - 即使单个链路发生故障 - 重新开始并再次执行。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "In principle, this strategy will ensure that every packet reaches its destination. In practice, it’s far too slow. Calculating shortest paths is inherently a “global” problem — it requires knowledge of the entire network. In a real-world network, that calculation might take up to a few seconds. But each router has to act fast, in a fraction of a millisecond or less. That means routers must direct packets using only locally accessible information, such as the status of links to their immediate neighbors.",
+      "zh": "原则上，该策略将确保每个数据包都到达目的地。实际上，它太慢了。计算最短路径本质上是一个“全局”问题——它需要整个网络的知识。在现实网络中，该计算可能需要几秒钟的时间。但每个路由器都必须快速行动，在不到一毫秒或更短的时间内。这意味着路由器必须仅使用本地可访问的信息（例如到其直接邻居的链路状态）来引导数据包。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "This restriction makes the problem of perfect resilience much more complicated. Without any global coordination between routers, packets might get trapped in loops.",
+      "zh": "这种限制使得完美弹性的问题变得更加复杂。如果路由器之间没有任何全局协调，数据包可能会陷入环路。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "In a 2012 paper, Schapira and five other researchers formally defined perfect resilience and devised a mathematical model to study when it’s achievable. They assumed that routing rules must have a simple form. A router can decide in which direction to send each new packet using only three factors: the packet’s destination, the link it arrived on, and which neighboring links have failed. The rules can’t depend on the path that a packet has taken so far, since routers don’t have access to this information.",
+      "zh": "在 2012 年的一篇论文中，夏皮拉和其他五位研究人员正式定义了完美复原力，并设计了一个数学模型来研究何时可以实现完美复原力。他们假设路由规则必须具有简单的形式。路由器只需使用三个因素即可决定向哪个方向发送每个新数据包：数据包的目的地、其到达的链路以及哪些相邻链路发生故障。这些规则不能依赖于数据包迄今为止所采用的路径，因为路由器无法访问此信息。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "With these assumptions, the researchers aimed to capture “something very close to how networks actually operate,” said Brighten Godfrey, a computer scientist at the University of Illinois, Urbana-Champaign who co-authored the 2012 paper.",
+      "zh": "伊利诺伊大学厄巴纳-香槟分校计算机科学家布莱顿·戈弗雷 (Brighten Godfrey) 表示，基于这些假设，研究人员的目标是捕捉“非常接近网络实际运行方式的东西”，他是 2012 年这篇论文的合著者。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/11/Stefan-Schmid-2-cr-Christian-Kielmann.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "In 2020, Stefan Schmid and his colleagues proved a partial result about the reliability of communication networks.",
+      "zh": "2020 年，Stefan Schmid 和他的同事证明了有关通信网络可靠性的部分结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Godfrey, Schapira, and their colleagues showed that in this model, perfect resilience isn’t always achievable. They did so by finding a single example of a network layout that can’t be made perfectly resilient. No matter what set of routing rules you choose, there’s always a pattern of link failures that will cause some packets to get stuck in a loop.",
+      "zh": "戈弗雷、夏皮拉和他们的同事表明，在这个模型中，完美的恢复能力并不总是可以实现。他们通过找到一个无法完全恢复弹性的网络布局示例来做到这一点。无论您选择哪组路由规则，总会存在某种链路故障模式，导致某些数据包陷入环路。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "But the network they identified was fairly complicated. Was it a rare example? Or is perfect resilience impossible in many other networks as well?",
+      "zh": "但他们发现的网络相当复杂。这是一个罕见的例子吗？或者在许多其他网络中完美的弹性也是不可能的吗？",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The 2012 paper caught the attention of Stefan Schmid, a networking researcher now at the Technical University of Berlin. He toyed with the perfect-resilience problem on and off for years, but his first real progress came in 2020, when he and his colleagues made a connection to a topic in mathematics called the theory of graph minors.",
+      "zh": "2012 年的这篇论文引起了柏林工业大学网络研究员 Stefan Schmid 的注意。多年来，他断断续续地研究完美弹性问题，但他的第一个真正进展是在 2020 年，当时他和他的同事将一个称为图次要理论的数学主题联系起来。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Computer scientists have long studied the mathematical properties of real-world networks by modeling them as graphs — webs of nodes connected by lines called edges. Imagine that you start with a graph, then repeatedly simplify it using three basic operations: You can delete a node, delete an edge, or merge pairs of connected nodes. The graphs that you can obtain by combining these operations are known as the minors of the larger graph.",
+      "zh": "计算机科学家长期以来一直通过将现实世界网络建模为图形来研究现实世界网络的数学特性，即由称为边的线连接的节点网络。想象一下，您从一个图开始，然后使用三个基本操作反复简化它：您可以删除节点、删除边或合并连接的节点对。通过组合这些操作可以获得的图形称为较大图形的次要图形。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Mark Belan/Quanta Magazine",
+      "zh": "马克·贝兰/Quanta Magazine",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "These operations never make it more likely that packets will get routed in endless loops. If a graph is perfectly resilient, then so are all of its minors.",
+      "zh": "这些操作永远不会增加数据包在无限循环中路由的可能性。如果一个图具有完美的弹性，那么它的所有次要图也都是如此。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "You can reverse this logic and understand the behavior of large, complex graphs using the properties of their simpler minors. An iconic result in graph theory, called the Robertson-Seymour theorem, tells you what you can learn from this kind of reversal. Applied to network resilience, the theorem states that there’s only a finite number of minors that are not perfectly resilient — every larger graph that lacks perfect resilience reduces to one of these so-called forbidden minors. If you can identify the full set of forbidden minors, you’ll have a complete understanding of when perfect resilience is achievable.",
+      "zh": "您可以反转此逻辑并使用其更简单的次要图的属性来理解大型复杂图的行为。图论中的一个标志性结果，称为罗伯逊-西摩定理，告诉您可以从这种逆转中学到什么。应用于网络弹性时，该定理指出，只有有限数量的未成年人不具备完美的弹性——每个缺乏完美弹性的较大图都会简化为这些所谓的禁止未成年人之一。如果您能够识别出全套被禁止的未成年人，您就会完全了解何时可以实现完美的弹性。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Unfortunately, the Robertson-Seymour theorem doesn’t tell you how many forbidden minors there are, or how to find them. “We know such a finite set exists,” said Matthias Bentert, a theoretical computer scientist at the Technical University of Berlin and Schmid’s collaborator on the new paper. “But we don’t know, does it contain one or two graphs, or does it contain 100,000 graphs?”",
+      "zh": "不幸的是，罗伯逊-西摩定理并没有告诉你有多少被禁止的未成年人，或者如何找到他们。 “我们知道存在这样一个有限集，”柏林工业大学的理论计算机科学家、施密德在这篇新论文中的合作者马蒂亚斯·本特特 (Matthias Benert) 说。 “但我们不知道，它包含一两张图，还是包含十万张图？”",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/11/Mattias-Bentert-3-cr-Alexander-Maack.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Matthias Bentert, an expert in the math of graph theory, teamed up with Schmid to complete a comprehensive proof.",
+      "zh": "图论数学专家 Matthias Benert 与 Schmid 合作完成了全面的证明。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "The researchers wanted to find the complete set of forbidden minors and prove that no others existed.",
+      "zh": "研究人员希望找到完整的被禁止的未成年人，并证明不存在其他人。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "In their 2020 paper, Schmid and his colleagues identified two simple graph minors that prevent perfect resilience, but then they got stuck. Schmid suspected they’d need a collaborator with more expertise in graph theory to make further progress. Three years later, he met Bentert at a research retreat, and they worked together briefly on a different problem. In 2025, when Bentert was wrapping up a postdoctoral fellowship in Norway, Schmid invited him to join his group in Berlin.",
+      "zh": "在 2020 年的论文中，施密德和他的同事发现了两个阻止完美弹性的简单图次要因素，但随后他们陷入了困境。施密德怀疑他们需要一位在图论方面具有更多专业知识的合作者才能取得进一步的进展。三年后，他在一次研究静修中遇到了本特，他们在一个不同的问题上进行了短暂的合作。 2025 年，当本特在挪威完成博士后研究时，施密德邀请他加入他在柏林的团队。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "“It was a really perfect match,” Schmid said. “Matthias made a lot of very fast contributions on a couple of our problems.” Perhaps he’d help make quick work of the perfect-resilience problem, too.",
+      "zh": "“这真是一场完美的比赛，”施密德说。 “马蒂亚斯对我们的几个问题做出了很多非常快速的贡献。”也许他也能帮助快速解决完美弹性问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Bentert quickly identified a third forbidden minor. He then decided to see how far he could get by attacking the problem from the other direction. Perhaps if there were no additional forbidden minors — if the three they had found were the complete set — then he could prove that all graphs that lacked these three could be made perfectly resilient.",
+      "zh": "本特很快就发现了第三个被禁止的未成年人。然后他决定看看从另一个方向解决这个问题能走多远。也许如果没有额外的禁止未成年人——如果他们发现的三个是完整的集合——那么他可以证明所有缺乏这三个的图都可以变得完全有弹性。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "The strategy worked, but not in the way he had hoped. “I found that, actually, I cannot show it, because it’s not true,” Bentert said. He had discovered a fourth obstruction.",
+      "zh": "这个策略奏效了，但并不像他希望的那样。 “我发现，实际上，我无法展示它，因为这不是真的，”本特说。他发现了第四个障碍。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "So now they had four forbidden graph structures. Were there more? Bentert tried the same strategy again: Prove that all graphs that lacked these four minors could be made perfectly resilient. The strategy worked, this time because he really had found the full set.",
+      "zh": "所以现在他们有四个禁止的图结构。还有更多吗？本特再次尝试了同样的策略：证明所有缺乏这四个次要因素的图都可以具有完美的弹性。这一策略奏效了，这一次他真的找到了全套。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "The four forbidden graph minors.",
+      "zh": "四种禁止的图表未成年人。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Bentert hadn’t expected the answer to be so simple. “I would have stopped if I reached 50 or so, but that it’s really only four was a little bit of a surprise to me,” he said.",
+      "zh": "本特没想到答案如此简单。 “如果我达到 50 岁左右，我就会停下来，但实际上只有 4 岁，这让我有点惊讶，”他说。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Of course, knowing that perfect resilience is theoretically achievable for any given network is only useful if you know how to choose the right routing rules. Fortunately, Schmid and Bentert’s new result also yields a fast algorithm for finding these rules, which turn out to take a similar form in any network. They’re all based on a trick for escaping mazes: Simply take a right turn at every intersection. The only networks where a maze navigation–based approach fails are those containing one of the four forbidden minors. For those networks, changing the rules won’t help.",
+      "zh": "当然，只有当您知道如何选择正确的路由规则时，知道理论上任何给定网络都可以实现完美的弹性才有用。幸运的是，施密德和本特特的新结果还产生了一种用于查找这些规则的快速算法，这些规则在任何网络中都采取类似的形式。它们都是基于逃离迷宫的技巧：只需在每个十字路口右转即可。基于迷宫导航的方法唯一失败的网络是那些包含四个禁止的未成年人之一的网络。对于这些网络来说，改变规则没有帮助。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "With their new result, Schmid and Bentert have fully resolved the perfect-resilience problem as it was originally posed in 2012. But the solution isn’t all good news. Even though there are only four graph structures that obstruct perfect resilience, the fact that they’re so simple means that many networks will have them as minors. Dense networks with many connections are especially likely to lack perfect resilience — an ironic outcome, given that adding more links to a network is the most straightforward way to make it more reliable.",
+      "zh": "凭借他们的新结果，施密德和本特完全解决了 2012 年最初提出的完美弹性问题。但解决方案并不都是好消息。尽管只有四种图结构阻碍了完美的弹性，但它们如此简单的事实意味着许多网络将把它们作为未成年人。具有许多连接的密集网络尤其可能缺乏完美的弹性——这是一个具有讽刺意味的结果，因为向网络添加更多链接是使其更可靠的最直接方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "“The more connectivity you have, the more possible subgraphs there are,” Godfrey said. “I wouldn’t be surprised if many real-world networks do not have a solution for perfect resilience.”",
+      "zh": "“连接越多，可能的子图就越多，”戈弗雷说。 “如果许多现实世界的网络没有完美弹性的解决方案，我不会感到惊讶。”",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "That may not be a deal-breaker: In some communication networks, resilience isn’t as critical as high speed and low congestion, two factors that Schmid and Bentert’s rules don’t take into account. And in cases where resilience is important, Schmid and Bentert’s result may not be the end of the story. They now plan to study how the situation changes if each packet can carry a record of the last few nodes it visited. Bentert is optimistic that this approach could make perfect resilience achievable for a broader range of networks, yet still remain feasible in the real world.",
+      "zh": "这可能不会破坏交易：在某些通信网络中，弹性并不像高速和低拥塞那么重要，施密德和本特的规则没有考虑这两个因素。在韧性很重要的情况下，施密德和本特的结果可能并不是故事的结局。他们现在计划研究如果每个数据包都可以携带它访问的最后几个节点的记录，情况会如何变化。本特乐观地认为，这种方法可以使更广泛的网络实现完美的弹性，但在现实世界中仍然可行。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "“Maybe some very freaky networks will not be perfectly resilient” even in a modified version of the problem, he said. “But everything that will ever be designed by a human or a machine will be.”",
+      "zh": "他说，“也许一些非常奇怪的网络不会完全恢复”，即使是问题的修改版本。 “但凡是由人类或机器设计的东西都会如此。”",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "Also in Computer Science",
+      "zh": "也在计算机科学领域",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/11/LLMIntrospection-crKristinaArmitage-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "![Man sitting on a green couch.](https://www.quantamagazine.org/wp-content/uploads/2026/10/Moritz-Hardt-QA-cr.Jerrit-Peinelt-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "![](https://www.quantamagazine.org/wp-content/uploads/2026/10/Qualia-Attention-cr.Lisett-Ledon-Default.webp)",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in practice",
+      "surface": "In practice",
+      "context_en": "In practice, it’s far too slow.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "在实践中；实际上",
+      "note": "外刊高频地道搭配",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "in principle",
+      "surface": "In principle",
+      "context_en": "In principle, this strategy will ensure that every packet reaches its destination.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "原则上",
+      "note": "外刊高频地道搭配",
+      "para_index": 8,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "take into account",
+      "surface": "take into account",
+      "context_en": "That may not be a deal-breaker: In some communication networks, resilience isn’t as critical as high speed and low congestion, two factors that Schmid and Bentert’s rules don’t take into account.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "考虑到；把…计入",
+      "note": "外刊高频地道搭配",
+      "para_index": 35,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "researchers",
+      "surface": "researchers",
+      "context_en": "One evening in the fall of 1969, a team of researchers sent a historic message from a computer in Los Angeles to one in Menlo Park, California.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "一个做研究的人。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "california",
+      "surface": "California",
+      "context_en": "One evening in the fall of 1969, a team of researchers sent a historic message from a computer in Los Angeles to one in Menlo Park, California.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "加利福尼亚州",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "transmission",
+      "surface": "transmission",
+      "context_en": "Or rather, they sent part of the message: the “L” and “O” in “LOGIN.” The first transmission over the first link in Arpanet, the prototype for the modern internet, lasted all of two characters before the network crashed.",
+      "phonetic": "/tɹænsˈmɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "传输行为，例如数据或电力。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "characters",
+      "surface": "characters",
+      "context_en": "Or rather, they sent part of the message: the “L” and “O” in “LOGIN.” The first transmission over the first link in Arpanet, the prototype for the modern internet, lasted all of two characters before the network crashed.",
+      "phonetic": "/ˈkæɹəktəz/",
+      "pos": "noun",
+      "meaning_zh": "参与故事情节的人。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "constantly",
+      "surface": "constantly",
+      "context_en": "One reason our videos aren’t constantly glitching out is that each router has a thorough contingency plan — a set of rules for redirecting packets in case a link goes down.",
+      "phonetic": "/ˈkɒnstəntli/",
+      "pos": "adv.",
+      "meaning_zh": "带着坚定的毅力；有决心；于忠诚，忠实于。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "contingency",
+      "surface": "contingency",
+      "context_en": "One reason our videos aren’t constantly glitching out is that each router has a thorough contingency plan — a set of rules for redirecting packets in case a link goes down.",
+      "phonetic": "/kənˈtɪndʒənsi/",
+      "pos": "noun",
+      "meaning_zh": "偶然性、偶然发生的品质；不可预测性。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "redirecting",
+      "surface": "redirecting",
+      "context_en": "One reason our videos aren’t constantly glitching out is that each router has a thorough contingency plan — a set of rules for redirecting packets in case a link goes down.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "给予新方向，改变方向。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "worst-case",
+      "surface": "worst-case",
+      "context_en": "But ideally, a network would be able to withstand any pattern of link failures short of this worst-case scenario.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "在所有可能的情况中最不利的情况下。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "resilience",
+      "surface": "resilience",
+      "context_en": "Researchers call this property “perfect resilience.” For over a decade, computer scientists have sought to understand what kinds of networks can be made perfectly resilient under realistic conditions.",
+      "phonetic": "/ɹə.zɪl.ɪ.əns/",
+      "pos": "n.",
+      "meaning_zh": "从抑郁、疾病或不幸中快速恢复的心理能力。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "One evening in the fall of 1969, a team of researchers sent a historic message from a computer in Los Angeles to one in Menlo Park, California.",
+      "structure": "并列/分句结构 · 共 27 词",
+      "zh": "1969 年秋天的一个晚上，一组研究人员从洛杉矶的一台计算机向加利福尼亚州门洛帕克的一台计算机发送了一条历史性消息。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "Or rather, they sent part of the message: the “L” and “O” in “LOGIN.” The first transmission over the first link in Arpanet, the prototype for the modern internet, lasted all of two characters before the network crashed.",
+      "structure": "并列/分句结构 · 共 38 词",
+      "zh": "或者更确切地说，他们发送了部分消息：“LOGIN”中的“L”和“O”。阿帕网（现代互联网的原型）中第一个链路上的第一次传输在网络崩溃之前持续了全部两个字符。"
+    },
+    {
+      "id": "s3",
+      "para_index": 1,
+      "en": "When you watch a movie online, the video data gets divided into a series of tiny “packets” that hop between way stations called routers on their way to your computer.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when, that) · 共 30 词",
+      "zh": "当您在线观看电影时，视频数据会被分成一系列微小的“数据包”，这些数据包在称为路由器的中间站之间跳跃，然后到达您的计算机。"
+    },
+    {
+      "id": "s4",
+      "para_index": 1,
+      "en": "One reason our videos aren’t constantly glitching out is that each router has a thorough contingency plan — a set of rules for redirecting packets in case a link goes down.",
+      "structure": "简单句结构 · 含定语/状语引导词 (that) · 共 31 词",
+      "zh": "我们的视频不会经常出现故障的一个原因是每个路由器都有一个全面的应急计划——一组在链路出现故障时重定向数据包的规则。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

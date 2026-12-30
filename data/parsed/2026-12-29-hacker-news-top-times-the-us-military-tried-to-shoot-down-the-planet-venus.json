@@ -1,0 +1,372 @@
+{
+  "id": "2026-12-29-hacker-news-top-times-the-us-military-tried-to-shoot-down-the-planet-venus",
+  "url_hash": "7afdab6925373a3894190c63eb701234bbbdab95eb7b6e2f1d7394d4eccd8c5d",
+  "title": "Times the US military tried to shoot down the planet Venus",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "vincengomes",
+  "published_at": "2026-12-29",
+  "original_url": "https://news.txst.edu/research-and-innovation/2026/us-military-tried-to-shoot-down-the-planet-venus.html",
+  "cover_image": "https://docs.gato.txst.edu/779096/w/2000/iHFK-55BSw1T/Figure%2010%20Bullet%20Cluster%20NASA%2011235x4714%2010MB.jpg",
+  "local_cover": "media/2026-12-29-hacker-news-top-times-the-us-military-tried-to-shoot-down-the-planet-venus/cover.webp",
+  "local_media": {
+    "https://docs.gato.txst.edu/779096/w/2000/iHFK-55BSw1T/Figure%2010%20Bullet%20Cluster%20NASA%2011235x4714%2010MB.jpg": "media/2026-12-29-hacker-news-top-times-the-us-military-tried-to-shoot-down-the-planet-venus/cover.webp"
+  },
+  "tags": [
+    "AI & Tech",
+    "Long Read"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1063,
+  "read_time_min": 6,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-30T01:38:23+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Those times the U.S. military tried to shoot down the planet Venus",
+    "takeaways": [
+      "Those times the U.S. military tried to shoot down the planet Venus",
+      "Abraham Lincoln’s second inaugural address on March 4, 1865.",
+      "Olson is the author of four books in the Celestial Sleuth series, including Celestial Sleuth: Using Astronomy to Solve…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-29。",
+    "structure": "全文 24 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Those times the U.S. military tried to shoot down the planet Venus",
+      "zh": "那些时候美军试图击落金星",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Venus has sparked centuries of confusion—from Napoleon-era crowds to WWII defenses. TXST astronomer Donald Olson uncovers these cases in Sky & Telescope (May 2026).",
+      "zh": "金星引发了几个世纪的混乱——从拿破仑时代的人群到二战的防御。 TXST 天文学家唐纳德·奥尔森 (Donald Olson) 在《天空与望远镜》（Sky & Telescope，2026 年 5 月）中发现了这些案例。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "In July 1945, the U.S. Army Air Forces scrambled fighter planes to intercept and shoot down a mysterious object hovering over Los Alamos, New Mexico, where the Manhattan Project was racing to perfect the atomic bomb in the closing days of World War II.",
+      "zh": "1945 年 7 月，美国陆军航空队出动战斗机拦截并击落盘旋在新墨西哥州洛斯阿拉莫斯上空的神秘物体，第二次世界大战末期，曼哈顿计划正在这里竞相完善原子弹。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Los Alamos wasn’t an isolated incident. Earlier that year, the battleship U.S.S. New York, en route to participate in the invasion of Iwo Jima in the Pacific Ocean, opened fire on a possible Japanese “secret weapon” stalking the American ship in the sky above.",
+      "zh": "洛斯阿拉莫斯事件并不是一个孤立的事件。同年早些时候，美国战列舰纽约号在参加太平洋硫磺岛入侵的途中，向天空中跟踪美国船只的可能是日本“秘密武器”开火。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "U.S. Navy photograph, Wikimedia. Public Domain.",
+      "zh": "美国海军照片，维基媒体。公共领域。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "U.S.S. New York firing her 14-inch guns during the bombardment of Iwo Jima on February 16, 1945.",
+      "zh": "美国1945 年 2 月 16 日，纽约号在轰炸硫磺岛时发射了 14 英寸火炮。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Neither the fighter planes nor the battleship succeeded in shooting down the target, for in both cases it proved to be the planet Venus, shining unusually bright in the daytime sky. Few stellar objects have caused as much drama and excitement throughout history as the second planet from the sun. Venus is at its greatest visibility during periods near greatest elongation—that is, when the planet appears farthest from the sun and is not hidden by its glare. For 2026, Venus will reach its greatest elongation on Aug. 15 and be at or near peak brightness Sept. 14-26, greatly increasing the potential for misidentification.",
+      "zh": "战斗机和战列舰都没有成功击落目标，因为在这两种情况下，目标都是金星，在白天的天空中闪烁着异常明亮的光芒。纵观历史，很少有恒星能像距太阳第二颗行星那样引起如此多的戏剧性和兴奋感。金星在接近最大距角的时期，即金星距离太阳最远且不会被太阳光遮挡的时期，其可见度最高。 2026年，金星将在8月15日达到最大距角，并在9月14日至26日达到或接近峰值亮度，这大大增加了误认的可能性。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "In light of this, Texas State University astronomer, physics professor emeritus and Texas State University System Regents' Professor Donald Olson has applied his distinctive brand of celestial sleuthing to track down fascinating events throughout history where the misidentified planet provoked unexpected reactions. Olson’s findings are published in the May 2026 issue of Sky & Telescope magazine, on newsstands now.",
+      "zh": "有鉴于此，德克萨斯州立大学天文学家、物理学名誉教授、德克萨斯州立大学系统董事会教授唐纳德·奥尔森运用他独特的天体侦查方法来追踪历史上发生的令人着迷的事件，在这些事件中，被错误识别的行星引发了意想不到的反应。奥尔森的研究结果发表在《天空与望远镜》杂志 2026 年 5 月号上，现已在报摊上出售。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Courtesy of the National Astronomical Observatory of Japan.",
+      "zh": "由日本国家天文台提供。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Venus is easiest to see when it’s far from the Sun in the sky; this angle is called elongation. The U.S.S. New York incident occurred when Venus was between greatest eastern elongation and greatest brilliancy (left side). The Manhattan Project incident occurred just above greatest western elongation (right side).",
+      "zh": "当金星在天空中远离太阳时，最容易看到它；这个角度称为伸长角。美国纽约事件发生时，金星位于最大东距和最大亮度（左侧）之间。曼哈顿计划事件发生在最大西部距地（右侧）上方。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Venus made an unexpected appearance during the day of Abraham Lincoln’s second inaugural address on March 4, 1865. Following the president’s speech in Washington, D.C., spectators were distracted by a bright star in the southern sky around 1 p.m. Crowds were fascinated by the unusual star appearing in daylight hours, although one of Lincoln’s bodyguards, Sergeant Smith Stimmel, correctly identified it as Venus. A rainstorm that morning, prior to Lincoln’s inauguration, had cleared the air of dust and other pollutants, leaving the sky particularly clear.",
+      "zh": "1865 年 3 月 4 日，亚伯拉罕·林肯第二次就职演说当天，金星出人意料地出现。总统在华盛顿特区发表讲话后，下午 1 点左右，南方天空中一颗明亮的星星分散了观众的注意力。人们对这颗在白天出现的不寻常的星星着迷，尽管林肯的保镖史密斯·施蒂梅尔中士正确地将其识别为金星。林肯就职典礼之前的那天早上，一场暴雨清除了空气中的灰尘和其他污染物，让天空格外晴朗。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "A half-century earlier, Venus put in an appearance following one of Napoleon Bonaparte’s great military victories. On Dec. 10, 1797, Napoleon made his way through crowds lining the streets of Paris in celebration of his victorious Italian campaigns. As Napoleon’s party approached the Luxembourg Palace, the crowds grew excited by a bright star shining above his destination, which they took as a supernatural sign celebrating France’s victories over enemy nations. Napoleon, for his part, did nothing to dissuade the crowds of this notion.",
+      "zh": "半个世纪前，金星在拿破仑·波拿巴取得一场伟大的军事胜利后出现。 1797 年 12 月 10 日，拿破仑穿过巴黎街道两旁的人群，庆祝他在意大利战役中的胜利。当拿破仑的队伍接近卢森堡宫时，人群因目的地上空闪烁的一颗明亮的星星而兴奋不已，他们认为这是庆祝法国战胜敌国的超自然标志。就拿破仑而言，他没有采取任何措施来劝阻群众接受这一想法。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Abraham Lincoln’s second inaugural address on March 4, 1865.",
+      "zh": "1865 年 3 月 4 日，亚伯拉罕·林肯第二次就职演说。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "For the U.S.S. New York, tensions were already elevated before Venus made an appearance. Steaming from Saipan to join the U.S. Pacific fleet for a pre-invasion bombardment of Iwo Jima, sailors spotted what appeared to be a luminous metallic balloon trailing the battleship. Immediately, the crew concluded that it must be a Japanese secret weapon. The captain was concerned enough that he ordered the ship’s anti-aircraft batteries to open fire, as related in the pages of the New Yorker magazine after the war:",
+      "zh": "对于美国在金星出现之前，纽约的紧张局势就已经加剧。从塞班岛出发，加入美国太平洋舰队，对硫磺岛进行入侵前的轰炸，水手们发现战舰尾部似乎有一个发光的金属气球。机组人员立即断定，这肯定是日本的秘密武器。船长非常担心，他命令船上的防空炮台开火，正如战后《纽约客》杂志的版面所述：",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "The twenty-millimeters sounded like popguns, and the tracers faded into the sky, very short. The gunnery officer switched to the forty-millimeters, and they were short, too. The Marine sergeant shouted, 'Bring them more to the left!' The captain yelled, 'Goddam it, guns, you're short! Open it up, open it up!' The gunnery officer switched to the three-inch dual-purposes and opened the range to fifteen thousand yards. Still too short. We signaled to the destroyer alongside and it tried its five-inch guns. Still no dice ....",
+      "zh": "二十毫米的声音听起来像爆枪，曳光弹消失在天空中，非常短。炮兵军官换成了四十毫米炮，但炮弹也很短。海军陆战队中士喊道：“把更多的人带到左边！”船长喊道：‘该死的，枪，你太矮了！打开它，打开它！炮长切换到三英寸两用，将射程拉到一万五千码。还是太短了。我们向旁边的驱逐舰发出信号，它尝试了五英寸火炮。还是没有骰子....",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Not until the navigator came on deck and asked why they were shooting at Venus did the captain and crew realize their embarrassing error. But it was an error repeated just a few months later in New Mexico.",
+      "zh": "直到领航员来到甲板上询问他们为什么向金星射击时，船长和船员才意识到他们的尴尬错误。但几个月后，这个错误又在新墨西哥州重演。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The Berkeley physicist J. Robert Oppenheimer, the director of the Los Alamos operations of the Manhattan Project.",
+      "zh": "伯克利物理学家 J·罗伯特·奥本海默 (J. Robert Oppenheimer)，曼哈顿计划洛斯阿拉莫斯项目的负责人。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "In 1950, at the height of breathless news reports of “flying saucer” sightings across the country, Eleanor Roosevelt, widow of the late President Franklin D. Roosevelt, wrote to Robert Oppenheimer, who oversaw the Manhattan Project, to ask his opinion whether flying saucers originated from alien worlds. Oppenheimer, skeptical of UFO reports, shared with the former First Lady an event that happened shortly before the Trinity nuclear test in July 1945.",
+      "zh": "1950年，在全国各地关于“飞碟”目击事件的新闻报道最热的时候，已故总统富兰克林·D·罗斯福的遗孀埃莉诺·罗斯福写信给曼哈顿计划的负责人罗伯特·奥本海默，询问他对飞碟是否起源于外星世界的看法。奥本海默对 UFO 报告持怀疑态度，他与前第一夫人分享了 1945 年 7 月三位一体核试验前不久发生的一件事。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "One morning, a bright, shining object in the sky commanded the attention of the Los Alamos staff—composed of some of the greatest scientific minds on the planet. The growing tension at the base as the Trinity Test approached had everyone on edge, and the mysterious object was viewed with alarm as a potential threat.",
+      "zh": "一天早上，天空中一个明亮、闪亮的物体引起了洛斯阿拉莫斯工作人员的注意，这些工作人员由地球上一些最伟大的科学头脑组成。随着三位一体测试的临近，基地内日益紧张的局势让每个人都紧张不安，这个神秘物体被警惕地视为潜在威胁。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Los Alamos officials went so far as to call nearby Kirtland Field and request the U.S. Army Air Forces scramble fighter planes to intercept the shining threat. Oppenheimer then writes:",
+      "zh": "洛斯阿拉莫斯官员甚至致电附近的科特兰机场，要求美国陆军空军紧急出动战斗机拦截这一重大威胁。奥本海默接着写道：",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Our director of personnel was an astronomer and a man of some human wisdom; and he finally came to my office and asked whether we would stop trying to shoot down Venus.",
+      "zh": "我们的人事主管是一位天文学家，也是一位具有一定人类智慧的人。他终于来到我的办公室，问我们是否会停止尝试击落金星。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Wikimedia, shared under CCA 4.0.",
+      "zh": "维基媒体，在 CCA 4.0 下共享。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "The fast interceptors at New Mexico’s Kirtland Field, the closest USAAF base to the site of the Manhattan Project, were unable to fly high enough to shoot down the mysterious object – the planet Venus.",
+      "zh": "新墨西哥州科特兰机场是距离曼哈顿计划最近的美国空军基地，其快速拦截机无法飞得足够高以击落神秘物体——金星。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Olson is the author of four books in the Celestial Sleuth series, including Celestial Sleuth: Using Astronomy to Solve Mysteries in Art, History and Literature; Further Adventures of the Celestial Sleuth: Using Astronomy to Solve More Mysteries in Art, History and Literature; Investigating Art, History and Literature with Astronomy: Determining Time, Place and Other Hidden Details Linked to the Stars; and Celestial Sleuthing: More Mysteries in Art, History and Literature, published by Springer Praxis Books.",
+      "zh": "奥尔森是《天体侦探》系列四本书的作者，其中包括《天体侦探：利用天文学解开艺术、历史和文学之谜》；天体侦探的进一步历险：利用天文学解开更多艺术、历史和文学之谜；用天文学研究艺术、历史和文学：确定时间、地点和其他与星星有关的隐藏细节；和《天体侦查：艺术、历史和文学中的更多奥秘》，施普林格实践图书公司出版。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in light of",
+      "surface": "In light of",
+      "context_en": "In light of this, Texas State University astronomer …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "鉴于；根据",
+      "note": "外刊高频地道搭配",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "far from",
+      "surface": "far from",
+      "context_en": "Venus is easiest to see when it’s far from the Sun in the sky; this angle is called elongation.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "远非；完全不",
+      "note": "外刊高频地道搭配",
+      "para_index": 9,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "napoleon-era",
+      "surface": "Napoleon-era",
+      "context_en": "Venus has sparked centuries of confusion—from Napoleon-era crowds to WWII defenses.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "拿破仑时代",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "astronomer",
+      "surface": "astronomer",
+      "context_en": "TXST astronomer Donald Olson uncovers these cases in Sky & Telescope (May 2026).",
+      "phonetic": "/ə.ˈstɹɑ.nə.mɚ/",
+      "pos": "noun",
+      "meaning_zh": "研究天文学、星星或物理宇宙的人；研究领域是天文学或天体物理学的科学家",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "mysterious",
+      "surface": "mysterious",
+      "context_en": "Army Air Forces scrambled fighter planes to intercept and shoot down a mysterious object hovering over Los Alamos, New Mexico …",
+      "phonetic": "/mɪˈstɪəɹi.əs/",
+      "pos": "adj.",
+      "meaning_zh": "来历不明。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-4"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "battleship",
+      "surface": "battleship",
+      "context_en": "Earlier that year, the battleship U.S.S.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "排水量数万吨、装甲厚重、装备大炮的大型主战舰。战列舰现已过时，取而代之的是带有导弹的小型舰艇。类型：无畏舰、前无畏舰。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "participate",
+      "surface": "participate",
+      "context_en": "New York, en route to participate in the invasion of Iwo Jima in the Pacific Ocean, opened fire on a possible Japanese “secret weapon” stalking the American ship in the sky above.",
+      "phonetic": "/pɑːˈtɪsɪpeɪt/",
+      "pos": "v.",
+      "meaning_zh": "加入、参加、使自己（参与某事）。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "photograph",
+      "surface": "photograph",
+      "context_en": "Navy photograph, Wikimedia.",
+      "phonetic": "/ˈfəʊ.tə.ˌɡɹɑːf/",
+      "pos": "noun",
+      "meaning_zh": "通过将图像投影到感光表面（例如经过化学处理的板或胶片、CCD 接收器等）上而创建的图片。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "bombardment",
+      "surface": "bombardment",
+      "context_en": "New York firing her 14-inch guns during the bombardment of Iwo Jima on February 16, 1945.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "轰炸行为，尤其是城镇或城市",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "excitement",
+      "surface": "excitement",
+      "context_en": "Few stellar objects have caused as much drama and excitement throughout history as the second planet from the sun.",
+      "phonetic": "/ɪkˈsaɪtmənt/",
+      "pos": "n.",
+      "meaning_zh": "兴奋（情绪激动）的状态。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "throughout",
+      "surface": "throughout",
+      "context_en": "Few stellar objects have caused as much drama and excitement throughout history as the second planet from the sun.",
+      "phonetic": "/θɹuˈʌʊt/",
+      "pos": "adverb",
+      "meaning_zh": "完全通过，完全通过。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "visibility",
+      "surface": "visibility",
+      "context_en": "Venus is at its greatest visibility during periods near greatest elongation—that is, when the planet appears farthest from the sun and is not hidden by its glare.",
+      "phonetic": "/ˌvɪz.əˈbɪl.ə.ti/",
+      "pos": "n.",
+      "meaning_zh": "可见的条件。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 2,
+      "en": "Army Air Forces scrambled fighter planes to intercept and shoot down a mysterious object hovering over Los Alamos, New Mexico, where the Manhattan Project was racing to perfect the atomic bomb in the closing days of World War II.",
+      "structure": "并列/分句结构 · 共 39 词",
+      "zh": "陆军航空队出动战斗机拦截并击落盘旋在新墨西哥州洛斯阿拉莫斯上空的神秘物体，二战末期，曼哈顿计划正在这里竞相完善原子弹。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "New York, en route to participate in the invasion of Iwo Jima in the Pacific Ocean, opened fire on a possible Japanese “secret weapon” stalking the American ship in the sky above.",
+      "structure": "并列/分句结构 · 共 32 词",
+      "zh": "纽约号在参加太平洋硫磺岛入侵的途中，向天空中跟踪美国船只的可能是日本“秘密武器”开火。"
+    },
+    {
+      "id": "s3",
+      "para_index": 6,
+      "en": "Neither the fighter planes nor the battleship succeeded in shooting down the target, for in both cases it proved to be the planet Venus, shining unusually bright in the daytime sky.",
+      "structure": "并列/分句结构 · 共 31 词",
+      "zh": "战斗机和战列舰都没有成功击落目标，因为在这两种情况下，目标都是金星，在白天的天空中闪烁着异常明亮的光芒。"
+    },
+    {
+      "id": "s4",
+      "para_index": 6,
+      "en": "Venus is at its greatest visibility during periods near greatest elongation—that is, when the planet appears farthest from the sun and is not hidden by its glare.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (when, that) · 共 27 词",
+      "zh": "金星在接近最大距角的时期，即金星距离太阳最远且不会被太阳光遮挡的时期，其可见度最高。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

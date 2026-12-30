@@ -1,0 +1,397 @@
+{
+  "id": "2026-12-28-mit-technology-review-whats-next-in-space-for-2027",
+  "url_hash": "a2133789e34173468ac5de5b0872c62973300175c36338cc58c74ba4a9aa4c00",
+  "title": "What’s next in space for 2027",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Jenna Ahart",
+  "published_at": "2026-12-28",
+  "original_url": "https://www.technologyreview.com/2026/12/28/1154199/whats-next-in-space-for-2027",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/Artemis_III_SLS_Core_Stage_Integration_KSC-20261026-PH-FMX01_0024.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-28-mit-technology-review-whats-next-in-space-for-2027/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/Artemis_III_SLS_Core_Stage_Integration_KSC-20261026-PH-FMX01_0024.jpg?resize=1200,600": "media/2026-12-28-mit-technology-review-whats-next-in-space-for-2027/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/NHQ20260830_admin_0002origNGRT-launch.jpg?w=840": "media/2026-12-28-mit-technology-review-whats-next-in-space-for-2027/img_f7153e19.webp"
+  },
+  "tags": [
+    "Nasa",
+    "Artemis",
+    "Moon",
+    "Astronauts"
+  ],
+  "primary_category": "science",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1101,
+  "read_time_min": 6,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-30T01:38:00+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "In 2027 the world will mark 70 years since the dawn of the space age. It was in October 1957 that the Soviet Union launched Sputnik 1, the first human-made satellite. The USSR had dashed plans for a more sophisticated s…",
+    "takeaways": [
+      "In 2027 the world will mark 70 years since the dawn of the space age. It was in October 1957 that the Soviet Union laun…",
+      "The moon and Mars missions make for a nice follow-up to all the excitement around Artemis II, Reed says. As we continue…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-28。",
+    "structure": "全文 26 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "In 2027 the world will mark 70 years since the dawn of the space age. It was in October 1957 that the Soviet Union launched Sputnik 1, the first human-made satellite. The USSR had dashed plans for a more sophisticated satellite in lieu of the simple, beachball-size Sputnik, which survived in Earth’s orbit for only about three months.",
+      "zh": "2027 年，世界将迎来太空时代到来 70 周年。 1957年10月，苏联发射了第一颗人造卫星Sputnik 1。苏联已经放弃了用更复杂的卫星来代替简单的、沙滩球大小的人造卫星的计划，后者在地球轨道上只存活了大约三个月。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Fittingly for this anniversary, 2027 is also poised to see quite a few firsts of its own, including a commercial space station; the first in a series of controversial space mirrors to be pointed at Earth; and some next steps toward putting humans on the moon.",
+      "zh": "恰逢这个周年纪念日，2027 年也将迎来许多首次，包括商业空间站；一系列有争议的太空镜子中的第一个指向地球；以及将人类送上月球的一些后续步骤。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Rebekah Reed, a former NASA official now at Harvard’s Belfer Center, has her eyes set on upcoming moon and Mars missions that will help pave the way for future human space exploration. It will be a “proof of concept” year, she says, “where we demonstrate that we can do the things that we need to reach our longer-term goals.” Perhaps the most prominent example is NASA’s Artemis III mission, which—for now—is scheduled for 2027. The mission will send four astronauts into Earth orbit to practice rendezvousing and docking with moon landers from Blue Origin and SpaceX.",
+      "zh": "丽贝卡·里德（Rebekah Reed）是美国宇航局前官员，现供职于哈佛大学贝尔弗中心，她着眼于即将到来的月球和火星任务，这将有助于为未来的人类太空探索铺平道路。她说，这将是“概念验证”年，“我们将证明我们可以做实现长期目标所需的事情。”也许最突出的例子是 NASA 的阿耳忒弥斯 III 任务，目前计划于 2027 年进行。该任务将把四名宇航员送入地球轨道，练习与蓝色起源和 SpaceX 的月球着陆器交会对接。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Artemis III may not have all the glamour of its 2026 predecessor Artemis II, which sent humans farther from Earth than ever before. Nor will it carry the same excitement as Artemis IV, currently planned for 2028, during which crew members will land at the lunar south pole. But Artemis III will be a dress rehearsal. The catch is that the landers that companies are developing are still a long way from viability, says Jonathan McDowell, a space sustainability analyst and astronomer at Durham University: “You’re not getting to the moon without something to land you there. So we’ve got to see progress on that in 2027.”",
+      "zh": "阿尔忒弥斯 III 可能不具备其 2026 年前身阿尔忒弥斯 II 的所有魅力，阿尔忒弥斯 II 使人类比以往任何时候都离地球更远。它也不会像目前计划于 2028 年进行的阿耳忒弥斯四号那样令人兴奋，届时宇航员将登陆月球南极。但阿耳忒弥斯三号将是一次彩排。杜伦大学空间可持续性分析师兼天文学家乔纳森·麦克道尔 (Jonathan McDowell) 表示，问题在于，公司正在开发的着陆器距离可行性还有很长的路要走：“如果没有着陆器，你就无法登上月球。因此，我们必须在 2027 年看到这方面的进展。”",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Private space stations, data centers, and giant mirrors",
+      "zh": "私人空间站、数据中心和巨型镜子",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "The coming year will see plenty of other activity in Earth orbit. The aerospace company Vast has plans to launch Haven-1, the world’s first commercial space station. It will host both private and government astronauts, who will be able to carry out research and manufacturing in its microgravity lab.",
+      "zh": "来年，地球轨道上还将出现大量其他活动。航空航天公司 Vast 计划发射世界上第一个商业空间站 Haven-1。它将接待私人和政府宇航员，他们将能够在其微重力实验室中进行研究和制造。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Meanwhile, SpaceX will continue to move forward with its Starship launch vehicle, which is designed to carry both crew and cargo to the moon and Mars. After a rocky start when multiple spacecraft exploded midair after launch, Starship made considerable strides in 2026. The rocket reached Earth orbit for the first time in September, and in November SpaceX captured a Starship's upper stage flying back from space using giant mechanical arms. Last week, SpaceX even achieved a historic 'double catch,' retrieving both the upper stage and its accompanying Super Heavy booster—an important milestone toward complete reusability.",
+      "zh": "与此同时，SpaceX 将继续推进其 Starship 运载火箭的研发，该运载火箭旨在将宇航员和货物运送到月球和火星。多艘航天器发射后在半空中爆炸，经历了一个艰难的开局，Starship 在 2026 年取得了长足的进步。火箭于 9 月首次进入地球轨道，11 月 SpaceX 使用巨型机械臂捕捉到了从太空飞回的 Starship 上级。上周，SpaceX 甚至实现了历史性的“双重捕获”，回收了上级及其随附的超重型助推器，这是实现完全可重复使用的重要里程碑。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Some controversial 2026 trends will carry over into 2027 too. The past year saw a boom in announcements of orbital data centers, including SpaceX’s recently approved proposal for a million-satellite constellation. Such plans have drawn much backlash—not just for how they will mar astronomers’ images of the sky, but also for how they will raise the risk of collisions in low Earth orbit. In October, Google took a concrete step toward Project Suncatcher, the company’s own planned orbital data center constellation, by launching a prototype satellite complete with four AI chips. More such test flights are likely in 2027, McDowell says.",
+      "zh": "2026 年一些有争议的趋势也将延续到 2027 年。去年，轨道数据中心的公告激增，其中包括 SpaceX 最近批准的百万颗卫星星座提案。此类计划引起了很大的反对——不仅因为它们会破坏天文学家的天空图像，还因为它们会增加近地轨道发生碰撞的风险。 10 月，谷歌向其自己计划的轨道数据中心星座 Project Suncatcher 迈出了具体的一步，发射了一颗配有四颗人工智能芯片的原型卫星。麦克道尔表示，2027 年可能会进行更多此类试飞。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Next year, the startup Reflect Orbital is also expected to send a tennis-court-size mirror into orbit. The company aims to eventually launch 50,000 of these mirrors, which would send reflected sunlight down to targeted areas of Earth’s surface in order to boost agricultural productivity and solar energy production. Critics fear that the giant mirrors might also obscure astronomers’ images and could even blind pilots.",
+      "zh": "明年，初创公司 Reflect Orbital 预计还将把一个网球场大小的镜子送入轨道。该公司的目标是最终发射 50,000 个这样的镜子，将反射的阳光发送到地球表面的目标区域，以提高农业生产力和太阳能产量。批评者担心，巨大的镜子还可能模糊天文学家的图像，甚至可能导致飞行员失明。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Lunar and Martian science",
+      "zh": "月球和火星科学",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Some long-awaited science missions should also come to fruition in 2027. China has not shared an official launch date, but it is expected to move forward with its delayed Chang’e-7 mission, which will send a lander, rover, and small, hopping spacecraft to the lunar south pole to search for water ice. The information gathered by the mission is crucial for constructing lunar base camps in this region—a long-term space goal for both the US and China.",
+      "zh": "一些期待已久的科学任务也应该在 2027 年取得成果。中国尚未公布正式发射日期，但预计将推进推迟的嫦娥七号任务，该任务将发射着陆器、月球车和小型跳跃航天器前往月球南极寻找水冰。此次任务收集的信息对于在该地区建造月球大本营至关重要——这是美国和中国的长期太空目标。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Meanwhile, NASA’s twin ESCAPADE satellites, which launched in 2025, should arrive at Mars to begin collecting data on how the Red Planet’s atmosphere responds to space weather, which could provide insight into the planet’s climate history. Planets far outside the solar system will also be in our sights: In April, the European Space Agency’s Plato spacecraft is scheduled to make its ascent into orbit, where it’s expected to turn up a number of new rocky planets orbiting sun-like stars. “That’s a very big, important launch,” McDowell says.",
+      "zh": "与此同时，美国宇航局于 2025 年发射的两颗 ESCAPADE 卫星应该会抵达火星，开始收集有关这颗红色星球的大气层如何对太空天气做出反应的数据，从而可以深入了解火星的气候历史。远离太阳系的行星也将出现在我们的视野中：四月份，欧洲航天局的柏拉图航天器计划升入轨道，预计将在轨道上发现许多围绕类日恒星运行的新岩石行星。 “这是一次非常重大、重要的发布，”麦克道尔说。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "The moon and Mars missions make for a nice follow-up to all the excitement around Artemis II, Reed says. As we continue expanding humanity’s presence beyond Earth, these projects “will give people a sense of the fact that these really big goals are within reach,” she says.",
+      "zh": "里德说，月球和火星任务是阿耳忒弥斯二号所有令人兴奋的事情的一个很好的后续。她说，随着我们继续将人类的存在扩展到地球之外，这些项目“将使人们意识到这些真正的宏伟目标是可以实现的”。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Some of the biggest space news could happen on the ground as the new Democratic Congress takes over. Under the Republican-dominated Congress and President Donald Trump, many US space missions were threatened. In his 2026 budget request, for example, Trump proposed a 24% cut for NASA, endangering the Nancy Grace Roman Space Telescope, which launched in August and has already started delivering stunning images of the deep sky. With more Democratic lawmakers in office, there should be “a bit of a smoother ride,” McDowell says.",
+      "zh": "随着新的民主党国会上台，一些最大的太空新闻可能会在实地发生。在共和党主导的国会和唐纳德·特朗普总统的领导下，美国的许多太空任务都受到了威胁。例如，在 2026 年预算请求中，特朗普提议将 NASA 预算削减 24%，这危及到了南希·格雷斯·罗马太空望远镜，该望远镜于 8 月发射，已经开始提供令人惊叹的深空图像。麦克道尔说，随着更多民主党议员上任，“进程应该会更加顺利”。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "![\"\"](https://wp.technologyreview.com/wp-content/uploads/2026/12/NHQ20260830_admin_0002origNGRT-launch.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "That could mean more science—and more safety. The US’s Traffic Coordination System for Space, a system that is designed to help satellite operators avoid collisions, has faced potential cuts. This program will need more support in order for it to keep up with the growing amount of commercial space activity, McDowell says.",
+      "zh": "这可能意味着更多的科学和更多的安全。美国的太空交通协调系统是一个旨在帮助卫星运营商避免碰撞的系统，但面临着潜在的削减。麦克道尔说，该计划需要更多支持，才能跟上日益增长的商业太空活动。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "The six worst technologies of 2026",
+      "zh": "2026 年六种最糟糕的技术",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "From ultrahazardous AI to noisy Amazon drones, these are the 2026 technologies we could all do without.",
+      "zh": "从极其危险的人工智能到吵闹的亚马逊无人机，这些都是 2026 年我们都离不开的技术。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "zh": "一份具有里程碑意义的报告预测人工智能将在 2030 年终结。我们检查了它是否步入正轨",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "The technical forecasts in “AI 2027” are mostly accurate. But we’ll see if its wilder predictions are prescient or science fiction.",
+      "zh": "《AI 2027》中的技术预测大多是准确的。但我们会看看它的更疯狂的预测是有先见之明还是科幻小说。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "for now",
+      "surface": "for now",
+      "context_en": "It will be a “proof of concept” year, she says, “where we demonstrate that we can do the things that we need to reach our longer-term goals.” Perhaps the most prominent example is NASA’s Artemis III mission …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "眼下；暂时",
+      "note": "外刊高频地道搭配",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "pave the way for",
+      "surface": "pave the way for",
+      "context_en": "Rebekah Reed, a former NASA official now at Harvard’s Belfer Center, has her eyes set on upcoming moon and Mars missions that will help pave the way for future human space exploration.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "为…铺路",
+      "note": "外刊高频地道搭配",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "human-made",
+      "surface": "human-made",
+      "context_en": "It was in October 1957 that the Soviet Union launched Sputnik 1, the first human-made satellite.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "人造的",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "sophisticated",
+      "surface": "sophisticated",
+      "context_en": "The USSR had dashed plans for a more sophisticated satellite in lieu of the simple, beachball-size Sputnik, which survived in Earth’s orbit for only about three months.",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "有世俗经验，缺乏天真；国际化的。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "beachball-size",
+      "surface": "beachball-size",
+      "context_en": "The USSR had dashed plans for a more sophisticated satellite in lieu of the simple, beachball-size Sputnik, which survived in Earth’s orbit for only about three months.",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning_zh": "沙滩球大小",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "anniversary",
+      "surface": "anniversary",
+      "context_en": "Fittingly for this anniversary, 2027 is also poised to see quite a few firsts of its own, including a commercial space station; the first in a series of controversial space mirrors to be pointed at Earth …",
+      "phonetic": "/ˌænɪˈvɜːs(ə)ɹi/",
+      "pos": "noun",
+      "meaning_zh": "某天是自给定重大事件发生以来的确切年数（截至该日）。通常前面有表示年数的序数。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "commercial",
+      "surface": "commercial",
+      "context_en": "Fittingly for this anniversary, 2027 is also poised to see quite a few firsts of its own, including a commercial space station; the first in a series of controversial space mirrors to be pointed at Earth …",
+      "phonetic": "/kəˈmɜːʃəl/",
+      "pos": "adj.",
+      "meaning_zh": "采用常见媒体格式（通常是广播或电视）的广告。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "controversial",
+      "surface": "controversial",
+      "context_en": "Fittingly for this anniversary, 2027 is also poised to see quite a few firsts of its own, including a commercial space station; the first in a series of controversial space mirrors to be pointed at Earth …",
+      "phonetic": "/kɒn.tɹə.ˈvɜː.sjəl/",
+      "pos": "adj.",
+      "meaning_zh": "【英】Arousing controversy—a debate or discussion of opposing opinions.（机翻暂不可用）",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "exploration",
+      "surface": "exploration",
+      "context_en": "Rebekah Reed, a former NASA official now at Harvard’s Belfer Center, has her eyes set on upcoming moon and Mars missions that will help pave the way for future human space exploration.",
+      "phonetic": "/ˌɛkspləˈɹeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "探索的过程。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "demonstrate",
+      "surface": "demonstrate",
+      "context_en": "It will be a “proof of concept” year, she says, “where we demonstrate that we can do the things that we need to reach our longer-term goals.” Perhaps the most prominent example is NASA’s Artemis III mission …",
+      "phonetic": "/ˈdɛmənstɹeɪt/",
+      "pos": "v.",
+      "meaning_zh": "展示如何使用（某物）。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-4",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "longer-term",
+      "surface": "longer-term",
+      "context_en": "It will be a “proof of concept” year, she says, “where we demonstrate that we can do the things that we need to reach our longer-term goals.” Perhaps the most prominent example is NASA’s Artemis III mission …",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "经过相当长的一段时间后变得明显。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "astronauts",
+      "surface": "astronauts",
+      "context_en": "The mission will send four astronauts into Earth orbit to practice rendezvousing and docking with moon landers from Blue Origin and SpaceX.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "超出地球大气层的宇宙飞船或其他航天器的机组成员，或受过训练以实现该目的的人员。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "The USSR had dashed plans for a more sophisticated satellite in lieu of the simple, beachball-size Sputnik, which survived in Earth’s orbit for only about three months.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 27 词",
+      "zh": "苏联已经放弃了用更复杂的卫星来代替简单的、沙滩球大小的人造卫星的计划，后者在地球轨道上只存活了大约三个月。"
+    },
+    {
+      "id": "s2",
+      "para_index": 1,
+      "en": "Fittingly for this anniversary, 2027 is also poised to see quite a few firsts of its own, including a commercial space station; the first in a series of controversial space mirrors to be pointed at Earth; and some next steps toward putting humans on the moon.",
+      "structure": "并列/分句结构 · 共 46 词",
+      "zh": "恰逢这个周年纪念日，2027 年也将迎来许多首次，包括商业空间站；一系列有争议的太空镜子中的第一个指向地球；以及将人类送上月球的一些后续步骤。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "Rebekah Reed, a former NASA official now at Harvard’s Belfer Center, has her eyes set on upcoming moon and Mars missions that will help pave the way for future human space exploration.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 32 词",
+      "zh": "丽贝卡·里德（Rebekah Reed）是美国宇航局前官员，现供职于哈佛大学贝尔弗中心，她着眼于即将到来的月球和火星任务，这将有助于为未来的人类太空探索铺平道路。"
+    },
+    {
+      "id": "s4",
+      "para_index": 2,
+      "en": "It will be a “proof of concept” year, she says, “where we demonstrate that we can do the things that we need to reach our longer-term goals.” Perhaps the most prominent example is NASA’s Artemis III mission, which—for now—is scheduled for 2027.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which, that) · 共 42 词",
+      "zh": "她说，这将是“概念验证”年，“我们将证明我们可以做实现长期目标所需的事情。”也许最突出的例子是 NASA 的 Artemis III 任务，目前计划于 2027 年进行。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

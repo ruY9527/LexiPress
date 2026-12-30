@@ -1,0 +1,473 @@
+{
+  "id": "2026-12-29-mit-technology-review-four-predictions-for-cybersecurity-in-2027",
+  "url_hash": "3c17f70106ddce439a28d1f557da0948831248c155420c38cd159c39afc7ed7c",
+  "title": "Four predictions for cybersecurity in 2027",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Matthew King",
+  "published_at": "2026-12-29",
+  "original_url": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/cybersecurity27d.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-29-mit-technology-review-four-predictions-for-cybersecurity-in-2027/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/cybersecurity27d.jpg?resize=1200,600": "media/2026-12-29-mit-technology-review-four-predictions-for-cybersecurity-in-2027/cover.webp"
+  },
+  "tags": [
+    "Computing",
+    "APP",
+    "AI"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 2085,
+  "read_time_min": 11,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-30T01:37:31+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "In the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cyberattack. Not even the world’s biggest companies or government agencies were immune.",
+    "takeaways": [
+      "In the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cybera…",
+      "In 2026, the scams got bigger. In one case, fraudsters impersonated the CEO of an Italian bank over WhatsApp and then u…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-29。",
+    "structure": "全文 41 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "In the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cyberattack. Not even the world’s biggest companies or government agencies were immune.",
+      "zh": "在 2026 年的最后一段时间里，似乎每天都会传来有关另一次中断、漏洞、漏洞或网络攻击的消息。即使是世界上最大的公司或政府机构也未能幸免。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Over a single week in November, outages related to software updates—some rushed out to fix AI-discovered flaws—hit Microsoft, Amazon Web Services, JPMorgan Chase, Apple, United Airlines, the National Security Agency, and the Federal Aviation Administration, which grounded flights nationwide. In December, rumors spread that AI had broken encryption that secures the internet. (While the discoveries appear to involve a widely used encryption technique, OpenAI and Anthropic assert these don’t pose any imminent danger.) And just a few days later, we learned of AI attacks on at least 17 states’ unemployment systems and a reported breach at US Cyber Command, the military's own cyber force.",
+      "zh": "11 月份的一周内，与软件更新相关的中断（其中一些软件更新是为了修复人工智能发现的缺陷）袭击了微软、亚马逊网络服务、摩根大通、苹果、联合航空、国家安全局和联邦航空管理局，导致全国范围内的航班停飞。去年 12 月，有传言称人工智能已经破解了保护互联网安全的加密技术。 （虽然这些发现似乎涉及广泛使用的加密技术，但 OpenAI 和 Anthropic 声称这些不会构成任何迫在眉睫的危险。）仅仅几天后，我们了解到人工智能对至少 17 个州的失业系统进行了攻击，并且据报道美国网络司令部（军方自己的网络部队）遭到了入侵。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Most of the recent outages were resolved fairly quickly, but plenty of security experts are alarmed about what they signal. AI is progressing fast, and cybersecurity firms have their hands full responding to automated and AI-assisted attacks. Existing AI models like Anthropic’s Mythos are already “an amalgamation of every hacker, every security researcher that’s ever existed,” Chris Krebs, the former head of CISA, the US government’s cybersecurity agency, said on the PBS News Hour in November. “It doesn’t sleep, it doesn’t eat, it doesn’t need a coffee break.”",
+      "zh": "最近的大多数中断都很快得到了解决，但许多安全专家对它们发出的信号感到震惊。人工智能正在快速发展，网络安全公司正全力应对自动化和人工智能辅助的攻击。美国政府网络安全机构 CISA 前负责人克里斯·克雷布斯 (Chris Krebs) 在 11 月份的 PBS 新闻一小时节目中表示，像 Anthropic 的 Mythos 这样的现有人工智能模型已经是“有史以来每一位黑客、每一位安全研究人员的融合体”。 “它不睡觉，不吃东西，不需要喝咖啡休息。”",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "AI’s most threatening quality is not necessarily its sophistication, but its scale and speed. “All AI is doing is shining a brighter light on these vulnerabilities that have been there for years,” says Bob Lord, an enterprise security chief and former head of CISA’s “Secure by Design” program. “It is making us more aware of years and decades of deferred decisions that could have made software safer, and now the tax bill is coming due.”",
+      "zh": "人工智能最具威胁性的品质不一定是其复杂性，而是其规模和速度。企业安全主管、CISA“安全设计”计划前负责人鲍勃·洛德 (Bob Lord) 表示：“人工智能所做的一切都是为了揭露这些多年来一直存在的漏洞。” “这让我们更加意识到，推迟了数年甚至数十年的决策本来可以使软件更安全，而现在税单即将到期。”",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Are we doomed? It’s hard to say. New threats keep surfacing before experts have finished debating the last ones. But this year’s trends offer some clues about what to expect for 2027—and how to protect ourselves.",
+      "zh": "我们注定了吗？很难说。在专家们结束对最后威胁的辩论之前，新的威胁不断出现。但今年的趋势为我们对 2027 年的预期以及如何保护我们自己提供了一些线索。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "1. The race to patch will cause more outages",
+      "zh": "1. 修补补丁的竞争将导致更多的服务中断",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "When so many major systems crash in close succession, it’s easy to assume a coordinated hack. But many of the recent problems were self-inflicted, caused by software changes and upgrades rather than attacks. “The whole information infrastructure of the world is in effect being upgraded right now” in response to AI, Microsoft president Brad Smith said after the recent outages on CBS’s “Face the Nation.",
+      "zh": "当如此多的主要系统连续崩溃时，很容易假设这是一场协调一致的黑客攻击。但最近出现的许多问题都是自己造成的，是由软件更改和升级而不是攻击引起的。微软总裁布拉德·史密斯（Brad Smith）在哥伦比亚广播公司（CBS）的“面对国家”节目最近出现中断后表示，为了应对人工智能，“世界上的整个信息基础设施实际上正在升级”。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Cyber defenders have their work cut out for them. AI-assisted vulnerability discovery more than doubled the number of newly disclosed bugs from 2025 to 2026. Many of these flaws have existed for decades, some inside the internet’s most foundational code, including PHP, Java, and OpenSSL. In “Black October,” a series of major security breaches was linked to AI hacking tools like ARTEX, which can automate much of a cyberattack. The cybersecurity firm CrowdStrike says AI-assisted intrusions it tracks have spiked almost 100-fold since July.",
+      "zh": "网络防御者的工作任务艰巨。从 2025 年到 2026 年，人工智能辅助的漏洞发现使新披露的错误数量增加了一倍多。其中许多缺陷已经存在了几十年，其中一些存在于互联网最基本的代码中，包括 PHP、Java 和 OpenSSL。在“黑色十月”中，一系列重大安全漏洞与 ARTEX 等人工智能黑客工具有关，该工具可以自动化大部分网络攻击。网络安全公司 CrowdStrike 表示，自 7 月份以来，其追踪的人工智能辅助入侵数量激增了近 100 倍。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Most patches and system updates are installed without incident. But rushing out fixes without sufficient testing can increase the risk of something breaking—especially when multiple updates land at once across layers of antiquated systems. The NSA’s outage was attributed to a patch for the PHP flaws, Apple’s downtime came from an internal update, and the FAA’s ground stop was traced to a single contractor’s router installation during a fiber upgrade.",
+      "zh": "大多数补丁和系统更新都可以顺利安装。但是，在没有充分测试的情况下匆忙修复可能会增加出现问题的风险，尤其是当多个更新同时跨过时的系统层进行更新时。 NSA 的停机是由于 PHP 缺陷的补丁造成的，Apple 的停机是由于内部更新造成的，而 FAA 的停机则归因于单个承包商在光纤升级期间安装的路由器。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "“We should expect a long tail [of outages] because transformations take a long time,” says Kelly Shortridge, chief product officer at the edge cloud company Fastly and author of Security Chaos Engineering. “Security teams are drowning in alerts and [bug-bounty] findings. You’re trying to patch just in case that ends up being the really bad one, and you’re falling further behind on more critical strategic work.\"",
+      "zh": "边缘云公司 Fastly 的首席产品官兼《安全混沌工程》一书的作者 Kelly Shortridge 表示：“我们应该预料到会出现[中断]的长尾现象，因为转型需要很长时间。” “安全团队正淹没在警报和[漏洞赏金]调查结果中。你试图修补，以防万一最终成为真正糟糕的情况，并且你在更关键的战略工作上进一步落后。”",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "She says the outages revealed that many companies are not building modularity and isolation into their systems, design choices that can prevent a local failure from cascading. It doesn’t help that a quarter of organizations have cut security staff in the past year, according to the industry group ISC2, often as a result of AI adoption—just as AI is fueling more attacks. \"When you remove the humans, and you add a lot more change, you’re going to have some weird interactions,” Shortridge says.",
+      "zh": "她说，中断事件表明，许多公司没有在其系统中构建模块化和隔离性，以及可以防止局部故障连锁的设计选择。据行业组织 ISC2 称，过去一年有四分之一的组织削减了安全人员，这也无济于事，这通常是由于人工智能采用的结果——就像人工智能助长了更多攻击一样。 “当你移除人类，并添加更多变化时，你将会产生一些奇怪的互动，”肖特里奇说。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "2. Critical infrastructure will have nowhere to hide",
+      "zh": "2. 关键基础设施将无处藏身",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Electrical grids, pipelines, factories, water utilities, and other types of physical infrastructure are some of the most vulnerable systems out there. Many are woefully underfunded and stuck on decades-old firmware that was purpose-built to control physical equipment like pumps, valves, and switches. Upgrades are especially difficult when maintaining safety and avoiding downtime are paramount.",
+      "zh": "电网、管道、工厂、水务设施和其他类型的物理基础设施是最脆弱的系统。许多公司资金严重不足，只能停留在几十年前的固件上，这些固件是专门为控制泵、阀门和开关等物理设备而设计的。当维护安全和避免停机至关重要时，升级尤其困难。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "“Much of [our infrastructure] was previously secured by obscurity,” says Lesley Carhart, principal industrial incident responder at Dragos, a company specializing in industrial cybersecurity. That passive posture has fallen apart as AI uncovers every long-overlooked vulnerability. “You can’t hide anymore,” Carhart says. “Anything out there that has a modem stuck on it is going to get found now.”",
+      "zh": "“我们的大部分基础设施以前都是通过默默无闻的方式来保护的，”专门从事工业网络安全的公司 Dragos 的首席工业事件响应员 Lesley Carhart 说。随着人工智能发现每一个长期被忽视的漏洞，这种被动的姿态已经崩溃。 “你不能再隐藏了，”卡哈特说。 “任何有调制解调器的东西现在都会被发现。”",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "There were several significant attacks along these lines in 2026. In July, hackers targeted the controllers that run pumps and valves at more than 100 US water systems, in some cases locking out operators and forcing utilities into manual operation. In November, attackers reprogrammed plasma freezers at three French blood banks to dangerously high temperatures, a sabotage attempt caught just in time by an on-call technician. Neither attack was linked to AI, but both hit internet-exposed devices that AI tools make it easier to find.",
+      "zh": "2026 年发生了几起类似的重大攻击。7 月，黑客针对美国 100 多个供水系统中运行泵和阀门的控制器发起攻击，在某些情况下锁定了操作员并迫使公用事业公司进行手动操作。 11 月，攻击者将法国三个血库的血浆冷冻机重新编程至危险的高温，这一破坏企图被一名值班技术人员及时发现。这两种攻击都与人工智能无关，但都攻击了暴露在互联网上的设备，人工智能工具使这些设备更容易找到。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "To make matters worse, the companies that help a utility recover from a hack are increasingly stretched thin. Many incident response firms were already at capacity before the recent AI-driven surge in activity. In a recent Reuters survey of 16 firms, several reported turning away new victims. If a responder isn’t available, the utility or factory may be forced to rebuild its own system at great expense or shut down.",
+      "zh": "更糟糕的是，帮助公用事业公司从黑客攻击中恢复过来的公司越来越捉襟见肘。在最近人工智能驱动的活动激增之前，许多事件响应公司已经满负荷运转。路透社最近对 16 家公司进行的调查显示，有几家公司拒绝接受新的受害者。如果没有响应人员，公用事业公司或工厂可能会被迫花费巨资重建自己的系统或关闭。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Carhart says water is what most worries her and her peers. Many water and sewage systems run on small budgets, often staffed by a single person who serves as both operator and IT staff. When water stops flowing, communities struggle to fight fires, flush toilets, or keep schools open, and hospitals can lose their ability to operate within hours, according to the CDC.",
+      "zh": "卡哈特说，水是她和她的同龄人最担心的问题。许多供水和污水处理系统的运行预算很少，通常只有一个人同时担任操作员和 IT 人员。疾病预防控制中心表示，当水停止流动时，社区将难以救火、冲厕所或维持学校开放，医院可能会在数小时内失去运营能力。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "In August, the White House launched Project Watershed 250, a six-month pilot that pairs small Texas water utilities with free security assessments, AI tools, and remediation services. (Dragos is one of more than 60 participating vendors.) Scaling any best practices that emerge from this effort across the country’s patchwork of over 50,000 community systems is another story.",
+      "zh": "8 月，白宫启动了“分水岭 250 项目”，这是一项为期六个月的试点项目，为德克萨斯州的小型自来水公司提供免费的安全评估、人工智能工具和补救服务。 （Dragos 是 60 多家参与供应商之一。）将这项工作中产生的最佳实践扩展到全国超过 50,000 个社区系统的拼凑而成是另一回事。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "3. AI scams and “hacklore” will confuse us all",
+      "zh": "3.人工智能骗局和“黑客传说”会让我们所有人感到困惑",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "No matter how advanced AI becomes, the biggest cybersecurity threat will likely remain the same: human gullibility. While “phishing” tactics have long used email to trick people into sharing sensitive data or downloading malware, this deception has evolved in recent years to include some combination of SMS, phone calls, QR codes, and now AI deepfakes.",
+      "zh": "无论人工智能变得多么先进，最大的网络安全威胁可能仍然是一样的：人类的轻信。虽然“网络钓鱼”策略长期以来一直使用电子邮件来诱骗人们共享敏感数据或下载恶意软件，但这种欺骗近年来已经发展到包括短信、电话、二维码以及现在的人工智能深度伪造的某种组合。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "In 2026, the scams got bigger. In one case, fraudsters impersonated the CEO of an Italian bank over WhatsApp and then used an AI clone of a lawyer’s voice to trick a subsidiary into sending €95 million overseas. This follows a notorious case from 2024, when an employee at the engineering firm Arup wired $25 million to scammers’ bank accounts after joining a video call in which the CFO and other colleagues were all AI-generated fakes.",
+      "zh": "2026 年，诈骗规模变得更大。在一个案例中，诈骗者通过 WhatsApp 冒充一家意大利银行的首席执行官，然后使用人工智能克隆律师的声音，欺骗一家子公司向海外汇出 9500 万欧元。 2024 年发生了一起臭名昭著的案件，当时工程公司奥雅纳 (Arup) 的一名员工在加入视频通话后，向诈骗者的银行账户电汇了 2500 万美元，视频通话中首席财务官和其他同事都是人工智能生成的假人。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Families are targets too. Earlier this year, one California mother wired thousands of dollars to Mexico after hearing audio of cries that sounded like her daughter, who was safely at work the whole time. Tests from McAfee estimate that a three-second audio clip is enough data to generate a convincing clone. In 2025, Americans lost nearly $893 million to AI-related scams, and the FBI has repeatedly advised families to agree on a secret code word.",
+      "zh": "家庭也是目标。今年早些时候，加州的一位母亲在听到听起来像是她女儿的哭声后，向墨西哥汇了数千美元，而她的女儿一直在安全地工作。迈克菲的测试估计，三秒的音频剪辑足以生成令人信服的克隆数据。 2025 年，美国人因人工智能相关诈骗损失了近 8.93 亿美元，FBI 多次建议家庭就密码达成一致。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "“Phishing attacks are so sophisticated now [it’s] almost become impossible to distinguish what’s real,” says Hugo Lai, chief information security officer at Temple Health. He urges everyone to be cautious about the calls they pick up: “You don’t know whether on the other end is an AI agent that’s recording your voice and being trained to do harm.\"",
+      "zh": "Temple Health 首席信息安全官 Hugo Lai 表示：“网络钓鱼攻击现在变得如此复杂，几乎无法辨别真伪。”他敦促每个人对他们接听的电话保持谨慎：“你不知道另一端是否有一个人工智能代理正在录制你的声音并接受训练以造成伤害。”",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Beyond phishing, security leaders point to another way people are vulnerable online: misinformation. Lord, the former CISA official, has set up the website Stop Hacklore, part of a project that aims to dispel popular security myths about things like the dangers of public Wi-Fi or airport phone chargers. These have rarely if ever been tied to an actual cyberattack, and spreading warnings about them could distract people from tactics that could actually improve their security, like regular software updates and multifactor authentication.",
+      "zh": "除了网络钓鱼之外，安全领导者还指出了人们在网上容易受到攻击的另一种方式：错误信息。前 CISA 官员洛德建立了 Stop Hacklore 网站，该项目是一个项目的一部分，旨在消除有关公共 Wi-Fi 或机场手机充电器等危险的流行安全神话。这些攻击很少与实际的网络攻击联系在一起，传播有关它们的警告可能会分散人们对真正可以提高安全性的策略的注意力，例如定期软件更新和多因素身份验证。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "“It should be very concerning that I have not been able to retire the site,” says Lord, who surveyed state and city government websites and found hundreds of pages with repeated falsehoods. “If we can’t get this right, when it’s easy and it’s settled science, how can we be trusted to give advice around the dangers of AI or any of these very nuanced topics?”",
+      "zh": "洛德说：“我无法让这个网站退役，这应该非常令人担忧。”他调查了州和市政府网站，发现数百个页面重复出现虚假信息。 “如果我们不能把这件事做好，那么当这件事很容易并且是确定的科学时，我们怎么能被信任就人工智能的危险或任何这些非常微妙的话题提供建议呢？”",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "4. The debate over responsibility will heat up",
+      "zh": "4.责任争论将升温",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "In the wake of cybersecurity’s chaotic 2026, some are revisiting a more fundamental question: Why are companies shipping such flaw-riddled software in the first place? Why does the burden fall on customers to continually patch faster? Former National Security Council advisor Sezaneh Seymour recently argued that AI undercuts the tech industry’s long-standing legal defense: that software is so complex its defects are unforeseeable. The biggest tech companies now tout AI’s ability to find bugs proactively, and at radically lower cost.",
+      "zh": "在网络安全混乱的 2026 年之后，一些人正在重新审视一个更基本的问题：为什么公司首先要发布如此存在缺陷的软件？为什么客户要承担不断更快地修补补丁的负担？前国家安全委员会顾问 Sezaneh Seymour 最近认为，人工智能削弱了科技行业长期以来的法律辩护：软件非常复杂，其缺陷是不可预见的。现在，最大的科技公司都在宣扬人工智能能够以极低的成本主动发现错误。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "There is a growing effort to shift responsibility to developers. In the US, the 2023 National Cybersecurity Strategy included measures to cut down on blanket liability disclaimers and rushed product development. And this fall, Lord and Lauren Zabierek, an Air Force intelligence officer turned cyber policy leader, launched the Software Safety Institute. The nonprofit builds on their work leading CISA’s Secure by Design initiative, which enlisted over 250 companies to make progress on goals like eliminating default passwords and entire classes of common software bugs, such as the memory errors behind many of the worst attacks. Unlike cars and planes, or food and drugs, software can’t be independently inspected today, Zabierek says. “We don’t have the ability to look at the code,” she says. \"We’ve built this sort of systemic blindness into our technology ecosystem.”",
+      "zh": "人们越来越努力地将责任转移给开发商。在美国，2023 年国家网络安全战略包括减少全面责任免责声明和仓促产品开发的措施。今年秋天，洛德和劳伦·扎比雷克（空军情报官员、网络政策领导人）成立了软件安全研究所。该非营利组织以他们领导的 CISA 安全设计计划为基础，该计划招募了 250 多家公司，以在消除默认密码和整类常见软件错误（例如许多最严重攻击背后的内存错误）等目标方面取得进展。扎别雷克说，与汽车和飞机、食品和药品不同，如今软件无法进行独立检查。 “我们没有能力查看代码，”她说。 “我们已经在我们的技术生态系统中建立了这种系统性失明。”",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "Europe has legislation that could help reset the balance. The EU’s new Cyber Resilience Act requires manufacturers to report actively exploited flaws, and by December 2027 they must take responsibility for third-party code their software uses and provide free security updates. The US has no law or regulation that compels companies to report flaws, and the best catalogue of defects, the Common Vulnerabilities and Exposures program, saw its funding nearly lapse last year in the face of budget cuts to CISA, which sponsors it.",
+      "zh": "欧洲制定了可以帮助重置平衡的立法。欧盟新的《网络弹性法案》要求制造商报告主动利用的缺陷，到 2027 年 12 月，他们必须对其软件使用的第三方代码负责并提供免费的安全更新。美国没有法律或法规强制公司报告缺陷，而最好的缺陷目录“常见漏洞和暴露计划”去年由于赞助该计划的 CISA 预算削减而几乎耗尽资金。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "In the absence of regulation, buyers can band together to demand change. Schools are an early test. Nearly half of publicly disclosed breaches to K–12 school systems trace back to third-party vendors, with hacks exposing data on tens of millions of students. Districts in 35 states now use a standard contract designed by an advocacy group called the Student Data Privacy Consortium. The contract requires ed-tech vendors to follow a recognized security framework and report breaches within 72 hours.",
+      "zh": "在缺乏监管的情况下，买家可以联合起来要求改变。学校是一个早期的测试。在公开披露的 K-12 学校系统违规事件中，近一半可追溯到第三方供应商，黑客泄露了数千万学生的数据。 35 个州的学区现在使用由名为“学生数据隐私联盟”的倡导组织设计的标准合同。该合同要求教育技术供应商遵循公认的安全框架并在 72 小时内报告违规行为。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "But changes in liability policies will only take us so far. Fastly’s Shortridge argues that software evolves too quickly for us to regulate in the same way we do other infrastructure, like bridges or buildings. Instead, she emphasizes the need to build systems so that flaws can’t do much damage, even if an attacker gets in. “Things will go wrong,” she says. “So how do we design it accordingly?”",
+      "zh": "但责任政策的改变只能让我们走到这一步。 Fastly 的 Shortridge 认为，软件发展太快，我们无法像管理桥梁或建筑物等其他基础设施一样进行监管。相反，她强调需要构建系统，以便即使攻击者入侵，缺陷也不会造成太大损害。“事情会出错，”她说。 “那么我们如何相应地设计呢？”",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "The six worst technologies of 2026",
+      "zh": "2026 年六种最糟糕的技术",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "From ultrahazardous AI to noisy Amazon drones, these are the 2026 technologies we could all do without.",
+      "zh": "从极其危险的人工智能到吵闹的亚马逊无人机，这些都是 2026 年我们都离不开的技术。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "zh": "一份具有里程碑意义的报告预测人工智能将在 2030 年终结。我们检查了它是否步入正轨",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "The technical forecasts in “AI 2027” are mostly accurate. But we’ll see if its wilder predictions are prescient or science fiction.",
+      "zh": "《AI 2027》中的技术预测大多是准确的。但我们会看看它的更疯狂的预测是有先见之明还是科幻小说。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in the wake of",
+      "surface": "In the wake of",
+      "context_en": "In the wake of cybersecurity’s chaotic 2026, some are revisiting a more fundamental question: Why are companies shipping such flaw-riddled software in the first place?",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "紧随…之后；在…余波中",
+      "note": "外刊高频地道搭配",
+      "para_index": 26,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "in the face of",
+      "surface": "in the face of",
+      "context_en": "The US has no law or regulation that compels companies to report flaws, and the best catalogue of defects, the Common Vulnerabilities and Exposures program …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "面对；不顾",
+      "note": "外刊高频地道搭配",
+      "para_index": 28,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "in effect",
+      "surface": "in effect",
+      "context_en": "“The whole information infrastructure of the world is in effect being upgraded right now” in response to AI, Microsoft president Brad Smith said after the recent outages on CBS’s “Face the Nation.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "实际上；生效中",
+      "note": "外刊高频地道搭配",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "vulnerability",
+      "surface": "vulnerability",
+      "context_en": "In the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cyberattack.",
+      "phonetic": "/ˌvʌlnəɹəˈbɪlɪti/",
+      "pos": "n.",
+      "meaning_zh": "容易受到攻击或伤害；虚弱或防御不力的状态或状况。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "cyberattack",
+      "surface": "cyberattack",
+      "context_en": "In the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cyberattack.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "通过计算机网络（例如互联网）进行的攻击或入侵，通常用于间谍目的",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "government",
+      "surface": "government",
+      "context_en": "Not even the world’s biggest companies or government agencies were immune.",
+      "phonetic": "/ˈɡʌvə(n)mənt/",
+      "pos": "n.",
+      "meaning_zh": "有权制定和/或执行法律以控制国家、土地、人民或组织的机构。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "ai-discovered",
+      "surface": "AI-discovered",
+      "context_en": "Over a single week in November, outages related to software updates—some rushed out to fix AI-discovered flaws—hit Microsoft, Amazon Web Services, JPMorgan Chase, Apple, United Airlines, the National Security Agency, and the Federal Aviation Administration …",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "人工智能发现的",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "administration",
+      "surface": "Administration",
+      "context_en": "Over a single week in November, outages related to software updates—some rushed out to fix AI-discovered flaws—hit Microsoft, Amazon Web Services, JPMorgan Chase, Apple, United Airlines, the National Security Agency, and the Federal Aviation Administration …",
+      "phonetic": "/ədˌmɪnəˈstɹeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "管理行为；公共事务政府；在处理事务时提供的服务或承担的职责；进行任何办公室或工作；方向。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "nationwide",
+      "surface": "nationwide",
+      "context_en": "Over a single week in November, outages related to software updates—some rushed out to fix AI-discovered flaws—hit Microsoft, Amazon Web Services, JPMorgan Chase, Apple, United Airlines, the National Security Agency, and the Federal Aviation Administration …",
+      "phonetic": "/ˌneɪ.ʃənˈwaɪd/",
+      "pos": "adjective",
+      "meaning_zh": "扩展到整个国家。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "encryption",
+      "surface": "encryption",
+      "context_en": "In December, rumors spread that AI had broken encryption that secures the internet.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "模糊信息的过程，使其在没有特殊知识、密钥文件或密码的情况下无法读取。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "discoveries",
+      "surface": "discoveries",
+      "context_en": "(While the discoveries appear to involve a widely used encryption technique, OpenAI and Anthropic assert these don’t pose any imminent danger.) And just a few days later …",
+      "phonetic": "/dɪsˈkʌvəɹiz/",
+      "pos": "noun",
+      "meaning_zh": "发现了一些东西。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "unemployment",
+      "surface": "unemployment",
+      "context_en": "(While the discoveries appear to involve a widely used encryption technique, OpenAI and Anthropic assert these don’t pose any imminent danger.) And just a few days later …",
+      "phonetic": "/ʌn.ɪmˈplɔɪ.mənt/",
+      "pos": "n.",
+      "meaning_zh": "没有工作的状态；失业。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "Over a single week in November, outages related to software updates—some rushed out to fix AI-discovered flaws—hit Microsoft, Amazon Web Services, JPMorgan Chase, Apple, United Airlines, the National Security Agency, and the Federal Aviation Administration, which grounded flights nationwide.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 39 词",
+      "zh": "11 月份的一周内，与软件更新相关的中断（其中一些软件更新是为了修复人工智能发现的缺陷）袭击了微软、亚马逊网络服务、摩根大通、苹果、联合航空、国家安全局和联邦航空管理局，导致全国范围内的航班停飞。"
+    },
+    {
+      "id": "s2",
+      "para_index": 1,
+      "en": "(While the discoveries appear to involve a widely used encryption technique, OpenAI and Anthropic assert these don’t pose any imminent danger.) And just a few days later, we learned of AI attacks on at least 17 states’ unemployment systems and a reported breach at US Cyber Command, the military's own cyber force.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (while) · 共 52 词",
+      "zh": "（虽然这些发现似乎涉及广泛使用的加密技术，但 OpenAI 和 Anthropic 声称这些不会构成任何迫在眉睫的危险。）仅仅几天后，我们了解到人工智能对至少 17 个州的失业系统进行了攻击，并且据报道美国网络司令部（军方自己的网络部队）遭到了入侵。"
+    },
+    {
+      "id": "s3",
+      "para_index": 2,
+      "en": "Existing AI models like Anthropic’s Mythos are already “an amalgamation of every hacker, every security researcher that’s ever existed,” Chris Krebs, the former head of CISA, the US government’s cybersecurity agency, said on the PBS News Hour in November.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 39 词",
+      "zh": "美国政府网络安全机构 CISA 前负责人克里斯·克雷布斯 (Chris Krebs) 在 11 月份的 PBS 新闻一小时节目中表示，像 Anthropic 的 Mythos 这样的现有人工智能模型已经是“有史以来每一位黑客、每一位安全研究人员的融合体”。"
+    },
+    {
+      "id": "s4",
+      "para_index": 3,
+      "en": "“All AI is doing is shining a brighter light on these vulnerabilities that have been there for years,” says Bob Lord, an enterprise security chief and former head of CISA’s “Secure by Design” program.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 34 词",
+      "zh": "企业安全主管、CISA“安全设计”计划前负责人鲍勃·洛德 (Bob Lord) 表示：“人工智能所做的一切都是为了揭露这些多年来一直存在的漏洞。”"
+    }
+  ],
+  "translation_backend": "google_free"
+}

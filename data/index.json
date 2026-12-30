@@ -1,7 +1,80 @@
 {
-  "generated_at": "2026-12-29T01:38:41+00:00",
-  "count": 109,
+  "generated_at": "2026-12-30T01:40:44+00:00",
+  "count": 114,
   "articles": [
+    {
+      "id": "2026-12-29-mit-technology-review-four-predictions-for-cybersecurity-in-2027",
+      "url_hash": "3c17f70106ddce439a28d1f557da0948831248c155420c38cd159c39afc7ed7c",
+      "canonical_url": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027",
+      "title": "Four predictions for cybersecurity in 2027",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-29",
+      "updated_at": "2026-12-30T01:40:44+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 2085,
+      "read_time_min": 11,
+      "tags": [
+        "Computing",
+        "APP",
+        "AI"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "news-brief",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/cybersecurity27d.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-29-hacker-news-top-times-the-us-military-tried-to-shoot-down-the-planet-venus",
+      "url_hash": "7afdab6925373a3894190c63eb701234bbbdab95eb7b6e2f1d7394d4eccd8c5d",
+      "canonical_url": "https://news.txst.edu/research-and-innovation/2026/us-military-tried-to-shoot-down-the-planet-venus.html",
+      "title": "Times the US military tried to shoot down the planet Venus",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-29",
+      "updated_at": "2026-12-30T01:40:44+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 1063,
+      "read_time_min": 6,
+      "tags": [
+        "AI & Tech",
+        "Long Read"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "deep-dive",
+      "cover_image": "https://docs.gato.txst.edu/779096/w/2000/iHFK-55BSw1T/Figure%2010%20Bullet%20Cluster%20NASA%2011235x4714%2010MB.jpg",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-29-the-verge-the-movies-we-couldnt-stop-talking-about-in-2026",
+      "url_hash": "b0a03eb6cb41adb4d637691500113baf84f7043648f163ca866b733dfc3422af",
+      "canonical_url": "https://www.theverge.com/entertainment/1055966/2026-movies-best-most-important",
+      "title": "The movies we couldn’t stop talking about in 2026",
+      "editorial_note": "",
+      "source": "The Verge",
+      "source_id": "the-verge",
+      "published_at": "2026-12-29",
+      "updated_at": "2026-12-30T01:40:44+00:00",
+      "score": 8.6,
+      "difficulty": "B1",
+      "word_count": 1501,
+      "read_time_min": 8,
+      "tags": [
+        "Entertainment",
+        "Film"
+      ],
+      "primary_category": "culture-ideas",
+      "content_type": "deep-dive",
+      "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/BEST-MOVIES.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
     {
       "id": "2026-12-28-mit-technology-review-this-invisible-light-could-make-indoor-air-safer",
       "url_hash": "96de70943807ba4fc6977c66eb95ba70ad093107dc9a83abc45c4e5994baa05c",
@@ -24,6 +97,32 @@
       "primary_category": "science",
       "content_type": "explainer",
       "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/jinhwajang_f1.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-28-mit-technology-review-whats-next-in-space-for-2027",
+      "url_hash": "a2133789e34173468ac5de5b0872c62973300175c36338cc58c74ba4a9aa4c00",
+      "canonical_url": "https://www.technologyreview.com/2026/12/28/1154199/whats-next-in-space-for-2027",
+      "title": "What’s next in space for 2027",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-28",
+      "updated_at": "2026-12-30T01:40:44+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 1101,
+      "read_time_min": 6,
+      "tags": [
+        "Nasa",
+        "Artemis",
+        "Moon",
+        "Astronauts"
+      ],
+      "primary_category": "science",
+      "content_type": "deep-dive",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/Artemis_III_SLS_Core_Stage_Integration_KSC-20261026-PH-FMX01_0024.jpg?resize=1200,600",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -2682,6 +2781,30 @@
       "primary_category": "world-affairs",
       "content_type": "explainer",
       "cover_image": "https://images.theconversation.com/files/773277/original/file-20261120-62-6lf57l.jpg?ixlib=rb-4.1.1&rect=0%2C252%2C2165%2C1082&q=45&auto=format&w=1356&h=668&fit=crop",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-11-20-quanta-magazine-network-researchers-nail-down-theory-of-perfect-resilience",
+      "url_hash": "4745835fdb4923e5846abc25c199c1a82b4c36472ce1a8860b7ed1cdfccba6bb",
+      "canonical_url": "https://www.quantamagazine.org/network-researchers-nail-down-theory-of-perfect-resilience-20261120",
+      "title": "Network Researchers Nail Down Theory of ‘Perfect Resilience’",
+      "editorial_note": "",
+      "source": "Quanta Magazine",
+      "source_id": "quanta",
+      "published_at": "2026-11-20",
+      "updated_at": "2026-12-30T01:40:44+00:00",
+      "score": 8.36,
+      "difficulty": "B1",
+      "word_count": 1760,
+      "read_time_min": 9,
+      "tags": [
+        "General",
+        "Long Read"
+      ],
+      "primary_category": "general",
+      "content_type": "deep-dive",
+      "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/11/net-resilience-cr.DVDP-Social.jpg",
       "vocab_count": 12,
       "parser_mode": "rule"
     }
