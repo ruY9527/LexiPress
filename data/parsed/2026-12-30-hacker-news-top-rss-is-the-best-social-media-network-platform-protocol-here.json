@@ -1,0 +1,325 @@
+{
+  "id": "2026-12-30-hacker-news-top-rss-is-the-best-social-media-network-platform-protocol-here",
+  "url_hash": "5caebb96f7eb1f69877b93c655342d954ab2f4b034f8546bb513c0a56a39e7d9",
+  "title": "RSS is the best social media network/platform/protocol, here's why",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "speckx",
+  "published_at": "2026-12-30",
+  "original_url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
+  "cover_image": "",
+  "local_cover": "",
+  "local_media": {},
+  "tags": [
+    "Culture & Ideas",
+    "Explainer"
+  ],
+  "primary_category": "culture-ideas",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 1014,
+  "read_time_min": 6,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-31T01:30:34+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "RSS is the best social media network/platform/protocol, here's why",
+    "takeaways": [
+      "RSS is the best social media network/platform/protocol, here's why",
+      "I particularly notice this when I’m cycling home from work. I feel so much more a part of the world around me, and my c…",
+      "So yeah, I’ll be looking at writing more in the new year. I really enjoy reading The International Freebooter, where I’…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-30。",
+    "structure": "全文 16 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "RSS is the best social media network/platform/protocol, here's why",
+      "zh": "RSS 是最好的社交媒体网络/平台/协议，原因如下",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "I’m coming around to the idea that all social networks are bad. I think this is partly due to the sheer vastness of them. I don’t think human beings are really designed for a town square the size of the entire human race.",
+      "zh": "我开始认识到所有社交网络都是不好的。我认为这部分是由于它们的数量庞大。我不认为人类真的是为整个人类规模的城镇广场而设计的。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "I think a lot about things that reduce our humanity: ideas and inventions that start out as tools of liberation, but soon become our shackles. I think one of the earliest of these inventions might be the clock. Something that allowed us to know exactly what time of day it was. No more waiting around for things to happen! But soon this becomes a prison of rigidity, forcing us to be as productive as possible with the time we have.",
+      "zh": "我思考了很多削弱我们人性的事情：最初作为解放工具的想法和发明，但很快就成为我们的枷锁。我认为最早的发明之一可能是时钟。让我们能够准确地知道现在是什么时间的东西。不再需要等待事情发生！但很快这就变成了僵化的监狱，迫使我们利用现有的时间尽可能提高工作效率。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "I’ve also heard this argument made about the automobile. As it became available to working-class people, suddenly we could go on trips, work further away from home, and see friends and family whenever we wanted. But it wasn’t long before this freedom became the expectation of spending two hours in traffic just to get to work. I see it every day at work, and it blows my mind how we’ve come to accept and put up with how mad this all is. For the past 70-or-so years, we’ve just built our world on the assumption that everyone is going to drive, doing away with walkable towns. The madness deepens when you hear certain conspiracy theorists proclaim that a return to any kind of walkable environment is a UN conspiracy.",
+      "zh": "我也听过关于汽车的这种争论。随着它可供工薪阶层人士使用，我们突然可以去旅行，在离家更远的地方工作，并随时可以见到朋友和家人。但没过多久，这种自由就变成了在交通上花两个小时去上班的期望。我每天在工作中都会看到这种情况，这让我大吃一惊，我们竟然能够接受并忍受这一切是多么疯狂。在过去的 70 多年里，我们的世界建立在每个人都会开车的假设之上，从而废除了适合步行的城镇。当你听到某些阴谋论者宣称恢复任何适合步行的环境都是联合国的阴谋时，你的疯狂就会加深。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Further to those, we also have the internet, internet phones, and social media. I loved the 56k days of the internet, where every day was an adventure, discovering new technologies and making friends. Before you know it, we’re dodging abuse and scams online, letting AI poison our culture, and becoming ever more connected to billionaire-controlled media, until we’ve siloed an interconnected world of humans into fiefdoms controlled by six mega-corporations. Worse still, a huge number of jobs now rely on you interacting with these very systems and companies. The inescapable noose tightens.",
+      "zh": "除此之外，我们还有互联网、网络电话和社交媒体。我喜欢在互联网上度过的 56,000 天，每天都是一次冒险，发现新技术并结交朋友。在你不知不觉中，我们正在躲避网上的虐待和诈骗，让人工智能毒害我们的文化，并与亿万富翁控制的媒体联系越来越紧密，直到我们将相互联系的人类世界隔离成由六家大型企业控制的领地。更糟糕的是，现在大量工作都依赖于您与这些系统和公司的交互。无法逃脱的绞索收紧了。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "LLMs might be the latest accelerant to this trend, but we’re still uncovering it all. It’s already clear to see how they seek to further remove humanity from wider society.",
+      "zh": "法学硕士可能是这一趋势的最新推动者，但我们仍在揭开这一切。人们已经清楚地看到他们如何寻求进一步将人性从更广泛的社会中消除。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "I’m not playing the role of a Luddite here. There are countless inventions which have improved our lives in meaningful ways, but every now and then something comes along which changes the fundamental fabric of our lives together.",
+      "zh": "我不是在这里扮演勒德分子的角色。有无数的发明以有意义的方式改善了我们的生活，但时不时会有一些发明改变我们生活的基本结构。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "As a general rule of thumb, I have an optimistic view of the human race, but I think we see the best of ourselves when we’re at our most human. And I think the wealthy and powerful have a constant interest in stripping us of our humanity. I think that, all too often in the modern day, everything moves so fast, especially when it comes to culture and content. Apps on our phones allow us to make impulse purchases, place sports bets, or do any number of other things at a moment’s notice, without taking a beat to moderate ourselves. I think taking the time to slow down allows us to process the world around us better and engage with it on a deeper level.",
+      "zh": "一般来说，我对人类抱有乐观的看法，但我认为，当我们处于最人性的状态时，我们会看到最好的自己。我认为富人和有权势的人一直有兴趣剥夺我们的人性。我认为，在现代，一切都变化得如此之快，尤其是在文化和内容方面。手机上的应用程序使我们能够立即进行冲动购物、进行体育投注或做任何其他事情，而无需花时间来调节自己。我认为花时间放慢脚步可以让我们更好地处理周围的世界，并更深入地参与其中。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "I particularly notice this when I’m cycling home from work. I feel so much more a part of the world around me, and my community, when I’m cycling through it. By contrast, I feel so closed off and isolated when driving a car. The convenience of it all has come at a deeper cost.",
+      "zh": "当我下班骑自行车回家时，我特别注意到这一点。当我骑自行车穿过周围的世界和社区时，我感觉自己更像是我周围世界的一部分。相比之下，开车时我感到非常封闭和孤立。这一切的便利却付出了更深的代价。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "So what about RSS?",
+      "zh": "那么 RSS 又如何呢？",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "To me, RSS is the modern web at a more sensible pace. There have been times when I’ve overloaded on RSS feeds and had too much stuff thrown at me, but a little pruning of my feeds has allowed me to find a nice pace of content. I read most of my stuff on the dreaded mobile, but I feel it’s more about reading on the go than any kind of doomscrolling.",
+      "zh": "对我来说，RSS 是一种更合理的现代网络。有时候，我的 RSS 提要超载，并且有太多的东西扔给我，但对我的提要进行一些修剪让我找到了一个不错的内容节奏。我的大部分内容都是在可怕的手机上阅读的，但我觉得这更多的是在旅途中阅读，而不是任何类型的末日卷轴。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "I follow a mix of friends, smolwebTM bloggers, and tech and local news sites. It’s much nicer to take the time to read a considered piece of writing than some hot-takeTM or showerthoughtTM. Someone has actually thought about what they wanted to write, and in a day when everyone’s obsessing over the brain rot of short-form video, the more peaceful path of prose is just more pleasant and feels mentally healthier.",
+      "zh": "我关注的朋友包括 smolwebTM 博主以及科技和当地新闻网站。花时间阅读一篇经过深思熟虑的文章比一些急躁的想法或淋浴的想法要好得多。有人真正思考过自己想写什么，在每个人都沉迷于短视频的大脑腐烂的今天，更平和的散文之路只会更令人愉悦，感觉精神更健康。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "As much as I love the Fediverse, I still feel it can be a little too fast-moving. I’m not sure our human minds are capable of understanding a town square of millions of people. I feel we do best as a collection of smaller communities. Fedi solves many of corporate social media’s problems, but some issues are more inherent to the social media paradigm.",
+      "zh": "尽管我很喜欢 Fediverse，但我仍然觉得它的发展有点太快了。我不确定我们人类的思维是否能够理解数百万人的城镇广场。我觉得我们作为较小社区的集合做得最好。 Fedi 解决了企业社交媒体的许多问题，但有些问题是社交媒体范式所固有的。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "I also feel that the fact it’s trivial to write a little program that generates RSS, whereas ActivityPub has so many more steps and features, means that you can realistically only self-host it by running a fairly sizeable piece of server software. When it came to hosting my own videos, I found it much easier to piece something together myself than to deal with the complexity of PeerTube.",
+      "zh": "我还认为，编写一个生成 RSS 的小程序很简单，而 ActivityPub 有更多的步骤和功能，这意味着您实际上只能通过运行相当大的服务器软件来自行托管它。当谈到托管我自己的视频时，我发现自己拼凑一些东西比处理 PeerTube 的复杂性要容易得多。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Another thing I enjoy about RSS is that you don’t really get notifications. Or, for any particular feed, notifications are specifically opt-in. There’s also no way for people to ping you. If you want to reply to a post, do it on your own blog and write a considered response. It feels like there’s an old-timey charm to that, akin to letter writing. Slower, more deliberate, more thoughtful.",
+      "zh": "我喜欢 RSS 的另一件事是你不会真正收到通知。或者，对于任何特定的提要，通知是专门选择加入的。人们也无法对您进行 ping 操作。如果您想回复帖子，请在您自己的博客上回复并写下经过深思熟虑的回复。感觉就像写信一样有一种古老的魅力。更慢，更深思熟虑，更深思熟虑。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "So yeah, I’ll be looking at writing more in the new year. I really enjoy reading The International Freebooter, where I’ve collated the RSS feeds of several of us from the Freebooters Discord into a single feed, with each post linking back to its original source. There’s just so much you can do with it. Maybe this is the social network I’ve been looking for.",
+      "zh": "所以是的，我会在新的一年里写更多的东西。我真的很喜欢阅读 The International Freebooter，在那里我将 Freebooters Discord 中我们几个人的 RSS 提要整理成一个提要，每个帖子都链接回其原始来源。您可以用它做很多事情。也许这就是我一直在寻找的社交网络。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "put up with",
+      "surface": "put up with",
+      "context_en": "I see it every day at work, and it blows my mind how we’ve come to accept and put up with how mad this all is.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "忍受；容忍",
+      "note": "外刊高频地道搭配",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "rely on",
+      "surface": "rely on",
+      "context_en": "Worse still, a huge number of jobs now rely on you interacting with these very systems and companies.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "依靠；取决于",
+      "note": "外刊高频地道搭配",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "rule of thumb",
+      "surface": "rule of thumb",
+      "context_en": "As a general rule of thumb, I have an optimistic view of the human race, but I think we see the best of ourselves when we’re at our most human.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "经验法则",
+      "note": "外刊高频地道搭配",
+      "para_index": 7,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "inventions",
+      "surface": "inventions",
+      "context_en": "I think a lot about things that reduce our humanity: ideas and inventions that start out as tools of liberation, but soon become our shackles.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "发明",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "liberation",
+      "surface": "liberation",
+      "context_en": "I think a lot about things that reduce our humanity: ideas and inventions that start out as tools of liberation, but soon become our shackles.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "解放的行为或被解放的状态。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "productive",
+      "surface": "productive",
+      "context_en": "But soon this becomes a prison of rigidity, forcing us to be as productive as possible with the time we have.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "富有成效的",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "automobile",
+      "surface": "automobile",
+      "context_en": "I’ve also heard this argument made about the automobile.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "汽车",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "working-class",
+      "surface": "working-class",
+      "context_en": "As it became available to working-class people, suddenly we could go on trips, work further away from home, and see friends and family whenever we wanted.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "工人阶级",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "expectation",
+      "surface": "expectation",
+      "context_en": "But it wasn’t long before this freedom became the expectation of spending two hours in traffic just to get to work.",
+      "phonetic": "/ɛkspɛkˈteɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "期待或盼望某件事即将发生的行为或状态。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "assumption",
+      "surface": "assumption",
+      "context_en": "For the past 70-or-so years, we’ve just built our world on the assumption that everyone is going to drive, doing away with walkable towns.",
+      "phonetic": "/əˈsʌmp.ʃən/",
+      "pos": "n.",
+      "meaning_zh": "承担、承担或承担自己的行为；采取或采用的行为。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "conspiracy",
+      "surface": "conspiracy",
+      "context_en": "The madness deepens when you hear certain conspiracy theorists proclaim that a return to any kind of walkable environment is a UN conspiracy.",
+      "phonetic": "/kənˈspɪɹəsi/",
+      "pos": "noun",
+      "meaning_zh": "两个或两个以上的人（称为共谋者）秘密工作以实现某种目标的行为，通常被理解为具有负面含义。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "environment",
+      "surface": "environment",
+      "context_en": "The madness deepens when you hear certain conspiracy theorists proclaim that a return to any kind of walkable environment is a UN conspiracy.",
+      "phonetic": "/-mɪnt/",
+      "pos": "n.",
+      "meaning_zh": "特定感兴趣项目的周围环境及其影响。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 2,
+      "en": "I think a lot about things that reduce our humanity: ideas and inventions that start out as tools of liberation, but soon become our shackles.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 25 词",
+      "zh": "我思考了很多削弱我们人性的事情：最初作为解放工具的想法和发明，但很快就成为我们的枷锁。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "As it became available to working-class people, suddenly we could go on trips, work further away from home, and see friends and family whenever we wanted.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "随着它可供工薪阶层人士使用，我们突然可以去旅行，在离家更远的地方工作，并随时可以见到朋友和家人。"
+    },
+    {
+      "id": "s3",
+      "para_index": 3,
+      "en": "I see it every day at work, and it blows my mind how we’ve come to accept and put up with how mad this all is.",
+      "structure": "并列/分句结构 · 共 26 词",
+      "zh": "我每天在工作中都会看到这种情况，这让我大吃一惊，我们竟然能够接受并忍受这一切是多么疯狂。"
+    },
+    {
+      "id": "s4",
+      "para_index": 3,
+      "en": "For the past 70-or-so years, we’ve just built our world on the assumption that everyone is going to drive, doing away with walkable towns.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 24 词",
+      "zh": "在过去的 70 多年里，我们的世界建立在每个人都会开车的假设之上，从而废除了适合步行的城镇。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

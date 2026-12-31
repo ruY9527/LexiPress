@@ -1,0 +1,376 @@
+{
+  "id": "2026-12-30-hacker-news-top-ibm-ends-u-s-visa-sponsorship-for-most-positions-in-its-cons",
+  "url_hash": "0454ada1f75e0e90918bf88aa8e6692a8dfdb1ebd9af834ff6afb0a4d7eed2e3",
+  "title": "IBM ends U.S. visa sponsorship for most positions in its consulting division",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "duhast",
+  "published_at": "2026-12-30",
+  "original_url": "https://www.lawcommentary.com/articles/ibm-visa-green-card-sponsorship-december-31-deadline",
+  "cover_image": "https://lawcommentary.sfo3.cdn.digitaloceanspaces.com/.cache/articles/01MAXMKWQN7VANSB1EQBWKW8JJ.jpeg/806d1cb4d0a91454",
+  "local_cover": "media/2026-12-30-hacker-news-top-ibm-ends-u-s-visa-sponsorship-for-most-positions-in-its-cons/cover.webp",
+  "local_media": {
+    "https://lawcommentary.sfo3.cdn.digitaloceanspaces.com/.cache/articles/01MAXMKWQN7VANSB1EQBWKW8JJ.jpeg/806d1cb4d0a91454": "media/2026-12-30-hacker-news-top-ibm-ends-u-s-visa-sponsorship-for-most-positions-in-its-cons/cover.webp"
+  },
+  "tags": [
+    "Policy",
+    "Business & Econ"
+  ],
+  "primary_category": "business-econ",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 1037,
+  "read_time_min": 6,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-31T01:30:57+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "IBM employees affected by the company's decision to end U.S. visa and green card sponsorship for most sponsored positions in its consulting division have until December 31, 2026, to continue working for the company abro…",
+    "takeaways": [
+      "IBM employees affected by the company's decision to end U.S. visa and green card sponsorship for most sponsored positio…",
+      "Bridget studied Communications and Marketing at California State University, Long Beach. She also has experience in the…",
+      "More about Trump Administration Blocks Microsoft, Adobe From Green Card Program Over Alleged Fraud »"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-30。",
+    "structure": "全文 22 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "IBM employees affected by the company's decision to end U.S. visa and green card sponsorship for most sponsored positions in its consulting division have until December 31, 2026, to continue working for the company abroad or leave. The deadline puts foreign workers who rely on employer sponsorship at risk of losing both their jobs and their ability to remain in the United States.",
+      "zh": "IBM 决定终止其咨询部门大多数受赞助职位的美国签证和绿卡赞助，受到影响的 IBM 员工必须在 2026 年 12 月 31 日之前继续在国外为该公司工作，否则就会离开。这个最后期限使依赖雇主担保的外国工人面临失去工作和留在美国的能力的风险。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "The technology company confirmed the policy change on November 10, citing a decline in its use of skilled-worker visa programs over several years, along with changes in the availability of qualified workers and the needs of its clients. IBM Consulting employs more than 150,000 people worldwide, but the company has not disclosed how many workers are affected.",
+      "zh": "该科技公司于 11 月 10 日确认了这一政策变化，理由是多年来技术工人签证计划的使用有所下降，而且合格工人的供应情况和客户需求也发生了变化。 IBM Consulting 在全球拥有超过 15 万名员工，但该公司尚未透露有多少员工受到影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Under an internal directive circulated to managers in November, affected employees were given the option of accepting positions outside the United States or leaving IBM by the end of the year. Those who decline relocation have reportedly been offered three months of severance, with December 31 designated as their final working day.",
+      "zh": "根据 11 月份向经理们发出的内部指令，受影响的员工可以选择接受美国境外的职位或在年底前离开 IBM。据报道，那些拒绝搬迁的人将获得三个月的遣散费，12 月 31 日被指定为最后一个工作日。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Across the technology sector, employer-sponsored immigration has come under increased scrutiny from the Trump administration. In October, the Department of Labor suspended Microsoft, Adobe and several technology consulting firms from the Permanent Labor Certification (PERM)A U.S. Department of Labor certification used in many employment-based permanent immigration cases to establish that qualifying U.S. workers are unavailable for a particular job opportunity and that employing the foreign worker will not adversely affect wages and working conditions of similarly employed U.S. workers.Read more → program, a process required before many employers can sponsor workers for employment-based green cards.",
+      "zh": "在整个科技行业，雇主资助的移民受到了特朗普政府更严格的审查。 10 月，美国劳工部暂停了微软、Adobe 和几家技术咨询公司的永久劳工认证 (PERM) 的资格。PERM 是美国劳工部在许多基于就业的永久移民案件中使用的一种认证，旨在确定合格的美国工人无法获得特定的工作机会，并且雇用外国工人不会对类似就业的美国工人的工资和工作条件产生不利影响。阅读更多 → 计划，这是许多雇主担保工人获得基于就业的绿卡之前所需的程序。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "For employees who hold H-1B VisaA United States nonimmigrant visa classification that permits eligible foreign nationals to perform temporary services in qualifying specialty occupations or other designated H-1B employment, generally through a petition filed by a qualifying U.S. employer.Read more →, the end of their U.S. employment does not necessarily mean they must leave the country on December 31. Federal immigration regulations allow qualifying workers and their dependents a discretionary grace period of up to 60 days following the termination of employment, or until their authorized stay expires, whichever comes first. The Department of Homeland Security proposed eliminating the 60-day grace period in September, but the existing rule remains in effect.",
+      "zh": "对于持有 H-1B 签证的员工，美国非移民签证分类允许合格的外国公民在合格的专业职业或其他指定的 H-1B 就业中提供临时服务，通常是通过合格的美国雇主提交的请愿书。了解更多→，他们在美国的就业结束并不一定意味着他们必须在 12 月 31 日离开该国。联邦移民法规允许合格的工人及其家属在雇用终止后最多 60 天的酌情宽限期，或直到他们的授权居留到期，以先到者为准。国土安全部在 9 月份提议取消 60 天的宽限期，但现有规则仍然有效。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "During that period, eligible H-1B workers may move to another employer that files a petition on their behalf or apply to change to another immigration status. U.S. Citizenship and Immigration Services allows qualifying H-1B workers to begin employment with a new sponsoring company once the required petition has been properly filed, rather than waiting for its approval.",
+      "zh": "在此期间，符合资格的 H-1B 工人可以转移到代表他们提交申请的另一家雇主或申请更改为另一种移民身份。一旦正确提交了所需的申请，美国公民及移民服务局就允许符合资格的 H-1B 工人开始在新的担保公司就业，而不是等待其批准。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Workers pursuing employment-based green cards face a separate set of immigration rules. Those whose applications for permanent residency have been pending for at least 180 days and who have a valid underlying immigrant petition may be able to continue the process through a new qualifying job in the same or a similar occupation.",
+      "zh": "寻求就业绿卡的工人面临一套单独的移民规则。那些永久居留申请已等待至少 180 天且拥有有效的基础移民申请的人可能能够通过相同或类似职业的新的合格工作继续该过程。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "An approved immigrant petition may also remain valid after an employer withdraws its sponsorship if certain conditions are met, allowing the worker to retain their place in the green card queue. Depending on the stage of the immigration process, however, a new employer may need to file a new petition or obtain a new labor certification.",
+      "zh": "如果满足某些条件，在雇主撤回赞助后，批准的移民申请也可能仍然有效，从而允许工人保留在绿卡队列中的位置。然而，根据移民程序的阶段，新雇主可能需要提交新的请愿书或获得新的劳工证。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Permanent residents who have already received their green cards are not subject to the same employer sponsorship requirements. Losing a job does not, on its own, terminate Lawful Permanent Resident (LPR)A noncitizen who has been lawfully granted the privilege of residing permanently in the United States under immigration law, generally with authorization to work and a potential pathway to naturalization.Read more →.",
+      "zh": "已经收到绿卡的永久居民不受相同雇主担保要求的约束。失去工作本身并不终止合法永久居民 (LPR) 根据移民法被合法授予在美国永久居住特权的非公民，通常具有工作授权和入籍的潜在途径。阅读更多→。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Federal law also requires employers that dismiss H-1B workers before the end of their authorized period of stay to cover reasonable return transportation costs abroad. The requirement does not generally apply when a worker voluntarily resigns.",
+      "zh": "联邦法律还要求雇主在授权居留期限结束前解雇 H-1B 员工，以支付合理的回国交通费用。当工人自愿辞职时，该要求通常不适用。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Qualifying employees whose U.S. employment officially ends on December 31 could begin their grace period on January 1, 2027. USCIS generally determines the termination date based on the last day for which a worker is paid a salary or wage.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Bridget studied Communications and Marketing at California State University, Long Beach. She also has experience in the live music events industry, which has allowed her to travel to festivals around the world. During this period, she acquired valuable expertise in branding, marketing, event planning, and public relations.",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "As many as 700,000 taxpayers could lose access to up to $2.6 billion in federal tax credits annually under final regulations released Monday, December 21, 2026, by the U.S. Treasury Department and Internal Revenue Service (IRS). The restrictions extend to certain immigrants who live and work legally in the United...",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "More about IRS Finalizes Tax Credit Restrictions for Immigrants »",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "The U.S. Department of Labor proposed new restrictions on employment-based green cards on November 16, 2026, requiring companies to expand recruitment of American workers, limiting sponsorship following layoffs and eliminating exemptions for certain healthcare professionals.The proposed overhaul of the Permanent Labor Certification (PERM) program would affect employers seeking to sponsor...",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "More about Labor Department Proposes Stricter Green Card Rules for U.S. Employers »",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "A federal judge in Massachusetts has temporarily blocked the Trump administration's restrictions on internships for international students, finding that immigration officials abruptly reversed a 35-year-old policy without explaining the change or considering its impact on universities.U.S. District Judge Julia E. Kobick issued the ruling Tuesday, November 17, 2026, suspending two...",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "More about Federal Judge Blocks Trump Restrictions on International Student Internships »",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "The Department of Homeland Security finalized a rule Wednesday ending automatic work permit extensions for certain immigrants awaiting renewal approval, leaving affected workers at risk of losing their authorization to work while federal officials process their applications.Published October 14, 2026, the final regulation permanently adopts restrictions that took effect under...",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "More about DHS Finalizes Rule Ending Automatic Work Permit Extensions for Immigrants »",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "The Trump administration has blocked Microsoft, Adobe, and six other major technology companies from a federal green-card sponsorship program, halting new applications and freezing pending cases as Vice President JD Vance accuses the companies of abusing the immigration system.Labor Secretary Keith Sonderling announced the suspensions on October 8, 2026, saying...",
+      "zh": "特朗普政府已阻止微软、Adobe 和其他六家主要科技公司参与联邦绿卡赞助计划，停止新申请并冻结未决案件，因为副总统 JD 万斯指责这些公司滥用移民制度。劳工部长基思·桑德林 (Keith Sonderling) 于 2026 年 10 月 8 日宣布暂停，并表示……",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "More about Trump Administration Blocks Microsoft, Adobe From Green Card Program Over Alleged Fraud »",
+      "zh": "更多关于特朗普政府因涉嫌欺诈而阻止微软、Adobe 参与绿卡计划的更多信息 »",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "rely on",
+      "surface": "rely on",
+      "context_en": "The deadline puts foreign workers who rely on employer sponsorship at risk of losing both their jobs and their ability to remain in the United States.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "依靠；取决于",
+      "note": "外刊高频地道搭配",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "in effect",
+      "surface": "in effect",
+      "context_en": "The Department of Homeland Security proposed eliminating the 60-day grace period in September, but the existing rule remains in effect.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "实际上；生效中",
+      "note": "外刊高频地道搭配",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "sponsorship",
+      "surface": "sponsorship",
+      "context_en": "IBM employees affected by the company's decision to end U.S. visa and green card sponsorship for most sponsored positions in its consulting division have until December 31, 2026, to continue working for the company abroad or leave.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "作为担保人的状态或做法。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "consulting",
+      "surface": "consulting",
+      "context_en": "IBM employees affected by the company's decision to end U.S. visa and green card sponsorship for most sponsored positions in its consulting division have until December 31, 2026, to continue working for the company abroad or leave.",
+      "phonetic": "/kənˈsʌltɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "寻求他人的意见或建议；听取建议；共同商议；商议。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "The technology company confirmed the policy change on November 10, citing a decline in its use of skilled-worker visa programs over several years, along with changes in the availability of qualified workers and the needs of its clients.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "skilled-worker",
+      "surface": "skilled-worker",
+      "context_en": "The technology company confirmed the policy change on November 10, citing a decline in its use of skilled-worker visa programs over several years, along with changes in the availability of qualified workers and the needs of its clients.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "熟练工人",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "availability",
+      "surface": "availability",
+      "context_en": "The technology company confirmed the policy change on November 10, citing a decline in its use of skilled-worker visa programs over several years, along with changes in the availability of qualified workers and the needs of its clients.",
+      "phonetic": "[əˌveɪləˈbɪlɪtɪ]",
+      "pos": "n.",
+      "meaning_zh": "可用的质量。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "circulated",
+      "surface": "circulated",
+      "context_en": "Under an internal directive circulated to managers in November, affected employees were given the option of accepting positions outside the United States or leaving IBM by the end of the year.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "绕圈或绕圈移动",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-6",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "relocation",
+      "surface": "relocation",
+      "context_en": "Those who decline relocation have reportedly been offered three months of severance, with December 31 designated as their final working day.",
+      "phonetic": "/ˌɹiːləʊˈkeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "从一个地方移动到另一个地方的行为。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "reportedly",
+      "surface": "reportedly",
+      "context_en": "Those who decline relocation have reportedly been offered three months of severance, with December 31 designated as their final working day.",
+      "phonetic": "/ɹɪˈpɔːtɪdli/",
+      "pos": "adv.",
+      "meaning_zh": "根据报道或谣言；据推测。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "designated",
+      "surface": "designated",
+      "context_en": "Those who decline relocation have reportedly been offered three months of severance, with December 31 designated as their final working day.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "标出并公布；指出；表明；展示；通过标记或描述来区分",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "employer-sponsored",
+      "surface": "employer-sponsored",
+      "context_en": "Across the technology sector, employer-sponsored immigration has come under increased scrutiny from the Trump administration.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "雇主资助",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "IBM employees affected by the company's decision to end U.S. visa and green card sponsorship for most sponsored positions in its consulting division have until December 31, 2026, to continue working for the company abroad or leave.",
+      "structure": "并列/分句结构 · 共 37 词",
+      "zh": "IBM 决定终止其咨询部门大多数受赞助职位的美国签证和绿卡赞助，受到影响的 IBM 员工必须在 2026 年 12 月 31 日之前继续在国外为该公司工作，否则就会离开。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "The deadline puts foreign workers who rely on employer sponsorship at risk of losing both their jobs and their ability to remain in the United States.",
+      "structure": "简单句结构 · 含定语/状语引导词 (who) · 共 26 词",
+      "zh": "这个最后期限使依赖雇主担保的外国工人面临失去工作和留在美国的能力的风险。"
+    },
+    {
+      "id": "s3",
+      "para_index": 1,
+      "en": "The technology company confirmed the policy change on November 10, citing a decline in its use of skilled-worker visa programs over several years, along with changes in the availability of qualified workers and the needs of its clients.",
+      "structure": "并列/分句结构 · 共 38 词",
+      "zh": "该科技公司于 11 月 10 日确认了这一政策变化，理由是多年来技术工人签证计划的使用有所下降，而且合格工人的供应情况和客户需求也发生了变化。"
+    },
+    {
+      "id": "s4",
+      "para_index": 2,
+      "en": "Under an internal directive circulated to managers in November, affected employees were given the option of accepting positions outside the United States or leaving IBM by the end of the year.",
+      "structure": "并列/分句结构 · 共 31 词",
+      "zh": "根据 11 月份向经理们发出的内部指令，受影响的员工可以选择接受美国境外的职位或在年底前离开 IBM。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

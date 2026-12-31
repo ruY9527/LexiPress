@@ -1,7 +1,57 @@
 {
-  "generated_at": "2026-12-30T01:40:44+00:00",
-  "count": 114,
+  "generated_at": "2026-12-31T01:31:57+00:00",
+  "count": 118,
   "articles": [
+    {
+      "id": "2026-12-30-mit-technology-review-here-are-the-climate-highs-and-lows-of-2026",
+      "url_hash": "33d2912f81c07753724e5fb57f3527d9359725d80f6c4cf7f39fb31403bc7a77",
+      "canonical_url": "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026",
+      "title": "Here are the climate highs and lows of 2026",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-30",
+      "updated_at": "2026-12-31T01:31:56+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 1681,
+      "read_time_min": 9,
+      "tags": [
+        "Climate change and energy",
+        "APP",
+        "Energy",
+        "Summary"
+      ],
+      "primary_category": "environment",
+      "content_type": "news-brief",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-97399039.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-30-hacker-news-top-rss-is-the-best-social-media-network-platform-protocol-here",
+      "url_hash": "5caebb96f7eb1f69877b93c655342d954ab2f4b034f8546bb513c0a56a39e7d9",
+      "canonical_url": "https://chrs.wales/posts/rss-is-the-best-social-media-networkplatformprotocol,-heres-why.html",
+      "title": "RSS is the best social media network/platform/protocol, here's why",
+      "editorial_note": "",
+      "source": "Hacker News Top",
+      "source_id": "hackernews",
+      "published_at": "2026-12-30",
+      "updated_at": "2026-12-31T01:31:57+00:00",
+      "score": 8.8,
+      "difficulty": "B1",
+      "word_count": 1014,
+      "read_time_min": 6,
+      "tags": [
+        "Culture & Ideas",
+        "Explainer"
+      ],
+      "primary_category": "culture-ideas",
+      "content_type": "explainer",
+      "cover_image": "",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
     {
       "id": "2026-12-29-mit-technology-review-four-predictions-for-cybersecurity-in-2027",
       "url_hash": "3c17f70106ddce439a28d1f557da0948831248c155420c38cd159c39afc7ed7c",
@@ -552,6 +602,31 @@
       "primary_category": "world-affairs",
       "content_type": "deep-dive",
       "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/AP22270725694999.jpg?resize=1200,600",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-23-quanta-magazine-the-year-mathematics-changed-forever",
+      "url_hash": "83fd5b29b798a7c51627a875268b5dc19ec2a2b9cfb28ad6e1c4899596e86b0b",
+      "canonical_url": "https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223",
+      "title": "The Year Mathematics Changed Forever",
+      "editorial_note": "",
+      "source": "Quanta Magazine",
+      "source_id": "quanta",
+      "published_at": "2026-12-23",
+      "updated_at": "2026-12-31T01:31:57+00:00",
+      "score": 8.3,
+      "difficulty": "B1",
+      "word_count": 599,
+      "read_time_min": 3,
+      "tags": [
+        "Mathematics",
+        "AI",
+        "History"
+      ],
+      "primary_category": "science",
+      "content_type": "news-brief",
+      "cover_image": "https://www.quantamagazine.org/wp-content/uploads/2026/12/Math-video-cr.Ibrahim-Rayinkatath-Social-1.jpg",
       "vocab_count": 12,
       "parser_mode": "rule"
     },
@@ -1321,6 +1396,31 @@
       "primary_category": "ai-tech",
       "content_type": "essay",
       "cover_image": "https://images.aeonmedia.co/images/9cc3d019-dc01-4329-9bc8-1da0389ad176/essay-f0304434-protein_illustration.jpg?width=1200&quality=75&format=jpeg",
+      "vocab_count": 12,
+      "parser_mode": "rule"
+    },
+    {
+      "id": "2026-12-15-mit-technology-review-the-download-teaching-robots-to-move-and-the-ai-clone-eco",
+      "url_hash": "076c75a52d82ae1fc027a07f1fdd00d2b11f83a8cc92b424a14dae9d0e5d9223",
+      "canonical_url": "https://www.technologyreview.com/2026/12/15/1152991/the-download-robots-learn-to-move-ai-clones",
+      "title": "The Download: Teaching robots to move and the AI clone economy",
+      "editorial_note": "",
+      "source": "MIT Technology Review",
+      "source_id": "mit-tech-review",
+      "published_at": "2026-12-15",
+      "updated_at": "2026-12-31T01:31:56+00:00",
+      "score": 9.0,
+      "difficulty": "B1",
+      "word_count": 987,
+      "read_time_min": 5,
+      "tags": [
+        "The download",
+        "AI",
+        "Economics"
+      ],
+      "primary_category": "ai-tech",
+      "content_type": "deep-dive",
+      "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/261124_robotmovement2.jpg?resize=1200,600",
       "vocab_count": 12,
       "parser_mode": "rule"
     },

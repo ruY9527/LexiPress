@@ -1,0 +1,531 @@
+{
+  "id": "2026-12-30-mit-technology-review-here-are-the-climate-highs-and-lows-of-2026",
+  "url_hash": "33d2912f81c07753724e5fb57f3527d9359725d80f6c4cf7f39fb31403bc7a77",
+  "title": "Here are the climate highs and lows of 2026",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Casey Crownhart, James Temple",
+  "published_at": "2026-12-30",
+  "original_url": "https://www.technologyreview.com/2026/12/30/1153957/climate-good-news-bad-news-2026",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-97399039.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-30-mit-technology-review-here-are-the-climate-highs-and-lows-of-2026/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-97399039.jpg?resize=1200,600": "media/2026-12-30-mit-technology-review-here-are-the-climate-highs-and-lows-of-2026/cover.webp"
+  },
+  "tags": [
+    "Climate change and energy",
+    "APP",
+    "Energy",
+    "Summary"
+  ],
+  "primary_category": "environment",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 1681,
+  "read_time_min": 9,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-31T01:29:01+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsenin…",
+    "takeaways": [
+      "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantl…",
+      "Bad news: Broken politics",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-30。",
+    "structure": "全文 47 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Covering climate change in any given year requires making sense of a mishmash of advances and setbacks. We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening climate impacts.",
+      "zh": "报道任何一年的气候变化都需要理解进步和挫折的混杂。我们不断受到技术突破、市场动荡、政策进展和气候影响恶化的新闻轰炸。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "But 2026 was a particularly whiplash-inducing year. Renewable power smashed records around the world, and support for climate action is growing in many countries. On the other hand, a heat wave devastated Europe, a collapsing Himalayan glacier likely triggered flash floods that killed thousands in Nepal, and the war in Iran sent energy markets reeling. Global temperatures continued to climb as well, surpassing 2 °C above preindustrial levels in November.",
+      "zh": "但 2026 年是特别容易受到鞭打的一年。可再生能源在世界各地打破了记录，许多国家对气候行动的支持不断增加。另一方面，热浪摧毁了欧洲，崩塌的喜马拉雅冰川可能引发山洪，导致尼泊尔数千人死亡，伊朗战争导致能源市场动荡。全球气温也继续攀升，11 月份比工业化前水平高出 2°C。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "As the year comes to a close, our senior climate reporter Casey Crownhart and senior climate editor James Temple decided to compare notes on how recent events have left them feeling about the world’s ability to grapple with one of the greatest challenges of our era. Here’s the good news, and the not-so-good news, that we followed this year.",
+      "zh": "在这一年即将结束之际，我们的高级气候记者凯西·克朗哈特和高级气候编辑詹姆斯·坦普尔决定就最近发生的事件如何让他们对世界应对我们这个时代最大挑战之一的能力进行交流。这是我们今年关注的好消息和不太好的消息。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Good news: An emissions turning point?",
+      "zh": "好消息：排放拐点？",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Global greenhouse-gas emissions are projected to fall by about 0.4% in 2026. That’s not exactly a reason to rejoice on its own: Experts say the drop is largely a short-term effect of the energy shock from the war in Iran—as fossil-fuel prices spiked, demand naturally fell. But there are still reasons to be optimistic about this measure of how the world is doing on climate change.",
+      "zh": "预计到 2026 年，全球温室气体排放量将下降约 0.4%。这本身并不是值得庆幸的理由：专家表示，排放量下降很大程度上是伊朗战争造成的能源冲击的短期影响——随着化石燃料价格飙升，需求自然下降。但仍有理由对衡量世界在气候变化方面的表现的这一指标感到乐观。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "For one, things could be a whole lot worse. Energy demand is rising around the world, but most of that new demand is being met with cleaner power sources. Low-emissions sources of energy will generate half of all electricity by 2030. EVs and solar and wind power are expected to offset between 64% and 79% of the emissions associated with increasing power demand through 2028. Cheap energy technologies are making a massive difference for our climate future.",
+      "zh": "一方面，事情可能会变得更糟。世界各地的能源需求正在上升，但大部分新需求是通过更清洁的能源来满足的。到 2030 年，低排放能源将产生一半的电力。到 2028 年，电动汽车、太阳能和风能预计将抵消 64% 至 79% 的与不断增长的电力需求相关的排放量。廉价的能源技术正在为我们的气候未来产生巨大的变化。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Another metric I’ve been paying attention to is how emissions relate to economic growth. The two used to be closely linked: More productivity and growth came with the catch of more carbon emissions. Increasingly, that is no longer true. Between 2019 and 2025, 59 countries emitted less, even as their economies grew.",
+      "zh": "我一直关注的另一个指标是排放量与经济增长的关系。两者曾经紧密相连：更高的生产力和增长伴随着更多的碳排放。越来越多的情况不再如此。 2019 年至 2025 年间，59 个国家的排放量有所减少，尽管其经济在增长。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "And if we haven’t already hit peak emissions, we’re likely quite close to the point where they start falling. China is currently the world’s biggest emitter, and its emissions may have already peaked.",
+      "zh": "如果我们还没有达到排放峰值，那么我们很可能已经非常接近排放量开始下降的点了。中国目前是世界上最大的排放国，其排放量可能已经达到峰值。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "The bottom line: We have a lot of the solutions at hand to address the climate crisis, and they’re helping to turn things around.",
+      "zh": "底线：我们手头有很多解决气候危机的解决方案，它们正在帮助扭转局面。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Bad news: Backtracking businesses",
+      "zh": "坏消息：业务回溯",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "I’ll feel somewhat encouraged if the emissions dip turns into a sustained decline. But for now, it feels more like the demand-driven decrease during the covid pandemic, after which greenhouse-gas pollution levels bounced right back.",
+      "zh": "如果排放量下降变成持续下降，我会感到有些鼓舞。但就目前而言，这更像是新冠大流行期间需求驱动的下降，之后温室气体污染水平立即反弹。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Unfortunately, I think the pile-up of negative climate news has had more of a dimming effect on my hopes for accelerating progress at the moment. Notably, it’s been incredibly disheartening for me to see many major companies either explicitly or effectively drop or dial back their climate commitments in the last few years, whether because of weakening economic conditions, the shifting political landscape, or the rising energy demands of AI data centers.",
+      "zh": "不幸的是，我认为负面气候新闻的堆积更多地削弱了我目前加速进展的希望。值得注意的是，让我感到非常沮丧的是，看到许多大公司在过去几年中明确或有效地放弃或缩减其气候承诺，无论是因为经济状况疲软、政治格局变化还是人工智能数据中心不断增长的能源需求。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Last year, numerous financial services businesses and oil and gas companies stated directly that they’re backtracking on earlier goals, including BP, Equinor, JPMorgan Chase, and Wells Fargo. Then again, I’ve never invested much climate faith in those sectors.",
+      "zh": "去年，许多金融服务企业和石油和天然气公司直接表示，他们正在放弃先前的目标，其中包括英国石油公司、挪威国家石油公司、摩根大通和富国银行。话又说回来，我从来没有在这些领域投入太多气候信心。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "But even big tech companies that were making good-faith strides on corporate climate issues, like Google and Microsoft, have allowed their greenhouse-gas emissions to surge as they scramble to keep up in the AI arms race. From 2024 to 2025, their reported climate pollution jumped 18% and 25%, respectively, which is utterly incompatible with their stated goals of achieving or exceeding net zero emissions by 2030, a little more than 1,000 days from now.",
+      "zh": "但即使是像谷歌和微软这样在企业气候问题上真诚地取得进展的大型科技公司，在争先恐后地跟上人工智能军备竞赛的过程中，也允许自己的温室气体排放量激增。从 2024 年到 2025 年，他们报告的气候污染分别跃升了 18% 和 25%，这与他们所宣称的到 2030 年（距离现在仅 1000 天多一点）实现或超过净零排放的目标完全不相容。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Meanwhile, Meta’s emissions soared 45% over last year’s, enough that it at least felt compelled to acknowledge that it is “reevaluating” its 2030 target.",
+      "zh": "与此同时，Meta 的排放量比去年飙升了 45%，足以让它至少不得不承认自己正在“重新评估”2030 年的目标。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The data center boom is driving a resurgence in development of natural-gas power plants in the US, way, way past the point when we needed to stop building new fossil-fuel infrastructure entirely.",
+      "zh": "数据中心的繁荣正在推动美国天然气发电厂的发展复苏，远远超过了我们需要完全停止建设新的化石燃料基础设施的时期。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The added problem is that corporate commitments were too weak to begin with, and too often diluted through dubious offsetting or carbon accounting schemes. But what we’ve clearly seen is that voluntary climate commitments are just words in a press release, easily rescinded with only the slightest dent to public opinion.",
+      "zh": "另一个问题是，企业的承诺从一开始就太弱，而且经常通过可疑的抵消或碳会计计划而被稀释。但我们清楚地看到，自愿气候承诺只是新闻稿中的文字，很容易被撤销，对公众舆论的影响只有最轻微的影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Good news: New tech on the horizon",
+      "zh": "好消息：新技术即将出现",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "I’m definitely concerned about corporate emissions right now, particularly the data-center-fueled natural-gas boom. But there’s a lot coming down the pike to be excited about in energy tech, and I’ve seen some major progress this year for technologies that could do the crucial job of providing clean baseload power for the grid. And while I don’t think we should give them too much credit given their skyrocketing emissions, big tech companies are playing a key role here, investing in and supporting companies developing those technologies.",
+      "zh": "我现在绝对担心企业排放，尤其是数据中心推动的天然气热潮。但能源技术领域有很多令人兴奋的事情，今年我看到了一些技术方面的重大进展，这些技术可以完成为电网提供清洁基本负载电力的关键工作。虽然我认为鉴于它们的排放量飙升，我们不应该给予它们太多的信任，但大型科技公司在这方面发挥着关键作用，投资和支持开发这些技术的公司。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Geothermal has been hot this year. (Sorry, I had to do it!) Sage Geosystems started producing power from its small three-megawatt pilot facility in Texas this spring. The company uses fracking to create conditions that allow for electricity generation in locations that otherwise wouldn’t support geothermal power. Also this year, Fervo Energy’s Cape Station in Utah started commercial operations, another big milestone for enhanced geothermal energy. That’s 33 megawatts online, of a total one gigawatt planned. And flow rates and temperatures looked good during initial operations at the first part of the plant.",
+      "zh": "今年地热很热。 （抱歉，我必须这么做！）今年春天，Sage Geosystems 开始通过其位于德克萨斯州的小型 3 兆瓦试点设施发电。该公司利用水力压裂技术为原本无法支持地热发电的地区提供发电条件。同样在今年，Fervo Energy 位于犹他州的开普站开始商业运营，这是增强地热能的另一个重要里程碑。计划总发电量为 1 吉瓦，其中 33 兆瓦已上线。在工厂第一部分的初始运行期间，流量和温度看起来都很好。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Nuclear power is thriving too. Next-generation technology is getting closer to being grid-ready: Kairos Power broke ground on its commercial-scale Hermes 2 reactor, which will be its first to generate electricity. X-energy received a construction permit for its planned reactors at a chemical plant in Texas.",
+      "zh": "核电也正在蓬勃发展。下一代技术越来越接近并网准备就绪：Kairos Power 的商业规模 He​​rmes 2 反应堆破土动工，这将是该公司第一个发电的反应堆。 X-energy 获得了德克萨斯州一家化工厂计划反应堆的建设许可证。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "And more conventional technology is surging around the world, with over 90 gigawatts of new nuclear capacity under construction in 17 countries including China, Canada, and Argentina. That’s the highest level in more than 35 years.",
+      "zh": "更多传统技术正在世界范围内蓬勃发展，包括中国、加拿大和阿根廷在内的 17 个国家正在建设超过 90 吉瓦的新核电装机。这是 35 年来的最高水平。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Solar and wind have won out largely because they’re simply the cheapest, best ways to add power to the grid today. (Though adding batteries to make these sources more consistent still adds cost.) It’ll take time before some of the other technologies can get to a similar place, but with continued development, a strong tech pipeline could give us the tools we need to help continue cleaning up the grid in the next decade and beyond.",
+      "zh": "太阳能和风能之所以胜出，很大程度上是因为它们是当今向电网增加电力的最便宜、最好的方式。 （尽管添加电池以使这些来源更加一致仍然会增加成本。）其他一些技术需要一段时间才能达到类似的水平，但随着不断发展，强大的技术管道可以为我们提供所需的工具，帮助我们在未来十年及以后继续清理电网。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "Bad news: Broken politics",
+      "zh": "坏消息：破碎的政治",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "I agree with all that, but the problem is that tech advances and market forces (see above) aren’t going to drive down emissions nearly as rapidly as needed to avoid very dangerous levels of warming. And for me it’s getting harder to see how we get all the world’s big emitters to work together in setting the targets and passing the policies necessary to achieve that.",
+      "zh": "我同意所有这些，但问题是技术进步和市场力量（见上文）不会像避免非常危险的变暖水平所需的那样快地减少排放。对我来说，如何让世界上所有的排放大国共同努力制定目标并通过实现这一目标所需的政策变得越来越困难。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "In recent years, we’ve seen the ascension of authoritarian leaders and far-right parties across the US, Europe, South America, Asia, and beyond, propelling movements that are anti-democratic, anti-pluralist, anti-environment, and anti-intellectual. These nationalist, isolationist sentiments undermine the global institutions and collective action required to confront climate change.",
+      "zh": "近年来，我们看到美国、欧洲、南美、亚洲等地区威权领导人和极右政党的崛起，推动了反民主、反多元化、反环境和反知识分子的运动。这些民族主义、孤立主义情绪破坏了应对气候变化所需的全球机构和集体行动。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Hard-right politicians in France, Spain, the UK, and the US have reframed clean-tech policies as “woke,” elitist attacks on the working class, capitalizing on fear and anger inflamed by any whiff of economic sacrifice, extreme-weather chaos, or disaster-driven migration. In effect, they have weaponized climate change itself as an economic-populist argument against climate action.",
+      "zh": "法国、西班牙、英国和美国的极右翼政客将清洁技术政策重新定义为“觉醒”的精英主义对工人阶级的攻击，利用了因经济牺牲、极端天气混乱或灾难导致的移民而引发的恐惧和愤怒。实际上，他们将气候变化本身武器化，作为反对气候行动的经济民粹主义论据。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Our fractured information ecosystems have turbocharged their powers of persuasion, forcing facts and scientific findings to battle daily against AI- and algorithm-amplified disinformation, misinformation, and hateful, violent, divisive social media propaganda.",
+      "zh": "我们支离破碎的信息生态系统增强了它们的说服力，迫使事实和科学发现每天与人工智能和算法放大的虚假信息、错误信息以及仇恨、暴力、分裂性的社交媒体宣传作斗争。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "Hardening positions among repressive oil and gas regimes contributed to the global failure to reach any new agreement at the recent UN climate summit, even as most nations fall well behind on their commitments under the Paris climate agreement.",
+      "zh": "石油和天然气专制政权之间的强硬立场导致全球未能在最近的联合国气候峰会上达成任何新协议，尽管大多数国家都远远落后于巴黎气候协议下的承诺。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "I’m most familiar with the form of creeping authoritarianism in the US, where the Trump MAGA movement succeeded in unraveling climate policies (twice), dismantling civil service ranks, and undermining the financial foundations of research institutions—all of which works against climate goals, to say nothing of economic, technological, and humanitarian ones.",
+      "zh": "我最熟悉美国蔓延的威权主义形式，特朗普的“让美国再次伟大”运动成功地瓦解了气候政策（两次），解散了公务员队伍，并破坏了研究机构的财务基础——所有这些都违背了气候目标，更不用说经济、技术和人道主义目标了。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "There are limits to the appeal of this brand of politics, as we saw vividly in the US midterms. But for as long as I’ve been a reporter, this nation has tacked hard between political parties that do and don’t regard climate change as a scientific reality and threat. This has created a volatile, unpredictable regulatory environment that makes it difficult for industries to make long-term investments into the projects and practices necessary to accelerate progress, even when they are inclined to do so.",
+      "zh": "正如我们在美国中期选举中生动地看到的那样，这种政治品牌的吸引力是有限的。但自从我担任记者以来，这个国家就一直在将气候变化视为科学现实和威胁的政党和不将气候变化视为科学现实和威胁的政党之间进行激烈的斗争。这造成了一个不稳定、不可预测的监管环境，使各行业难以对加速进展所需的项目和实践进行长期投资，即使他们愿意这样做。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "As climate reporters, we frequently report on technological progress that can help us address the climate crisis through better batteries, cheaper EVs, mass-produced solar panels, and tastier plant-based burgers.",
+      "zh": "作为气候记者，我们经常报道技术进步，这些进步可以通过更好的电池、更便宜的电动汽车、大规模生产的太阳能电池板和更美味的植物汉堡来帮助我们应对气候危机。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "But the world isn’t moving at anywhere near the scale and pace required, decades after scientists began issuing stern warnings of the dangers.",
+      "zh": "但在科学家开始对危险发出严厉警告几十年后，世界的发展速度还远远没有达到所需的规模和速度。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "This year demonstrated that there are bright spots for climate action, but deeply dark ones as well. And the world will need a lot more good news in 2027 and beyond if we hope to address the dire position we’ve put ourselves in.",
+      "zh": "今年的情况表明，气候行动有亮点，但也有暗处。如果我们希望解决我们目前所处的可怕处境，那么 2027 年及以后世界将需要更多好消息。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "So happy holidays and bah, humbug!",
+      "zh": "节日快乐，呸，骗人的！",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "—Casey and James (respectively)",
+      "zh": "——凯西和詹姆斯（分别）",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "Climate change and energy",
+      "zh": "气候变化与能源",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "The shocking methane math of the data center boom",
+      "zh": "数据中心繁荣的令人震惊的甲烷数学",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "Dozens of US data center proposals include plans to power the facilities off the grid, using engines known to release the powerful greenhouse gas.",
+      "zh": "美国数据中心的数十项提案包括计划将设施脱离电网供电，使用已知会释放强大温室气体的发动机。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Data centers are getting their own natural-gas power plants",
+      "zh": "数据中心正在拥有自己的天然气发电厂",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "The numbers behind the off-grid gas power boom.",
+      "zh": "离网天然气发电热潮背后的数字。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "The climate case for AI has not been made",
+      "zh": "人工智能的气候案例尚未提出",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "AI leaders claim their tech will fix the climate. The evidence mostly points in the opposite direction so far.",
+      "zh": "人工智能领导者声称他们的技术将解决气候问题。到目前为止，证据大多指向相反的方向。",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "Why using rocks for carbon removal could eventually reduce crop growth",
+      "zh": "为什么使用岩石去除碳最终会减少作物生长",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "Spreading alkaline rock on fields to lock away carbon helps farmers at first, but new research shows that those benefits could be strictly limited.",
+      "zh": "在田地里撒上碱性岩石来锁碳一开始对农民有帮助，但新的研究表明，这些好处可能会受到严格限制。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "on the horizon",
+      "surface": "on the horizon",
+      "context_en": "Good news: New tech on the horizon",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "即将出现；在地平线上",
+      "note": "外刊高频地道搭配",
+      "para_index": 17,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "for now",
+      "surface": "for now",
+      "context_en": "But for now, it feels more like the demand-driven decrease during the covid pandemic, after which greenhouse-gas pollution levels bounced right back.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "眼下；暂时",
+      "note": "外刊高频地道搭配",
+      "para_index": 10,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "in effect",
+      "surface": "In effect",
+      "context_en": "In effect, they have weaponized climate change itself as an economic-populist argument against climate action.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "实际上；生效中",
+      "note": "外刊高频地道搭配",
+      "para_index": 26,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "constantly",
+      "surface": "constantly",
+      "context_en": "We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening climate impacts.",
+      "phonetic": "/ˈkɒnstəntli/",
+      "pos": "adv.",
+      "meaning_zh": "带着坚定的毅力；有决心；于忠诚，忠实于。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "technological",
+      "surface": "technological",
+      "context_en": "We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening climate impacts.",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "属于、涉及或涉及技术，尤其是现代科学技术。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "breakthroughs",
+      "surface": "breakthroughs",
+      "context_en": "We’re constantly bombarded with news of technological breakthroughs, market stumbles, policy progress, and worsening climate impacts.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "突破并越过敌军防线。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "particularly",
+      "surface": "particularly",
+      "context_en": "But 2026 was a particularly whiplash-inducing year.",
+      "phonetic": "/pəˈtɪkjəli/",
+      "pos": "adv.",
+      "meaning_zh": "（重点）尤其，非常。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "whiplash-inducing",
+      "surface": "whiplash-inducing",
+      "context_en": "But 2026 was a particularly whiplash-inducing year.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "诱发颈部扭伤",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "devastated",
+      "surface": "devastated",
+      "context_en": "On the other hand, a heat wave devastated Europe, a collapsing Himalayan glacier likely triggered flash floods that killed thousands in Nepal, and the war in Iran sent energy markets reeling.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "毁坏大片区域内的许多或全部事物，例如一个城市的大部分或全部建筑物，或一个地区的城市，或森林中的树木。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "collapsing",
+      "surface": "collapsing",
+      "context_en": "On the other hand, a heat wave devastated Europe, a collapsing Himalayan glacier likely triggered flash floods that killed thousands in Nepal, and the war in Iran sent energy markets reeling.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "突然破裂并倒下；塌陷。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "temperatures",
+      "surface": "temperatures",
+      "context_en": "Global temperatures continued to climb as well, surpassing 2 °C above preindustrial levels in November.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "冷或热的测量，通常可以用温度计测量。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "surpassing",
+      "surface": "surpassing",
+      "context_en": "Global temperatures continued to climb as well, surpassing 2 °C above preindustrial levels in November.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "超越，尤其是以隐喻或技术的方式；超过。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "TOEFL",
+        "GRE"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "On the other hand, a heat wave devastated Europe, a collapsing Himalayan glacier likely triggered flash floods that killed thousands in Nepal, and the war in Iran sent energy markets reeling.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 31 词",
+      "zh": "另一方面，热浪摧毁了欧洲，崩塌的喜马拉雅冰川可能引发山洪，导致尼泊尔数千人死亡，伊朗战争导致能源市场动荡。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "As the year comes to a close, our senior climate reporter Casey Crownhart and senior climate editor James Temple decided to compare notes on how recent events have left them feeling about the world’s ability to grapple with one of the greatest challenges of our era.",
+      "structure": "并列/分句结构 · 共 46 词",
+      "zh": "在这一年即将结束之际，我们的高级气候记者凯西·克朗哈特和高级气候编辑詹姆斯·坦普尔决定就最近发生的事件如何让他们对世界应对我们这个时代最大挑战之一的能力进行交流。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "That’s not exactly a reason to rejoice on its own: Experts say the drop is largely a short-term effect of the energy shock from the war in Iran—as fossil-fuel prices spiked, demand naturally fell.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 34 词",
+      "zh": "这本身并不是值得庆幸的理由：专家表示，这种下降主要是伊朗战争造成的能源冲击的短期影响——随着化石燃料价格飙升，需求自然下降。"
+    },
+    {
+      "id": "s4",
+      "para_index": 8,
+      "en": "The bottom line: We have a lot of the solutions at hand to address the climate crisis, and they’re helping to turn things around.",
+      "structure": "并列/分句结构 · 共 24 词",
+      "zh": "底线：我们手头有很多解决气候危机的解决方案，它们正在帮助扭转局面。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

@@ -1,0 +1,617 @@
+{
+  "id": "2026-12-15-mit-technology-review-the-download-teaching-robots-to-move-and-the-ai-clone-eco",
+  "url_hash": "076c75a52d82ae1fc027a07f1fdd00d2b11f83a8cc92b424a14dae9d0e5d9223",
+  "title": "The Download: Teaching robots to move and the AI clone economy",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Thomas Macaulay",
+  "published_at": "2026-12-15",
+  "original_url": "https://www.technologyreview.com/2026/12/15/1152991/the-download-robots-learn-to-move-ai-clones",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/261124_robotmovement2.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-15-mit-technology-review-the-download-teaching-robots-to-move-and-the-ai-clone-eco/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/11/261124_robotmovement2.jpg?resize=1200,600": "media/2026-12-15-mit-technology-review-the-download-teaching-robots-to-move-and-the-ai-clone-eco/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2023/06/20230509-MITSanders-0179-h.jpeg?w=840": "media/2026-12-15-mit-technology-review-the-download-teaching-robots-to-move-and-the-ai-clone-eco/img_f7624d87.webp"
+  },
+  "tags": [
+    "The download",
+    "AI",
+    "Economics"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 987,
+  "read_time_min": 5,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2026-12-31T01:29:33+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+    "takeaways": [
+      "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the wo…",
+      "+ Coast-to-coast trips could one day take just two hours. (NYT $",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-15。",
+    "structure": "全文 63 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "AI taught robots to think. Now they need to learn to move.",
+      "zh": "人工智能教会机器人思考。现在他们需要学习移动。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "—Pulkit Agrawal, director of the Improbable AI Lab at MIT CSAIL and cofounder of Eka Robotics",
+      "zh": "——Pulkit Agrawal，MIT CSAIL Improbable AI 实验室主任、Eka Robotics 联合创始人",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Today’s robots are great at planning, but they fail to execute these plans reliably or fast enough. To make progress in execution, most of the field has turned to imitation. This means learning from a person who steers the robot through a task for many hours, so that the robot can imitate the movements.",
+      "zh": "今天的机器人非常擅长规划，但它们无法可靠或足够快地执行这些计划。为了在执行上取得进步，大多数领域都转向了模仿。这意味着要向一个驾驶机器人花费数小时完成任务的人学习，以便机器人能够模仿动作。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "I don’t think it’s enough to get us there. Imitation teaches neither the speed nor the ability to recover from failure that real work requires. Those come only from practice, which means reinforcement learning in simulation.",
+      "zh": "我认为这还不足以让我们到达那里。模仿既不能教会我们实际工作所需的速度，也不能教会我们从失败中恢复的能力。这些仅来自实践，这意味着模拟中的强化学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "We might be easier to clone than we think",
+      "zh": "克隆我们可能比我们想象的更容易",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "In October, I had a lovely yet unsettling phone call with Brian Michel, a semi-retired nephrologist (that is, a doctor who works on kidneys). I was asking him all about his experience getting paid to train an AI clone of himself.",
+      "zh": "十月份，我和布莱恩·米歇尔（Brian Michel）通了一次可爱但令人不安的电话，他是一位半退休的肾病专家（即从事肾脏工作的医生）。我向他询问了他因训练自己的人工智能克隆人而获得报酬的经历。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "A burgeoning wave of startups is trying to simulate the preferences and behavior of real people with AI. If you hate what these companies are selling, it might be because you think there’s something about each of us that an AI model could never hope to capture.",
+      "zh": "一股新兴的初创公司正试图用人工智能来模拟真人的偏好和行为。如果你讨厌这些公司销售的产品，可能是因为你认为我们每个人身上都有一些人工智能模型永远无法捕捉到的东西。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "But my call with the kidney doctor left me wondering: What if we are more predictable than we think?",
+      "zh": "但我与肾脏医生的通话让我想知道：如果我们比我们想象的更容易预测怎么办？",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "This story is from The Algorithm, our weekly AI newsletter. Sign up to receive it in your inbox every Monday.",
+      "zh": "这个故事来自我们的每周人工智能时事通讯《算法》。注册后每周一都会在您的收件箱中收到它。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Who deserves a spot on our 2027 Innovators Under 35 list?",
+      "zh": "谁值得在我们的 2027 年 35 岁以下创新者名单中占有一席之地？",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Every year since 1999, MIT Technology Review has honored 35 of the world's brightest young minds. Now, we want your help to find the class of 2027.",
+      "zh": "自 1999 年以来，《MIT 科技评论》每年都会表彰世界上 35 名最聪明的年轻人。现在，我们希望您能帮助寻找 2027 届毕业生。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "We’re looking for researchers and founders who are engineering solutions to society’s most formidable problems, from human disease to climate change. We also recognize those who have made clever and useful inventions, important new scientific discoveries, or technological breakthroughs early in their careers.",
+      "zh": "我们正在寻找能够为从人类疾病到气候变化等社会最棘手问题提供工程解决方案的研究人员和创始人。我们还表彰那些在职业生涯早期做出了聪明而有用的发明、重要的新科学发现或技术突破的人。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Know someone who fits the bill, or think it could be you? Here's how to submit a nomination by January 19.",
+      "zh": "认识符合要求的人，或者认为可能是您？以下是在 1 月 19 日之前提交提名的方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "I’ve combed the internet to find you today’s most fun/important/scary/fascinating stories about technology.",
+      "zh": "我梳理了互联网，为您找到当今最有趣/最重要/最可怕/最迷人的技术故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "1 Nvidia has reportedly stopped shipping even legal AI chips to China",
+      "zh": "1 据报道，英伟达已停止向中国运送合法的人工智能芯片",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "It's a sharp reversal of its push to maximize sales there. (Reuters $)",
+      "zh": "这与该公司在当地实现销售最大化的努力大相径庭。 （路透社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "+ The White House persuaded Nvidia to bring back Jensen Huang. (NYT $)",
+      "zh": "+ 白宫说服英伟达召回黄仁勋。 （纽约时报美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "+ But the company’s stock is now lower than before he returned. (CNBC)",
+      "zh": "+ 但公司的股票现在比他回来之前要低。 （美国全国广播公司财经频道）",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "2 OpenAI claims to have cracked math problems thought decades away",
+      "zh": "2 OpenAI 声称已经解决了几十年后的数学问题",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "One mathematician likened it to an \"alien genius\" at work. (Nature)",
+      "zh": "一位数学家将其比作工作中的“外星天才”。 （自然）",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "+ It's leapfrogged rival Anthropic by publishing the details. (New Scientist $)",
+      "zh": "+ 通过公布细节，它超越了竞争对手 Anthropic。 （新科学家$）",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "+ AI labs plan to advance from math to biology. (MIT Technology Review)",
+      "zh": "+ 人工智能实验室计划从数学转向生物学。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "3 Meta tried to train AI on millions of books without paying the authors",
+      "zh": "3 Meta 尝试在数百万本书上训练人工智能，而无需向作者付费",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Its efforts started straining the global supply of scanners. (Politico)",
+      "zh": "它的努力开始导致全球扫描仪供应紧张。 （政治报）",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "+ It wanted an \"army of contractors\" to scan and destroy books. (404 Media)",
+      "zh": "+ 它需要一支“承包商大军”来扫描和销毁书籍。 （404媒体）",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "4 The EPA is set to scrap 30 years of searchable environmental records",
+      "zh": "4 EPA 将废弃 30 年的可搜索环境记录",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "More than 50 groups are urging it to keep the archive alive. (Verge)",
+      "zh": "超过 50 个团体敦促其保留档案。 （边缘）",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "+ Australia's records show extreme heat is now common. (Guardian)",
+      "zh": "+ 澳大利亚的记录显示极端高温现在很常见。 （监护人）",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "5 Congress has voted to bring back supersonic flights over the US",
+      "zh": "5 国会投票恢复超音速飞行飞越美国",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "It would end a 50-year ban on flying faster than sound over land. (SCMP)",
+      "zh": "它将结束长达 50 年的陆地超音速飞行禁令。 （南华早报）",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "+ Coast-to-coast trips could one day take just two hours. (NYT $)",
+      "zh": "+ 一天从海岸到海岸的旅行可能只需两个小时。 （纽约时报美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "6 OpenAI's new tool lets you control your computer by talking",
+      "zh": "6 OpenAI的新工具让你通过说话控制你的电脑",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "It can see your screen, then click, type, and navigate apps. (CNBC)",
+      "zh": "它可以看到您的屏幕，然后单击、键入和导航应用程序。 （美国全国广播公司财经频道）",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "+ And could mark the start of a new era in computing. (Axios)",
+      "zh": "+ 可能标志着计算新时代的开始。 （阿克西奥斯）",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "7 GM and Ford are racing to catch up with China on batteries",
+      "zh": "7 通用汽车和福特正在电池领域竞相追赶中国",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "They're betting on cheaper, cobalt-free chemistries. (NYT $)",
+      "zh": "他们押注于更便宜的无钴化学品。 （纽约时报美元）",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "+ Batteries have broken another US record. (MIT Technology Review)",
+      "zh": "+ 电池打破了另一项美国记录。 （MIT 科技评论）",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "8 Apple has shelved its Watch's eavesdropping AI features",
+      "zh": "8 苹果搁置了 Watch 的窃听 AI 功能",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "The listening tools sparked a privacy backlash. (Bloomberg $)",
+      "zh": "监听工具引发了隐私方面的强烈反对。 （彭博社$）",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "9 The smallest thing in the universe could be a black hole",
+      "zh": "9 宇宙中最小的物体可能是黑洞",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "Tiny ones may have formed just after the Big Bang. (New Scientist $)",
+      "zh": "微小的粒子可能是在大爆炸之后形成的。 （新科学家$）",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "10 Telling your AI agent \"I love you\" might make it work harder",
+      "zh": "10 告诉你的人工智能代理“我爱你”可能会让它更努力地工作",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "Bosses are learning that bots respond to praise. (Wired $)",
+      "zh": "老板们发现机器人会对赞美做出反应。 （有线$）",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "Quote of the day",
+      "zh": "当日报价",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "“I have a diploma that is real and an education that isn’t.”",
+      "zh": "“我拥有真实的文凭，但所受的教育却不是。”",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "—Riley Walz, a software engineer, reflects in The New York Times on what it means for an AI agent to earn a degree on your behalf.",
+      "zh": "——软件工程师 Riley Walz 在《纽约时报》上反思了人工智能代理代表你获得学位意味着什么。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "![portrait of Monica Sanders](https://wp.technologyreview.com/wp-content/uploads/2023/06/20230509-MITSanders-0179-h.jpeg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "How climate vulnerability and the digital divide are linked",
+      "zh": "气候脆弱性和数字鸿沟如何联系在一起",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "In Anacostia, a historic African-American section of Washington, DC, Monica Sanders is measuring Wi-Fi speeds. It’s below the FCC’s minimum to qualify as a broadband service. She then checks the temperature: 46.9 °F.",
+      "zh": "在华盛顿特区历史悠久的非裔美国人区阿纳科斯蒂亚，莫妮卡·桑德斯正在测量 Wi-Fi 速度。它低于 FCC 宽带服务资格的最低标准。然后她检查了温度：46.9°F。",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "Sanders, an adjunct professor of law at Georgetown University, frequently records this combination of weak internet access and environmental conditions. Her work shows how underinvestment in infrastructure can leave underserved communities more exposed to climate risks like extreme heat and flooding.",
+      "zh": "乔治城大学法学兼职教授桑德斯经常记录互联网接入薄弱和环境条件的这种结合。她的工作表明，基础设施投资不足会导致服务不足的社区更容易遭受极端高温和洪水等气候风险。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "We can still have nice things",
+      "zh": "我们仍然可以拥有美好的事物",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "A place for comfort, fun, and distraction to brighten up your day. (Got any ideas? Drop me a line.)",
+      "zh": "一个舒适、有趣、分散注意力的地方，让您的一天充满活力。 （有什么想法吗？给我留言。）",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "+ An artist has handcrafted a beautiful, tiny metal violin, strings, bow and all.",
+      "zh": "+ 一位艺术家手工制作了一把漂亮的小型金属小提琴、琴弦、弓等等。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "+ Here are 118 more rewarding things to do with your time than doomscrolling.",
+      "zh": "+ 这里有 118 件比末日卷轴更值得打发时间的事情。",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "+ A mother dog went from despondent to overjoyed the instant her puppies were returned to her.",
+      "zh": "+ 当小狗回到她身边时，狗妈妈从沮丧变成了欣喜若狂。",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "+ Reelizer is a lovingly curated archive of standout film art, from Alien and Taxi Driver posters to a Robert Pattinson nesting doll.",
+      "zh": "+ Reelizer 是一个精心策划的杰出电影艺术档案，从《异形》和《出租车司机》的海报到罗伯特·帕丁森的嵌套娃娃。",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "The Download: the agentic web arrives and the drive for safer roads",
+      "zh": "下载：代理网络到来并推动道路更安全",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "Plus: A $1 trillion tech selloff has deepened fears of an AI bubble.",
+      "zh": "另外：1万亿美元的科技股抛售加深了人们对人工智能泡沫的担忧。",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "The Download: OpenAI’s chief scientist has an AI slowdown plan",
+      "zh": "下载：OpenAI 首席科学家制定了人工智能减速计划",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "Plus: China-linked hackers reportedly used AI to breach US agencies.",
+      "zh": "另外：据报道，与中国有关的黑客利用人工智能入侵美国机构。",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "newsletter",
+      "surface": "newsletter",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/ˈnjuːzˌlɛtə/",
+      "pos": "noun",
+      "meaning_zh": "定期发送的出版物，包含当前事件等，通常针对特定主题或面向有限的受众。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "technology",
+      "surface": "technology",
+      "context_en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "phonetic": "/tɛkˈnɒlədʒi/",
+      "pos": "noun",
+      "meaning_zh": "为了实用目的而组织知识。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v3",
+      "term": "improbable",
+      "surface": "Improbable",
+      "context_en": "Pulkit Agrawal, director of the Improbable AI Lab at MIT CSAIL and cofounder of Eka Robotics",
+      "phonetic": "/ɪmˈpɹɒbəbl̩/",
+      "pos": "adj.",
+      "meaning_zh": "不太可能是真的。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "reinforcement",
+      "surface": "reinforcement",
+      "context_en": "Those come only from practice, which means reinforcement learning in simulation.",
+      "phonetic": "/ˌɹiːɪnˈfɔː(ɹ)smənt/",
+      "pos": "n.",
+      "meaning_zh": "强化或被强化的行为、过程或状态。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "simulation",
+      "surface": "simulation",
+      "context_en": "Those come only from practice, which means reinforcement learning in simulation.",
+      "phonetic": "/sɪmjʊleɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "模拟系统或环境以预测实际行为的东西。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "unsettling",
+      "surface": "unsettling",
+      "context_en": "In October, I had a lovely yet unsettling phone call with Brian Michel, a semi-retired nephrologist (that is, a doctor who works on kidneys).",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "使心烦意乱或不舒服",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "semi-retired",
+      "surface": "semi-retired",
+      "context_en": "In October, I had a lovely yet unsettling phone call with Brian Michel, a semi-retired nephrologist (that is, a doctor who works on kidneys).",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "半退休状态",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "nephrologist",
+      "surface": "nephrologist",
+      "context_en": "In October, I had a lovely yet unsettling phone call with Brian Michel, a semi-retired nephrologist (that is, a doctor who works on kidneys).",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "肾病专家",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "experience",
+      "surface": "experience",
+      "context_en": "I was asking him all about his experience getting paid to train an AI clone of himself.",
+      "phonetic": "/ɪkˈspɪə.ɹɪəns/",
+      "pos": "n.",
+      "meaning_zh": "任何事件（无论是目睹还是参与）对判断或感受产生的影响；与描述或幻想相比的个人和直接印象；个人认识；实际的享受或痛苦。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "burgeoning",
+      "surface": "burgeoning",
+      "context_en": "A burgeoning wave of startups is trying to simulate the preferences and behavior of real people with AI.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "成长或扩大。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "preferences",
+      "surface": "preferences",
+      "context_en": "A burgeoning wave of startups is trying to simulate the preferences and behavior of real people with AI.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "选择一件事或一个人而不是其他人（主要介词是与该事物或人相关的“for”，但也可能是“of”）",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": [
+        "考研"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "predictable",
+      "surface": "predictable",
+      "context_en": "But my call with the kidney doctor left me wondering: What if we are more predictable than we think?",
+      "phonetic": "/pɹɪˈdɪktəbl̩/",
+      "pos": "adj.",
+      "meaning_zh": "可以预见。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "This is today's edition of The Download, our weekday newsletter that provides a daily dose of what's going on in the world of technology.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 24 词",
+      "zh": "这是今天的《下载》版本，这是我们的平日时事通讯，每天提供技术世界中正在发生的事情。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "This means learning from a person who steers the robot through a task for many hours, so that the robot can imitate the movements.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that, who) · 共 24 词",
+      "zh": "这意味着要向一个驾驶机器人花费数小时完成任务的人学习，以便机器人能够模仿动作。"
+    },
+    {
+      "id": "s3",
+      "para_index": 6,
+      "en": "In October, I had a lovely yet unsettling phone call with Brian Michel, a semi-retired nephrologist (that is, a doctor who works on kidneys).",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that, who) · 共 24 词",
+      "zh": "十月份，我和布莱恩·米歇尔（Brian Michel）通了一次可爱但令人不安的电话，他是一位半退休的肾病专家（即从事肾脏工作的医生）。"
+    },
+    {
+      "id": "s4",
+      "para_index": 7,
+      "en": "If you hate what these companies are selling, it might be because you think there’s something about each of us that an AI model could never hope to capture.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (because, if, that) · 共 29 词",
+      "zh": "如果你讨厌这些公司销售的产品，可能是因为你认为我们每个人身上都有一些人工智能模型永远无法捕捉到的东西。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
