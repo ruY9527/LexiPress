@@ -1,0 +1,489 @@
+{
+  "id": "2026-12-31-hacker-news-top-grok-5",
+  "url_hash": "a9bb8718d103af4c394370db3d35a47fc8bc4beb0cf85b82825eeea6a10feba5",
+  "title": "Grok 5",
+  "editorial_note": "",
+  "source": "Hacker News Top",
+  "source_id": "hackernews",
+  "author": "jdoliner",
+  "published_at": "2026-12-31",
+  "original_url": "https://spacexsi.com/news/grok-5",
+  "cover_image": "https://spacexsi.com/images/news-covers/cards/grok-5.png",
+  "local_cover": "media/2026-12-31-hacker-news-top-grok-5/cover.webp",
+  "local_media": {
+    "https://spacexsi.com/images/news-covers/cards/grok-5.png": "media/2026-12-31-hacker-news-top-grok-5/cover.webp"
+  },
+  "tags": [
+    "AI",
+    "Cybersecurity",
+    "Software"
+  ],
+  "primary_category": "engineering",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 1597,
+  "read_time_min": 8,
+  "score": 8.8,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2027-01-01T00:56:18+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "We’re launching Grok 5 in beta, our new frontier model for coding, engineering, and knowledge work.",
+    "takeaways": [
+      "We’re launching Grok 5 in beta, our new frontier model for coding, engineering, and knowledge work.",
+      "The achieved elasticity and fault tolerance allow all training to run with minimal supervision.",
+      "Grok 5 is priced at $2/M input, $6/M output, and $0.2/M cached tokens. During the beta, API pricing is 50% off and we h…"
+    ],
+    "background": "来自 Hacker News Top，发布于 2026-12-31。",
+    "structure": "全文 42 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "We’re launching Grok 5 in beta, our new frontier model for coding, engineering, and knowledge work.",
+      "zh": "我们正在推出 Grok 5 测试版，这是我们用于编码、工程和知识工作的新前沿模型。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models. Benchmarks like Artificial Analysis place Grok 5 as one of the strongest models.",
+      "zh": "在现实世界的 SpaceX 和 Tesla 工程基准中，Grok 5 超过了所有公开发售的型号。人工分析等基准测试将 Grok 5 列为最强大的模型之一。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Grok 5 is built for hard problems in engineering, math, and science, including chip design, flight software, and vehicle simulation to open research questions. It’s helpful without compromising on safety, holding firm against serious harm without refusing legitimate work in cybersecurity, machine learning, and game development.",
+      "zh": "Grok 5 专为解决工程、数学和科学领域的难题而构建，包括芯片设计、飞行软件和车辆模拟以解决研究问题。它在不影响安全的情况下很有帮助，在不拒绝网络安全、机器学习和游戏开发方面的合法工作的情况下坚决防止严重伤害。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "During the beta, API pricing is 50% off and we have substantially higher usage limits. If you are willing to share feedback and help us improve the model, apply to join the beta.",
+      "zh": "在测试期间，API 定价有 50% 的折扣，并且我们的使用限制要高得多。如果您愿意分享反馈并帮助我们改进模型，请申请加入测试版。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "We built a high-performance terminal that runs on macOS, Windows and Linux. In our Linux tests, it opened a ready shell in 24.5 ms, searched 200,000 lines of history in 121 ms, and processed 159 MiB/s of output across eight realistic workloads.",
+      "zh": "我们构建了一个可在 macOS、Windows 和 Linux 上运行的高性能终端。在我们的 Linux 测试中，它在 24.5 毫秒内打开一个就绪的 shell，在 121 毫秒内搜索 200,000 行历史记录，并在八个实际工作负载中处理 159 MiB/s 的输出。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Grok Bot has a unique harness. The main agent orchestrates work across many “helpers”, where some are specialized for different parts of knowledge work or computer use.",
+      "zh": "Grok Bot 拥有独特的安全带。主要代理协调许多“助手”的工作，其中一些专门负责知识工作或计算机使用的不同部分。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "The main orchestrator model is what users spend most of their time talking with. When Bot fans out work to helpers, it can dynamically adjust the effort level and model for different tasks. This gives us a variety of places to evaluate Grok 5 on real knowledge work tasks.",
+      "zh": "主要的协调器模型是用户花费大部分时间与之交谈的模型。当机器人将工作分散给助手时，它可以动态调整不同任务的工作量水平和模型。这为我们提供了多种在实际知识工作任务上评估 Grok 5 的地方。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "In early results, Grok 5 is ~25-40% faster per turn in Bot. After a user sends a message, the first response from Bot arrives ~60% faster. Users have preferred the writing style and persistence of the model to complete long-running tasks.",
+      "zh": "在早期结果中，Grok 5 在 Bot 中每回合快约 25-40%。用户发送消息后，机器人的第一个响应到达速度要快约 60%。用户更喜欢模型的编写风格和持久性来完成长时间运行的任务。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "In addition to offline evals, we measure user satisfaction in Bot through online signals. This is our primary way to understand how different models perform on real tasks. Grok 5 is on par with other frontier models in user satisfaction. This improvement comes from training Grok 5 to better understand the Bot harness and learn from places where users were dissatisfied with Bot results in the past.",
+      "zh": "除了离线评估之外，我们还通过在线信号来衡量 Bot 中的用户满意度。这是我们了解不同模型在实际任务中表现如何的主要方式。 Grok 5 在用户满意度方面与其他前沿型号不相上下。这一改进来自于对 Grok 5 的训练，以更好地理解 Bot 工具，并从过去用户对 Bot 结果不满意的地方进行学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Grok 5 was trained on navigation and control fundamentals that enable advancements in aerospace, safety-critical control systems, and robotics. We assessed Grok 5 against real-world problems that SpaceX guidance, navigation, and control (GNC) engineers have had to solve in the design of reusable rockets.",
+      "zh": "Grok 5 接受了导航和控制基础知识方面的培训，这些基础知识促进了航空航天、安全关键控制系统和机器人技术的进步。我们根据 SpaceX 制导、导航和控制 (GNC) 工程师在设计可重复使用火箭时必须解决的现实问题对 Grok 5 进行了评估。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Grok 5 scored the highest of the frontier models we tested, saturating the GNC test suite while completing tasks faster. Its attention to detail helps significantly in stressing and uncertain physics environments.",
+      "zh": "Grok 5 在我们测试的前沿模型中得分最高，使 GNC 测试套件饱和，同时更快地完成任务。它对细节的关注在压力和不确定的物理环境中非常有帮助。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Grok 5 sets a new record on TeslaBench: whether a model can do the job of a Tesla engineer working on embedded vehicle and Optimus software.",
+      "zh": "Grok 5 在 TeslaBench 上创下了新纪录：模型能否胜任特斯拉工程师处理嵌入式车辆和 Optimus 软件的工作。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "The agent works inside a large production codebase, and changes have to fit cleanly into existing code and conventions. These tasks directly test the agent’s understanding of physics as well as mechanical and electrical engineering. The agent’s code has to run across multiple microcontrollers that communicate over protocols such as CAN, UDS, and Ethernet, and pass real-time vehicle simulation tests for validation.",
+      "zh": "该代理在大型生产代码库中工作，并且更改必须完全适应现有代码和约定。这些任务直接测试智能体对物理以及机械和电气工程的理解。代理的代码必须在多个微控制器上运行，这些微控制器通过 CAN、UDS 和以太网等协议进行通信，并通过实时车辆模拟测试进行验证。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Grok 5 is on the pareto frontier of cost efficiency. On some benchmarks, it costs less than half as much as other frontier models. On AA Briefcase, which measures professional knowledge work such as analysis and financial reports, Grok 5 leads GPT-6.3 Astra at 55% lower cost. On Databricks’ OfficeQA Pro V2, which tests answering questions from enterprise documents, Grok 5 costs about 40% less per task than Gemini 4 Neon and 60% less than Claude Fable 5.2.",
+      "zh": "Grok 5 处于成本效率的帕累托前沿。在某些基准测试中，它的成本不到其他前沿模型的一半。在衡量分析和财务报告等专业知识工作的 AA Briefcase 上，Grok 5 以低 55% 的成本领先于 GPT-6.3 Astra。在 Databricks 的 OfficeQA Pro V2（测试回答企业文档中的问题）上，Grok 5 每项任务的成本比 Gemini 4 Neon 低约 40%，比 Claude Fable 5.2 低 60%。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "Knowledge workArtificial Analysis Briefcase",
+      "zh": "知识工作人工分析公文包",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Enterprise documentsDatabricks OfficeQA Pro V2",
+      "zh": "企业文档Databricks OfficeQA Pro V2",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Grok 5 is a 1.8 trillion parameter looped transformer model, trained on 100 trillion tokens.",
+      "zh": "Grok 5 是一个 1.8 万亿参数的循环 Transformer 模型，在 100 万亿个代币上进行训练。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "A core measure of base model capability is perplexity, which reflects how well a model predicts and compresses unseen data. Grok 5 represents a major advancement in perplexity achieved through more training compute combined with data and algorithmic innovations.",
+      "zh": "基本模型能力的核心衡量标准是复杂度，它反映了模型预测和压缩未见数据的能力。 Grok 5 代表了通过更多训练计算与数据和算法创新相结合而实现的困惑度的重大进步。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Base Model Bits per ByteLower is better",
+      "zh": "基本模型每字节位数越低越好",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "We evaluate our base models on internal codebases. These numbers are not comparable across companies and do not reflect capability improvements from Reinforcement Learning.",
+      "zh": "我们在内部代码库上评估我们的基本模型。这些数字在不同公司之间不具有可比性，也不能反映强化学习带来的能力提升。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Grok 5 is the first model using our new C++ stack, trained on 220,000 NVIDIA GPUs in 11 days. Every critical-path component, including our parallelism strategies and custom compute and communication kernels, is built in-house allowing us to directly optimize for our hardware. We design the model architecture for NVIDIA GB300 NVL72, carefully scheduling operations and batches across each 72-GPU rack to fully utilize available memory and bandwidth (C2C / NVLink / RoCE).",
+      "zh": "Grok 5 是第一个使用我们新的 C++ 堆栈的模型，在 11 天内在 220,000 个 NVIDIA GPU 上进行了训练。每个关键路径组件，包括我们的并行策略以及自定义计算和通信内核，都是内部构建的，使我们能够直接优化我们的硬件。我们为 NVIDIA GB300 NVL72 设计模型架构，仔细调度每个 72-GPU 机架上的操作和批次，以充分利用可用内存和带宽（C2C / NVLink / RoCE）。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The achieved elasticity and fault tolerance allow all training to run with minimal supervision.",
+      "zh": "所实现的弹性和容错能力允许所有训练在最少的监督下运行。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "Training Speed Over Time",
+      "zh": "随着时间的推移训练速度",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "We also substantially improved hardware utilization during training. Each GB300 NVL72 rack is rated for 136 kilowatts of power. Our goal is to run the hardware as close to its rated maximum as possible. During Grok 5’s training, the median rack ran at 86% of its rated power and our next model is already running at 91%.",
+      "zh": "我们还大幅提高了训练期间的硬件利用率。每个 GB300 NVL72 机架的额定功率为 136 千瓦。我们的目标是使硬件尽可能接近其额定最大值运行。在 Grok 5 的训练期间，中位机架以其额定功率的 86% 运行，而我们的下一个模型已经以 91% 的额定功率运行。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "We invested heavily in tools to generate, filter, and analyze every dataset that goes into the model. The improved pipeline turns raw data into high-quality, diverse training data 10x faster than before. Our code and other specialized pipelines now finish in about 8 hours, letting teams test data changes at full scale overnight. And for supervised fine-tuning, most experiments now train at full scale in under 30 minutes.",
+      "zh": "我们投入巨资购买工具来生成、过滤和分析模型中的每个数据集。改进后的管道将原始数据转化为高质量、多样化的训练数据的速度比以前快 10 倍。我们的代码和其他专用管道现在只需大约 8 小时即可完成，让团队可以在一夜之间全面测试数据更改。对于监督微调，大多数实验现在都可以在 30 分钟内完成全面训练。",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "We rewrote our reinforcement learning stack to train Grok 5.",
+      "zh": "我们重写了强化学习堆栈来训练 Grok 5。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "We designed a central rollout framework flexible enough to accommodate tasks in diverse domains, allowing us to apply infrastructure improvements and data quality standards across all our tasks. Investing in this framework has allowed us to iterate faster, scaling RL to hundreds of diverse datasets, eliminating entire classes of bugs from our production runs, and enabling resumable agentic rollouts via VM snapshots. The same framework is used in our async evaluation infrastructure that continuously tracks model performance during training.",
+      "zh": "我们设计了一个足够灵活的中央部署框架，可以适应不同领域的任务，使我们能够在所有任务中应用基础设施改进和数据质量标准。投资这个框架使我们能够更快地进行迭代，将强化学习扩展到数百个不同的数据集，消除生产运行中的所有类别的错误，并通过虚拟机快照实现可恢复的代理部署。我们的异步评估基础设施中使用了相同的框架，可在训练期间持续跟踪模型性能。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "We can scale every component of our RL training jobs up or down, change the data mix, tune the configuration, and release new code on-the-fly without needing to stop an in-progress run. Live updates are done smoothly without interrupting running rollouts, reducing the bias on the RL objective.",
+      "zh": "我们可以向上或向下扩展 RL 训练作业的每个组件、更改数据组合、调整配置并即时发布新代码，而无需停止正在进行的运行。实时更新可以顺利完成，不会中断正在运行的部署，从而减少了 RL 目标的偏差。",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "Naively applying our non-looped recipe would result in slow optimization due to the high gradient variance of RL interacting poorly with the higher effective depth. We fixed this with recipe improvements and saw stronger reward climbs with looped models than similar non-looped ones. We were able to then scale looped RL runs to tens of millions of rollouts with up to millions of tokens each.",
+      "zh": "天真的应用我们的非循环配方会导致优化缓慢，因为 RL 的高梯度方差与较高的有效深度相互作用不佳。我们通过配方改进解决了这个问题，并且发现循环模型的奖励爬升比类似的非循环模型更强。然后，我们能够将循环 RL 运行规模扩展到数千万次，每次部署最多数百万个代币。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "Our RL runs spanned coding, agentic computer use, science, knowledge work, and engineering, with a strong emphasis on real world engineering environments created by our more than twenty capability teams solving frontier problems in the physical world at SpaceX and Tesla.",
+      "zh": "我们的强化学习涵盖编码、代理计算机使用、科学、知识工作和工程，重点关注由 SpaceX 和 Tesla 的 20 多个能力团队创建的现实世界工程环境，解决物理世界的前沿问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "Grok 5 is served by our new in-house inference engine, where every hot-path operation, from attention and low-precision MoE GEMMs to multi-node NVLink collectives, is written in pure CUDA and inline PTX with no external kernel or communication libraries.",
+      "zh": "Grok 5 由我们新的内部推理引擎提供服务，其中每个热路径操作，从注意力和低精度 MoE GEMM 到多节点 NVLink 集合，都是用纯 CUDA 和内联 PTX 编写的，没有外部内核或通信库。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Because a looped model runs more layers per token, microsecond overhead compounds quickly. We fuse normalization, routing, and quantization into neighboring attention, MoE, and collective kernels, and start each kernel's prefetches before the previous one finishes to overlap compute and communication.",
+      "zh": "由于循环模型每个令牌运行更多层，因此微秒开销会迅速增加。我们将归一化、路由和量化融合到邻近注意力、MoE 和集体内核中，并在前一个内核完成重叠计算和通信之前启动每个内核的预取。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "Instead of duplicating CUDA graphs across shapes, our custom first-principles graph runtime patches dynamic state in place in sub-microseconds, replaying full looped decode steps with minimal HBM and launch overhead. Speculative verification, sampling, and drafting run chained on the GPU without host round trips while the CPU prepares the next batch.",
+      "zh": "我们的自定义第一原理图形运行时不是在形状之间复制 CUDA 图形，而是在亚微秒内修补动态状态，以最小的 HBM 和启动开销重放完整的循环解码步骤。推测性验证、采样和绘图在 GPU 上链接运行，无需主机往返，同时 CPU 准备下一批。",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Prefill and decode run on disaggregated GPU pools over RDMA, backed by a prefix cache spanning peer GPUs over NVLink, host DRAM, and NVMe so long agentic sessions reuse context. Together, our fleet serves 5x more tokens per GPU than with Grok 4.7.",
+      "zh": "预填充和解码通过 RDMA 在分解的 GPU 池上运行，并由跨越 NVLink、主机 DRAM 和 NVMe 上的对等 GPU 的前缀缓存支持，以便长代理会话重用上下文。总的来说，我们的团队每个 GPU 提供的代币数量是 Grok 4.7 的 5 倍。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "The same engine powers RL rollouts, graders, SFT teachers, and evaluations inside our training loop, keeping training and production serving numerically aligned.",
+      "zh": "同样的引擎为我们训练循环中的 RL 部署、评分者、SFT 教师和评估提供动力，从而保持训练和生产服务在数字上保持一致。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "We believe capability and safety should advance together, and the same intelligence that solves harder problems should also exercise wiser judgment. Grok 5 is designed to draw clear, principled boundaries, with safeguards designed to hold firm against serious harm while respecting users’ autonomy to pursue legitimate goals across domains including biomedical research, science and engineering, and cyber defense.",
+      "zh": "我们相信能力和安全应该共同进步，解决更棘手问题的智能也应该做出更明智的判断。 Grok 5 旨在划定清晰、有原则的界限，并提供保障措施，坚决防止严重伤害，同时尊重用户在生物医学研究、科学与工程以及网络防御等领域追求合法目标的自主权。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "Grok 5 performs well on our safety evaluations for biological risk, cybersecurity, and jailbreak resistance. Before the beta, Grok 5 went through safety testing—including by independent external evaluators for some high-risk domains—across areas such as biological risk, cybersecurity, child safety, and self-harm. This testing is a critical part of our model hardening process, helping us understand how the model could be misused and informing the safeguards we put in place before release.",
+      "zh": "Grok 5 在我们的生物风险、网络安全和越狱抵抗方面的安全评估中表现良好。在测试版之前，Grok 5 经过了安全测试，包括由独立的外部评估人员针对一些高风险领域进行的测试，涉及生物风险、网络安全、儿童安全和自残等领域。此测试是我们模型强化过程的关键部分，帮助我们了解模型如何被滥用，并告知我们在发布前采取的保护措施。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "↑ Higher is better. ↓ Lower is better.",
+      "zh": "↑ 越高越好。 ↓ 越低越好。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "We know our customers want the most sophisticated models available defending their systems, and we believe Grok 5 will be a valuable addition to the tools their security teams already rely on. Teams can use it to audit their codebases for vulnerabilities, catch security flaws in code review before they ship, and trace a vulnerability to its root cause and write the patch. Greater cybersecurity capability also warrants special care, so we deploy Grok 5 with dedicated safeguards designed to limit offensive misuse.",
+      "zh": "我们知道我们的客户想要最复杂的模型来保护他们的系统，我们相信 Grok 5 将成为他们安全团队已经依赖的工具的一个有价值的补充。团队可以使用它来审核其代码库中的漏洞，在发布之前在代码审查中捕获安全缺陷，并跟踪漏洞的根本原因并编写补丁。更强的网络安全能力也需要特别关注，因此我们部署 Grok 5 并配备专门的防护措施，旨在限制攻击性滥用。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "We will share more detail on our safety evaluations in the upcoming Grok 5 model card.",
+      "zh": "我们将在即将推出的 Grok 5 模型卡中分享有关安全评估的更多详细信息。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Apply to join the Grok 5 beta to share your feedback to help us improve the model. For enterprise customers, contact your account team to discuss beta access.",
+      "zh": "申请加入 Grok 5 beta 来分享您的反馈，帮助我们改进模型。对于企业客户，请联系您的客户团队讨论测试版访问权限。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "Grok 5 is priced at $2/M input, $6/M output, and $0.2/M cached tokens. During the beta, API pricing is 50% off and we have substantially higher usage limits. Long context (1M) will be available at 3x the standard price after the beta period.",
+      "zh": "Grok 5 的定价为 2 美元/M 输入、6 美元/M 输出和 0.2 美元/M 缓存代币。在测试期间，API 定价有 50% 的折扣，并且我们的使用限制要高得多。测试期结束后，长上下文 (1M) 将以标准价格的 3 倍价格提供。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "rely on",
+      "surface": "rely on",
+      "context_en": "We know our customers want the most sophisticated models available defending their systems, and we believe Grok 5 will be a valuable addition to the tools their security teams already rely on.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "依靠；取决于",
+      "note": "外刊高频地道搭配",
+      "para_index": 38,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "much as",
+      "surface": "much as",
+      "context_en": "On some benchmarks, it costs less than half as much as other frontier models.",
+      "phonetic": "/-əz/",
+      "pos": "phr.",
+      "meaning_zh": "尽管；非常像",
+      "note": "外刊高频地道搭配",
+      "para_index": 13,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "due to",
+      "surface": "due to",
+      "context_en": "Naively applying our non-looped recipe would result in slow optimization due to the high gradient variance of RL interacting poorly with the higher effective depth.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "由于；因为",
+      "note": "外刊高频地道搭配",
+      "para_index": 28,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "engineering",
+      "surface": "engineering",
+      "context_en": "We’re launching Grok 5 in beta, our new frontier model for coding, engineering, and knowledge work.",
+      "phonetic": "/ˌen.dʒɪˈnɪə.ɹɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "以工程师的身份设计、建造或管理某物。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "benchmarks",
+      "surface": "benchmarks",
+      "context_en": "On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all publicly available models.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "评估或测量某事物的标准。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "artificial",
+      "surface": "Artificial",
+      "context_en": "Benchmarks like Artificial Analysis place Grok 5 as one of the strongest models.",
+      "phonetic": "/ɑː(ɹ)təˈfɪʃəl/",
+      "pos": "adj.",
+      "meaning_zh": "人造;的技巧。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "simulation",
+      "surface": "simulation",
+      "context_en": "Grok 5 is built for hard problems in engineering, math, and science, including chip design, flight software, and vehicle simulation to open research questions.",
+      "phonetic": "/sɪmjʊleɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "模拟系统或环境以预测实际行为的东西。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "compromising",
+      "surface": "compromising",
+      "context_en": "It’s helpful without compromising on safety, holding firm against serious harm without refusing legitimate work in cybersecurity, machine learning, and game development.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "通过双方同意进行约束。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "legitimate",
+      "surface": "legitimate",
+      "context_en": "It’s helpful without compromising on safety, holding firm against serious harm without refusing legitimate work in cybersecurity, machine learning, and game development.",
+      "phonetic": "",
+      "pos": "v.",
+      "meaning_zh": "使合法、合法或有效；特别是通过合法手段将合法人置于法律面前的地位或状态。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "cybersecurity",
+      "surface": "cybersecurity",
+      "context_en": "It’s helpful without compromising on safety, holding firm against serious harm without refusing legitimate work in cybersecurity, machine learning, and game development.",
+      "phonetic": "/saɪbəsɪˈkjʊəɹɪtɪ/",
+      "pos": "n.",
+      "meaning_zh": "针对网络战等电子攻击的安全。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "development",
+      "surface": "development",
+      "context_en": "It’s helpful without compromising on safety, holding firm against serious harm without refusing legitimate work in cybersecurity, machine learning, and game development.",
+      "phonetic": "/dɪˈvɛləpmənt/",
+      "pos": "n.",
+      "meaning_zh": "发展的过程；成长，定向变革。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "substantially",
+      "surface": "substantially",
+      "context_en": "During the beta, API pricing is 50% off and we have substantially higher usage limits.",
+      "phonetic": "",
+      "pos": "adv.",
+      "meaning_zh": "以强有力的实质性方式；相当。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 4,
+      "en": "In our Linux tests, it opened a ready shell in 24.5 ms, searched 200,000 lines of history in 121 ms, and processed 159 MiB/s of output across eight realistic workloads.",
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "在我们的 Linux 测试中，它在 24.5 毫秒内打开一个就绪的 shell，在 121 毫秒内搜索 200,000 行历史记录，并在八个实际工作负载中处理 159 MiB/s 的输出。"
+    },
+    {
+      "id": "s2",
+      "para_index": 8,
+      "en": "This improvement comes from training Grok 5 to better understand the Bot harness and learn from places where users were dissatisfied with Bot results in the past.",
+      "structure": "简单句结构 · 共 27 词",
+      "zh": "这一改进来自于对 Grok 5 的训练，以更好地理解 Bot 工具，并从过去用户对 Bot 结果不满意的地方进行学习。"
+    },
+    {
+      "id": "s3",
+      "para_index": 9,
+      "en": "We assessed Grok 5 against real-world problems that SpaceX guidance, navigation, and control (GNC) engineers have had to solve in the design of reusable rockets.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 25 词",
+      "zh": "我们根据 SpaceX 制导、导航和控制 (GNC) 工程师在设计可重复使用火箭时必须解决的现实问题对 Grok 5 进行了评估。"
+    },
+    {
+      "id": "s4",
+      "para_index": 11,
+      "en": "Grok 5 sets a new record on TeslaBench: whether a model can do the job of a Tesla engineer working on embedded vehicle and Optimus software.",
+      "structure": "简单句结构 · 共 26 词",
+      "zh": "Grok 5 在 TeslaBench 上创下了新纪录：模型能否胜任特斯拉工程师处理嵌入式车辆和 Optimus 软件的工作。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

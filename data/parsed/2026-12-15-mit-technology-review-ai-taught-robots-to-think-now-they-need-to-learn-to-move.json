@@ -1,0 +1,365 @@
+{
+  "id": "2026-12-15-mit-technology-review-ai-taught-robots-to-think-now-they-need-to-learn-to-move",
+  "url_hash": "47d388dc203a71739a1d21d33dec8dd749863570e2f39611674c90cd311242a9",
+  "title": "AI taught robots to think. Now they need to learn to move.",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Pulkit Agrawal",
+  "published_at": "2026-12-15",
+  "original_url": "https://www.technologyreview.com/2026/12/15/1152972/robots-learn-to-move",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/11/261124_robotmovement2.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-15-mit-technology-review-ai-taught-robots-to-think-now-they-need-to-learn-to-move/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/11/261124_robotmovement2.jpg?resize=1200,600": "media/2026-12-15-mit-technology-review-ai-taught-robots-to-think-now-they-need-to-learn-to-move/cover.webp"
+  },
+  "tags": [
+    "AI",
+    "APP",
+    "Opinion",
+    "Subscriber-only stories"
+  ],
+  "primary_category": "ai-tech",
+  "content_type": "essay",
+  "difficulty": "B1",
+  "word_count": 1216,
+  "read_time_min": 7,
+  "score": 9.0,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2027-01-01T00:55:50+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Today’s robots are great at planning, but they fail to execute these plans reliably or fast enough. No amount of semantic understanding, internet data, or videos of people doing tasks will solve that, and neither will w…",
+    "takeaways": [
+      "Today’s robots are great at planning, but they fail to execute these plans reliably or fast enough. No amount of semant…",
+      "Google says its Gemini 4 Argon model can build a physics-based simulation of a tabletop from a single photograph and ge…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-15。",
+    "structure": "全文 21 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Today’s robots are great at planning, but they fail to execute these plans reliably or fast enough. No amount of semantic understanding, internet data, or videos of people doing tasks will solve that, and neither will watching a person. Each job has to be practiced on the robot’s own body.",
+      "zh": "今天的机器人非常擅长规划，但它们无法可靠或足够快地执行这些计划。再多的语义理解、互联网数据或人们执行任务的视频都无法解决这个问题，观察一个人也无法解决这个问题。每项工作都必须在机器人自己的身上进行练习。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "To understand why, look at the two types of thinking we employ, as described by the Nobel Prize–winning psychologist Daniel Kahneman in the book Thinking Fast and Slow. System 2 is slow and thoughtful, while System 1 is fast and reactive. Consider the task of setting a dinner table. System 2 helps us plan out where all the plates and cutlery need to go. But System 1 would catch a glass that’s about to fall over.",
+      "zh": "要理解其中的原因，请看看我们采用的两种思维方式，正如诺贝尔奖获得者心理学家丹尼尔·卡尼曼在《快与慢的思维》一书中所描述的那样。系统 2 缓慢而周到，而系统 1 快速且反应灵敏。 Consider the task of setting a dinner table.系统 2 帮助我们规划所有盘子和餐具需要存放的地方。但系统 1 会接住即将倒下的玻璃杯。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "There’s a similar dynamic at play in robotics. A planner decides what sequence of actions a robot should take to complete a task. A controller then executes that plan. Planning now improves with every new frontier model. But to make progress in execution, most of the field has turned to imitation.",
+      "zh": "机器人技术中也存在类似的动态。规划者决定机器人应该采取什么行动顺序来完成任务。然后控制器执行该计划。现在，每一个新的前沿模型都会改进规划。但为了在执行上取得进步，大部分领域都转向了模仿。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "This means learning from a person, often in a teleoperation rig, who steers the robot through a task for hundreds or thousands of hours, so that the robot can imitate the movements. In other cases, robots learn from videos of people at work, or from people wearing gloves fitted with sensors that measure force. And while this sort of teleoperated data is the main bet in robotics today, I don’t think it gets us there. The company I cofounded, Eka Robotics, is betting that imitation teaches neither the speed nor the ability to recover from failure that real work requires.",
+      "zh": "这意味着向一个人学习，通常是在远程操作装置中，该人引导机器人完成数百或数千小时的任务，以便机器人可以模仿动作。在其他情况下，机器人可以从工作人员的视频中学习，或者从戴着装有测量力的传感器的手套的人那里学习。虽然这种远程操作数据是当今机器人技术的主要赌注，但我认为它并不能帮助我们实现这一目标。我与人共同创立的公司 Eka Robotics 认为，模仿既不能教会实际工作所需的速度，也不能教会从失败中恢复的能力。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Vision can tell the robot roughly where an object is, but then it needs to operate by feel. A video cannot convey touch, and even a glove fitted with force sensors records those from just one human hand. The robot’s hand is heavier, stiffer, and shaped differently, so the force that can be measured from a person’s hand will be wrong for a robot’s, just as the same press on a brake won’t stop a bicycle and a loaded truck the same way. Measuring the right force also depends on how fast the hand is moving. Even if teleoperation were free and endless, it would still provide the wrong kind of data.",
+      "zh": "视觉可以告诉机器人大致物体在哪里，但它需要通过感觉来操作。视频无法传达触摸，即使是装有力传感器的手套也只能记录人手的触摸。机器人的手更重、更硬，而且形状也不同，因此从人的手上测量到的力对于机器人来说是错误的，就像同样踩刹车不会以同样的方式让自行车和满载的卡车停止一样。测量正确的力还取决于手移动的速度。即使远程操作是免费且无休止的，它仍然会提供错误类型的数据。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "The right data comes from practice, which means reinforcement learning in simulation. Reinforcement learning comes from trial and error repeated until the robot improves. In a real robot, such learning is slow and expensive, and every failed attempt risks damage to the machine, the object, and its working environment. In a simulator, thousands of copies of the robot can practice simultaneously, much faster than they could in real time, and simulated failure risks nothing in the physical world.",
+      "zh": "正确的数据来自实践，这意味着模拟中的强化学习。强化学习来自于重复的试验和错误，直到机器人得到改进。在真正的机器人中，这种学习既缓慢又昂贵，而且每次失败的尝试都有可能损坏机器、物体及其工作环境。在模拟器中，数千个机器人副本可以同时练习，速度比实时快得多，并且模拟失败不会给物理世界带来任何风险。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "Robots learned to walk through simulation. Learning to walk means falling and trying again. The safest place to do that is a simulator, and it turns out to be the best place, too. A robot can fall thousands of times in a physics engine and safely enter the world already knowing its own mass, dimensions, and strength. For years, simulation taught legged and humanoid robots to walk and run. In our work with these sorts of robots, three hours of simulation gave us about a hundred days’ worth of experience. The same method lets an arm attempt a task millions of times with different objects, weights, frictions, and degrees of softness. And we can add disturbances and failures on purpose, so the controller learns to recover.",
+      "zh": "机器人学会了通过模拟行走。学习走路意味着跌倒并再次尝试。最安全的地方是模拟器，而且事实证明它也是最好的地方。机器人可以在物理引擎中坠落数千次，并安全地进入已知自身质量、尺寸和强度的世界。多年来，模拟一直在教有腿和人形机器人行走和跑步。在我们使用此类机器人的过程中，三个小时的模拟为我们提供了大约一百天的经验。同样的方法让手臂用不同的物体、重量、摩擦力和柔软度尝试执行一项任务数百万次。我们可以故意添加干扰和故障，以便控制器学会恢复。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Successes tell you what worked on one occasion, but simulation shows you why failures happen and how to prevent them. Nobody inserts a USB cable perfectly every time. The plug can be tilted, or catch the rim, or jam halfway. A person feels those differences and adjusts for them automatically, without having to think about it. Unless a machine can imitate those reactions, it cannot be reliable, and you cannot learn that from a successful demonstration or even thousands of them. To build a robust robot from demonstrations alone, you would need people to stage misalignments, slips, and jams by the million, and then show the fix for each one.",
+      "zh": "成功告诉你什么在某个场合有效，而模拟则告诉你失败发生的原因以及如何预防失败。没有人每次都能完美地插入 USB 电缆。塞子可能会倾斜，或者卡住边缘，或者卡在一半。一个人会感觉到这些差异并自动调整它们，而无需思考。除非机器能够模仿这些反应，否则它就不可能可靠，而且你无法从成功的演示甚至数千次演示中了解到这一点。要仅通过演示来构建一个强大的机器人，您需要人们演示数以百万计的错位、滑动和堵塞，然后展示每一个的修复方法。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "We are past the point where imitation alone can bring improvement. In our lab we trained an assembly task by imitation—in simulation, where demonstrations are flawless and cost almost nothing, which is the best case imitation will ever get. Improvement stopped at about 80% success, after a hundred thousand demonstrations. Letting the robot act and correct itself, however, resulted in a success rate of about 90%. And when a reinforcement learning controller practiced the contact itself, it reached 98% starting from 50 demonstrations.",
+      "zh": "我们已经过了仅靠模仿就能带来进步的阶段。在我们的实验室中，我们通过模仿来训练组装任务——在模拟中，演示是完美的，而且几乎不需要花费任何成本，这是模仿所能得到的最好的情况。经过十万次演示后，改进在大约 80% 成功时停止。然而，让机器人自行行动并纠正，成功率约为 90%。当强化学习控制器自己练习接触时，从 50 次演示开始，它达到了 98%。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "The usual objection is that because a simulator is just a model, the robot learns the simulator’s quirks, and these don’t hold in the real world. No simulator gets contact exactly right, but it doesn’t have to. We vary friction, stiffness, and weight across millions of attempts, and a controller that senses force reacts to what it feels. That is how walking robots crossed over into the real world, and it also makes the controller tolerant of cheaper hardware with sloppier calibration.",
+      "zh": "通常的反对意见是，因为模拟器只是一个模型，机器人会学习模拟器的怪癖，而这些怪癖在现实世界中并不成立。没有模拟器能够完全正确地接触，但它不一定如此。我们在数百万次尝试中改变摩擦力、刚度和重量，并且感应力的控制器会对其感觉做出反应。这就是步行机器人进入现实世界的方式，它也使得控制器能够容忍更便宜的硬件和更宽松的校准。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Google says its Gemini 4 Argon model can build a physics-based simulation of a tabletop from a single photograph and generate more than 4,500 training episodes inside it. The company claims that a robot trained this way went from 56% success to 75% in real-world tasks. This shows that simulated experience yields real-world improvement. Building the simulator is the right job for a frontier model, but a simulator is just a place to practice. The real work that remains for my lab, and for the company I cofounded, is to train controllers that feel their way through contact and are able to recover from failure. The real test comes from proving this on actual robots working at full speed.",
+      "zh": "谷歌表示，其 Gemini 4 Argon 模型可以根据一张照片构建基于物理的桌面模拟，并在其中生成超过 4,500 个训练集。该公司声称，经过这种方式训练的机器人在实际任务中的成功率从 56% 提高到了 75%。这表明模拟体验可以带来现实世界的改进。构建模拟器对于前沿模型来说是正确的工作，但模拟器只是一个练习的地方。我的实验室和我共同创立的公司剩下的真正工作是培训控制器，使其能够通过接触摸索并能够从故障中恢复。真正的测试来自于在全速工作的实际机器人上证明这一点。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "We need to first train robots to quickly and reliably do manual skills like grasping and inserting, and then use frontier models as planners to do the slow part of deciding what comes next. Advances from OpenAI and Anthropic have moved the frontier of robotics from planning to control (i.e., from System 2 to System 1). Moving this frontier forward is my mission. A robot built this way can do things it would never learn from watching humans do tasks. If a robot inserting a plug catches the rim of the socket, it eases off, tilts, and tries again before anyone watching has noticed a problem.",
+      "zh": "我们需要首先训练机器人快速可靠地完成抓取和插入等手动技能，然后使用前沿模型作为规划器来完成决定下一步的缓慢部分。 OpenAI 和 Anthropic 的进步已将机器人技术的前沿从规划转移到控制（即从系统 2 到系统 1）。推动这一领域向前发展是我的使命。以这种方式构建的机器人可以做一些它永远无法通过观察人类执行任务来学习的事情。如果插入插头的机器人抓住了插座的边缘，它就会松开、倾斜，然后在旁观者注意到问题之前再次尝试。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Pulkit Agrawal is an associate professor of electrical engineering and computer science at MIT, where he directs the Improbable AI Lab at CSAIL, and is a cofounder of Eka Robotics.",
+      "zh": "Pulkit Agrawal 是麻省理工学院电气工程和计算机科学副教授，负责领导 CSAIL 的 Improbable AI 实验室，同时也是 Eka Robotics 的联合创始人。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "“We were looking at it wrong”: The explosive claim that’s upended the AI world",
+      "zh": "“我们的看法是错误的”：颠覆人工智能世界的爆炸性主张",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "An exclusive interview with Nick Cammarata, the researcher whose 26,000-word viral blog post has AI safety folks celebrating.",
+      "zh": "对研究员尼克·卡马拉塔 (Nick Cammarata) 的独家采访，他的 26,000 字病毒博客文章让人工智能安全人士欢呼不已。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "understanding",
+      "surface": "understanding",
+      "context_en": "No amount of semantic understanding, internet data, or videos of people doing tasks will solve that, and neither will watching a person.",
+      "phonetic": "/ʌndəˈstandɪŋ/",
+      "pos": "verb",
+      "meaning_zh": "充分彻底地掌握一个概念，尤其是（词语、陈述、艺术等）意识到其含义和（人）意识到其意图。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v2",
+      "term": "understand",
+      "surface": "understand",
+      "context_en": "To understand why, look at the two types of thinking we employ, as described by the Nobel Prize–winning psychologist Daniel Kahneman in the book Thinking Fast and Slow.",
+      "phonetic": "/ˌɞndəɹˈstand/",
+      "pos": "verb",
+      "meaning_zh": "充分彻底地掌握一个概念，尤其是（词语、陈述、艺术等）意识到其含义和（人）意识到其意图。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "IELTS"
+      ]
+    },
+    {
+      "id": "v3",
+      "term": "psychologist",
+      "surface": "psychologist",
+      "context_en": "To understand why, look at the two types of thinking we employ, as described by the Nobel Prize–winning psychologist Daniel Kahneman in the book Thinking Fast and Slow.",
+      "phonetic": "/ˌsaɪˈkɑl.ə.d͡ʒɪst/",
+      "pos": "n.",
+      "meaning_zh": "心理学领域的专家。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "thoughtful",
+      "surface": "thoughtful",
+      "context_en": "System 2 is slow and thoughtful, while System 1 is fast and reactive.",
+      "phonetic": "/ˈθɔːtfəl/",
+      "pos": "adj.",
+      "meaning_zh": "表现出深思熟虑或仔细考虑。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "controller",
+      "surface": "controller",
+      "context_en": "A controller then executes that plan.",
+      "phonetic": "/kənˈtɹəʊlə/",
+      "pos": "noun",
+      "meaning_zh": "控制某事的人。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "teleoperation",
+      "surface": "teleoperation",
+      "context_en": "This means learning from a person, often in a teleoperation rig, who steers the robot through a task for hundreds or thousands of hours, so that the robot can imitate the movements.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "设备的远程操作",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "teleoperated",
+      "surface": "teleoperated",
+      "context_en": "And while this sort of teleoperated data is the main bet in robotics today, I don’t think it gets us there.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "远程操作（设备）。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "differently",
+      "surface": "differently",
+      "context_en": "The robot’s hand is heavier, stiffer, and shaped differently, so the force that can be measured from a person’s hand will be wrong for a robot’s …",
+      "phonetic": "/ˈdifəɹəntli/",
+      "pos": "adv.",
+      "meaning_zh": "（方式）以不同的方式。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "reinforcement",
+      "surface": "reinforcement",
+      "context_en": "The right data comes from practice, which means reinforcement learning in simulation.",
+      "phonetic": "/ˌɹiːɪnˈfɔː(ɹ)smənt/",
+      "pos": "n.",
+      "meaning_zh": "强化或被强化的行为、过程或状态。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "simulation",
+      "surface": "simulation",
+      "context_en": "The right data comes from practice, which means reinforcement learning in simulation.",
+      "phonetic": "/sɪmjʊleɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "模拟系统或环境以预测实际行为的东西。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "environment",
+      "surface": "environment",
+      "context_en": "In a real robot, such learning is slow and expensive, and every failed attempt risks damage to the machine, the object, and its working environment.",
+      "phonetic": "/-mɪnt/",
+      "pos": "n.",
+      "meaning_zh": "特定感兴趣项目的周围环境及其影响。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v12",
+      "term": "simultaneously",
+      "surface": "simultaneously",
+      "context_en": "In a simulator, thousands of copies of the robot can practice simultaneously, much faster than they could in real time, and simulated failure risks nothing in the physical world.",
+      "phonetic": "/ˌsɪməlˈteɪnɪəsli/",
+      "pos": "adv.",
+      "meaning_zh": "同时发生。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "To understand why, look at the two types of thinking we employ, as described by the Nobel Prize–winning psychologist Daniel Kahneman in the book Thinking Fast and Slow.",
+      "structure": "并列/分句结构 · 共 28 词",
+      "zh": "要理解其中的原因，请看看我们采用的两种思维方式，正如诺贝尔奖获得者心理学家丹尼尔·卡尼曼在《快与慢的思维》一书中所描述的那样。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "This means learning from a person, often in a teleoperation rig, who steers the robot through a task for hundreds or thousands of hours, so that the robot can imitate the movements.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that, who) · 共 32 词",
+      "zh": "这意味着向一个人学习，通常是在远程操作装置中，该人引导机器人完成数百或数千小时的任务，以便机器人可以模仿动作。"
+    },
+    {
+      "id": "s3",
+      "para_index": 3,
+      "en": "The company I cofounded, Eka Robotics, is betting that imitation teaches neither the speed nor the ability to recover from failure that real work requires.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 25 词",
+      "zh": "我与人共同创立的公司 Eka Robotics 认为，模仿既不能教会实际工作所需的速度，也不能教会从失败中恢复的能力。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "The robot’s hand is heavier, stiffer, and shaped differently, so the force that can be measured from a person’s hand will be wrong for a robot’s, just as the same press on a brake won’t stop a bicycle and a loaded truck the same way.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 45 词",
+      "zh": "机器人的手更重、更硬，而且形状也不同，因此从人的手上测量到的力对于机器人来说是错误的，就像同样踩刹车不会以同样的方式让自行车和满载的卡车停止一样。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

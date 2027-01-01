@@ -1,0 +1,535 @@
+{
+  "id": "2026-12-29-the-verge-a-guide-to-congress-big-plans-for-big-tech",
+  "url_hash": "4ba18e54e15e3f2b188d6729ecf46e546bcaa5a6254865bd60620c325f6ce779",
+  "title": "A guide to Congress’ big plans for Big Tech",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Lauren Feiner",
+  "published_at": "2026-12-29",
+  "original_url": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268915_What_will_Democrats_actually_do_about_AI_CVirginia.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "local_cover": "media/2026-12-29-the-verge-a-guide-to-congress-big-plans-for-big-tech/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268915_What_will_Democrats_actually_do_about_AI_CVirginia.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200": "media/2026-12-29-the-verge-a-guide-to-congress-big-plans-for-big-tech/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268915_What_will_Democrats_actually_do_about_AI_CVirginia.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-29-the-verge-a-guide-to-congress-big-plans-for-big-tech/img_89065fd5.webp"
+  },
+  "tags": [
+    "AI",
+    "Policy",
+    "Privacy",
+    "Report"
+  ],
+  "primary_category": "society-policy",
+  "content_type": "explainer",
+  "difficulty": "B1",
+  "word_count": 3158,
+  "read_time_min": 16,
+  "score": 8.23,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2027-01-01T00:57:35+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they’ll get a chance to put those plans into action.",
+    "takeaways": [
+      "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they’ll g…",
+      "Several Democratic lawmakers have also signaled concern about Google’s recent decision to require schools to enable AI…",
+      "Trahan, who’s also an E&C member, agrees that privacy should be back on the agenda next Congress. “I think we’ve got an…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-29。",
+    "structure": "全文 51 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they’ll get a chance to put those plans into action.",
+      "zh": "民主党人在 2026 年中期选举中谈论了一场关于大型科技和人工智能监管的大游戏。到 1 月 3 日，他们将有机会将这些计划付诸行动。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "A guide to Congress’ big plans for Big Tech",
+      "zh": "国会大型科技计划指南",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Democrats ran on tech issues, and now is their chance to legislate.",
+      "zh": "民主党人就科技问题进行竞选，现在是他们立法的机会。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![268915_What_will_Democrats_actually_do_about_AI_CVirginia](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/268915_What_will_Democrats_actually_do_about_AI_CVirginia.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech billionaires exerting undue influence over policymaking. Those narratives shot Democrats into the majority in both chambers of Congress with fairly wide margins, giving them a real shot at passing legislation that makes it to President Donald Trump’s desk — whether or not he signs it.",
+      "zh": "此次选举的主要内容是关于问责制和负担能力的信息，其中一些信息与对人工智能数据中心提高能源价格以及科技亿万富翁对政策制定施加不当影响的担忧有关。这些叙述使民主党以相当大的优势在国会参众两院获得多数席位，使他们真正有机会通过一项立法，并将其提交到唐纳德·特朗普总统的办公桌上——无论他是否签署。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "“I think voters gave Democrats a clear tech accountability mandate, and I think that that’s a once-in-a-generation opportunity to make good on this,” said Kyle Jacobs-Morse, president of the watchdog group Tech Oversight Project.",
+      "zh": "监管组织技术监督项目主席凯尔·雅各布斯·莫尔斯 (Kyle Jacobs-Morse) 表示：“我认为选民给了民主党明确的技术问责授权，我认为这是一个千载难逢的机会来兑现这一承诺。”",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "“I don’t believe a legislative body should be governing with a veto in mind.”",
+      "zh": "“我认为立法机构不应该在施政时考虑到否决权。”",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "In interviews and public statements, Democratic lawmakers say that getting legislation to the president’s desk should be the goal either way, especially because even vetoed legislation could give them ammo in the 2028 presidential election. “I don’t believe a legislative body should be governing with a veto in mind,” Rep. Yvette Clarke (D-NY) told The Verge. “I believe that we have to do everything we can to push the envelope and bring as perfected a piece of legislation to the body for a vote, and in so doing, serving notice because we are a reflection of the desires of the American people.”",
+      "zh": "民主党议员在采访和公开声明中表示，无论如何，将立法提交总统办公桌都应该是我们的目标，特别是因为即使被否决的立法也可能为他们在 2028 年总统选举中提供弹药。 “我认为立法机构不应该在执政时考虑到否决权，”众议员伊维特·克拉克（纽约州民主党）告诉 The Verge。 “我相信，我们必须尽一切努力推动极限，将一项完善的立法提交给机构进行投票，并通过这样做来引起注意，因为我们反映了美国人民的愿望。”",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "Democrats are prepared to open a host of investigations into everything from the Department of Government Efficiency’s operations under Elon Musk to the Live Nation-Ticketmaster antitrust settlement. Future committee leaders have warned administration officials to “Lawyer up” and put their documents on litigation hold. “[S]ave everything,” incoming House Natural Resources Committee Chair Jared Huffman (D-CA) wrote to 36 agencies and corporations, including TikTok and Palantir.",
+      "zh": "民主党人准备对从埃隆·马斯克领导下的政府效率部的运作到 Live Nation-Ticketmaster 反垄断和解协议等各个方面展开一系列调查。未来的委员会领导人已警告政府官员“请律师”，并将他们的文件搁置在诉讼中。 “保留一切，”即将上任的众议院自然资源委员会主席 Jared Huffman（加利福尼亚州民主党）致信 36 家机构和公司，其中包括 TikTok 和 Palantir。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "Lawmakers say they’re mindful of not letting investigation work stand in the way of passing real laws, but also project confidence. “We have 435 members. We have like 19 committees. We do both,” Rep. Jake Auchincloss (D-MA) told The Verge. “We have to strike a balance,” Clarke said. “So much of what is taking place in the tech space is so unwieldy. There’s no accountability. And so a lot of our answers to our questions will come from oversight, but we’ve got to move on legislating in this space.”",
+      "zh": "立法者表示，他们会注意不要让调查工作妨碍真正法律的通过，同时也会表现出信心。 “我们有 435 名成员。我们有大约 19 个委员会。我们两者都做，”众议员 Jake Auchincloss (D-MA) 告诉 The Verge。 “我们必须取得平衡，”克拉克说。 “科技领域发生的很多事情都是如此笨拙。没有责任。因此，我们对问题的很多答案将来自监督，但我们必须继续在这个领域立法。”",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Lawmakers of both parties have plenty of outstanding questions about how Nvidia CEO Jensen Huang ended up sleeping with a suspected Chinese spy, and whether the company violated US export control laws or had ulterior motives lobbying for looser restrictions.",
+      "zh": "两党议员对英伟达首席执行官黄仁勋如何最终与一名中国间谍嫌疑人发生性关系，以及该公司是否违反美国出口管制法或别有用心游说放松限制等问题都有很多悬而未决的问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Incoming House Foreign Affairs Chair Gregory Meeks (D-NY) told reporters after his lengthy interview with Huang alongside three other top lawmakers, “This is only the beginning.” Bipartisan lawmakers on the Senate Banking Committee agreed they’d need to hear from members of Nvidia’s board. Sen. Richard Blumenthal (D-CT), set to chair the Homeland Security Permanent Subcommittee on Investigations (PSI) told Semafor that he’d be willing to subpoena the board to testify if necessary. And incoming House Judiciary Chair Jamie Raskin (D-MD) is gearing up to probe the Justice Department and FBI’s action (or alleged inaction) with regards to Nvidia.",
+      "zh": "即将上任的众议院外交事务主席格雷戈里·米克斯（纽约州民主党）在与黄和其他三名高级立法者进行长时间采访后告诉记者，“这只是一个开始。”参议院银行委员会的两党议员一致认为，他们需要听取英伟达董事会成员的意见。即将担任国土安全常设调查小组委员会 (PSI) 主席的参议员理查德·布卢门撒尔 (D-CT) 告诉 Semafor，如有必要，他愿意传唤委员会作证。即将上任的众议院司法主席杰米·拉斯金 (D-MD) 正准备调查司法部和联邦调查局对 Nvidia 的行动（或所谓的不作为）。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "While much of the Nvidia backlash has been bipartisan, including against Trump’s Commerce Secretary Howard Lutnick, Democrats are likely to focus on Trump and more of his close allies. Blumenthal told Semafor that he wants the board to describe how the president “convinced them to bring back Jensen Huang after he violated company policy [and] potentially endangered American national security.” Democrats are likely to probe deeper into whether donations to the White House ballroom, or financial holdings of Trump officials, for example, were among the motivating factors for the administration to go to bat for Huang.",
+      "zh": "尽管对英伟达的强烈抵制主要来自两党，包括针对特朗普的商务部长霍华德·卢特尼克，但民主党人可能会将注意力集中在特朗普和他的更多亲密盟友身上。布卢门撒尔告诉 Semafor，他希望董事会描述总统“在黄仁勋违反公司政策并可能危及美国国家安全后，如何说服他们召回黄仁勋”。例如，民主党人可能会更深入地调查向白宫舞厅捐款或特朗普官员持有的金融资产是否是政府支持黄的激励因素之一。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Elon Musk and DOGE",
+      "zh": "埃隆·马斯克和 DOGE",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "If there’s one executive besides Huang likely to face a barrage of investigations in the next Congress, it’s Musk. Musk inspired and helped run the Department of Government Efficiency, slashing government jobs and dismantling USAID. Blumenthal told The Washington Post his panel would investigate DOGE’s costs and consequences and said “there is a web of potential corruption here that needs to be explored.” House Oversight Committee member James Walkinshaw (D-VA) wrote on X, “I’d just like you to explain to Congress and the American people why DOGE failed so miserably and why you then lied about the savings.”",
+      "zh": "如果说除了黄仁勋之外还有一位高管可能在下一届国会面临一系列调查的话，那就是马斯克。马斯克启发并帮助管理政府效率部，削减政府职位并解散美国国际开发署。布卢门撒尔告诉《华盛顿邮报》，他的小组将调查 DOGE 的成本和后果，并表示“这里存在一个潜在的腐败网络，需要进行探索。”众议院监督委员会成员詹姆斯·沃金肖（D-VA）在 X 上写道，“我只是希望你向国会和美国人民解释为什么 DOGE 失败得如此惨烈，以及为什么你在储蓄方面撒谎。”",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "“[T]here is a web of potential corruption here that needs to be explored.”",
+      "zh": "“这里存在一个潜在的腐败网络，需要加以探索。”",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "Beyond DOGE, Democrats are planning to probe Musk’s business operations, including Ukraine President Volodymyr Zelensky’s complaints that SpaceXSI had limited speeds for Starshield satellite communications in Ukraine amid the war with Russia. Meeks and incoming House Armed Services Chair Adam Smith (D-WA) said in a statement in November that their committees would “continue to press for answers and accountability.” Blumenthal announced a similar inquiry in October.",
+      "zh": "除了 DOGE 之外，民主党人还计划调查马斯克的商业运营，包括乌克兰总统弗拉基米尔·泽连斯基 (Volodymyr Zelensky) 抱怨 SpaceXSI 在与俄罗斯的战争期间限制了乌克兰境内的 Starshield 卫星通信速度。米克斯和即将上任的众议院军事委员会主席亚当·史密斯（D-WA）在 11 月的一份声明中表示，他们的委员会将“继续敦促寻求答案和问责”。布卢门撒尔在十月份宣布了类似的调查。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Cozy ties between Trump and tech",
+      "zh": "特朗普与科技之间的友好关系",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Democrats are homing in on a number of financial ties between Trump officials and tech industry players. Funding for the White House ballroom is a particular point of focus — Blumenthal demanded that tech executives and others who donated preserve documents for his investigation. Incoming Senate Appropriations Committee Chair Patty Murray (D-WA) signed letters to TikTok and the Trump administration asking about how their $300 million settlement ended up in a pot meant to fund projects that let Trump leave his mark around DC, including a 250-foot arch that’s been blocked by two judges.",
+      "zh": "民主党人正在关注特朗普官员与科技行业参与者之间的一些财务关系。白宫宴会厅的资金是一个特别的焦点——布卢门撒尔要求科技高管和其他捐赠者保存他的调查文件。即将上任的参议院拨款委员会主席帕蒂·穆雷（D-WA）签署了致 TikTok 和特朗普政府的信函，询问他们的 3 亿美元和解金如何最终落入一个旨在资助让特朗普在华盛顿特区留下印记的项目的过程中，其中包括被两名法官封锁的 250 英尺拱门。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Democrats on the House Veterans Affairs Committee demanded that Oracle preserve communications with the White House and the Department of Veterans Affairs over a health records contract the company was awarded. The lawmakers wrote in November that they “have serious questions about the circumstances that led to a nearly three-fold increase” in the contract ceiling, from $10 billion to $27 billion, citing Chairman Larry Ellison’s tight relationship with Trump.",
+      "zh": "众议院退伍军人事务委员会的民主党人要求甲骨文就该公司获得的健康记录合同保留与白宫和退伍军人事务部的沟通。议员们在 11 月写道，他们“对导致合同上限增加近三倍（从 100 亿美元增至 270 亿美元）的情况提出严重质疑”，理由是主席拉里·埃里森与特朗普关系密切。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Also expect Democrats to probe financial investments by Trump officials and Trump’s family that could pose conflicts of interest. Democrats have referenced investments in Nvidia by Trump and Lutnick’s family-run firm amid their defense of Huang’s reinstatement as CEO. Incoming House Oversight Committee Chair Robert Garcia (D-CA) demanded that Trump’s sons, executives at the Trump Organization, preserve documents related to their cryptocurrency venture, World Liberty Financial. Blumenthal is similarly probing the crypto firm.",
+      "zh": "还预计民主党将调查特朗普官员和特朗普家族可能造成利益冲突的金融投资。民主党人在为黄仁勋复任首席执行官辩护时，提到了特朗普和卢特尼克家族企业对英伟达的投资。即将上任的众议院监督委员会主席罗伯特·加西亚 (D-CA) 要求特朗普的儿子、特朗普集团的高管保留与其加密货币企业 World Liberty Financial 相关的文件。布卢门撒尔也在调查这家加密货币公司。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Finally, Democrats are also likely to explore the backstory of legal agreements like the Justice Department’s settlement with Live Nation-Ticketmaster, and whether they were tainted by outside influence. Raskin held a shadow hearing in May to probe the agreement, telling reporters that “the corruption permeates the administration so much that we have to start building the record because it’s such an overwhelming task. We will be using the products of all of these shadow hearings to figure out where to go.”",
+      "zh": "最后，民主党人还可能探讨司法部与 Live Nation-Ticketmaster 达成的和解等法律协议的背景，以及这些协议是否受到外部影响。拉斯金于五月举行了一次影子听证会来调查该协议，他告诉记者，“腐败在政府中渗透得如此之深，以至于我们必须开始建立记录，因为这是一项艰巨的任务。我们将利用所有这些影子听证会的成果来弄清楚该往哪里走。”",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "In Trump’s second term, the heads of two independent agencies, the Federal Trade Commission and Federal Communications Commission, have shucked that designation to align more closely with the president, likely inviting heightened scrutiny by Democratic leaders. FCC Chair Brendan Carr in particular is likely to be in the hot seat over actions that could violate the First Amendment. Blumenthal demanded that Carr preserve documents related to his panel’s inquiry into how FCC actions “erode and undermine freedom of speech and freedom of the press and bear on the laws governing media consolidation.” Sen. Ben Ray Luján (D-NM), a member of the Senate Commerce Committee with oversight of the FCC, said at a recent hearing that Carr could be expected to appear before the committee monthly once Democrats take back control.",
+      "zh": "在特朗普的第二个任期内，联邦贸易委员会和联邦通信委员会这两个独立机构的负责人放弃了这一称号，以与总统更加紧密地保持一致，这可能会引起民主党领导人的加强审查。 FCC 主席布伦丹·卡尔 (Brendan Carr) 可能会因为可能违反第一修正案的行为而陷入困境。布卢门撒尔要求卡尔保留与其小组调查相关的文件，调查联邦通信委员会的行为如何“侵蚀和破坏言论自由和新闻自由，并对管理媒体整合的法律产生影响”。负责监督 FCC 的参议院商业委员会成员、新墨西哥州民主党参议员本·雷·卢汉 (Ben Ray Luján) 在最近的一次听证会上表示，一旦民主党夺回控制权，卡尔可能会每月在委员会面前露面。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "AI risks and market power",
+      "zh": "人工智能风险和市场力量",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "AI executives will likely spend plenty of time on Capitol Hill over the next two years as lawmakers seek ways to protect US infrastructure from rogue AI agents, new AI-enabled cybersecurity risks, and self-improving models. Congressional Progressive Caucus Chair Greg Casar (D-TX) told Politico shortly before the election that a Democratic majority “should be hauling in the CEOs of the large AI companies and grilling them about the risks that they are imposing to the American people.”",
+      "zh": "未来两年，人工智能高管可能会在国会山度过大量时间，因为立法者正在寻求保护美国基础设施免受流氓人工智能代理、新的人工智能网络安全风险和自我改进模型侵害的方法。国会进步党核心小组主席格雷格·卡萨尔（德克萨斯州民主党人）在大选前不久告诉 Politico，民主党多数派“应该把大型人工智能公司的首席执行官召集起来，盘问他们给美国人民带来的风险。”",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "A Democratic majority “should be hauling in the CEOs of the large AI companies”",
+      "zh": "民主党多数派“应该吸引大型人工智能公司的首席执行官”",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "Several Democratic lawmakers have also signaled concern about Google’s recent decision to require schools to enable AI results to get access to general search for students. “Google’s dominant position in education technology makes this ultimatum particularly concerning,” Sen. Ed Markey (D-MA) wrote the company in November. More than three dozen lawmakers wrote to the heads of the FTC and DOJ Antitrust Division urging them to investigate Google about whether it was leveraging its market dominance to push AI onto students, and whether it violated children’s privacy law in doing so. This month, Google reached a settlement with the FTC and reversed its decision, but that may not fully resolve lawmakers’ concerns.",
+      "zh": "几位民主党议员也对谷歌最近决定要求学校允许人工智能结果进入学生的一般搜索表示担忧。 “谷歌在教育技术领域的主导地位使得这一最后通牒尤其令人担忧，”马萨诸塞州民主党参议员埃德·马基 (Ed Markey) 在 11 月份给该公司的信中写道。三十几名立法者写信给联邦贸易委员会和司法部反垄断部门的负责人，敦促他们调查谷歌是否利用其市场主导地位将人工智能推向学生，以及这样做是否违反了儿童隐私法。本月，谷歌与联邦贸易委员会达成和解并撤销了其决定，但这可能无法完全解决立法者的担忧。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Tech companies’ ties to DHS",
+      "zh": "科技公司与国土安全部的关系",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "As the Department of Homeland Security’s Immigration and Customs Enforcement unit carried out mass deportation orders, Democrats have demanded answers about the tech companies that have assisted its surveillance of immigrants and others. Earlier this year, Democrats demanded information on ICE’s use of Palantir’s surveillance tools, and incoming Senate Finance Chair Ron Wyden (D-OR) has signaled he’d be willing to subpoena Palantir if it fails to respond voluntarily to questions about its work with the federal government. Shortly after the midterm election sweep by Democrats, Palantir CEO Alex Karp appeared to appeal to the incoming majority by telling Politico that his company is progressive despite previously declaring it “anti-woke.” But the demands go beyond Palantir. Democrats sent letters to a dozen executives at companies like Flock and Clearview AI about their roles in helping DHS surveil Americans.",
+      "zh": "随着国土安全部移民和海关执法部门执行大规模驱逐令，民主党人要求对协助其监视移民和其他人的科技公司做出答复。今年早些时候，民主党要求提供有关 ICE 使用 Palantir 监控工具的信息，即将上任的参议院财务主席罗恩·怀登 (D-OR) 已表示，如果 Palantir 未能自愿回应有关其与联邦政府合作的问题，他愿意传唤 Palantir。民主党在中期选举中大获全胜后不久，Palantir 首席执行官亚历克斯·卡普 (Alex Karp) 似乎为了吸引即将到来的多数派，他告诉 Politico，他的公司是进步的，尽管之前宣称它是“反觉醒”的。但需求超出了 Palantir 的范畴。民主党人致信 Flock 和 Clearview AI 等公司的十几名高管，询问他们在帮助国土安全部监视美国人方面所扮演的角色。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "CEOs of companies like Kalshi and Polymarket could be in the hot seat next year with incoming PSI Chair Blumenthal telling Semafor that “the insider trading that we’ve seen and the potential market manipulation, I think, should inspire this kind of more active intervention.” Democrats like Sen. Adam Schiff (D-CA) have also criticized the Commodity Futures Trading Commission chair for lax oversight of the sector, so that agency may also expect to face lawmakers for questioning.",
+      "zh": "Kalshi 和 Polymarket 等公司的首席执行官明年可能会陷入困境，即将上任的 PSI 主席布卢门撒尔告诉 Semafor，“我认为，我们看到的内幕交易和潜在的市场操纵应该会激发这种更积极的干预。”参议员亚当·希夫 (D-CA) 等民主党人也批评商品期货交易委员会主席对该行业的监管不严，因此该机构也可能面临立法者的质询。",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "With affordability issues driving voters in November, lawmakers are keen to focus on the ways that AI could be contributing to higher prices that some consumers are experiencing. In November, Sen. Elizabeth Warren (D-MA) and Rep. Becca Balint (D-VT) asked McDonald’s CEO about AI pricing recommendations. Incoming House Energy and Commerce (E&C) Committee Chair Frank Pallone (D-NJ) has already begun an inquiry into surveillance pricing across ticketing, airlines, and food delivery companies.",
+      "zh": "由于负担能力问题在 11 月推动了选民的投票，立法者们热衷于关注人工智能如何导致一些消费者正在经历的更高的价格。 11 月，参议员伊丽莎白·沃伦 (D-MA) 和众议员贝卡·巴林特 (D-VT) 向麦当劳首席执行官询问人工智能定价建议。即将上任的众议院能源和商务 (E&C) 委员会主席 Frank Pallone（新泽西州民主党）已经开始对票务、航空公司和食品配送公司的监控定价进行调查。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Like with any year in Congress, passing bold legislation is a tall order, but some tech critics see reason for hope as Democrats take power. Several areas of reform are ripe for legislating, and lawmakers’ investigations could open up other approaches. “When we think about AI safety, it’s such a black box that one of the challenges in overseeing these companies to date has been that Congress doesn’t always have the best insight into what the companies are doing because they’ve shielded Congress from that information,” Jacobs-Morse said. “So it’s sort of our hope that they’ll use the subpoena power they have to be able to draft good safety legislation.”",
+      "zh": "与国会的任何一年一样，通过大胆的立法是一项艰巨的任务，但随着民主党掌权，一些科技评论家认为有理由抱有希望。一些改革领域的立法时机已经成熟，立法者的调查可能会开辟其他方法。雅各布斯-莫尔斯说：“当我们考虑人工智能安全时，它就像一个黑匣子，迄今为止监督这些公司的挑战之一是国会并不总是对这些公司正在做的事情有最好的了解，因为他们保护国会免受这些信息的影响。” “因此，我们希望他们能够利用传票权力来起草良好的安全立法。”",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "AI safety and liability",
+      "zh": "人工智能安全与责任",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "If there’s one thing lawmakers know their voters want from them, it’s AI guardrails. But what those actually look like will be the subject of plenty of debate.",
+      "zh": "如果立法者知道选民希望从他们那里得到一件事，那就是人工智能护栏。但这些实际上是什么样子将成为大量争论的话​​题。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "Incoming House Speaker Hakeem Jeffries (D-NY) unveiled an “AI Bill of Rights” this month compiled by a group of House Democrats, saying it would be voted on as a resolution “early in the 120th Congress.” The 10 rights outlined cover a range of protections, including the right for Americans to financially benefit from the economic growth of AI, have safeguards for children, and have a clear understanding of how AI systems work.",
+      "zh": "即将上任的众议院议长哈基姆·杰弗里斯（纽约州民主党人）本月公布了由一群众议院民主党人编制的“人工智能权利法案”，称该法案将在“第 120 届国会初期”作为一项决议进行投票。概述的 10 项权利涵盖了一系列保护，包括美国人从人工智能经济增长中获得经济利益的权利、对儿童的保障以及对人工智能系统如何工作有清晰了解的权利。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "One likely legislative starting point will be Rep. Lori Trahan’s revamped Frontier Act, which she reworked independently from an earlier version she introduced this year with Rep. Jay Obernolte (R-CA). The Massachusetts Democrat still hopes the bill can get bipartisan support, but with the new Democratic majority, she’s emboldened to take some harder swings.",
+      "zh": "一个可能的立法起点将是众议员洛里·特拉汉 (Lori Trahan) 修改后的《边境法案》(Frontier Act)，她对今年与众议员杰·奥伯诺尔特 (R-CA) 提出的早期版本独立进行了修改。这位马萨诸塞州民主党人仍然希望该法案能够获得两党的支持，但随着民主党获得新的多数席位，她有勇气采取一些更严厉的举措。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "“We’re strengthening it across the board. The transparency and the safety requirements on frontier labs will be stronger and more fleshed out. The preemption language will look considerably different, and I think a lot of folks will appreciate that,” Trahan told The Verge shortly before releasing the new text. “It’s clear that with strong majorities in the House and Senate that we can put in that bill some of the things that we fought hard for throughout the process and believe should be in there.” Trahan said the bill’s transparency, incident disclosure, and independent verification requirements for AI companies are “table stakes.” Beyond that, she’s also eyeing how AI is playing a role in schools and consumer pricing.",
+      "zh": "“我们正在全面加强它。前沿实验室的透明度和安全要求将会更强、更充实。抢占式语言看起来会有很大不同，我认为很多人会欣赏这一点，”特拉汉在发布新文本前不久告诉 The Verge。 “很明显，凭借众议院和参议院的绝对多数，我们可以将我们在整个过程中努力争取并认为应该包含在内的一些内容纳入该法案。”特拉汉表示，该法案对人工智能公司的透明度、事件披露和独立验证要求是“赌注”。除此之外，她还关注人工智能如何在学校和消费者定价中发挥作用。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "“It’s clear that with strong majorities in the House and Senate that we can put in that bill some of the things that we fought hard for...”",
+      "zh": "“很明显，凭借众议院和参议院的绝对多数，我们可以将我们为之奋斗的一些事情纳入该法案......”",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "Clarke said that Democrats should take a look at all of the proposals already on the table around AI given limited time before the next election to show progress to the American people.",
+      "zh": "克拉克表示，在下一次选举之前，民主党人应该考虑一下已经摆在桌面上的所有围绕人工智能的提案，以向美国人民展示进展。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "Lawmakers are also likely to address AI deepfakes — they’ve already successfully passed the Take It Down Act to require platforms to remove reported sexually explicit deepfakes. Additional bills could include everything from the Paris Hilton-backed Defiance Act, which would let victims of such images sue their creators, to carve-outs of tech’s liability shield Section 230 through the Deepfake Liability Act.",
+      "zh": "立法者也可能会解决人工智能深度假货问题——他们已经成功通过了《Take It Down Act》，要求平台删除报道的露骨色情深度假货。其他法案可能包括从帕丽斯·希尔顿 (Paris Hilton) 支持的《反抗法案》(该法案允许此类图像的受害者起诉其创作者)，到通过《深伪责任法案》(Deepfake Liability Act) 取消科技责任盾第 230 条的所有内容。",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "The finer details of legislation are still up for debate. Senate Democrats supported the creation of a new “Joint Select Committee on AI” in the next Congress, but leaders of Senate Commerce and House E&C Committees, which already have jurisdiction over key AI issues, were skeptical a new committee would streamline lawmaking. Additionally, Reps. George Whitesides (D-CA), Nathaniel Moran (R-TX), and Don Beyer (D-VA) launched an AI safety caucus in November as a way to educate members about risks and champion AI legislation.",
+      "zh": "立法的更详细细节仍有待讨论。参议院民主党人支持在下一届国会设立一个新的“人工智能联合特别委员会”，但已经对关键人工智能问题拥有管辖权的参议院商务委员会和众议院经济委员会的领导人对新委员会能否简化立法持怀疑态度。此外，众议员 George Whitesides（D-CA）、Nathaniel Moran（R-TX）和 Don Beyer（D-VA）于 11 月发起了人工智能安全核心小组，作为向成员进行风险教育和支持人工智能立法的一种方式。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "Data centers in particular were a unifying force across many elections this year, making them a prime candidate for regulation. Not long after the election, lawmakers passed a major permitting reform into law that’s expected to help speed up energy projects and lower utility bills, but also potentially make it easier to build data centers.",
+      "zh": "数据中心在今年的许多选举中尤其成为一股团结力量，使其成为监管的主要候选者。选举后不久，立法者通过了一项重大的允许法律改革，预计将有助于加快能源项目和降低公用事业费用，但也有可能使数据中心的建设变得更容易。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "Before the election, Democrats blocked the Ratepayer Protection Act, which would have required states to consider making companies pay for the added electricity costs associated with their data centers. But the problem there, as Senate Minority Leader Chuck Schumer (D-NY) put it, was that the bill was “toothless.” “Instead of trying to score cheap political points with hollow proposals, Senate Republicans need to work with us to take meaningful action that will actually contain these existential risks,” Schumer said on the floor of the Senate ahead of the RPA vote, likely foreshadowing a stronger version in the new Congress.",
+      "zh": "大选前，民主党阻止了纳税人保护法案，该法案要求各州考虑让公司支付与其数据中心相关的额外电费。但正如参议院少数党领袖查克·舒默（纽约州民主党）所说，问题在于该法案“毫无效力”。舒默在 RPA 投票前在参议院表示：“参议院共和党人不应试图通过空洞的提案来获得廉价的政治分数，而是需要与我们合作，采取有意义的行动，切实遏制这些存在的风险。”这可能预示着新国会将推出更强有力的版本。",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "Over the past few years, hope for kids online safety legislation has spiked and then sharply dropped after the Kids Online Safety Act (KOSA) passed the Senate and then failed to even get a floor vote in the House. The future of that bill is still somewhat up in the air as one of its lead sponsors, Sen. Marsha Blackburn (R-TN), departs Congress to become the governor of Tennessee. But Blumenthal, the bill’s other lead sponsor, remains, and Democrats in the House may also be eager to revive it.",
+      "zh": "在过去的几年里，人们对儿童在线安全立法的希望曾一度飙升，但在《儿童在线安全法案》(KOSA) 在参议院获得通过、甚至未能在众议院获得全院投票后，人们对儿童在线安全立法的希望又急剧下降。由于该法案的主要发起人之一、田纳西州共和党参议员玛莎·布莱克本 (Marsha Blackburn) 离开国会并成为田纳西州州长，该法案的未来仍存在一定的不确定性。但该法案的另一位主要发起人布卢门撒尔仍然留任，众议院的民主党人可能也渴望恢复该法案。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "Other proposals aimed at protecting kids are likely to become a focus. Auchincloss, a member of the powerful House E&C Committee, has introduced the Parents Over Platforms Act (POPA) with Rep. Erin Houchin (R-IN); it would require companies like Apple and Google to implement age assurance mechanisms at the operating system level. The approach has a shot at gaining momentum in the next Congress, particularly over competing proposals like the App Store Accountability Act, Auchincloss said. In an interview in his office shortly after the midterms, Auchincloss told The Verge that he sees POPA’s mechanism as “the foundation layer for action.”",
+      "zh": "其他旨在保护儿童的提案可能会成为焦点。 Auchincloss 是实力强大的众议院 E&C 委员会的成员，他与众议员 Erin Houchin (R-IN) 一起提出了《家长超越平台法案》(POPA)；这将要求苹果和谷歌等公司在操作系统层面实施年龄保证机制。奥金克洛斯表示，这种方法有望在下一届国会中获得动力，尤其是在《应用商店责任法案》等竞争性提案中。中期选举后不久，Auchincloss 在他的办公室接受采访时告诉 The Verge，他将 POPA 的机制视为“行动的基础层”。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "An increasing number of lawmakers have either experienced themselves or have children “who are growing up in the dopamine economy”",
+      "zh": "越来越多的立法者要么自己经历过，要么有孩子“在多巴胺经济中长大”",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "Auchincloss and others have proposed broader restrictions on social media account creation and recommendation algorithms for kids as well. Auchincloss has the 16 and Up Social Media Act, and notably, Sen. Brian Schatz (D-HI), who’s set to become the No. 2 Democrat in the Senate, has led the Kids Off Social Media Act. KOSMA would restrict social media accounts for kids under 13, and recommendation algorithms for kids under 17, and it has bipartisan support.",
+      "zh": "奥金克洛斯和其他人还对儿童的社交媒体帐户创建和推荐算法提出了更广泛的限制。奥金克洛斯制定了《社交媒体法案》第 16 条及以上法案，值得注意的是，即将成为参议院民主党二号人物的参议员布赖恩·沙茨 (Brian Schatz) 领导了《儿童远离社交媒体法案》。 KOSMA 将限制 13 岁以下儿童的社交媒体帐户以及 17 岁以下儿童的推荐算法，并且得到了两党的支持。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "The life experiences of the young incoming freshman class of lawmakers is likely to be a factor in their priorities — Auchincloss, for instance, is a father of three young kids. An increasing number of lawmakers have either experienced themselves or have children “who are growing up in the dopamine economy,” he said. “I just think you’re going to see brass knuckles get put on.”",
+      "zh": "年轻的新生议员的生活经历可能是他们优先考虑的一个因素——例如，奥金克洛斯是三个孩子的父亲。他说，越来越多的立法者要么自己经历过，要么有孩子“在多巴胺经济中长大”。 “我只是觉得你会看到指节铜套被戴上。”",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "Congress has struggled to pass a comprehensive digital privacy law for years, but new technologies and awareness about surveillance risks could at least bring it back into the conversation. Clarke, who is seeking to chair the House E&C commerce subcommittee, told The Verge that she “absolutely” thinks a comprehensive privacy bill will come back into play once Democrats take over. Lawmakers will need to make sure any framework is up to date with current technology; Clarke said that Americans have taken notice about the ways surveillance impacts their lives this election, through both surveillance pricing and the rise of Flock license plate reader technology.",
+      "zh": "多年来，国会一直在努力通过一项全面的数字隐私法，但新技术和对监视风险的认识至少可以让其重新回到讨论中。正在寻求担任众议院 E&C 商业小组委员会主席的克拉克告诉 The Verge，她“绝对”认为，一旦民主党上台，全面的隐私法案将重新发挥作用。立法者需要确保任何框架都与当前技术保持同步；克拉克表示，通过监控定价和 Flock 车牌读取器技术的兴起，美国人已经注意到监控对他们在这次选举中生活的影响。",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "Clarke is keen to investigate how Flock “became so prevalent without the knowledge of the American public, and where’s the accountability in the use of data that has been collected and in some cases turned around and weaponized by law enforcement agents across the country.” The House Judiciary Committee has also expressed interest in regulating surveillance technologies like Flock. Rep. Lucy McBath (D-GA) said that a recent hearing marked a “first step in examining how law enforcement agencies should actually be using these tools, considering where we need further research, and determining the role that Congress should play in ensuring that these powerful tools are used responsibly and effectively.”",
+      "zh": "克拉克热衷于调查 Flock 是如何在美国公众不知情的情况下变得如此普遍，以及全国各地执法人员收集的数据（在某些情况下被转交并武器化）的使用责任在哪里。众议院司法委员会也表示有兴趣监管 Flock 等监控技术。众议员露西·麦克巴斯（D-GA）表示，最近的一次听证会标志着“第一步是审查执法机构应如何实际使用这些工具，考虑我们需要进一步研究的地方，并确定国会在确保负责任和有效地使用这些强大工具方面应发挥的作用。”",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "Trahan, who’s also an E&C member, agrees that privacy should be back on the agenda next Congress. “I think we’ve got an opportunity to really pass things that really Congress has fumbled on the past few years,” she said.",
+      "zh": "Trahan 也是 E&C 成员，他同意隐私应该重新回到下届国会的议程上。她说：“我认为我们有机会真正通过国会过去几年未能解决的问题。”",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "in that",
+      "surface": "in that",
+      "context_en": "“It’s clear that with strong majorities in the House and Senate that we can put in that bill some of the things that we fought hard for throughout the process and believe should be in there.” Trahan said …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "因为；在于",
+      "note": "外刊高频地道搭配",
+      "para_index": 36,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "regulation",
+      "surface": "regulation",
+      "context_en": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation.",
+      "phonetic": "/ˌɹɛɡjʊˈleɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "监管行为或被监管的条件。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "accountability",
+      "surface": "accountability",
+      "context_en": "The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech billionaires exerting undue influence over policymaking.",
+      "phonetic": "/ə.ˌkaʊn.tə.ˈbɪl.ət.i/",
+      "pos": "n.",
+      "meaning_zh": "承担责任的状态；被要求提供账目的责任；责任心；负责;负责。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "affordability",
+      "surface": "affordability",
+      "context_en": "The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech billionaires exerting undue influence over policymaking.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "某物可承受的程度，以其成本相对于购买者能够支付的金额来衡量。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "billionaires",
+      "surface": "billionaires",
+      "context_en": "The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech billionaires exerting undue influence over policymaking.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "财富超过十亿 (109) 美元或其他货币的人。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "policymaking",
+      "surface": "policymaking",
+      "context_en": "The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech billionaires exerting undue influence over policymaking.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "政策的制定。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "narratives",
+      "surface": "narratives",
+      "context_en": "Those narratives shot Democrats into the majority in both chambers of Congress with fairly wide margins, giving them a real shot at passing legislation that makes it to President Donald Trump’s desk — whether or not he signs it.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "对一个事件或一系列事件的系统背诵。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": [
+        "考研"
+      ]
+    },
+    {
+      "id": "v8",
+      "term": "legislation",
+      "surface": "legislation",
+      "context_en": "Those narratives shot Democrats into the majority in both chambers of Congress with fairly wide margins, giving them a real shot at passing legislation that makes it to President Donald Trump’s desk — whether or not he signs it.",
+      "phonetic": "/ˌlɛd͡ʒɪsˈleɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "立法行为；制定和颁布法律；颁布的法律。",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "opportunity",
+      "surface": "opportunity",
+      "context_en": "“I think voters gave Democrats a clear tech accountability mandate, and I think that that’s a once-in-a-generation opportunity to make good on this,” said Kyle Jacobs-Morse, president of the watchdog group Tech Oversight Project.",
+      "phonetic": "/ˌɒp.əˈtjuː.nɪ.tɪ/",
+      "pos": "n.",
+      "meaning_zh": "晋升、进步或利润的机会。",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "jacobs-morse",
+      "surface": "Jacobs-Morse",
+      "context_en": "“I think voters gave Democrats a clear tech accountability mandate, and I think that that’s a once-in-a-generation opportunity to make good on this,” said Kyle Jacobs-Morse, president of the watchdog group Tech Oversight Project.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "雅各布斯·莫尔斯",
+      "note": "",
+      "para_index": 5,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "legislative",
+      "surface": "legislative",
+      "context_en": "“I don’t believe a legislative body should be governing with a veto in mind.”",
+      "phonetic": "/ˈlɛ.dʒɪ.slə.tɪv/",
+      "pos": "adj.",
+      "meaning_zh": "制定或有权制定一部或多部法律；立法",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "interviews",
+      "surface": "interviews",
+      "context_en": "In interviews and public statements, Democratic lawmakers say that getting legislation to the president’s desk should be the goal either way, especially because even vetoed legislation could give them ammo in the 2028 presidential election.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "君主或其他重要人物的正式面对面会议。",
+      "note": "",
+      "para_index": 7,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 4,
+      "en": "The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech billionaires exerting undue influence over policymaking.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (which) · 共 32 词",
+      "zh": "此次选举的主要内容是关于问责制和负担能力的信息，其中一些信息与对人工智能数据中心提高能源价格以及科技亿万富翁对政策制定施加不当影响的担忧有关。"
+    },
+    {
+      "id": "s2",
+      "para_index": 4,
+      "en": "Those narratives shot Democrats into the majority in both chambers of Congress with fairly wide margins, giving them a real shot at passing legislation that makes it to President Donald Trump’s desk — whether or not he signs it.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 39 词",
+      "zh": "这些叙述使民主党以相当大的优势在国会参众两院获得多数席位，使他们真正有机会通过一项立法，并将其提交到唐纳德·特朗普总统的办公桌上——无论他是否签署。"
+    },
+    {
+      "id": "s3",
+      "para_index": 5,
+      "en": "“I think voters gave Democrats a clear tech accountability mandate, and I think that that’s a once-in-a-generation opportunity to make good on this,” said Kyle Jacobs-Morse, president of the watchdog group Tech Oversight Project.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 34 词",
+      "zh": "监管组织技术监督项目主席凯尔·雅各布斯·莫尔斯 (Kyle Jacobs-Morse) 表示：“我认为选民给了民主党明确的技术问责授权，我认为这是一个千载难逢的机会来兑现这一承诺。”"
+    },
+    {
+      "id": "s4",
+      "para_index": 7,
+      "en": "In interviews and public statements, Democratic lawmakers say that getting legislation to the president’s desk should be the goal either way, especially because even vetoed legislation could give them ammo in the 2028 presidential election.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (because, that) · 共 35 词",
+      "zh": "民主党议员在采访和公开声明中表示，无论如何，将立法提交总统办公桌都应该是我们的目标，特别是因为即使被否决的立法也可能为他们在 2028 年总统选举中提供弹药。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

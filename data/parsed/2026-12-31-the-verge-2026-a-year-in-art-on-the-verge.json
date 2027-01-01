@@ -1,0 +1,598 @@
+{
+  "id": "2026-12-31-the-verge-2026-a-year-in-art-on-the-verge",
+  "url_hash": "168ba8164a337da7440f971d7e8493a9778ee28aabf12f8fdc2051781234a603",
+  "title": "2026: a year in art on The Verge",
+  "editorial_note": "",
+  "source": "The Verge",
+  "source_id": "the-verge",
+  "author": "Verge Staff",
+  "published_at": "2026-12-31",
+  "original_url": "https://www.theverge.com/tech/1063368/art-2026-best",
+  "cover_image": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ART.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "local_cover": "media/2026-12-31-the-verge-2026-a-year-in-art-on-the-verge/cover.webp",
+  "local_media": {
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ART.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200": "media/2026-12-31-the-verge-2026-a-year-in-art-on-the-verge/cover.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ART.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-31-the-verge-2026-a-year-in-art-on-the-verge/img_f87c1f0a.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ART.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400": "media/2026-12-31-the-verge-2026-a-year-in-art-on-the-verge/img_8aae5669.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/258075_GPU_IMAGE_LEDE.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-31-the-verge-2026-a-year-in-art-on-the-verge/img_5bf8de71.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/04_glitch.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-31-the-verge-2026-a-year-in-art-on-the-verge/img_3fb87af3.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/Frame-2.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-31-the-verge-2026-a-year-in-art-on-the-verge/img_33229046.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/0a7c919631c31592197db9147402e4f86ca69430.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-31-the-verge-2026-a-year-in-art-on-the-verge/img_6a61af6b.webp",
+    "https://platform.theverge.com/wp-content/uploads/sites/2/2026/06/268560_3D_print_gun_AKrales_LEDE.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400": "media/2026-12-31-the-verge-2026-a-year-in-art-on-the-verge/img_4740f02d.webp"
+  },
+  "tags": [
+    "Art club",
+    "Creators",
+    "Report",
+    "Roundup"
+  ],
+  "primary_category": "culture-ideas",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 2069,
+  "read_time_min": 11,
+  "score": 8.6,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2027-01-01T00:56:42+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "2026 has been the year of the great data center backlash, the 50th anniversary of Apple, pervert glasses, Mayor Mamdani, and seemingly new AI shake-ups and nonsense every day. We collaborated across The Verge to create…",
+    "takeaways": [
+      "2026 has been the year of the great data center backlash, the 50th anniversary of Apple, pervert glasses, Mayor Mamdani…",
+      "There are so many iconic details in the annals of Apple products; you can just see a tiny click wheel, the wedge-shaped…",
+      "There was no way to walk through Minneapolis in January 2026 without being haunted by a sense of loss. Two people had b…"
+    ],
+    "background": "来自 The Verge，发布于 2026-12-31。",
+    "structure": "全文 58 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "2026 has been the year of the great data center backlash, the 50th anniversary of Apple, pervert glasses, Mayor Mamdani, and seemingly new AI shake-ups and nonsense every day. We collaborated across The Verge to create a 3D-printed Gadsden snake for a story about 3D-printed guns, and we ate and enjoyed a delicious Trump phone photo cake. We sent photographer Jack Califano deep into Minneapolis to cover the ICE siege of the Twin Cities, dove deep into the data around the environmental fallout of widespread GPU usage, and solicited your help to rank the original iPhone as the best Apple product of all time. Here are our art team’s favorite visual stories from this year.",
+      "zh": "2026 年是数据中心遭到强烈抵制的一年，也是苹果成立 50 周年、变态眼镜、马姆达尼市长以及每天看似新的人工智能变革和废话的一年。我们在 The Verge 上合作，为一个关于 3D 打印枪支的故事创造了一条 3D 打印的加兹登蛇，我们还吃了并享受了美味的特朗普手机照片蛋糕。我们派遣摄影师 Jack Califano 深入明尼阿波利斯，报道 ICE 对双子城的围困，深入研究广泛使用 GPU 对环境造成影响的数据，并请求您帮助将初代 iPhone 评为有史以来最好的 Apple 产品。以下是我们艺术团队今年最喜欢的视觉故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "2026: a year in art on The Verge",
+      "zh": "2026 年：The Verge 艺术年",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "![ART](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ART.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "![ART](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/ART.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "![RTX 5090 lodged in a chunk of earth.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/258075_GPU_IMAGE_LEDE.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "Illustration by Richard Parry for The Verge",
+      "zh": "理查德·帕里（Richard Parry）为 The Verge 绘制的插图",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "GPUs are everywhere, but the damage they can inflict on the environment is often invisible to us. To make the environmental footprint of GPUs more tangible, Cath Virginia found creative ways to visualize data from a growing body of research on the hardware that underpins generative AI. Richard Parry created a scrolling intro to compare how different uses for GPUs — whether they’re inside gaming consoles or massive data centers — affect the chips’ environmental impact, and get at how we feel about that. —Justine Calma, senior science reporter",
+      "zh": "GPU 无处不在，但它们对环境造成的损害往往是我们看不见的。为了使 GPU 的环境足迹更加明显，Cath Virginia 找到了创造性的方法来可视化来自越来越多的支持生成人工智能的硬件研究中的数据。 Richard Parry 创建了一个滚动介绍来比较 GPU 的不同用途（无论是在游戏机内还是在大型数据中心内）如何影响芯片对环境的影响，并了解我们对此的感受。 ——贾斯汀·卡尔玛，资深科学记者",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/04_glitch.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "For this story about the lawyers, scientists, and white-collar workers who find themselves training AI — and, as a result, rendering themselves ever more irrelevant — we worked with illustrator Samar Haddad to create narrative illustrations that “glitch” on scroll. We especially love the dark and light mode versions, a regular request on our special features from loyal readers. —Kristen Radtke, creative director",
+      "zh": "在这个关于律师、科学家和白领的故事中，他们发现自己在训练人工智能，结果却让自己变得更加无关紧要。我们与插画家 Samar Haddad 合作，创作了在卷轴上出现“故障”的叙事插图。我们特别喜欢深色和浅色模式版本，这是忠实读者对我们特殊功能的定期要求。 ——克里斯汀·拉特克，创意总监",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/Frame-2.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Image by Cath Virginia / The Verge, photos by Stephen Voss for The Verge",
+      "zh": "图片由 Cath Virginia / The Verge 拍摄，照片由 Stephen Voss 为 The Verge 拍摄",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Data centers might not seem like the most visually interesting thing in the world — until you see them through the eyes of Stephen Voss, the photographer who captured the massive structures for our package The Center Will Not Hold. Voss’ stunning photos and drone videos have a tremendous sense for both scale and humanity, as these hulking buildings and their potential future development sites contrast with people and landscapes learning to live with them. —Meredith Haggerty, senior reports editor",
+      "zh": "数据中心可能看起来并不是世界上视觉上最有趣的东西——直到你通过斯蒂芬·沃斯(Stephen Voss)的眼睛看到它们，这位摄影师为我们的“中心无法容纳”的包裹拍摄了巨大的结构。沃斯令人惊叹的照片和无人机视频对规模和人性都具有巨大的意义，因为这些巨大的建筑及其未来潜在的开发地点与学习与之共存的人和风景形成鲜明对比。 —Meredith Haggerty，高级报告编辑",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/0a7c919631c31592197db9147402e4f86ca69430.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "These surreal, maximalist cartoony drawings by Sam Taylor are so much more fun than the terrible roommate fiasco they’re illustrating. —Kristen Radtke, creative director",
+      "zh": "山姆·泰勒（Sam Taylor）创作的这些超现实、极简主义的卡通画比他们所描绘的可怕的室友惨败有趣得多。 ——克里斯汀·拉特克，创意总监",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "![Sculpture of a snake sitting on a 3D print bed.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/06/268560_3D_print_gun_AKrales_LEDE.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "Photo by Amelia Holowaty Krales / The Verge",
+      "zh": "摄影：Amelia Holowaty Krales / The Verge",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "The images in the story were a huge collaborative effort from a bunch of us at The Verge. Illustrator Janet Mac created the 3D model for the Gadsden snake, and then we handed the model off to Sean Hollister, who printed it on his Bambu on the West Coast and shipped it to Amelia Holowaty Krales in New York, so she could take these gorgeous photos of it. —Cath Virginia, art director",
+      "zh": "故事中的图像是我们 The Verge 一群人的巨大合作成果。插画师 Janet Mac 为加兹登蛇创建了 3D 模型，然后我们将该模型交给 Sean Hollister，后者将其打印在西海岸的 Bambu 上，然后运送到纽约的 Amelia Holowaty Krales，这样她就可以拍摄这些华丽的照片。 ——艺术总监 Cath Virginia",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268792_private_torrent_trackers_CVirginia_STILL0.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Image by Lorenzo Matteucci for The Verge",
+      "zh": "图片由 Lorenzo Matteucci 为 The Verge 拍摄",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "For Janko Roettgers’ report on the torrenting scene, Cath had cycled through many, many cooperative ideas and iterations of the illustration by Lorenzo Matteucci before landing on this winner. The iconography reflects the decidedly old-school ethos of P2P media sharing. Cath added the lightning animations for a triumphant, rebellious flourish. The perfect final product shows how our art team is able to synthesize and collaborate. I’m extremely pleased with how this came out. —Marina Galperina, senior tech editor",
+      "zh": "在 Janko Roettgers 关于种子下载场景的报告中，Cath 反复考虑了许多合作想法以及 Lorenzo Matteucci 插图的迭代，然后才找到了这个获胜者。该图像反映了 P2P 媒体共享的明显老式精神。凯丝添加了闪电动画，营造出一种胜利、叛逆的感觉。完美的最终产品展示了我们的艺术团队如何综合和协作。我对结果非常满意。 —Marina Galperina，高级技术编辑",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/06/268514_trans_pediatrics_VSHARMA3.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "Image by Vartika Sharma for The Verge, Getty Images",
+      "zh": "图片由 Vartika Sharma 为 The Verge、Getty Images 拍摄",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "To say the least, it’s been a rough few years for trans people everywhere, but especially for trans youth. Vartika Sharma’s beautiful and dark silhouette illustrations matched the visuals for this story to the seriousness of the text. —Cath Virginia, art director",
+      "zh": "至少可以说，这几年对于世界各地的跨性别者来说都是艰难的几年，尤其是对于跨性别年轻人来说。 Vartika Sharma 美丽而黑暗的剪影插图将这个故事的视觉效果与文本的严肃性相匹配。 ——艺术总监 Cath Virginia",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/HR_lede.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "Image by Jeff Drew for The Verge",
+      "zh": "图片由 Jeff Drew 为 The Verge 拍摄",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Whenever we have a new Amanda Chicago Lewis feature, we know it’s going to be funny and weird. For this wild ride into an HR conference, we asked Jeff Drew to re-create the feeling of ’90s motivational workplace posters, each with a disastrous twist. —Kristen Radtke, creative director",
+      "zh": "每当我们有阿曼达·芝加哥·刘易斯的新片时，我们都知道它会很有趣而且很奇怪。为了这场人力资源会议的疯狂之旅，我们请杰夫·德鲁 (Jeff Drew) 重现 90 年代励志工作场所海报的感觉，每张海报都带有灾难性的扭曲。 ——克里斯汀·拉特克，创意总监",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "![Black-and-white illustrations of various Apple products, including an iPhone, iPod Shuffle, iMac, and MacBook.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/Rank-Apple-Products-Lead-Art.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "Image by Kristen Radtke for The Verge",
+      "zh": "图片由 Kristen Radtke 为 The Verge 拍摄",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "There are so many iconic details in the annals of Apple products; you can just see a tiny click wheel, the wedge-shaped clamshell, or that boxy old desktop and know exactly which of the company’s gadgets it is. The art here is simple and retro and somehow fits perfectly with all 50 years of Apple products. —David Piece, editor-at-large",
+      "zh": "苹果产品的历史上有很多标志性的细节；你只要看到一个小小的点击轮、楔形翻盖或那个四四方方的旧桌面，就可以准确地知道它是该公司的哪一款小工具。这里的艺术简单而复古，在某种程度上与苹果 50 年来的产品完美契合。 —David Piece，特约编辑",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "![An app store trophy sitting on a pile of phones.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/02/268297_app_store_data_A_KRALES.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "The creation of this photo required me to send a frantic DM to an Etsy seller, begging them to overnight the goofiest trophy of all time to our New York City office, so Amelia could take this beautifully off-balance picture. —Cath Virginia, art director",
+      "zh": "这张照片的创作需要我向 Etsy 卖家发送一封疯狂的 DM，恳求他们连夜将有史以来最愚蠢的奖杯送到我们纽约市的办公室，这样阿米莉亚就可以拍摄这张美丽的、不平衡的照片。 ——艺术总监 Cath Virginia",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "Apple doesn’t give a trophy for getting to the top of the App Store — though I suspect a lot of developers would like to have one of these. Because, as we discovered, the only real prize for reaching the summit of the software business is being able to tell everyone you’ve done it. —David Piece, editor-at-large",
+      "zh": "苹果并没有为登上应用商店榜首而颁发奖杯——尽管我怀疑很多开发者都想拥有这样的一座奖杯。因为，正如我们发现的，达到软件业务顶峰的唯一真正奖励是能够告诉每个人你已经做到了。 —David Piece，特约编辑",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "![Crystal ball surrounded by graphics evoking statistics, research, and evaluation.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/09/268747_AI_safety_RJIANG3.png?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Illustration by Raven Jiang for The Verge",
+      "zh": "Raven Jiang 为 The Verge 绘制的插图",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "If 2026 was the year of anything in AI, it was the year of AI safety — there were large-scale discussions of risks with far-reaching ripple effects, joint letters written by AI industry workers, people quitting their jobs at labs in dramatic ways, and surprising research published by third-party AI auditors tasked with shining a light on the inner workings of increasingly complex systems. Raven Jiang did a wonderful job reflecting those concepts with the cover art for this AI safety feature, as well as making the profile subjects’ headshots our own with unique illustrations. —Hayden Field, senior AI reporter",
+      "zh": "如果说 2026 年是人工智能领域的元年，那就是人工智能安全年——对具有深远连锁反应的风险进行了大规模讨论，人工智能行业工作者撰写了联名信，人们以戏剧性的方式辞去了实验室的工作，第三方人工智能审计师发表了令人惊讶的研究，其任务是揭示日益复杂的系统的内部运作。 Raven Jiang 出色地通过人工智能安全功能的封面艺术反映了这些概念，并通过独特的插图将个人资料主题的头像变成了我们自己的头像。 —Hayden Field，资深 AI 记者",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "![Photo of a sheet cake featuring a man holding the Trump Mobile phone.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/06/268568_Trump_phone_1_year_AKRALES3.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "When Dominic Preston was shown what looked like an elusive prototype of the Trump phone through a grainy webcam, our art team knew there was one place that image would have to end up: on a cake. They put Dom’s frantic screenshot on icing for the one-year anniversary of his investigation into whether the president of the United States is peddling vaporware. “It’s a perfect encapsulation of this strange phone’s low-rent release, now immortalized forever in a very Trump Mobile birthday cake.” Amelia had brilliantly set up and photographed the cake and its cathartic destruction. We have fun here! —Marina Galperina, senior tech editor",
+      "zh": "当多米尼克·普雷斯顿通过颗粒状网络摄像头看到一个难以捉摸的特朗普手机原型时，我们的艺术团队知道该图像最终必须放在一个地方：蛋糕上。他们将 Dom 疯狂的屏幕截图锦上添花，庆祝他调查美国总统是否兜售雾软件一周年。 “这是对这款奇怪手机的低价发布的完美封装，现在在特朗普移动的生日蛋糕中永远不朽。”阿米莉亚出色地布置并拍摄了蛋糕及其宣泄般的破坏。我们在这里玩得很开心！ —Marina Galperina，高级技术编辑",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/Verge-RedditBrands_V1-Final.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "Illustration by Janet Mac for The Verge",
+      "zh": "Janet Mac 为 The Verge 绘制的插图",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "This illustration perfectly captured what it feels like on the web in an era of ceaseless marketing and AI firehoses: It’s like you’re defending your fortress, your little corner of sanity or joy. Reddit is that for many people, and it has its work cut out for it, especially with human moderators becoming the last line of defense. —Mia Sato, features writer",
+      "zh": "这个插图完美地捕捉了在营销和人工智能不断涌现的时代在网络上的感觉：就像你在保卫你的堡垒，你的理智或快乐的小角落。对于很多人来说，Reddit 就是这样，它的工作量很大，尤其是在人类版主成为最后一道防线的情况下。 ——Mia Sato，专题作家",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/07/268667_meta_glasses_spying_posters_AKrales_0059.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "Tech companies making wearables realized in 2026 that they needed to reach a very important demographic that is often overlooked: women. Who better to use for that task than Kylie Jenner? This is one of my favorite photos we’ve published this year. The collaboration was great for getting attention — but did it work on average people? —Mia Sato, features writer",
+      "zh": "制造可穿戴设备的科技公司在 2026 年意识到，他们需要接触一个经常被忽视的非常重要的人群：女性。还有谁比凯莉·詹纳 (Kylie Jenner) 更适合完成这项任务呢？这是我们今年发布的我最喜欢的照片之一。这种合作对于吸引注意力来说非常有用，但它对普通人有效吗？ ——Mia Sato，专题作家",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "![A search bar obscured by mysterious and shifting blobs of liquid.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/03/268407_Can_AI_responses_be_influenced_SInbar2.gif?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "Image by Shira Inbar for The Verge",
+      "zh": "图片由 Shira Inbar 为 The Verge 拍摄",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "One of my favorite stories I published this year, about a topic I think will become even more urgent in 2027. I love what this one image conveys: the dark shadows standing in for the unknowns of AI, the search bar as the light at the end of the tunnel, and the shifting, malleable reality that everyone is trying to manipulate. —Mia Sato, features writer",
+      "zh": "这是我今年发表的最喜欢的故事之一，关于一个我认为在 2027 年将变得更加紧迫的主题。我喜欢这张图片所传达的内容：代表人工智能未知的黑暗阴影，搜索栏作为隧道尽头的光明，以及每个人都试图操纵的不断变化的、可塑的现实。 ——Mia Sato，专题作家",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/11/268858_Eero_Robot_Wifi_Deployment_AKrales_0204.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "Amelia’s photography was pivotal here, making a fairly abstract story about enterprise Wi-Fi and robots more tangible by showing what the technology is supporting. It also gives the story a sense of scale and movement. I particularly love the lede image as it helps draw the reader into the environment before they’ve read a word. —Jennifer Tuohy, senior reviewer, smart home",
+      "zh": "阿米莉亚的摄影在这里发挥了关键作用，通过展示技术所支持的内容，使有关企业 Wi-Fi 和机器人的相当抽象的故事变得更加具体。它还赋予故事规模和动感。我特别喜欢 lede 图像，因为它有助于在读者读完单词之前将其吸引到环境中。 —Jennifer Tuohy，智能家居高级评论员",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "![3D illustration of a tray of junk food featuring the logos of various AI companies.](https://platform.theverge.com/wp-content/uploads/sites/2/2026/10/268726_Cognitive_hotdogs_PENEKOI.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "Image by Pedro Nekoi for The Verge",
+      "zh": "图片由 Pedro Nekoi 为 The Verge 拍摄",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "Freelance writer Ben Riley pitched us on the idea of AI as cognitive fast food: enticing, palatable, but ultimately bad for your brain. Artist Pedro Nekoi made this idea eye-catching and literal. Watch the full animation, and you might even notice the Midjourney nuggets and Gemini burger are mere facades of a meal! —Adi Robertson, senior editor, tech & policy",
+      "zh": "自由撰稿人本·赖利 (Ben Riley) 向我们介绍了人工智能作为认知快餐的想法：诱人、美味，但最终对你的大脑有害。艺术家 Pedro Nekoi 让这个想法变得引人注目且字面化。观看完整的动画，您甚至可能会注意到中途掘金和双子座汉堡只是一顿饭的外表！ —Adi Robertson，技术与政策高级编辑",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/268230_Mamdani_Inauguration_AKrales_1119.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "On January 1st of this year I joined my fellow New Yorkers in the streets of lower Manhattan to photograph the swearing-in of the 112th mayor of New York City, Zohran Mamdani. Despite the bitter cold, there was excitement in the air all along Broadway, where multiple jumbotrons were set up for outdoor viewing. —Amelia Holowaty Krales, senior photo editor",
+      "zh": "今年 1 月 1 日，我和纽约同胞一起在曼哈顿下城的街道上拍摄纽约市第 112 任市长佐兰·马姆达尼 (Zohran Mamdani) 的宣誓就职典礼。尽管严寒，百老汇沿线的空气中却弥漫着兴奋的气氛，现场设置了多个大屏幕供户外观看。 —Amelia Holowaty Krales，高级照片编辑",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "![](https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/268288_Minneapolis_General_Strike_JCalifano_0040.jpg?quality=90&strip=all&crop=0%2C0%2C100%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "Photo by Jack Califano / The Verge",
+      "zh": "杰克·卡利法诺 / The Verge 摄",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "There was no way to walk through Minneapolis in January 2026 without being haunted by a sense of loss. Two people had been killed in the streets, and untold numbers of others had disappeared — captured by ICE or arrested for protesting. It’s hard for a photo to capture the absence of something, or of someone, but Minneapolis was full of reminders that wherever you looked, people were missing. – Gaby Del Valle, policy reporter",
+      "zh": "2026 年 1 月，当你走过明尼阿波利斯时，你总会被一种失落感所困扰。两人在街头被杀，还有无数人失踪——被 ICE 抓获或因抗议被捕。照片很难捕捉到某物或某人的缺失，但明尼阿波利斯到处都在提醒人们，无论你往哪里看，都会有人失踪。 – Gaby Del Valle，政策记者",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "![2026’s biggest power play](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/POWER-DATA.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "![The year AI hacked it all](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-HACK.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "![The movies we couldn’t stop talking about in 2026](https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/BEST-MOVIES.jpg?quality=90&strip=all&crop=16.666666666667%2C0%2C66.666666666667%2C100&w=2400)",
+      "zh": "",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "on average",
+      "surface": "on average",
+      "context_en": "The collaboration was great for getting attention — but did it work on average people? —Mia Sato, features writer",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "平均而言",
+      "note": "外刊高频地道搭配",
+      "para_index": 41,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "to say the least",
+      "surface": "To say the least",
+      "context_en": "To say the least, it’s been a rough few years for trans people everywhere, but especially for trans youth.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "至少可以说",
+      "note": "外刊高频地道搭配",
+      "para_index": 22,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "anniversary",
+      "surface": "anniversary",
+      "context_en": "2026 has been the year of the great data center backlash, the 50th anniversary of Apple, pervert glasses, Mayor Mamdani, and seemingly new AI shake-ups and nonsense every day.",
+      "phonetic": "/ˌænɪˈvɜːs(ə)ɹi/",
+      "pos": "noun",
+      "meaning_zh": "某天是自给定重大事件发生以来的确切年数（截至该日）。通常前面有表示年数的序数。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "collaborated",
+      "surface": "collaborated",
+      "context_en": "We collaborated across The Verge to create a 3D-printed Gadsden snake for a story about 3D-printed guns, and we ate and enjoyed a delicious Trump phone photo cake.",
+      "phonetic": "",
+      "pos": "verb",
+      "meaning_zh": "与他人合作以实现共同目标。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "CET-6",
+        "考研",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v5",
+      "term": "photographer",
+      "surface": "photographer",
+      "context_en": "We sent photographer Jack Califano deep into Minneapolis to cover the ICE siege of the Twin Cities, dove deep into the data around the environmental fallout of widespread GPU usage …",
+      "phonetic": "/fəˈtɒɡɹəfə/",
+      "pos": "noun",
+      "meaning_zh": "拍照的人，通常作为一种职业。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v6",
+      "term": "minneapolis",
+      "surface": "Minneapolis",
+      "context_en": "We sent photographer Jack Califano deep into Minneapolis to cover the ICE siege of the Twin Cities, dove deep into the data around the environmental fallout of widespread GPU usage …",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "明尼阿波利斯",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "environmental",
+      "surface": "environmental",
+      "context_en": "We sent photographer Jack Califano deep into Minneapolis to cover the ICE siege of the Twin Cities, dove deep into the data around the environmental fallout of widespread GPU usage …",
+      "phonetic": "",
+      "pos": "adj.",
+      "meaning_zh": "与环境有关。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "widespread",
+      "surface": "widespread",
+      "context_en": "We sent photographer Jack Califano deep into Minneapolis to cover the ICE siege of the Twin Cities, dove deep into the data around the environmental fallout of widespread GPU usage …",
+      "phonetic": "",
+      "pos": "adjective",
+      "meaning_zh": "影响大面积（例如整个土地或身体）；范围广泛；广泛传播。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6"
+      ]
+    },
+    {
+      "id": "v9",
+      "term": "everywhere",
+      "surface": "everywhere",
+      "context_en": "GPUs are everywhere, but the damage they can inflict on the environment is often invisible to us.",
+      "phonetic": "/ɛv.ɹi.(h)weə(ɹ)/",
+      "pos": "adverb",
+      "meaning_zh": "在或前往正在讨论的所有地点。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v10",
+      "term": "environment",
+      "surface": "environment",
+      "context_en": "GPUs are everywhere, but the damage they can inflict on the environment is often invisible to us.",
+      "phonetic": "/-mɪnt/",
+      "pos": "n.",
+      "meaning_zh": "特定感兴趣项目的周围环境及其影响。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "CET-6",
+        "考研",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v11",
+      "term": "generative",
+      "surface": "generative",
+      "context_en": "To make the environmental footprint of GPUs more tangible, Cath Virginia found creative ways to visualize data from a growing body of research on the hardware that underpins generative AI.",
+      "phonetic": "/dʒəˈnɛɹətɪv/",
+      "pos": "adj.",
+      "meaning_zh": "具有产生、传播、起源或生产的能力。",
+      "note": "",
+      "para_index": 6,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "scientists",
+      "surface": "scientists",
+      "context_en": "For this story about the lawyers, scientists, and white-collar workers who find themselves training AI — and, as a result, rendering themselves ever more irrelevant — we worked with illustrator Samar Haddad to create narrative illustrations that “glitch” on scroll.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "其活动利用科学方法来回答有关可测量宇宙的问题。科学家可能参与原创研究，或利用他人的研究结果。",
+      "note": "",
+      "para_index": 8,
+      "exam_tags": [
+        "高中"
+      ]
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 0,
+      "en": "2026 has been the year of the great data center backlash, the 50th anniversary of Apple, pervert glasses, Mayor Mamdani, and seemingly new AI shake-ups and nonsense every day.",
+      "structure": "并列/分句结构 · 共 29 词",
+      "zh": "2026 年是数据中心遭到强烈抵制的一年，也是苹果成立 50 周年、变态眼镜、马姆达尼市长以及每天看似新的人工智能变革和废话的一年。"
+    },
+    {
+      "id": "s2",
+      "para_index": 0,
+      "en": "We collaborated across The Verge to create a 3D-printed Gadsden snake for a story about 3D-printed guns, and we ate and enjoyed a delicious Trump phone photo cake.",
+      "structure": "并列/分句结构 · 共 28 词",
+      "zh": "我们在 The Verge 上合作，为一个关于 3D 打印枪支的故事创造了一条 3D 打印的加兹登蛇，我们还吃了并享受了美味的特朗普手机照片蛋糕。"
+    },
+    {
+      "id": "s3",
+      "para_index": 0,
+      "en": "We sent photographer Jack Califano deep into Minneapolis to cover the ICE siege of the Twin Cities, dove deep into the data around the environmental fallout of widespread GPU usage, and solicited your help to rank the original iPhone as the best Apple product of all time.",
+      "structure": "并列/分句结构 · 共 47 词",
+      "zh": "我们派遣摄影师 Jack Califano 深入明尼阿波利斯，报道 ICE 对双子城的围困，深入研究广泛使用 GPU 对环境造成影响的数据，并请求您帮助将初代 iPhone 评为有史以来最好的 Apple 产品。"
+    },
+    {
+      "id": "s4",
+      "para_index": 6,
+      "en": "To make the environmental footprint of GPUs more tangible, Cath Virginia found creative ways to visualize data from a growing body of research on the hardware that underpins generative AI.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 30 词",
+      "zh": "为了使 GPU 的环境足迹更加明显，Cath Virginia 找到了创造性的方法来可视化来自越来越多的支持生成人工智能的硬件研究中的数据。"
+    }
+  ],
+  "translation_backend": "google_free"
+}

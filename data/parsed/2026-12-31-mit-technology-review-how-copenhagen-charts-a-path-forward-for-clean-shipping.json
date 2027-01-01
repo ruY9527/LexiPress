@@ -1,0 +1,366 @@
+{
+  "id": "2026-12-31-mit-technology-review-how-copenhagen-charts-a-path-forward-for-clean-shipping",
+  "url_hash": "9ca7a9bbf7a624b1ff33f81ac2a53fa19809c319265852b1028720d8c70c3438",
+  "title": "How Copenhagen charts a path forward for clean shipping",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Amy Nordrum",
+  "published_at": "2026-12-31",
+  "original_url": "https://www.technologyreview.com/2026/12/31/1151823/dispatch-copenhagen-charts-path-clean-shipping",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-2165504632.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-31-mit-technology-review-how-copenhagen-charts-a-path-forward-for-clean-shipping/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/GettyImages-2165504632.jpg?resize=1200,600": "media/2026-12-31-mit-technology-review-how-copenhagen-charts-a-path-forward-for-clean-shipping/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/map-jf27.jpg?w=840": "media/2026-12-31-mit-technology-review-how-copenhagen-charts-a-path-forward-for-clean-shipping/img_6493b945.webp"
+  },
+  "tags": [
+    "Climate change and energy",
+    "APP",
+    "Climate"
+  ],
+  "primary_category": "environment",
+  "content_type": "news-brief",
+  "difficulty": "B1",
+  "word_count": 662,
+  "read_time_min": 4,
+  "score": 8.38,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2027-01-01T00:57:10+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "Denmark ranks among the top five countries in the Climate Change Performance Index, which tracks nations’ efforts to mitigate warming. But international transport—including shipping—is one of the Scandinavian nation’s l…",
+    "takeaways": [
+      "Denmark ranks among the top five countries in the Climate Change Performance Index, which tracks nations’ efforts to mi…",
+      "The shocking methane math of the data center boom",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-31。",
+    "structure": "全文 21 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/map-jf27.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Denmark ranks among the top five countries in the Climate Change Performance Index, which tracks nations’ efforts to mitigate warming. But international transport—including shipping—is one of the Scandinavian nation’s largest industries, and it’s a notoriously dirty sector, accounting for 57% of the country’s emissions.",
+      "zh": "丹麦在气候变化绩效指数中名列前五，该指数追踪各国缓解气候变暖的努力。但国际运输（包括航运）是这个斯堪的纳维亚国家最大的产业之一，也是一个出了名的肮脏行业，占该国排放量的 57%。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "Waves spray up the sides of the banana-yellow electric ferry as it zips over Copenhagen’s inner harbor. Utkarsh Dubey sits across from me, watching a smattering of small vessels pass as he lays out a vision for how ports like this one must evolve in the age of climate change.",
+      "zh": "当这艘香蕉黄色的电动渡轮在哥本哈根内港上空飞驰时，海浪拍打着它的两侧。乌特卡什·杜贝 (Utkarsh Dubey) 坐在我对面，看着几艘小船经过，他阐述了这样的港口在气候变化时代必须如何发展的愿景。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "In 2025, the International Maritime Organization (IMO) set a target for global shipping to reach net-zero emissions around 2050. Dubey heads up the fleet transition program at the Mærsk Mc-Kinney Møller Center for Zero Carbon Shipping, an independent research organization focused on helping the industry hit that ambitious goal.",
+      "zh": "2025 年，国际海事组织 (IMO) 设定了全球航运在 2050 年左右实现净零排放的目标。Dubey 负责领导马士基麦金尼默勒零碳航运中心的船队转型计划，该中心是一个独立研究组织，致力于帮助行业实现这一雄心勃勃的目标。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "Doing so will require major changes. Take ports, for example. Moving forward, shipping hubs like Copenhagen must store low-emissions fuels like ammonia or methanol to resupply a new generation of ships that have already ditched dirty petroleum-based fuels. And starting in 2030, ships docked at any port in the EU will be required to plug into the local electric grid rather than burn their own stores of fossil fuels—an option Copenhagen has already begun to roll out.",
+      "zh": "这样做需要进行重大改变。以港口为例。展望未来，像哥本哈根这样的航运中心必须储存氨或甲醇等低排放燃料，为已经放弃肮脏的石油基燃料的新一代船舶提供补给。从 2030 年开始，停靠在欧盟任何港口的船舶都将被要求接入当地电网，而不是燃烧自己储存的化石燃料——哥本哈根已经开始推出这一选项。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "It’s not the first time the city has found itself at the cusp of a technological transformation for shipping. When we disembark at a former shipyard, now peppered with food trucks and the site of a popular music venue, Dubey points out that one of the ships built here was an ocean liner called Selandia, which set sail in 1912. It was one of the first of its kind to run on a diesel engine instead of steam produced by burning wood, coal, or oil.",
+      "zh": "这并不是这座城市第一次处于航运技术转型的风口浪尖。当我们在一个前造船厂下船时，杜比指出，这里建造的其中一艘船是一艘名为 Selandia 的远洋客轮，于 1912 年起航。它是同类中第一批使用柴油发动机而不是燃烧木材、煤炭或石油产生的蒸汽的船舶之一。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "We duck into a bakery and then find a picnic table, where we munch on pastries and watch workers next door use a massive elevator to lower a small boat from storage.",
+      "zh": "我们躲进一家面包店，找到一张野餐桌，一边吃着糕点，一边看着隔壁的工人使用一架巨大的电梯从仓库里降下一艘小船。",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "I ask if there’s any specific low-emissions technology that he views as most promising. “What I want the industry to be super bullish about is being more energy efficient,” he says. “There is such a huge potential.” So far, shipping’s carbon emissions have remained flat even as trade has grown, thanks in part to IMO’s efficiency standards for new ships.",
+      "zh": "我问他是否认为最有前途的特定低排放技术。 “我希望整个行业超级看好能源效率的提高，”他说。 “潜力如此巨大。”到目前为止，尽管贸易增长，航运业的碳排放量仍保持平稳，这在一定程度上要归功于国际海事组织对新船的效率标准。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "His team is doing what it can to help the industry find gains. One recent project evaluated the pros and cons of air lubrication systems, which, for example, pump bubbles along a ship’s hull to reduce friction with the water and improve fuel economy. (The results were mixed.)",
+      "zh": "他的团队正在尽其所能帮助该行业获得收益。最近的一个项目评估了空气润滑系统的优缺点，例如，空气润滑系统沿着船体泵出气泡以减少与水的摩擦并提高燃油经济性。 （结果好坏参半。）",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "After we board an electric bus to take us back to the city center, Dubey folds his tall frame into a window seat. As of March, all city buses in Copenhagen are now electric, a decade after the city pledged to transition its entire fleet. That’s the kind of radical evolution he’d like to see on the water. His dream is to have a leap in efficiency every year—“not an incremental one, but a step change.”",
+      "zh": "当我们登上一辆电动巴士返回市中心后，杜比将他高大的身躯折叠到靠窗的座位上。截至三月，哥本哈根的所有城市公交车现已全部采用电动公交车，十年前该市承诺将其整个车队进行转型。这就是他希望在水上看到的那种彻底的演变。他的梦想是每年实现效率的飞跃——“不是渐进式的，而是阶跃式的改变。”",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Climate change and energy",
+      "zh": "气候变化与能源",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "The shocking methane math of the data center boom",
+      "zh": "数据中心繁荣的令人震惊的甲烷数学",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Dozens of US data center proposals include plans to power the facilities off the grid, using engines known to release the powerful greenhouse gas.",
+      "zh": "美国数据中心的数十项提案包括计划将设施脱离电网供电，使用已知会释放强大温室气体的发动机。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "Data centers are getting their own natural-gas power plants",
+      "zh": "数据中心正在拥有自己的天然气发电厂",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "The numbers behind the off-grid gas power boom.",
+      "zh": "离网天然气发电热潮背后的数字。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "The climate case for AI has not been made",
+      "zh": "人工智能的气候案例尚未提出",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "AI leaders claim their tech will fix the climate. The evidence mostly points in the opposite direction so far.",
+      "zh": "人工智能领导者声称他们的技术将解决气候问题。到目前为止，证据大多指向相反的方向。",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Why using rocks for carbon removal could eventually reduce crop growth",
+      "zh": "为什么使用岩石去除碳最终会减少作物生长",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Spreading alkaline rock on fields to lock away carbon helps farmers at first, but new research shows that those benefits could be strictly limited.",
+      "zh": "在田地里撒上碱性岩石来锁碳一开始对农民有帮助，但新的研究表明，这些好处可能会受到严格限制。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "performance",
+      "surface": "Performance",
+      "context_en": "Denmark ranks among the top five countries in the Climate Change Performance Index, which tracks nations’ efforts to mitigate warming.",
+      "phonetic": "[pə.ˈfɔː.məns]",
+      "pos": "n.",
+      "meaning_zh": "表演的行为；实施或采取行动；执行;成就;成就;以行动代表。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "mitigate",
+      "surface": "mitigate",
+      "context_en": "Denmark ranks among the top five countries in the Climate Change Performance Index, which tracks nations’ efforts to mitigate warming.",
+      "phonetic": "/ˈmɪt.ɪ.ɡeɪt/",
+      "pos": "v.",
+      "meaning_zh": "减少、减轻或减少；使不那么严重或更容易忍受。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "GRE"
+      ]
+    },
+    {
+      "id": "v3",
+      "term": "international",
+      "surface": "international",
+      "context_en": "But international transport—including shipping—is one of the Scandinavian nation’s largest industries, and it’s a notoriously dirty sector, accounting for 57% of the country’s emissions.",
+      "phonetic": "/ˌɪntəˈnæʃ(ə)n(ə)l/",
+      "pos": "adj.",
+      "meaning_zh": "代表国家参加某项特定运动的人。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v4",
+      "term": "scandinavian",
+      "surface": "Scandinavian",
+      "context_en": "But international transport—including shipping—is one of the Scandinavian nation’s largest industries, and it’s a notoriously dirty sector, accounting for 57% of the country’s emissions.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "斯堪的纳维亚语",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "industries",
+      "surface": "industries",
+      "context_en": "But international transport—including shipping—is one of the Scandinavian nation’s largest industries, and it’s a notoriously dirty sector, accounting for 57% of the country’s emissions.",
+      "phonetic": "/ˈɪndəstɹiz/",
+      "pos": "noun",
+      "meaning_zh": "坚持不懈地工作的倾向。勤勉。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中",
+        "CET-4",
+        "IELTS",
+        "GRE"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "notoriously",
+      "surface": "notoriously",
+      "context_en": "But international transport—including shipping—is one of the Scandinavian nation’s largest industries, and it’s a notoriously dirty sector, accounting for 57% of the country’s emissions.",
+      "phonetic": "/nəˈtɔːɹɪəsli/",
+      "pos": "adv.",
+      "meaning_zh": "以臭名昭著或引人注目的方式；众所周知。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "CET-6",
+        "TOEFL"
+      ]
+    },
+    {
+      "id": "v7",
+      "term": "banana-yellow",
+      "surface": "banana-yellow",
+      "context_en": "Waves spray up the sides of the banana-yellow electric ferry as it zips over Copenhagen’s inner harbor.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "香蕉黄",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "smattering",
+      "surface": "smattering",
+      "context_en": "Utkarsh Dubey sits across from me, watching a smattering of small vessels pass as he lays out a vision for how ports like this one must evolve in the age of climate change.",
+      "phonetic": "/ˈsmæ.təɹ.ɪŋ/",
+      "pos": "noun",
+      "meaning_zh": "对某一学科的肤浅或肤浅的了解。",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "organization",
+      "surface": "Organization",
+      "context_en": "In 2025, the International Maritime Organization (IMO) set a target for global shipping to reach net-zero emissions around 2050.",
+      "phonetic": "/ˌɔɹɡənaɪˈzeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "有组织的质量。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "transition",
+      "surface": "transition",
+      "context_en": "Dubey heads up the fleet transition program at the Mærsk Mc-Kinney Møller Center for Zero Carbon Shipping, an independent research organization focused on helping the industry hit that ambitious goal.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "过渡",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "independent",
+      "surface": "independent",
+      "context_en": "Dubey heads up the fleet transition program at the Mærsk Mc-Kinney Møller Center for Zero Carbon Shipping, an independent research organization focused on helping the industry hit that ambitious goal.",
+      "phonetic": "/ɪndɪˈpɛndənt/",
+      "pos": "adjective",
+      "meaning_zh": "不依赖；不偶然或依赖于其他事物；自由的。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "copenhagen",
+      "surface": "Copenhagen",
+      "context_en": "Moving forward, shipping hubs like Copenhagen must store low-emissions fuels like ammonia or methanol to resupply a new generation of ships that have already ditched dirty petroleum-based fuels.",
+      "phonetic": "",
+      "pos": "",
+      "meaning_zh": "哥本哈根",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "But international transport—including shipping—is one of the Scandinavian nation’s largest industries, and it’s a notoriously dirty sector, accounting for 57% of the country’s emissions.",
+      "structure": "并列/分句结构 · 共 24 词",
+      "zh": "但国际运输（包括航运）是这个斯堪的纳维亚国家最大的产业之一，也是一个出了名的肮脏行业，占该国排放量的 57%。"
+    },
+    {
+      "id": "s2",
+      "para_index": 2,
+      "en": "Utkarsh Dubey sits across from me, watching a smattering of small vessels pass as he lays out a vision for how ports like this one must evolve in the age of climate change.",
+      "structure": "并列/分句结构 · 共 33 词",
+      "zh": "乌特卡什·杜贝 (Utkarsh Dubey) 坐在我对面，看着几艘小船经过，他阐述了这样的港口在气候变化时代必须如何发展的愿景。"
+    },
+    {
+      "id": "s3",
+      "para_index": 3,
+      "en": "Dubey heads up the fleet transition program at the Mærsk Mc-Kinney Møller Center for Zero Carbon Shipping, an independent research organization focused on helping the industry hit that ambitious goal.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 30 词",
+      "zh": "Dubey 负责马士基麦金尼穆勒零碳航运中心的船队转型计划，该中心是一个独立研究组织，致力于帮助该行业实现这一雄心勃勃的目标。"
+    },
+    {
+      "id": "s4",
+      "para_index": 4,
+      "en": "Moving forward, shipping hubs like Copenhagen must store low-emissions fuels like ammonia or methanol to resupply a new generation of ships that have already ditched dirty petroleum-based fuels.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 28 词",
+      "zh": "展望未来，像哥本哈根这样的航运中心必须储存氨或甲醇等低排放燃料，为已经放弃肮脏的石油基燃料的新一代船舶提供补给。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
