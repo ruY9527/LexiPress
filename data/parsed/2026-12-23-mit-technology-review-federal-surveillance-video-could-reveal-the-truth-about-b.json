@@ -1,0 +1,822 @@
+{
+  "id": "2026-12-23-mit-technology-review-federal-surveillance-video-could-reveal-the-truth-about-b",
+  "url_hash": "52d1500161dc006dc1b7dc774c3ed8b8a8254802c5bf43bc315764ba05ba4a17",
+  "title": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
+  "editorial_note": "",
+  "source": "MIT Technology Review",
+  "source_id": "mit-tech-review",
+  "author": "Lillian Perlmutter, James O'Donnell",
+  "published_at": "2026-12-23",
+  "original_url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out",
+  "cover_image": "https://wp.technologyreview.com/wp-content/uploads/2026/12/9-15-26_Border_170.jpg?resize=1200,600",
+  "local_cover": "media/2026-12-23-mit-technology-review-federal-surveillance-video-could-reveal-the-truth-about-b/cover.webp",
+  "local_media": {
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/9-15-26_Border_170.jpg?resize=1200,600": "media/2026-12-23-mit-technology-review-federal-surveillance-video-could-reveal-the-truth-about-b/cover.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/IMG_8306.jpg?w=840": "media/2026-12-23-mit-technology-review-federal-surveillance-video-could-reveal-the-truth-about-b/img_02f29891.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/P1000856.jpg?w=840": "media/2026-12-23-mit-technology-review-federal-surveillance-video-could-reveal-the-truth-about-b/img_0afbb28e.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/ortigoza-frame.jpg?w=840": "media/2026-12-23-mit-technology-review-federal-surveillance-video-could-reveal-the-truth-about-b/img_ca9e3b58.webp",
+    "https://wp.technologyreview.com/wp-content/uploads/2026/12/P1000795.jpg?w=840": "media/2026-12-23-mit-technology-review-federal-surveillance-video-could-reveal-the-truth-about-b/img_f1e7e5c3.webp"
+  },
+  "tags": [
+    "AI",
+    "APP",
+    "Border towers",
+    "Features and investigations"
+  ],
+  "primary_category": "world-affairs",
+  "content_type": "deep-dive",
+  "difficulty": "B1",
+  "word_count": 3403,
+  "read_time_min": 18,
+  "score": 8.38,
+  "audio_url": "",
+  "audio_voice": "",
+  "audio_duration_sec": 0.0,
+  "audio_segments": [],
+  "parsed_at": "2027-01-02T01:09:10+00:00",
+  "parser_mode": "rule",
+  "article_revision": "",
+  "asset_revision": "",
+  "tutor_seeds": [],
+  "overview": {
+    "summary_zh": "After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office. The investigator on the phone walked Ramírez through the results of the autopsy.",
+    "takeaways": [
+      "After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office. The investi…",
+      "In January 2023, Border Patrol agents found a body outside Tecate, California, on a ridge overlooking the border wall.…",
+      "Discover special offers, top stories, upcoming events, and more."
+    ],
+    "background": "来自 MIT Technology Review，发布于 2026-12-23。",
+    "structure": "全文 98 段：开篇引入 → 主体论证 → 收束结论（规则模式自动推断）。"
+  },
+  "paragraphs": [
+    {
+      "index": 0,
+      "en": "After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office. The investigator on the phone walked Ramírez through the results of the autopsy.",
+      "zh": "儿子去世后，阿曼多·拉米雷斯接到了圣地亚哥县法医办公室的电话。电话里的调查员向拉米雷斯介绍了尸检结果。",
+      "para_uid": ""
+    },
+    {
+      "index": 1,
+      "en": "Ramírez knew his son Edson had crossed the US-Mexico border on foot in September 2022, that Border Patrol agents had found his body in the US, and that responsibility for his remains had passed to local law enforcement. The autopsy concluded that he had died of hyperthermia.",
+      "zh": "拉米雷斯知道他的儿子埃德森于 2022 年 9 月徒步穿越美墨边境，边境巡逻人员在美国发现了他的尸体，而处理他遗体的责任已移交给当地执法部门。尸检得出结论，他死于高热。",
+      "para_uid": ""
+    },
+    {
+      "index": 2,
+      "en": "This was the extent of the investigation into Edson’s death. “I trusted them with my eyes closed,” Ramírez says.",
+      "zh": "这就是对埃德森之死的调查范围。 “我闭着眼睛都相信他们，”拉米雷斯说。",
+      "para_uid": ""
+    },
+    {
+      "index": 3,
+      "en": "Local authorities, he says, never mentioned that the place where his son’s body was found is in clear view of a powerful surveillance camera operated by the US government.",
+      "zh": "他说，地方当局从未提及发现他儿子尸体的地方可以被美国政府操作的强大监控摄像头清晰地看到。",
+      "para_uid": ""
+    },
+    {
+      "index": 4,
+      "en": "This story is part of Dying on Camera, a collaboration between MIT Technology Review and Times of San Diego. Journalists in both newsrooms spent the past year examining the failures of border surveillance technology and uncovering the stories of the people who die in the borderlands.",
+      "zh": "这个故事是《Dying on Camera》的一部分，该书是《MIT 科技评论》和《圣地亚哥时报》合作出版的。过去一年里，两个新闻编辑室的记者都在研究边境监控技术的失败，并揭露在边境地区死亡的人们的故事。",
+      "para_uid": ""
+    },
+    {
+      "index": 5,
+      "en": "A tower stacked with monitoring equipment stands less than a mile away, on a hilltop with a direct line of sight to the spot where 28-year-old Edson Ramírez Medina died. Hundreds of similar towers survey much of the terrain along the US-Mexico border, and every year, migrants die within their range—more than a thousand people in the past decade, including more than 130 in California in the past four years.",
+      "zh": "一座堆满监控设备的塔矗立在距离不到一英里的山顶上，可以直接看到 28 岁的埃德森·拉米雷斯·梅迪纳 (Edson Ramírez Medina) 死亡地点。数百座类似的塔楼勘察了美墨边境沿线的大部分地形，每年都有移民在塔楼范围内死亡——过去 10 年有超过 1000 人死亡，其中过去 4 年加州死亡人数超过 130 人。",
+      "para_uid": ""
+    },
+    {
+      "index": 6,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/IMG_8306.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 7,
+      "en": "Any footage from nearby towers could offer a host of answers. It could uncover whether crimes were committed, identify bodies that remain unclaimed, and provide closure to families left in the dark about what happened to their loved ones—if local authorities consistently reviewed it.",
+      "zh": "附近塔楼的任何镜头都可以提供许多答案。如果地方当局持续进行审查，它可以揭露是否发生了犯罪行为，识别仍然无人认领的尸体，并为那些对亲人遭遇一无所知的家庭提供了结。",
+      "para_uid": ""
+    },
+    {
+      "index": 8,
+      "en": "But they don’t, a Times of San Diego and MIT Technology Review investigation found.",
+      "zh": "但《圣地亚哥时报》和《麻省理工学院技术评论》的一项调查发现，他们并没有这样做。",
+      "para_uid": ""
+    },
+    {
+      "index": 9,
+      "en": "In Southern California, local policing agencies along the border said they routinely review other",
+      "zh": "在南加州，边境地区的当地警察机构表示，他们会定期审查其他地区的情况。",
+      "para_uid": ""
+    },
+    {
+      "index": 10,
+      "en": "Elsewhere on the border, the story is much the same. A medical examiner with the office that handles most migrant deaths in Arizona said she’s never obtained such footage. Nine sheriff’s offices in Texas, representing counties that collectively span more than a fifth of the US-Mexico border, could not identify an instance in which they had requested footage from Border Patrol during a death investigation, although hundreds of deaths occurred near the cameras.",
+      "zh": "在边境的其他地方，情况也大致相同。负责处理亚利桑那州大多数移民死亡事件的办公室的一名法医表示，她从未获得过此类录像。德克萨斯州的九个治安官办公室（代表总共跨越美墨边境五分之一以上的县）无法确定他们在死亡调查期间要求边境巡逻队提供录像的实例，尽管摄像机附近发生了数百人的死亡。",
+      "para_uid": ""
+    },
+    {
+      "index": 11,
+      "en": "Videos may not exist in every case. Cameras may be unreliable or programmed to avoid monitoring certain areas. If cameras do capture a death, local authorities may be unaware that such video exists, or the federal officials who control it may be unable or unwilling to release it.",
+      "zh": "视频可能并非在所有情况下都存在。摄像机可能不可靠或经过编程以避免监视某些区域。如果摄像机确实捕捉到死亡事件，地方当局可能不知道此类视频的存在，或者控制该视频的联邦官员可能无法或不愿意发布该视频。",
+      "para_uid": ""
+    },
+    {
+      "index": 12,
+      "en": "Regardless of the reason, the result is that a video review—typical in other death investigations—doesn’t happen, even in cases that carry signs of trauma or foul play.",
+      "zh": "不管原因如何，结果是，即使在有创伤或谋杀迹象的案件中，也不会进行其他死亡调查中常见的视频审查。",
+      "para_uid": ""
+    },
+    {
+      "index": 13,
+      "en": "“Is there anything that’s more basic in terms of investigation techniques for law enforcement?” says Mark Rosenbaum, senior special counsel at the civil rights organization Public Counsel.",
+      "zh": "“就执法调查技术而言，还有什么更基本的吗？”民权组织公共法律顾问的高级特别顾问马克·罗森鲍姆说。",
+      "para_uid": ""
+    },
+    {
+      "index": 14,
+      "en": "The more than 800 towers deployed along the 2,000-mile US-Mexico border—equipped with a combination of long-range lenses, optical sensors, and AI tracking equipment—represent a public investment in border surveillance worth billions of dollars. They observe hundreds of miles of the border, including swaths of major American cities.",
+      "zh": "沿着 2,000 英里的美墨边境部署的 800 多座塔楼，配备了远程镜头、光学传感器和人工智能跟踪设备，代表着对边境监控的公共投资价值数十亿美元。他们观察数百英里的边境，包括大片美国主要城市。",
+      "para_uid": ""
+    },
+    {
+      "index": 15,
+      "en": "But when migrants die, it’s almost as if the towers don’t exist.",
+      "zh": "但当移民死亡时，这些塔几乎就好像不存在一样。",
+      "para_uid": ""
+    },
+    {
+      "index": 16,
+      "en": "“What are those cameras doing there,” says Cesar Ortigoza, the leader of a San Diego–based search group, “if they aren’t helping people?”",
+      "zh": "圣地亚哥搜索组织的负责人塞萨尔·奥尔蒂戈萨 (Cesar Ortigoza) 表示：“如果这些摄像机不能帮助人们，那么它们在那里做什么呢？”",
+      "para_uid": ""
+    },
+    {
+      "index": 17,
+      "en": "Naked bodies, suspicious deaths. Cameras could have seen what happened",
+      "zh": "赤裸的尸体，可疑的死亡。摄像机可以看到发生了什么",
+      "para_uid": ""
+    },
+    {
+      "index": 18,
+      "en": "Human remains are found at the border by activist groups, hikers, hunters, and Border Patrol agents themselves. But once they’re found, investigating what happened typically falls to local law enforcement and medical examiners.",
+      "zh": "活动团体、徒步旅行者、猎人和边境巡逻人员自己在边境发现了人类遗骸。但一旦被发现，调查发生的事情通常就由当地执法部门和法医人员负责。",
+      "para_uid": ""
+    },
+    {
+      "index": 19,
+      "en": "Part of this job involves determining whether a crime may have led to the death. And the remains themselves often leave ambiguous clues. Among the people who died near cameras, records show, some were found half-buried, charred, naked, injured, or missing limbs.",
+      "zh": "这项工作的一部分涉及确定犯罪是否可能导致死亡。而且遗骸本身常常留下模糊的线索。记录显示，在摄像机附近死亡的人中，有些人被发现半埋、烧焦、赤身裸体、受伤或四肢缺失。",
+      "para_uid": ""
+    },
+    {
+      "index": 20,
+      "en": "One such body was found on April 26, 2022. Border Patrol agents pursued a group of migrants across the floodplain of the Tijuana River on the southern edge of San Diego, an expanse of wetlands flanked by a bird sanctuary and a petting zoo. As the agents gave chase, they noticed a body floating in the river about 20 yards from shore.",
+      "zh": "2022 年 4 月 26 日，人们发现了一具这样的尸体。边境巡逻人员在圣地亚哥南部边缘的蒂华纳河漫滩上追捕一群移民，这里是一片湿地，两侧是鸟类保护区和宠物动物园。当特工们追赶时，他们发现一具尸体漂浮在距岸边约 20 码的河上。",
+      "para_uid": ""
+    },
+    {
+      "index": 21,
+      "en": "The woman fished from the water was estimated to be in her early 20s. She was naked and had lacerations on her forehead.",
+      "zh": "这名从水中捕鱼的女子估计20岁出头。她赤身裸体，额头上有伤口。",
+      "para_uid": ""
+    },
+    {
+      "index": 22,
+      "en": "An autopsy report lists her as “an unidentified female of unknown race, whose marital status and place of residence are unknown.” Her name, on the document, became Jane Doe.",
+      "zh": "尸检报告将她列为“身份不明、种族不明、婚姻状况和居住地点不明的女性”。文件上她的名字变成了简·多伊(Jane Doe)。",
+      "para_uid": ""
+    },
+    {
+      "index": 23,
+      "en": "The report says a medical examiner’s investigator contacted homicide investigators from the San Diego Police Department, who declined to get involved in the case.",
+      "zh": "报告称，一名法医调查员联系了圣地亚哥警察局的凶杀案调查员，但后者拒绝介入此案。",
+      "para_uid": ""
+    },
+    {
+      "index": 24,
+      "en": "In a response to questions, Detective Sergeant Joel Tien of the police department said, “The medical examiner investigator told the officers at the scene that no foul play was suspected. In that case, no further inquiry was made at that time.”",
+      "zh": "警察局侦缉警长田乔尔在回答提问时表示，“法医调查员告诉现场警员，不存在谋杀嫌疑。因此，当时没有进行进一步调查。”",
+      "para_uid": ""
+    },
+    {
+      "index": 25,
+      "en": "Greg Pizarro, the deputy medical examiner, wrote that the lacerations “could be the result of trauma” but later wrote that there was “no evidence of apparent overt trauma or foul play.”",
+      "zh": "副法医格雷格·皮萨罗（Greg Pizarro）写道，撕裂伤“可能是外伤造成的”，但后来又写道，“没有明显的外伤或谋杀的证据”。",
+      "para_uid": ""
+    },
+    {
+      "index": 26,
+      "en": "The 18-page medical examiner’s report makes no mention of the multiple federal surveillance towers in sight of the spot where her body was found. Two towers, each stationed a mile away, can see for several miles and have direct views of the river. And satellite images captured a few days before her body was found show a new, AI-enabled tower installed just on the other side of a ridge about a mile away, though it’s unclear if that camera would have had a direct line of sight.",
+      "zh": "这份长达 18 页的法医报告没有提及她尸体发现地点附近的多个联邦监视塔。两座塔楼各驻在一英里外，可以看到数英里之外，可以直接看到河流。在她的尸体被发现前几天拍摄的卫星图像显示，一座新的人工智能塔安装在大约一英里外的山脊另一侧，不过目前还不清楚该摄像机是否具有直接视线。",
+      "para_uid": ""
+    },
+    {
+      "index": 27,
+      "en": "![\"\"](https://wp.technologyreview.com/wp-content/uploads/2026/12/P1000856.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 28,
+      "en": "A review of more than 100 medical examiner’s reports on migrants who died near cameras in California’s two border counties from 2022 through 2025 showed at least nine cases in which a cause of death was unknown, or in which investigators discussed the possibility of homicide or noted signs of trauma. But in eight of these cases, local law enforcement offices said they did not request footage from the federal cameras.",
+      "zh": "对 2022 年至 2025 年间加州两个边境县在摄像头附近死亡的 100 多份法医报告进行的审查显示，至少有 9 起案件死因不明，或者调查人员讨论了他杀的可能性或注意到了外伤迹象。但在其中八起案件中，当地执法部门表示，他们没有要求联邦摄像机拍摄镜头。",
+      "para_uid": ""
+    },
+    {
+      "index": 29,
+      "en": "“We are not aware of any instance in which SDSO requested surveillance footage from a Border Patrol surveillance tower in connection with a death investigation,” Juan Marquez, a lieutenant with the San Diego County Sheriff’s Office homicide unit, wrote in response to questions.",
+      "zh": "圣地亚哥县治安官办公室凶杀组中尉胡安·马尔克斯在回答问题时写道：“我们不知道 SDSO 曾要求边境巡逻监控塔提供与死亡调查有关的监控录像。”",
+      "para_uid": ""
+    },
+    {
+      "index": 30,
+      "en": "San Diego police said they have reviewed footage from Border Patrol cameras in recent years but could not confirm whether that footage came from surveillance towers or whether their inquiries were related to migrant deaths. Medical examiners’ reports on bodies found within city limits near the towers do not mention surveillance videos.",
+      "zh": "圣地亚哥警方表示，他们近年来审查了边境巡逻队摄像机的录像，但无法确认这些录像是否来自监控塔，也无法确认他们的调查是否与移民死亡有关。法医关于在塔楼附近城市范围内发现尸体的报告没有提及监控录像。",
+      "para_uid": ""
+    },
+    {
+      "index": 31,
+      "en": "The Imperial County Sheriff’s Office said no surveillance footage had been requested in any of the cases of migrants who died near the towers.",
+      "zh": "因皮里尔县治安官办公室表示，在双塔附近死亡的移民案件中，没有要求提供监控录像。",
+      "para_uid": ""
+    },
+    {
+      "index": 32,
+      "en": "“I cannot recall an instance in which our department requested video from a Border Patrol surveillance tower as part of a death investigation,” Armando Orozco, the chief of the Calexico Police Department, wrote.",
+      "zh": "卡莱克西科警察局局长阿曼多·奥罗斯科写道：“我不记得我们部门曾在死亡调查过程中要求边境巡逻监控塔拍摄视频。”",
+      "para_uid": ""
+    },
+    {
+      "index": 33,
+      "en": "Law enforcement elsewhere described similar approaches. Nine border sheriff’s offices in Texas said they couldn’t point to a time they’ve requested footage. Some were unaware of the towers or thought the process of obtaining the data would be too burdensome. Five other border counties didn’t respond.",
+      "zh": "其他地方的执法部门也描述了类似的方法。德克萨斯州的九个边境治安官办公室表示，他们无法指出他们要求拍摄录像的时间。有些人不知道这些塔，或者认为获取数据的过程太繁琐。其他五个边境县没有回应。",
+      "para_uid": ""
+    },
+    {
+      "index": 34,
+      "en": "One Texas border sheriff tried and failed to get video from a federal tower. Val Verde County Sheriff Joe Frank Martínez handled the death of a father and two-year-old daughter who drowned in the Rio Grande in 2022, in plain sight of three surveillance cameras of the kind Border Patrol had previously credited with helping save lives along the river. He even overheard a Border Patrol agent saying the incident was caught on camera.",
+      "zh": "德克萨斯州一名边境警长试图从联邦塔获取视频，但未能成功。 2022 年，瓦尔维德县警长乔·弗兰克·马丁内斯 (Joe Frank Martínez) 处理了一名父亲和两岁女儿在格兰德河溺水身亡的事件，三台监控摄像头一目了然，边境巡逻队之前曾认为这些摄像头帮助拯救了河沿岸的生命。他甚至无意中听到一名边境巡逻人员说这一事件被摄像机拍了下来。",
+      "para_uid": ""
+    },
+    {
+      "index": 35,
+      "en": "Martínez wanted to know if the cameras had seen anything. “At that time we were having numerous bodies come up,” he said.",
+      "zh": "马丁内斯想知道摄像机是否看到了任何东西。 “当时我们发现了很多尸体，”他说。",
+      "para_uid": ""
+    },
+    {
+      "index": 36,
+      "en": "When bodies remain undiscovered for some time—as is often the case with migrant remains—it also becomes harder to determine whether there may have been foul play. If investigators only find skeletons, broken bones might be obvious, but other wounds may not.",
+      "zh": "当尸体在一段时间内未被发现时（移民遗骸的情况经常如此），确定是否存在谋杀行为也变得更加困难。如果调查人员只发现骨骼，骨折可能很明显，但其他伤口可能不明显。",
+      "para_uid": ""
+    },
+    {
+      "index": 37,
+      "en": "“There’s a lot of injuries that can happen that don’t affect your skeleton,” says Caitlin Vogelsberg, who works to identify missing persons at Arizona’s Pima County Office of the Medical Examiner. The cameras could provide more evidence.",
+      "zh": "“可能发生的很多伤害不会影响你的骨骼，”在亚利桑那州皮马县法医办公室从事失踪人员身份识别工作的凯特琳·沃格尔斯伯格 (Caitlin Vogelsberg) 说。摄像机可以提供更多证据。",
+      "para_uid": ""
+    },
+    {
+      "index": 38,
+      "en": "To Rosenbaum, with the civil rights group Public Counsel, the failure to take even basic investigative steps in cases of migrant deaths is itself a form of discrimination. “Racial profiling isn’t just who you arrest—it’s who you don’t arrest and it’s what cases you investigate,” he says.",
+      "zh": "对于民权组织公共法律顾问罗森鲍姆来说，对移民死亡案件不采取哪怕是基本的调查措施本身就是一种歧视。 “种族定性不仅涉及你逮捕的人，还涉及你没有逮捕的人以及你调查的案件，”他说。",
+      "para_uid": ""
+    },
+    {
+      "index": 39,
+      "en": "“Anyone who dies or is harmed, the police should investigate, and we should do our absolute best to ensure that we understand the cause of death and that there is justice and accountability,” says San Diego Councilmember Sean Elo-Rivera, adding that police should “treat those deaths no differently than they would treat the death of someone they knew to be a US citizen.”",
+      "zh": "圣地亚哥市议员肖恩·埃洛-里维拉表示：“任何死亡或受伤的人，警方都应该进行调查，我们应该尽最大努力确保我们了解死因，确保正义和问责。”他补充说，警方应该“对待这些死亡事件，就像对待他们认识的美国公民的死亡一样。”",
+      "para_uid": ""
+    },
+    {
+      "index": 40,
+      "en": "Video from the surveillance towers also could help rule out the possibility of a crime.",
+      "zh": "来自监控塔的视频也可以帮助排除犯罪的可能性。",
+      "para_uid": ""
+    },
+    {
+      "index": 41,
+      "en": "When officials recovered the remains of Graciela Gómez Hernández, a 30-year-old migrant from Mexico who died outside San Diego in September 2025, they found her body naked. Her clothes were left in a pile nearby.",
+      "zh": "当官员们找到 2025 年 9 月在圣地亚哥郊外死亡的 30 岁墨西哥移民格拉谢拉·戈麦斯·埃尔南德斯 (Graciela Gómez Hernández) 的遗体时，他们发现她的尸体赤身裸体。她的衣服留在附近的一堆。",
+      "para_uid": ""
+    },
+    {
+      "index": 42,
+      "en": "But there was no way to know if she removed her own clothes—a common symptom of dehydration delirium—or if someone else was involved. Her sister, Irma, says that when Graciela sent voice memos shortly before she died, a man’s voice could be heard in the background.",
+      "zh": "但无法知道她是否脱掉了自己的衣服（脱水谵妄的常见症状），或者是否有其他人参与其中。她的妹妹艾尔玛 (Irma) 说，当格雷西拉在去世前不久发送语音备忘录时，背景中可以听到一个男人的声音。",
+      "para_uid": ""
+    },
+    {
+      "index": 43,
+      "en": "By the time she was found, her body had decomposed. A medical examiner wrote that there was not enough remaining tissue to test and ruled her cause of death “undetermined.”",
+      "zh": "当她被发现时，她的尸体已经腐烂。一名法医写道，没有足够的剩余组织进行测试，并裁定她的死因“未确定”。",
+      "para_uid": ""
+    },
+    {
+      "index": 44,
+      "en": "Even though a Border Patrol surveillance tower is visible from the spot where Gómez Hernández died, surveying the area from a hilltop less than a mile away, her autopsy report does not show that local investigators ever requested or reviewed footage from the tower.",
+      "zh": "尽管从戈麦斯·埃尔南德斯死亡地点可以看到一座边境巡逻监视塔，并在不到一英里外的山顶上对该地区进行了调查，但她的尸检报告并未显示当地调查人员曾要求或查看该塔的录像。",
+      "para_uid": ""
+    },
+    {
+      "index": 45,
+      "en": "“I was left with the question of whether they really investigated my sister’s death or not,” Irma says.",
+      "zh": "“我留下的疑问是他们是否真的调查了我姐姐的死因，”艾尔玛说。",
+      "para_uid": ""
+    },
+    {
+      "index": 46,
+      "en": "She believes looking at the video could help determine not only how her sister died, but also whether someone could be prosecuted.",
+      "zh": "她相信观看视频不仅可以帮助确定她姐姐是如何死亡的，还可以帮助确定某人是否会受到起诉。",
+      "para_uid": ""
+    },
+    {
+      "index": 47,
+      "en": "“It’s possible the cameras recorded everything that happened, and I would have liked if they had investigated it, so I wouldn’t be left with the question of how she died,” Irma says.",
+      "zh": "“摄像机可能记录了发生的一切，我希望他们能对此进行调查，这样我就不会留下她是怎么死的问题了，”艾尔玛说。",
+      "para_uid": ""
+    },
+    {
+      "index": 48,
+      "en": "People go missing, and bodies are unidentified. Cameras could reveal what happened",
+      "zh": "人们失踪，尸体身份不明。摄像机可以揭示发生的事情",
+      "para_uid": ""
+    },
+    {
+      "index": 49,
+      "en": "In January 2023, Border Patrol agents found a body outside Tecate, California, on a ridge overlooking the border wall. “The decedent was located on the mountainside in a supine position with his head under brush,” the medical investigator, Alysia Hough, wrote.",
+      "zh": "2023 年 1 月，边境巡逻人员在加利福尼亚州特卡特郊外俯瞰边境墙的山脊上发现了一具尸体。医学调查员阿莉西亚·霍夫（Alysia Hough）写道：“死者仰卧在山腰上，头部被灌木丛覆盖。”",
+      "para_uid": ""
+    },
+    {
+      "index": 50,
+      "en": "Hough made note that no form of identification was found on the body, despite checking every pocket of the multiple jackets and pairs of pants the man was wearing, all soaking wet from recent rains.",
+      "zh": "霍夫指出，尽管检查了该男子所穿的多件夹克和裤子的每个口袋，但尸体上没有发现任何形式的身份证明，这些夹克和裤子都被最近的雨浸湿了。",
+      "para_uid": ""
+    },
+    {
+      "index": 51,
+      "en": "The cause of death was listed as “undetermined,” and the body was never identified. An AI-enabled surveillance tower sits just half a mile away on an adjacent hill. But the medical examiner’s report makes no mention that authorities ever asked to see video from the tower.",
+      "zh": "死因被列为“未确定”，尸体身份也从未被确认。一座支持人工智能的监视塔坐落在半英里外的邻近山上。但法医的报告没有提及当局曾要求查看塔内的视频。",
+      "para_uid": ""
+    },
+    {
+      "index": 52,
+      "en": "The San Diego County Medical Examiner’s Office did not respond to questions about surveillance tower footage.",
+      "zh": "圣地亚哥县法医办公室没有回应有关监控塔录像的问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 53,
+      "en": "The man found outside Tecate is one of more than 350 people who died near surveillance cameras along the border nationwide in the past decade and remain unidentified in official records.",
+      "zh": "这名男子是在特卡特郊外发现的，他是过去 10 年在全国边境监控摄像头附近死亡的 350 多人之一，但官方记录中的身份仍未确定。",
+      "para_uid": ""
+    },
+    {
+      "index": 54,
+      "en": "Forensic anthropologists tasked with solving these cases say having access to video or data from surveillance cameras could be revelatory.",
+      "zh": "负责解决这些案件的法医人类学家表示，获取监控摄像头的视频或数据可能会有所启发。",
+      "para_uid": ""
+    },
+    {
+      "index": 55,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/ortigoza-frame.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 56,
+      "en": "Vogelsberg, at Arizona’s Pima County Office of the Medical Examiner, often has little to go on when a person has been dead for a while. “A lot of the time, the context clues might be hidden by the elements,” she says. “Maybe there was something on a T-shirt, but now it’s in tattered pieces.” That makes it hard to be specific when she asks migrant advocacy groups if they have reported someone missing.",
+      "zh": "亚利桑那州皮马县法医办公室的沃格尔斯伯格在一个人去世一段时间后，往往没什么可说的。 “很多时候，背景线索可能被元素隐藏了，”她说。 “也许T恤上有什么东西，但现在已经变成了破烂的碎片。”这使得当她询问移民权益团体是否报告有人失踪时，很难具体说明。",
+      "para_uid": ""
+    },
+    {
+      "index": 57,
+      "en": "With severely decomposed remains, surveillance video could provide details such as clothing, movements, and even faces that could match missing people to bodies found at the border.",
+      "zh": "对于严重腐烂的遗骸，监控视频可以提供衣服、动作甚至面部等细节，可以将失踪人员与边境发现的尸体进行匹配。",
+      "para_uid": ""
+    },
+    {
+      "index": 58,
+      "en": "The footage could answer countless questions Vogelsberg says she has while investigating a case: “Were they in a group of five people? Were they by themselves? Did it look like they were fleeing?”",
+      "zh": "这段视频可以回答沃格尔斯伯格在调查案件时提出的无数问题：“他们是五人一组吗？他们是独自一人吗？看起来他们是在逃跑吗？”",
+      "para_uid": ""
+    },
+    {
+      "index": 59,
+      "en": "Vogelsberg says her office frequently requests information from Border Patrol when investigating a death. If she has a match on a DNA sample, for instance, she’ll ask the agency about the person’s nationality and any other information it has, so she can know what consulate to contact. But in her conversations with Border Patrol, she never heard surveillance footage discussed as a resource she could request. She plans to request it moving forward, even if she isn’t sure there is a protocol for sharing it.",
+      "zh": "沃格尔斯伯格说，她的办公室在调查死亡事件时经常要求边境巡逻队提供信息。例如，如果她的 DNA 样本匹配，她会向该机构询问该人的国籍以及所拥有的任何其他信息，以便她知道该联系哪个领事馆。但在她与边境巡逻队的谈话中，她从未听到有人将监控录像视为她可以请求的资源。她计划要求继续进行，即使她不确定是否有共享它的协议。",
+      "para_uid": ""
+    },
+    {
+      "index": 60,
+      "en": "Relatives often know the approximate location where a missing loved one planned to cross the border, and even the exact date and time. But they may struggle to turn this information into action. Video could show where those people traveled and help locate their remains if they died.",
+      "zh": "亲属通常知道失踪亲人计划越境的大致位置，甚至确切的日期和时间。但他们可能很难将这些信息转化为行动。视频可以显示这些人去过的地方，并在他们死亡时帮助找到他们的遗体。",
+      "para_uid": ""
+    },
+    {
+      "index": 61,
+      "en": "“If you call the Border Patrol, they’ll tell you to call the consulate,” says Rafael Larraenza, a San Diego–based leader of a search group. “And when you call the consulate, they won’t answer, or they’ll say they’ll help you but they don’t.”",
+      "zh": "“如果你给边境巡逻队打电话，他们会告诉你给领事馆打电话，”圣地亚哥搜索小组负责人拉斐尔·拉伦扎 (Rafael Larraenza) 说。 “当你打电话给领事馆时，他们不会接听，或者他们会说他们会帮助你，但他们没有。”",
+      "para_uid": ""
+    },
+    {
+      "index": 62,
+      "en": "In response to questions, a spokesperson for the Mexican consulate in San Diego said that missing persons reports are forwarded to the Border Patrol to check if the agency has the missing individual in custody; to the relevant medical examiner’s office; and to local hospitals. “We have never received or requested [surveillance] videos,” the spokesperson said.",
+      "zh": "墨西哥驻圣地亚哥领事馆发言人在回答问题时表示，失踪人员报告将转发给边境巡逻队，以核实该机构是否拘留了失踪人员；到相关体检医师办公室；以及到当地医院。 “我们从未收到或要求提供[监控]视频，”发言人说。",
+      "para_uid": ""
+    },
+    {
+      "index": 63,
+      "en": "“There are a lot of people we find at the point of decomposition, and it’s a really sad scene because they’re completely unrecognizable,” says Ortigoza, the search group leader. “I think the towers work, but they [Border Patrol agents] aren’t using them in an effective way.”",
+      "zh": "“我们发现很多人都快要腐烂了，这是一个非常悲伤的场景，因为他们完全无法辨认，”搜索小组组长奥尔蒂戈萨说。 “我认为这些塔是有效的，但他们（边境巡逻人员）没有有效地使用它们。”",
+      "para_uid": ""
+    },
+    {
+      "index": 64,
+      "en": "Cameras are supposed to give agents information. The reality is less clear",
+      "zh": "摄像机应该为特工提供信息。现实还不太清楚",
+      "para_uid": ""
+    },
+    {
+      "index": 65,
+      "en": "Even if a tower with cameras was surveilling the area where someone died, it doesn’t mean potentially useful footage is available.",
+      "zh": "即使带有摄像头的塔正在监视有人死亡的地区，也不意味着可以获得潜在有用的镜头。",
+      "para_uid": ""
+    },
+    {
+      "index": 66,
+      "en": "The newsrooms’ earlier investigation revealed several issues with the technology behind the “virtual wall,” including reports that in at least one system of towers, up to 30% of them were broken. When they’re working, they also don’t see or record information constantly in every direction.",
+      "zh": "新闻编辑室早些时候的调查揭示了“虚拟墙”背后技术的几个问题，其中有报道称，至少一个塔系统中，高达 30% 的塔被损坏。当他们工作时，他们也不会不断地查看或记录各个方向的信息。",
+      "para_uid": ""
+    },
+    {
+      "index": 67,
+      "en": "Border Patrol can designate certain areas in an AI-driven camera’s field of view as no-go zones, essentially telling the system not to look there for privacy reasons (perhaps a nearby school or ranch does not want to be surveilled).",
+      "zh": "边境巡逻队可以将人工智能驱动摄像头视野中的某些区域指定为禁区，本质上是告诉系统出于隐私原因不要查看那里（也许附近的学校或牧场不想被监视）。",
+      "para_uid": ""
+    },
+    {
+      "index": 68,
+      "en": "This raises a possibility that videos of some migrant deaths could be nonexistent.",
+      "zh": "这提出了一些移民死亡视频可能不存在的可能性。",
+      "para_uid": ""
+    },
+    {
+      "index": 69,
+      "en": "In November 2023, a crew clearing sediment near the Las Americas Premium Outlets in San Diego found another body in the Tijuana River, the partially skeletonized remains of a man.",
+      "zh": "2023 年 11 月，一名工作人员在圣地亚哥 Las Americas Premium Outlets 附近清理沉积物时，在蒂华纳河中发现了另一具尸体，是一具部分骨骼化的男性遗骸。",
+      "para_uid": ""
+    },
+    {
+      "index": 70,
+      "en": "A medical examiner investigator who arrived, noting that the man’s “skull was fragmented” and there were signs of “charring” on bones in the upper body, labeled the case a “known or suspected homicide.” The investigator spoke with police, who said homicide investigators declined to respond to the scene or attend the autopsy.",
+      "zh": "一名到达现场的法医调查员注意到该男子的“头骨破碎”，上半身的骨头有“烧焦”的迹象，将此案标记为“已知或疑似凶杀案”。调查人员与警方交谈，警方表示凶杀案调查人员拒绝回应现场或参加尸检。",
+      "para_uid": ""
+    },
+    {
+      "index": 71,
+      "en": "Joel Tien, the San Diego Police Department detective sergeant, told the newsrooms that his unit “made an inquiry” about acquiring footage from nearby towers, but “the area in question was not captured by CBP cameras.” The Department of Homeland Security did not respond to questions about the police request for footage.",
+      "zh": "圣地亚哥警察局侦探中士乔尔·田 (Joel Tien) 告诉新闻编辑室，他的部队“进行了调查”，要求从附近的塔楼获取录像，但“CBP 摄像机并未拍摄到相关区域”。国土安全部没有回应有关警方要求提供录像的问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 72,
+      "en": "Even when the footage is captured, it is not clear what exactly is retained and for how long. Government privacy documents say that records from the newest, AI-enabled towers made by Anduril are retained for 30 days unless some investigation is triggered that requires longer retention. But recently retired CPB officials say that finding a body does not trigger such an investigation, nor do agents investigate whether cameras were nearby or preserve possible footage. CBP did not respond to questions about what footage is stored from its other camera systems and how long it’s retained.",
+      "zh": "即使拍摄了这段视频，也不清楚到底保留了什么以及保留了多长时间。政府隐私文件称，Anduril 制造的最新人工智能塔的记录将保留 30 天，除非触发一些需要更长时间保留的调查。但最近退休的CPB官员表示，发现尸体不会引发此类调查，特工人员也不会调查附近是否有摄像机或保存可能的镜头。美国海关边防总署没有回答有关其其他摄像系统存储了哪些镜头以及保留多长时间的问题。",
+      "para_uid": ""
+    },
+    {
+      "index": 73,
+      "en": "In communications with the newsrooms, Anduril and another manufacturer of the surveillance towers, General Dynamics, said that the federal government ultimately controls the towers and owns the data they collect.",
+      "zh": "在与新闻编辑室的沟通中，安杜里尔和另一家监视塔制造商通用动力公司表示，联邦政府最终控制着这些监视塔并拥有它们收集的数据。",
+      "para_uid": ""
+    },
+    {
+      "index": 74,
+      "en": "His son died near a surveillance tower. A father was left in the dark",
+      "zh": "他的儿子在监视塔附近死亡。一位父亲被留在黑暗中",
+      "para_uid": ""
+    },
+    {
+      "index": 75,
+      "en": "When Edson Ramírez Medina left his hometown in western Mexico, he planned to go to California, find work picking strawberries, and save up enough money to build a house back in Mexico.",
+      "zh": "当埃德森·拉米雷斯·梅迪纳离开墨西哥西部的家乡时，他计划去加利福尼亚州找一份摘草莓的工作，然后攒够钱在墨西哥盖房子。",
+      "para_uid": ""
+    },
+    {
+      "index": 76,
+      "en": "At first, his journey to the United States went as expected. He took a short flight from his hometown in Mexico to Tijuana and filled a backpack with water bottles and provisions from a convenience store.",
+      "zh": "起初，他的美国之旅一如预期。他从墨西哥家乡乘坐短途航班飞往蒂华纳，在背包里装满了水瓶和便利店的食品。",
+      "para_uid": ""
+    },
+    {
+      "index": 77,
+      "en": "He called his father, Armando, about 7 p.m., just before he crossed the border.",
+      "zh": "晚上 7 点左右，就在穿越边境之前，他给父亲阿曼多打了电话。",
+      "para_uid": ""
+    },
+    {
+      "index": 78,
+      "en": "After climbing over the border wall, Edson and a handful of other migrants walked through the night, covering five or six miles of rocky, mountainous terrain east of San Diego. The group followed a guide, who ferried the migrants through the territory and helped them evade capture by Border Patrol for a cost of $3,000 per head.",
+      "zh": "翻过边境墙后，埃德森和其他几名移民在夜色中行走，穿越了圣地亚哥以东五六英里的岩石山地。这群人跟随一名导游，导游运送移民穿过该地区，并帮助他们躲避边境巡逻队的抓捕，费用为每人 3,000 美元。",
+      "para_uid": ""
+    },
+    {
+      "index": 79,
+      "en": "Around 8 a.m., he called his father again, to tell him the hike had been a success. The group had reached their first destination—a marshy area beside a lake, where they would wait for a getaway car to emerge on the nearby highway.",
+      "zh": "上午8点左右，他再次给父亲打电话，告诉他徒步旅行很成功。这群人已经到达了他们的第一个目的地——湖边的一片沼泽地区，他们将在那里等待一辆逃跑的汽车出现在附近的高速公路上。",
+      "para_uid": ""
+    },
+    {
+      "index": 80,
+      "en": "It was the last time Armando Ramírez would speak to his son.",
+      "zh": "这是阿曼多·拉米雷斯最后一次与儿子说话。",
+      "para_uid": ""
+    },
+    {
+      "index": 81,
+      "en": "By 4 p.m., Ramírez began to suspect that Edson had been arrested. He called Edson’s phone repeatedly, and there was no response.",
+      "zh": "下午 4 点，拉米雷斯开始怀疑埃德森被捕了。他多次拨打埃德森的电话，但无人接听。",
+      "para_uid": ""
+    },
+    {
+      "index": 82,
+      "en": "![](https://wp.technologyreview.com/wp-content/uploads/2026/12/P1000795.jpg?w=840)",
+      "zh": "",
+      "para_uid": ""
+    },
+    {
+      "index": 83,
+      "en": "Ramírez then called a phone number he had saved, belonging to one of the other migrants in the group. The man told him Edson had fainted, and when the car at last arrived, the group had left him under a tree.",
+      "zh": "拉米雷斯随后拨打了他保存的电话号码，该号码属于该群体中其他移民之一的电话号码。该男子告诉他埃德森晕倒了，当汽车最终到达时，这群人把他留在了一棵树下。",
+      "para_uid": ""
+    },
+    {
+      "index": 84,
+      "en": "Border Patrol agents did not find the spot, which is 800 feet from the highway, until two days later. By then, Edson’s body had begun to decompose in the heat.",
+      "zh": "直到两天后，边境巡逻人员才找到距离高速公路 800 英尺的地点。此时，埃德森的身体已经开始在高温中腐烂。",
+      "para_uid": ""
+    },
+    {
+      "index": 85,
+      "en": "Ramírez doesn’t believe his son’s death was suspicious. But he still wishes he knew what happened that day. He was not aware, until an interview with the newsrooms, that a surveillance tower could observe the spot where his son died.",
+      "zh": "拉米雷斯不认为儿子的死有可疑。但他仍然希望自己知道那天发生了什么。直到接受新闻编辑室采访时，他才知道监视塔可以观察到他儿子死亡的地点。",
+      "para_uid": ""
+    },
+    {
+      "index": 86,
+      "en": "“I never thought there were cameras there at the time,” Ramírez said. “It seems weird to me. Because supposedly, there are supposed to be more rights over there [in the US]. There’s supposed to be nothing hidden.”",
+      "zh": "“我从来没想过那里有摄像头，”拉米雷斯说。 “这对我来说似乎很奇怪。因为按理说，那里（美国）应该有更多的权利。应该没有什么隐藏的。”",
+      "para_uid": ""
+    },
+    {
+      "index": 87,
+      "en": "If the AI-enabled tower observed the migrant group that day, Edson's father would know he could believe the story he was told about his son’s death. The camera might have captured video of the men, huddled for hours in the grass, waiting for their car to appear. The movement of men with backpacks would have triggered alerts sent to any agent nearby.",
+      "zh": "如果那天启用人工智能的塔观察到了移民群体，埃德森的父亲就会知道他可以相信他听到的有关儿子死亡的故事。摄像机可能捕捉到了这些人在草地上蜷缩了几个小时，等待他们的汽车出现的视频。背着背包的人的活动会触发向附近任何特工发送的警报。",
+      "para_uid": ""
+    },
+    {
+      "index": 88,
+      "en": "The tower might have captured the moment when Edson collapsed, the moment the group walked away from him lying under the tree, and the moment when his body became still.",
+      "zh": "这座塔可能捕捉到了埃德森倒下的那一刻，那群人从躺在树下的他身边走开的那一刻，以及他的身体静止不动的那一刻。",
+      "para_uid": ""
+    },
+    {
+      "index": 89,
+      "en": "Whether that video was ever captured—and whether a copy of it still exists—is unknown. The newsrooms asked federal officials for the tower footage from that day but have not received a response.",
+      "zh": "这段视频是否曾被拍摄过，以及它的副本是否仍然存在，尚不得而知。新闻编辑室向联邦官员询问了当天塔楼的录像，但尚未收到回复。",
+      "para_uid": ""
+    },
+    {
+      "index": 90,
+      "en": "The agentic web is here",
+      "zh": "代理网络就在这里",
+      "para_uid": ""
+    },
+    {
+      "index": 91,
+      "en": "With the rise of personal AI assistants, the internet isn't just for humans anymore.",
+      "zh": "随着个人人工智能助理的兴起，互联网不再只是人类的专利。",
+      "para_uid": ""
+    },
+    {
+      "index": 92,
+      "en": "I watched a humanoid robot clean my apartment. It felt like a taste of the future.",
+      "zh": "我看到一个人形机器人打扫我的公寓。感觉就像是未来的味道。",
+      "para_uid": ""
+    },
+    {
+      "index": 93,
+      "en": "The startup Tau Robotics is sending humanoid robots to clean San Francisco homes. They still need lots of human guidance, but they’re learning.",
+      "zh": "初创公司 Tau Robotics 正在派遣人形机器人来清洁旧金山的房屋。他们仍然需要大量的人类指导，但他们正在学习。",
+      "para_uid": ""
+    },
+    {
+      "index": 94,
+      "en": "A landmark report forecast AI doom by 2030. We checked if it’s on track",
+      "zh": "一份具有里程碑意义的报告预测人工智能将在 2030 年终结。我们检查了它是否步入正轨",
+      "para_uid": ""
+    },
+    {
+      "index": 95,
+      "en": "The technical forecasts in “AI 2027” are mostly accurate. But we’ll see if its wilder predictions are prescient or science fiction.",
+      "zh": "《AI 2027》中的技术预测大多是准确的。但我们会看看它的更疯狂的预测是有先见之明还是科幻小说。",
+      "para_uid": ""
+    },
+    {
+      "index": 96,
+      "en": "Get the latest updates from",
+      "zh": "获取最新更新",
+      "para_uid": ""
+    },
+    {
+      "index": 97,
+      "en": "Discover special offers, top stories, upcoming events, and more.",
+      "zh": "发现特别优惠、热门新闻、即将举办的活动等等。",
+      "para_uid": ""
+    }
+  ],
+  "vocab": [
+    {
+      "id": "v1",
+      "term": "rule out",
+      "surface": "rule out",
+      "context_en": "Video from the surveillance towers also could help rule out the possibility of a crime.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "排除；使不可能",
+      "note": "外刊高频地道搭配",
+      "para_index": 40,
+      "exam_tags": []
+    },
+    {
+      "id": "v2",
+      "term": "even though",
+      "surface": "Even though",
+      "context_en": "Even though a Border Patrol surveillance tower is visible from the spot where Gómez Hernández died, surveying the area from a hilltop less than a mile away …",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "尽管；即使",
+      "note": "外刊高频地道搭配",
+      "para_index": 44,
+      "exam_tags": []
+    },
+    {
+      "id": "v3",
+      "term": "speak to",
+      "surface": "speak to",
+      "context_en": "It was the last time Armando Ramírez would speak to his son.",
+      "phonetic": "",
+      "pos": "phr.",
+      "meaning_zh": "说明；与…交谈",
+      "note": "外刊高频地道搭配",
+      "para_index": 80,
+      "exam_tags": []
+    },
+    {
+      "id": "v4",
+      "term": "investigator",
+      "surface": "investigator",
+      "context_en": "The investigator on the phone walked Ramírez through the results of the autopsy.",
+      "phonetic": "/ɪnˈvɛs.tɪˌɡeɪ̯.təː/",
+      "pos": "noun",
+      "meaning_zh": "一位进行调查的人。",
+      "note": "",
+      "para_index": 0,
+      "exam_tags": []
+    },
+    {
+      "id": "v5",
+      "term": "responsibility",
+      "surface": "responsibility",
+      "context_en": "Ramírez knew his son Edson had crossed the US-Mexico border on foot in September 2022, that Border Patrol agents had found his body in the US, and that responsibility for his remains had passed to local law enforcement.",
+      "phonetic": "/ɹɪˌspɑnsəˈbɪlɪɾi/",
+      "pos": "n.",
+      "meaning_zh": "负责、负责或负责的状态。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": [
+        "高中"
+      ]
+    },
+    {
+      "id": "v6",
+      "term": "enforcement",
+      "surface": "enforcement",
+      "context_en": "Ramírez knew his son Edson had crossed the US-Mexico border on foot in September 2022, that Border Patrol agents had found his body in the US, and that responsibility for his remains had passed to local law enforcement.",
+      "phonetic": "/ɪnˈfɔːsm(ə)nt/",
+      "pos": "n.",
+      "meaning_zh": "（不可数）强制执行的行为；强迫。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v7",
+      "term": "hyperthermia",
+      "surface": "hyperthermia",
+      "context_en": "The autopsy concluded that he had died of hyperthermia.",
+      "phonetic": "/ˌhaɪpə(ɹ)ˈθɜː(ɹ)miə/",
+      "pos": "noun",
+      "meaning_zh": "（病理学）由于身体的热量调节机制无法处理来自环境的热量而导致体温异常高的情况。",
+      "note": "",
+      "para_index": 1,
+      "exam_tags": []
+    },
+    {
+      "id": "v8",
+      "term": "investigation",
+      "surface": "investigation",
+      "context_en": "This was the extent of the investigation into Edson’s death.",
+      "phonetic": "/ɪnˌvɛstəˈɡeɪʃən/",
+      "pos": "n.",
+      "meaning_zh": "调查行为；调查或跟进的过程；研究，尤其是耐心或彻底的询问或检查",
+      "note": "",
+      "para_index": 2,
+      "exam_tags": []
+    },
+    {
+      "id": "v9",
+      "term": "authorities",
+      "surface": "authorities",
+      "context_en": "Local authorities, he says, never mentioned that the place where his son’s body was found is in clear view of a powerful surveillance camera operated by the US government.",
+      "phonetic": "",
+      "pos": "noun",
+      "meaning_zh": "权威的复数",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": [
+        "考研"
+      ]
+    },
+    {
+      "id": "v10",
+      "term": "surveillance",
+      "surface": "surveillance",
+      "context_en": "Local authorities, he says, never mentioned that the place where his son’s body was found is in clear view of a powerful surveillance camera operated by the US government.",
+      "phonetic": "/səɹˈveɪ.ləns/",
+      "pos": "n.",
+      "meaning_zh": "密切观察个人或群体；受到怀疑的人。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v11",
+      "term": "government",
+      "surface": "government",
+      "context_en": "Local authorities, he says, never mentioned that the place where his son’s body was found is in clear view of a powerful surveillance camera operated by the US government.",
+      "phonetic": "/ˈɡʌvə(n)mənt/",
+      "pos": "n.",
+      "meaning_zh": "有权制定和/或执行法律以控制国家、土地、人民或组织的机构。",
+      "note": "",
+      "para_index": 3,
+      "exam_tags": []
+    },
+    {
+      "id": "v12",
+      "term": "collaboration",
+      "surface": "collaboration",
+      "context_en": "This story is part of Dying on Camera, a collaboration between MIT Technology Review and Times of San Diego.",
+      "phonetic": "",
+      "pos": "n.",
+      "meaning_zh": "合作",
+      "note": "",
+      "para_index": 4,
+      "exam_tags": []
+    }
+  ],
+  "sentences": [
+    {
+      "id": "s1",
+      "para_index": 1,
+      "en": "Ramírez knew his son Edson had crossed the US-Mexico border on foot in September 2022, that Border Patrol agents had found his body in the US, and that responsibility for his remains had passed to local law enforcement.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 38 词",
+      "zh": "拉米雷斯知道他的儿子埃德森于 2022 年 9 月徒步穿越美墨边境，边境巡逻人员在美国发现了他的尸体，而处理他遗体的责任已移交给当地执法部门。"
+    },
+    {
+      "id": "s2",
+      "para_index": 3,
+      "en": "Local authorities, he says, never mentioned that the place where his son’s body was found is in clear view of a powerful surveillance camera operated by the US government.",
+      "structure": "主从/分句结构 · 含定语/状语引导词 (that) · 共 29 词",
+      "zh": "他说，地方当局从未提及发现他儿子尸体的地方可以被美国政府操作的强大监控摄像头清晰地看到。"
+    },
+    {
+      "id": "s3",
+      "para_index": 4,
+      "en": "Journalists in both newsrooms spent the past year examining the failures of border surveillance technology and uncovering the stories of the people who die in the borderlands.",
+      "structure": "简单句结构 · 含定语/状语引导词 (who) · 共 27 词",
+      "zh": "过去一年里，两个新闻编辑室的记者都在研究边境监控技术的失败，并揭露在边境地区死亡的人们的故事。"
+    },
+    {
+      "id": "s4",
+      "para_index": 5,
+      "en": "A tower stacked with monitoring equipment stands less than a mile away, on a hilltop with a direct line of sight to the spot where 28-year-old Edson Ramírez Medina died.",
+      "structure": "并列/分句结构 · 共 30 词",
+      "zh": "一座堆满监控设备的塔矗立在距离不到一英里的山顶上，可以直接看到 28 岁的埃德森·拉米雷斯·梅迪纳 (Edson Ramírez Medina) 死亡地点。"
+    }
+  ],
+  "translation_backend": "google_free"
+}
